@@ -189,7 +189,7 @@ assert.equal(card.dataVerified,true,'a random Energy discard in Japanese must ma
 
 card=make();
 apply(card,{...baseEn,name:'Pikachu',type:'Lightning',stage:'Basic',hp:60,weakness:'Fighting',retreat:1},
-  jp({typeJa:'雷',weaknessText:'闘',attacks:[{name:'エレキサークル',damage:'10×',effect:'自分のベンチの雷ポケモンの数×10ダメージ。',cost:{雷:1}}]}),
+  jp({hp:60,retreatCost:1,typeJa:'雷',weaknessText:'闘',attacks:[{name:'エレキサークル',damage:'10×',effect:'自分のベンチの雷ポケモンの数×10ダメージ。',cost:{雷:1}}]}),
   [attack('Circle Circuit',10,'This attack does 10 damage for each of your Benched [L] Pokémon.',['Lightning'])],null,'');
 assert.equal(card.dataVerified,true,'typed own-Bench targeting in Japanese must match the typed Benched Pokémon wording in English');
 
