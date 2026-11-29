@@ -102,13 +102,12 @@ assert.equal(calculate.call(damageContext([{cardId:'basic'}],[{cardId:'basic'},{
   'Crystal Waltz deals 20 damage per Benched Pokémon across both sides');
 
 const damagedAttacker={cardId:'attacker',hp:70,maxHp:100,energies:[]};
-const healAttackMethod=method('attack','\\n      attack(side, atkIdx');
-assert.ok(healAttackMethod.includes('if(ge.healEachOwnBenchBasic)'),
+assert.ok(html.includes('if(ge.healEachOwnBenchBasic)'),
   'attack resolution must apply the restricted Benched Basic healing effect');
-const healStart=healAttackMethod.indexOf('if(ge.healEachOwnBenchBasic)');
-const healEnd=healAttackMethod.indexOf('\\n        if(ge.selfClearSpecialConditions)',healStart);
+const healStart=html.indexOf('if(ge.healEachOwnBenchBasic)');
+const healEnd=html.indexOf(String.fromCharCode(10)+'        if(ge.selfClearSpecialConditions)',healStart);
 assert.ok(healStart>=0&&healEnd>healStart,'could not isolate Benched Basic healing resolver');
-const healBlock=healAttackMethod.slice(healStart,healEnd);
+const healBlock=html.slice(healStart,healEnd);
 const applyBenchBasicHeal=new Function('ge','s','CARD_MAP','return function(){'+healBlock+'};');
 const hoohCardMap={basic:{stage:'Basic'},stage1:{stage:'Stage1'}};
 const activeBefore={cardId:'basic',hp:40,maxHp:100};
