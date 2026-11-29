@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-29 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **2,978 records**
-- Catalog prints matched to details: **2,974**
-- Missing embedded Japanese detail: **908 prints** (**76.61%** coverage)
+- Embedded Japanese details: **2,982 records**
+- Catalog prints matched to details: **2,978**
+- Missing embedded Japanese detail: **904 prints** (**76.71%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 919 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 904 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -29,7 +29,16 @@ These are review candidates, not confirmed unsupported cards. Some may already h
 - Each record includes card name, HP, type, evolution stage, weakness, retreat cost, attack name, damage, energy cost, and attack text; ジャローダ also includes its 特性 name and text.
 - Source: Pocket-DB, an **unofficial fan archive based on game files**. Each record retains its individual source URL. The values were checked against the corresponding PocketDecks v5 gameplay records; this does not make either reference source an official source.
 - Improved comparison normalization so display suffixes such as 80+ / 50x, implied single-coin wording, and passive references to attached Energy do not create false conflicts. All 11 added records passed the runtime comparator against their English print records.
-- Remaining embedded Japanese detail gap after this batch: **908 prints**. Continue in collector-number batches and do not infer unverified fields.
+- Current embedded Japanese detail gap after two verified batches: **904 prints**. Continue in collector-number batches and do not infer unverified fields.
+
+
+## Japanese detail batch completed — additional A1a records (2026-11-29)
+
+- Added **4 more print-level Japanese records**: A1A-015 (ヤトウモリ), A1A-016 (エンニュート), A1A-020 (ケイコウオ), and A1A-027 (エレブー).
+- Each includes HP, type, evolution stage, weakness, retreat, attack name, damage, cost and Japanese effect text where present. All four retain an individual Pocket-DB reference URL.
+- Source records were checked against their corresponding PocketDecks v5 gameplay entries; all four passed the runtime print comparator. Pocket-DB is an unofficial game-file-based fan archive, not an official publication.
+- Added a narrow comparison rule for the selected-target count in エレブー's 「相手のポケモン1匹」 wording, which is ordered differently in the English source sentence. A dedicated regression test protects that equivalence.
+- Current missing Japanese detail count: **904 prints** (**76.71%** print-level coverage).
 
 ## Prioritized implementation plan
 

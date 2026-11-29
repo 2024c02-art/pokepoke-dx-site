@@ -10,9 +10,9 @@ const { summary, missingJapaneseDetails } = report;
 
 assert.equal(summary.packCatalogDefinitions, 30);
 assert.equal(summary.catalogPrints, 3882);
-assert.equal(summary.embeddedJapaneseDetailRecords, 2978);
-assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 2974);
-assert.equal(summary.missingJapaneseDetails, 908);
+assert.equal(summary.embeddedJapaneseDetailRecords, 2982);
+assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 2978);
+assert.equal(summary.missingJapaneseDetails, 904);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
 assert.equal(new Set(missingJapaneseDetails.map(record => record.id)).size, missingJapaneseDetails.length);
@@ -24,7 +24,7 @@ assert.ok(missingJapaneseDetails.every(record =>
   record.packCatalogKeys.length > 0 &&
   record.japaneseReferenceUrl === 'https://www.pokemontcgpocket.app/ja/card/' + encodeURIComponent(record.id)
 ), 'every missing print must include its ID, set, collector number, catalogue name, and pack source');
-assert.ok(summary.embeddedDetailCoveragePercent >= 76.6,
+assert.ok(summary.embeddedDetailCoveragePercent >= 76.7,
   'embedded Japanese card detail coverage must not regress below the audited baseline');
 
 
@@ -60,5 +60,28 @@ for (const [id, name, hp, type, stage, attackName] of firstA1aBatch) {
   assert.ok(detail.sourceUrl.startsWith('https://pocketdb.net/ja/cards/10/'), id + ' source URL');
 }
 assert.equal(japaneseDetails['A1A-006'].abilities[0].name, 'みつりんのぬし');
+
+
+const additionalA1aBatch = [
+  ['A1A-015', 'ヤトウモリ', 60, '炎', 'たね', 'ベノムショック'],
+  ['A1A-016', 'エンニュート', 80, '炎', '1進化', 'どくのツメ'],
+  ['A1A-020', 'ケイコウオ', 60, '水', 'たね', 'みずでっぽう'],
+  ['A1A-027', 'エレブー', 70, '雷', 'たね', 'サンダーアロー']
+];
+for (const [id, name, hp, type, stage, attackName] of additionalA1aBatch) {
+  const detail = japaneseDetails[id];
+  assert.ok(detail, id + ' must have embedded Japanese details');
+  assert.equal(detail.nameJa, name, id + ' Japanese name');
+  assert.equal(detail.hp, hp, id + ' HP');
+  assert.equal(detail.typeJa, type, id + ' type');
+  assert.equal(detail.stageJa, stage, id + ' evolution stage');
+  assert.equal(detail.detailAvailable, true, id + ' detail completeness');
+  assert.equal(detail.identityVerified, true, id + ' print identity');
+  assert.equal(detail.attacks?.length, 1, id + ' attack count');
+  assert.equal(detail.attacks[0].name, attackName, id + ' Japanese attack name');
+  assert.ok(detail.attacks[0].cost && Object.keys(detail.attacks[0].cost).length > 0, id + ' Japanese attack cost');
+  assert.ok(detail.sourceUrl.startsWith('https://pocketdb.net/ja/cards/10/'), id + ' source URL');
+}
+assert.equal(japaneseDetails['A1A-027'].attacks[0].effect, '相手のポケモン1匹に40ダメージ。');
 
 console.log('All embedded Japanese card detail coverage regression checks passed.');

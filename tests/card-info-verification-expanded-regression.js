@@ -172,6 +172,12 @@ assert.ok(card.dataVerificationIssues.includes('ワザ1発動条件:オモテ'))
    [attack('Dragon Claw',90,'')],{name:'Ability',text:"Each [G] Energy attached to your [G] Pokémon provides 2 [G] Energy. This effect doesn't stack."},'');
  assert.equal(card.dataVerified,true,'passive Energy scaling must not be mistaken for an attach effect');
 
+
+card=make();
+apply(card,baseEn,jp({attacks:[{name:'サンダーアロー',damage:null,effect:'相手のポケモン1匹に40ダメージ。',cost:{雷:2}}]}),
+  [attack('Thunder Spear',null,"This attack does 40 damage to 1 of your opponent's Pokémon.",['Lightning','Lightning'])],null,'');
+assert.equal(card.dataVerified,true,'the Japanese selected-target count and English target phrase should compare without a false effect-number mismatch');
+
 console.log('All expanded card-information verification regression checks passed.');
 assert.match(html,/カードの基本情報・ワザ・特性を参照データと収録番号単位で照合済み/);
 assert.match(html,/日本語効果文は参照データに未登録の項目あり/);
