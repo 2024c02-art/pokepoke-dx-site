@@ -186,6 +186,13 @@ apply(card,{...baseEn,name:'Gyarados ex',type:'Water',stage:'Stage1',hp:180,weak
   [attack('Rampaging Whirlpool',140,'Discard a random Energy from among the Energy attached to all Pokémon (both yours and your opponent\'s).',['Water','Water','Water','Colorless'])],null,'');
 assert.equal(card.dataVerified,true,'a random Energy discard in Japanese must match the equivalent English wording');
 
+
+card=make();
+apply(card,{...baseEn,name:'Pikachu',type:'Lightning',stage:'Basic',hp:60,weakness:'Fighting',retreat:1},
+  jp({attacks:[{name:'エレキサークル',damage:'10×',effect:'自分のベンチの雷ポケモンの数×10ダメージ。',cost:{雷:1}}]}),
+  [attack('Circle Circuit',10,'This attack does 10 damage for each of your Benched [L] Pokémon.',['Lightning'])],null,'');
+assert.equal(card.dataVerified,true,'typed own-Bench targeting in Japanese must match the typed Benched Pokémon wording in English');
+
 console.log('All expanded card-information verification regression checks passed.');
 assert.match(html,/カードの基本情報・ワザ・特性を参照データと収録番号単位で照合済み/);
 assert.match(html,/日本語効果文は参照データに未登録の項目あり/);

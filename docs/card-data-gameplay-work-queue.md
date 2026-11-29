@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-29 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **2,986 records**
-- Catalog prints matched to details: **2,982**
-- Missing embedded Japanese detail: **900 prints** (**76.82%** coverage)
+- Embedded Japanese details: **2,990 records**
+- Catalog prints matched to details: **2,986**
+- Missing embedded Japanese detail: **896 prints** (**76.92%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 900 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 896 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -48,6 +48,15 @@ These are review candidates, not confirmed unsupported cards. Some may already h
 - GameVika is an unofficial fan reference site. The four Japanese records were cross-checked field-by-field against PocketDecks v5 gameplay records; all passed the runtime comparator.
 - Added a narrow comparator rule for 「ランダムに1個トラッシュ」 versus “discard a random Energy”, with a dedicated regression test.
 - Current missing Japanese detail count: **900 prints** (**76.82%** print-level coverage).
+
+
+## Japanese detail batch completed — A1a cards 022–025 (2026-11-29)
+
+- Added **4 print-level Japanese records**: A1A-022 (カムカメ), A1A-023 (カジリガメ), A1A-024 (ウッウ), and A1A-025 (ピカチュウ).
+- Each record includes HP, type, evolution, weakness, retreat, attack name, damage, cost and its printed Japanese attack text. Each record retains its individual GameVika card-page URL.
+- GameVika is an unofficial fan reference site. All four records passed the runtime comparator against the matching PocketDecks v5 gameplay entries.
+- Expanded target-zone matching for Japanese/English type-qualified Bench phrases, such as 「自分のベンチの雷ポケモン」 and “your Benched [L] Pokémon”; added a focused regression test for Pikachu.
+- Current missing Japanese detail count: **896 prints** (**76.92%** print-level coverage).
 
 ## Prioritized implementation plan
 
