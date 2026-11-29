@@ -7217,6 +7217,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is damaged by an attack from your opponent's (?:Pokémon|Pokemon), do (\d+) damage to the Attacking (?:Pokémon|Pokemon)$/i)))return {passive:true,counterDamageOnAttack:Number(m[1]),requiresActive:true};
         if(/^If this (?:Pokémon|Pokemon) would be Knocked Out by damage from an attack, flip a coin\. If heads, this (?:Pokémon|Pokemon) is not Knocked Out, and its remaining HP becomes 10$/i.test(t))return {preventKnockoutIfHeadsSetHp:10};
         if(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is Knocked Out by damage from an attack from your opponent's (?:Pokémon|Pokemon), flip a coin\. If heads, the Attacking (?:Pokémon|Pokemon) is Knocked Out$/i.test(t))return {knockoutAttackerIfHeadsOnActiveKnockout:true};
+        if((m=t.match(/^When this (?:Pokémon|Pokemon) is Knocked Out by damage from an attack, do (\d+) damage to each of your opponent's (?:Pokémon|Pokemon)$/i)))return {damageEachOpponentPokemonOnKnockout:Number(m[1])};
         if((m=t.match(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is Knocked Out by damage from an attack from your opponent's (?:Pokémon|Pokemon), do (\d+) damage to the Attacking (?:Pokémon|Pokemon)$/i)))return {passive:true,counterDamageOnKnockout:Number(m[1]),requiresActive:true};
         if(/^This (?:Pokémon|Pokemon) can't be affected by any Special Conditions$/i.test(t))return {passive:true,preventSpecialConditions:true};
         if((m=t.match(/^Each of your (?:Pokémon|Pokemon) that has any \[([A-Za-z]+)\] Energy attached recovers from all Special Conditions and can't be affected by any Special Conditions$/i)))return {passive:true,conditionImmunityEnergyType:typeOf(m[1])};
@@ -11128,6 +11129,15 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
               if(heads){
                 target.hp=remainingHp;
                 this.log(`${getCardDisplayName(CARD_MAP[target.cardId])}はきぜつせず、残りHPが${remainingHp}になった！`);
+              }
+            }
+            const splashDamage=Number(effect?.damageEachOpponentPokemonOnKnockout||0);
+            if(target.hp<=0&&splashDamage>0){
+              const attackerBoard=boards[attackingSide];
+              for(const affected of [attackerBoard.active,...attackerBoard.bench]){
+                if(!affected||affected.hp<=0)continue;
+                affected.hp-=splashDamage;
+                this.log(`${getCardDisplayName(CARD_MAP[target.cardId])}の特性！相手の${getCardDisplayName(CARD_MAP[affected.cardId])}に${splashDamage}ダメージ！`);
               }
             }
           }
