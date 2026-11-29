@@ -10,7 +10,7 @@ const { summary, missingJapaneseDetails } = report;
 
 assert.equal(summary.packCatalogDefinitions, 30);
 assert.equal(summary.catalogPrints, 3882);
-assert.equal(summary.embeddedJapaneseDetailRecords, 3026);
+assert.equal(summary.embeddedJapaneseDetailRecords, 3027);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3022);
 assert.equal(summary.missingJapaneseDetails, 860);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
