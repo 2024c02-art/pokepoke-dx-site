@@ -6783,8 +6783,8 @@ const PACK_CATALOG_DATA = {
           const opponent=/\b(?:your\s+)?opponent['’]s\s+(?:(?:Active|Benched)\s+(?:\[[A-Za-z]+\]\s*)?)?(?:Pokémon|Pokemon)\b/i.test(targetText);
           return own&&opponent?'both':opponent?'opponent':own?'own':null;
         }
-        const own=/自分の(?:ベンチ(?:にいる|の)?|バトル場(?:にいる|の)?|バトル(?:にいる|の)?)(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);
-        const opponent=/相手の(?:ベンチ(?:にいる|の)?|バトル場(?:にいる|の)?|バトル(?:にいる|の)?)(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);
+        const own=/自分の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);
+        const opponent=/相手の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);
         return own&&opponent?'both':opponent?'opponent':own?'own':null;
       };
       const effectMeaningMarkers=[
