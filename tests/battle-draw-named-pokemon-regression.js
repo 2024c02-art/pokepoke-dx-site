@@ -63,5 +63,5 @@ battle.p.bench=[inst('rockruff')];
 assert.equal(drawForEach.call(battle,'player','Poochyena'),0,'no matching Pokémon means no cards are drawn');
 assert.equal(battle.p.hand.length,0);
 
-assert.match(html,/if\\(ge\\.drawCardsPerNamedPokemonInPlay>0&&ge\\.drawCardsPokemonName\\)this\\.drawForEachNamedPokemonInPlay\\(side,ge\\.drawCardsPokemonName\\);/);
+assert.ok(html.includes('if(ge.drawCardsPerNamedPokemonInPlay>0&&ge.drawCardsPokemonName)this.drawForEachNamedPokemonInPlay(side,ge.drawCardsPokemonName);'));
 console.log('All named-Pokémon attack draw regressions passed.');
