@@ -7157,6 +7157,14 @@ const PACK_CATALOG_DATA = {
         if(/^Switch out your opponent's Active (?:Pokémon|Pokemon) to the Bench\. \(Your opponent chooses the new Active (?:Pokémon|Pokemon)\.\)$/i.test(t))return {switchOpponentActiveToBench:true};
         const clauses=t.split(/(?<=\.)\s+(?=[A-Z])/);
         if(clauses.length>1){const combined={};for(const clause of clauses){const part=this.parseGenericEffect(clause);if(part)Object.assign(combined,part);}if(Object.keys(combined).length)return combined;}
+        // Additional official Pocket effects supported by the common attack resolver.
+        if((m=t.match(/^During your opponent's next turn, if this (?:Pokémon|Pokemon) is damaged by an attack, do (\\d+) damage to the Attacking (?:Pokémon|Pokemon)$/i)))return {counterDamageOnAttackNextTurn:Number(m[1])};
+        if((m=t.match(/^If your opponent's (?:Pokémon|Pokemon) is Knocked Out by damage from this attack, this (?:Pokémon|Pokemon) also does (\\d+) damage to itself$/i)))return {selfDamageIfOpponentActiveKnockedOutByDamage:Number(m[1])};
+        if(/^Halve your opponent's Active (?:Pokémon|Pokemon)'s remaining HP, rounded down$/i.test(t))return {halveOpponentActiveRemainingHp:true};
+        if(/^Flip a coin\\. If heads, your opponent's Active (?:Pokémon|Pokemon)'s remaining HP is now 10$/i.test(t))return {coinCount:1,setOpponentActiveRemainingHpTo10IfHeads:true};
+        if(/^Flip 2 coins\\. If both of them are heads, your opponent's Active (?:Pokémon|Pokemon) is Knocked Out$/i.test(t))return {coinCount:2,knockOutOpponentActiveIfAllHeads:true};
+        if(/^Flip a coin\\. If heads, during your opponent's next turn, prevent all damage done to this (?:Pokémon|Pokemon) by attacks$/i.test(t))return {coinCount:1,preventOnlyAttackDamageNextTurnIfHeads:true};
+        if((m=t.match(/^This attack does (\\d+) more damage for each Evolution (?:Pokémon|Pokemon) on your Bench$/i)))return {bonusPerBenchEvolutionPokemon:Number(m[1])};
         return null;
       },
       parseGenericAbility(text) {
@@ -10036,6 +10044,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
       attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {
         let damage=Math.max(0,Number(amount)||0);
         if(this.isAttackProtected(inst))return 0;
+        if(inst&&Number(inst.preventAttackDamageOnlyUntilTurn||0)>=this.turn)return 0;
         if(attackerIsEx&&CARD_MAP[inst?.cardId]?.ability?.genericEffect?.preventDamageFromOpponentEx)return 0;
         if(inst && Number(inst.attackDamageReductionUntilTurn||0)>=this.turn) damage-=Math.max(0,Number(inst.attackDamageReduction)||0);
         const effect=inst&&CARD_MAP[inst.cardId]?.ability?.genericEffect,active=!!inst&&(this.p?.active===inst||this.o?.active===inst),types=effect?.passiveDamageReductionTypes||[];
@@ -10120,6 +10129,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if(atk.genericEffect?.damagePerOpponentEnergyInPlay) dmg += Number(atk.genericEffect.damagePerOpponentEnergyInPlay||0)*[opp.active,...opp.bench].filter(Boolean).reduce((sum,p)=>sum+(p.energies?.length||0),0);
         if(atk.genericEffect?.minUniqueEnergyTypes&&new Set(attInst.energies).size>=Number(atk.genericEffect.minUniqueEnergyTypes))dmg+=Number(atk.genericEffect.bonusIfUniqueEnergyTypes||0);
         if(atk.genericEffect?.bonusPerBenchPokemon) { const type=this.energyEffectType(atk.genericEffect.benchPokemonType); const benchCount=s.bench.filter(b=>!type||CARD_MAP[b.cardId]?.type===type).length; dmg += Number(atk.genericEffect.bonusPerBenchPokemon||0)*benchCount; }
+        if(atk.genericEffect?.bonusPerBenchEvolutionPokemon){const evolutionCount=s.bench.filter(b=>{const stage=String(CARD_MAP[b.cardId]?.stage||'').toLowerCase();return !!stage&&stage!=='basic';}).length;dmg+=Number(atk.genericEffect.bonusPerBenchEvolutionPokemon||0)*evolutionCount;}
         if(atk.genericEffect?.bonusPerDamageCounter) dmg += Number(atk.genericEffect.bonusPerDamageCounter||0)*Math.floor(Math.max(0,attInst.maxHp-attInst.hp)/10);
         if(atk.genericEffect?.bonusIfOpponentEx && defC.isEx) dmg += Number(atk.genericEffect.bonusIfOpponentEx||0);
         if(atk.genericEffect?.bonusPerDiscardedPokemon) dmg += Number(atk.genericEffect.bonusPerDiscardedPokemon||0)*s.discard.filter(id=>CARD_MAP[id]?.category==='Pokemon').length;
@@ -10796,7 +10806,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }
         const coinEffect=atk.genericEffect||{};
         let coinHeads=0, coinRolls=0;
-        if(coinEffect.coinBonusDamage||coinEffect.coinDamagePerHeads||coinEffect.coinFailDamageZero||coinEffect.coinThenDiscardOpponentRandomEnergy||coinEffect.coinDiscardOpponentRandomEnergyPerHeads||coinEffect.coinUntilTails||coinEffect.selfDamageOnTails||coinEffect.coinAllHeadsBonus||coinEffect.coinPerPokemon||coinEffect.coinPerEnergy||coinEffect.coinPerEnergyType||coinEffect.opponentStatusesIfHeads||coinEffect.opponentStatusesIfAtLeastHeads||coinEffect.defendingCannotAttackNextTurnIfHeads||coinEffect.coinThenDiscardOpponentRandomHand||coinEffect.coinDiscardOpponentRandomHandPerHeads||coinEffect.coinShuffleOpponentRandomHandIfHeads||coinEffect.coinShuffleOpponentRandomHandPerHeads||coinEffect.selfCannotAttackNextTurnIfTails||coinEffect.opponentStatusesIfTails){
+        if(coinEffect.coinBonusDamage||coinEffect.coinDamagePerHeads||coinEffect.coinFailDamageZero||coinEffect.coinThenDiscardOpponentRandomEnergy||coinEffect.coinDiscardOpponentRandomEnergyPerHeads||coinEffect.coinUntilTails||coinEffect.selfDamageOnTails||coinEffect.coinAllHeadsBonus||coinEffect.coinPerPokemon||coinEffect.coinPerEnergy||coinEffect.coinPerEnergyType||coinEffect.opponentStatusesIfHeads||coinEffect.opponentStatusesIfAtLeastHeads||coinEffect.defendingCannotAttackNextTurnIfHeads||coinEffect.coinThenDiscardOpponentRandomHand||coinEffect.coinDiscardOpponentRandomHandPerHeads||coinEffect.coinShuffleOpponentRandomHandIfHeads||coinEffect.coinShuffleOpponentRandomHandPerHeads||coinEffect.selfCannotAttackNextTurnIfTails||coinEffect.opponentStatusesIfTails||coinEffect.setOpponentActiveRemainingHpTo10IfHeads||coinEffect.knockOutOpponentActiveIfAllHeads||coinEffect.preventOnlyAttackDamageNextTurnIfHeads){
           const coinCount=coinEffect.coinPerPokemon?Math.max(1,Math.min(4,(s.active?1:0)+s.bench.length)):coinEffect.coinPerEnergy?Math.max(1,Math.min(10,s.active.energies.length)):coinEffect.coinPerEnergyType?Math.min(10,s.active.energies.filter(e=>e===coinEffect.coinPerEnergyType).length):Math.max(1,Math.min(4,Number(coinEffect.coinCount)||1));
           if(coinEffect.coinUntilTails){
             let tails=false;
@@ -10955,6 +10965,24 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }else if(!(ge.opponentPokemonDamage>0)&&!(ge.randomOpponentPokemonDamage>0)){
           this.log(`${getCardDisplayName(attC)}の「${isGenomeHack ? 'ゲノムハック' : getCardDisplayAttackName(attC,atk,atkIdx)}」！${defendingCardName}に0ダメージ！`);
         }
+        if(!opponentActiveProtected&&opp.active===defendingInst&&defendingInst.hp>0&&ge.halveOpponentActiveRemainingHp){
+          const previousHp=defendingInst.hp,remainingHp=Math.floor(previousHp/2),damage=previousHp-remainingHp;
+          defendingInst.hp=remainingHp;
+          if(damage>0){this.showDmg(side==='player'?'opp-active':'player-active',damage,false);this.log('ワザの効果！相手のバトルポケモンの残りHPを半分（切り捨て）にした！');}
+        }
+        if(!opponentActiveProtected&&opp.active===defendingInst&&defendingInst.hp>0&&ge.setOpponentActiveRemainingHpTo10IfHeads&&coinHeads>0){
+          const previousHp=defendingInst.hp;defendingInst.hp=10;
+          if(previousHp>10)this.showDmg(side==='player'?'opp-active':'player-active',previousHp-10,false);
+          this.log('ワザの効果！相手のバトルポケモンの残りHPを10にした！');
+        }
+        if(!opponentActiveProtected&&opp.active===defendingInst&&defendingInst.hp>0&&ge.knockOutOpponentActiveIfAllHeads&&coinRolls===2&&coinHeads===2){
+          defendingInst.hp=0;this.log('ワザの効果！コインが2回ともオモテ！相手のバトルポケモンをきぜつさせた！');
+        }
+        if(attackerIsStillActive()&&ge.selfDamageIfOpponentActiveKnockedOutByDamage>0&&opp.active===defendingInst&&defendingInst.hp<=0&&damageToApply>0){
+          const recoil=Number(ge.selfDamageIfOpponentActiveKnockedOutByDamage);attackingInst.hp-=recoil;
+          this.showDmg(side==='player'?'player-active':'opp-active',recoil,false);
+          this.log(`${getCardDisplayName(attC)}のワザ効果！相手をきぜつさせたため、自分に${recoil}ダメージ！`);
+        }
         if(attackerIsStillActive()&&ge.selfHealEqualDamageDone&&damageToApply>0){attackingInst.hp=Math.min(attackingInst.maxHp,attackingInst.hp+damageToApply);this.log(`${getCardDisplayName(attC)}は与えたダメージと同じ${damageToApply}ダメージ分、HPを回復！`);}
         if(ge.opponentPokemonDamage>0&&choice?.targetZone){
           const target=choice.targetZone==='active'?opp.active:opp.bench[choice.targetIndex];
@@ -10980,6 +11008,15 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if(attackerIsStillActive()&&ge.preventAttackDamageNextTurnIfHeads&&coinHeads>0){
           attackingInst.preventAttackDamageUntilTurn=this.turn+1;
           this.log('次の相手の番、このポケモンはワザのダメージと効果を受けない！');
+        }
+        if(attackerIsStillActive()&&ge.preventOnlyAttackDamageNextTurnIfHeads&&coinHeads>0){
+          attackingInst.preventAttackDamageOnlyUntilTurn=this.turn+1;
+          this.log('次の相手の番、このポケモンはワザのダメージを受けない！');
+        }
+        if(attackerIsStillActive()&&ge.counterDamageOnAttackNextTurn>0){
+          attackingInst.counterDamageOnAttackNextTurn=Number(ge.counterDamageOnAttackNextTurn);
+          attackingInst.counterDamageOnAttackNextTurnUntilTurn=this.turn+1;
+          this.log('次の相手の番、このポケモンがワザのダメージを受けたら、攻撃したポケモンに'+Number(ge.counterDamageOnAttackNextTurn)+'ダメージ！');
         }
         if(ge.nextTurnAttackDamageBonus>0&&ge.nextTurnAttackName&&(s.active===attackingInst||s.bench.includes(attackingInst))){
           attackingInst.attackNameDamageBonus=Number(ge.nextTurnAttackDamageBonus);
@@ -11109,11 +11146,13 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }
 
         const defendingAbility=CARD_MAP[defendingInst?.cardId]?.ability?.genericEffect;
-        if(damageToApply>0&&!opponentActiveProtected&&defendingInst&&opp.active===defendingInst&&defendingAbility?.counterDamageOnAttack>0){
-          const counter=Number(defendingAbility.counterDamageOnAttack);
-          attackingInst.hp-=counter;
-          this.showDmg(side==='player'?'player-active':'opp-active',counter,false);
-          this.log(getCardDisplayName(CARD_MAP[defendingInst.cardId])+'の特性！攻撃した'+getCardDisplayName(attC)+'に'+counter+'ダメージ！');
+        const abilityCounterDamage=Number(defendingAbility?.counterDamageOnAttack||0);
+        const timedCounterDamage=Number(defendingInst?.counterDamageOnAttackNextTurnUntilTurn||0)>=this.turn?Number(defendingInst?.counterDamageOnAttackNextTurn||0):0;
+        const totalCounterDamage=abilityCounterDamage+timedCounterDamage;
+        if(damageToApply>0&&!opponentActiveProtected&&defendingInst&&opp.active===defendingInst&&totalCounterDamage>0){
+          attackingInst.hp-=totalCounterDamage;
+          this.showDmg(side==='player'?'player-active':'opp-active',totalCounterDamage,false);
+          this.log(getCardDisplayName(CARD_MAP[defendingInst.cardId])+(timedCounterDamage?'のワザ効果':'の特性')+'！攻撃した'+getCardDisplayName(attC)+'に'+totalCounterDamage+'ダメージ！');
         }
         if(damageToApply>0&&!opponentActiveProtected&&defendingInst&&opp.active===defendingInst&&defendingAbility?.poisonAttackerOnDamage&&attackingInst.hp>0){
           this.applySpecialCondition(attackingInst,'Poisoned');
