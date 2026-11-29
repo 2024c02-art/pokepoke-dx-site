@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-29 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,006 records**
-- Catalog prints matched to details: **3,002**
-- Missing embedded Japanese detail: **880 prints** (**77.33%** coverage)
+- Embedded Japanese details: **3,010 records**
+- Catalog prints matched to details: **3,006**
+- Missing embedded Japanese detail: **876 prints** (**77.43%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 880 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 876 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -93,6 +93,15 @@ These are review candidates, not confirmed unsupported cards. Some may already h
 - Each record retains its individual GameVika Japanese card-page URL. The reference is fan-maintained and is not an official Pokémon publication.
 - Added assertions for all four records and both healing effects.
 - Current embedded Japanese detail gap: **880 prints** (**77.33%** print-level coverage).
+
+
+## Japanese detail batch completed — A1a cards 041–044 (2026-11-29)
+
+- Added **4 print-level Japanese records**: A1A-041 (マンキー), A1A-042 (オコリザル), A1A-043 (イシツブテ), and A1A-044 (ゴローン).
+- Added HP, type, stage, weakness, retreat, attack names, Energy costs, and effects. マンキー's coin-fail condition is recorded verbatim as 「コインを1回投げウラなら、このワザは失敗。」.
+- Each record retains its individual GameVika Japanese card-page URL. GameVika is a fan-maintained reference and is not an official Pokémon publication.
+- Expanded the coverage regression test to verify all four entries and the coin condition.
+- Current embedded Japanese detail gap: **876 prints** (**77.43%** print-level coverage).
 
 ## Prioritized implementation plan
 
