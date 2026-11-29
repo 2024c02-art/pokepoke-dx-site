@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-29 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **2,990 records**
-- Catalog prints matched to details: **2,986**
-- Missing embedded Japanese detail: **896 prints** (**76.92%** coverage)
+- Embedded Japanese details: **2,994 records**
+- Catalog prints matched to details: **2,990**
+- Missing embedded Japanese detail: **892 prints** (**77.02%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 896 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 892 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -57,6 +57,15 @@ These are review candidates, not confirmed unsupported cards. Some may already h
 - GameVika is an unofficial fan reference site. All four records passed the runtime comparator against the matching PocketDecks v5 gameplay entries.
 - Expanded target-zone matching for Japanese/English type-qualified Bench phrases, such as 「自分のベンチの雷ポケモン」 and “your Benched [L] Pokémon”; added a focused regression test for Pikachu.
 - Current missing Japanese detail count: **896 prints** (**76.92%** print-level coverage).
+
+
+## Japanese detail batch completed — A1a cards 017, 019, 021, 026 (2026-11-29)
+
+- Added **4 print-level Japanese records**: A1A-017 (コイキング), A1A-019 (シャワーズ), A1A-021 (ネオラント), and A1A-026 (ライチュウ).
+- Added HP, type, evolution stage, weakness, retreat cost, attack name, damage, printed Energy cost, and full Japanese attack text. シャワーズ also includes its 「おしながす」 Ability and the Water-Pokémon/Water-Energy transfer condition.
+- Each record links to its individual GameVika Japanese card page. HP, type, weakness, retreat, and Energy symbols were checked against the corresponding card records; Japanese attack and Ability wording was cross-checked against matching Japanese card pages on pokemontcgpocket.app. These are fan-maintained reference sources, not official Pokémon publications.
+- Expanded the Japanese-detail regression test to verify all four records and their key effects. Updated the embedded-detail count, matched-print count, and missing-print count.
+- Current embedded Japanese detail gap: **892 prints** (**77.02%** print-level coverage).
 
 ## Prioritized implementation plan
 
