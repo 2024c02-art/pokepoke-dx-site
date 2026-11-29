@@ -44,7 +44,7 @@ const assign=method('assignZoneEnergy');
 assert.match(assign,/isEnergyZoneAttachmentBlocked\('player',t\)/,
   'manual Energy Zone attachment should reject a blocked Active Pokémon');
 
-const cpu=method('runOpponentTurn','\n      runOpponentTurn(');
+const cpu=method('runCpuTurn','\n      runCpuTurn()');
 assert.match(cpu,/isEnergyZoneAttachmentBlocked\('opp',energyTarget\)/,
   'CPU Energy Zone attachment should also respect the restriction');
 
