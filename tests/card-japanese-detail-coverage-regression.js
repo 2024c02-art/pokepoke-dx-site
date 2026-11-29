@@ -29,7 +29,7 @@ assert.ok(summary.embeddedDetailCoveragePercent >= 76.6,
 
 
 const detailStart = html.indexOf('const JAPANESE_CARD_DETAILS = ');
-const detailEnd = html.indexOf(';\\n    const japaneseCardDetail', detailStart);
+const detailEnd = html.indexOf(';' + String.fromCharCode(10) + '    const japaneseCardDetail', detailStart);
 assert.ok(detailStart >= 0 && detailEnd > detailStart, 'embedded Japanese detail JSON must exist');
 const japaneseDetails = JSON.parse(html.slice(html.indexOf('{', detailStart), detailEnd));
 const firstA1aBatch = [
