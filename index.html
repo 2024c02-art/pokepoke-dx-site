@@ -7260,6 +7260,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^Attacks used by your \[([A-Za-z]+)\] (?:Pokémon|Pokemon) and \[([A-Za-z]+)\] (?:Pokémon|Pokemon) do \+(\d+) damage to your opponent's Active (?:Pokémon|Pokemon)$/i)))return {passive:true,passiveAttackDamageBonusTypes:[typeOf(m[1]),typeOf(m[2])].filter(Boolean),passiveAttackDamageBonus:Number(m[3])};
         if(/^As long as this (?:Pokémon|Pokemon) is on your Bench, prevent all damage done to this (?:Pokémon|Pokemon) by attacks$/i.test(t))return {passive:true,preventDamageWhileBenched:true};
         if((m=t.match(/^Attacks used by your \[([A-Za-z]+)\] (?:Pokémon|Pokemon) do \+(\d+) damage to your opponent's Active (?:Pokémon|Pokemon)$/i)))return {passive:true,passiveAttackDamageBonusType:typeOf(m[1]),passiveAttackDamageBonus:Number(m[2])};
+        if((m=t.match(/^As long as this (?:Pokémon|Pokemon) is on your Bench, attacks used by your (?:Pokémon|Pokemon) that evolve from ([A-Za-z][A-Za-z0-9'♀♂ .-]*) do \+(\d+) damage to your opponent's Active (?:Pokémon|Pokemon)$/i)))return {passive:true,passiveAttackDamageBonusIfAttackerEvolvesFrom:m[1].trim(),passiveAttackDamageBonus:Number(m[2]),requiresBench:true};
         if((m=t.match(/^If you have Arceus(?: or Arceus)?(?: ex)? in play, attacks used by this (?:Pokémon|Pokemon) do \+(\d+) damage to your opponent's Active (?:Pokémon|Pokemon)$/i)))return {passive:true,passiveAttackDamageBonusIfNamedPokemonInPlay:'Arceus',passiveAttackDamageBonus:Number(m[1])};
         if(/^If you have Arceus(?: or Arceus)?(?: ex)? in play, this (?:Pokémon|Pokemon) has no Retreat Cost$/i.test(t))return {passive:true,retreatCostZeroIfNamedPokemonInPlay:'Arceus'};
         if((m=t.match(/^If you have ([A-Za-z][A-Za-z0-9'♀♂ .-]*) in play, this (?:Pokémon|Pokemon) has no Retreat Cost$/i)))return {passive:true,retreatCostZeroIfNamedPokemonInPlay:m[1].trim()};
@@ -10109,6 +10110,14 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           const inHand=(s.hand||[]).filter(hasPuppyPile).length;
           dmg+=Number(atk.genericEffect.bonusPerPuppyPilePokemon)*(inPlay+inHand);
         }
+        const evolvedPokemonBenchBonus=s.bench.reduce((sum,p)=>{
+          const effect=CARD_MAP[p.cardId]?.ability?.genericEffect;
+          if(!effect?.passiveAttackDamageBonusIfAttackerEvolvesFrom)return sum;
+          const evolvesFrom=String(attC.evolvesFrom||'').trim().toLowerCase();
+          return evolvesFrom===String(effect.passiveAttackDamageBonusIfAttackerEvolvesFrom).trim().toLowerCase()
+            ?sum+Number(effect.passiveAttackDamageBonus||0):sum;
+        },0);
+        dmg+=evolvedPokemonBenchBonus;
         const attackerAbility=attC.ability?.genericEffect;
         if(attackerAbility?.passiveAttackDamageBonusIfNamedPokemonInPlay&&this.hasPokemonNamed(side,attackerAbility.passiveAttackDamageBonusIfNamedPokemonInPlay)){
           dmg+=Number(attackerAbility.passiveAttackDamageBonus||0);
