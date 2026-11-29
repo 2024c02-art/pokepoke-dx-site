@@ -15,7 +15,7 @@ const workflowPath = path.join(root, '.github/workflows/apply-japanese-detail-ba
 
 const html = fs.readFileSync(htmlPath, 'utf8');
 const detailStart = html.indexOf('const JAPANESE_CARD_DETAILS = ');
-const detailEnd = html.indexOf(';\\n    const japaneseCardDetail', detailStart);
+const detailEnd = html.indexOf(';\n    const japaneseCardDetail', detailStart);
 assert.ok(detailStart >= 0 && detailEnd > detailStart, 'Japanese detail block must exist');
 const jsonStart = html.indexOf('{', detailStart);
 const originalJson = html.slice(jsonStart, detailEnd);
@@ -79,8 +79,8 @@ assert.ok(closeAt > 0, 'Japanese detail object must have a closing brace');
 const prefix = originalJson.slice(0, closeAt).trimEnd();
 const entries = Object.entries(records).map(([id, record]) =>
   JSON.stringify(id) + ': ' + JSON.stringify(record)
-).join(',\\n      ');
-const updatedJson = prefix + ',\\n      ' + entries + '\\n    }';
+).join(',\n      ');
+const updatedJson = prefix + ',\n      ' + entries + '\n    }';
 const parsedUpdatedDetails = JSON.parse(updatedJson);
 assert.equal(Object.keys(parsedUpdatedDetails).filter(id => id === 'A1A-061' || id === 'A1A-062').length, 2);
 const updatedHtml = html.slice(0, jsonStart) + updatedJson + html.slice(detailEnd);
@@ -112,7 +112,7 @@ const assert = require('node:assert/strict');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const start = html.indexOf('const JAPANESE_CARD_DETAILS = ');
-const end = html.indexOf(';\\n    const japaneseCardDetail', start);
+const end = html.indexOf(';\n    const japaneseCardDetail', start);
 assert.ok(start >= 0 && end > start, 'Japanese detail block must exist');
 const details = JSON.parse(html.slice(html.indexOf('{', start), end));
 
@@ -170,7 +170,7 @@ const batch = `
 `;
 let queue = fs.readFileSync(queuePath, 'utf8');
 assert.ok(!queue.includes('## Japanese detail batch completed — A1a cards 061–062'), 'batch must not already be documented');
-queue += batch.trimEnd() + '\\n';
+queue += batch.trimEnd() + '\n';
 fs.writeFileSync(queuePath, queue);
 
 for (const name of fs.readdirSync(path.join(root, 'tests')).filter(name => name.endsWith('.js')).sort()) {
