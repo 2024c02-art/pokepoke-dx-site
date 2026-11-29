@@ -34,7 +34,7 @@ function makeBattle(){
   return {
     p:{active:inst('p1'),bench:[inst('p2'),inst('mightyena')],hand:[],deck:['a','b','c','d']},
     o:{active:inst('rockruff'),bench:[inst('p1')],hand:[],deck:['e','f']},
-    countNamedPokemonInPlay:count.bind(null),
+    countNamedPokemonInPlay:count,
     drawCards(side,amount){
       const board=side==='player'?this.p:this.o;
       const n=Math.min(Math.max(0,amount),board.deck.length,10-board.hand.length);
