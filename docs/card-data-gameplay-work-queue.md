@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-29 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,002 records**
-- Catalog prints matched to details: **2,998**
-- Missing embedded Japanese detail: **884 prints** (**77.23%** coverage)
+- Embedded Japanese details: **3,006 records**
+- Catalog prints matched to details: **3,002**
+- Missing embedded Japanese detail: **880 prints** (**77.33%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 884 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 880 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -84,6 +84,15 @@ These are review candidates, not confirmed unsupported cards. Some may already h
 - Each record retains its individual GameVika Japanese card-page URL. Printed card fields and attack wording were checked against the matching card records; GameVika is an unofficial fan reference.
 - Expanded the coverage regression test for these four records and their effect text.
 - Current embedded Japanese detail gap: **884 prints** (**77.23%** print-level coverage).
+
+
+## Japanese detail batch completed — A1a cards 037–040 (2026-11-29)
+
+- Added **4 print-level Japanese records**: A1A-037 (フラエッテ), A1A-038 (フラージェス), A1A-039 (ペロッパフ), and A1A-040 (ペロリーム).
+- Added HP, type, stage, weakness, retreat, attack names, Energy costs, and Japanese effect text. The records include フラエッテ's 10-HP self-heal and フラージェス's 20-HP heal to all of your Pokémon.
+- Each record retains its individual GameVika Japanese card-page URL. The reference is fan-maintained and is not an official Pokémon publication.
+- Added assertions for all four records and both healing effects.
+- Current embedded Japanese detail gap: **880 prints** (**77.33%** print-level coverage).
 
 ## Prioritized implementation plan
 
