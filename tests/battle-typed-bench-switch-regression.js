@@ -35,6 +35,11 @@ assert.deepEqual(greninjaAbility, {
   activePokemonType: 'Water'
 }, 'Greninja ex must restrict the outgoing Active Pokémon to Water but allow any Bench type');
 
+const optionalSwitchEffect = parse.call(parserContext,
+  'You may switch this Pokémon with 1 of your Benched Pokémon.');
+assert.equal(optionalSwitchEffect?.switchSelf, true,
+  'optional attack switch wording must use the existing post-attack switch resolver');
+
 const unrestrictedEffect = parse.call(parserContext,
   'Switch this Pokémon with 1 of your Benched Pokémon.');
 assert.equal(unrestrictedEffect?.switchSelf, true);
@@ -56,7 +61,7 @@ const CARD_MAP = {
   lightning: { name: 'Lightning Pokémon', type: 'Lightning' },
   fire: { name: 'Fire Pokémon', type: 'Fire' }
 };
-function switchTo(cardId) {
+function switchTo(cardId, effect = typedEffect) {
   const active = { cardId: 'active', hp: 100, energies: [], statusEffects: ['Poisoned'] };
   const target = { cardId, hp: 100, energies: [], statusEffects: [] };
   const s = { active, bench: [target] };
@@ -71,7 +76,7 @@ function switchTo(cardId) {
   const execute = new Function('atk', 's', 'attackingInst', 'choice', 'CARD_MAP', 'getCardDisplayName',
     'return function(){' + branch + '};'
   )(
-    { genericEffect: typedEffect }, s, active, { bench: 0 }, CARD_MAP, card => card?.name || 'Pokémon'
+    { genericEffect: effect }, s, active, { bench: 0 }, CARD_MAP, card => card?.name || 'Pokémon'
   );
   execute.call(context);
   return { s, logs };
@@ -87,6 +92,11 @@ assert.equal(result.s.active.cardId, 'active',
   'a wrong-type target must not be allowed to become Active');
 assert.equal(result.s.bench[0].cardId, 'fire');
 assert.deepEqual(result.logs, []);
+
+result = switchTo('fire', optionalSwitchEffect);
+assert.equal(result.s.active.cardId, 'fire',
+  'an optional post-attack switch may move any Benched Pokémon to the Active Spot');
+assert.equal(result.s.bench[0].cardId, 'active');
 
 // Greninja ex Shifting Stream: require a Water Active, but allow any Benched Pokémon.
 const CARD_MAP_FOR_ABILITY = {

@@ -7059,6 +7059,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^Draw (\d+) cards?$/i))) return {drawCards:Number(m[1])};
         if((m=t.match(/^Switch this (?:Pokémon|Pokemon) with 1 of your Benched \[([A-Za-z]+)\] (?:Pokémon|Pokemon)$/i)))return {switchSelf:true,switchSelfBenchPokemonType:energyTypeFromText(m[1])};
         if(/^Switch this (?:Pokémon|Pokemon) with 1 of your Benched (?:Pokémon|Pokemon)$/i.test(t)) return {switchSelf:true};
+        if(/^You may switch this (?:Pokémon|Pokemon) with 1 of your Benched (?:Pokémon|Pokemon)$/i.test(t)) return {switchSelf:true};
         if((m=t.match(/^If your opponent's Active (?:Pokémon|Pokemon) is a (?:Pokémon|Pokemon) ex, this attack does (\d+) more damage$/i))) return {bonusIfOpponentEx:Number(m[1])};
         if((m=t.match(/^This attack does (\d+) more damage for each of your Benched (?:Pokémon|Pokemon)$/i))) return {bonusPerBenchPokemon:Number(m[1])};
         if((m=t.match(/^This attack does (\d+) damage for each of your Benched (?:Pokémon|Pokemon)$/i))) return {damagePerBenchPokemon:Number(m[1])};
