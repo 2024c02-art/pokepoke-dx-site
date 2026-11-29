@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const { audit } = require('./audit-japanese-card-detail-coverage');
 
 const root = process.cwd();
@@ -123,12 +124,15 @@ const section = `
 
 `;
 assert.ok(!queue.includes('## Japanese detail batch completed — A1a-032'), 'batch must not already be documented');
-queue += section;
+queue += section.trimEnd() + '\n';
 fs.writeFileSync(queuePath, queue);
 
-for (const file of [coverageTestPath, focusedTestPath]) {
+const testDirectory = path.join(root, 'tests');
+const testFiles = fs.readdirSync(testDirectory).filter(name => name.endsWith('.js')).sort();
+for (const name of testFiles) {
+  const file = path.join(testDirectory, name);
   console.log('Running ' + path.relative(root, file));
-  require(file);
+  execFileSync(process.execPath, [file], { cwd: root, stdio: 'inherit' });
 }
 const afterHtml = fs.readFileSync(htmlPath, 'utf8');
 const finalSummary = audit(afterHtml).summary;
