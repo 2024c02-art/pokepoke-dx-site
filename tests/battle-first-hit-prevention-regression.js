@@ -71,5 +71,5 @@ assert.match(html,/const damageToApply=this\.preventFirstAttackDamage\(opp\.acti
 assert.match(html,/if\(damageToApply>0\)\{\s*opp\.active\.hp -= damageToApply;/);
 assert.match(html,/ge\.selfHealEqualDamageDone&&damageToApply>0/);
 assert.match(html,/const totalCounterDamage=abilityCounterDamage\+timedCounterDamage/,
-  'passive Ability retaliation and temporary next-turn retaliation should share one resolver'););
+  'passive Ability retaliation and temporary next-turn retaliation should share one resolver');
 console.log('All first-hit attack-damage prevention Ability regressions passed.');
