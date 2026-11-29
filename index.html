@@ -7033,7 +7033,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^Discard (?:a|1|(\d+)) random Energy from this (?:Pokémon|Pokemon)$/i))) return {discardRandomEnergyCount:Number(m[1]||1)};
         if((m=t.match(/^Discard (?:a|an) \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i))) return {discardEnergy:1,energyType:this.energyEffectType(m[1])};
         if((m=t.match(/^Discard (\d+) \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i))) return {discardEnergy:Number(m[1]),energyType:this.energyEffectType(m[2])};
-        if((m=t.match(/^Discard the top (\\d+) cards? of your deck$/i))) return {discardTopDeck:Number(m[1])};
+        if((m=t.match(/^Discard the top (\d+) cards? of your deck$/i))) return {discardTopDeck:Number(m[1])};
         if(/^Discard the top card of your deck$/i.test(t)) return {discardTopDeck:1};
         if(/^Discard the top card of your opponent's deck$/i.test(t)) return {discardTopOpponentDeck:1};
         if(/^Draw a card$/i.test(t) || /^Draw 1 card$/i.test(t)) return {drawCards:1};
