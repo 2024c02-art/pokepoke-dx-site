@@ -31,9 +31,17 @@ parsed = parse.call(parserContext, 'Discard the top 1 card of your deck.');
 assert.equal(parsed?.discardTopDeck, 1,
   'the numeric singular wording must also be supported');
 
-// Extract and execute the actual deck-discard branch from attack(), so the test
-// verifies the shipped runtime behavior rather than a separately reimplemented helper.
+let opponentParsed = parse.call(parserContext, "Discard the top 3 cards of your opponent's deck.");
+assert.equal(opponentParsed?.discardTopOpponentDeck, 3,
+  'the parser must preserve the number of cards discarded from the opponent deck');
+
+opponentParsed = parse.call(parserContext, "Discard the top card of your opponent's deck.");
+assert.equal(opponentParsed?.discardTopOpponentDeck, 1,
+  'the original one-card opponent-deck wording must remain supported');
+
+// Extract and execute the actual runtime branches from attack().
 const attack = method('attack', '\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
+
 const branchStart = attack.indexOf('if(ge.discardTopDeck&&s.deck.length){');
 assert.ok(branchStart >= 0, 'attack execution must process discardTopDeck');
 const branchEnd = attack.indexOf('\n        if(ge.discardTopOpponentDeck', branchStart);
@@ -58,5 +66,32 @@ new Function('ge', 's', 'return function(){' + branch + '};')({ discardTopDeck: 
 assert.deepEqual(shortState.discard, ['last']);
 assert.deepEqual(shortState.deck, []);
 assert.deepEqual(shortContext.logs, ['山札の一番上のカードをトラッシュ！']);
+
+const opponentBranchStart = attack.indexOf('if(ge.discardTopOpponentDeck&&opp.deck.length){');
+assert.ok(opponentBranchStart >= 0, 'attack execution must process discardTopOpponentDeck');
+const opponentBranchEnd = attack.indexOf('\n        if(ge.drawCards)', opponentBranchStart);
+assert.ok(opponentBranchEnd > opponentBranchStart, 'could not isolate opponent deck discard runtime branch');
+const opponentBranch = attack.slice(opponentBranchStart, opponentBranchEnd);
+
+const opponentState = {
+  deck: ['opponent-1', 'opponent-2', 'opponent-3', 'opponent-4'],
+  discard: []
+};
+const opponentContext = { logs: [], log(message) { this.logs.push(message); } };
+new Function('ge', 'opp', 'return function(){' + opponentBranch + '};')(
+  { discardTopOpponentDeck: 3 }, opponentState
+).call(opponentContext);
+assert.deepEqual(opponentState.discard, ['opponent-1', 'opponent-2', 'opponent-3']);
+assert.deepEqual(opponentState.deck, ['opponent-4']);
+assert.deepEqual(opponentContext.logs, ['相手の山札の上から3枚をトラッシュ！']);
+
+const shortOpponentState = { deck: ['last-opponent'], discard: [] };
+const shortOpponentContext = { logs: [], log(message) { this.logs.push(message); } };
+new Function('ge', 'opp', 'return function(){' + opponentBranch + '};')(
+  { discardTopOpponentDeck: 3 }, shortOpponentState
+).call(shortOpponentContext);
+assert.deepEqual(shortOpponentState.discard, ['last-opponent']);
+assert.deepEqual(shortOpponentState.deck, []);
+assert.deepEqual(shortOpponentContext.logs, ['相手の山札の一番上のカードをトラッシュ！']);
 
 console.log('All multi-card deck discard regressions passed.');
