@@ -7042,6 +7042,7 @@ const PACK_CATALOG_DATA = {
         if(/^Flip a coin until you get tails\. For each heads, discard a random Energy from your opponent's Active (?:Pokémon|Pokemon)$/i.test(t)) return {coinUntilTails:true,coinDiscardOpponentRandomEnergyPerHeads:true};
         if((m=t.match(/^Flip a coin\. If heads, this attack does (\d+) more damage\. If tails, this (?:Pokémon|Pokemon) also does (\d+) damage to itself$/i))) return {coinCount:1,coinBonusDamage:Number(m[1]),selfDamageOnTails:Number(m[2])};
         if(/^Flip a coin\. If tails, this attack does nothing$/i.test(t)) return {coinCount:1,coinFailDamageZero:true};
+        if(/^Flip 2 coins\. If both of them are tails, this attack does nothing$/i.test(t)) return {coinCount:2,coinFailDamageZero:true};
         if(/^Flip a coin\. If heads, discard a random Energy from your opponent's Active (?:Pokémon|Pokemon)$/i.test(t)) return {coinCount:1,coinThenDiscardOpponentRandomEnergy:true};
         if(/^Discard a random Energy from your opponent's Active (?:Pokémon|Pokemon)$/i.test(t)) return {discardOpponentRandomEnergy:1};
         if((m=t.match(/^Discard all \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i))) return {discardAllEnergyType:this.energyEffectType(m[1])};

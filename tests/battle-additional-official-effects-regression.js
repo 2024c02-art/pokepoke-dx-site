@@ -32,6 +32,10 @@ assert.deepEqual(tenHp,{coinCount:1,setOpponentActiveRemainingHpTo10IfHeads:true
 const coinKnockout=parse.call(parserContext,"Flip 2 coins. If both of them are heads, your opponent's Active Pokémon is Knocked Out.");
 assert.deepEqual(coinKnockout,{coinCount:2,knockOutOpponentActiveIfAllHeads:true});
 
+const twoCoinFailure=parse.call(parserContext,"Flip 2 coins. If both of them are tails, this attack does nothing.");
+assert.deepEqual(twoCoinFailure,{coinCount:2,coinFailDamageZero:true},
+  'Druddigon Giga Claw must use two coins and deal no attack damage only when both are tails');
+
 const attackShield=parse.call(parserContext,"Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks.");
 assert.deepEqual(attackShield,{coinCount:1,preventOnlyAttackDamageNextTurnIfHeads:true});
 
@@ -112,5 +116,9 @@ assert.match(attackMethod,/knockOutOpponentActiveIfAllHeads/,'the attack resolve
 assert.match(attackMethod,/selfDamageIfOpponentActiveKnockedOutByDamage/,'the attack resolver must apply conditional recoil');
 assert.match(attackMethod,/preventOnlyAttackDamageNextTurnIfHeads/,'the attack resolver must record next-turn attack-damage protection');
 assert.match(attackMethod,/counterDamageOnAttackNextTurn/,'the attack resolver must record and resolve next-turn retaliation');
+
+const attackRuntime=method('attack','\\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
+assert.match(attackRuntime,/if\\(coinEffect\\.coinFailDamageZero&&coinHeads===0\\) rolledDamage=0/,
+  'multi-coin all-tails failures must zero the attack damage');
 
 console.log('All additional official attack effect regressions passed.');
