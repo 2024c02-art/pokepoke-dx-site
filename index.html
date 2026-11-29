@@ -6754,12 +6754,12 @@ const PACK_CATALOG_DATA = {
       const conflicts=[], missing=[], coverage=[];
       const compare=(label,a,b)=>{if(a!==undefined&&a!==null&&a!==''&&b!==undefined&&b!==null&&b!==''&&String(a)!==String(b))conflicts.push(label);};
       const normalText=value=>String(value??'').normalize('NFKC').replace(/[\s\u3000]+/g,' ').trim();
-      const effectNumbers=value=>normalText(value).replace(/\b(?:a|an)\s+(?=\[[A-Za-z]+\]\s*Energy\b)/gi,'1 ').replace(/\b(one|once)\b/gi,'1').replace(/\b(two|twice)\b/gi,'2').replace(/\b(three)\b/gi,'3').replace(/\b(four)\b/gi,'4').match(/\d+/g)||[];
+      const effectNumbers=value=>normalText(value).replace(/\b(one|once)\b/gi,'1').replace(/\b(two|twice)\b/gi,'2').replace(/\b(three)\b/gi,'3').replace(/\b(four)\b/gi,'4').match(/\d+/g)||[];
       const compareEffectNumbers=(label,japanese,english)=>{
         const jpText=normalText(japanese), enText=normalText(english);
         if(!jpText||!enText) return;
         const jpNumbers=effectNumbers(jpText), enNumbers=effectNumbers(enText);
-        if(/コインを1回(?:投げ|なげ)/.test(jpText)&&/\bflip a coin\b/i.test(enText)){const coinIndex=jpNumbers.indexOf('1');if(coinIndex>=0)jpNumbers.splice(coinIndex,1);} if(jpNumbers.join(',')!==enNumbers.join(',')) conflicts.push(label+'効果量');
+        if(/エネルギーを1個/.test(jpText)&&/\b(?:a|an)\s+\[[A-Za-z]+\]\s*Energy\b/i.test(enText))enNumbers.unshift('1'); if(/コインを1回(?:投げ|なげ)/.test(jpText)&&/\bflip a coin\b/i.test(enText)){const coinIndex=jpNumbers.indexOf('1');if(coinIndex>=0)jpNumbers.splice(coinIndex,1);} if(jpNumbers.join(',')!==enNumbers.join(',')) conflicts.push(label+'効果量');
       };
       const effectTargetZone=(value,language)=>{
         const text=normalText(value);

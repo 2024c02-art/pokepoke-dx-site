@@ -147,6 +147,31 @@ assert.equal(card.dataVerified,false,'heads and tails are different coin outcome
 assert.ok(card.dataVerificationIssues.includes('ワザ1発動条件:ウラ'));
 assert.ok(card.dataVerificationIssues.includes('ワザ1発動条件:オモテ'));
 
+
+ // Display modifiers such as 80+ are not a mismatch when the numeric base damage matches.
+ card=make();
+ apply(card,baseEn,jp({attacks:[{name:'ドラゴンクロー',damage:'80+',effect:''}]}),[attack('Dragon Claw',80,'')],null,'');
+ assert.equal(card.dataVerified,true,'numeric damage with a printed plus modifier must remain verifiable');
+
+ // A single-coin flip written as "1回" in Japanese is equivalent to "Flip a coin" in English.
+ card=make();
+ apply(card,baseEn,jp({attacks:[{name:'ドラゴンクロー',damage:'10+',effect:'コインを1回投げオモテなら、30ダメージ追加。'}]}),
+   [attack('Dragon Claw',10,'Flip a coin. If heads, this attack does 30 more damage.')],null,'');
+ assert.equal(card.dataVerified,true,'single-coin attack wording should compare without a false numeric mismatch');
+
+ // An explicitly printed "1 Energy" matches an English "a [G] Energy", but only when the Japanese text states 1.
+ card=make();
+ apply(card,baseEn,jp({attacks:[{name:'ドラゴンクロー',damage:null,effect:'自分のエネルギーゾーンから草エネルギーを1個出し、このポケモンにつける。',cost:{草:1}}]}),
+   [attack('Dragon Claw',null,'Take a [G] Energy from your Energy Zone and attach it to this Pokémon.',['Grass'])],null,'');
+ assert.equal(card.dataVerified,true,'Japanese explicit one-Energy count should match English article wording');
+
+ // Passive text about already-attached Energy is not an Energy-attachment action.
+ card=make();
+ apply(card,baseEn,jp({abilities:[{name:'特性',effect:'このポケモンがいるかぎり、自分の場の草ポケモンについているすべての草エネルギーは、それぞれ草エネルギー2個ぶんとしてはたらく。この特性は重ならない。'}],
+   attacks:[{name:'ドラゴンクロー',damage:'90',effect:''}]}),
+   [attack('Dragon Claw',90,'')],{name:'Ability',text:"Each [G] Energy attached to your [G] Pokémon provides 2 [G] Energy. This effect doesn't stack."},'');
+ assert.equal(card.dataVerified,true,'passive Energy scaling must not be mistaken for an attach effect');
+
 console.log('All expanded card-information verification regression checks passed.');
 assert.match(html,/カードの基本情報・ワザ・特性を参照データと収録番号単位で照合済み/);
 assert.match(html,/日本語効果文は参照データに未登録の項目あり/);
