@@ -7221,6 +7221,7 @@ const PACK_CATALOG_DATA = {
         if(/^If this (?:Pokémon|Pokemon) would be Knocked Out by damage from an attack, flip a coin\. If heads, this (?:Pokémon|Pokemon) is not Knocked Out, and its remaining HP becomes 10$/i.test(t))return {preventKnockoutIfHeadsSetHp:10};
         if(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is Knocked Out by damage from an attack from your opponent's (?:Pokémon|Pokemon), flip a coin\. If heads, the Attacking (?:Pokémon|Pokemon) is Knocked Out$/i.test(t))return {knockoutAttackerIfHeadsOnActiveKnockout:true};
         if((m=t.match(/^When this (?:Pokémon|Pokemon) is Knocked Out by damage from an attack, do (\d+) damage to each of your opponent's (?:Pokémon|Pokemon)$/i)))return {damageEachOpponentPokemonOnKnockout:Number(m[1])};
+        if(/^When this (?:Pokémon|Pokemon) is Knocked Out, flip a coin\. If heads, your opponent can't get any points for it$/i.test(t))return {preventOpponentPointsOnKnockoutIfHeads:true};
         if((m=t.match(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is Knocked Out by damage from an attack from your opponent's (?:Pokémon|Pokemon), do (\d+) damage to the Attacking (?:Pokémon|Pokemon)$/i)))return {passive:true,counterDamageOnKnockout:Number(m[1]),requiresActive:true};
         if(/^This (?:Pokémon|Pokemon) can't be affected by any Special Conditions$/i.test(t))return {passive:true,preventSpecialConditions:true};
         if((m=t.match(/^Each of your (?:Pokémon|Pokemon) that has any \[([A-Za-z]+)\] Energy attached recovers from all Special Conditions and can't be affected by any Special Conditions$/i)))return {passive:true,conditionImmunityEnergyType:typeOf(m[1])};
@@ -11175,7 +11176,13 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if(knockedOut.length){
           for(const {owner,inst} of knockedOut){
             const card=CARD_MAP[inst.cardId]||{};
-            const points=Number(card.pointValue)||(card.isEx?2:1);
+            const basePoints=Number(card.pointValue)||(card.isEx?2:1);
+            let points=basePoints;
+            if(card.ability?.genericEffect?.preventOpponentPointsOnKnockoutIfHeads){
+              const heads=Math.random()<0.5;
+              this.log(`${getCardDisplayName(card)}の特性！コイントスは${heads?'オモテ':'ウラ'}！`);
+              if(heads){points=0;this.log(`${getCardDisplayName(card)}は相手にポイントを与えない！`);}
+            }
             if(attackingSide&&owner===defenderSide){
               const previous=boards[owner].lastKOByOpponentAttack;
               const record=previous&&Number(previous.turn)===this.turn?previous:{turn:this.turn,types:[]};
@@ -11263,7 +11270,12 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           record.types=[...new Set([...(Array.isArray(record.types)?record.types:[]),c.type].filter(Boolean))];
           def.lastKOByOpponentAttack=record;
         }
-        const pts = c.pointValue || (c.isEx ? 2 : 1);
+        let pts = c.pointValue || (c.isEx ? 2 : 1);
+        if(knockoutAbility?.preventOpponentPointsOnKnockoutIfHeads){
+          const heads=Math.random()<0.5;
+          this.log(`${getCardDisplayName(c)}の特性！コイントスは${heads?'オモテ':'ウラ'}！`);
+          if(heads){pts=0;this.log(`${getCardDisplayName(c)}は相手にポイントを与えない！`);}
+        }
         def.discard.push(...(inst.under || []), inst.cardId, ...(inst.tool ? [inst.tool] : []));
         inst.tool=null;
         // Remove the original Active before resolving a Knock Out-triggered counter.
