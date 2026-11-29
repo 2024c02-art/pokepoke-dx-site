@@ -7155,16 +7155,16 @@ const PACK_CATALOG_DATA = {
         if(/^Discard a card from your hand\. If you can't, this attack does nothing$/i.test(t))return {discardHandCardOrFail:true};
         if((m=t.match(/^During your next turn, this (?:Pokémon|Pokemon)'s (.+?) attack does \+?(\d+) damage$/i)))return {nextTurnAttackDamageBonus:Number(m[2]),nextTurnAttackName:m[1].trim()};
         if(/^Switch out your opponent's Active (?:Pokémon|Pokemon) to the Bench\. \(Your opponent chooses the new Active (?:Pokémon|Pokemon)\.\)$/i.test(t))return {switchOpponentActiveToBench:true};
+        // Additional official Pocket effects supported by the common attack resolver.
+        if((m=t.match(/^During your opponent's next turn, if this (?:Pokémon|Pokemon) is damaged by an attack, do (\d+) damage to the Attacking (?:Pokémon|Pokemon)$/i)))return {counterDamageOnAttackNextTurn:Number(m[1])};
+        if((m=t.match(/^If your opponent's (?:Pokémon|Pokemon) is Knocked Out by damage from this attack, this (?:Pokémon|Pokemon) also does (\d+) damage to itself$/i)))return {selfDamageIfOpponentActiveKnockedOutByDamage:Number(m[1])};
+        if(/^Halve your opponent's Active (?:Pokémon|Pokemon)'s remaining HP, rounded down$/i.test(t))return {halveOpponentActiveRemainingHp:true};
+        if(/^Flip a coin\. If heads, your opponent's Active (?:Pokémon|Pokemon)'s remaining HP is now 10$/i.test(t))return {coinCount:1,setOpponentActiveRemainingHpTo10IfHeads:true};
+        if(/^Flip 2 coins\. If both of them are heads, your opponent's Active (?:Pokémon|Pokemon) is Knocked Out$/i.test(t))return {coinCount:2,knockOutOpponentActiveIfAllHeads:true};
+        if(/^Flip a coin\. If heads, during your opponent's next turn, prevent all damage done to this (?:Pokémon|Pokemon) by attacks$/i.test(t))return {coinCount:1,preventOnlyAttackDamageNextTurnIfHeads:true};
+        if((m=t.match(/^This attack does (\d+) more damage for each Evolution (?:Pokémon|Pokemon) on your Bench$/i)))return {bonusPerBenchEvolutionPokemon:Number(m[1])};
         const clauses=t.split(/(?<=\.)\s+(?=[A-Z])/);
         if(clauses.length>1){const combined={};for(const clause of clauses){const part=this.parseGenericEffect(clause);if(part)Object.assign(combined,part);}if(Object.keys(combined).length)return combined;}
-        // Additional official Pocket effects supported by the common attack resolver.
-        if((m=t.match(/^During your opponent's next turn, if this (?:Pokémon|Pokemon) is damaged by an attack, do (\\d+) damage to the Attacking (?:Pokémon|Pokemon)$/i)))return {counterDamageOnAttackNextTurn:Number(m[1])};
-        if((m=t.match(/^If your opponent's (?:Pokémon|Pokemon) is Knocked Out by damage from this attack, this (?:Pokémon|Pokemon) also does (\\d+) damage to itself$/i)))return {selfDamageIfOpponentActiveKnockedOutByDamage:Number(m[1])};
-        if(/^Halve your opponent's Active (?:Pokémon|Pokemon)'s remaining HP, rounded down$/i.test(t))return {halveOpponentActiveRemainingHp:true};
-        if(/^Flip a coin\\. If heads, your opponent's Active (?:Pokémon|Pokemon)'s remaining HP is now 10$/i.test(t))return {coinCount:1,setOpponentActiveRemainingHpTo10IfHeads:true};
-        if(/^Flip 2 coins\\. If both of them are heads, your opponent's Active (?:Pokémon|Pokemon) is Knocked Out$/i.test(t))return {coinCount:2,knockOutOpponentActiveIfAllHeads:true};
-        if(/^Flip a coin\\. If heads, during your opponent's next turn, prevent all damage done to this (?:Pokémon|Pokemon) by attacks$/i.test(t))return {coinCount:1,preventOnlyAttackDamageNextTurnIfHeads:true};
-        if((m=t.match(/^This attack does (\\d+) more damage for each Evolution (?:Pokémon|Pokemon) on your Bench$/i)))return {bonusPerBenchEvolutionPokemon:Number(m[1])};
         return null;
       },
       parseGenericAbility(text) {
