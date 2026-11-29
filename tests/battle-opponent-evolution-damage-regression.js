@@ -47,5 +47,5 @@ assert.equal(preview('incomplete').final,30,'missing stage data must not be assu
 const basic=parse.call({energyMap,energyEffectType(code){return energyMap[String(code||'').toUpperCase()]||null;}},
   "If your opponent's Active Pokémon is a Basic Pokémon, this attack does 20 more damage");
 assert.deepEqual(basic,{bonusIfOpponentIsBasic:20});
-assert.match(html,/bonusIfOpponentIsEvolution && defC\\.stage && defC\\.stage!=='Basic'/);
+assert.match(html,/bonusIfOpponentIsEvolution && defC\.stage && defC\.stage!=='Basic'/);
 console.log('All Evolution-target attack bonus regressions passed.');
