@@ -10,9 +10,9 @@ const { summary, missingJapaneseDetails } = report;
 
 assert.equal(summary.packCatalogDefinitions, 30);
 assert.equal(summary.catalogPrints, 3882);
-assert.equal(summary.embeddedJapaneseDetailRecords, 3014);
-assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3010);
-assert.equal(summary.missingJapaneseDetails, 872);
+assert.equal(summary.embeddedJapaneseDetailRecords, 3018);
+assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3014);
+assert.equal(summary.missingJapaneseDetails, 868);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
 assert.equal(new Set(missingJapaneseDetails.map(record => record.id)).size, missingJapaneseDetails.length);
@@ -24,7 +24,7 @@ assert.ok(missingJapaneseDetails.every(record =>
   record.packCatalogKeys.length > 0 &&
   record.japaneseReferenceUrl === 'https://www.pokemontcgpocket.app/ja/card/' + encodeURIComponent(record.id)
 ), 'every missing print must include its ID, set, collector number, catalogue name, and pack source');
-assert.ok(summary.embeddedDetailCoveragePercent >= 77.5,
+assert.ok(summary.embeddedDetailCoveragePercent >= 77.6,
   'embedded Japanese card detail coverage must not regress below the audited baseline');
 
 
@@ -282,5 +282,29 @@ assert.equal(japaneseDetails['A1A-045'].attacks[0].effect, '次の相手の番�
 assert.equal(japaneseDetails['A1A-046'].abilities[0].name, 'げんしのさだめ');
 assert.equal(japaneseDetails['A1A-046'].abilities[0].effect, 'このポケモンがいるかぎり、相手は手札からポケモンを出して、バトルポケモンを進化させられない。');
 assert.equal(japaneseDetails['A1A-047'].attacks[0].effect, '前の相手の番、ワザのダメージで、自分のポケモンがきぜつしていたなら、60ダメージ追加。');
+
+
+const eleventhA1aBatch = [
+  ['A1A-049', 'ドガース', 70, '悪', 'たね', 'ぶんれつ'],
+  ['A1A-050', 'マタドガス', 110, '悪', '1進化', 'えんまく'],
+  ['A1A-051', 'チョロネコ', 60, '悪', 'たね', 'ひっかく'],
+  ['A1A-052', 'レパルダス', 90, '悪', '1進化', 'きりさく']
+];
+for (const [id, name, hp, type, stage, attackName] of eleventhA1aBatch) {
+  const detail = japaneseDetails[id];
+  assert.ok(detail, id + ' must have embedded Japanese details');
+  assert.equal(detail.nameJa, name, id + ' Japanese name');
+  assert.equal(detail.hp, hp, id + ' HP');
+  assert.equal(detail.typeJa, type, id + ' type');
+  assert.equal(detail.stageJa, stage, id + ' evolution stage');
+  assert.equal(detail.detailAvailable, true, id + ' detail completeness');
+  assert.equal(detail.identityVerified, true, id + ' print identity');
+  assert.equal(detail.attacks?.length, 1, id + ' attack count');
+  assert.equal(detail.attacks[0].name, attackName, id + ' Japanese attack name');
+  assert.ok(detail.attacks[0].cost && Object.keys(detail.attacks[0].cost).length > 0, id + ' Japanese attack cost');
+  assert.ok(detail.sourceUrl.startsWith('https://gamevika.com/ja/ptcgp/card/a1a-'), id + ' source URL');
+}
+assert.equal(japaneseDetails['A1A-049'].attacks[0].effect, '自分の山札から「ドガース」をランダムに1枚、ベンチに出す。');
+assert.equal(japaneseDetails['A1A-050'].attacks[0].effect, '次の相手の番、このワザを受けたポケモンがワザを使うとき、相手はコインを1回投げる。ウラならそのワザは失敗。');
 
 console.log('All embedded Japanese card detail coverage regression checks passed.');

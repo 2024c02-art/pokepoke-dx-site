@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-29 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,014 records**
-- Catalog prints matched to details: **3,010**
-- Missing embedded Japanese detail: **872 prints** (**77.54%** coverage)
+- Embedded Japanese details: **3,018 records**
+- Catalog prints matched to details: **3,014**
+- Missing embedded Japanese detail: **868 prints** (**77.64%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 872 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 868 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -111,6 +111,15 @@ These are review candidates, not confirmed unsupported cards. Some may already h
 - Each record retains its individual GameVika Japanese card-page URL; プテラex's Japanese Ability text was cross-checked against a second Japanese card reference. These are fan-maintained references, not official Pokémon publications.
 - Expanded coverage regression assertions for all four entries and their nontrivial effects.
 - Current embedded Japanese detail gap: **872 prints** (**77.54%** print-level coverage).
+
+
+## Japanese detail batch completed — A1a cards 049–052 (2026-11-29)
+
+- Added **4 print-level Japanese records**: A1A-049 (ドガース), A1A-050 (マタドガス), A1A-051 (チョロネコ), and A1A-052 (レパルダス).
+- Added HP, type, stage, weakness, retreat, attack names, Energy costs, and printed Japanese effect text. This records ドガース's random Basic-Pokémon search-to-Bench effect and マタドガス's coin-gated attack failure on the opponent's next turn.
+- Each record retains its individual GameVika Japanese card-page URL. GameVika is an unofficial fan reference, not an official Pokémon publication.
+- Expanded the coverage regression test for these four cards and the two nontrivial attack effects.
+- Current embedded Japanese detail gap: **868 prints** (**77.64%** print-level coverage).
 
 ## Prioritized implementation plan
 
