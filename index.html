@@ -7163,6 +7163,8 @@ const PACK_CATALOG_DATA = {
         if(/^Flip 2 coins\. If both of them are heads, your opponent's Active (?:Pokémon|Pokemon) is Knocked Out$/i.test(t))return {coinCount:2,knockOutOpponentActiveIfAllHeads:true};
         if(/^Flip a coin\. If heads, during your opponent's next turn, prevent all damage done to this (?:Pokémon|Pokemon) by attacks$/i.test(t))return {coinCount:1,preventOnlyAttackDamageNextTurnIfHeads:true};
         if((m=t.match(/^This attack does (\d+) more damage for each Evolution (?:Pokémon|Pokemon) on your Bench$/i)))return {bonusPerBenchEvolutionPokemon:Number(m[1])};
+        if((m=t.match(/^1 of your opponent's Benched (?:Pokémon|Pokemon) is chosen at random\. This attack (?:also )?does (\d+) damage to it$/i)))return {randomOpponentPokemonDamage:Number(m[1]),randomOpponentPokemonDamageCount:1,randomOpponentPokemonDamageBenchOnly:true};
+        if(/^This attack does damage to your opponent's Active (?:Pokémon|Pokemon) equal to the damage this (?:Pokémon|Pokemon) has on it$/i.test(t))return {bonusSelfDamage:true};
         const clauses=t.split(/(?<=\.)\s+(?=[A-Z])/);
         if(clauses.length>1){const combined={};for(const clause of clauses){const part=this.parseGenericEffect(clause);if(part)Object.assign(combined,part);}if(Object.keys(combined).length)return combined;}
         return null;
