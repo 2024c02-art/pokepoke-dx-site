@@ -7037,6 +7037,7 @@ const PACK_CATALOG_DATA = {
         if(/^Discard the top card of your deck$/i.test(t)) return {discardTopDeck:1};
         if(/^Discard the top card of your opponent's deck$/i.test(t)) return {discardTopOpponentDeck:1};
         if(/^Draw a card$/i.test(t) || /^Draw 1 card$/i.test(t)) return {drawCards:1};
+        if(/^Draw cards until you have the same number of cards in your hand as your opponent$/i.test(t)) return {drawUntilOpponentHandSize:true};
         if((m=t.match(/^Draw (\d+) cards?$/i))) return {drawCards:Number(m[1])};
         if(/^Switch this (?:Pokémon|Pokemon) with 1 of your Benched (?:Pokémon|Pokemon)$/i.test(t)) return {switchSelf:true};
         if((m=t.match(/^If your opponent's Active (?:Pokémon|Pokemon) is a (?:Pokémon|Pokemon) ex, this attack does (\d+) more damage$/i))) return {bonusIfOpponentEx:Number(m[1])};
@@ -10826,6 +10827,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if(ge.discardTopDeck&&s.deck.length){const discardCount=Math.max(1,Math.floor(Number(ge.discardTopDeck)||1));const discarded=s.deck.splice(0,discardCount);s.discard.push(...discarded);this.log(discarded.length===1?'山札の一番上のカードをトラッシュ！':`山札の上から${discarded.length}枚をトラッシュ！`);}
         if(ge.discardTopOpponentDeck&&opp.deck.length){opp.discard.push(opp.deck.shift());this.log('相手の山札の一番上のカードをトラッシュ！');}
         if(ge.drawCards){const before=s.hand.length;this.drawCards(side,Number(ge.drawCards));const drawn=s.hand.length-before;this.log(`${getCardDisplayName(attC)}のワザ効果：山札を${drawn}枚引いた！`);}
+        if(ge.drawUntilOpponentHandSize){const drawCount=Math.max(0,opp.hand.length-s.hand.length);if(drawCount>0){const before=s.hand.length;this.drawCards(side,drawCount);const drawn=s.hand.length-before;this.log(`${getCardDisplayName(attC)}のワザ効果：相手と同じ手札枚数になるまで${drawn}枚引いた！`);}}
         if(ge.shuffleOwnHandDrawOpponentHand){
           const drawCount=opp.hand.length;
           const returnedCount=s.hand.length;
