@@ -89,7 +89,7 @@ assert.equal(defenses.call(defenseContext(5),protectedPokemon,60,'Fire',false),0
 assert.equal(defenses.call(defenseContext(6),protectedPokemon,60,'Fire',false),60,
   'attack-damage-only protection should expire after the stored opponent turn');
 
-const attackMethod=method('attack');
+const attackMethod=method('attack','\n      attack(side, atkIdx');
 assert.match(attackMethod,/setOpponentActiveRemainingHpTo10IfHeads/,'the attack resolver must apply the set-HP effect');
 assert.match(attackMethod,/knockOutOpponentActiveIfAllHeads/,'the attack resolver must apply the two-heads Knock Out effect');
 assert.match(attackMethod,/selfDamageIfOpponentActiveKnockedOutByDamage/,'the attack resolver must apply conditional recoil');
