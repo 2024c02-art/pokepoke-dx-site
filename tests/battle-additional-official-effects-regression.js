@@ -44,6 +44,17 @@ assert.deepEqual(knockoutRecoil,{selfDamageIfOpponentActiveKnockedOutByDamage:50
 const evolutionBonus=parse.call(parserContext,"This attack does 20 more damage for each Evolution Pokémon on your Bench.");
 assert.deepEqual(evolutionBonus,{bonusPerBenchEvolutionPokemon:20});
 
+const randomBench=parse.call(parserContext,"1 of your opponent's Benched Pokémon is chosen at random. This attack also does 50 damage to it.");
+assert.deepEqual(randomBench,{
+  randomOpponentPokemonDamage:50,
+  randomOpponentPokemonDamageCount:1,
+  randomOpponentPokemonDamageBenchOnly:true
+});
+
+const flail=parse.call(parserContext,"This attack does damage to your opponent's Active Pokémon equal to the damage this Pokémon has on it.");
+assert.deepEqual(flail,{bonusSelfDamage:true});
+
+
 const CARD_MAP={
   attacker:{type:'Fire',isEx:false,ability:null},
   basic:{type:'Water',stage:'Basic',weakness:'None',isEx:false},
@@ -71,6 +82,12 @@ assert.equal(calculate.call(damageContext([{cardId:'stage1'},{cardId:'stage2'}])
   'each Stage 1 or Stage 2 Pokémon on the Bench should add the printed bonus');
 assert.equal(calculate.call(damageContext([{cardId:'basic'}]),attacker,attack,defender,'player').final,30,
   'Basic Pokémon on the Bench should not count as Evolutions');
+
+const damagedAttacker={cardId:'attacker',hp:70,maxHp:100,energies:[]};
+const flailAttack={name:'Flail',damage:0,cost:[],genericEffect:flail};
+assert.equal(calculate.call(damageContext([]),damagedAttacker,flailAttack,defender,'player').final,30,
+  'damage-counter attacks should deal damage equal to the damage already on the attacker');
+
 
 const defenses=new Function('CARD_MAP','return ({'+method('attackDamageAfterDefenses')+'}).attackDamageAfterDefenses;')(CARD_MAP);
 const protectedPokemon={cardId:'basic',preventAttackDamageOnlyUntilTurn:5};
