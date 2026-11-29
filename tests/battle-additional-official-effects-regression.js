@@ -102,13 +102,13 @@ assert.equal(calculate.call(damageContext([{cardId:'basic'}],[{cardId:'basic'},{
   'Crystal Waltz deals 20 damage per Benched Pokémon across both sides');
 
 const damagedAttacker={cardId:'attacker',hp:70,maxHp:100,energies:[]};
-const hoohAttackMethod=method('attack','\\n      attack(side, atkIdx');
-assert.ok(hoohAttackMethod.includes('if(ge.healEachOwnBenchBasic)'),
+const healAttackMethod=method('attack','\\n      attack(side, atkIdx');
+assert.ok(healAttackMethod.includes('if(ge.healEachOwnBenchBasic)'),
   'attack resolution must apply the restricted Benched Basic healing effect');
-const healStart=hoohAttackMethod.indexOf('if(ge.healEachOwnBenchBasic)');
-const healEnd=hoohAttackMethod.indexOf('\\n        if(ge.selfClearSpecialConditions)',healStart);
+const healStart=healAttackMethod.indexOf('if(ge.healEachOwnBenchBasic)');
+const healEnd=healAttackMethod.indexOf('\\n        if(ge.selfClearSpecialConditions)',healStart);
 assert.ok(healStart>=0&&healEnd>healStart,'could not isolate Benched Basic healing resolver');
-const healBlock=hoohAttackMethod.slice(healStart,healEnd);
+const healBlock=healAttackMethod.slice(healStart,healEnd);
 const applyBenchBasicHeal=new Function('ge','s','CARD_MAP','return function(){'+healBlock+'};');
 const hoohCardMap={basic:{stage:'Basic'},stage1:{stage:'Stage1'}};
 const activeBefore={cardId:'basic',hp:40,maxHp:100};
@@ -145,12 +145,12 @@ assert.equal(defenses.call(defenseContext(5),protectedPokemon,60,'Fire',false),0
 assert.equal(defenses.call(defenseContext(6),protectedPokemon,60,'Fire',false),60,
   'attack-damage-only protection should expire after the stored opponent turn');
 
-const hoohAttackMethod=method('attack','\n      attack(side, atkIdx');
-assert.match(hoohAttackMethod,/setOpponentActiveRemainingHpTo10IfHeads/,'the attack resolver must apply the set-HP effect');
-assert.match(hoohAttackMethod,/knockOutOpponentActiveIfAllHeads/,'the attack resolver must apply the two-heads Knock Out effect');
-assert.match(hoohAttackMethod,/selfDamageIfOpponentActiveKnockedOutByDamage/,'the attack resolver must apply conditional recoil');
-assert.match(hoohAttackMethod,/preventOnlyAttackDamageNextTurnIfHeads/,'the attack resolver must record next-turn attack-damage protection');
-assert.match(hoohAttackMethod,/counterDamageOnAttackNextTurn/,'the attack resolver must record and resolve next-turn retaliation');
+const attackMethod=method('attack','\n      attack(side, atkIdx');
+assert.match(attackMethod,/setOpponentActiveRemainingHpTo10IfHeads/,'the attack resolver must apply the set-HP effect');
+assert.match(attackMethod,/knockOutOpponentActiveIfAllHeads/,'the attack resolver must apply the two-heads Knock Out effect');
+assert.match(attackMethod,/selfDamageIfOpponentActiveKnockedOutByDamage/,'the attack resolver must apply conditional recoil');
+assert.match(attackMethod,/preventOnlyAttackDamageNextTurnIfHeads/,'the attack resolver must record next-turn attack-damage protection');
+assert.match(attackMethod,/counterDamageOnAttackNextTurn/,'the attack resolver must record and resolve next-turn retaliation');
 
 assert.ok(html.includes('if(coinEffect.coinFailDamageZero&&coinHeads===0) rolledDamage=0'),
   'multi-coin all-tails failures must zero the attack damage');
