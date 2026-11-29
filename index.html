@@ -6982,7 +6982,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^If this (?:Pokémon|Pokemon) has a Pokémon Tool attached, this attack does (\d+) more damage$/i)))return {bonusIfSelfHasTool:Number(m[1])};
         if((m=t.match(/^Reveal all of your (?:Pokémon|Pokemon) in play and in your hand that have the Puppy Pile attack, and this attack does (\d+) damage for each (?:Pokémon|Pokemon) you revealed in this way$/i)))return {bonusPerPuppyPilePokemon:Number(m[1])};
         if((m=t.match(/^This attack also does (\d+) damage to 1 of your Benched (?:Pokémon|Pokemon)$/i)))return {selfBenchDamageTarget:Number(m[1])};
-        if((m=t.match(/^Take (?:a|(\d+)) \[([A-Za-z]+)\] Energy from your Energy Zone and attach it to this (?:Pokémon|Pokemon)$/i)))return {attachEnergyFromZone:Number(m[1]||1),attachEnergyType:energyTypeFromText(m[2]),attachEnergyTarget:'self'};
+        if((m=t.match(/^Take (?:a|(\d+)) \[([A-Za-z]+)\] Energy from your Energy Zone and attach it to 1 of your Benched(?: (Basic))?(?: \[([A-Za-z]+)\])? (?:Pokémon|Pokemon)$/i)))return {attachEnergyFromZone:Number(m[1]||1),attachEnergyType:energyTypeFromText(m[2]),attachEnergyTarget:'bench',attachEnergyPokemonStage:m[3]||null,attachEnergyPokemonType:energyTypeFromText(m[4])};
         if((m=t.match(/^Take (?:a|(\d+)) \[([A-Za-z]+)\] Energy from your Energy Zone and attach it to 1 of your Benched(?: \[([A-Za-z]+)\])? (?:Pokémon|Pokemon)$/i)))return {attachEnergyFromZone:Number(m[1]||1),attachEnergyType:energyTypeFromText(m[2]),attachEnergyTarget:'bench',attachEnergyPokemonType:energyTypeFromText(m[3]||m[2])};
         if((m=t.match(/^Move (all|a|1|\d+)(?: random)?(?: \[([A-Za-z]+)\])? Energy from this (?:Pokémon|Pokemon) to 1 of your Benched (?:Pokémon|Pokemon)$/i)))return {moveEnergyToBench:/^all$/i.test(m[1])?-1:Number(m[1]==='a'?1:m[1]),moveEnergyRandom:/random/i.test(t),moveEnergyType:energyTypeFromText(m[2])};
 
@@ -10602,7 +10602,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         const pickKind = genericOpponentPokemonDamage>0 ? 'oppPokemon' : (atk.fx === 'bench_snipe30' || genericBenchDamage>0) ? 'oppBench' : (atk.fx === 'metal_turbo' || atk.genericEffect?.switchSelf || atk.genericEffect?.selfBenchDamageTarget>0 || atk.genericEffect?.attachEnergyTarget==='bench' || atk.genericEffect?.attachEnergyTarget==='multiBench' || atk.genericEffect?.moveEnergyToBench) ? 'ownBench' : null;
         const multiBenchTargetCount=Math.max(1,Math.min(3,Number(atk.genericEffect?.benchDamageCount||atk.genericEffect?.attachEnergyTargetCount)||1));
         if(pickKind==='ownBench'&&atk.genericEffect?.attachEnergyTarget==='multiBench'&&!choice){
-          const candidates=s.bench.map((inst,index)=>({inst,index})).filter(item=>!atk.genericEffect?.attachEnergyPokemonType||CARD_MAP[item.inst.cardId]?.type===atk.genericEffect.attachEnergyPokemonType);
+          const candidates=s.bench.map((inst,index)=>({inst,index})).filter(item=>(!atk.genericEffect?.attachEnergyPokemonType||CARD_MAP[item.inst.cardId]?.type===atk.genericEffect.attachEnergyPokemonType)&&(!atk.genericEffect?.attachEnergyPokemonStage||CARD_MAP[item.inst.cardId]?.stage===atk.genericEffect.attachEnergyPokemonStage));
           const required=Math.min(multiBenchTargetCount,candidates.length);
           if(!candidates.length)choice={benches:[],targetSide:'self'};
           else if(side==='player'){
@@ -10660,7 +10660,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           }
         }
         if(pickKind&&pickKind!=='oppPokemon'&&!choice){
-          const list = (pickKind === 'oppBench' ? opp.bench : s.bench).map((b,bi)=>({...b,_targetIndex:bi})).filter(b=>pickKind==='oppBench'||!atk.genericEffect?.attachEnergyPokemonType||CARD_MAP[b.cardId]?.type===atk.genericEffect.attachEnergyPokemonType);
+          const list = (pickKind === 'oppBench' ? opp.bench : s.bench).map((b,bi)=>({...b,_targetIndex:bi})).filter(b=>pickKind==='oppBench'||((!atk.genericEffect?.attachEnergyPokemonType||CARD_MAP[b.cardId]?.type===atk.genericEffect.attachEnergyPokemonType)&&(!atk.genericEffect?.attachEnergyPokemonStage||CARD_MAP[b.cardId]?.stage===atk.genericEffect.attachEnergyPokemonStage)));
           if (list.length === 0) choice = { bench: -1 };
           else if (list.length === 1) choice = { bench: list[0]._targetIndex };
           else if (side === 'player') {
@@ -10761,6 +10761,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           if(hasEnergyType&&energyType&&targets.length){
             for(const target of targets){
               if(ge.attachEnergyPokemonType&&CARD_MAP[target.cardId]?.type!==ge.attachEnergyPokemonType)continue;
+              if(ge.attachEnergyPokemonStage&&CARD_MAP[target.cardId]?.stage!==ge.attachEnergyPokemonStage)continue;
               for(let n=0;n<Number(ge.attachEnergyFromZone);n++){target.energies.push(energyType);this.nightmareAura(side,target,energyType);}
               this.log('ワザの効果で'+getCardDisplayName(CARD_MAP[target.cardId])+'に'+(TYPE_META[energyType]?.code||energyType)+'エネルギーを'+Number(ge.attachEnergyFromZone)+'個つけた！');
             }
