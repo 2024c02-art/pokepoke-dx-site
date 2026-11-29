@@ -7219,6 +7219,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^Once during your turn, (?:(?:if this (?:Pokémon|Pokemon) is in the Active Spot), )?you may flip a coin\. If heads, your opponent's Active (?:Pokémon|Pokemon) is now (Poisoned|Burned|Asleep|Paralyzed|Confused)$/i)))return {action:'applyOpponentStatusIfHeads',status:m[1],requiresActive:/if this (?:Pokémon|Pokemon) is in the Active Spot/i.test(t)};
         if((m=t.match(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is damaged by an attack from your opponent's (?:Pokémon|Pokemon), do (\d+) damage to the Attacking (?:Pokémon|Pokemon)$/i)))return {passive:true,counterDamageOnAttack:Number(m[1]),requiresActive:true};
         if(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is damaged by an attack from your opponent's (?:Pokémon|Pokemon), the Attacking (?:Pokémon|Pokemon) is now Poisoned$/i.test(t))return {passive:true,poisonAttackerOnDamage:true,requiresActive:true};
+        if(/^When this (?:Pokémon|Pokemon) is first damaged by an attack after coming into play, prevent that damage$/i.test(t))return {passive:true,preventFirstAttackDamageOnce:true};
         if(/^If this (?:Pokémon|Pokemon) would be Knocked Out by damage from an attack, flip a coin\. If heads, this (?:Pokémon|Pokemon) is not Knocked Out, and its remaining HP becomes 10$/i.test(t))return {preventKnockoutIfHeadsSetHp:10};
         if(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is Knocked Out by damage from an attack from your opponent's (?:Pokémon|Pokemon), flip a coin\. If heads, the Attacking (?:Pokémon|Pokemon) is Knocked Out$/i.test(t))return {knockoutAttackerIfHeadsOnActiveKnockout:true};
         if((m=t.match(/^When this (?:Pokémon|Pokemon) is Knocked Out by damage from an attack, do (\d+) damage to each of your opponent's (?:Pokémon|Pokemon)$/i)))return {damageEachOpponentPokemonOnKnockout:Number(m[1])};
@@ -10016,6 +10017,15 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         return damage;
       },
 
+      preventFirstAttackDamage(inst, amount, alreadyProtected=false) {
+        const damage=Math.max(0,Number(amount)||0);
+        const effect=CARD_MAP[inst?.cardId]?.ability?.genericEffect;
+        if(!inst||damage<=0||alreadyProtected||!effect?.preventFirstAttackDamageOnce||inst.firstAttackDamagePrevented)return damage;
+        inst.firstAttackDamagePrevented=true;
+        this.log(getCardDisplayName(CARD_MAP[inst.cardId])+'の特性！場に出てから最初に受けるワザのダメージを防いだ！');
+        return 0;
+      },
+
       attackDamageWithActiveWeakness(inst, amount, attackerType=null, attackerIsEx=false, ignoreWeakness=false) {
         const isActiveTarget=!!inst&&(this.p?.active===inst||this.o?.active===inst);
         const weakness=CARD_MAP[inst?.cardId]?.weakness;
@@ -10768,6 +10778,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }
         const prev = this.calcDamagePreview(s.active, atk, opp.active, side);
         const dmg = prev.final;
+        const damageToApply=this.preventFirstAttackDamage(opp.active,dmg,opponentActiveProtected);
         this.resolvingAttackSide = side;
         this.resolvingKnockoutBatch = true;
 
@@ -10883,18 +10894,20 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         const defEl = document.getElementById(side === 'player' ? 'opp-active' : 'player-active');
         if (attEl) { attEl.classList.add(side === 'player' ? 'anim-lunge-up' : 'anim-lunge-down'); setTimeout(() => attEl.classList.remove('anim-lunge-up', 'anim-lunge-down'), 440); }
         if (defEl) { defEl.classList.add('anim-shake'); setTimeout(() => defEl.classList.remove('anim-shake'), 450); }
-        battleVfx.triggerAttackVfx(side, attC.type, dmg >= 100);
-        prev.isWeak ? sound.superEffective() : sound.attack();
+        battleVfx.triggerAttackVfx(side, attC.type, damageToApply >= 100);
+        damageToApply>0&&prev.isWeak ? sound.superEffective() : sound.attack();
 
         const defendingCardName = getCardDisplayName(CARD_MAP[opp.active.cardId]);
-        if(dmg>0){
-          opp.active.hp -= dmg;
-          this.showDmg(side === 'player' ? 'opp-active' : 'player-active', dmg, prev.isWeak);
-          this.log(`${getCardDisplayName(attC)}の「${isGenomeHack ? 'ゲノムハック' : getCardDisplayAttackName(attC,atk,atkIdx)}」！${defendingCardName}に${dmg}ダメージ！${prev.isWeak ? '（弱点+20！）' : ''}`);
+        if(damageToApply>0){
+          opp.active.hp -= damageToApply;
+          this.showDmg(side === 'player' ? 'opp-active' : 'player-active', damageToApply, prev.isWeak);
+          this.log(`${getCardDisplayName(attC)}の「${isGenomeHack ? 'ゲノムハック' : getCardDisplayAttackName(attC,atk,atkIdx)}」！${defendingCardName}に${damageToApply}ダメージ！${prev.isWeak ? '（弱点+20！）' : ''}`);
+        }else if(dmg>0){
+          this.log(`${getCardDisplayName(CARD_MAP[opp.active.cardId])}の特性で、最初に受けるワザのダメージを防いだ！`);
         }else if(!(ge.opponentPokemonDamage>0)&&!(ge.randomOpponentPokemonDamage>0)){
           this.log(`${getCardDisplayName(attC)}の「${isGenomeHack ? 'ゲノムハック' : getCardDisplayAttackName(attC,atk,atkIdx)}」！${defendingCardName}に0ダメージ！`);
         }
-        if(attackerIsStillActive()&&ge.selfHealEqualDamageDone&&dmg>0){attackingInst.hp=Math.min(attackingInst.maxHp,attackingInst.hp+dmg);this.log(`${getCardDisplayName(attC)}は与えたダメージと同じ${dmg}ダメージ分、HPを回復！`);}
+        if(attackerIsStillActive()&&ge.selfHealEqualDamageDone&&damageToApply>0){attackingInst.hp=Math.min(attackingInst.maxHp,attackingInst.hp+damageToApply);this.log(`${getCardDisplayName(attC)}は与えたダメージと同じ${damageToApply}ダメージ分、HPを回復！`);}
         if(ge.opponentPokemonDamage>0&&choice?.targetZone){
           const target=choice.targetZone==='active'?opp.active:opp.bench[choice.targetIndex];
           if(target){
@@ -11048,13 +11061,13 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }
 
         const defendingAbility=CARD_MAP[defendingInst?.cardId]?.ability?.genericEffect;
-        if(dmg>0&&!opponentActiveProtected&&defendingInst&&opp.active===defendingInst&&defendingAbility?.counterDamageOnAttack>0){
+        if(damageToApply>0&&!opponentActiveProtected&&defendingInst&&opp.active===defendingInst&&defendingAbility?.counterDamageOnAttack>0){
           const counter=Number(defendingAbility.counterDamageOnAttack);
           attackingInst.hp-=counter;
           this.showDmg(side==='player'?'player-active':'opp-active',counter,false);
           this.log(getCardDisplayName(CARD_MAP[defendingInst.cardId])+'の特性！攻撃した'+getCardDisplayName(attC)+'に'+counter+'ダメージ！');
         }
-        if(dmg>0&&!opponentActiveProtected&&defendingInst&&opp.active===defendingInst&&defendingAbility?.poisonAttackerOnDamage&&attackingInst.hp>0){
+        if(damageToApply>0&&!opponentActiveProtected&&defendingInst&&opp.active===defendingInst&&defendingAbility?.poisonAttackerOnDamage&&attackingInst.hp>0){
           this.applySpecialCondition(attackingInst,'Poisoned');
         }
         this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});
