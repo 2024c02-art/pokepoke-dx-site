@@ -45,9 +45,9 @@ function execute(playerHand, playerDeck, opponentHand) {
     drawCards,
     log(message) { logs.push(message); }
   };
-  new Function('ge', 's', 'opp', 'side', 'getCardDisplayName',
+  new Function('ge', 's', 'opp', 'side', 'attC', 'getCardDisplayName',
     'return function(){' + branch + '};'
-  )(parsed, player, opponent, 'player', () => 'Aipom').call(context);
+  )(parsed, player, opponent, 'player', { name: 'Imitate' }, () => 'Aipom').call(context);
   return { player, opponent, logs };
 }
 
