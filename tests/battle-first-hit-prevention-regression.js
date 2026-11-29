@@ -42,6 +42,30 @@ assert.equal(inst.firstAttackDamagePrevented,false);
 inst={cardId:'normal',hp:100};
 assert.equal(prevent.call(context,inst,30,false),30,'Pokémon without the Ability take normal damage');
 
+// Bench attacks must consume the same one-time shield, not only Active damage.
+const applyBenchDamage=new Function('CARD_MAP','getCardDisplayName',
+  'return ({'+method('applyOpponentBenchDamage')+'}).applyOpponentBenchDamage;'
+)(CARD_MAP,card=>card?.name||'Pokémon');
+inst=target();
+inst.hp=120;
+const benchContext={
+  o:{bench:[inst]},p:{bench:[]},log(message){this.lastLog=message;},
+  attackDamageAfterDefenses(_target,amount){return amount;},
+  preventFirstAttackDamage:prevent.bind(context)
+};
+let benchResult=applyBenchDamage.call(benchContext,'player',[0],30,'Fire',false,'ベンチへのワザ');
+assert.equal(benchResult[0].damage,0,'the first Bench attack damage must be prevented');
+assert.equal(inst.hp,120);
+assert.equal(inst.firstAttackDamagePrevented,true);
+benchResult=applyBenchDamage.call(benchContext,'player',[0],30,'Fire',false,'ベンチへのワザ');
+assert.equal(benchResult[0].damage,30,'the next Bench attack damage must apply normally');
+assert.equal(inst.hp,90);
+
+// Multi-target, all-Bench and random-damage paths all use the same shield.
+assert.match(html,/this\.preventFirstAttackDamage\(target,baseDamage,false\)/);
+assert.match(html,/this\.preventFirstAttackDamage\(b,damage,false\)/);
+assert.match(html,/this\.preventFirstAttackDamage\(target\.inst,damageResult\.final,false\)/);
+
 // The attack resolver uses the protected amount for HP, healing, reactions, and VFX.
 assert.match(html,/const damageToApply=this\.preventFirstAttackDamage\(opp\.active,dmg,opponentActiveProtected\);/);
 assert.match(html,/if\(damageToApply>0\)\{\s*opp\.active\.hp -= damageToApply;/);
