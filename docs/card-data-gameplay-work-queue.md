@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-29 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,018 records**
-- Catalog prints matched to details: **3,014**
-- Missing embedded Japanese detail: **868 prints** (**77.64%** coverage)
+- Embedded Japanese details: **3,026 records**
+- Catalog prints matched to details: **3,022**
+- Missing embedded Japanese detail: **860 prints** (**77.85%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 868 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 860 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -120,6 +120,15 @@ These are review candidates, not confirmed unsupported cards. Some may already h
 - Each record retains its individual GameVika Japanese card-page URL. GameVika is an unofficial fan reference, not an official Pokémon publication.
 - Expanded the coverage regression test for these four cards and the two nontrivial attack effects.
 - Current embedded Japanese detail gap: **868 prints** (**77.64%** print-level coverage).
+
+
+## Japanese detail batch completed — A1a cards 053–060 (2026-11-29)
+
+- Added **8 print-level Japanese records**: A1A-053 (フシデ), A1A-054 (ホイーガ), A1A-055 (ペンドラー), A1A-056 (クリムガン), A1A-057 (ポッポ), A1A-058 (ピジョン), A1A-059 (ピジョットex), and A1A-060 (ケンタロス).
+- Added HP, type, stage, weakness, retreat, attack names, Energy costs, and effects. This includes Poison and Poison-conditioned bonus damage, クリムガン's さめはだ Ability, ピジョットex's opponent-Bench-count bonus, and ケンタロス's Pokémon ex condition.
+- Each record retains an individual GameVika Japanese card-page URL. The pages were used for printed card stats, attack names, costs, and Japanese effect wording; GameVika is an unofficial fan reference, not an official Pokémon publication.
+- Expanded the coverage regression test for all eight cards and their key effects.
+- Current embedded Japanese detail gap: **860 prints** (**77.85%** print-level coverage).
 
 ## Prioritized implementation plan
 
