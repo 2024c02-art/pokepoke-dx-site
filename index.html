@@ -7261,7 +7261,7 @@ const PACK_CATALOG_DATA = {
         if(/^As long as this (?:Pokémon|Pokemon) is on your Bench, prevent all damage done to this (?:Pokémon|Pokemon) by attacks$/i.test(t))return {passive:true,preventDamageWhileBenched:true};
         if((m=t.match(/^Attacks used by your \[([A-Za-z]+)\] (?:Pokémon|Pokemon) do \+(\d+) damage to your opponent's Active (?:Pokémon|Pokemon)$/i)))return {passive:true,passiveAttackDamageBonusType:typeOf(m[1]),passiveAttackDamageBonus:Number(m[2])};
         if((m=t.match(/^If you have Arceus(?: or Arceus)?(?: ex)? in play, attacks used by this (?:Pokémon|Pokemon) do \+(\d+) damage to your opponent's Active (?:Pokémon|Pokemon)$/i)))return {passive:true,passiveAttackDamageBonusIfNamedPokemonInPlay:'Arceus',passiveAttackDamageBonus:Number(m[1])};
-        if(/^If you have Arceus(?: or Arceus)?(?: ex)? in play, this (?:Pokémon|Pokemon) has no Retreat Cost$/i.test(t))return {passive:true,retreatCostZeroIfNamedPokemonInPlay:'Arceus'};
+        if((m=t.match(/^If you have ([A-Za-z][A-Za-z0-9'♀♂ .-]*) in play, this (?:Pokémon|Pokemon) has no Retreat Cost$/i)))return {passive:true,retreatCostZeroIfNamedPokemonInPlay:m[1].trim()};
         if((m=t.match(/^If you have Arceus(?: or Arceus)?(?: ex)? in play, this (?:Pokémon|Pokemon) takes [−–-](\d+) damage from attacks$/i)))return {passive:true,passiveDamageReductionIfNamedPokemonInPlay:'Arceus',passiveDamageReduction:Number(m[1])};
         if((m=t.match(/^If you have Arceus(?: or Arceus)?(?: ex)? in play, attacks used by this (?:Pokémon|Pokemon) cost (\d+) less \[([A-Za-z]+)\] Energy$/i)))return {passive:true,attackCostReductionIfNamedPokemonInPlay:'Arceus',attackCostReduction:Number(m[1]),attackCostReductionType:typeOf(m[2])};
         if(/^Your opponent can't play any (?:Pokémon|Pokemon) from their hand to evolve their Active (?:Pokémon|Pokemon)$/i.test(t))return {passive:true,preventOpponentActiveEvolution:true};
@@ -7275,6 +7275,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^At the end of each turn, if your opponent's Active (?:Pokémon|Pokemon) is Asleep, do (\d+) damage to that (?:Pokémon|Pokemon)$/i)))return {passive:true,damageOpponentIfAsleepAtCheckup:Number(m[1])};
         if((m=t.match(/^Your opponent's Active (?:Pokémon|Pokemon) takes \+(\d+) damage from being Poisoned$/i)))return {passive:true,opponentPoisonCheckupBonus:Number(m[1])};
         if(/^Your Active (?:Pokémon|Pokemon) has no Retreat Cost$/i.test(t))return {passive:true,activeRetreatCostZero:true};
+        if((m=t.match(/^Your Active ([A-Za-z][A-Za-z0-9'♀♂ .-]*) has no Retreat Cost$/i)))return {passive:true,activeRetreatCostZeroIfNamedPokemonInPlay:m[1].trim()};
         if(/^If this (?:Pokémon|Pokemon) has any Energy attached, it has no Retreat Cost$/i.test(t))return {passive:true,retreatCostZeroIfHasEnergy:true};
         if((m=t.match(/^As long as this (?:Pokémon|Pokemon) is on your Bench, your Active Basic (?:Pokémon|Pokemon)'s Retreat Cost is (\d+) less$/i)))return {passive:true,activeBasicRetreatCostReduction:Number(m[1])};
         if(/^During your first turn, this (?:Pokémon|Pokemon) has no Retreat Cost$/i.test(t))return {passive:true,retreatCostZeroFirstTurn:true};
@@ -11484,7 +11485,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if(ownEffect.retreatCostZeroIfHasEnergy&&inst.energies?.length)return 0;
         if(ownEffect.retreatCostZeroFirstTurn&&this.isOwnFirstTurn(side))return 0;
         if(ownEffect.retreatCostZeroIfNamedPokemonInPlay&&this.hasPokemonNamed(side,ownEffect.retreatCostZeroIfNamedPokemonInPlay))return 0;
-        if(inst===board?.active&&[board?.active,...(board?.bench||[])].filter(Boolean).some(p=>CARD_MAP[p.cardId]?.ability?.genericEffect?.activeRetreatCostZero))return 0;
+        if(inst===board?.active&&[board?.active,...(board?.bench||[])].filter(Boolean).some(p=>{const effect=CARD_MAP[p.cardId]?.ability?.genericEffect;return effect?.activeRetreatCostZero||(effect?.activeRetreatCostZeroIfNamedPokemonInPlay&&this.hasPokemonNamed(side,effect.activeRetreatCostZeroIfNamedPokemonInPlay));}))return 0;
         let cost=Math.max(0,Number(card?.retreat)||0);
         if(ownEffect.retreatCostReductionIfAnotherNamedPokemonInPlay&&this.hasPokemonNamed(side,ownEffect.retreatCostReductionIfAnotherNamedPokemonInPlay,inst))cost-=Math.max(0,Number(ownEffect.retreatCostReduction)||0);
         const increase=Number(inst.retreatCostIncreaseUntilTurn||0)>=this.turn?Math.max(0,Number(inst.retreatCostIncrease)||0):0;
