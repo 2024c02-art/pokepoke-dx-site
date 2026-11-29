@@ -137,7 +137,7 @@ const attackMethodEnd = html.indexOf('\n      },\n\n    ', attackMethodStart);
 assert.ok(attackMethodStart >= 0 && attackMethodEnd > attackMethodStart, 'attack method exists');
 const attackMethod = html.slice(attackMethodStart, attackMethodEnd + 8);
 assert.match(attackMethod, /const attackerIsStillActive = \(\) => s\.active === attackingInst;/);
-assert.match(attackMethod, /if\(attackerIsStillActive\(\)&&ge\.selfHealEqualDamageDone&&dmg>0\)/);
+assert.match(attackMethod, /if\(attackerIsStillActive\(\)&&ge\.selfHealEqualDamageDone&&damageToApply>0\)/);
 assert.match(attackMethod, /if\(attackerIsStillActive\(\)&&ge\.selfStatuses\)/);
 assert.match(attackMethod, /if\(attackerIsStillActive\(\)&&ge\.preventAttackDamageNextTurnIfHeads/);
 assert.match(attackMethod, /if\(attackerIsStillActive\(\)&&ge\.selfAttackDamageReductionNextTurn/);
