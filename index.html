@@ -7166,6 +7166,10 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^This attack does (\d+) more damage for each Evolution (?:Pokémon|Pokemon) on your Bench$/i)))return {bonusPerBenchEvolutionPokemon:Number(m[1])};
         if((m=t.match(/^1 of your opponent's Benched (?:Pokémon|Pokemon) is chosen at random\. This attack (?:also )?does (\d+) damage to it$/i)))return {randomOpponentPokemonDamage:Number(m[1]),randomOpponentPokemonDamageCount:1,randomOpponentPokemonDamageBenchOnly:true};
         if(/^This attack does damage to your opponent's Active (?:Pokémon|Pokemon) equal to the damage this (?:Pokémon|Pokemon) has on it$/i.test(t))return {bonusSelfDamage:true};
+        if((m=t.match(/^Change the type of the next Energy that will be generated for your opponent to 1 of the following at random: (.+)$/i))){
+          const types=[...m[1].matchAll(/\[([A-Za-z]+)\]/g)].map(x=>energyTypeFromText(x[1])).filter(Boolean);
+          if(types.length)return {randomizeNextGeneratedEnergyForOpponent:types};
+        }
         const clauses=t.split(/(?<=\.)\s+(?=[A-Z])/);
         if(clauses.length>1){const combined={};for(const clause of clauses){const part=this.parseGenericEffect(clause);if(part)Object.assign(combined,part);}if(Object.keys(combined).length)return combined;}
         return null;
@@ -10050,6 +10054,14 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         return pool.length>=remainingColorless;
       },
 
+      randomizeNextGeneratedEnergy(side,types) {
+        const board=side==='player'?this.p:this.o;
+        const candidates=(Array.isArray(types)?types:[]).filter(type=>TYPE_META[type]);
+        if(!board||!candidates.length)return null;
+        board.nextEnergy=candidates[Math.floor(Math.random()*candidates.length)];
+        return board.nextEnergy;
+      },
+
       energyEffectType(code) { const key=String(code||'').trim().toUpperCase();return ({G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless',GRASS:'Grass',FIRE:'Fire',WATER:'Water',LIGHTNING:'Lightning',PSYCHIC:'Psychic',FIGHTING:'Fighting',DARKNESS:'Darkness',METAL:'Metal',COLORLESS:'Colorless',DRAGON:'Dragon'})[key]||null; },
 
       isAttackProtected(inst) {
@@ -10876,6 +10888,10 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if (atk.fx === 'heal30') s.active.hp = Math.min(s.active.maxHp, s.active.hp + 30);
         if (atk.fx === 'heal20') s.active.hp = Math.min(s.active.maxHp, s.active.hp + 20);
         const ge=atk.genericEffect||{};
+        if(Array.isArray(ge.randomizeNextGeneratedEnergyForOpponent)&&ge.randomizeNextGeneratedEnergyForOpponent.length){
+          const changed=this.randomizeNextGeneratedEnergy(side==='player'?'opp':'player',ge.randomizeNextGeneratedEnergyForOpponent);
+          if(changed)this.log(`相手の次に発生するエネルギーが${TYPE_META[changed]?.code||changed}に変化！`);
+        }
         if(ge.attachEnergyFromZone>0){
           const energyType=ge.attachEnergyType;
           const hasEnergyType=Array.isArray(s.energyTypes)&&s.energyTypes.includes(energyType);
