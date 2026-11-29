@@ -59,3 +59,18 @@ GitHub Actions uploads two artifacts per regression run:
 - `card-effect-support-audit`: source effect text candidates for parser review.
 
 This snapshot is dated and should be regenerated after every data or parser update. Counts are not guarantees of full gameplay correctness.
+
+## First effect-family triage from the audit (2026-11-29)
+
+The audit sample shows shared implementation opportunities; treat the following as examples to verify against card-specific handlers, not as confirmed bugs:
+
+- **Energy-zone attachment / distribution:** a1-047 Moltres ex (coin-count attachment to Bench); a4-034 Ho-Oh ex (three Energy types distributed); a2-075 Uxie (Energy transfer to named Pokémon).
+- **Attack copying:** a1-205 Ditto; a1a-032 Mew ex; a3b-035 Mimikyu (conditional coin flip copy). Requires validating copied attack costs, targets, and effects.
+- **Knockout/self-damage and HP manipulation:** a2-089 Rampardos (self-damage on KO); a3a-058 Bewear (coin-based KO); a2-135 Bidoof (halve remaining HP); a4-082 Xatu (set HP to 10 on heads).
+- **Random/repeated multi-target:** a4-031 Magcargo (random Pokémon selected repeatedly; damage must accumulate by target).
+- **Reveal/discard/shuffle:** a1a-031 Mew (reveal hand); a2-140 Purugly (select and shuffle a card from opponent's hand); a3a-045 Purrloin (discard opponent's Active Tools).
+- **Delayed attack reactions / prevention:** a3-039 Alolan Sandslash and a3b-048 Togedemaru (attack retaliation); a4-131 Chansey (coin-based attack prevention).
+- **Ability energy/position/state changes:** a3a-062 Celesteela (Ultra Beast switch); a3b-009 Flareon ex (discard Energy to attach from discard plus self-damage); a4a-037 Latios (conditional retreat cost); b1-073 Greninja ex (switch Active Water Pokémon); b2-103 Spiritomb (KO-triggered spread damage).
+- **Global/passive modifiers and restrictions:** b1-018 Lilligant (+HP to Grass Pokémon); a4-084 Unown (damage reduction); a4-085 Unown (attack bonus); a3-075 Banette (restrict Energy attachment); a3-140 Oranguru (attack and retreat cost increase).
+
+Suggested implementation sequence: reusable target/selection resolver → random/repeated target accumulation → Energy attachment/distribution → reveal/hand manipulation → delayed reaction/prevention → global modifiers and conditional Abilities. Add focused regression tests for each family before unlocking more cards.
