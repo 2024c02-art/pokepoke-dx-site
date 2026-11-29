@@ -51,7 +51,11 @@ function audit(html) {
   const matchedIds = detailIds.filter(id => catalogIds.has(id));
   const missingJapaneseDetails = [...prints.values()]
     .filter(record => !detailIdSet.has(record.id))
-    .sort((a, b) => a.id.localeCompare(b.id));
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map(record => ({
+      ...record,
+      japaneseReferenceUrl: 'https://www.pokemontcgpocket.app/ja/card/' + encodeURIComponent(record.id)
+    }));
 
   const summary = {
     packCatalogDefinitions: definitions.length,

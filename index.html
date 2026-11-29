@@ -6940,6 +6940,17 @@ const PACK_CATALOG_DATA = {
       return true;
     }
 
+    // Reuse an already-implemented Trainer effect only for a matching, playable reprint.
+    // Keep this print's own ID and collection identity; execTrainer resolves the effect alias.
+    function inheritTrainerReprintEffect(card,playablePeer) {
+      if(!card||!playablePeer||card.category!=='Trainer'||playablePeer.category!=='Trainer'||playablePeer.collectionOnly||!String(playablePeer.id||'').trim())return false;
+      card.playableEffectCardId=String(playablePeer.playableEffectCardId||playablePeer.id);
+      if(playablePeer.subType)card.subType=playablePeer.subType;
+      card.collectionOnly=false;
+      card.detailStatus=playablePeer.detailStatus||'available-en';
+      return true;
+    }
+
     // Supplemental card data: gameplay + collection rarity, fetched per set only when needed.
     // Source dataset: PocketDecks/pokemon-tcg-pocket-cards v5 (AGPL-3.0-or-later).
     const CARD_DATA_SUPPLEMENT = {
@@ -6988,7 +6999,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^Move (all|a|1|\d+)(?: random)?(?: \[([A-Za-z]+)\])? Energy from this (?:Pokémon|Pokemon) to 1 of your Benched (?:Pokémon|Pokemon)$/i)))return {moveEnergyToBench:/^all$/i.test(m[1])?-1:Number(m[1]==='a'?1:m[1]),moveEnergyRandom:/random/i.test(t),moveEnergyType:energyTypeFromText(m[2])};
 
         if((m=t.match(/^1 of your opponent's (?:Pokémon|Pokemon) is chosen at random\. Do (\d+) damage to it$/i))) return {randomOpponentPokemonDamage:Number(m[1]),randomOpponentPokemonDamageCount:1};
-        if((m=t.match(/^1 of your opponent's (?:Pokémon|Pokemon) is chosen at random (\d+) times?\. For each time a (?:Pokémon|Pokemon) was chosen, do (\d+) damage to it$/i))) return {randomOpponentPokemonDamage:Number(m[2]),randomOpponentPokemonDamageCount:Number(m[1])};
+        if((m=t.match(/^1 of your opponent's (?:Benched )?(?:Pokémon|Pokemon) is chosen at random (\d+) times?\. For each time a (?:Pokémon|Pokemon) was chosen, (?:also )?do (\d+) damage to it$/i))) return {randomOpponentPokemonDamage:Number(m[2]),randomOpponentPokemonDamageCount:Number(m[1]),randomOpponentPokemonDamageBenchOnly:/Benched/i.test(t)};
         if((m=t.match(/^This attack (?:also )?does (\d+) damage to 1 of your opponent's (?:Pokémon|Pokemon)(?: that (?:has damage on it|have damage on them))?$/i))) return {opponentPokemonDamage:Number(m[1]),opponentPokemonDamageRequiresDamage:/that (?:has damage on it|have damage on them)/i.test(t)};
         if((m=t.match(/^If your opponent's Active (?:Pokémon|Pokemon) is (Poisoned|Burned|Asleep|Paralyzed|Confused), this attack does (\d+) more damage$/i))) return {bonusIfOpponentStatus:m[1].toLowerCase(),bonusIfOpponentStatusDamage:Number(m[2])};
         if((m=t.match(/^If your opponent's Active (?:Pokémon|Pokemon) is affected by a Special Condition, this attack does (\d+) more damage$/i))) return {bonusIfOpponentSpecialCondition:Number(m[1])};
@@ -7010,6 +7021,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^This attack does (\d+) more damage for each point your opponent has taken$/i))) return {bonusPerOpponentPoint:Number(m[1])};
         if((m=t.match(/^This attack does (\d+) more damage for each Energy attached to this (?:Pokémon|Pokemon)$/i))) return {bonusPerEnergy:Number(m[1])};
         if((m=t.match(/^This attack does (\d+) more damage for each Energy attached to your opponent's Active (?:Pokémon|Pokemon)$/i))) return {bonusPerOpponentEnergy:Number(m[1])};
+        if((m=t.match(/^If the amount of Energy attached to both Active (?:Pokémon|Pokemon) is (\d+) or more, this attack does (\d+) more damage$/i)))return {bonusIfTotalActiveEnergyAtLeast:Number(m[1]),bonusIfTotalActiveEnergyAtLeastDamage:Number(m[2])};
         if((m=t.match(/^This attack does (\d+) damage for each of your Benched \[([A-Za-z]+)\] (?:Pokémon|Pokemon)$/i))) return {bonusPerBenchPokemon:Number(m[1]),benchPokemonType:this.energyEffectType(m[2])};
         if((m=t.match(/^This attack does (\d+) more damage for each damage counter on this (?:Pokémon|Pokemon)$/i))) return {bonusPerDamageCounter:Number(m[1])};
         if((m=t.match(/^This attack (?:also )?does (\d+) damage to each of your opponent's Benched (?:Pokémon|Pokemon)$/i))) return {benchAllDamage:Number(m[1])};
@@ -7122,7 +7134,7 @@ const PACK_CATALOG_DATA = {
         if(/^Flip a coin\. If tails, during your next turn, this (?:Pokémon|Pokemon) can't attack$/i.test(t)) return {coinCount:1,selfCannotAttackNextTurnIfTails:true};
         if((m=t.match(/^Flip a coin for each Energy attached to this (?:Pokémon|Pokemon)\. This attack does (\d+) damage for each heads$/i)))return {coinPerEnergy:true,coinDamagePerHeads:Number(m[1])};
         if((m=t.match(/^Flip a coin for each \[([A-Za-z]+)\] Energy attached to this (?:Pokémon|Pokemon)\. This attack does (\d+) damage for each heads$/i)))return {coinPerEnergyType:energyTypeFromText(m[1]),coinDamagePerHeads:Number(m[2])};
-        if((m=t.match(/^Discard (?:a|1) random Energy from among the Energy attached to all (?:Pokémon|Pokemon) \(both yours and your opponent's\)$/i)))return {discardRandomEnergyFromAll:1};
+        if((m=t.match(/^Discard (?:a|1|(\d+)) random Energy from among the Energy attached to all (?:Pokémon|Pokemon) \(both yours and your opponent's\)$/i)))return {discardRandomEnergyFromAll:Number(m[1]||1)};
         if((m=t.match(/^Discard (\d+) random Energy from among the Energy attached to all of your (?:Pokémon|Pokemon)$/i)))return {discardRandomEnergyFromOwn:Number(m[1])};
         if(/^Discard a random Energy from both Active (?:Pokémon|Pokemon)$/i.test(t))return {discardRandomEnergyFromActives:1};
         if((m=t.match(/^This attack does (\d+) damage for each Energy attached to all of your opponent's (?:Pokémon|Pokemon)$/i)))return {damagePerOpponentEnergyInPlay:Number(m[1])};
@@ -7425,7 +7437,7 @@ const PACK_CATALOG_DATA = {
               const playablePokemon=canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,g.subtype_2);
               const gameNumber = g.deckBuilderNr == null ? '' : String(g.deckBuilderNr);
               const playablePeer = gameNumber ? CARDS.find(c => c !== card && !c.collectionOnly &&
-                c.category === 'Pokemon' && String(c.deckBuilderNr ?? c.enDetail?.deckBuilderNr ?? '') === gameNumber) : null;
+                c.category === category && String(c.deckBuilderNr ?? c.enDetail?.deckBuilderNr ?? '') === gameNumber) : null;
               if(playablePeer && category==='Pokemon'){
                 card.category=playablePeer.category; card.stage=playablePeer.stage; card.evolvesFrom=playablePeer.evolvesFrom;
                 card.type=playablePeer.type; card.hp=playablePeer.hp; card.weakness=playablePeer.weakness; card.retreat=playablePeer.retreat;
@@ -7436,6 +7448,8 @@ const PACK_CATALOG_DATA = {
                 card.dataVerificationIssues=[...new Set([...(card.dataVerificationIssues||[]),...(playablePeer.dataVerificationIssues||[])])];
                 card.dataVerified=!!card.dataVerified&&!!playablePeer.dataVerified&&card.dataVerificationIssues.length===0;
                 card.dataSourceLabel=playablePeer.dataSourceLabel||card.dataSourceLabel;
+              }else if(playablePeer && category==='Trainer'){
+                inheritTrainerReprintEffect(card,playablePeer);
               }else if(playablePokemon && !unlockedDeckNr.has(gameNumber)){
                 card.collectionOnly=false; card.detailStatus=JAPANESE_CARD_DETAILS[record.key]?'available':'available-en';
                 if(gameNumber) unlockedDeckNr.add(gameNumber);
@@ -9645,6 +9659,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         const s = side === 'player' ? this.p : this.o, opp = side === 'player' ? this.o : this.p;
         const id = s.hand[hIdx], c = CARD_MAP[id];
         if (!c) return;
+        const effectId=c.playableEffectCardId||c.id;
         if(c.category==='Trainer' && Number(s.trainerBlockedUntilTurn||0)>=this.turn){
           if(side==='player')ui.toast('ワザの効果で、次の番までトレーナーズを使えません');
           return;
@@ -9733,8 +9748,8 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if (c.subType === 'Supporter') s.supporterUsed = true;
         sound.draw();
 
-        if (c.id === 't_prof_research') { this.drawCards(side, 2); this.log('博士の研究で山札を2枚引いた！'); }
-        else if (c.id === 't_pokeball') {
+        if (effectId === 't_prof_research') { this.drawCards(side, 2); this.log('博士の研究で山札を2枚引いた！'); }
+        else if (effectId === 't_pokeball') {
           const bIdx = s.deck.findIndex(x => CARD_MAP[x]?.category === 'Pokemon' && CARD_MAP[x]?.stage === 'Basic');
           if (bIdx !== -1 && s.hand.length < 10) {
             const fId = s.deck.splice(bIdx, 1)[0]; s.hand.push(fId);
@@ -9742,7 +9757,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
             this.log(`モンスターボールで${side === 'player' ? getCardDisplayName(CARD_MAP[fId]) : 'たねポケモン'}を手札に加えた！`);
           } else this.log('モンスターボールを使ったが対象がいなかった');
         }
-        else if (c.id === 't_potion') {
+        else if (effectId === 't_potion') {
           const targets = [{ z: 'active', i: 0, inst: s.active }, ...s.bench.map((inst, i) => ({ z: 'bench', i, inst }))]
             .filter(t => t.inst && t.inst.hp < t.inst.maxHp);
           if (side === 'player') {
@@ -9758,9 +9773,9 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
             this.log('相手はきずぐすりでHPを20回復した！');
           }
         }
-        else if (c.id === 't_x_speed') { s.retreatDiscount += 1; this.log('スピーダー！にげるエネルギーが1個少なくなる！'); }
-        else if (c.id === 't_giovanni') { s.dmgBonus += 10; this.showCutin('SUPPORTER', 'サカキ：ワザダメージ +10！'); this.log('サカキ！この番のワザのダメージ+10！'); }
-        else if (c.id === 't_sabrina') {
+        else if (effectId === 't_x_speed') { s.retreatDiscount += 1; this.log('スピーダー！にげるエネルギーが1個少なくなる！'); }
+        else if (effectId === 't_giovanni') { s.dmgBonus += 10; this.showCutin('SUPPORTER', 'サカキ：ワザダメージ +10！'); this.log('サカキ！この番のワザのダメージ+10！'); }
+        else if (effectId === 't_sabrina') {
           if (opp.bench.length > 0 && opp.active) {
             this.showCutin('SUPPORTER', 'ナツメ：バトルポケモン交代！');
             this.log('ナツメ！相手のバトルポケモンをベンチと入れ替える！');
@@ -9788,7 +9803,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
             return;
           } else this.log('ナツメを使ったが相手ベンチがいなかった');
         }
-        else if (c.id === 't_misty') {
+        else if (effectId === 't_misty') {
           const targets = [{ z: 'active', i: 0, inst: s.active }, ...s.bench.map((inst, i) => ({ z: 'bench', i, inst }))]
             .filter(t => t.inst && CARD_MAP[t.inst.cardId].type === 'Water');
           if (!targets.length) this.log('カスミを使ったが水ポケモンがいなかった');
@@ -9800,7 +9815,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
             const t = targets[0]; this.resolveMisty(side, t.z, t.i);
           }
         }
-        else if (c.id === 't_erika') {
+        else if (effectId === 't_erika') {
           const targets = [{ z: 'active', i: 0, inst: s.active }, ...s.bench.map((inst, i) => ({ z: 'bench', i, inst }))]
             .filter(t => t.inst && CARD_MAP[t.inst.cardId].type === 'Grass');
           if (!targets.length) this.log('エリカを使ったが回復できる草ポケモンがいなかった');
@@ -9813,7 +9828,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
             this.resolveErika(side, t.z, t.i);
           }
         }
-        else if (c.id === 't_red_card') {
+        else if (effectId === 't_red_card') {
           if (this.isOnlineP2P && side === 'player') {
             try { onlineLobby.conn?.send({ type: 'REMOTE_EFFECT', effect: 'red_card' }); } catch (e) { ui.toast('レッドカードの効果送信に失敗しました'); }
             this.log('レッドカード！相手の手札を山札に戻して3枚引かせた！');
@@ -10095,6 +10110,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if(atk.genericEffect?.bonusPerEnergy) dmg += Number(atk.genericEffect.bonusPerEnergy||0)*attInst.energies.length;
         if(atk.genericEffect?.bonusPerOpponentEnergy) dmg += Number(atk.genericEffect.bonusPerOpponentEnergy||0)*opp.active.energies.length;
         if(atk.genericEffect?.damagePerOpponentEnergyActive) dmg += Number(atk.genericEffect.damagePerOpponentEnergyActive||0)*opp.active.energies.length;
+        if(atk.genericEffect?.bonusIfTotalActiveEnergyAtLeast&&[s.active,opp.active].filter(Boolean).reduce((total,inst)=>total+(inst.energies?.length||0),0)>=Number(atk.genericEffect.bonusIfTotalActiveEnergyAtLeast))dmg+=Number(atk.genericEffect.bonusIfTotalActiveEnergyAtLeastDamage||0);
         if(atk.genericEffect?.damagePerOpponentEnergyInPlay) dmg += Number(atk.genericEffect.damagePerOpponentEnergyInPlay||0)*[opp.active,...opp.bench].filter(Boolean).reduce((sum,p)=>sum+(p.energies?.length||0),0);
         if(atk.genericEffect?.minUniqueEnergyTypes&&new Set(attInst.energies).size>=Number(atk.genericEffect.minUniqueEnergyTypes))dmg+=Number(atk.genericEffect.bonusIfUniqueEnergyTypes||0);
         if(atk.genericEffect?.bonusPerBenchPokemon) { const type=this.energyEffectType(atk.genericEffect.benchPokemonType); const benchCount=s.bench.filter(b=>!type||CARD_MAP[b.cardId]?.type===type).length; dmg += Number(atk.genericEffect.bonusPerBenchPokemon||0)*benchCount; }
@@ -11052,7 +11068,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
             const targets=[
               ...(opp.active?[{zone:'active',index:0,inst:opp.active}]:[]),
               ...opp.bench.map((inst,index)=>({zone:'bench',index,inst}))
-            ].filter(target=>target.inst&&target.inst.hp>0);
+            ].filter(target=>target.inst&&target.inst.hp>0&&(!ge.randomOpponentPokemonDamageBenchOnly||target.zone==='bench'));
             if(!targets.length) break;
             const target=targets[Math.floor(Math.random()*targets.length)];
             const targetCard=CARD_MAP[target.inst.cardId];

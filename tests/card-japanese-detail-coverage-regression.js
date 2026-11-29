@@ -19,7 +19,8 @@ assert.ok(missingJapaneseDetails.every(record =>
   record.setCode &&
   record.collectorNumber &&
   record.catalogNames.length > 0 &&
-  record.packCatalogKeys.length > 0
+  record.packCatalogKeys.length > 0 &&
+  record.japaneseReferenceUrl === 'https://www.pokemontcgpocket.app/ja/card/' + encodeURIComponent(record.id)
 ), 'every missing print must include its ID, set, collector number, catalogue name, and pack source');
 assert.ok(summary.embeddedDetailCoveragePercent >= 76.3,
   'embedded Japanese card detail coverage must not regress below the audited baseline');

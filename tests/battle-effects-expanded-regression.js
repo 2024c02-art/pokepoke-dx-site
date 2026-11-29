@@ -15,6 +15,8 @@ const ctx={
   }
 };
 const cases=[
+  ["If the amount of Energy attached to both Active Pokémon is 5 or more, this attack does 60 more damage",'bonusIfTotalActiveEnergyAtLeast',5],
+  ["Discard 2 random Energy from among the Energy attached to all Pokémon (both yours and your opponent's)",'discardRandomEnergyFromAll',2],
   ["During your opponent's next turn, attacks used by the Defending Pokémon do −20 damage.",'defendingAttackDamageReductionNextTurn',20],
   ["During your opponent's next turn, the Defending Pokémon can't attack.",'defendingCannotAttackNextTurn',true],
   ["If the Defending Pokémon is a Basic Pokémon, it can't attack during your opponent's next turn.",'defendingCannotAttackNextTurnIfBasic',true],
@@ -44,6 +46,11 @@ const cases=[
 ["During your next turn, this Pokémon can't use Frenzy Plant.","selfCannotUseAttackNextTurn","Frenzy Plant"]
 ];
 for(const [text,key,expected] of cases){const parsed=parse.call(ctx,text);assert.ok(parsed,'unparsed effect: '+text);assert.equal(parsed[key],expected,'wrong parsed value: '+text);}
+const randomBenchEffect=parse.call(ctx,"1 of your opponent's Benched Pokémon is chosen at random 3 times. For each time a Pokémon was chosen, also do 20 damage to it.");
+assert.equal(randomBenchEffect?.randomOpponentPokemonDamage,20,'random Bench hit damage');
+assert.equal(randomBenchEffect?.randomOpponentPokemonDamageCount,3,'random Bench hit count');
+assert.equal(randomBenchEffect?.randomOpponentPokemonDamageBenchOnly,true,'random hits must stay on the Bench');
+assert.match(html,/!ge\.randomOpponentPokemonDamageBenchOnly\|\|target\.zone==='bench'/,'Bench-only random damage must not select the Active Pokémon');
 const movedActiveEffect=parse.call(ctx,
   "If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 60 more damage.");
 assert.equal(movedActiveEffect.bonusIfMovedFromBenchToActive,60,
@@ -69,7 +76,7 @@ const calc=new Function('CARD_MAP',`return ({${calcSource}}).calcDamagePreview;`
   itemDiscard:{category:'Trainer',subType:'Item'}
 });
 const engine={
-  p:{points:0,supporterUsed:false,dmgBonus:0,bench:[],discard:['grassDiscard','psychicDiscard','supporterDiscard','itemDiscard'],lastKOByOpponentAttack:{turn:-1,types:[]},sweetsRelayUsedTurn:-1,sweetsRelayUses:0},
+  p:{points:0,supporterUsed:false,dmgBonus:0,active:{energies:[]},bench:[],discard:['grassDiscard','psychicDiscard','supporterDiscard','itemDiscard'],lastKOByOpponentAttack:{turn:-1,types:[]},sweetsRelayUsedTurn:-1,sweetsRelayUses:0},
   o:{points:0,active:{energies:[]},bench:[]},
   turn:3,
   energyEffectType:code=>ctx.energyMap[String(code||'').toUpperCase()]||null,
@@ -375,5 +382,13 @@ try{
 } finally {
   Math.random=originalRandom;
 }
+
+const totalActiveEnergyEffect=parse.call(ctx,'If the amount of Energy attached to both Active Pokémon is 5 or more, this attack does 60 more damage.');
+const fiveEnergyContext={...engine,p:{...engine.p,active:{energies:['Fire','Water']}},o:{...engine.o,active:{energies:['Grass','Metal','Psychic']}}};
+assert.equal(calc.call(fiveEnergyContext,attacker,{...baseAttack,genericEffect:totalActiveEnergyEffect},def,'player').final,110,
+  'the combined Active Energy threshold adds the printed damage bonus');
+const fourEnergyContext={...engine,p:{...engine.p,active:{energies:['Fire','Water']}},o:{...engine.o,active:{energies:['Grass','Metal']}}};
+assert.equal(calc.call(fourEnergyContext,attacker,{...baseAttack,genericEffect:totalActiveEnergyEffect},def,'player').final,50,
+  'the combined Active Energy bonus does not apply below the threshold');
 
 console.log('All expanded battle-effect regression checks passed.');
