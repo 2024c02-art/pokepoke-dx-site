@@ -60,7 +60,8 @@ assert.ok(html.includes('this.attackDamageWithActiveWeakness(target.inst,baseDam
   'random damage must use Active-aware Weakness calculation');
 assert.ok(html.includes('this.attackDamageWithActiveWeakness(target,targetRawDamage'),
   'selected target extra damage must use Active-aware Weakness calculation');
-assert.ok(html.includes('const damage=this.attackDamageAfterDefenses(target,Number(amount)||0,attackerType,attackerIsEx);'),
-  'Bench-target damage must use defenses without applying Weakness');
+assert.ok(html.includes('const baseDamage=this.attackDamageAfterDefenses(target,Number(amount)||0,attackerType,attackerIsEx);') &&
+  html.includes('const damage=this.preventFirstAttackDamage(target,baseDamage,false);'),
+  'Bench-target damage must use defenses without applying Weakness before first-hit prevention');
 
 console.log('All Active/Bench Weakness calculation regressions passed.');
