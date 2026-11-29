@@ -6,9 +6,9 @@ Generated from the GitHub Actions audits on 2026-11-29 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **2,967 records**
-- Catalog prints matched to details: **2,963**
-- Missing embedded Japanese detail: **919 prints** (**76.33%** coverage)
+- Embedded Japanese details: **2,978 records**
+- Catalog prints matched to details: **2,974**
+- Missing embedded Japanese detail: **908 prints** (**76.61%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
@@ -22,6 +22,14 @@ The exact 919 missing print IDs are produced by the CI artifact `japanese-card-d
 - Unique card IDs with candidates: **349**
 
 These are review candidates, not confirmed unsupported cards. Some may already have card-specific handlers outside generic parsers. The CI artifact `card-effect-support-audit` contains the full candidate records and source effect text.
+
+## Japanese detail batch completed (2026-11-29)
+
+- Added **11 print-level Japanese records**: A1A-001 through A1A-011 (タマタマ〜ギャロップ).
+- Each record includes card name, HP, type, evolution stage, weakness, retreat cost, attack name, damage, energy cost, and attack text; ジャローダ also includes its 特性 name and text.
+- Source: Pocket-DB, an **unofficial fan archive based on game files**. Each record retains its individual source URL. The values were checked against the corresponding PocketDecks v5 gameplay records; this does not make either reference source an official source.
+- Improved comparison normalization so display suffixes such as 80+ / 50x, implied single-coin wording, and passive references to attached Energy do not create false conflicts. All 11 added records passed the runtime comparator against their English print records.
+- Remaining embedded Japanese detail gap after this batch: **908 prints**. Continue in collector-number batches and do not infer unverified fields.
 
 ## Prioritized implementation plan
 
