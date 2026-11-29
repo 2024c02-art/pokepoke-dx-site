@@ -7215,6 +7215,8 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^Once during your turn, (?:if this (?:Pokémon|Pokemon) is in the Active Spot, )?you may make your opponent's Active (?:Pokémon|Pokemon) (Poisoned|Burned|Asleep|Paralyzed|Confused)$/i)))return {action:'applyOpponentStatus',status:m[1],requiresActive:/if this (?:Pokémon|Pokemon) is in the Active Spot/i.test(t)};
         if((m=t.match(/^Once during your turn, (?:(?:if this (?:Pokémon|Pokemon) is in the Active Spot), )?you may flip a coin\. If heads, your opponent's Active (?:Pokémon|Pokemon) is now (Poisoned|Burned|Asleep|Paralyzed|Confused)$/i)))return {action:'applyOpponentStatusIfHeads',status:m[1],requiresActive:/if this (?:Pokémon|Pokemon) is in the Active Spot/i.test(t)};
         if((m=t.match(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is damaged by an attack from your opponent's (?:Pokémon|Pokemon), do (\d+) damage to the Attacking (?:Pokémon|Pokemon)$/i)))return {passive:true,counterDamageOnAttack:Number(m[1]),requiresActive:true};
+        if(/^If this (?:Pokémon|Pokemon) would be Knocked Out by damage from an attack, flip a coin\. If heads, this (?:Pokémon|Pokemon) is not Knocked Out, and its remaining HP becomes 10$/i.test(t))return {preventKnockoutIfHeadsSetHp:10};
+        if(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is Knocked Out by damage from an attack from your opponent's (?:Pokémon|Pokemon), flip a coin\. If heads, the Attacking (?:Pokémon|Pokemon) is Knocked Out$/i.test(t))return {knockoutAttackerIfHeadsOnActiveKnockout:true};
         if((m=t.match(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is Knocked Out by damage from an attack from your opponent's (?:Pokémon|Pokemon), do (\d+) damage to the Attacking (?:Pokémon|Pokemon)$/i)))return {passive:true,counterDamageOnKnockout:Number(m[1]),requiresActive:true};
         if(/^This (?:Pokémon|Pokemon) can't be affected by any Special Conditions$/i.test(t))return {passive:true,preventSpecialConditions:true};
         if((m=t.match(/^Each of your (?:Pokémon|Pokemon) that has any \[([A-Za-z]+)\] Energy attached recovers from all Special Conditions and can't be affected by any Special Conditions$/i)))return {passive:true,conditionImmunityEnergyType:typeOf(m[1])};
@@ -11113,12 +11115,40 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if(this.over)return false;
         const boards={player:this.p,opp:this.o};
         const defenderSide=attackingSide==='player'?'opp':attackingSide==='opp'?'player':null;
+        // Knockout-prevention Abilities resolve before points or discard are assigned.
+        if(attackingSide&&defenderSide){
+          const defenderBoard=boards[defenderSide];
+          for(const target of [defenderBoard.active,...defenderBoard.bench]){
+            if(!target||target.hp>0)continue;
+            const effect=CARD_MAP[target.cardId]?.ability?.genericEffect;
+            const remainingHp=Number(effect?.preventKnockoutIfHeadsSetHp||0);
+            if(remainingHp>0){
+              const heads=Math.random()<0.5;
+              this.log(`${getCardDisplayName(CARD_MAP[target.cardId])}の特性！コイントスは${heads?'オモテ':'ウラ'}！`);
+              if(heads){
+                target.hp=remainingHp;
+                this.log(`${getCardDisplayName(CARD_MAP[target.cardId])}はきぜつせず、残りHPが${remainingHp}になった！`);
+              }
+            }
+          }
+        }
         if(attackingSide&&defenderSide&&attackingInst&&defendingInst&&boards[defenderSide]?.active===defendingInst&&defendingInst.hp<=0){
           const counter=Number(CARD_MAP[defendingInst.cardId]?.ability?.genericEffect?.counterDamageOnKnockout||0);
           if(counter>0){
             attackingInst.hp-=counter;
             this.showDmg(attackingSide==='player'?'player-active':'opp-active',counter,false);
             this.log(`${getCardDisplayName(CARD_MAP[defendingInst.cardId])}の特性！きぜつ時に攻撃した${getCardDisplayName(CARD_MAP[attackingInst.cardId])}に${counter}ダメージ！`);
+          }
+        }
+        if(attackingSide&&defenderSide&&attackingInst&&defendingInst&&boards[defenderSide]?.active===defendingInst&&defendingInst.hp<=0){
+          const effect=CARD_MAP[defendingInst.cardId]?.ability?.genericEffect;
+          if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){
+            const heads=Math.random()<0.5;
+            this.log(`${getCardDisplayName(CARD_MAP[defendingInst.cardId])}の特性！コイントスは${heads?'オモテ':'ウラ'}！`);
+            if(heads){
+              attackingInst.hp=0;
+              this.log(`${getCardDisplayName(CARD_MAP[attackingInst.cardId])}もきぜつ！`);
+            }
           }
         }
         const knockedOut=[];
