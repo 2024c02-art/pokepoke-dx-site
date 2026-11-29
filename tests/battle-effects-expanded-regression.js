@@ -395,10 +395,10 @@ assert.equal(calc.call(fourEnergyContext,attacker,{...baseAttack,genericEffect:t
   'the combined Active Energy bonus does not apply below the threshold');
 
 const lightningThresholdEffect=parse.call(ctx,'If you have 4 or more [L] Energy in play, this attack does 70 more damage.');
-const lightningThresholdContext={...engine,p:{...engine.p,active:{energies:['Lightning','Fire']},bench:[{cardId:'attacker',energies:['Lightning','Water']}]}};
+const lightningThresholdContext={...engine,p:{...engine.p,active:{energies:['Lightning','Lightning','Fire']},bench:[{cardId:'attacker',energies:['Lightning','Lightning','Water']}]}};
 assert.equal(calc.call(lightningThresholdContext,attacker,{...baseAttack,genericEffect:lightningThresholdEffect},def,'player').final,120,
   'four matching Energy across own Pokémon activate the damage bonus');
-const threeLightningContext={...engine,p:{...engine.p,active:{energies:['Lightning','Fire']},bench:[{cardId:'attacker',energies:['Water']}]}};
+const threeLightningContext={...engine,p:{...engine.p,active:{energies:['Lightning','Lightning','Fire']},bench:[{cardId:'attacker',energies:['Lightning','Water']}]}};
 assert.equal(calc.call(threeLightningContext,attacker,{...baseAttack,genericEffect:lightningThresholdEffect},def,'player').final,50,
   'fewer matching Energy do not activate the damage bonus');
 const psychicPerEnergyEffect=parse.call(ctx,'This attack does 20 more damage for each [P] Energy attached to all of your Pokémon.');
