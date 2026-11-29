@@ -1,0 +1,50 @@
+// Regression coverage for first-hit prevention Abilities such as Mimikyu ex.
+'use strict';
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+
+function method(name,signature){
+  const start=html.indexOf(signature||('\n      '+name+'('));
+  assert.ok(start>=0,'missing method: '+name);
+  const end=html.indexOf('\n      },',start);
+  assert.ok(end>start,'could not find method end: '+name);
+  return html.slice(start,end+8);
+}
+
+const parseAbility=new Function('return ({'+method('parseGenericAbility')+'}).parseGenericAbility;')();
+const parserContext={energyMap:{G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'}};
+const effect=parseAbility.call(parserContext,
+  'When this Pokémon is first damaged by an attack after coming into play, prevent that damage');
+assert.deepEqual(effect,{passive:true,preventFirstAttackDamageOnce:true});
+
+const CARD_MAP={
+  mimic:{name:'Mimikyu ex',ability:{genericEffect:effect}},
+  normal:{name:'Normal Pokémon'}
+};
+const prevent=new Function('CARD_MAP','getCardDisplayName',
+  'return ({'+method('preventFirstAttackDamage')+'}).preventFirstAttackDamage;'
+)(CARD_MAP,card=>card?.name||'Pokémon');
+const logs=[];
+const context={log(message){logs.push(message);}};
+const target=()=>({cardId:'mimic',hp:120,firstAttackDamagePrevented:false});
+let inst=target();
+assert.equal(prevent.call(context,inst,80,false),0,'first attack damage must be prevented');
+assert.equal(inst.hp,120,'the helper must leave HP unchanged');
+assert.equal(inst.firstAttackDamagePrevented,true,'the one-time shield must be consumed');
+assert.equal(prevent.call(context,inst,30,false),30,'later attacks deal normal damage');
+assert.equal(prevent.call(context,inst,0,false),0,'zero damage must not consume or change the shield');
+
+inst=target();
+assert.equal(prevent.call(context,inst,50,true),50,'other attack immunity does not consume the first-hit Ability');
+assert.equal(inst.firstAttackDamagePrevented,false);
+
+inst={cardId:'normal',hp:100};
+assert.equal(prevent.call(context,inst,30,false),30,'Pokémon without the Ability take normal damage');
+
+// The attack resolver uses the protected amount for HP, healing, reactions, and VFX.
+assert.match(html,/const damageToApply=this\.preventFirstAttackDamage\(opp\.active,dmg,opponentActiveProtected\);/);
+assert.match(html,/if\(damageToApply>0\)\{\s*opp\.active\.hp -= damageToApply;/);
+assert.match(html,/ge\.selfHealEqualDamageDone&&damageToApply>0/);
+assert.match(html,/if\(damageToApply>0&&!opponentActiveProtected&&defendingInst&&opp\.active===defendingInst&&defendingAbility\?\.counterDamageOnAttack>0\)/);
+console.log('All first-hit attack-damage prevention Ability regressions passed.');
