@@ -7040,6 +7040,7 @@ const PACK_CATALOG_DATA = {
         if(/^Draw a card$/i.test(t) || /^Draw 1 card$/i.test(t)) return {drawCards:1};
         if(/^Draw cards until you have the same number of cards in your hand as your opponent$/i.test(t)) return {drawUntilOpponentHandSize:true};
         if((m=t.match(/^Draw (\d+) cards?$/i))) return {drawCards:Number(m[1])};
+        if((m=t.match(/^Switch this (?:Pokémon|Pokemon) with 1 of your Benched \\[([A-Za-z]+)\\] (?:Pokémon|Pokemon)$/i)))return {switchSelf:true,switchSelfBenchPokemonType:energyTypeFromText(m[1])};
         if(/^Switch this (?:Pokémon|Pokemon) with 1 of your Benched (?:Pokémon|Pokemon)$/i.test(t)) return {switchSelf:true};
         if((m=t.match(/^If your opponent's Active (?:Pokémon|Pokemon) is a (?:Pokémon|Pokemon) ex, this attack does (\d+) more damage$/i))) return {bonusIfOpponentEx:Number(m[1])};
         if((m=t.match(/^This attack does (\d+) more damage for each of your Benched (?:Pokémon|Pokemon)$/i))) return {bonusPerBenchPokemon:Number(m[1])};
@@ -10682,7 +10683,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           }
         }
         if(pickKind&&pickKind!=='oppPokemon'&&pickKind!=='ownPokemon'&&!choice){
-          const list = (pickKind === 'oppBench' ? opp.bench : s.bench).map((b,bi)=>({...b,_targetIndex:bi})).filter(b=>pickKind==='oppBench'||((!atk.genericEffect?.attachEnergyPokemonType||CARD_MAP[b.cardId]?.type===atk.genericEffect.attachEnergyPokemonType)&&(!atk.genericEffect?.attachEnergyPokemonStage||CARD_MAP[b.cardId]?.stage===atk.genericEffect.attachEnergyPokemonStage)));
+          const list = (pickKind === 'oppBench' ? opp.bench : s.bench).map((b,bi)=>({...b,_targetIndex:bi})).filter(b=>pickKind==='oppBench'||((!atk.genericEffect?.attachEnergyPokemonType||CARD_MAP[b.cardId]?.type===atk.genericEffect.attachEnergyPokemonType)&&(!atk.genericEffect?.attachEnergyPokemonStage||CARD_MAP[b.cardId]?.stage===atk.genericEffect.attachEnergyPokemonStage)&&(!atk.genericEffect?.switchSelfBenchPokemonType||CARD_MAP[b.cardId]?.type===atk.genericEffect.switchSelfBenchPokemonType)));
           if (list.length === 0) choice = { bench: -1 };
           else if (list.length === 1) choice = { bench: list[0]._targetIndex };
           else if (side === 'player') {
@@ -11044,7 +11045,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           this.log(getCardDisplayName(CARD_MAP[defendingInst.cardId])+'の特性！攻撃した'+getCardDisplayName(attC)+'に'+counter+'ダメージ！');
         }
         this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});
-        if(!this.over&&!this.pendingSelfKO&&atk.genericEffect?.switchSelf&&s.active===attackingInst&&choice&&choice.bench>=0&&s.bench[choice.bench]){
+        if(!this.over&&!this.pendingSelfKO&&atk.genericEffect?.switchSelf&&s.active===attackingInst&&choice&&choice.bench>=0&&s.bench[choice.bench]&&(!atk.genericEffect?.switchSelfBenchPokemonType||CARD_MAP[s.bench[choice.bench].cardId]?.type===atk.genericEffect.switchSelfBenchPokemonType)){
           const outgoing=s.active;
           this.clearSpecialConditions(outgoing);
           s.active=s.bench[choice.bench];
