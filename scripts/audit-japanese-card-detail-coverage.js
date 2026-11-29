@@ -47,9 +47,10 @@ function audit(html) {
   const details = JSON.parse(html.slice(jsonStart, detailEnd));
   const detailIds = Object.keys(details).map(id => id.toUpperCase());
   const catalogIds = new Set(prints.keys());
+  const detailIdSet = new Set(detailIds);
   const matchedIds = detailIds.filter(id => catalogIds.has(id));
   const missingJapaneseDetails = [...prints.values()]
-    .filter(record => !Object.prototype.hasOwnProperty.call(details, record.id))
+    .filter(record => !detailIdSet.has(record.id))
     .sort((a, b) => a.id.localeCompare(b.id));
 
   const summary = {
