@@ -1,0 +1,129 @@
+// Regression coverage for Knockout-prevention and KO-retaliation Abilities.
+'use strict';
+
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const html = fs.readFileSync('index.html', 'utf8');
+
+function method(name, signature) {
+  const start = html.indexOf(signature || ('\n      ' + name + '('));
+  assert.ok(start >= 0, 'missing method: ' + name);
+  const end = html.indexOf('\n      },', start);
+  assert.ok(end > start, 'could not find method end: ' + name);
+  return html.slice(start, end + 8);
+}
+
+const parseAbility = new Function('return ({' + method('parseGenericAbility') + '}).parseGenericAbility;')();
+const parserContext = {
+  energyMap: {},
+  energyEffectType() { return null; }
+};
+
+const survivalAbility = parseAbility.call(parserContext,
+  'If this Pokémon would be Knocked Out by damage from an attack, flip a coin. If heads, this Pokémon is not Knocked Out, and its remaining HP becomes 10.');
+assert.equal(survivalAbility?.preventKnockoutIfHeadsSetHp, 10);
+
+const retaliationAbility = parseAbility.call(parserContext,
+  "If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, flip a coin. If heads, the Attacking Pokémon is Knocked Out.");
+assert.equal(retaliationAbility?.knockoutAttackerIfHeadsOnActiveKnockout, true);
+
+const CARD_MAP = {
+  attacker: { name: 'Attacker', category: 'Pokemon', stage: 'Basic', type: 'Fire', pointValue: 1, isEx: false },
+  conkeldurr: { name: 'Conkeldurr', category: 'Pokemon', stage: 'Stage2', type: 'Fighting', pointValue: 1, isEx: false, ability: { genericEffect: survivalAbility } },
+  cursola: { name: 'Galarian Cursola', category: 'Pokemon', stage: 'Stage1', type: 'Psychic', pointValue: 1, isEx: false, ability: { genericEffect: retaliationAbility } }
+};
+const resolveKnockoutBatch = new Function('CARD_MAP', 'getCardDisplayName',
+  'return ({' + method('resolveKnockoutBatch') + '}).resolveKnockoutBatch;'
+)(CARD_MAP, card => card?.name || 'Pokémon');
+
+function board(active, bench = [], name = 'Player') {
+  return { active, bench, discard: [], points: 0, name, lastKOByOpponentAttack: null };
+}
+function pokemon(cardId, hp = 100, maxHp = 100) {
+  return { cardId, hp, maxHp, energies: [], under: [], tool: null };
+}
+function context(playerBoard, opponentBoard) {
+  const logs = [];
+  const ends = [];
+  return {
+    p: playerBoard,
+    o: opponentBoard,
+    over: false,
+    turn: 4,
+    isOnlineP2P: false,
+    resolvingKnockoutBatch: false,
+    log(message) { logs.push(message); },
+    render() {},
+    openPromotionSelector() {},
+    endMatch(winner, reason) { ends.push({ winner, reason }); this.over = true; },
+    showDmg() {},
+    logs,
+    ends
+  };
+}
+
+const originalRandom = Math.random;
+try {
+  // Heads: Conkeldurr survives with 10 HP and awards no KO points.
+  Math.random = () => 0.1;
+  let attacker = pokemon('attacker');
+  let defender = pokemon('conkeldurr', 0, 140);
+  let battle = context(board(attacker, [], '自分'), board(defender, [], '相手'));
+  const continued = resolveKnockoutBatch.call(battle, {
+    attackingSide: 'player',
+    attackingInst: attacker,
+    defendingInst: defender,
+    afterAttack: true
+  });
+  assert.equal(continued, true);
+  assert.equal(defender.hp, 10);
+  assert.equal(battle.p.points, 0);
+  assert.equal(battle.o.discard.length, 0);
+  assert.equal(battle.ends.length, 0);
+
+  // Tails: Conkeldurr is Knocked Out normally and its point is awarded.
+  Math.random = () => 0.9;
+  attacker = pokemon('attacker');
+  defender = pokemon('conkeldurr', 0, 140);
+  battle = context(board(attacker, [], '自分'), board(defender, [], '相手'));
+  resolveKnockoutBatch.call(battle, {
+    attackingSide: 'player',
+    attackingInst: attacker,
+    defendingInst: defender,
+    afterAttack: true
+  });
+  assert.equal(battle.p.points, 1);
+  assert.equal(battle.o.discard.includes('conkeldurr'), true);
+  assert.equal(battle.ends[0]?.winner, 'player');
+
+  // Heads: Galarian Cursola's KO trigger knocks out the Attacking Pokémon too.
+  Math.random = () => 0.1;
+  attacker = pokemon('attacker');
+  defender = pokemon('cursola', 0, 100);
+  battle = context(board(attacker, [], '自分'), board(defender, [], '相手'));
+  resolveKnockoutBatch.call(battle, {
+    attackingSide: 'player',
+    attackingInst: attacker,
+    defendingInst: defender,
+    afterAttack: true
+  });
+  assert.equal(attacker.hp, 0);
+  assert.equal(battle.p.points, 1);
+  assert.equal(battle.o.points, 1);
+  assert.equal(battle.p.discard.includes('attacker'), true);
+  assert.equal(battle.o.discard.includes('cursola'), true);
+  assert.equal(battle.ends[0]?.winner, 'draw',
+    'both active Pokémon being Knocked Out simultaneously must resolve as a draw when neither side has a Bench');
+
+  // KO-prevention is not triggered by non-attack Knockouts.
+  defender = pokemon('conkeldurr', 0, 140);
+  battle = context(board(pokemon('attacker'), [], '自分'), board(defender, [], '相手'));
+  Math.random = () => 0.1;
+  resolveKnockoutBatch.call(battle, { attackingSide: null, afterCheckup: true });
+  assert.equal(defender.hp, 0);
+  assert.equal(battle.p.points, 1);
+} finally {
+  Math.random = originalRandom;
+}
+
+console.log('All KO-prevention and KO-retaliation Ability regressions passed.');
