@@ -36,7 +36,8 @@ const board={active:null,bench:[
 ]};
 const damageContext={
   o:board,p:{},log(){},
-  attackDamageAfterDefenses(_inst,amount){return amount;}
+  attackDamageAfterDefenses(_inst,amount){return amount;},
+  preventFirstAttackDamage(_inst,amount){return amount;}
 };
 const results=applyBenchDamage.call(damageContext,'player',[1,0,1,99],20,'Fire',false);
 assert.deepEqual(results.map(x=>x.index),[0,1],'multi-target selection must deduplicate and ignore invalid indexes');
