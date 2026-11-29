@@ -57,7 +57,7 @@ for (const [id, name, hp, type, stage, attackName] of firstA1aBatch) {
   assert.equal(detail.attacks?.length, 1, id + ' attack count');
   assert.equal(detail.attacks[0].name, attackName, id + ' Japanese attack name');
   assert.ok(detail.attacks[0].cost && Object.keys(detail.attacks[0].cost).length > 0, id + ' Japanese attack cost');
-  assert.match(detail.sourceUrl, /^https:\\/\\/pocketdb\\.net\\/ja\\/cards\\/10\\//, id + ' source URL');
+  assert.ok(detail.sourceUrl.startsWith('https://pocketdb.net/ja/cards/10/'), id + ' source URL');
 }
 assert.equal(japaneseDetails['A1A-006'].abilities[0].name, 'みつりんのぬし');
 
