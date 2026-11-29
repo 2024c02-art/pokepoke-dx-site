@@ -7218,6 +7218,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^Once during your turn, (?:if this (?:Pokémon|Pokemon) is in the Active Spot, )?you may make your opponent's Active (?:Pokémon|Pokemon) (Poisoned|Burned|Asleep|Paralyzed|Confused)$/i)))return {action:'applyOpponentStatus',status:m[1],requiresActive:/if this (?:Pokémon|Pokemon) is in the Active Spot/i.test(t)};
         if((m=t.match(/^Once during your turn, (?:(?:if this (?:Pokémon|Pokemon) is in the Active Spot), )?you may flip a coin\. If heads, your opponent's Active (?:Pokémon|Pokemon) is now (Poisoned|Burned|Asleep|Paralyzed|Confused)$/i)))return {action:'applyOpponentStatusIfHeads',status:m[1],requiresActive:/if this (?:Pokémon|Pokemon) is in the Active Spot/i.test(t)};
         if((m=t.match(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is damaged by an attack from your opponent's (?:Pokémon|Pokemon), do (\d+) damage to the Attacking (?:Pokémon|Pokemon)$/i)))return {passive:true,counterDamageOnAttack:Number(m[1]),requiresActive:true};
+        if(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is damaged by an attack from your opponent's (?:Pokémon|Pokemon), the Attacking (?:Pokémon|Pokemon) is now Poisoned$/i.test(t))return {passive:true,poisonAttackerOnDamage:true,requiresActive:true};
         if(/^If this (?:Pokémon|Pokemon) would be Knocked Out by damage from an attack, flip a coin\. If heads, this (?:Pokémon|Pokemon) is not Knocked Out, and its remaining HP becomes 10$/i.test(t))return {preventKnockoutIfHeadsSetHp:10};
         if(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is Knocked Out by damage from an attack from your opponent's (?:Pokémon|Pokemon), flip a coin\. If heads, the Attacking (?:Pokémon|Pokemon) is Knocked Out$/i.test(t))return {knockoutAttackerIfHeadsOnActiveKnockout:true};
         if((m=t.match(/^When this (?:Pokémon|Pokemon) is Knocked Out by damage from an attack, do (\d+) damage to each of your opponent's (?:Pokémon|Pokemon)$/i)))return {damageEachOpponentPokemonOnKnockout:Number(m[1])};
@@ -11052,6 +11053,9 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           attackingInst.hp-=counter;
           this.showDmg(side==='player'?'player-active':'opp-active',counter,false);
           this.log(getCardDisplayName(CARD_MAP[defendingInst.cardId])+'の特性！攻撃した'+getCardDisplayName(attC)+'に'+counter+'ダメージ！');
+        }
+        if(dmg>0&&!opponentActiveProtected&&defendingInst&&opp.active===defendingInst&&defendingAbility?.poisonAttackerOnDamage&&attackingInst.hp>0){
+          this.applySpecialCondition(attackingInst,'Poisoned');
         }
         this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});
         if(!this.over&&!this.pendingSelfKO&&atk.genericEffect?.switchSelf&&s.active===attackingInst&&choice&&choice.bench>=0&&s.bench[choice.bench]&&(!atk.genericEffect?.switchSelfBenchPokemonType||CARD_MAP[s.bench[choice.bench].cardId]?.type===atk.genericEffect.switchSelfBenchPokemonType)){
