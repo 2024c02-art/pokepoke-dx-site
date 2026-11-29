@@ -28,8 +28,10 @@ const retaliationAbility = parseAbility.call(parserContext,
 assert.equal(retaliationAbility?.knockoutAttackerIfHeadsOnActiveKnockout, true);
 
 const spiritombAbility = parseAbility.call(parserContext,
-  "When this Pokémon is Knocked Out by damage from an attack, do 10 damage to each of your opponent's Pokémon.");
+  "If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, do 10 damage to each of your opponent's Pokémon.");
 assert.equal(spiritombAbility?.damageEachOpponentPokemonOnKnockout, 10);
+assert.equal(spiritombAbility?.requiresActive, true,
+  'Spiritomb splash damage only triggers when it is Knocked Out from the Active Spot');
 
 const CARD_MAP = {
   attacker: { name: 'Attacker', category: 'Pokemon', stage: 'Basic', type: 'Fire', pointValue: 1, isEx: false },
@@ -138,6 +140,23 @@ try {
     'all Benched Pokémon must also take the Ability damage');
   assert.equal(battle.p.points, 1,
     'the original Knockout must still award points after the Ability damage');
+
+  // A Benched Spiritomb does not trigger an Active-Spot-only Ability when it is Knocked Out.
+  attacker = pokemon('attacker', 100, 100);
+  const unaffectedActive = pokemon('attacker', 100, 100);
+  const unaffectedBench = pokemon('attacker', 80, 100);
+  const benchedSpiritomb = pokemon('spiritomb', 0, 100);
+  battle = context(board(attacker, [unaffectedBench], '自分'), board(unaffectedActive, [benchedSpiritomb], '相手'));
+  resolveKnockoutBatch.call(battle, {
+    attackingSide: 'player',
+    attackingInst: attacker,
+    defendingInst: benchedSpiritomb,
+    afterAttack: true
+  });
+  assert.equal(battle.p.active.hp, 100, 'the Active Pokémon must not take splash damage from a Benched Spiritomb');
+  assert.equal(battle.p.bench[0].hp, 80, 'the Bench must not take splash damage from a Benched Spiritomb');
+  assert.equal(battle.p.points, 1, 'the normal Knock Out point must still be awarded for the Benched Spiritomb');
+  assert.equal(battle.o.discard.includes('spiritomb'), true, 'the Benched Spiritomb should still be Knocked Out normally');
 
   // KO-prevention is not triggered by non-attack Knockouts.
   defender = pokemon('conkeldurr', 0, 140);
