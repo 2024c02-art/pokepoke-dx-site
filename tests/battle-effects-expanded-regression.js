@@ -17,6 +17,9 @@ const ctx={
 const cases=[
   ["If the amount of Energy attached to both Active Pokémon is 5 or more, this attack does 60 more damage",'bonusIfTotalActiveEnergyAtLeast',5],
   ["Discard 2 random Energy from among the Energy attached to all Pokémon (both yours and your opponent's)",'discardRandomEnergyFromAll',2],
+  ["If you have 4 or more [L] Energy in play, this attack does 70 more damage",'bonusIfOwnEnergyInPlayAtLeast',4],
+  ["This attack does 20 more damage for each [P] Energy attached to all of your Pokémon",'bonusPerOwnPokemonEnergyType',20],
+  ["If this Pokémon has more Energy attached than your opponent's Active Pokémon, this attack does 40 more damage",'bonusIfSelfHasMoreEnergyThanOpponentActive',40],
   ["During your opponent's next turn, attacks used by the Defending Pokémon do −20 damage.",'defendingAttackDamageReductionNextTurn',20],
   ["During your opponent's next turn, the Defending Pokémon can't attack.",'defendingCannotAttackNextTurn',true],
   ["If the Defending Pokémon is a Basic Pokémon, it can't attack during your opponent's next turn.",'defendingCannotAttackNextTurnIfBasic',true],
@@ -390,5 +393,23 @@ assert.equal(calc.call(fiveEnergyContext,attacker,{...baseAttack,genericEffect:t
 const fourEnergyContext={...engine,p:{...engine.p,active:{energies:['Fire','Water']}},o:{...engine.o,active:{energies:['Grass','Metal']}}};
 assert.equal(calc.call(fourEnergyContext,attacker,{...baseAttack,genericEffect:totalActiveEnergyEffect},def,'player').final,50,
   'the combined Active Energy bonus does not apply below the threshold');
+
+const lightningThresholdEffect=parse.call(ctx,'If you have 4 or more [L] Energy in play, this attack does 70 more damage.');
+const lightningThresholdContext={...engine,p:{...engine.p,active:{energies:['Lightning','Fire']},bench:[{cardId:'attacker',energies:['Lightning','Water']}]}};
+assert.equal(calc.call(lightningThresholdContext,attacker,{...baseAttack,genericEffect:lightningThresholdEffect},def,'player').final,120,
+  'four matching Energy across own Pokémon activate the damage bonus');
+const threeLightningContext={...engine,p:{...engine.p,active:{energies:['Lightning','Fire']},bench:[{cardId:'attacker',energies:['Water']}]}};
+assert.equal(calc.call(threeLightningContext,attacker,{...baseAttack,genericEffect:lightningThresholdEffect},def,'player').final,50,
+  'fewer matching Energy do not activate the damage bonus');
+const psychicPerEnergyEffect=parse.call(ctx,'This attack does 20 more damage for each [P] Energy attached to all of your Pokémon.');
+const psychicEnergyContext={...engine,p:{...engine.p,active:{energies:['Psychic','Fire']},bench:[{cardId:'attacker',energies:['Psychic','Psychic']}]}};
+assert.equal(calc.call(psychicEnergyContext,attacker,{...baseAttack,genericEffect:psychicPerEnergyEffect},def,'player').final,110,
+  'Psychic Energy attached to all own Pokémon contributes to the bonus');
+const moreEnergyEffect=parse.call(ctx,"If this Pokémon has more Energy attached than your opponent's Active Pokémon, this attack does 40 more damage.");
+assert.equal(calc.call(engine,{...attacker,energies:['Fire','Water']},{...baseAttack,genericEffect:moreEnergyEffect},def,'player').final,90,
+  'having more Energy than the opposing Active activates the bonus');
+const opponentEnergyContext={...engine,o:{...engine.o,active:{energies:['Fire','Water']}}};
+assert.equal(calc.call(opponentEnergyContext,{...attacker,energies:['Fire']},{...baseAttack,genericEffect:moreEnergyEffect},def,'player').final,50,
+  'the bonus does not apply when the opponent has at least as much Energy');
 
 console.log('All expanded battle-effect regression checks passed.');
