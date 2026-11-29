@@ -7036,7 +7036,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^Discard (\d+) \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i))) return {discardEnergy:Number(m[1]),energyType:this.energyEffectType(m[2])};
         if((m=t.match(/^Discard the top (\d+) cards? of your deck$/i))) return {discardTopDeck:Number(m[1])};
         if(/^Discard the top card of your deck$/i.test(t)) return {discardTopDeck:1};
-        if((m=t.match(/^Discard the top (\\d+) cards? of your opponent's deck$/i))) return {discardTopOpponentDeck:Number(m[1])};
+        if((m=t.match(/^Discard the top (\d+) cards? of your opponent's deck$/i))) return {discardTopOpponentDeck:Number(m[1])};
         if(/^Discard the top card of your opponent's deck$/i.test(t)) return {discardTopOpponentDeck:1};
         if(/^Draw a card$/i.test(t) || /^Draw 1 card$/i.test(t)) return {drawCards:1};
         if(/^Draw cards until you have the same number of cards in your hand as your opponent$/i.test(t)) return {drawUntilOpponentHandSize:true};
@@ -7068,7 +7068,7 @@ const PACK_CATALOG_DATA = {
         if(/^During your opponent's next turn, they can't play any Item cards from their hand$/i.test(t)) return {opponentItemLockNextTurn:true};
         if(/^During your opponent's next turn, they can't play any Trainer cards from their hand$/i.test(t)) return {opponentTrainerLockNextTurn:true};
         if((m=t.match(/^If your opponent's Active (?:Pokémon|Pokemon) has an Ability, this attack does (\d+) more damage$/i))) return {bonusIfOpponentHasAbility:Number(m[1])};
-        if((m=t.match(/^If you have exactly (.+) cards in your hand, this attack does (\\d+) more damage$/i))){const sizes=(m[1].match(/\\d+/g)||[]).map(Number);if(sizes.length)return {bonusIfHandSize:sizes,bonusIfHandSizeDamage:Number(m[2])};}
+        if((m=t.match(/^If you have exactly (.+) cards in your hand, this attack does (\d+) more damage$/i))){const sizes=(m[1].match(/\d+/g)||[]).map(Number);if(sizes.length)return {bonusIfHandSize:sizes,bonusIfHandSizeDamage:Number(m[2])};}
         if((m=t.match(/^This attack does (\\d+) more damage for each of your opponent's (?:Pokémon|Pokemon) in play that has an Ability$/i))) return {bonusPerOpponentPokemonWithAbility:Number(m[1])};
         if((m=t.match(/^If you played a Supporter card from your hand during this turn, this attack does (\d+) more damage$/i))) return {bonusIfSupporterPlayedThisTurn:Number(m[1])};
         if((m=t.match(/^If your opponent's Active (?:Pokémon|Pokemon) has a Pokémon Tool attached, this attack does (\d+) more damage$/i))) return {bonusIfOpponentHasTool:Number(m[1])};
