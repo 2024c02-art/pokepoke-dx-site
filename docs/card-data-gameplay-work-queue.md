@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-29 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **2,982 records**
-- Catalog prints matched to details: **2,978**
-- Missing embedded Japanese detail: **904 prints** (**76.71%** coverage)
+- Embedded Japanese details: **2,986 records**
+- Catalog prints matched to details: **2,982**
+- Missing embedded Japanese detail: **900 prints** (**76.82%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 904 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 900 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -39,6 +39,15 @@ These are review candidates, not confirmed unsupported cards. Some may already h
 - Source records were checked against their corresponding PocketDecks v5 gameplay entries; all four passed the runtime print comparator. Pocket-DB is an unofficial game-file-based fan archive, not an official publication.
 - Added a narrow comparison rule for the selected-target count in エレブー's 「相手のポケモン1匹」 wording, which is ordered differently in the English source sentence. A dedicated regression test protects that equivalence.
 - Current missing Japanese detail count: **904 prints** (**76.71%** print-level coverage).
+
+
+## Japanese detail batch completed — A1a cards 012–018 (2026-11-29)
+
+- Added **4 print-level Japanese records**: A1A-012 (ブーバー), A1A-013 (メラルバ), A1A-014 (ウルガモス), and A1A-018 (ギャラドスex).
+- Added HP, type, evolution stage, weakness, retreat cost, Japanese attack name, damage, energy cost, and Japanese attack text where printed. All records retain their individual GameVika card-page URL.
+- GameVika is an unofficial fan reference site. The four Japanese records were cross-checked field-by-field against PocketDecks v5 gameplay records; all passed the runtime comparator.
+- Added a narrow comparator rule for 「ランダムに1個トラッシュ」 versus “discard a random Energy”, with a dedicated regression test.
+- Current missing Japanese detail count: **900 prints** (**76.82%** print-level coverage).
 
 ## Prioritized implementation plan
 

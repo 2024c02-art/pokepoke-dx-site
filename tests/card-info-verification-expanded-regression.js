@@ -178,6 +178,14 @@ apply(card,baseEn,jp({attacks:[{name:'サンダーアロー',damage:null,effect:
   [attack('Thunder Spear',null,"This attack does 40 damage to 1 of your opponent's Pokémon.",['Lightning','Lightning'])],null,'');
 assert.equal(card.dataVerified,true,'the Japanese selected-target count and English target phrase should compare without a false effect-number mismatch');
 
+
+card=make();
+apply(card,{...baseEn,name:'Gyarados ex',type:'Water',stage:'Stage1',hp:180,weakness:'Lightning',retreat:3,ex:true},
+  {nameJa:'ギャラドスex',hp:180,typeJa:'水',stageJa:'1進化',retreatCost:3,cardEffectAvailable:true,abilities:[],
+   attacks:[{name:'あばれうずしお',damage:'140',effect:'おたがいのポケモン全員についているエネルギーからランダムに1個トラッシュ。',cost:{水:3,無:1}}]},
+  [attack('Rampaging Whirlpool',140,'Discard a random Energy from among the Energy attached to all Pokémon (both yours and your opponent\'s).',['Water','Water','Water','Colorless'])],null,'');
+assert.equal(card.dataVerified,true,'a random Energy discard in Japanese must match the equivalent English wording');
+
 console.log('All expanded card-information verification regression checks passed.');
 assert.match(html,/カードの基本情報・ワザ・特性を参照データと収録番号単位で照合済み/);
 assert.match(html,/日本語効果文は参照データに未登録の項目あり/);
