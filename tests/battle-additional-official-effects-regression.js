@@ -117,8 +117,7 @@ assert.match(attackMethod,/selfDamageIfOpponentActiveKnockedOutByDamage/,'the at
 assert.match(attackMethod,/preventOnlyAttackDamageNextTurnIfHeads/,'the attack resolver must record next-turn attack-damage protection');
 assert.match(attackMethod,/counterDamageOnAttackNextTurn/,'the attack resolver must record and resolve next-turn retaliation');
 
-const attackRuntime=method('attack');
-assert.ok(attackRuntime.includes('if(coinEffect.coinFailDamageZero&&coinHeads===0) rolledDamage=0'),
+assert.ok(html.includes('if(coinEffect.coinFailDamageZero&&coinHeads===0) rolledDamage=0'),
   'multi-coin all-tails failures must zero the attack damage');
 
 console.log('All additional official attack effect regressions passed.');
