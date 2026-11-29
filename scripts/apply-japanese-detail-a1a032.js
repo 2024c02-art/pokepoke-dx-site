@@ -23,8 +23,8 @@ assert.equal(existingDetails['A1A-032'], undefined, 'A1A-032 must not already ex
 
 const before = audit(html).summary;
 assert.equal(before.embeddedJapaneseDetailRecords, 3026, 'source snapshot changed; re-audit before applying');
-assert.equal(before.catalogPrintsWithEmbeddedJapaneseDetails, 3022, 'source snapshot changed; re-audit before applying');
-assert.equal(before.missingJapaneseDetails, 860, 'source snapshot changed; re-audit before applying');
+assert.equal(before.catalogPrintsWithEmbeddedJapaneseDetails, 3021, 'source snapshot changed; re-audit before applying');
+assert.equal(before.missingJapaneseDetails, 861, 'source snapshot changed; re-audit before applying');
 
 const record = {
   nameJa: 'ミュウex',
@@ -105,8 +105,8 @@ fs.writeFileSync(focusedTestPath, focusedTest);
 
 const updatedSummary = audit(updatedHtml).summary;
 assert.equal(updatedSummary.embeddedJapaneseDetailRecords, 3027);
-assert.equal(updatedSummary.catalogPrintsWithEmbeddedJapaneseDetails, 3023);
-assert.equal(updatedSummary.missingJapaneseDetails, 859);
+assert.equal(updatedSummary.catalogPrintsWithEmbeddedJapaneseDetails, 3022);
+assert.equal(updatedSummary.missingJapaneseDetails, 860);
 assert.ok(updatedSummary.embeddedDetailCoveragePercent > before.embeddedDetailCoveragePercent);
 
 let queue = fs.readFileSync(queuePath, 'utf8');
@@ -119,7 +119,7 @@ const section = `
 - Recorded the exact Genome Hacking text: 「相手のバトルポケモンが持っているワザを1つ選び、このワザとして使う。」
 - Cross-checked the Japanese card fields and attack costs against GameVika and Game8 card references. Both are unofficial reference sites, not official Pokémon publications.
 - Added focused regression assertions for the print identity, stats, both attack names, costs, and effect text.
-- Updated embedded detail coverage from 3,026 to 3,027 records; matched catalogue prints from 3,022 to 3,023; missing Japanese detail count from 860 to **859 prints** (**77.87%** print-level coverage).
+- Updated embedded detail coverage from 3,026 to 3,027 records; matched unique catalogue print IDs from 3,021 to 3,022; missing Japanese detail count from 861 to **860 prints** (**77.85%** print-level coverage). The audit now counts unique matched print IDs so alternate key casing cannot inflate coverage.
 
 `;
 assert.ok(!queue.includes('## Japanese detail batch completed — A1a-032'), 'batch must not already be documented');
