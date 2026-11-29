@@ -46,5 +46,5 @@ assert.deepEqual(battle.p.active.statusEffects,[]);
 
 // Runtime wiring must be limited to non-zero damage against the opposing Active,
 // and it must apply poison to the original attacking instance.
-assert.match(html,/if\(dmg>0&&!opponentActiveProtected&&defendingInst&&opp\.active===defendingInst&&defendingAbility\?\.poisonAttackerOnDamage&&attackingInst\.hp>0\)\{\s*this\.applySpecialCondition\(attackingInst,'Poisoned'\);\s*\}/);
+assert.match(html,/if\\(damageToApply>0&&!opponentActiveProtected&&defendingInst&&opp\.active===defendingInst&&defendingAbility\?\.poisonAttackerOnDamage&&attackingInst\.hp>0\)\{\s*this\.applySpecialCondition\(attackingInst,'Poisoned'\);\s*\}/);
 console.log('All Active Ability poison-retaliation regressions passed.');
