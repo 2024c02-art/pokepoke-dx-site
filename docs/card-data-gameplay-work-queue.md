@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-29 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,010 records**
-- Catalog prints matched to details: **3,006**
-- Missing embedded Japanese detail: **876 prints** (**77.43%** coverage)
+- Embedded Japanese details: **3,014 records**
+- Catalog prints matched to details: **3,010**
+- Missing embedded Japanese detail: **872 prints** (**77.54%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 876 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 872 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -102,6 +102,15 @@ These are review candidates, not confirmed unsupported cards. Some may already h
 - Each record retains its individual GameVika Japanese card-page URL. GameVika is a fan-maintained reference and is not an official Pokémon publication.
 - Expanded the coverage regression test to verify all four entries and the coin condition.
 - Current embedded Japanese detail gap: **876 prints** (**77.43%** print-level coverage).
+
+
+## Japanese detail batch completed — A1a cards 045–048 (2026-11-29)
+
+- Added **4 print-level Japanese records**: A1A-045 (ゴローニャ), A1A-046 (プテラex), A1A-047 (マーシャドー), and A1A-048 (イシヘンジン).
+- Added complete card stats and attack data. ゴローニャ's next-turn damage reduction, プテラex's 「げんしのさだめ」 Ability, and マーシャドー's previous-turn Knock Out condition are recorded explicitly.
+- Each record retains its individual GameVika Japanese card-page URL; プテラex's Japanese Ability text was cross-checked against a second Japanese card reference. These are fan-maintained references, not official Pokémon publications.
+- Expanded coverage regression assertions for all four entries and their nontrivial effects.
+- Current embedded Japanese detail gap: **872 prints** (**77.54%** print-level coverage).
 
 ## Prioritized implementation plan
 
