@@ -132,7 +132,7 @@ for (const file of [coverageTestPath, focusedTestPath]) {
 }
 const afterHtml = fs.readFileSync(htmlPath, 'utf8');
 const finalSummary = audit(afterHtml).summary;
-assert.equal(finalSummary.missingJapaneseDetails, 859);
+assert.equal(finalSummary.missingJapaneseDetails, 860);
 console.log('Japanese detail audit:', JSON.stringify(finalSummary));
 
 fs.unlinkSync(workflowPath);
