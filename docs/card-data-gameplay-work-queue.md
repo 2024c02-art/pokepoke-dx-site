@@ -186,7 +186,7 @@ Suggested implementation sequence: reusable target/selection resolver → random
 ## Japanese detail batch completed — A1a-032 (2026-11-30)
 
 - Added one print-level Japanese record: A1A-032 (ミュウex).
-- Verified HP 130, Psychic type, Basic stage, Darkness weakness, one- Energy retreat cost, and both printed attacks: 「サイコショット」 (20) and 「ゲノムハック」.
+- Verified HP 130, Psychic type, Basic stage, Darkness weakness, retreat cost of one Colorless Energy, and both printed attacks: 「サイコショット」 (20) and 「ゲノムハック」.
 - Recorded the exact Genome Hacking text: 「相手のバトルポケモンが持っているワザを1つ選び、このワザとして使う。」
 - Cross-checked the Japanese card fields and attack costs against GameVika and Game8 card references. Both are unofficial reference sites, not official Pokémon publications.
 - Added focused regression assertions for the print identity, stats, both attack names, costs, and effect text.
