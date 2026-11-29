@@ -7033,6 +7033,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^Discard (?:a|1|(\d+)) random Energy from this (?:Pokémon|Pokemon)$/i))) return {discardRandomEnergyCount:Number(m[1]||1)};
         if((m=t.match(/^Discard (?:a|an) \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i))) return {discardEnergy:1,energyType:this.energyEffectType(m[1])};
         if((m=t.match(/^Discard (\d+) \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i))) return {discardEnergy:Number(m[1]),energyType:this.energyEffectType(m[2])};
+        if((m=t.match(/^Discard the top (\\d+) cards? of your deck$/i))) return {discardTopDeck:Number(m[1])};
         if(/^Discard the top card of your deck$/i.test(t)) return {discardTopDeck:1};
         if(/^Discard the top card of your opponent's deck$/i.test(t)) return {discardTopOpponentDeck:1};
         if(/^Draw a card$/i.test(t) || /^Draw 1 card$/i.test(t)) return {drawCards:1};
@@ -10822,7 +10823,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         for(let n=0;n<handDiscardCount;n++)if(!removeRandomOpponentHandCard(false))break;
         for(let n=0;n<handShuffleCount;n++)if(!removeRandomOpponentHandCard(true))break;
 
-        if(ge.discardTopDeck&&s.deck.length){s.discard.push(s.deck.shift());this.log('山札の一番上のカードをトラッシュ！');}
+        if(ge.discardTopDeck&&s.deck.length){const discardCount=Math.max(1,Math.floor(Number(ge.discardTopDeck)||1));const discarded=s.deck.splice(0,discardCount);s.discard.push(...discarded);this.log(discarded.length===1?'山札の一番上のカードをトラッシュ！':`山札の上から${discarded.length}枚をトラッシュ！`);}
         if(ge.discardTopOpponentDeck&&opp.deck.length){opp.discard.push(opp.deck.shift());this.log('相手の山札の一番上のカードをトラッシュ！');}
         if(ge.drawCards){const before=s.hand.length;this.drawCards(side,Number(ge.drawCards));const drawn=s.hand.length-before;this.log(`${getCardDisplayName(attC)}のワザ効果：山札を${drawn}枚引いた！`);}
         if(ge.shuffleOwnHandDrawOpponentHand){
