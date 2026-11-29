@@ -7170,6 +7170,11 @@ const PACK_CATALOG_DATA = {
           const types=[...m[1].matchAll(/\[([A-Za-z]+)\]/g)].map(x=>energyTypeFromText(x[1])).filter(Boolean);
           if(types.length)return {randomizeNextGeneratedEnergyForOpponent:types};
         }
+        if((m=t.match(/^1 Special Condition from among (.+) is chosen at random, and your opponent's Active (?:Pokémon|Pokemon) is now affected by that Special Condition\. Any Special Conditions already affecting that (?:Pokémon|Pokemon) will not be chosen$/i))){
+          const statusNames={asleep:'Asleep',burned:'Burned',confused:'Confused',paralyzed:'Paralyzed',poisoned:'Poisoned'};
+          const statuses=m[1].split(/,|\s+and\s+/i).map(value=>statusNames[value.trim().toLowerCase()]).filter(Boolean);
+          if(statuses.length)return {opponentRandomStatusNotAlready:[...new Set(statuses)]};
+        }
         const clauses=t.split(/(?<=\.)\s+(?=[A-Z])/);
         if(clauses.length>1){const combined={};for(const clause of clauses){const part=this.parseGenericEffect(clause);if(part)Object.assign(combined,part);}if(Object.keys(combined).length)return combined;}
         return null;
@@ -9211,6 +9216,16 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         ui.openSelectModal(`${TYPE_META[eType].code}エネルギーをつけるポケモンを選択`, targets.map(t => `<div onclick="battle.assignZoneEnergy('${t.z}',${t.i});ui.closeSelectModal();" class="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center">${ui.renderMiniCard(t.inst.cardId)}<span class="text-xs font-black text-sky-700 mt-1">${escapeHtml(getCardDisplayName(CARD_MAP[t.inst.cardId]))}</span></div>`).join(''));
       },
 
+      applyRandomUnusedSpecialCondition(inst,candidates) {
+        if(!inst||!Array.isArray(candidates))return null;
+        const already=new Set([...(inst.status?[inst.status]:[]),...(Array.isArray(inst.statusEffects)?inst.statusEffects:[])]);
+        const available=[...new Set(candidates)].filter(status=>['Asleep','Burned','Confused','Paralyzed','Poisoned'].includes(status)&&!already.has(status));
+        if(!available.length)return null;
+        const selected=available[Math.floor(Math.random()*available.length)];
+        this.applySpecialCondition(inst,selected);
+        return selected;
+      },
+
       isEnergyZoneAttachmentBlocked(side,inst) {
         const board=side==='player'?this.p:this.o;
         return !!inst&&inst===board?.active&&Number(inst.energyZoneAttachBlockedUntilTurn||0)>=this.turn;
@@ -11035,6 +11050,10 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           }
         }
         if(opp.active&&!opponentActiveProtected&&ge.opponentStatuses) ge.opponentStatuses.forEach(status=>this.applySpecialCondition(opp.active,status));
+        if(opp.active&&!opponentActiveProtected&&Array.isArray(ge.opponentRandomStatusNotAlready)){
+          const selected=this.applyRandomUnusedSpecialCondition(opp.active,ge.opponentRandomStatusNotAlready);
+          if(selected)this.log('ワザの効果！相手のバトルポケモンを'+selected+'にした！');
+        }
         if(!opponentActiveProtected&&ge.switchOpponentActiveToBench)this.resolveOpponentActiveSwitch(side);
         if(opp.active&&!opponentActiveProtected&&ge.opponentStatusesIfHeads&&coinHeads>0) ge.opponentStatusesIfHeads.forEach(status=>this.applySpecialCondition(opp.active,status));
         if(opp.active&&!opponentActiveProtected&&ge.opponentStatusesIfTails&&coinHeads===0) ge.opponentStatusesIfTails.forEach(status=>this.applySpecialCondition(opp.active,status));
