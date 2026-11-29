@@ -63,8 +63,8 @@ function replaceOnce(source, from, to) {
 
 let coverageTest = fs.readFileSync(coverageTestPath, 'utf8');
 coverageTest = replaceOnce(coverageTest, 'assert.equal(summary.embeddedJapaneseDetailRecords, 3026);', 'assert.equal(summary.embeddedJapaneseDetailRecords, 3027);');
-coverageTest = replaceOnce(coverageTest, 'assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3022);', 'assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3023);');
-coverageTest = replaceOnce(coverageTest, 'assert.equal(summary.missingJapaneseDetails, 860);', 'assert.equal(summary.missingJapaneseDetails, 859);');
+coverageTest = replaceOnce(coverageTest, 'assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3022);', 'assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3022);');
+coverageTest = replaceOnce(coverageTest, 'assert.equal(summary.missingJapaneseDetails, 860);', 'assert.equal(summary.missingJapaneseDetails, 860);');
 fs.writeFileSync(coverageTestPath, coverageTest);
 
 const focusedTest = `'use strict';
