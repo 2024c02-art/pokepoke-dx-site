@@ -21,6 +21,12 @@ const parserContext={
     return energyMap[key]||({GRASS:'Grass',FIRE:'Fire',WATER:'Water',LIGHTNING:'Lightning',PSYCHIC:'Psychic',FIGHTING:'Fighting',DARKNESS:'Darkness',METAL:'Metal',COLORLESS:'Colorless',DRAGON:'Dragon'})[key]||null;
   }
 };
+const parseAbility=new Function('return ({'+method('parseGenericAbility')+'}).parseGenericAbility;')();
+const eiscueAbility=parseAbility.call(parserContext,
+  "If this Pokémon has full HP, it takes −40 damage from attacks from your opponent's Pokémon.");
+assert.deepEqual(eiscueAbility,{passive:true,passiveDamageReductionIfFullHp:40},
+  'Eiscue Ice Face must reduce attack damage only while at full HP');
+
 const parse=new Function('return ({'+method('parseGenericEffect')+'}).parseGenericEffect;')();
 
 const bothBenchDamage=parse.call(parserContext,"This attack does 20 damage for each Benched Pokémon (both yours and your opponent's).");
@@ -71,7 +77,8 @@ const CARD_MAP={
   attacker:{type:'Fire',isEx:false,ability:null},
   basic:{type:'Water',stage:'Basic',weakness:'None',isEx:false},
   stage1:{type:'Water',stage:'Stage1',weakness:'None',isEx:false},
-  stage2:{type:'Water',stage:'Stage2',weakness:'None',isEx:false}
+  stage2:{type:'Water',stage:'Stage2',weakness:'None',isEx:false},
+  eiscue:{type:'Water',stage:'Basic',weakness:'None',isEx:false,ability:{genericEffect:eiscueAbility}}
 };
 const calculate=new Function('CARD_MAP','return ({'+method('calcDamagePreview')+'}).calcDamagePreview;')(CARD_MAP);
 const attacker={cardId:'attacker',hp:100,maxHp:100,energies:[]};
@@ -143,6 +150,13 @@ assert.equal(defenses.call(defenseContext(5),protectedPokemon,60,'Fire',false),0
   'attack-damage-only protection should apply during the stored opponent turn');
 assert.equal(defenses.call(defenseContext(6),protectedPokemon,60,'Fire',false),60,
   'attack-damage-only protection should expire after the stored opponent turn');
+
+const eiscueAtFullHp={cardId:'eiscue',hp:100,maxHp:100};
+assert.equal(defenses.call(defenseContext(5),eiscueAtFullHp,60,'Fire',false),20,
+  'Eiscue must prevent 40 attack damage at full HP');
+const damagedEiscue={cardId:'eiscue',hp:90,maxHp:100};
+assert.equal(defenses.call(defenseContext(5),damagedEiscue,60,'Fire',false),60,
+  'Eiscue must not reduce attack damage after it has taken damage');
 
 const attackMethod=method('attack','\n      attack(side, atkIdx');
 assert.match(attackMethod,/setOpponentActiveRemainingHpTo10IfHeads/,'the attack resolver must apply the set-HP effect');

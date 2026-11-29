@@ -7301,6 +7301,7 @@ const PACK_CATALOG_DATA = {
         if(/^Once during your turn, you may look at the top card of your deck$/i.test(t))return {action:'lookAtTopCard'};
         if((m=t.match(/^As often as you like during your turn, you may choose 1 of your (?:Pokémon|Pokemon) that has damage on it, and move all of its damage to this (?:Pokémon|Pokemon)$/i)))return {action:'moveDamageToSelf',repeatable:true};
         if(/^As long as this (?:Pokémon|Pokemon) is in the Active Spot, your opponent can't use any Supporter cards from their hand$/i.test(t))return {passive:true,lockSupporterWhileActive:true};
+        if((m=t.match(/^If this (?:Pokémon|Pokemon) has full HP, it takes [−–-](\d+) damage from attacks from your opponent's (?:Pokémon|Pokemon)$/i)))return {passive:true,passiveDamageReductionIfFullHp:Number(m[1])};
         if((m=t.match(/^This (?:Pokémon|Pokemon) takes [−–-](\d+) damage from attacks(?: from \[([A-Za-z]+)\] or \[([A-Za-z]+)\] (?:Pokémon|Pokemon))?$/i))){return {passive:true,passiveDamageReduction:Number(m[1]),passiveDamageReductionTypes:[typeOf(m[2]),typeOf(m[3])].filter(Boolean)};}
         if((m=t.match(/^As long as this (?:Pokémon|Pokemon) is in the Active Spot, attacks used by your opponent's Active (?:Pokémon|Pokemon) do [−–-](\d+) damage$/i)))return {passive:true,passiveDamageReduction:Number(m[1]),passiveDamageReductionActiveOnly:true};
         if((m=t.match(/^Once during your turn, when you put this (?:Pokémon|Pokemon) from your hand onto your Bench, you may have your opponent reveal their hand$/i)))return {trigger:'onBench',action:'revealOpponentHandOnBench'};
@@ -10096,6 +10097,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if(attackerIsEx&&CARD_MAP[inst?.cardId]?.ability?.genericEffect?.preventDamageFromOpponentEx)return 0;
         if(inst && Number(inst.attackDamageReductionUntilTurn||0)>=this.turn) damage-=Math.max(0,Number(inst.attackDamageReduction)||0);
         const effect=inst&&CARD_MAP[inst.cardId]?.ability?.genericEffect,active=!!inst&&(this.p?.active===inst||this.o?.active===inst),types=effect?.passiveDamageReductionTypes||[];
+        if(effect?.passiveDamageReductionIfFullHp>0&&Number(inst?.hp)>=Number(inst?.maxHp))damage-=Number(effect.passiveDamageReductionIfFullHp);
         if(effect?.preventDamageWhileBenched&&!active)return 0;
         const reductionUsesNamedPokemonCondition=!!(effect?.passiveDamageReductionIfNamedPokemonInPlay||effect?.passiveDamageReductionIfAnotherNamedPokemonInPlay);
         if(effect?.passiveDamageReduction>0&&!reductionUsesNamedPokemonCondition&&(!types.length||(attackerType&&types.includes(attackerType)))&&(!effect.passiveDamageReductionActiveOnly||active))damage-=Number(effect.passiveDamageReduction);
