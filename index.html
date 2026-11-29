@@ -7159,6 +7159,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^During your opponent's next turn, if this (?:Pokémon|Pokemon) is damaged by an attack, do (\d+) damage to the Attacking (?:Pokémon|Pokemon)$/i)))return {counterDamageOnAttackNextTurn:Number(m[1])};
         if((m=t.match(/^If your opponent's (?:Pokémon|Pokemon) is Knocked Out by damage from this attack, this (?:Pokémon|Pokemon) also does (\d+) damage to itself$/i)))return {selfDamageIfOpponentActiveKnockedOutByDamage:Number(m[1])};
         if(/^Halve your opponent's Active (?:Pokémon|Pokemon)'s remaining HP, rounded down$/i.test(t))return {halveOpponentActiveRemainingHp:true};
+        if(/^During your opponent's next turn, they can't take any Energy from their Energy Zone to attach to their Active (?:Pokémon|Pokemon)$/i.test(t))return {defendingCannotAttachEnergyFromZoneToActiveNextTurn:true};
         if(/^Flip a coin\. If heads, your opponent's Active (?:Pokémon|Pokemon)'s remaining HP is now 10$/i.test(t))return {coinCount:1,setOpponentActiveRemainingHpTo10IfHeads:true};
         if(/^Flip 2 coins\. If both of them are heads, your opponent's Active (?:Pokémon|Pokemon) is Knocked Out$/i.test(t))return {coinCount:2,knockOutOpponentActiveIfAllHeads:true};
         if(/^Flip a coin\. If heads, during your opponent's next turn, prevent all damage done to this (?:Pokémon|Pokemon) by attacks$/i.test(t))return {coinCount:1,preventOnlyAttackDamageNextTurnIfHeads:true};
@@ -8657,7 +8658,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         const statusEffects=[...new Set(rawStatusEffects)];
         const statusUntilTurn=Number(inst.statusUntilTurn||0);
         if(!Number.isInteger(statusUntilTurn)||statusUntilTurn<0||statusUntilTurn>100000) return null;
-        const effectTurnFields=['preventAttackDamageUntilTurn','attackDamageReductionUntilTurn','attackDamagePenaltyUntilTurn','attackFailureOnTailsUntilTurn','retreatBlockedUntilTurn','attackBlockedUntilTurn','attackNameBlockUntilTurn','attackCostIncreaseUntilTurn','retreatCostIncreaseUntilTurn'];
+        const effectTurnFields=['preventAttackDamageUntilTurn','attackDamageReductionUntilTurn','attackDamagePenaltyUntilTurn','attackFailureOnTailsUntilTurn','retreatBlockedUntilTurn','attackBlockedUntilTurn','attackNameBlockUntilTurn','attackCostIncreaseUntilTurn','retreatCostIncreaseUntilTurn','energyZoneAttachBlockedUntilTurn'];
         const effectTurns={};
         for(const key of effectTurnFields){const value=Number(inst[key]||0);if(!Number.isInteger(value)||value<0||value>100000)return null;effectTurns[key]=value;}
         const attackDamageReduction=Number(inst.attackDamageReduction||0);
@@ -9206,11 +9207,20 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         ui.openSelectModal(`${TYPE_META[eType].code}エネルギーをつけるポケモンを選択`, targets.map(t => `<div onclick="battle.assignZoneEnergy('${t.z}',${t.i});ui.closeSelectModal();" class="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center">${ui.renderMiniCard(t.inst.cardId)}<span class="text-xs font-black text-sky-700 mt-1">${escapeHtml(getCardDisplayName(CARD_MAP[t.inst.cardId]))}</span></div>`).join(''));
       },
 
+      isEnergyZoneAttachmentBlocked(side,inst) {
+        const board=side==='player'?this.p:this.o;
+        return !!inst&&inst===board?.active&&Number(inst.energyZoneAttachBlockedUntilTurn||0)>=this.turn;
+      },
+
       assignZoneEnergy(z, i) {
         if (this.over || this.actionLocked || this.phase !== 'play' || this.currentSide !== 'player' || !this.p.currentEnergy) return;
         const t = z === 'active' ? this.p.active : (z === 'bench' ? this.p.bench[i] : null);
         if (!t || !CARD_MAP[t.cardId] || !Array.isArray(t.energies)) {
           ui.toast('エネルギーをつけるポケモンを選び直してください');
+          return;
+        }
+        if(this.isEnergyZoneAttachmentBlocked('player',t)){
+          ui.toast('ワザの効果で、このポケモンにはエネルギーゾーンからエネルギーをつけられません');
           return;
         }
         const eType = this.p.currentEnergy;
@@ -11081,6 +11091,10 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           opp.active.retreatCostIncreaseUntilTurn=this.turn+1;
           this.log(`相手の次の番、このポケモンのにげるコストが${opp.active.retreatCostIncrease}増加！`);
         }
+        if(!opponentActiveProtected&&ge.defendingCannotAttachEnergyFromZoneToActiveNextTurn){
+          opp.active.energyZoneAttachBlockedUntilTurn=this.turn+1;
+          this.log('相手の次の番、このポケモンにはエネルギーゾーンからエネルギーをつけられない！');
+        }
         if(!opponentActiveProtected&&ge.defendingAttackFailureOnTailsNextTurn){
           opp.active.attackFailureOnTailsUntilTurn=this.turn+1;
           this.log('相手のバトルポケモンは次の番、ワザを使うときにコイントス！');
@@ -11622,14 +11636,17 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }
 
         if (o.currentEnergy && o.active) {
-          const energyTarget = difficulty === 'expert' ? this.chooseCpuEnergyTarget() : o.active;
+          let energyTarget = difficulty === 'expert' ? this.chooseCpuEnergyTarget() : o.active;
+          if(this.isEnergyZoneAttachmentBlocked('opp',energyTarget))energyTarget=o.bench[0]||null;
           const attachedType = o.currentEnergy;
-          energyTarget.energies.push(attachedType);
-          this.log(difficulty === 'expert' && energyTarget !== o.active
-            ? `CPUは次の攻撃に備えて${getCardDisplayName(CARD_MAP[energyTarget.cardId])}にエネルギーをつけた！`
-            : 'CPUはバトルポケモンにエネルギーをつけた！');
+          if(energyTarget){
+            energyTarget.energies.push(attachedType);
+            this.log(difficulty === 'expert' && energyTarget !== o.active
+              ? `CPUは次の攻撃に備えて${getCardDisplayName(CARD_MAP[energyTarget.cardId])}にエネルギーをつけた！`
+              : 'CPUはバトルポケモンにエネルギーをつけた！');
+            this.nightmareAura('opp', energyTarget, attachedType);
+          }else this.log('CPUは効果でバトルポケモンにエネルギーをつけられず、付与を見送った！');
           o.currentEnergy = null;
-          this.nightmareAura('opp', energyTarget, attachedType);
         }
 
         // Intermediate and hard CPUs use useful Items; the easy CPU deliberately skips them.
