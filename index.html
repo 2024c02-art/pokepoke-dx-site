@@ -7076,6 +7076,7 @@ const PACK_CATALOG_DATA = {
         if((m=t.match(/^This attack does (\d+) damage for each Pokémon Tool attached to all of your Pokémon$/i))) return {damagePerPokemonToolAttached:Number(m[1])};
         if((m=t.match(/^If the Defending Pokémon is a Basic Pokémon, this attack does (\d+) more damage$/i))) return {bonusIfOpponentIsBasic:Number(m[1])};
         if((m=t.match(/^If your opponent's Active (?:Pokémon|Pokemon) is a Basic (?:Pokémon|Pokemon), this attack does (\d+) more damage$/i))) return {bonusIfOpponentIsBasic:Number(m[1])};
+        if((m=t.match(/^If your opponent's Active (?:Pokémon|Pokemon) is an Evolution (?:Pokémon|Pokemon), this attack does (\d+) more damage$/i))) return {bonusIfOpponentIsEvolution:Number(m[1])};
         if((m=t.match(/^If 1 of your Pokémon used Sweets Relay during your last turn, this attack does (\d+) more damage$/i))) return {bonusIfSweetsRelayLastTurn:Number(m[1])};
         if((m=t.match(/^This attack does (\d+) damage for each time your Pokémon used Sweets Relay during this game$/i))) return {bonusPerSweetsRelayUsedThisGame:Number(m[1])};
         if((m=t.match(/^If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does (\d+) more damage$/i))) return {bonusIfPokemonKnockedOutLastTurn:Number(m[1])};
@@ -10110,6 +10111,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if(atk.genericEffect?.damagePerPokemonToolAttached) dmg += Number(atk.genericEffect.damagePerPokemonToolAttached||0)*[s.active,...s.bench].filter(p=>p&&p.tool).length;
         if(atk.genericEffect?.bonusIfSupporterPlayedThisTurn && s.supporterUsed) dmg += Number(atk.genericEffect.bonusIfSupporterPlayedThisTurn||0);
         if(atk.genericEffect?.bonusIfOpponentIsBasic && defC.stage==='Basic') dmg += Number(atk.genericEffect.bonusIfOpponentIsBasic||0);
+        if(atk.genericEffect?.bonusIfOpponentIsEvolution && defC.stage && defC.stage!=='Basic') dmg += Number(atk.genericEffect.bonusIfOpponentIsEvolution||0);
         if(atk.genericEffect?.bonusIfSweetsRelayLastTurn && Number(s.sweetsRelayUsedTurn)===this.turn-2) dmg += Number(atk.genericEffect.bonusIfSweetsRelayLastTurn||0);
         if(atk.genericEffect?.bonusPerSweetsRelayUsedThisGame) dmg += Number(atk.genericEffect.bonusPerSweetsRelayUsedThisGame||0)*Number(s.sweetsRelayUses||0);
         const koRecord=s.lastKOByOpponentAttack;
