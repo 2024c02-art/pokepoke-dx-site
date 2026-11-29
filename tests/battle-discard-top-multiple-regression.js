@@ -39,35 +39,24 @@ assert.ok(branchStart >= 0, 'attack execution must process discardTopDeck');
 const branchEnd = attack.indexOf('\n        if(ge.discardTopOpponentDeck', branchStart);
 assert.ok(branchEnd > branchStart, 'could not isolate the discardTopDeck runtime branch');
 const branch = attack.slice(branchStart, branchEnd);
-const executeDiscard = new Function('ge', 's', 'return function(){' + branch + '};')( { discardTopDeck: 3 }, {
-  deck: ['top-1', 'top-2', 'top-3', 'top-4'],
-  discard: []
-});
-const context = { log(message) { this.logs = (this.logs || []).concat(message); } };
-executeDiscard.call(context);
-assert.deepEqual(context.logs, ['山札の上から3枚をトラッシュ！']);
-assert.deepEqual(['top-1', 'top-2', 'top-3'], executeDiscardDeckDiscardOrderPlaceholder(context), 
-  'placeholder');
 
-// The branch must move only the requested prefix and preserve the rest of the deck.
 const state = {
   deck: ['first', 'second', 'third', 'fourth'],
   discard: []
 };
-const run = new Function('ge', 's', 'return function(){' + branch + '};')({ discardTopDeck: 3 }, state);
-run.call({ log() {} });
+const context = { logs: [], log(message) { this.logs.push(message); } };
+const execute = new Function('ge', 's', 'return function(){' + branch + '};')({ discardTopDeck: 3 }, state);
+execute.call(context);
 assert.deepEqual(state.discard, ['first', 'second', 'third']);
 assert.deepEqual(state.deck, ['fourth']);
+assert.deepEqual(context.logs, ['山札の上から3枚をトラッシュ！']);
 
-// Discarding beyond the remaining deck is capped by the available number of cards.
+// A one-card effect keeps its original log and works when only one card remains.
 const shortState = { deck: ['last'], discard: [] };
-new Function('ge', 's', 'return function(){' + branch + '};')({ discardTopDeck: 3 }, shortState).call({ log() {} });
+const shortContext = { logs: [], log(message) { this.logs.push(message); } };
+new Function('ge', 's', 'return function(){' + branch + '};')({ discardTopDeck: 3 }, shortState).call(shortContext);
 assert.deepEqual(shortState.discard, ['last']);
 assert.deepEqual(shortState.deck, []);
+assert.deepEqual(shortContext.logs, ['山札の一番上のカードをトラッシュ！']);
 
 console.log('All multi-card deck discard regressions passed.');
-
-// Kept local to this test to make the expected runtime check fail loudly if it is removed.
-function executeDiscardDeckDiscardOrderPlaceholder() {
-  return ['top-1', 'top-2', 'top-3'];
-}
