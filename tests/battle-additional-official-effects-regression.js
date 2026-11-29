@@ -1,0 +1,99 @@
+// Regression checks for newly added official attack effect patterns and resolution hooks.
+'use strict';
+
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+
+function method(name,signature){
+  const start=html.indexOf(signature||('\n      '+name+'('));
+  assert.ok(start>=0,'missing method: '+name);
+  const end=html.indexOf('\n      },',start);
+  assert.ok(end>start,'could not find method end: '+name);
+  return html.slice(start,end+8);
+}
+
+const energyMap={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'};
+const parserContext={
+  energyMap,
+  energyEffectType(code){
+    const key=String(code||'').trim().toUpperCase();
+    return energyMap[key]||({GRASS:'Grass',FIRE:'Fire',WATER:'Water',LIGHTNING:'Lightning',PSYCHIC:'Psychic',FIGHTING:'Fighting',DARKNESS:'Darkness',METAL:'Metal',COLORLESS:'Colorless',DRAGON:'Dragon'})[key]||null;
+  }
+};
+const parse=new Function('return ({'+method('parseGenericEffect')+'}).parseGenericEffect;')();
+
+const halfHp=parse.call(parserContext,"Halve your opponent's Active Pokémon's remaining HP, rounded down.");
+assert.deepEqual(halfHp,{halveOpponentActiveRemainingHp:true});
+
+const tenHp=parse.call(parserContext,"Flip a coin. If heads, your opponent's Active Pokémon's remaining HP is now 10.");
+assert.deepEqual(tenHp,{coinCount:1,setOpponentActiveRemainingHpTo10IfHeads:true});
+
+const coinKnockout=parse.call(parserContext,"Flip 2 coins. If both of them are heads, your opponent's Active Pokémon is Knocked Out.");
+assert.deepEqual(coinKnockout,{coinCount:2,knockOutOpponentActiveIfAllHeads:true});
+
+const attackShield=parse.call(parserContext,"Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks.");
+assert.deepEqual(attackShield,{coinCount:1,preventOnlyAttackDamageNextTurnIfHeads:true});
+
+const retaliation=parse.call(parserContext,"During your opponent's next turn, if this Pokémon is damaged by an attack, do 40 damage to the Attacking Pokémon.");
+assert.deepEqual(retaliation,{counterDamageOnAttackNextTurn:40});
+
+const knockoutRecoil=parse.call(parserContext,"If your opponent's Pokémon is Knocked Out by damage from this attack, this Pokémon also does 50 damage to itself.");
+assert.deepEqual(knockoutRecoil,{selfDamageIfOpponentActiveKnockedOutByDamage:50});
+
+const evolutionBonus=parse.call(parserContext,"This attack does 20 more damage for each Evolution Pokémon on your Bench.");
+assert.deepEqual(evolutionBonus,{bonusPerBenchEvolutionPokemon:20});
+
+const CARD_MAP={
+  attacker:{type:'Fire',isEx:false,ability:null},
+  basic:{type:'Water',stage:'Basic',weakness:'None',isEx:false},
+  stage1:{type:'Water',stage:'Stage1',weakness:'None',isEx:false},
+  stage2:{type:'Water',stage:'Stage2',weakness:'None',isEx:false}
+};
+const calculate=new Function('CARD_MAP','return ({'+method('calcDamagePreview')+'}).calcDamagePreview;')(CARD_MAP);
+const attacker={cardId:'attacker',hp:100,maxHp:100,energies:[]};
+const defender={cardId:'basic',hp:100,maxHp:100,energies:[]};
+const attack={name:'Evolution Pressure',damage:30,cost:[],genericEffect:evolutionBonus};
+function damageContext(bench){
+  return {
+    p:{active:attacker,bench,dmgBonus:0,discard:[]},
+    o:{active:defender,bench:[],discard:[]},
+    turn:4,
+    hasPokemonNamed:()=>false,
+    energyEffectType:value=>value,
+    isAttackProtected:()=>false,
+    attackDamageAfterDefenses:(_inst,amount)=>amount
+  };
+}
+assert.equal(calculate.call(damageContext([]),attacker,attack,defender,'player').final,30,
+  'no Evolution Pokémon on the Bench should add no damage');
+assert.equal(calculate.call(damageContext([{cardId:'stage1'},{cardId:'stage2'}]),attacker,attack,defender,'player').final,70,
+  'each Stage 1 or Stage 2 Pokémon on the Bench should add the printed bonus');
+assert.equal(calculate.call(damageContext([{cardId:'basic'}]),attacker,attack,defender,'player').final,30,
+  'Basic Pokémon on the Bench should not count as Evolutions');
+
+const defenses=new Function('CARD_MAP','return ({'+method('attackDamageAfterDefenses')+'}).attackDamageAfterDefenses;')(CARD_MAP);
+const protectedPokemon={cardId:'basic',preventAttackDamageOnlyUntilTurn:5};
+function defenseContext(turn){
+  return {
+    p:{active:protectedPokemon,bench:[]},
+    o:{active:attacker,bench:[]},
+    turn,
+    isAttackProtected:()=>false,
+    hasPokemonNamed:()=>false,
+    energyEffectType:value=>value
+  };
+}
+assert.equal(defenses.call(defenseContext(5),protectedPokemon,60,'Fire',false),0,
+  'attack-damage-only protection should apply during the stored opponent turn');
+assert.equal(defenses.call(defenseContext(6),protectedPokemon,60,'Fire',false),60,
+  'attack-damage-only protection should expire after the stored opponent turn');
+
+const attackMethod=method('attack');
+assert.match(attackMethod,/setOpponentActiveRemainingHpTo10IfHeads/,'the attack resolver must apply the set-HP effect');
+assert.match(attackMethod,/knockOutOpponentActiveIfAllHeads/,'the attack resolver must apply the two-heads Knock Out effect');
+assert.match(attackMethod,/selfDamageIfOpponentActiveKnockedOutByDamage/,'the attack resolver must apply conditional recoil');
+assert.match(attackMethod,/preventOnlyAttackDamageNextTurnIfHeads/,'the attack resolver must record next-turn attack-damage protection');
+assert.match(attackMethod,/counterDamageOnAttackNextTurn/,'the attack resolver must record and resolve next-turn retaliation');
+
+console.log('All additional official attack effect regressions passed.');
