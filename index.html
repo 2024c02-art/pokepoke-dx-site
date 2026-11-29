@@ -10903,7 +10903,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           this.showDmg(side === 'player' ? 'opp-active' : 'player-active', damageToApply, prev.isWeak);
           this.log(`${getCardDisplayName(attC)}の「${isGenomeHack ? 'ゲノムハック' : getCardDisplayAttackName(attC,atk,atkIdx)}」！${defendingCardName}に${damageToApply}ダメージ！${prev.isWeak ? '（弱点+20！）' : ''}`);
         }else if(dmg>0){
-          this.log(`${getCardDisplayName(CARD_MAP[opp.active.cardId])}の特性で、最初に受けるワザのダメージを防いだ！`);
+          // preventFirstAttackDamage already recorded the one-time Ability activation.
         }else if(!(ge.opponentPokemonDamage>0)&&!(ge.randomOpponentPokemonDamage>0)){
           this.log(`${getCardDisplayName(attC)}の「${isGenomeHack ? 'ゲノムハック' : getCardDisplayAttackName(attC,atk,atkIdx)}」！${defendingCardName}に0ダメージ！`);
         }
@@ -10913,7 +10913,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           if(target){
             const targetRawDamage=ge.opponentPokemonDamagePerEnergy>0?Number(ge.opponentPokemonDamagePerEnergy)*(target.energies?.length||0):Number(ge.opponentPokemonDamage);
             const extraResult=this.attackDamageWithActiveWeakness(target,targetRawDamage,attC.type,attC.isEx,!!ge.ignoreWeakness);
-            const extraDamage=extraResult.final;
+            const extraDamage=this.preventFirstAttackDamage(target,extraResult.final,false);
             target.hp-=extraDamage;
             if(choice.targetZone==='active'&&extraDamage>0) this.showDmg(side==='player'?'opp-active':'player-active',extraDamage,extraResult.isWeak);
             this.log(`ワザ効果！${getCardDisplayName(CARD_MAP[target.cardId])}に${extraDamage}ダメージ${extraResult.isWeak?'（弱点+20！）':''}！`);
@@ -11002,7 +11002,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }
 
         if (atk.fx === 'bench_all20' && opp.bench.length) {
-          opp.bench.forEach(b => { b.hp -= this.attackDamageAfterDefenses(b,20,attC.type,attC.isEx); });
+          opp.bench.forEach(b => { const damage=this.attackDamageAfterDefenses(b,20,attC.type,attC.isEx); b.hp-=this.preventFirstAttackDamage(b,damage,false); });
           this.log('相手のベンチ全員にも20ダメージ！');
         }
         if (atk.fx === 'bench_snipe30' && choice && choice.bench >= 0 && opp.bench[choice.bench]) {
@@ -11015,7 +11015,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }
         if(genericBenchAllDamage>0 && opp.bench.length){
           const targets=opp.bench.filter(b=>(!ge.damagedBenchOnly||b.hp<b.maxHp)&&(!ge.benchRequiresEnergy||(b.energies?.length||0)>0));
-          targets.forEach(b=>{b.hp-=this.attackDamageAfterDefenses(b,genericBenchAllDamage,attC.type,attC.isEx);});
+          targets.forEach(b=>{const damage=this.attackDamageAfterDefenses(b,genericBenchAllDamage,attC.type,attC.isEx);b.hp-=this.preventFirstAttackDamage(b,damage,false);});
           if(targets.length)this.log(`相手のベンチ${ge.damagedBenchOnly?'ダメージを受けているポケモン':''}にも${genericBenchAllDamage}ダメージ！`);
         }
         if(ge.randomOpponentPokemonDamage>0){
@@ -11032,7 +11032,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
             const targetCard=CARD_MAP[target.inst.cardId];
             const damageResult=this.attackDamageWithActiveWeakness(target.inst,baseDamage,attC.type,attC.isEx,!!ge.ignoreWeakness);
             const isWeak=damageResult.isWeak;
-            const amount=damageResult.final;
+            const amount=this.preventFirstAttackDamage(target.inst,damageResult.final,false);
             target.inst.hp-=amount;
             hitTotal++;
             if(target.zone==='active'&&amount>0){
@@ -11124,7 +11124,8 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         for(const index of uniqueIndices){
           const target=board.bench[index];
           if(!target||target.hp<=0)continue;
-          const damage=this.attackDamageAfterDefenses(target,Number(amount)||0,attackerType,attackerIsEx);
+          const baseDamage=this.attackDamageAfterDefenses(target,Number(amount)||0,attackerType,attackerIsEx);
+          const damage=this.preventFirstAttackDamage(target,baseDamage,false);
           target.hp-=damage;
           const name=getCardDisplayName(CARD_MAP[target.cardId]);
           this.log(`${sourceLabel}！${name}に${damage}ダメージ！`);
