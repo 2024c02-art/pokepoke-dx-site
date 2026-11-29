@@ -27,10 +27,15 @@ const retaliationAbility = parseAbility.call(parserContext,
   "If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, flip a coin. If heads, the Attacking Pokémon is Knocked Out.");
 assert.equal(retaliationAbility?.knockoutAttackerIfHeadsOnActiveKnockout, true);
 
+const spiritombAbility = parseAbility.call(parserContext,
+  "When this Pokémon is Knocked Out by damage from an attack, do 10 damage to each of your opponent's Pokémon.");
+assert.equal(spiritombAbility?.damageEachOpponentPokemonOnKnockout, 10);
+
 const CARD_MAP = {
   attacker: { name: 'Attacker', category: 'Pokemon', stage: 'Basic', type: 'Fire', pointValue: 1, isEx: false },
   conkeldurr: { name: 'Conkeldurr', category: 'Pokemon', stage: 'Stage2', type: 'Fighting', pointValue: 1, isEx: false, ability: { genericEffect: survivalAbility } },
-  cursola: { name: 'Galarian Cursola', category: 'Pokemon', stage: 'Stage1', type: 'Psychic', pointValue: 1, isEx: false, ability: { genericEffect: retaliationAbility } }
+  cursola: { name: 'Galarian Cursola', category: 'Pokemon', stage: 'Stage1', type: 'Psychic', pointValue: 1, isEx: false, ability: { genericEffect: retaliationAbility } },
+  spiritomb: { name: 'Spiritomb', category: 'Pokemon', stage: 'Basic', type: 'Darkness', pointValue: 1, isEx: false, ability: { genericEffect: spiritombAbility } }
 };
 const resolveKnockoutBatch = new Function('CARD_MAP', 'getCardDisplayName',
   'return ({' + method('resolveKnockoutBatch') + '}).resolveKnockoutBatch;'
@@ -114,6 +119,25 @@ try {
   assert.equal(battle.o.discard.includes('cursola'), true);
   assert.equal(battle.ends[0]?.winner, 'draw',
     'both active Pokémon being Knocked Out simultaneously must resolve as a draw when neither side has a Bench');
+
+  // Spiritomb's KO Ability damages every opposing Pokémon before points are resolved.
+  Math.random = () => 0.9;
+  attacker = pokemon('attacker', 100, 100);
+  const damagedBenchPokemon = pokemon('attacker', 80, 100);
+  defender = pokemon('spiritomb', 0, 100);
+  battle = context(board(attacker, [damagedBenchPokemon], '自分'), board(defender, [], '相手'));
+  resolveKnockoutBatch.call(battle, {
+    attackingSide: 'player',
+    attackingInst: attacker,
+    defendingInst: defender,
+    afterAttack: true
+  });
+  assert.equal(battle.p.active.hp, 90,
+    'the Active Pokémon must take Ability damage without Weakness');
+  assert.equal(battle.p.bench[0].hp, 70,
+    'all Benched Pokémon must also take the Ability damage');
+  assert.equal(battle.p.points, 1,
+    'the original Knockout must still award points after the Ability damage');
 
   // KO-prevention is not triggered by non-attack Knockouts.
   defender = pokemon('conkeldurr', 0, 140);
