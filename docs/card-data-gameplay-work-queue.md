@@ -381,3 +381,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards, including Honchkrow's no-damage targeted attack.
 - Updated coverage assertions: 3,147 → 3,153 records; 3,142 → 3,148 matched prints; 740 → 734 missing; 81.09% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-095, https://www.pokemontcgpocket.app/ja/card/A2-096, https://www.pokemontcgpocket.app/ja/card/A2-097, https://www.pokemontcgpocket.app/ja/card/A2-098, https://www.pokemontcgpocket.app/ja/card/A2-099, https://www.pokemontcgpocket.app/ja/card/A2-100, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2b cards 011–022 (2026-11-30)
+
+- Added 12 verified Japanese card records: ブーバー, ブーバーン, パルデアケンタロス, メノクラゲ, ドククラゲ, ブイゼル, フローゼル, ウミディグダ, ウミトリオex, ヘイラッシャ, シャリタツ, and ピカチュウex.
+- Cross-checked print IDs, Japanese names, HP, type/stage, weakness, retreat cost, attack names/costs/damage/effect and Ability text against the Japanese Pocket card pages and the Japanese Shining High set table.
+- Preserved special effects including random multi-target damage, Bench spread, シャリタツ's ヘイラッシャ retreat Ability, and ex Pokémon Energy discard.
+- Added a dedicated field-level regression test for all 12 cards.
+- Updated audit: 3,361 → 3,373 embedded records; 3,357 → 3,369 catalogue prints matched; 525 → 513 missing; coverage 86.78%.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2b-011 through /A2b-022 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
