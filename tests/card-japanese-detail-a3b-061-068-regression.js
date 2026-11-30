@@ -135,9 +135,9 @@ for (const item of trainers) {
 }
 
 const report = audit(html);
-assert.equal(report.summary.embeddedJapaneseDetailRecords, 3744);
-assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3740);
-assert.equal(report.summary.missingJapaneseDetails, 142);
+assert.equal(report.summary.embeddedJapaneseDetailRecords, 3748);
+assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3744);
+assert.equal(report.summary.missingJapaneseDetails, 138);
 assert.equal(report.summary.duplicateNormalizedDetailIds, 0);
 for (const item of [...pokemon, ...trainers]) {
   assert.ok(!report.missingJapaneseDetails.some(record => record.id === item.id), item.id + ' is no longer missing');
