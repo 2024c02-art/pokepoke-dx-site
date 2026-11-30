@@ -1,4 +1,5 @@
 import { patchWeaknessPreview } from './weakness-preview.mjs';
+import { patchRandomBothPokemon } from './random-both-pokemon.mjs';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -16,11 +17,12 @@ export async function onRequest(context) {
   let patched = false;
   try {
     html = patchWeaknessPreview(originalHtml);
+    html = patchRandomBothPokemon(html);
     patched = true;
   } catch (error) {
     // Fail open: never take the whole game offline if a future source edit
-    // changes the exact block. The regression suite detects this drift.
-    console.error('[battle-patch] Active-only Weakness preview patch was not applied:', error);
+    // changes an exact patch anchor. The regression suite detects this drift.
+    console.error('[battle-patch] A gameplay patch was not applied:', error);
   }
 
   const headers = new Headers(response.headers);
