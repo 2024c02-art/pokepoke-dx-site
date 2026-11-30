@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/apply-c1-045-048.yml
+      - scripts/apply-c1-045-048.js
 
 permissions:
   contents: write
