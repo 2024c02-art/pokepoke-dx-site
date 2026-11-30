@@ -497,3 +497,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-by-field regressions for all 12 records, including separate checks for Trainer data, ex status, Ability text, attack data, and print-level identity.
 - Updated audit: 3,534 → 3,546 embedded records; 3,530 → 3,542 catalogue prints matched; 352 → 340 missing; coverage 91.24%.
 - Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and the Japanese A3a print pages https://www.pokemontcgpocket.app/ja/card/A3a-073 through /A3a-084. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3a cards 085–096 (2026-11-30)
+
+- Added four confirmed alternate-art / rarity records: A3a-085 ルガルガンex, 086 アクジキングex, 087 アローラダグトリオex, and 088 マッシブーンex. Each record is matched to the corresponding previously verified A3a print and reuses its exact stats, Ability and attack data while keeping the new print ID and source URL.
+- Added eight individually verified Pokémon records: A3a-089 ガーディ, 090 ウインディ, 091 ケロマツ, 092 ゲコガシラ, 093 ゲッコウガ, 094 ルージュラ, 095 ポッポ, and 096 ピジョン.
+- Preserved the distinct card text and cost details, including ウインディ's 20 self-damage, ゲッコウガ's once-per-turn みずしゅりけん Ability, and ルージュラ's damage scaling from the opponent's Active Energy count. Weaknesses and retreat costs were cross-checked individually, including Water weakness for ガーディ/ウインディ, Lightning for the Froakie line and Pidgey line, and Darkness for Jynx.
+- Added focused regression tests for all 12 prints, with field-by-field comparisons for the four reprints.
+- Updated audit: 3,546 → 3,558 embedded records; 3,542 → 3,554 catalogue prints matched; 340 → 328 missing; coverage 91.55%.
+- Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3a-085 through /A3a-096. These are community/reference sources, not official Pokémon publications.
