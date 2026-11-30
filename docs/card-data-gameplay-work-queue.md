@@ -426,3 +426,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added separate Pokémon and Supporter regression assertions for all 12 prints.
 - Updated audit: 3,409 → 3,421 embedded records; 3,405 → 3,417 catalogue prints matched; 477 → 465 missing; coverage 88.02%.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2b-059 through /A2b-070 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
+
+## Japanese detail batch completed — A2b cards 071–111 (2026-11-30)
+
+- Added the Supporters レッド (A2b-071) and ロケット団のしたっぱ (A2b-072), including the +20 damage to the opponent's Active Pokémon ex this turn and random Energy discards by consecutive coin heads.
+- Added 38 confirmed alternate-art / rarity print records A2b-073–110. Each was matched to its corresponding verified base print by the Japanese Shining High card table and retains its own print ID and source URL.
+- Added A2b-111 モンスターボール as a グッズ record, reusing the verified base Item effect: search your deck for one random Basic Pokémon and put it into your hand.
+- Added field-by-field regression checks for all 41 prints. The 38 variants are compared with their exact base records across stats, weakness, retreat, Ability/attack data, Trainer type and effect.
+- Updated audit: 3,421 → 3,462 embedded records; 3,417 → 3,458 catalogue prints matched; 465 → 424 missing; coverage 89.08%.
+- Sources: https://wikiwiki.jp/poke-poke/シャイニングハイ (print map and card text), https://wikiwiki.jp/poke-poke/モンスターボール (A2b-111 Item), https://www.pokemontcgpocket.app/ja/card/A2b-071, /A2b-072, and print pages A2b-073–111. These are community/reference databases, not official Pokémon publications.
