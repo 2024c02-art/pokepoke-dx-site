@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,601 records**
-- Catalog prints matched to details: **3,597**
-- Missing embedded Japanese detail: **285 prints** (**92.66%** coverage)
+- Embedded Japanese details: **3,609 records**
+- Catalog prints matched to details: **3,605**
+- Missing embedded Japanese detail: **277 prints** (**92.86%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 285 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 277 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -566,3 +566,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-by-field regression assertions and updated all previous A3b batch tests and the global detail coverage test to the new baseline.
 - Updated audit: 3,593 → 3,601 embedded records; 3,589 → 3,597 catalogue prints matched; 293 → 285 missing; coverage 92.45% → 92.66%.
 - Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-029 through /A3b-036; the A3b card table https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D; card scans https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 037–044 (2026-11-30)
+
+- Added eight individually verified Japanese print-level records: A3b-037 マホイップ, 038 ドジョッチ, 039 ナマズン, 040 コジョフー, 041 コジョンド, 042 メレシー, 043 ブラッキー, and 044 ヤミラミ.
+- Cross-checked HP, type, evolution stage, National Pokédex numbers, weaknesses, Retreat Costs, attack names, Energy costs and attack effects against the individual Japanese card pages and the A3b card scans.
+- Preserved マホイップ’s in-match スイーツリレー use counter, ナマズン’s 10 damage to every own Benched Pokémon, コジョフー’s coin-fail condition, メレシー’s coin-gated next-turn protection, and ブラッキー’s next-turn attack lock on the Basic Pokémon hit.
+- Added focused field-by-field regressions for all eight cards and advanced all earlier A3b batch tests plus the overall coverage assertions.
+- Updated audit: 3,601 → 3,609 embedded records; 3,597 → 3,605 catalogue prints matched; 285 → 277 missing; coverage 92.66% → 92.86%.
+- Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-037 through /A3b-044; the A3b card table https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D; card scans https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
