@@ -333,3 +333,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards, including L Luxray's no-damage-target attack.
 - Updated coverage assertions: 3,111 → 3,117 records; 3,106 → 3,112 matched prints; 776 → 770 missing; 80.17% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-059, https://www.pokemontcgpocket.app/ja/card/A2-060, https://www.pokemontcgpocket.app/ja/card/A2-061, https://www.pokemontcgpocket.app/ja/card/A2-062, https://www.pokemontcgpocket.app/ja/card/A2-063, https://www.pokemontcgpocket.app/ja/card/A2-064, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2 cards 065–070 (2026-11-30)
+
+- Added verified Japanese records for トゲキッス, ムウマ, ムウマージex, ラルトス, キルリア, and ヨマワル.
+- HP, type/stage, weakness, retreat, attacks/costs/effects, special conditions, and Teleport's switching effect were cross-checked against Japanese card references.
+- Added field-level regressions for all six cards, including a no-damage switching attack.
+- Updated coverage assertions: 3,117 → 3,123 records; 3,112 → 3,118 matched prints; 770 → 764 missing; 80.32% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-065, https://www.pokemontcgpocket.app/ja/card/A2-066, https://www.pokemontcgpocket.app/ja/card/A2-067, https://www.pokemontcgpocket.app/ja/card/A2-068, https://www.pokemontcgpocket.app/ja/card/A2-069, https://www.pokemontcgpocket.app/ja/card/A2-070, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
