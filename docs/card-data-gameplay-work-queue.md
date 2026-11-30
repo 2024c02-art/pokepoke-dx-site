@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,617 records**
-- Catalog prints matched to details: **3,613**
-- Missing embedded Japanese detail: **269 prints** (**93.07%** coverage)
+- Embedded Japanese details: **3,625 records**
+- Catalog prints matched to details: **3,621**
+- Missing embedded Japanese detail: **261 prints** (**93.28%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 269 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 261 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -584,3 +584,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level assertions and updated every earlier A3b batch regression to the new coverage baseline.
 - Updated audit: 3,609 → 3,617 embedded records; 3,605 → 3,613 catalogue prints matched; 277 → 269 missing; coverage 92.86% → 93.07%.
 - Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-045 through /A3b-052; A3b card table https://wikiwiki.jp/poke-poke/%E3%83%8F%E3%82%A4%E3%82%AF%E3%83%A9%E3%82%B9%E3%83%91%E3%83%83%E3%82%AFex and https://wikiwiki.jp/poke-poke/%E6%9C%AA%E7%9F%A5%E3%81%AA%E3%82%8B%E6%B0%B4%E5%9F%9F. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 053–060 (2026-11-30)
+
+- Added eight individually verified Japanese print-level records: A3b-053 カイリューex, 054 ジジーロン, 055 イーブイ, 056 イーブイex, 057 カビゴンex, 058 エイパム, 059 エテボース, and 060 ペラップ.
+- Cross-checked HP, type, evolution stage, National Pokédex numbers, weaknesses, Retreat Costs, attack names, Energy costs, Abilities and effects against individual Japanese card pages and the A3b expansion table.
+- Preserved カイリューex’s three-type Energy cost and next-turn attack lock; ジジーロン’s coin-fail attack and coin-head Paralysis; イーブイex’s special evolution rule; カビゴンex’s Active-only end-of-turn heal and self-Sleep attack; エテボース’s once-per-turn random Pokémon Tool search; and ペラップ’s Confusion.
+- Added focused card-field regressions and advanced all prior A3b batch tests and the overall coverage assertions to the latest audit baseline.
+- Updated audit: 3,617 → 3,625 embedded records; 3,613 → 3,621 catalogue prints matched; 269 → 261 missing; coverage 93.07% → 93.28%.
+- Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-053 through /A3b-060 and the A3b card table https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D. These are community/reference sources, not official Pokémon publications.
