@@ -1,0 +1,99 @@
+name: Apply verified C1-097 to C1-100 Japanese details
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/apply-c1-097-100.yml
+      - scripts/apply-c1-097-100.js
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-c1-097-100-main
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ github.token }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add verified cards and update regressions
+        run: node scripts/apply-c1-097-100.js
+      - name: Run focused regression
+        run: node tests/card-japanese-detail-c1-097-100-regression.js
+      - name: Run all regression tests
+        run: |
+          set -euo pipefail
+          for test_file in tests/*.js; do
+            echo "Running $test_file"
+            node "$test_file"
+          done
+      - name: Audit Japanese card detail coverage
+        run: |
+          node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/japanese-card-detail-coverage.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/japanese-card-detail-coverage.json'); if(r.summary.embeddedJapaneseDetailRecords!==3772||r.summary.catalogPrintsWithEmbeddedJapaneseDetails!==3768||r.summary.missingJapaneseDetails!==114||r.summary.embeddedDetailCoveragePercent!==97.06||r.summary.duplicateNormalizedDetailIds!==0||r.duplicateNormalizedDetailIds.length!==0) process.exit(1); console.log('Audit exact totals and duplicate-ID check passed.');"
+      - name: Upload coverage audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: japanese-card-detail-coverage
+          path: $RUNNER_TEMP/japanese-card-detail-coverage.json
+          if-no-files-found: warn
+      - name: Node syntax checks
+        run: |
+          set -euo pipefail
+          for file in scripts/*.js tests/*.js; do
+            node --check "$file"
+          done
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const { spawnSync } = require('node:child_process');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+            .map(match => match[1]).filter(source => source.trim());
+          inlineScripts.forEach((source, i) => {
+            const path = process.env.RUNNER_TEMP + '/inline-index-' + i + '.js';
+            fs.writeFileSync(path, source);
+            const check = spawnSync('node', ['--check', path], { encoding: 'utf8' });
+            if (check.status !== 0) {
+              process.stderr.write(check.stderr);
+              process.exit(check.status || 1);
+            }
+          });
+          console.log('Checked ' + inlineScripts.length + ' inline script block(s) in index.html.');
+          NODE
+      - name: Check whitespace and clean temporary files
+        run: |
+          set -euo pipefail
+          git diff --check
+          git rm scripts/apply-c1-097-100.js .github/workflows/apply-c1-097-100.yml
+      - name: Re-run all tests after cleanup
+        run: |
+          set -euo pipefail
+          for test_file in tests/*.js; do
+            echo "Final run: $test_file"
+            node "$test_file"
+          done
+          node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/japanese-card-detail-coverage-final.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/japanese-card-detail-coverage-final.json'); if(r.summary.embeddedJapaneseDetailRecords!==3772||r.summary.catalogPrintsWithEmbeddedJapaneseDetails!==3768||r.summary.missingJapaneseDetails!==114||r.summary.duplicateNormalizedDetailIds!==0||r.duplicateNormalizedDetailIds.length!==0) process.exit(1); console.log(r.summary);"
+          for file in scripts/*.js tests/*.js; do node --check "$file"; done
+          git diff --check
+      - name: Commit and push to main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add verified C1-097 to C1-100 Japanese card details"
+          git push origin main
+          git status --short
