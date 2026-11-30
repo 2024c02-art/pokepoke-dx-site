@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,704 records**
-- Catalog prints matched to details: **3,700**
-- Missing embedded Japanese detail: **182 prints** (**95.31%** coverage)
+- Embedded Japanese details: **3,708 records**
+- Catalog prints matched to details: **3,704**
+- Missing embedded Japanese detail: **178 prints** (**95.41%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 182 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 178 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -729,3 +729,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regressions for all four records, advanced all prior A3b/C1 batch tests and the global coverage regression, and ran the complete regression suite and coverage audit.
 - Updated audit: 3,700 → 3,704 embedded records; 3,696 → 3,700 catalogue prints matched; 186 → 182 missing; coverage 95.21% → 95.31%.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-029 through /C1-032 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion; National Pokédex references https://www.serebii.net/pokemon/nationalpokedex.shtml. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — C1 cards 033–036 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-033 ジュゴン, C1-034 シェルダー, C1-035 パルシェン, and C1-036 ルージュラ.
+- Checked Japanese names, HP, Water type, evolution stages, National Pokédex numbers, weaknesses, Retreat Costs, attack names, damage, Energy symbols and effects against each individual Japanese card page and its Energy icon links.
+- Preserved ジュゴン’s 2-target 60-damage effect and discard of two Water Energy; パルシェン’s 20 damage to every opposing Benched Pokémon; and the card-specific Weaknesses: Steel for ジュゴン / パルシェン / ルージュラ, Lightning for シェルダー.
+- Added focused field-level regressions for all four cards, advanced every previous A3b/C1 batch test plus the global coverage regression, and ran the complete regression suite and coverage audit.
+- Updated audit: 3,704 → 3,708 embedded records; 3,700 → 3,704 catalogue prints matched; 182 → 178 missing; coverage 95.31% → 95.41%.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-033 through /C1-036 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion; National Pokédex references https://www.serebii.net/pokemon/nationalpokedex.shtml. These are community/reference sources, not official Pokémon publications.
