@@ -1,0 +1,9 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),html=fs.readFileSync('index.html','utf8'),start=html.indexOf('const JAPANESE_CARD_DETAILS = '),objectStart=html.indexOf('{',start);
+let depth=0,quote='',escaped=false,objectEnd=-1;
+for(let i=objectStart;i<html.length;i++){const ch=html[i];if(quote){if(escaped)escaped=false;else if(ch==='\\')escaped=true;else if(ch===quote)quote='';continue;}if(ch==='"'||ch==="'"){quote=ch;continue;}if(ch==='{')depth++;else if(ch==='}'&&--depth===0){objectEnd=i;break;}}
+assert.ok(objectEnd>objectStart);const d=JSON.parse(html.slice(objectStart,objectEnd+1)),c=d['A1a-056'];
+assert.ok(c);assert.equal(d['A1A-056'],undefined,'remove case-duplicate card key so runtime resolves the pack-catalogue key');
+assert.equal(c.id,'A1a-056');assert.equal(c.set,'A1a');assert.equal(c.number,56);assert.equal(c.nameJa,'クリムガン');assert.equal(c.nationalDexNumber,621);assert.equal(c.hp,100);assert.equal(c.typeJa,'ドラゴン');assert.equal(c.stageJa,'たね');assert.equal(c.weaknessText,null);assert.equal(c.weaknessValue,null);assert.equal(c.retreatCost,2);assert.deepEqual(c.retreatEnergyIcons,['無','無']);assert.equal(c.cardEffectAvailable,true);assert.equal(c.cardEffectText,'');assert.deepEqual(c.abilities,[{name:'さめはだ',effect:'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、ワザを使ったポケモンに20ダメージ。'}]);assert.equal(c.attacks.length,1);assert.deepEqual(c.attacks[0],{name:'ドラゴンクロー',damage:'90',effect:'',cost:{炎:1,水:1,無:1}});assert.equal(c.detailAvailable,true);assert.equal(c.identityVerified,true);assert.equal(c.sourceUrl,'https://gamevika.com/ja/ptcgp/card/a1a-056-druddigon');assert.equal(c.secondarySourceUrl,'https://www.pokemontcgpocket.app/ja/card/A1a-056');
+const normalized=Object.keys(d).map(id=>id.toUpperCase());assert.equal(new Set(normalized).size,normalized.length,'all embedded detail IDs must be unique after normalization');
+console.log('A1a-056 normalized ID and Japanese card-detail regression passed.');

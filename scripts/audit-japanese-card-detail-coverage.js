@@ -46,6 +46,7 @@ function audit(html) {
   const jsonStart = html.indexOf('{', detailStart);
   const details = JSON.parse(html.slice(jsonStart, detailEnd));
   const detailIds = Object.keys(details).map(id => id.toUpperCase());
+  const duplicateNormalizedDetailIds = [...new Set(detailIds.filter((id, index) => detailIds.indexOf(id) !== index))].sort();
   const catalogIds = new Set(prints.keys());
   const detailIdSet = new Set(detailIds);
   const matchedIds = [...detailIdSet].filter(id => catalogIds.has(id));
@@ -66,10 +67,11 @@ function audit(html) {
     missingJapaneseDetails: missingJapaneseDetails.length,
     embeddedDetailCoveragePercent: Number((matchedIds.length / Math.max(1, prints.size) * 100).toFixed(2)),
     detailRecordsOutsideCurrentPackCatalogue: detailIds.filter(id => !catalogIds.has(id)).length,
+    duplicateNormalizedDetailIds: duplicateNormalizedDetailIds.length,
     scope: 'Embedded index.html snapshot only; runtime external gameplay/collection data is audited separately.'
   };
 
-  return { summary, missingJapaneseDetails };
+  return { summary, missingJapaneseDetails, duplicateNormalizedDetailIds };
 }
 
 if (require.main === module) {

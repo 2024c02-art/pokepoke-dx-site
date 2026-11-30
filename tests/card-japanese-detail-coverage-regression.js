@@ -6,15 +6,18 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const report = audit(html);
-const { summary, missingJapaneseDetails } = report;
+const { summary, missingJapaneseDetails, duplicateNormalizedDetailIds } = report;
 
 assert.equal(summary.packCatalogDefinitions, 30);
 assert.equal(summary.catalogPrints, 3882);
-assert.equal(summary.embeddedJapaneseDetailRecords, 3153);
-assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3148);
-assert.equal(summary.missingJapaneseDetails, 734);
+assert.equal(summary.embeddedJapaneseDetailRecords, 3158);
+assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3154);
+assert.equal(summary.missingJapaneseDetails, 728);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
+assert.equal(summary.duplicateNormalizedDetailIds, 0);
+assert.deepEqual(duplicateNormalizedDetailIds, []);
+assert.equal(summary.detailRecordsOutsideCurrentPackCatalogue, 4);
 assert.equal(new Set(missingJapaneseDetails.map(record => record.id)).size, missingJapaneseDetails.length);
 assert.ok(missingJapaneseDetails.every(record =>
   /^[A-Z0-9]+-\d{3}$/.test(record.id) &&
@@ -24,7 +27,7 @@ assert.ok(missingJapaneseDetails.every(record =>
   record.packCatalogKeys.length > 0 &&
   record.japaneseReferenceUrl === 'https://www.pokemontcgpocket.app/ja/card/' + encodeURIComponent(record.id)
 ), 'every missing print must include its ID, set, collector number, catalogue name, and pack source');
-assert.ok(summary.embeddedDetailCoveragePercent >= 77.8,
+assert.ok(summary.embeddedDetailCoveragePercent >= 81.2,
   'embedded Japanese card detail coverage must not regress below the audited baseline');
 
 
@@ -32,6 +35,8 @@ const detailStart = html.indexOf('const JAPANESE_CARD_DETAILS = ');
 const detailEnd = html.indexOf(';' + String.fromCharCode(10) + '    const japaneseCardDetail', detailStart);
 assert.ok(detailStart >= 0 && detailEnd > detailStart, 'embedded Japanese detail JSON must exist');
 const japaneseDetails = JSON.parse(html.slice(html.indexOf('{', detailStart), detailEnd));
+const normalizedDetailIds = Object.keys(japaneseDetails).map(id => id.toUpperCase());
+assert.equal(new Set(normalizedDetailIds).size, normalizedDetailIds.length, 'embedded card-detail IDs must be unique after normalization');
 const firstA1aBatch = [
   ['A1A-001', 'タマタマ', 50, '草', 'たね', 'ちょっとせいちょう'],
   ['A1A-002', 'ナッシー', 130, '草', '1進化', 'サイコキネシス'],
@@ -312,7 +317,7 @@ const twelfthA1aBatch = [
   ['A1A-053', 'フシデ', 60, '悪', 'たね', 'ぶつかる'],
   ['A1A-054', 'ホイーガ', 90, '悪', '1進化', 'どくばり'],
   ['A1A-055', 'ペンドラー', 140, '悪', '2進化', 'ベノムショック'],
-  ['A1A-056', 'クリムガン', 100, 'ドラゴン', 'たね', 'ドラゴンクロー'],
+  ['A1a-056', 'クリムガン', 100, 'ドラゴン', 'たね', 'ドラゴンクロー'],
   ['A1A-057', 'ポッポ', 50, '無色', 'たね', 'はばたく'],
   ['A1A-058', 'ピジョン', 90, '無色', '1進化', 'つばさでうつ'],
   ['A1A-059', 'ピジョットex', 170, '無色', '2進化', 'けちらしサイクロン'],
@@ -334,8 +339,8 @@ for (const [id, name, hp, type, stage, attackName] of twelfthA1aBatch) {
 }
 assert.equal(japaneseDetails['A1A-054'].attacks[0].effect, '相手のバトルポケモンをどくにする。');
 assert.equal(japaneseDetails['A1A-055'].attacks[0].effect, '相手のバトルポケモンがどくなら、50ダメージ追加。');
-assert.equal(japaneseDetails['A1A-056'].abilities[0].name, 'さめはだ');
-assert.equal(japaneseDetails['A1A-056'].abilities[0].effect, 'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、ワザを使ったポケモンに20ダメージ。');
+assert.equal(japaneseDetails['A1a-056'].abilities[0].name, 'さめはだ');
+assert.equal(japaneseDetails['A1a-056'].abilities[0].effect, 'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、ワザを使ったポケモンに20ダメージ。');
 assert.equal(japaneseDetails['A1A-059'].attacks[0].effect, '相手のベンチポケモンの数×20ダメージ追加。');
 assert.equal(japaneseDetails['A1A-060'].attacks[0].effect, '相手のバトルポケモンが「ポケモンex」なら、80ダメージ追加。');
 
