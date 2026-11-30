@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,625 records**
-- Catalog prints matched to details: **3,621**
-- Missing embedded Japanese detail: **261 prints** (**93.28%** coverage)
+- Embedded Japanese details: **3,633 records**
+- Catalog prints matched to details: **3,629**
+- Missing embedded Japanese detail: **253 prints** (**93.48%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 261 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 253 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -593,3 +593,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused card-field regressions and advanced all prior A3b batch tests and the overall coverage assertions to the latest audit baseline.
 - Updated audit: 3,617 → 3,625 embedded records; 3,613 → 3,621 catalogue prints matched; 269 → 261 missing; coverage 93.07% → 93.28%.
 - Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-053 through /A3b-060 and the A3b card table https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 061–068 (2026-11-30)
+
+- Added five individually verified Pokémon print-level records: A3b-061 タブンネ, 062 チラーミィ, 063 チラチーノ, 064 ホシガリス, and 065 ヨクバリス.
+- Added three Trainer records with distinct classifications: A3b-066 イーブイのバッグ (グッズ), A3b-067 たべのこし (ポケモンのどうぐ), and A3b-068 ハウ (サポート).
+- Preserved タブンネ’s Bench-count damage scaling and ヨクバリス’s Pokémon Tool attachment bonus; recorded the two-choice Eevee-specific damage/healing effect, Active-only end-of-turn Leftovers healing, and Hau’s +30 damage restriction to ジュナイパーex / ガオガエンex / アシレーヌex.
+- Added focused field-level assertions for the Pokémon and Trainer schema, and updated earlier A3b batch tests plus the overall coverage test to the latest count baseline.
+- Updated audit: 3,625 → 3,633 embedded records; 3,621 → 3,629 catalogue prints matched; 261 → 253 missing; coverage 93.28% → 93.48%.
+- Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-061 through /A3b-068; A3b card list https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D. These are community/reference sources, not official Pokémon publications.
