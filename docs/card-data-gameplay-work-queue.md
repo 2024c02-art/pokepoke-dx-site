@@ -237,3 +237,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Japanese print pages identify the corresponding same-name A1a base cards as the matching alternate illustrations; Game8 confirms the same stats and effects on the underlying A1a prints.
 - Added regression checks comparing each alternate-art record with its verified base record, including HP, type, stage, weakness, retreat cost, Abilities, and attacks.
 - Updated embedded Japanese details from 3,038 to 3,041 records; matched unique catalogue print IDs from 3,033 to 3,036; missing Japanese details from 849 to **846 prints** (**78.21%** print-level coverage).
+
+## Japanese detail batch completed — A1a cards 075–086 (2026-11-30)
+
+- Added 12 verified print-level records: A1a-075–082 and A1a-083–086. These are higher-rarity/alternate-art prints of Celebi ex, Gyarados ex, Mew ex, Aerodactyl ex, Pidgeot ex, Budding Expeditioner, Green, and Leaf.
+- Print IDs and Japanese names/effects were cross-checked against the Japanese Pocket card pages and the Pokémon Pocket Wiki* set table. Matching base records were reused only for confirmed same-card variants, with individual per-print URLs preserved.
+- Added field-by-field regression comparisons for HP, type, stage, weakness, retreat, Abilities, attacks, Trainer type/effect, print identity, and references.
+- Updated audit assertions: embedded records 3,041 → **3,053**; matched unique catalogue prints 3,036 → **3,048**; missing prints 846 → **834**; print-level coverage **78.52%**.
+- References: https://www.pokemontcgpocket.app/ja/card/A1a-075 through /A1a-086; set reference https://wikiwiki.jp/poke-poke/%E5%B9%BB%E3%81%AE%E3%81%84%E3%82%8B%E5%B3%B6.
