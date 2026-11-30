@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,665 records**
-- Catalog prints matched to details: **3,661**
-- Missing embedded Japanese detail: **221 prints** (**94.31%** coverage)
+- Embedded Japanese details: **3,669 records**
+- Catalog prints matched to details: **3,665**
+- Missing embedded Japanese detail: **217 prints** (**94.41%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 221 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 217 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -638,3 +638,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regressions for all eight records and advanced all previous A3b batch tests plus the global coverage regression to the updated audit baseline.
 - Updated audit: 3,657 → 3,665 embedded records; 3,653 → 3,661 catalogue prints matched; 229 → 221 missing; coverage 94.10% → 94.31%.
 - Sources: Japanese A3b pages https://www.pokemontcgpocket.app/ja/card/A3b-093 through /A3b-100 and the A3b card table https://wikiwiki.jp/poke-poke/%E6%9C%AA%E7%9F%A5%E3%81%AA%E3%82%8B%E6%B0%B4%E5%9F%9F. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 101–104 (2026-11-30)
+
+- Added four individually verified Japanese print records: A3b-101 アーボック, 102 カモネギ, 103 ファイヤーex, and 104 フリーザーex.
+- Checked Japanese names, HP, types, evolution stages, National Pokédex numbers, weaknesses, Retreat Costs, attacks, Energy costs, and printed text against each individual Japanese A3b card page and its displayed card data.
+- Preserved アーボック’s next-turn Retreat restriction, ファイヤーex’s coin-based れっかのまい Energy-zone Ability as an Ability (not an attack), and フリーザーex’s 10 damage to every opposing Benched Pokémon from ふぶき.
+- Added focused field-level regression assertions for all four cards, updated all prior A3b batch tests plus the global coverage regression, and ran the complete regression suite and Japanese detail coverage audit.
+- Updated audit: 3,665 → 3,669 embedded records; 3,661 → 3,665 catalogue prints matched; 221 → 217 missing; coverage 94.31% → 94.41%.
+- Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-101 through /A3b-104; card-set index https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D. These are community/reference sources, not official Pokémon publications.
