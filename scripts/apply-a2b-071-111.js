@@ -80,17 +80,20 @@ for(const [id,baseId,name] of variants){
  details[id]=c;
 }
 const monsterBallEffect='自分の山札からたねポケモンをランダムに1枚、手札に加える。';
-const monsterBallBase=Object.values(details).find(c=>c.nameJa==='モンスターボール'&&c.trainerTypeJa==='グッズ'&&c.cardEffectAvailable===true&&c.cardEffectText===monsterBallEffect);
-assert.ok(monsterBallBase,'verified Monster Ball Item base record with exact effect required');
+const monsterBallTemplate=Object.values(details).find(c=>c.trainerTypeJa==='グッズ'&&c.hp===null&&c.typeJa===null&&c.cardEffectAvailable===true&&Array.isArray(c.attacks)&&c.attacks.length===0);
+assert.ok(monsterBallTemplate,'verified generic Item record template required');
 assert.equal(details['A2b-111'],undefined,'A2b-111 is currently missing');
-const ball=JSON.parse(JSON.stringify(monsterBallBase));
+const ball=JSON.parse(JSON.stringify(monsterBallTemplate));
 Object.assign(ball,{
- id:'A2b-111',set:'A2b',number:111,nameJa:'モンスターボール',
+ id:'A2b-111',set:'A2b',number:111,nameJa:'モンスターボール',hp:null,typeJa:null,stageJa:null,nationalDexNumber:null,
+ weaknessText:null,weaknessValue:null,trainerTypeJa:'グッズ',cardEffectAvailable:true,cardEffectText:monsterBallEffect,
+ retreatCost:null,retreatEnergyIcons:[],abilities:[],attacks:[],
  sourceUrl:'https://www.pokemontcgpocket.app/ja/card/A2b-111',
  source:'pokemontcgpocket.app (community database; not official)',
  secondarySourceUrl:'https://wikiwiki.jp/poke-poke/モンスターボール',
  detailAvailable:true,identityVerified:true
 });
+delete ball.isEx;
 details['A2b-111']=ball;
 html=html.slice(0,objectStart)+JSON.stringify(details,null,4)+html.slice(objectEnd+1);
 fs.writeFileSync(htmlPath,html);
