@@ -506,3 +506,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused regression tests for all 12 prints, with field-by-field comparisons for the four reprints.
 - Updated audit: 3,546 → 3,558 embedded records; 3,542 → 3,554 catalogue prints matched; 340 → 328 missing; coverage 91.55%.
 - Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3a-085 through /A3a-096. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3a cards 097–103 (2026-11-30)
+
+- Added seven confirmed high-rarity / alternate-illustration print records: A3a-097 ピジョット, 098 プテラ, 099 セレビィex, 100 ウインディex, 101 プテラex, 102 ピジョットex, and 103 ウツロイド.
+- Matched each print to its existing verified base card after checking the Japanese A3a card table and individual print pages: A1-188, A1-210, A1A-003, A1-041, A1A-046, A1A-059, and A3A-042 respectively.
+- Reused Japanese stats, weakness, retreat, Abilities, attacks and Trainer/attack effects only because the matching base records contain the same printed card; assigned unique A3a print IDs and source URLs.
+- Added field-by-field regression checks for all seven records, covering print ID, stats, Ability/attack content, ex status, retreat data, and source provenance.
+- Updated audit: 3,558 → 3,565 embedded records; 3,554 → 3,561 catalogue prints matched; 328 → 321 missing; coverage 91.73%.
+- Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and Japanese A3a print pages https://www.pokemontcgpocket.app/ja/card/A3a-097 through /A3a-103. These are community/reference sources, not official Pokémon publications.
