@@ -253,3 +253,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards.
 - Updated coverage assertions: 3,053 → 3,059 records; 3,048 → 3,054 catalogue prints matched; 834 → 828 missing; coverage 78.67%.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-001, https://www.pokemontcgpocket.app/ja/card/A2-002, https://www.pokemontcgpocket.app/ja/card/A2-003, https://www.pokemontcgpocket.app/ja/card/A2-004, https://www.pokemontcgpocket.app/ja/card/A2-005, https://www.pokemontcgpocket.app/ja/card/A2-006, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2 cards 007–012 (2026-11-30)
+
+- Added verified Japanese records for メガヤンマex, ロゼリア, ロズレイド, ナエトル, ハヤシガメ, and ドダイトス.
+- HP, type/stage, weakness, retreat, attack text, damage, energy costs, and effects were cross-checked against Japanese card pages and card reference tables.
+- Added field-level regressions for all six cards.
+- Updated audit assertions: 3,059 → 3,065 records; 3,054 → 3,060 matched prints; 828 → 822 missing; 78.83% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-007, https://www.pokemontcgpocket.app/ja/card/A2-008, https://www.pokemontcgpocket.app/ja/card/A2-009, https://www.pokemontcgpocket.app/ja/card/A2-010, https://www.pokemontcgpocket.app/ja/card/A2-011, https://www.pokemontcgpocket.app/ja/card/A2-012, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
