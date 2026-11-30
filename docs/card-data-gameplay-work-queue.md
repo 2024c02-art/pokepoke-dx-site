@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,760 records**
-- Catalog prints matched to details: **3,756**
-- Missing embedded Japanese detail: **126 prints** (**96.75%** coverage)
+- Embedded Japanese details: **3,764 records**
+- Catalog prints matched to details: **3,760**
+- Missing embedded Japanese detail: **122 prints** (**96.86%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 126 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 122 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -866,3 +866,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 36 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,756 → 3,760 embedded records; 3,752 → 3,756 catalogue prints matched; 130 → 126 missing; coverage 96.65% → 96.75%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-085 through /C1-088; Pocket-DB card entries https://pocketdb.net/ja/cards/10/PK_10_022620_00 and https://pocketdb.net/en/cards/10/PK_10_022640_00, /PK_10_022650_00; Limitless C1-088 https://pocket.limitlesstcg.com/cards/C1/88; Game8 and PokéWaypoint Dual Fusion list https://tcgpockettrades.com/ja/previews/dual-fusion-card-list/. These are community-maintained references, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 089–092 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-089 クスネ, C1-090 フォクスライ, C1-091 メガエアームドex, and C1-092 ディアルガ.
+- Checked each Japanese card page and card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, attack name, damage, Energy cost, and printed effect text; cross-checked with Pocket-DB, PokemonLore, Limitless, and PocketCards.net.
+- Preserved メガエアームドex’s シュレッダークロー (90+, flip until tails and add 50 per heads) and ディアルガ’s ときのほうこう (70 and discard the top card of the opponent’s deck). Recorded the Darkness and Metal weaknesses separately and retained Mega ex status for メガエアームドex.
+- Added field-level regressions for all four records, advanced all 37 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,760 → 3,764 embedded records; 3,756 → 3,760 catalogue prints matched; 126 → 122 missing; coverage 96.75% → 96.86%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-089 through /C1-092; Pocket-DB entries https://pocketdb.net/en/cards/10/PK_10_022660_00, /PK_10_022670_00, /PK_10_022680_00, /PK_10_022690_00; PokemonLore and Limitless C1-091/C1-092; PocketCards.net and PokéWaypoint Dual Fusion list. These are community-maintained references, not official Pokémon publications.
