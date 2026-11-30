@@ -435,3 +435,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-by-field regression checks for all 41 prints. The 38 variants are compared with their exact base records across stats, weakness, retreat, Ability/attack data, Trainer type and effect.
 - Updated audit: 3,421 → 3,462 embedded records; 3,417 → 3,458 catalogue prints matched; 465 → 424 missing; coverage 89.08%.
 - Sources: https://wikiwiki.jp/poke-poke/シャイニングハイ (print map and card text), https://wikiwiki.jp/poke-poke/モンスターボール (A2b-111 Item), https://www.pokemontcgpocket.app/ja/card/A2b-071, /A2b-072, and print pages A2b-073–111. These are community/reference databases, not official Pokémon publications.
+
+## Japanese detail batch completed — A3a cards 001–012 (2026-11-30)
+
+- Added verified Japanese records for チュリネ, ドレディア, モクロー, フクスロー, ジュナイパー, マッシブーンex, フェローチェ, カミツルギ, ズガドーン, マンタイン, キバニア, and サメハダー.
+- Cross-checked collector numbers, Japanese names, HP, types, evolution stages, weaknesses, Retreat Costs, attack names, Energy costs, damage, and effects against the Japanese 異次元クライシス card table and individual Japanese card pages.
+- Preserved モクロー's three-coin damage, フクスロー/ジュナイパー's direct target damage, マッシブーンex's two attacks and next-turn Big Beat lock, フェローチェ's Bench damage, ズガドーン's 70 self-damage, and サメハダー's coin-gated random Energy discard.
+- Added field-level regression assertions for all 12 records, including マッシブーンex's ex flag and both attacks.
+- Updated audit: 3,462 → 3,474 embedded records; 3,458 → 3,470 catalogue prints matched; 424 → 412 missing; coverage 89.39%.
+- Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and https://www.pokemontcgpocket.app/ja/card/A3a-001 through /A3a-012. These are community/reference sources, not official Pokémon publications.
