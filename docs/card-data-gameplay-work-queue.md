@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,657 records**
-- Catalog prints matched to details: **3,653**
-- Missing embedded Japanese detail: **229 prints** (**94.10%** coverage)
+- Embedded Japanese details: **3,665 records**
+- Catalog prints matched to details: **3,661**
+- Missing embedded Japanese detail: **221 prints** (**94.31%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 229 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 221 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -629,3 +629,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-by-field identity assertions for all eight variants, updated all previous A3b batch tests and the global coverage test, and ran the complete regression suite and coverage audit.
 - Updated audit: 3,649 → 3,657 embedded records; 3,645 → 3,653 catalogue prints matched; 237 → 229 missing; coverage 93.89% → 94.10%.
 - Sources: Japanese A3b print pages https://www.pokemontcgpocket.app/ja/card/A3b-085 through /A3b-092; variant mappings from the individual card-page illustration lists; A3b card table https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 093–100 (2026-11-30)
+
+- Added eight individually verified Pokémon print-level records: A3b-093 カイロス, 094 ラプラス, 095 ビリリダマ, 096 マルマイン, 097 ラルトス, 098 キルリア, 099 サーナイト, and 100 アーボ.
+- Cross-checked Japanese names, HP, types, evolution stages, National Pokédex numbers, weaknesses, Retreat Costs, attacks, Energy costs, and card text against each individual Japanese card page and the A3b expansion table.
+- Preserved カイロス’s coin-until-tails damage scaling, ラプラス’s additional three-Water-Energy condition, ビリリダマ’s self-damage, ラルトス’s Bench switch, and サーナイト’s once-per-turn トランスシェイド Energy-zone attachment Ability.
+- Added focused field-level regressions for all eight records and advanced all previous A3b batch tests plus the global coverage regression to the updated audit baseline.
+- Updated audit: 3,657 → 3,665 embedded records; 3,653 → 3,661 catalogue prints matched; 229 → 221 missing; coverage 94.10% → 94.31%.
+- Sources: Japanese A3b pages https://www.pokemontcgpocket.app/ja/card/A3b-093 through /A3b-100 and the A3b card table https://wikiwiki.jp/poke-poke/%E6%9C%AA%E7%9F%A5%E3%81%AA%E3%82%8B%E6%B0%B4%E5%9F%9F. These are community/reference sources, not official Pokémon publications.

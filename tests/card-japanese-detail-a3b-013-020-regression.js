@@ -137,9 +137,9 @@ for (const item of cases) {
 }
 
 const report = audit(html);
-assert.equal(report.summary.embeddedJapaneseDetailRecords, 3657);
-assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3653);
-assert.equal(report.summary.missingJapaneseDetails, 229);
+assert.equal(report.summary.embeddedJapaneseDetailRecords, 3665);
+assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3661);
+assert.equal(report.summary.missingJapaneseDetails, 221);
 assert.equal(report.summary.duplicateNormalizedDetailIds, 0);
 for (const item of cases) {
   assert.ok(!report.missingJapaneseDetails.some(record => record.id === item.id), item.id + ' is no longer missing');
