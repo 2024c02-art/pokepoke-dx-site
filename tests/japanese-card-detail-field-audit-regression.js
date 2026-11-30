@@ -27,7 +27,7 @@ const fixture=[
   'const PACK_CATALOG_DATA = {',
   '  a1_test: {',
   "    sourceSet: 'A1',",
-  '    list: '+String.fromCharCode(96)+'001:テストポケモン\\n002:不完全ポケモン\\n003:テストグッズ'+String.fromCharCode(96),
+  '    list: '+String.fromCharCode(96)+'001:テストポケモン\n002:不完全ポケモン\n003:テストグッズ'+String.fromCharCode(96),
   '  }',
   '};',
   'const JAPANESE_CARD_DETAILS = '+JSON.stringify(details)+';',
