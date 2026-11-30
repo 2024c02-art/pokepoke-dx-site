@@ -109,7 +109,7 @@ const assert=require('node:assert/strict');
       assert.ok(ctx.events.damage.every(([zone,amount,isWeak])=>zone==='opp-active'&&amount===70&&isWeak),
         'opponent Active damage previews must include the Weakness bonus');
       assert.ok(ctx.events.logs.every(line=>line.includes('弱点+20')));
-    }finally{Math.random=original;}
+    }finally{Math.random=originalRandom;}
   }
 
   // A Pokémon that is Knocked Out by an earlier hit is removed from later random picks.
@@ -129,7 +129,7 @@ const assert=require('node:assert/strict');
       assert.equal(opponentActive.hp,-10,'the first selected Active target should be Knocked Out by Weakness');
       assert.equal(opponentBench.hp,200,'the now-Knocked-Out Active should not be selected again');
       assert.equal(ownBench.hp,300);
-    }finally{Math.random=original;}
+    }finally{Math.random=originalRandom;}
   }
 
   // Opponent attacks must display the player's opposing Active using the reverse HUD key.
