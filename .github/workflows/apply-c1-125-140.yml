@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-          token: \${{ github.token }}
+          token: ${{ github.token }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -35,25 +35,25 @@ jobs:
         run: |
           set -euo pipefail
           for test_file in tests/*.js; do
-            echo "Running \$test_file"
-            node "\$test_file"
+            echo "Running $test_file"
+            node "$test_file"
           done
       - name: Audit Japanese card detail coverage
         run: |
-          node scripts/audit-japanese-card-detail-coverage.js --json "\$RUNNER_TEMP/japanese-card-detail-coverage.json"
+          node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/japanese-card-detail-coverage.json"
           node -e "const r=require(process.env.RUNNER_TEMP+'/japanese-card-detail-coverage.json'); if(r.summary.catalogPrints!==3882||r.summary.embeddedJapaneseDetailRecords!==3812||r.summary.catalogPrintsWithEmbeddedJapaneseDetails!==3808||r.summary.missingJapaneseDetails!==74||r.summary.embeddedDetailCoveragePercent!==98.09||r.summary.duplicateNormalizedDetailIds!==0||r.duplicateNormalizedDetailIds.length!==0) process.exit(1); console.log('Audit exact totals and duplicate-ID check passed.');"
       - name: Upload coverage audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: japanese-card-detail-coverage
-          path: \${{ runner.temp }}/japanese-card-detail-coverage.json
+          path: ${{ runner.temp }}/japanese-card-detail-coverage.json
           if-no-files-found: warn
       - name: Node syntax checks
         run: |
           set -euo pipefail
           for file in scripts/*.js tests/*.js; do
-            node --check "\$file"
+            node --check "$file"
           done
           node - <<'NODE'
           const fs = require('node:fs');
@@ -81,12 +81,12 @@ jobs:
         run: |
           set -euo pipefail
           for test_file in tests/*.js; do
-            echo "Final run: \$test_file"
-            node "\$test_file"
+            echo "Final run: $test_file"
+            node "$test_file"
           done
-          node scripts/audit-japanese-card-detail-coverage.js --json "\$RUNNER_TEMP/japanese-card-detail-coverage-final.json"
+          node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/japanese-card-detail-coverage-final.json"
           node -e "const r=require(process.env.RUNNER_TEMP+'/japanese-card-detail-coverage-final.json'); if(r.summary.catalogPrints!==3882||r.summary.embeddedJapaneseDetailRecords!==3812||r.summary.catalogPrintsWithEmbeddedJapaneseDetails!==3808||r.summary.missingJapaneseDetails!==74||r.summary.embeddedDetailCoveragePercent!==98.09||r.summary.duplicateNormalizedDetailIds!==0||r.duplicateNormalizedDetailIds.length!==0) process.exit(1); console.log(r.summary);"
-          for file in scripts/*.js tests/*.js; do node --check "\$file"; done
+          for file in scripts/*.js tests/*.js; do node --check "$file"; done
           git diff --check
       - name: Commit and push to main
         run: |
