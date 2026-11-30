@@ -390,3 +390,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added a dedicated field-level regression test for all 12 cards.
 - Updated audit: 3,361 → 3,373 embedded records; 3,357 → 3,369 catalogue prints matched; 525 → 513 missing; coverage 86.78%.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2b-011 through /A2b-022 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
+
+## Japanese detail batch completed — A2b cards 023–034 (2026-11-30)
+
+- Added 12 verified Japanese records for ビリリダマ, マルマイン, パチリス, パモ, パモット, パーモット, ケーシィ, ユンゲラー, フーディン, バリヤード, フワンテ, and フワライド.
+- Cross-checked print numbers, Japanese names, HP, type/stage, weakness, retreat, attacks, costs, damage, effects and Pawmot's Ability against Japanese Pocket card pages and the Shining High card table.
+- Preserved Pachirisu's Energy acceleration, Pawmot's retaliation Ability, Alakazam's damage to opposing Benched Pokémon with Energy, and Mr. Mime's four-coin damage calculation.
+- Added field-level regression assertions for all 12 cards.
+- Updated audit: 3,373 → 3,385 records; 3,369 → 3,381 catalogue prints matched; 513 → 501 missing; coverage 87.09%.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2b-023 through /A2b-034 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
