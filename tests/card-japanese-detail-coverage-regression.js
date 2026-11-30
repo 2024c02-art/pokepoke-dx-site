@@ -10,7 +10,7 @@ const { summary, missingJapaneseDetails, duplicateNormalizedDetailIds } = report
 
 assert.equal(summary.packCatalogDefinitions, 30);
 assert.equal(summary.catalogPrints, 3882);
-assert.equal(summary.embeddedJapaneseDetailRecords, 3153);
+assert.equal(summary.embeddedJapaneseDetailRecords, 3158);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3154);
 assert.equal(summary.missingJapaneseDetails, 728);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
@@ -35,6 +35,8 @@ const detailStart = html.indexOf('const JAPANESE_CARD_DETAILS = ');
 const detailEnd = html.indexOf(';' + String.fromCharCode(10) + '    const japaneseCardDetail', detailStart);
 assert.ok(detailStart >= 0 && detailEnd > detailStart, 'embedded Japanese detail JSON must exist');
 const japaneseDetails = JSON.parse(html.slice(html.indexOf('{', detailStart), detailEnd));
+const normalizedDetailIds = Object.keys(japaneseDetails).map(id => id.toUpperCase());
+assert.equal(new Set(normalizedDetailIds).size, normalizedDetailIds.length, 'embedded card-detail IDs must be unique after normalization');
 const firstA1aBatch = [
   ['A1A-001', 'タマタマ', 50, '草', 'たね', 'ちょっとせいちょう'],
   ['A1A-002', 'ナッシー', 130, '草', '1進化', 'サイコキネシス'],
