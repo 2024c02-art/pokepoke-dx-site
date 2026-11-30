@@ -1,0 +1,92 @@
+name: Verify priority one battle regressions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/verify-priority-one-regressions.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pokepoke-dx-priority-one-check
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ github.token }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run Knockout and Weakness regressions
+        id: tests
+        continue-on-error: true
+        run: |
+          set +e
+          REPORT=docs/priority-one-regression-run.md
+          mkdir -p docs
+          {
+            echo "# Priority 1 battle regression run"
+            echo
+            echo "- Tested commit: `$(git rev-parse HEAD)`"
+            echo "- Runtime: Node.js $(node --version)"
+            echo "- Scope: Knockout, Ability Knockout, retaliation, simultaneous promotion, Active/Bench Weakness"
+            echo
+          } > "$REPORT"
+          FAILED=0
+          for test_file in \
+            tests/battle-target-weakness-regression.js \
+            tests/battle-knockout-batch-regression.js \
+            tests/battle-ability-knockout-regression.js \
+            tests/battle-knockout-trigger-abilities-regression.js; do
+            echo "Running $test_file"
+            if [ ! -f "$test_file" ]; then
+              STATUS=127
+              OUTPUT="MISSING TEST FILE"
+            else
+              OUTPUT=$(node "$test_file" 2>&1)
+              STATUS=$?
+            fi
+            printf '%s\n' "$OUTPUT"
+            {
+              echo "## $test_file"
+              echo
+              if [ "$STATUS" -eq 0 ]; then
+                echo "**PASS**"
+              else
+                echo "**FAIL (exit $STATUS)**"
+                FAILED=1
+              fi
+              echo
+              echo '~~~text'
+              printf '%s\n' "$OUTPUT"
+              echo '~~~'
+              echo
+            } >> "$REPORT"
+          done
+          if [ "$FAILED" -eq 0 ]; then
+            echo "## Overall result" >> "$REPORT"
+            echo "**PASS — all four focused regression files passed.**" >> "$REPORT"
+          else
+            echo "## Overall result" >> "$REPORT"
+            echo "**FAIL — one or more focused regression files need investigation.**" >> "$REPORT"
+          fi
+          echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
+      - name: Remove the one-time workflow and publish the result
+        if: always()
+        run: |
+          rm -f .github/workflows/verify-priority-one-regressions.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/priority-one-regression-run.md .github/workflows/verify-priority-one-regressions.yml
+          git diff --cached --check
+          git commit -m "Record priority one battle regression results"
+          git push origin main
