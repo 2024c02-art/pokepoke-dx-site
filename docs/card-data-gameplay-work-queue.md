@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,776 records**
-- Catalog prints matched to details: **3,772**
-- Missing embedded Japanese detail: **110 prints** (**97.17%** coverage)
+- Embedded Japanese details: **3,780 records**
+- Catalog prints matched to details: **3,776**
+- Missing embedded Japanese detail: **106 prints** (**97.27%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 110 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 106 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -906,3 +906,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 40 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,772 → 3,776 embedded records; 3,768 → 3,772 catalogue prints matched; 114 → 110 missing; coverage 97.06% → 97.17%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-101 through /C1-104; Pocket-DB card pages https://pocketdb.net/en/cards/10/PK_10_022780_00, /PK_10_022790_00, /PK_10_022800_00, /PK_10_022810_00; Limitless/PokéWaypoint and Bulbapedia. These are community-maintained references, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 105–108 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-105 オニスズメ, C1-106 オニドリル, C1-107 イーブイ, and C1-108 ポリゴン.
+- Checked each Japanese card page and card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, attack name, damage, Energy cost, and printed effect text; cross-checked with Pocket-DB and independent Japanese card pages.
+- Preserved イーブイ’s しんかのきざし (randomly add one card that evolves from Eevee from the deck) and ポリゴン’s パワーボール (30 damage and discard one random Energy from this Pokémon). Recorded the distinct Lightning Weakness of the Spearow line and Fighting Weakness of Eevee/Porygon.
+- Added field-level regressions for all four records, advanced all 41 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,776 → 3,780 embedded records; 3,772 → 3,776 catalogue prints matched; 110 → 106 missing; coverage 97.17% → 97.27%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-105 through /C1-108; Pocket-DB entries https://pocketdb.net/en/cards/10/PK_10_022820_00, /PK_10_022830_00, /PK_10_022840_00, /PK_10_022850_00; Game8 and PokémonLore for set/print confirmation. These are community-maintained references, not official Pokémon publications.
