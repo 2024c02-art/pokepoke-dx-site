@@ -24,7 +24,8 @@ const cardMap={
   benchC:{name:'Bench C'},
   attacker:{name:'Attacker',pointValue:1},
   retaliator:{name:'Retaliator',pointValue:1,ability:{genericEffect:{counterDamageOnKnockout:30}}},
-  backup:{name:'Backup',pointValue:1}
+  backup:{name:'Backup',pointValue:1},
+  pointGuard:{name:'Point Guard',pointValue:1,ability:{genericEffect:{preventOpponentPointsOnKnockoutIfHeads:true}}}
 };
 const applyBenchDamage=new Function('CARD_MAP','getCardDisplayName','return ({'+method('applyOpponentBenchDamage')+'}).applyOpponentBenchDamage;')(
   cardMap,card=>card?.name||'Pokémon'
@@ -68,4 +69,50 @@ assert.equal(koContext.o.active.cardId,'backup','the CPU should promote its Benc
 assert.match(html,/this\.checkKO\(side,'active',0\);/,'counterDamageOnAttack must invoke Active KO handling, not Bench KO handling');
 assert.match(html,/resolveMultiAttackBenchChoice\(\)/,'multi-Bench UI resolver must be wired');
 assert.match(html,/this\.applyOpponentBenchDamage\(side,targetIndices,genericBenchDamage/,'multi-Bench damage must use the per-target resolver');
+
+// Multi-Bench attack damage must feed every KO into one Knockout batch.
+// The unselected Bench Pokémon stays in play, and an unconditional KO Ability
+// on one of the selected Benched Pokémon must still prevent its point.
+const resolveKnockoutBatch=new Function('CARD_MAP','getCardDisplayName',
+  'return ({'+method('resolveKnockoutBatch')+'}).resolveKnockoutBatch;'
+)(cardMap,card=>card?.name||'Pokémon');
+const attacker={cardId:'attacker',hp:100,maxHp:100,under:[],energies:[]};
+const cpuActive={cardId:'retaliator',hp:100,maxHp:100,under:[],energies:[]};
+const multiKOContext={
+  over:false,turn:4,mode:'cpu',isOnlineP2P:false,
+  resolvingAttackSide:null,resolvingKnockoutBatch:true,
+  pendingSelfKO:false,pendingPromotionNext:null,pendingCpuPromotionAfterPlayer:false,
+  promotionModalOpen:false,actionLocked:false,pendingRemotePassTurn:false,
+  p:{active:attacker,bench:[],discard:[],points:0,name:'Player'},
+  o:{active:cpuActive,bench:[
+    {cardId:'pointGuard',hp:20,maxHp:50,under:[],energies:[]},
+    {cardId:'benchA',hp:20,maxHp:50,under:[],energies:[]},
+    {cardId:'benchC',hp:50,maxHp:50,under:[],energies:[]}
+  ],discard:[],points:0,name:'CPU'},
+  log(){},render(){},showDmg(){},openPromotionSelector(){},
+  endMatch(winner,reason){this.over=true;this.winner=winner;this.reason=reason;},
+  startTurn(side){this.startedSide=side;},syncToPeer(){}
+};
+const originalRandom=Math.random;
+try{
+  Math.random=()=>0.1;
+  const applied=applyBenchDamage.call(multiKOContext,'player',[0,1],20,'Fire',false,'multi-target attack');
+  assert.deepEqual(applied.map(x=>x.index),[0,1]);
+  assert.deepEqual(multiKOContext.o.bench.map(x=>x.hp),[0,0,50]);
+  resolveKnockoutBatch.call(multiKOContext,{
+    attackingSide:'player',attackingInst:attacker,defendingInst:cpuActive,afterAttack:true
+  });
+  assert.equal(multiKOContext.p.points,1,
+    'the ordinary selected Bench Knock Out awards one point while the Point Guard prevents the other');
+  assert.equal(multiKOContext.o.points,0);
+  assert.equal(multiKOContext.o.active,cpuActive,'Bench Knockouts must not replace the opponent Active');
+  assert.deepEqual(multiKOContext.o.bench.map(x=>x.cardId),['benchC'],
+    'both selected Knocked Out Pokémon must leave the Bench and the unselected one must remain');
+  assert.equal(multiKOContext.o.discard.includes('pointGuard'),true);
+  assert.equal(multiKOContext.o.discard.includes('benchA'),true);
+  assert.equal(multiKOContext.p.active,attacker,'Bench Knockouts must not affect the attacking Active');
+}finally{
+  Math.random=originalRandom;
+}
+
 console.log('All reactive damage and multi-target regression checks passed.');
