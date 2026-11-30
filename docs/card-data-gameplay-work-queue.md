@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,740 records**
-- Catalog prints matched to details: **3,736**
-- Missing embedded Japanese detail: **146 prints** (**96.24%** coverage)
+- Embedded Japanese details: **3,744 records**
+- Catalog prints matched to details: **3,740**
+- Missing embedded Japanese detail: **142 prints** (**96.34%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 146 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 142 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -816,3 +816,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 31 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,736 → 3,740 embedded records; 3,732 → 3,736 catalogue prints matched; 150 → 146 missing; coverage 96.14% → 96.24%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-065 through /C1-068; PokéWaypoint Dual Fusion set index https://tcgpockettrades.com/ja/previews/dual-fusion-card-list/; independent card references for Cosmoem, Lunala, and Diglett. These are community-maintained references, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 069–072 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-069 サイホーン, C1-070 サイドン, C1-071 ドサイドン, and C1-072 ウソッキー.
+- Checked each Japanese card page and its card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, attack name, damage, Energy cost, and printed effects; cross-checked Rhyhorn, Rhydon, Rhyperior, and Sudowoodo details against independent references.
+- Preserved サイドン’s coin-failure condition on メガホーン. Verified ドサイドン’s 110-damage グラウンドプレス uses three Fighting Energy and has no printed effect; recorded exact retreat costs (3, 3, 4, and 2 Colorless Energy respectively).
+- Added field-level regressions for all four records, advanced all 32 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,740 → 3,744 embedded records; 3,736 → 3,740 catalogue prints matched; 146 → 142 missing; coverage 96.24% → 96.34%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-069 through /C1-072; PokéWaypoint Dual Fusion set index https://tcgpockettrades.com/ja/previews/dual-fusion-card-list/; Game8, PokemonLore, Bulbapedia, and Gamepedia independent card references. These are community-maintained references, not official Pokémon publications.
