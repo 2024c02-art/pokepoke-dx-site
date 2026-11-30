@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,748 records**
-- Catalog prints matched to details: **3,744**
-- Missing embedded Japanese detail: **138 prints** (**96.45%** coverage)
+- Embedded Japanese details: **3,752 records**
+- Catalog prints matched to details: **3,748**
+- Missing embedded Japanese detail: **134 prints** (**96.55%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 138 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 134 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -836,3 +836,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 33 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,744 → 3,748 embedded records; 3,740 → 3,744 catalogue prints matched; 142 → 138 missing; coverage 96.34% → 96.45%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-073 through /C1-076; PokéWaypoint Dual Fusion set index https://tcgpockettrades.com/ja/previews/dual-fusion-card-list/; Game8 and community card references. These are community-maintained references, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 077–080 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-077 ドジョッチ, C1-078 ナマズン, C1-079 イワンコ, and C1-080 ルガルガンex.
+- Checked each Japanese card page and card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, attack names, damage, Energy costs, and printed effects; cross-checked all four against PokemonLore and/or Limitless/independent card references.
+- Preserved ナマズン’s パワープレス (40+, with 60 additional damage when at least 3 extra Fighting Energy are attached) and ルガルガンex’s ストライクバック Ability (30 damage to the attacking Pokémon when it takes attack damage in the Active Spot), plus its スラッシュクロー attack. Verified ルガルガンex is an ex card and gives up two points when Knocked Out.
+- Added field-level regressions for all four records, advanced all 34 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,748 → 3,752 embedded records; 3,744 → 3,748 catalogue prints matched; 138 → 134 missing; coverage 96.45% → 96.55%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-077 through /C1-080; PokemonLore card pages https://pokemonlore.com/tcg-pocket/c1-077 through /c1-080; and Limitless card pages https://pocket.limitlesstcg.com/cards/C1/77 through /80. Sources are community-maintained references, not official Pokémon publications.

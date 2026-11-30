@@ -77,10 +77,10 @@ for (const item of expected) {
 }
 
 const report = audit(html);
-assert.equal(report.summary.embeddedJapaneseDetailRecords, 3748);
-assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3744);
-assert.equal(report.summary.missingJapaneseDetails, 138);
-assert.equal(report.summary.embeddedDetailCoveragePercent, 96.45);
+assert.equal(report.summary.embeddedJapaneseDetailRecords, 3752);
+assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3748);
+assert.equal(report.summary.missingJapaneseDetails, 134);
+assert.equal(report.summary.embeddedDetailCoveragePercent, 96.55);
 assert.equal(report.summary.duplicateNormalizedDetailIds, 0);
 assert.deepEqual(report.duplicateNormalizedDetailIds, []);
 for (const item of expected) {
