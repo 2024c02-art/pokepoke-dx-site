@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),html=fs.readFileSync('index.html','utf8'),start=html.indexOf('const JAPANESE_CARD_DETAILS = '),objectStart=html.indexOf('{',start);
+let depth=0,quote='',escaped=false,objectEnd=-1;
+for(let i=objectStart;i<html.length;i++){const ch=html[i];if(quote){if(escaped)escaped=false;else if(ch===String.fromCharCode(92))escaped=true;else if(ch===quote)quote='';continue;}if(ch==='"'||ch==="'"){quote=ch;continue;}if(ch==='{')depth++;else if(ch==='}'&&--depth===0){objectEnd=i;break;}}
+assert.ok(objectEnd>objectStart);const d=JSON.parse(html.slice(objectStart,objectEnd+1));
+const reprints={"A2a-076":"A2a-012","A2a-077":"A2a-014","A2a-078":"A2a-034","A2a-079":"A2a-036","A2a-080":"A2a-053","A2a-081":"A2a-069","A2a-082":"A2a-010","A2a-083":"A2a-022","A2a-084":"A2a-047","A2a-085":"A2a-057","A2a-086":"A2a-071","A2a-087":"A2a-072","A2a-088":"A2a-073","A2a-089":"A2a-074","A2a-090":"A2a-075","A2a-091":"A2a-010","A2a-092":"A2a-022","A2a-093":"A2a-047","A2a-094":"A2a-057","A2a-095":"A2a-071","A2a-096":"A2a-071"};
+const fields=['nameJa','hp','typeJa','stageJa','nationalDexNumber','weaknessText','weaknessValue','trainerTypeJa','cardEffectAvailable','cardEffectText','retreatCost','retreatEnergyIcons','abilities','attacks'];
+for(const [alt,original] of Object.entries(reprints)){const c=d[alt],base=d[original];assert.ok(c,alt+' alternate print');assert.ok(base,original+' base');assert.equal(c.id,alt);assert.equal(c.set,'A2a');assert.equal(c.number,Number(alt.slice(-3)));assert.equal(c.detailAvailable,true);assert.equal(c.identityVerified,true);assert.equal(c.sourceUrl,'https://www.pokemontcgpocket.app/ja/card/'+alt);assert.ok(c.source.includes(original)&&c.source.includes('not official'));assert.equal(c.secondarySourceUrl,'https://wikiwiki.jp/poke-poke/超克の光');for(const field of fields)assert.deepEqual(c[field],base[field],alt+' identical print to '+original+' ('+field+')');}
+assert.equal(Object.keys(reprints).length,21);
+console.log('A2a-076 through A2a-096 alternate-print Japanese detail regressions passed.');
