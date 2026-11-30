@@ -285,3 +285,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards, including ブーバー's no-damage energy-attachment attack.
 - Updated coverage assertions: 3,075 → 3,081 records; 3,070 → 3,076 matched prints; 812 → 806 missing; 79.24% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-023, https://www.pokemontcgpocket.app/ja/card/A2-024, https://www.pokemontcgpocket.app/ja/card/A2-025, https://www.pokemontcgpocket.app/ja/card/A2-026, https://www.pokemontcgpocket.app/ja/card/A2-027, https://www.pokemontcgpocket.app/ja/card/A2-028, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2 cards 029–034 (2026-11-30)
+
+- Added verified Japanese records for ゴウカザルex, ヒートロトム, ウリムー, イノムー, マンムー, and レジアイス.
+- HP, type/stage, weakness, retreat, attacks/costs/effects, and three Abilities were cross-checked against Japanese card references.
+- Added field-level regressions for all six cards, including Ability effect text.
+- Updated coverage assertions: 3,081 → 3,087 records; 3,076 → 3,082 matched prints; 806 → 800 missing; 79.34% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-029, https://www.pokemontcgpocket.app/ja/card/A2-030, https://www.pokemontcgpocket.app/ja/card/A2-031, https://www.pokemontcgpocket.app/ja/card/A2-032, https://www.pokemontcgpocket.app/ja/card/A2-033, https://www.pokemontcgpocket.app/ja/card/A2-034, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
