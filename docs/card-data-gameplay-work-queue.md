@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,768 records**
-- Catalog prints matched to details: **3,764**
-- Missing embedded Japanese detail: **118 prints** (**96.96%** coverage)
+- Embedded Japanese details: **3,772 records**
+- Catalog prints matched to details: **3,768**
+- Missing embedded Japanese detail: **114 prints** (**97.06%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 118 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 114 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -886,3 +886,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 38 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,764 → 3,768 embedded records; 3,760 → 3,764 catalogue prints matched; 122 → 118 missing; coverage 96.86% → 96.96%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-093 through /C1-096; Pocket-DB entries https://pocketdb.net/en/cards/10/PK_10_022700_00, /PK_10_022710_00, /PK_10_022720_00, /PK_10_022730_00; PokemonLore and Limitless C1-094/C1-095; PokéWaypoint Dual Fusion index. These are community-maintained references, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 097–100 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-097 メルメタル, C1-098 ミニリュウ, C1-099 ハクリュー, and C1-100 メガカイリューex.
+- Checked each Japanese card page and card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness (including Dragon’s no-Weakness display), Retreat Cost, attack names, damage, Energy costs, and printed effects; cross-checked with Pocket-DB, PokémonLore, and TCG Pocket Meta.
+- Preserved メルメタル’s メタルスクラム Ability (-20 attack damage to all of your Steel Pokémon, non-stacking), both Dragon cards’ no-Weakness state, and メガカイリューex’s 250-damage random opposing-Pokémon target with Water ×1, Lightning ×1, and Colorless ×3 cost.
+- Added field-level regressions for all four records, advanced all 39 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,768 → 3,772 embedded records; 3,764 → 3,768 catalogue prints matched; 118 → 114 missing; coverage 96.96% → 97.06%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-097 through /C1-100; Pocket-DB entries https://pocketdb.net/en/cards/10/PK_10_022740_00, /PK_10_022750_00, /PK_10_022760_00, /PK_10_022770_00; TCG Pocket Meta pages for C1-097/C1-098; PokémonLore C1-100. These are community-maintained references, not official Pokémon publications.
