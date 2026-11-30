@@ -1,4 +1,5 @@
 name: Apply verified C1-017 to C1-020 Japanese details
+# Retry after correcting prior regression batch count guard
 
 on:
   push:
