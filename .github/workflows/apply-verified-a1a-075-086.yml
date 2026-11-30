@@ -1,0 +1,64 @@
+name: Apply verified A1a alternate-art details
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-verified-a1a-alt-details
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply verified records
+        run: node scripts/apply-verified-a1a-075-086.js
+      - name: Update work queue documentation
+        run: |
+          cat >> docs/card-data-gameplay-work-queue.md <<'EOF'
+
+## Japanese detail batch completed — A1a cards 075–086 (2026-11-30)
+
+- Added 12 verified print-level records: A1a-075–082 and A1a-083–086 (alternate illustrations / higher-rarity prints of Celebi ex, Gyarados ex, Mew ex, Aerodactyl ex, Pidgeot ex, Budding Expeditioner, Green, and Leaf).
+- Exact Japanese names and printed card text were cross-checked against the Japanese Pokémon TCG Pocket community card pages and the Pokémon Pocket Wiki* set table. Reused matching base records only for confirmed identical effects/stats, and preserved per-print reference URLs.
+- Added field-by-field regression comparisons for HP, type, stage, weakness, retreat, abilities, attacks, Trainer classification/effect, identity, and source links.
+- Updated coverage audit assertions from 3,041 to 3,053 embedded records, 3,036 to 3,048 matched catalogue prints, and 846 to 834 missing prints. Print-level coverage becomes 78.52%.
+- References: https://www.pokemontcgpocket.app/ja/card/A1a-075, https://www.pokemontcgpocket.app/ja/card/A1a-076, https://www.pokemontcgpocket.app/ja/card/A1a-077, https://www.pokemontcgpocket.app/ja/card/A1a-078, https://www.pokemontcgpocket.app/ja/card/A1a-079, https://www.pokemontcgpocket.app/ja/card/A1a-080, https://www.pokemontcgpocket.app/ja/card/A1a-081, https://www.pokemontcgpocket.app/ja/card/A1a-082, https://www.pokemontcgpocket.app/ja/card/A1a-083, https://www.pokemontcgpocket.app/ja/card/A1a-084, https://www.pokemontcgpocket.app/ja/card/A1a-085, https://www.pokemontcgpocket.app/ja/card/A1a-086.
+EOF
+      - name: Run full regression suite
+        run: |
+          set -euo pipefail
+          for test_file in tests/*.js; do
+            echo "Running ${test_file}"
+            node "${test_file}"
+          done
+      - name: Audit coverage and validate syntax
+        run: |
+          set -euo pipefail
+          node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/coverage.json"
+          node -c tests/card-japanese-detail-a1a075-086-regression.js
+          node -c scripts/apply-verified-a1a-075-086.js
+          git diff --check
+      - name: Remove temporary automation files
+        run: git rm scripts/apply-verified-a1a-075-086.js .github/workflows/apply-verified-a1a-075-086.yml
+      - name: Commit and push verified data
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html tests docs/card-data-gameplay-work-queue.md
+          git commit -m "Add verified A1a alternate-art Japanese card details"
+          git push origin HEAD:main
