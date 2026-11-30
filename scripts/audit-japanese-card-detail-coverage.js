@@ -62,7 +62,12 @@ function audit(html) {
   // match by ID while its attack cost/effect, Ability, weakness, or retreat data
   // is still absent. Keep the exact incomplete IDs for follow-up batches.
   const detailById = new Map(Object.entries(details).map(([id, record]) => [id.toUpperCase(), record]));
-  const catalogDetails = matchedIds.map(id => detailById.get(id)).filter(Boolean);
+  const catalogDetails = matchedIds
+    .map(id => {
+      const record = detailById.get(id);
+      return record ? Object.assign({ id }, record, { id: String(record.id || id).toUpperCase() }) : null;
+    })
+    .filter(Boolean);
   const pokemonDetails = catalogDetails.filter(record => !!record.typeJa);
   const trainerDetails = catalogDetails.filter(record => !!record.trainerTypeJa);
   const attackEntries = pokemonDetails.flatMap(record => Array.isArray(record.attacks) ? record.attacks : []);
