@@ -23,6 +23,18 @@ The latest embedded-index audit reports no missing Japanese detail prints. Four 
 
 These are review candidates, not confirmed unsupported cards. Some may already have card-specific handlers outside generic parsers. The CI artifact `card-effect-support-audit` contains the full candidate records and source effect text.
 
+## P0 battle correctness pass completed — 2026-12-01
+
+- Completed the tracked P0 review for Active/Bench Knockout routing, attack Weakness, reactive Knockouts, simultaneous point resolution, and promotion order.
+- Confirmed KO processing derives the actual zone from the target (`active` or `bench`), not a stale caller flag; Ability KOs against Active/Bench targets and self-KO from Active/Bench are covered.
+- Confirmed attack Knockout prevention, Active-only retaliation, Spiritomb-style KO splash, point-prevention Abilities, counter-KO chains, discard/removal, and player/CPU promotion are covered by runtime regressions.
+- Fixed a mismatch in CPU damage previews: `calcDamagePreview` previously added Weakness +20 to a weak Benched target even though actual Bench damage correctly does not receive Weakness. The served game now uses the shared Active-only Weakness helper in previews as well.
+- The large embedded `index.html` is kept intact. Cloudflare Pages middleware applies the narrow source correction to the homepage response; `_routes.json` limits Function invocation to `/` and `/index.html`, leaving image and other static assets outside the middleware route.
+- Added `tests/battle-weakness-preview-runtime-regression.js`, which patches the current source, executes the resulting `calcDamagePreview`, and verifies Active +20, Bench +0, and ignore-Weakness behavior.
+- Latest full CI run: [Regression tests, run 46520879642](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46520879642) — success. This includes the full `tests/*.js` suite and the embedded Japanese-detail/effect-support audits.
+- Verified main commit: `8cfe2d2966e9e3f6b913359bc6ba38c8ab991754`.
+- Scope boundary: this closes the tracked P0 battle-correctness pass; it does not claim every card-specific effect in the later parser-candidate audit is already implemented. Cloudflare's actual deployment status is not exposed by this GitHub Actions run and is not independently confirmed here.
+
 ## Japanese detail batch completed (2026-11-29)
 
 - Added **11 print-level Japanese records**: A1A-001 through A1A-011 (タマタマ〜ギャロップ).
@@ -132,9 +144,12 @@ These are review candidates, not confirmed unsupported cards. Some may already h
 
 ## Prioritized implementation plan
 
-### P0 — Fix confirmed gameplay correctness issues
-- Recheck Active/Bench KO zone handling, weakness rules, retaliation KO ordering, and simultaneous KO promotion against regression cases.
-- Add any newly discovered edge cases as regression tests before changing resolution logic.
+### P0 — Fix confirmed gameplay correctness issues (completed 2026-12-01)
+- [x] Active/Bench KO zone handling and Ability/self-KO target zones.
+- [x] Active-only Weakness for actual damage and CPU damage previews.
+- [x] Retaliation, KO-prevention, point-prevention, and counter-KO ordering.
+- [x] Simultaneous Knockout point calculation, discard/removal, win checks, and player/CPU promotion.
+- [x] Full regression suite and Japanese card detail coverage audit on main (run 46520879642).
 
 ### P1 — Resolve Japanese card details
 - Work through missing IDs by pack/set in manageable batches.
