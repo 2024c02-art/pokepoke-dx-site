@@ -462,3 +462,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regression assertions for all 12 records, including the two Abilities and ルガルガンex's ex flag.
 - Updated audit: 3,486 → 3,498 embedded records; 3,482 → 3,494 catalogue prints matched; 400 → 388 missing; coverage 90.00%.
 - Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and https://www.pokemontcgpocket.app/ja/card/A3a-025 through /A3a-036. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3a cards 037–048 (2026-11-30)
+
+- Added verified Japanese records for アローラニャース, アローラペルシアン, メグロコ, ワルビル, ワルビアル, ウツロイド, アクジキングex, ベベノム, アーゴヨン, アローラディグダ, アローラダグトリオex, and ココドラ.
+- Cross-checked print numbers, Japanese names, HP, types/stages, weaknesses, Retreat Costs, attacks, Energy costs and effects against the Japanese 異次元クライシス set table and individual Japanese card pages.
+- Preserved Alolan Meowth's random Pokémon Tool discard, Alolan Persian's Paralysis, Krookodile's three-coin opponent-hand manipulation, Nihilego's Poison damage amplification Ability, Guzzlord ex's repeated Energy discard until tails and second attack, Poipole's two-coin damage, Naganadel's Poison, Alolan Diglett's coin-fail attack, and Alolan Dugtrio ex's three-coin damage.
+- Added field-level regression assertions for all 12 records, including Nihilego's Ability and both ex cards.
+- Updated audit: 3,498 → 3,510 embedded records; 3,494 → 3,506 catalogue prints matched; 388 → 376 missing; coverage 90.31%.
+- Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and https://www.pokemontcgpocket.app/ja/card/A3a-037 through /A3a-048. These are community/reference sources, not official Pokémon publications.
