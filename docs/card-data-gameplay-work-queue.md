@@ -471,3 +471,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regression assertions for all 12 records, including Nihilego's Ability and both ex cards.
 - Updated audit: 3,498 → 3,510 embedded records; 3,494 → 3,506 catalogue prints matched; 388 → 376 missing; coverage 90.31%.
 - Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and https://www.pokemontcgpocket.app/ja/card/A3a-037 through /A3a-048. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3a cards 049–060 (2026-11-30)
+
+- Added verified Japanese details for コドラ, ボスゴドラ, テッシード, ナットレイ, ツンデツンデ, ヨーテリー, ハーデリア, ムーランド, ヌイコグマ, キテルグマ, ヤレユータン, and タイプ：ヌル.
+- Cross-checked collector numbers, names, HP, type/stage, weaknesses, Retreat Costs, attack names, Energy costs and effects against the Japanese 異次元クライシス table and individual card pages.
+- Preserved ボスゴドラ's next-turn attack restriction, ナットレイ's damage retaliation Ability, ツンデツンデ's next-turn damage reduction, ムーランド's Active cost-increase Ability, and キテルグマ's two-coin instant-KO condition (kept damage as null rather than inventing a numeric base value).
+- Added field-level regression assertions for all 12 records, including both Abilities and the special instant-KO effect.
+- Updated audit: 3,510 → 3,522 embedded records; 3,506 → 3,518 catalogue prints matched; 376 → 364 missing; coverage 90.63%.
+- Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and https://www.pokemontcgpocket.app/ja/card/A3a-049 through /A3a-060. These are community/reference sources, not official Pokémon publications.
