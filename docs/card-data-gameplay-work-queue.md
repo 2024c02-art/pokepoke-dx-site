@@ -349,3 +349,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards, including the Uxie/Mesprit condition.
 - Updated coverage assertions: 3,123 → 3,129 records; 3,118 → 3,124 matched prints; 764 → 758 missing; 80.47% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-071, https://www.pokemontcgpocket.app/ja/card/A2-072, https://www.pokemontcgpocket.app/ja/card/A2-073, https://www.pokemontcgpocket.app/ja/card/A2-074, https://www.pokemontcgpocket.app/ja/card/A2-075, https://www.pokemontcgpocket.app/ja/card/A2-076, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2 cards 077–082 (2026-11-30)
+
+- Added verified Japanese records for アグノム, ギラティナ, クレセリア, サイホーン, サイドン, and ドサイドン.
+- HP, type/stage, weakness, retreat, attacks/costs/effects, Giratina's Float Ability, and Rhyperior's deck-discard effect were cross-checked against Japanese card references.
+- Added field-level regressions for all six cards.
+- Updated coverage assertions: 3,129 → 3,135 records; 3,124 → 3,130 matched prints; 758 → 752 missing; 80.63% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-077, https://www.pokemontcgpocket.app/ja/card/A2-078, https://www.pokemontcgpocket.app/ja/card/A2-079, https://www.pokemontcgpocket.app/ja/card/A2-080, https://www.pokemontcgpocket.app/ja/card/A2-081, https://www.pokemontcgpocket.app/ja/card/A2-082, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
