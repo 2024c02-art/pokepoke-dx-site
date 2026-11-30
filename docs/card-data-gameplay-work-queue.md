@@ -221,3 +221,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Japanese print text and Supporter classification were checked against the Japanese TCG Pocket card pages and cross-checked against Game8. These are community/reference databases, not official Pokémon publications.
 - Added focused regression checks for all three Supporter types, complete Japanese effect text, print identities, and source references. The full regression suite runs before commit.
 - Updated embedded Japanese details from 3,032 to 3,035 records; matched unique catalogue print IDs from 3,027 to 3,030; missing Japanese details from 855 to **852 prints** (**78.16%** print-level coverage).
+
+## Japanese detail batch completed — A1a cards 069–071 (2026-11-30)
+
+- Added verified print-level records for three alternate-art prints: A1A-069 (ナッシー), A1A-070 (ジャローダ), and A1A-071 (ヤトウモリ).
+- Each record reuses the exact Japanese stats, Ability, attack names, costs, and effect text from its matching verified A1a base print: 069 → 002, 070 → 006, and 071 → 015. The new print IDs and source URLs are stored separately.
+- The Japanese card pages list the corresponding same-name A1a prints as alternate illustrations; Game8 independently confirms the matching card effects and the corresponding card variants.
+- Added focused regression checks that compare each alternate-art record field-for-field with its verified base print, including HP, type, stage, weakness, retreat cost, Abilities, and attacks.
+- Updated embedded Japanese details from 3,035 to 3,038 records; matched unique catalogue print IDs from 3,030 to 3,033; missing Japanese details from 852 to **849 prints** (**78.13%** print-level coverage).
