@@ -399,3 +399,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regression assertions for all 12 cards.
 - Updated audit: 3,373 → 3,385 records; 3,369 → 3,381 catalogue prints matched; 513 → 501 missing; coverage 87.09%.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2b-023 through /A2b-034 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
+
+## Japanese detail batch completed — A2b cards 035–046 (2026-11-30)
+
+- Added verified Japanese details for ギラティナex, コレクレー, ワンリキー, ゴーリキー, カイリキー, サワムラー, エビワラー, リオル, ルカリオex, カラミンゴ, アーボ, and アーボック.
+- Cross-checked print IDs, Japanese names, HP, type/stage, weakness, retreat, attacks, Energy costs, effects and Giratina ex's Ability against Japanese Pocket card pages and the Shining High card table.
+- Preserved the end-turn Energy acceleration of はくうのさけび, Gimmighoul's coin-based protection, Machamp's conditional damage, Lucario ex's Bench damage, Flamigo's two-coin attack, and Arbok's Poison effect.
+- Added field-level regression coverage for all 12 records, including both ex flags and Giratina ex's Ability.
+- Updated audit: 3,385 → 3,397 embedded records; 3,381 → 3,393 catalogue prints matched; 501 → 489 missing; coverage 87.40%.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2b-035 through /A2b-046 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
