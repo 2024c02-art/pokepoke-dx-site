@@ -1,18 +1,18 @@
 # Card Data and Gameplay Coverage Work Queue
 
-Generated from the GitHub Actions audits on 2026-11-29 (main).
+Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ## Baseline audit snapshot
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,026 records**
-- Catalog prints matched to details: **3,022**
-- Missing embedded Japanese detail: **860 prints** (**77.85%** coverage)
+- Embedded Japanese details: **3,569 records**
+- Catalog prints matched to details: **3,565**
+- Missing embedded Japanese detail: **317 prints** (**91.83%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 860 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 317 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -515,3 +515,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-by-field regression checks for all seven records, covering print ID, stats, Ability/attack content, ex status, retreat data, and source provenance.
 - Updated audit: 3,558 → 3,565 embedded records; 3,554 → 3,561 catalogue prints matched; 328 → 321 missing; coverage 91.73%.
 - Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and Japanese A3a print pages https://www.pokemontcgpocket.app/ja/card/A3a-097 through /A3a-103. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 001–004 (2026-11-30)
+
+- Added four verified Japanese print-level records: A3b-001 トロピウス, A3b-002 リーフィア, A3b-003 アマカジ, and A3b-004 アママイコ.
+- Matched each record to its individual Japanese card page and cross-checked HP, type, evolution stage, weakness, Retreat Cost, attack name, damage, Energy cost, and printed effect against the A3b card table.
+- Preserved Leafeon’s Grass-Energy-count damage bonus and kept the other three attacks effect-free; did not copy similarly named cards from other expansions because their printed attacks differ.
+- Added focused field-by-field regression checks and updated the overall coverage assertions.
+- Updated audit: 3,565 → 3,569 embedded records; 3,561 → 3,565 catalogue prints matched; 321 → 317 missing; coverage 91.73% → 91.83%.
+- Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-001 through /A3b-004 and the A3b card table https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D. These are community/reference sources, not official Pokémon publications.
