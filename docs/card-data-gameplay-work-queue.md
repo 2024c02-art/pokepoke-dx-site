@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,716 records**
-- Catalog prints matched to details: **3,712**
-- Missing embedded Japanese detail: **170 prints** (**95.62%** coverage)
+- Embedded Japanese details: **3,720 records**
+- Catalog prints matched to details: **3,716**
+- Missing embedded Japanese detail: **166 prints** (**95.72%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 170 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 166 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -756,3 +756,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced the 25 prior A3b/C1 batch tests plus the global coverage regression, and ran the full regression suite and coverage audit.
 - Updated audit: 3,712 → 3,716 embedded records; 3,708 → 3,712 catalogue prints matched; 174 → 170 missing; coverage 95.52% → 95.62%.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-041 through /C1-044 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion; card images on the same individual card pages; National Pokédex cross-check https://www.serebii.net/pokemon/nationalpokedex.shtml. These are community/reference sources, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 045–048 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-045 マルマイン, C1-046 マッギョ, C1-047 ゼラオラ, and C1-048 パモ.
+- Checked individual Japanese card pages and card images for names, HP, Lightning type, evolution stage, National Pokédex numbers, Fighting Weakness (+20), Retreat Costs, attack names, damage, printed effects, and exact Energy symbols.
+- Preserved マルマイン’s じばく self-damage of 90 with two Colorless Energy; マッギョ’s 80-damage ライトニングボール with Lightning ×2 plus Colorless ×1 and Retreat Cost 2; ゼラオラ’s 90-damage 10まんボルト and discard-all-Energy effect; and パモ’s 20-damage single-Lightning エレキック with no Retreat cost.
+- Added a focused field-level regression for all four records, advanced all 26 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,716 → 3,720 embedded records; 3,712 → 3,716 catalogue prints matched; 170 → 166 missing; coverage 95.62% → 95.72%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-045 through /C1-048 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion; card images and icons on those pages; National Pokédex cross-checks https://www.serebii.net/pokemon/electrode/, https://www.serebii.net/pokemon/stunfisk/, https://www.serebii.net/pokemon/zeraora/, and https://www.serebii.net/pokemon/pawmi/. These are community/reference sources, not official Pokémon publications.
