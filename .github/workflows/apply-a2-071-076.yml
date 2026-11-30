@@ -47,6 +47,7 @@ jobs:
           node -c scripts/apply-a2-071-076.js
           node -c tests/card-japanese-detail-a2-071-076-regression.js
           node -c tests/card-japanese-detail-coverage-regression.js
+          node -c tests/card-japanese-detail-coverage-regression.js
           git diff --check
       - name: Remove temporary helper and workflow
         run: git rm scripts/apply-a2-071-076.js .github/workflows/apply-a2-071-076.yml
