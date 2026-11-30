@@ -211,3 +211,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Japanese text and print identities were checked against the Japanese TCG Pocket card pages and independently cross-checked against Game8. These are community/reference databases, not official Pokémon publications.
 - Added dedicated assertions for each Trainer subtype, effect text, identity, and source reference; the full regression suite is run before committing.
 - Updated embedded Japanese details from 3,029 to 3,032 records; matched unique catalogue print IDs from 3,024 to 3,027; missing Japanese details from 858 to **855 prints** (**78.00%** print-level coverage).
+
+## Japanese detail batch completed — A1a cards 066–068 (2026-11-30)
+
+- Added three verified Supporter records: A1A-066 (かけだし調査員), A1A-067 (グリーン), and A1A-068 (リーフ).
+- かけだし調査員 returns your Active Mew ex to your hand.
+- グリーン reduces attack damage received by all of your Pokémon by 10 during your opponent's next turn.
+- リーフ reduces your Active Pokémon's Retreat Cost by 2 for the current turn.
+- Japanese print text and Supporter classification were checked against the Japanese TCG Pocket card pages and cross-checked against Game8. These are community/reference databases, not official Pokémon publications.
+- Added focused regression checks for all three Supporter types, complete Japanese effect text, print identities, and source references. The full regression suite runs before commit.
+- Updated embedded Japanese details from 3,032 to 3,035 records; matched unique catalogue print IDs from 3,027 to 3,030; missing Japanese details from 855 to **852 prints** (**78.16%** print-level coverage).
