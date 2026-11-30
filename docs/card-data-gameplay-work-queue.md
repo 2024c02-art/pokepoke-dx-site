@@ -417,3 +417,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regression assertions for all 12 card records, including ex flags and Grafaiai's Ability.
 - Updated audit: 3,397 → 3,409 embedded records; 3,393 → 3,405 catalogue prints matched; 489 → 477 missing; coverage 87.71%.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2b-047 through /A2b-058 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
+
+## Japanese detail batch completed — A2b cards 059–070 (2026-11-30)
+
+- Added Japanese detail records for ラッタ, プリン, プクリン, ベロリンガ, ベロベルト, ビッパ, ビーダルex, ミミロル, ミミロップ, モトトカゲ, ナンジャモ, and ポケモンセンターのお姉さん.
+- Cross-checked each Pokémon print's name, HP, type/stage, weakness, Retreat Cost, attack cost/damage/effect, and Wigglytuff's Ability against Japanese Pocket card pages and the Shining High card table.
+- Preserved プクリン's once-per-turn Active healing Ability, ビーダルex's self-heal, モトトカゲ's next-turn attack bonus, ナンジャモ's mutual hand shuffle/draw effect, and Pokémon Center Lady's HP/status recovery.
+- Added separate Pokémon and Supporter regression assertions for all 12 prints.
+- Updated audit: 3,409 → 3,421 embedded records; 3,405 → 3,417 catalogue prints matched; 477 → 465 missing; coverage 88.02%.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2b-059 through /A2b-070 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
