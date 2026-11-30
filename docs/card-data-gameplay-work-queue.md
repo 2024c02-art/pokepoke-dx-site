@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,772 records**
-- Catalog prints matched to details: **3,768**
-- Missing embedded Japanese detail: **114 prints** (**97.06%** coverage)
+- Embedded Japanese details: **3,776 records**
+- Catalog prints matched to details: **3,772**
+- Missing embedded Japanese detail: **110 prints** (**97.17%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 114 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 110 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -896,3 +896,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 39 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,768 → 3,772 embedded records; 3,764 → 3,768 catalogue prints matched; 118 → 114 missing; coverage 96.96% → 97.06%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-097 through /C1-100; Pocket-DB entries https://pocketdb.net/en/cards/10/PK_10_022740_00, /PK_10_022750_00, /PK_10_022760_00, /PK_10_022770_00; TCG Pocket Meta pages for C1-097/C1-098; PokémonLore C1-100. These are community-maintained references, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 101–104 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-101 ギラティナex, C1-102 ポッポ, C1-103 ピジョン, and C1-104 ピジョット.
+- Checked each Japanese card page and card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness (including Giratina ex’s no-Weakness state), Retreat Cost, attack names, damage, Energy costs, and printed effects; cross-checked with Pocket-DB, Limitless, Bulbapedia, and PokéWaypoint.
+- Preserved ギラティナex’s Dragon Impact (140 damage, discard 2 random Energy), ポッポ’s random Colorless Pokémon search, and ピジョット’s +80 damage condition against an Evolution Pokémon. Recorded Lightning Weakness for the three Colorless Pidgey-family prints and no Weakness for Giratina ex.
+- Added field-level regressions for all four records, advanced all 40 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,772 → 3,776 embedded records; 3,768 → 3,772 catalogue prints matched; 114 → 110 missing; coverage 97.06% → 97.17%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-101 through /C1-104; Pocket-DB card pages https://pocketdb.net/en/cards/10/PK_10_022780_00, /PK_10_022790_00, /PK_10_022800_00, /PK_10_022810_00; Limitless/PokéWaypoint and Bulbapedia. These are community-maintained references, not official Pokémon publications.
