@@ -489,3 +489,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused regression checks for all 12 prints, including Trainer subtypes/effects and the matching stats, Ability, and attacks of all three alternate-art prints.
 - Updated audit: 3,522 → 3,534 embedded records; 3,518 → 3,530 catalogue prints matched; 364 → 352 missing; coverage 90.93%.
 - Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and https://www.pokemontcgpocket.app/ja/card/A3a-061 through /A3a-072. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3a cards 073–084 (2026-11-30)
+
+- Added 12 confirmed reprint / alternate-art records: A3a-073 アローラニャース, 074 シルヴァディ, 075 テッカグヤ, 076 マッシブーンex, 077 カプ・コケコex, 078 ルガルガンex, 079 アクジキングex, 080 アローラダグトリオex, 081 グラジオ, 082 ハンサム, 083 ルザミーネ, and 084 カプ・コケコex.
+- Matched each print to its verified A3a base card using the Japanese pack table. Reused the complete Japanese stats, weaknesses, retreat costs, Abilities, attacks and Trainer effects only after confirming the same card identity; retained distinct print IDs and source URLs.
+- Added field-by-field regressions for all 12 records, including separate checks for Trainer data, ex status, Ability text, attack data, and print-level identity.
+- Updated audit: 3,534 → 3,546 embedded records; 3,530 → 3,542 catalogue prints matched; 352 → 340 missing; coverage 91.24%.
+- Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and the Japanese A3a print pages https://www.pokemontcgpocket.app/ja/card/A3a-073 through /A3a-084. These are community/reference sources, not official Pokémon publications.
