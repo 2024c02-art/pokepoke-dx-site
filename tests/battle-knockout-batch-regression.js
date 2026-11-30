@@ -18,7 +18,8 @@ const cardMap={
   reactor:{name:'Reactive Pokémon',type:'Water',pointValue:1,ability:{genericEffect:{counterDamageOnKnockout:30}}},
   defender:{name:'Defender',type:'Grass',pointValue:1},
   playerBackup:{name:'Player Backup',type:'Fire',pointValue:1},
-  cpuBackup:{name:'CPU Backup',type:'Water',pointValue:1}
+  cpuBackup:{name:'CPU Backup',type:'Water',pointValue:1},
+  attackerWithPointGuard:{name:'Attacker with Point Guard',type:'Fire',pointValue:1,ability:{genericEffect:{preventOpponentPointsOnKnockoutIfHeads:true}}}
 };
 const batch=new Function('CARD_MAP','getCardDisplayName',
   'return ({'+method('resolveKnockoutBatch','\n      resolveKnockoutBatch({attackingSide=null')+'}).resolveKnockoutBatch;'
@@ -112,5 +113,25 @@ assert.equal(checkKO.call(ctx,'player','active',0,false),true);
 assert.equal(ctx.p.active.cardId,'defender');
 assert.equal(ctx.p.discard.length,0);
 assert.equal(ctx.o.points,0);
+
+
+// A KO counter is Ability damage, but an unconditional "When Knocked Out"
+// point-prevention Ability on the original attacker must still resolve in the
+// same batch when that counter removes the attacker.
+const originalRandom=Math.random;
+try{
+  Math.random=()=>0.1;
+  const guardedAttacker=inst('attackerWithPointGuard',20);
+  const counterDefender=inst('reactor',0);
+  ctx=context(guardedAttacker,[inst('playerBackup')],counterDefender,[inst('cpuBackup')]);
+  batch.call(ctx,{attackingSide:'player',attackingInst:guardedAttacker,defendingInst:counterDefender,afterAttack:true});
+  assert.equal(ctx.p.points,1,'the original attack Knockout still awards its normal point');
+  assert.equal(ctx.o.points,0,'the attacker Knocked Out by the counter must resolve its own point-prevention Ability');
+  assert.equal(ctx.p.active,null,'the original attacker must be removed after the counter Knockout');
+  assert.equal(ctx.p.discard.includes('attackerWithPointGuard'),true);
+  assert.equal(ctx.o.active.cardId,'cpuBackup','the counter defender side must still promote normally');
+}finally{
+  Math.random=originalRandom;
+}
 
 console.log('All simultaneous knockout and promotion regression checks passed.');
