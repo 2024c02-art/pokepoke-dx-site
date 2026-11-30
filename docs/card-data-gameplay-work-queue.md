@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,708 records**
-- Catalog prints matched to details: **3,704**
-- Missing embedded Japanese detail: **178 prints** (**95.41%** coverage)
+- Embedded Japanese details: **3,712 records**
+- Catalog prints matched to details: **3,708**
+- Missing embedded Japanese detail: **174 prints** (**95.52%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 178 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 174 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -738,3 +738,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regressions for all four cards, advanced every previous A3b/C1 batch test plus the global coverage regression, and ran the complete regression suite and coverage audit.
 - Updated audit: 3,704 → 3,708 embedded records; 3,700 → 3,704 catalogue prints matched; 182 → 178 missing; coverage 95.31% → 95.41%.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-033 through /C1-036 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion; National Pokédex references https://www.serebii.net/pokemon/nationalpokedex.shtml. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — C1 cards 037–040 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-037 ラプラス, C1-038 パルキア, C1-039 バスラオ, and C1-040 ケロマツ.
+- Checked names, HP, Water type, evolution stages, National Pokédex numbers, Weaknesses, Retreat Costs, attack names, Energy icons, damage, and printed effects against the individual Japanese card pages and icon assets.
+- Preserved ラプラス’s selected-Pokémon 20 damage with no printed base damage, パルキア’s Stadium discard effect, and バスラオ’s next-turn -30 damage reduction. Registered the card-specific Weaknesses (Steel for Lapras; Lightning for Palkia, Basculin, and Froakie).
+- Added focused field-level regressions for all four records, advanced all prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and coverage audit.
+- Updated audit: 3,708 → 3,712 embedded records; 3,704 → 3,708 catalogue prints matched; 178 → 174 missing; coverage 95.41% → 95.52%.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-037 through /C1-040 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion; National Pokédex references https://www.serebii.net/pokemon/nationalpokedex.shtml. These are community/reference sources, not official Pokémon publications.
