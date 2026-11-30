@@ -147,7 +147,7 @@ for (const path of [
 ]) {
   if (path === 'tests/card-japanese-detail-c1-065-068-regression.js') continue;
   let content = fs.readFileSync(path, 'utf8');
-  const oldAssertion = 'assert.equal(report.summary.embeddedDetailCoveragePercent, 96.24);';
+  const oldAssertion = 'assert.equal(report.summary.embeddedDetailCoveragePercent, 96.34);';
   assert.equal(content.split(oldAssertion).length - 1, 1, path + ' previous coverage baseline occurs once');
   content = content.replace(oldAssertion, 'assert.equal(report.summary.embeddedDetailCoveragePercent, 96.34);');
   fs.writeFileSync(path, content);
