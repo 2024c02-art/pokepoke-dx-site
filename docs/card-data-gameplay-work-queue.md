@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,728 records**
-- Catalog prints matched to details: **3,724**
-- Missing embedded Japanese detail: **158 prints** (**95.93%** coverage)
+- Embedded Japanese details: **3,732 records**
+- Catalog prints matched to details: **3,728**
+- Missing embedded Japanese detail: **154 prints** (**96.03%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 158 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 154 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -786,3 +786,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 28 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,724 → 3,728 embedded records; 3,720 → 3,724 catalogue prints matched; 162 → 158 missing; coverage 95.83% → 95.93%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-053 through /C1-056 and the Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. The site is a community-maintained reference, not an official Pokémon publication.
+
+
+## Japanese detail batch completed — C1 cards 057–060 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-057 ミュウex, C1-058 マリル, C1-059 マリルリ, and C1-060 エーフィ.
+- Checked each Japanese card page and its card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, attack names, damage, Energy costs, and printed effects.
+- Preserved ミュウex’s two attacks, including ひみつのみちびき (three coin flips to distribute Psychic Energy from the Energy Zone to Benched Psychic Pokémon); マリルリ’s two-coin 60× damage; and エーフィ’s 10+ damage scaling by its Psychic Energy count.
+- Added field-level regressions for all four records, advanced all 29 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,728 → 3,732 embedded records; 3,724 → 3,728 catalogue prints matched; 158 → 154 missing; coverage 95.93% → 96.03%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-057 through /C1-060 and the Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. The site is a community-maintained reference, not an official Pokémon publication.
