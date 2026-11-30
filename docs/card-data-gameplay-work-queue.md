@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,569 records**
-- Catalog prints matched to details: **3,565**
-- Missing embedded Japanese detail: **317 prints** (**91.83%** coverage)
+- Embedded Japanese details: **3,577 records**
+- Catalog prints matched to details: **3,573**
+- Missing embedded Japanese detail: **309 prints** (**92.04%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 317 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 309 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -524,3 +524,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-by-field regression checks and updated the overall coverage assertions.
 - Updated audit: 3,565 → 3,569 embedded records; 3,561 → 3,565 catalogue prints matched; 321 → 317 missing; coverage 91.73% → 91.83%.
 - Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-001 through /A3b-004 and the A3b card table https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 005–012 (2026-11-30)
+
+- Added eight verified Japanese print-level records: A3b-005 アマージョ, 006 カジッチュ, 007 タルップル, 008 ブースター, 009 ブースターex, 010 コータス, 011 ニャビー, and 012 ニャヒート.
+- Checked names, HP, types, stages, weaknesses, Retreat Costs, attack names, Energy costs and effects against each Japanese A3b card page, with a second card-data reference used to confirm Energy costs and Retreat values.
+- Preserved アマージョ’s random revealed-card return-to-deck effect, タルップル’s previous-turn スイーツリレー bonus, ブースター’s Energy Zone attachment effect, and ブースターex’s バーンアップ Ability plus two-Fire-Energy discard on its attack.
+- Added focused assertions for all eight records, including card identity, ex status, attack/Ability text, costs, and source provenance; then ran the full regression suite and coverage audit.
+- Updated audit: 3,569 → 3,577 embedded records; 3,565 → 3,573 catalogue prints matched; 317 → 309 missing; coverage 91.83% → 92.04%.
+- Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-005 through /A3b-012; cross-checks from https://gamevika.com and https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D. These are community/reference sources, not official Pokémon publications.
