@@ -130,9 +130,9 @@ for (const item of cases) {
   assert.equal(card.secondarySourceUrl, 'https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D');
 }
 const report = audit(html);
-assert.equal(report.summary.embeddedJapaneseDetailRecords, 3593);
-assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3589);
-assert.equal(report.summary.missingJapaneseDetails, 293);
+assert.equal(report.summary.embeddedJapaneseDetailRecords, 3601);
+assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3597);
+assert.equal(report.summary.missingJapaneseDetails, 285);
 assert.equal(report.summary.duplicateNormalizedDetailIds, 0);
 for (const item of cases) {
   assert.ok(!report.missingJapaneseDetails.some(record => record.id === item.id), item.id + ' is no longer missing');

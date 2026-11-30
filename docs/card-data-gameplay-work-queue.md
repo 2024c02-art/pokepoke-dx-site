@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,593 records**
-- Catalog prints matched to details: **3,589**
-- Missing embedded Japanese detail: **293 prints** (**92.45%** coverage)
+- Embedded Japanese details: **3,601 records**
+- Catalog prints matched to details: **3,597**
+- Missing embedded Japanese detail: **285 prints** (**92.66%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 293 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 285 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -557,3 +557,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-by-field regression assertions and advanced all earlier A3b batch tests and the global coverage test to the new count baseline.
 - Updated audit: 3,585 → 3,593 embedded records; 3,581 → 3,589 catalogue prints matched; 301 → 293 missing; coverage 92.25% → 92.45%.
 - Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-021 through /A3b-028 and the card scans from https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 029–036 (2026-11-30)
+
+- Added eight individually verified Japanese print-level records: A3b-029 コロモリ, 030 ココロモリ, 031 ペロッパフ, 032 ペロリーム, 033 ニンフィア, 034 ニンフィアex, 035 ミミッキュ, and 036 マホミル.
+- Checked names, HP, types, stages, National Pokédex numbers, weaknesses, Retreat Costs, attacks, damage, Energy costs, and effects against the individual Japanese card pages and A3b card scans.
+- Preserved the distinct スイーツリレー bonus values on ペロッパフ (+20), ペロリーム (+60), and マホミル (+20); ニンフィア’s Bench-evolution count bonus; ニンフィアex’s hand-evolution-only ハッピーリボン draw Ability; and ミミッキュ’s coin-gated copying of an opposing Active Pokémon’s attack.
+- Added focused field-by-field regression assertions and updated all previous A3b batch tests and the global detail coverage test to the new baseline.
+- Updated audit: 3,593 → 3,601 embedded records; 3,589 → 3,597 catalogue prints matched; 293 → 285 missing; coverage 92.45% → 92.66%.
+- Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-029 through /A3b-036; the A3b card table https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D; card scans https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
