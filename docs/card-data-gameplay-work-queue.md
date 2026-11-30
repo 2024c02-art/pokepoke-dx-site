@@ -28,10 +28,10 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **299**
-  - Attack-text candidates: **222**
+- Remaining unparsed effect candidates: **292**
+  - Attack-text candidates: **215**
   - Ability-text candidates: **77**
-- The Magcargo A4-031 repeated-random-target effect is no longer in the candidate list after its runtime parser was added.
+- The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), and opponent Active Pokémon Tool discard (Purrloin A3B-045) are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
 ### Completed this batch
@@ -39,10 +39,10 @@ These are **field-completeness review candidates**, not proof that every null/em
 - Excluded the attacking Pokémon and already Knocked Out targets from the random pool.
 - Applied Weakness only when an opposing Active Pokémon is selected; allied targets and either Bench do not receive Weakness.
 - Reused the existing damage-prevention and Knockout-batch path.
-- Added focused parser/runtime tests for repeated hits, Active-only Weakness, Knocked Out target removal, and CPU-side damage display.
+- Added focused parser/runtime tests for repeated hits, Active-only Weakness, Knocked Out target removal, and CPU-side damage display.\n- Reused the existing hand-reveal modal for Mew/Noctowl-style attacks and the existing pre-damage Tool-discard handler for Purrloin; CPU-side reveal remains private to the CPU rather than incorrectly displaying the player's hand to the player.
 - Updated the generic effect audit to run against the same runtime-patched parser that Cloudflare serves.
 - Expanded the Japanese detail audit to separate missing print IDs from field-level gaps and added tests for partial records.
-- Latest full CI run: [Regression tests, run 46527260494](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46527260494) — success. This includes the full `tests/*.js` suite and both audit jobs.
+- Latest full CI run: [Regression tests, run 46528313460](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46528313460) — success. This includes the full `tests/*.js` suite and both audit jobs.
 
 ### Current next priorities
 1. Verify and complete Japanese card-detail fields in print/set batches, beginning with Ability records and attack costs/effect text that have identifiable source references; keep uncertainty explicit.
