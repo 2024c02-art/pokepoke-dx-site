@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,812 records**
-- Catalog prints matched to details: **3,808**
-- Missing embedded Japanese detail: **74 prints** (**98.09%** coverage)
+- Embedded Japanese details: **3,876 records**
+- Catalog prints matched to details: **3,872**
+- Missing embedded Japanese detail: **10 prints** (**99.74%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 74 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 10 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -946,3 +946,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added full-field regression coverage for all sixteen records, advanced the previous A3b/C1 batch tests and the global coverage regression, and ran all tests, coverage and duplicate-ID audits, Node syntax checks, and git diff --check.
 - Updated audit: 3,796 → 3,812 embedded records; 3,792 → 3,808 catalogue prints matched; 90 → 74 missing; coverage 97.68% → 98.09%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-125 through /C1-140; the Dual Fusion index https://www.pokemontcgpocket.app/ja/set/dual-fusion; PokéWaypoint C1 card list and effect table. These are community-maintained references, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1-141 to C1-207 (64 prints, 2026-11-30)
+
+- Added 64 verified C1 print-level Japanese details from the current missing-ID audit: 55 reprint/alternate-art records copied field-for-field from their verified matching base print, plus 9 individually specified cards whose card data differs or whose earlier same-name entries lacked complete fields.
+- The 55 matched-print copies preserve exact HP, type, stage, National Pokédex number, Weakness, Retreat Cost, Trainer classification/effect, Abilities, attack names, damage, Japanese effect text, and Energy costs; only the print ID, set/collector number, and source URL were changed.
+- Individually completed C1-187 セレビィ, C1-188 キモリ, C1-189 ジュプトル, C1-190 ヒノアラシ, C1-191 マグマラシ, C1-194 パチリス, C1-201 モルペコ, C1-205 ヒスイゾロア, and C1-207 メガジュカインex from Japanese card faces and per-card pages, including Ability text, non-damaging attack targets, burn/Poison conditions, Energy discard/transfer, and exact Energy costs.
+- Added field-level regression coverage for all 64 IDs, advanced the prior A3b/C1 batch tests and global coverage regression, and ran the focused test, all regression tests, coverage and duplicate-ID audits, JavaScript syntax checks, inline HTML script checks, and git diff --check before and after temporary-file cleanup.
+- Updated audit: 3,812 → 3,876 embedded records; 3,808 → 3,872 catalogue prints matched; 74 → 10 missing; coverage 98.09% → 99.74%.
+- Sources: individual Japanese card pages C1-141 through C1-207 for the corresponding print identities and the Dual Fusion card list https://www.pokemontcgpocket.app/ja/set/dual-fusion; PokéWaypoint’s complete C1 card-face/effect list https://tcgpockettrades.com/ja/previews/dual-fusion-card-list/. These are community-maintained references, not official Pokémon publications.
