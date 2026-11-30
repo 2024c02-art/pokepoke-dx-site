@@ -229,3 +229,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - The Japanese card pages list the corresponding same-name A1a prints as alternate illustrations; Game8 independently confirms the matching card effects and the corresponding card variants.
 - Added focused regression checks that compare each alternate-art record field-for-field with its verified base print, including HP, type, stage, weakness, retreat cost, Abilities, and attacks.
 - Updated embedded Japanese details from 3,035 to 3,038 records; matched unique catalogue print IDs from 3,030 to 3,033; missing Japanese details from 852 to **849 prints** (**78.13%** print-level coverage).
+
+## Japanese detail batch completed — A1a cards 072–074 (2026-11-30)
+
+- Added verified print-level records for three alternate-art prints: A1A-072 (シャワーズ), A1A-073 (デデンネ), and A1A-074 (マーシャドー).
+- Each record reuses the exact Japanese stats, Ability, attack names, costs, and effect text from its matching verified A1a base print: 072 → 019, 073 → 030, and 074 → 047. The new print IDs and individual source URLs are stored separately.
+- Japanese print pages identify the corresponding same-name A1a base cards as the matching alternate illustrations; Game8 confirms the same stats and effects on the underlying A1a prints.
+- Added regression checks comparing each alternate-art record with its verified base record, including HP, type, stage, weakness, retreat cost, Abilities, and attacks.
+- Updated embedded Japanese details from 3,038 to 3,041 records; matched unique catalogue print IDs from 3,033 to 3,036; missing Japanese details from 849 to **846 prints** (**78.21%** print-level coverage).
