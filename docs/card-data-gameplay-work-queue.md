@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,633 records**
-- Catalog prints matched to details: **3,629**
-- Missing embedded Japanese detail: **253 prints** (**93.48%** coverage)
+- Embedded Japanese details: **3,641 records**
+- Catalog prints matched to details: **3,637**
+- Missing embedded Japanese detail: **245 prints** (**93.69%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 253 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 245 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -602,3 +602,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level assertions for the Pokémon and Trainer schema, and updated earlier A3b batch tests plus the overall coverage test to the latest count baseline.
 - Updated audit: 3,625 → 3,633 embedded records; 3,621 → 3,629 catalogue prints matched; 261 → 253 missing; coverage 93.28% → 93.48%.
 - Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-061 through /A3b-068; A3b card list https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 069–076 (2026-11-30)
+
+- Added the individually verified Trainer record A3b-069 ボタン (Supporter), preserving its opponent-Supporter selection and effect-copy instruction.
+- Added seven confirmed alternate-art print records: A3b-070 リーフィア, 071 ブースター, 072 シャワーズ, 073 グレイシア, 074 サンダース, 075 エーフィ, and 076 ニンフィア.
+- Matched each alternate-art print to its existing verified A3b base print (A3b-002, 008, 016, 017, 025, 028, and 033 respectively); reused all Japanese stats, weaknesses, Retreat Costs, attacks, Energy costs and text only after the reference pages identified them as the same card illustration variants.
+- Added field-by-field equality assertions for all seven reprints and an independent Trainer-schema assertion for ボタン. Updated all earlier A3b batch coverage assertions to the current audit baseline.
+- Updated audit: 3,633 → 3,641 embedded records; 3,629 → 3,637 catalogue prints matched; 253 → 245 missing; coverage 93.48% → 93.69%.
+- Sources: Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3b-069 through /A3b-076; variant identity cross-checks for A3b-070 through A3b-076 from the individual card pages; A3b card table https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D. These are community/reference sources, not official Pokémon publications.
