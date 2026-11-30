@@ -309,3 +309,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards, including bench damage, immunity and status effects.
 - Updated coverage assertions: 3,093 → 3,099 records; 3,088 → 3,094 matched prints; 794 → 788 missing; 79.70% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-041, https://www.pokemontcgpocket.app/ja/card/A2-042, https://www.pokemontcgpocket.app/ja/card/A2-043, https://www.pokemontcgpocket.app/ja/card/A2-044, https://www.pokemontcgpocket.app/ja/card/A2-045, https://www.pokemontcgpocket.app/ja/card/A2-046, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2 cards 047–052 (2026-11-30)
+
+- Added verified Japanese records for ウォッシュロトム, フロストロトム, パルキアex, マナフィ, コイル, and レアコイル.
+- HP, type/stage, weakness, retreat, attacks, energy costs, effects and energy discard were cross-checked against Japanese card references.
+- Added field-level regressions for all six cards, including Palkia ex's two attacks and Manaphy's energy acceleration.
+- Updated coverage assertions: 3,099 → 3,105 records; 3,094 → 3,100 matched prints; 788 → 782 missing; 79.86% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-047, https://www.pokemontcgpocket.app/ja/card/A2-048, https://www.pokemontcgpocket.app/ja/card/A2-049, https://www.pokemontcgpocket.app/ja/card/A2-050, https://www.pokemontcgpocket.app/ja/card/A2-051, https://www.pokemontcgpocket.app/ja/card/A2-052, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.

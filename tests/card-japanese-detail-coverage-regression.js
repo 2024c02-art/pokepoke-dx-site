@@ -10,9 +10,9 @@ const { summary, missingJapaneseDetails } = report;
 
 assert.equal(summary.packCatalogDefinitions, 30);
 assert.equal(summary.catalogPrints, 3882);
-assert.equal(summary.embeddedJapaneseDetailRecords, 3099);
-assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3094);
-assert.equal(summary.missingJapaneseDetails, 788);
+assert.equal(summary.embeddedJapaneseDetailRecords, 3105);
+assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3100);
+assert.equal(summary.missingJapaneseDetails, 782);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
 assert.equal(new Set(missingJapaneseDetails.map(record => record.id)).size, missingJapaneseDetails.length);
