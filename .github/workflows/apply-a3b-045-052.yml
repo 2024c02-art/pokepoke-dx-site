@@ -1,0 +1,53 @@
+name: Apply verified A3b-045 to A3b-052 Japanese details
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/apply-a3b-045-052.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-a3b-045-052
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add eight verified print-level records
+        run: node scripts/apply-a3b-045-052.js
+      - name: Run focused and complete regression checks
+        run: |
+          set -euo pipefail
+          node tests/card-japanese-detail-a3b-045-052-regression.js
+          for test_file in tests/*.js; do
+            echo "Running ${test_file}"
+            node "${test_file}"
+          done
+          node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/coverage.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/coverage.json'); if(r.summary.missingJapaneseDetails!==269 || r.summary.duplicateNormalizedDetailIds!==0) process.exit(1); console.log(JSON.stringify(r.summary))"
+          node -c scripts/apply-a3b-045-052.js
+          node -c tests/card-japanese-detail-a3b-045-052-regression.js
+          git diff --check
+      - name: Remove temporary helper and workflow
+        run: git rm scripts/apply-a3b-045-052.js .github/workflows/apply-a3b-045-052.yml
+      - name: Commit and push verified changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add verified A3b-045 to A3b-052 Japanese card details"
+          git push origin main
