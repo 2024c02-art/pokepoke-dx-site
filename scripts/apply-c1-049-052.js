@@ -127,8 +127,7 @@ function bumpBaseline(path) {
   const fields = [
     ['embeddedJapaneseDetailRecords', 3720, 3724],
     ['catalogPrintsWithEmbeddedJapaneseDetails', 3716, 3720],
-    ['missingJapaneseDetails', 166, 162],
-    ['embeddedDetailCoveragePercent', 95.72, 95.83]
+    ['missingJapaneseDetails', 166, 162]
   ];
   for (const [field, oldValue, newValue] of fields) {
     const expression = new RegExp('assert\\.equal\\((?:report\\.)?summary\\.' + field + ',\\s*' + oldValue + '\\);');
@@ -145,6 +144,13 @@ const batchTests = fs.readdirSync('tests').filter(file =>
 assert.equal(batchTests.length, 27);
 for (const file of batchTests) bumpBaseline('tests/' + file);
 bumpBaseline('tests/card-japanese-detail-coverage-regression.js');
+
+const priorCoverageTestPath = 'tests/card-japanese-detail-c1-045-048-regression.js';
+let priorCoverageTest = fs.readFileSync(priorCoverageTestPath, 'utf8');
+const priorCoverageAssertion = 'assert.equal(report.summary.embeddedDetailCoveragePercent, 95.72);';
+assert.equal(priorCoverageTest.split(priorCoverageAssertion).length - 1, 1, 'prior C1-045–048 coverage baseline occurs once');
+priorCoverageTest = priorCoverageTest.replace(priorCoverageAssertion, 'assert.equal(report.summary.embeddedDetailCoveragePercent, 95.83);');
+fs.writeFileSync(priorCoverageTestPath, priorCoverageTest);
 
 const queuePath = 'docs/card-data-gameplay-work-queue.md';
 let queue = fs.readFileSync(queuePath, 'utf8');
