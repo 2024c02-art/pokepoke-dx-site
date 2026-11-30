@@ -1,0 +1,53 @@
+name: Apply verified C1-021 to C1-024 Japanese details
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/apply-c1-021-024.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-c1-021-024
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add four verified Japanese card details
+        run: node scripts/apply-c1-021-024.js
+      - name: Run focused and complete regression checks
+        run: |
+          set -euo pipefail
+          node tests/card-japanese-detail-c1-021-024-regression.js
+          for test_file in tests/*.js; do
+            echo "Running $test_file"
+            node "$test_file"
+          done
+          node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/coverage.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/coverage.json'); if(r.summary.missingJapaneseDetails!==186 || r.summary.duplicateNormalizedDetailIds!==0) process.exit(1); console.log(JSON.stringify(r.summary))"
+          node -c scripts/apply-c1-021-024.js
+          node -c tests/card-japanese-detail-c1-021-024-regression.js
+          git diff --check
+      - name: Remove temporary helper and workflow
+        run: git rm scripts/apply-c1-021-024.js .github/workflows/apply-c1-021-024.yml
+      - name: Commit and push verified changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add verified C1-021 to C1-024 Japanese card details"
+          git push origin main
