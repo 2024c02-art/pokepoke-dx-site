@@ -408,3 +408,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regression coverage for all 12 records, including both ex flags and Giratina ex's Ability.
 - Updated audit: 3,385 → 3,397 embedded records; 3,381 → 3,393 catalogue prints matched; 501 → 489 missing; coverage 87.40%.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2b-035 through /A2b-046 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
+
+## Japanese detail batch completed — A2b cards 047–058 (2026-11-30)
+
+- Added verified Japanese records for パルデアウパー, パルデアドオーex, ミカルゲ, シルシュルー, タギングル, カヌチャン, ナカヌチャン, デカヌチャンex, ブロロン, ブロロローム, サーフゴー, and コラッタ.
+- Cross-checked print IDs, Japanese names, HP, types/stages, weaknesses, Retreat Costs, attack costs/damage/effects, and Grafaiai's Ability against the Japanese Pocket card pages and the Shining High set table.
+- Preserved Poison and Confusion effects, Grafaiai's once-per-turn coin Ability, Tinkaton ex's coin-gated damage bonus, Revavroom's coin-based next-turn protection, and Gholdengo's Steel Energy-based coin damage.
+- Added field-level regression assertions for all 12 card records, including ex flags and Grafaiai's Ability.
+- Updated audit: 3,397 → 3,409 embedded records; 3,393 → 3,405 catalogue prints matched; 489 → 477 missing; coverage 87.71%.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2b-047 through /A2b-058 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
