@@ -269,3 +269,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four cards.
 - Updated coverage assertions: 3,065 → 3,069 records; 3,060 → 3,064 matched prints; 822 → 818 missing; 78.93% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-013, https://www.pokemontcgpocket.app/ja/card/A2-014, https://www.pokemontcgpocket.app/ja/card/A2-015, https://www.pokemontcgpocket.app/ja/card/A2-016, https://wikiwiki.jp/poke-poke/%E3%82%AB%E3%83%BC%E3%83%89%E4%B8%80%E8%A6%A7.
+
+## Japanese detail batch completed — A2 cards 017–022 (2026-11-30)
+
+- Added verified Japanese records for ミツハニー, ビークイン, マスキッパ, リーフィア, カットロトム, and シェイミ.
+- Verified HP, type/stage, weakness, retreat, attacks/costs/effects and Shaymin's Ability against Japanese card references.
+- Added field-level regressions for all six cards, including a no-damage attack and the Ability schema.
+- Updated coverage assertions: 3,069 → 3,075 records; 3,064 → 3,070 matched prints; 818 → 812 missing; 79.08% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-017, https://www.pokemontcgpocket.app/ja/card/A2-018, https://www.pokemontcgpocket.app/ja/card/A2-019, https://www.pokemontcgpocket.app/ja/card/A2-020, https://www.pokemontcgpocket.app/ja/card/A2-021, https://www.pokemontcgpocket.app/ja/card/A2-022, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
