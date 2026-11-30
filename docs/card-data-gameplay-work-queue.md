@@ -480,3 +480,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regression assertions for all 12 records, including both Abilities and the special instant-KO effect.
 - Updated audit: 3,510 → 3,522 embedded records; 3,506 → 3,518 catalogue prints matched; 376 → 364 missing; coverage 90.63%.
 - Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and https://www.pokemontcgpocket.app/ja/card/A3a-049 through /A3a-060. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3a cards 061–072 (2026-11-30)
+
+- Added シルヴァディ (A3a-061) and テッカグヤ (A3a-062), including Silvally's Supporter-conditioned Buddy Brave damage and Celesteela's once-per-turn Ultra Beast switch Ability plus Moon Barton's coin-fail effect.
+- Added Trainer records for ビーストウォール (Item), むしよけスプレー (Item), エレキコード (Pokémon Tool), ビーストナイト (Pokémon Tool), グラジオ (Supporter), ハンサム (Supporter), and ルザミーネ (Supporter). Kept the three Trainer subtypes distinct and preserved each full effect and usage restriction.
+- Added confirmed higher-rarity alternate-art records A3a-070 モクロー, A3a-071 フェローチェ, and A3a-072 ズガドーン. Each was cloned only from its corresponding verified base print (A3a-003, A3a-007, A3a-009) and is checked field-by-field against that base record.
+- Added focused regression checks for all 12 prints, including Trainer subtypes/effects and the matching stats, Ability, and attacks of all three alternate-art prints.
+- Updated audit: 3,522 → 3,534 embedded records; 3,518 → 3,530 catalogue prints matched; 364 → 352 missing; coverage 90.93%.
+- Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and https://www.pokemontcgpocket.app/ja/card/A3a-061 through /A3a-072. These are community/reference sources, not official Pokémon publications.
