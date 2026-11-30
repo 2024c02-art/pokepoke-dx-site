@@ -58,6 +58,78 @@ function audit(html) {
       japaneseReferenceUrl: 'https://www.pokemontcgpocket.app/ja/card/' + encodeURIComponent(record.id)
     }));
 
+  // Record presence and detail completeness are different checks. A print can
+  // match by ID while its attack cost/effect, Ability, weakness, or retreat data
+  // is still absent. Keep the exact incomplete IDs for follow-up batches.
+  const detailById = new Map(Object.entries(details).map(([id, record]) => [id.toUpperCase(), record]));
+  const catalogDetails = matchedIds.map(id => detailById.get(id)).filter(Boolean);
+  const pokemonDetails = catalogDetails.filter(record => !!record.typeJa);
+  const trainerDetails = catalogDetails.filter(record => !!record.trainerTypeJa);
+  const attackEntries = pokemonDetails.flatMap(record => Array.isArray(record.attacks) ? record.attacks : []);
+  const abilityEntries = pokemonDetails.flatMap(record => Array.isArray(record.abilities) ? record.abilities : []);
+  const hasEnergyCost = attack => !!attack.cost && typeof attack.cost === 'object' && Object.keys(attack.cost).length > 0;
+  const attackHasCompleteFields = attack =>
+    !!attack.name && attack.damage != null && hasEnergyCost(attack) &&
+    Object.prototype.hasOwnProperty.call(attack, 'effect');
+  const abilityHasCompleteFields = ability =>
+    !!ability && typeof ability === 'object' && !!ability.name &&
+    Object.prototype.hasOwnProperty.call(ability, 'effect') && ability.effect != null;
+
+  function getPokemonMissingFields(record) {
+    const missing = [];
+    const attacks = Array.isArray(record.attacks) ? record.attacks : [];
+    const abilities = Array.isArray(record.abilities) ? record.abilities : [];
+    if (record.hp == null) missing.push('HP');
+    if (!record.typeJa) missing.push('type');
+    if (!record.stageJa) missing.push('stage');
+    if (record.weaknessText == null) missing.push('weakness');
+    if (record.retreatCost == null) missing.push('retreatCost');
+    if (!attacks.length) {
+      missing.push('attacks');
+    } else {
+      if (attacks.some(attack => !attack.name)) missing.push('attackName');
+      if (attacks.some(attack => attack.damage == null)) missing.push('attackDamage');
+      if (attacks.some(attack => !hasEnergyCost(attack))) missing.push('attackEnergyCost');
+      if (attacks.some(attack => !Object.prototype.hasOwnProperty.call(attack, 'effect'))) {
+        missing.push('attackEffectText');
+      }
+    }
+    if (abilities.some(ability => !abilityHasCompleteFields(ability))) missing.push('abilityDetails');
+    return missing;
+  }
+
+  const incompletePokemonDetails = pokemonDetails
+    .map(record => ({ record, missingFields: getPokemonMissingFields(record) }))
+    .filter(item => item.missingFields.length)
+    .map(item => ({
+      id: String(item.record.id || '').toUpperCase(),
+      nameJa: item.record.nameJa || '',
+      missingFields: item.missingFields,
+      sourceUrl: item.record.sourceUrl || null
+    }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const trainerEffectTextGaps = trainerDetails
+    .filter(record => !String(record.cardEffectText || '').trim())
+    .map(record => ({
+      id: String(record.id || '').toUpperCase(),
+      nameJa: record.nameJa || '',
+      trainerTypeJa: record.trainerTypeJa || '',
+      sourceUrl: record.sourceUrl || null
+    }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const completePokemonDetailRecords = pokemonDetails.length - incompletePokemonDetails.length;
+  const pokemonMissingAttackRecords = pokemonDetails.filter(record =>
+    !Array.isArray(record.attacks) || !record.attacks.length
+  ).length;
+  const pokemonMissingWeaknessRecords = pokemonDetails.filter(record => record.weaknessText == null).length;
+  const pokemonMissingRetreatRecords = pokemonDetails.filter(record => record.retreatCost == null).length;
+  const attackEntriesMissingEnergyCost = attackEntries.filter(attack => !hasEnergyCost(attack)).length;
+  const attackEntriesMissingEffectTextField = attackEntries.filter(attack =>
+    !Object.prototype.hasOwnProperty.call(attack, 'effect')
+  ).length;
+  const attackEntriesMissingDamage = attackEntries.filter(attack => attack.damage == null).length;
+  const abilityEntriesMissingFields = abilityEntries.filter(ability => !abilityHasCompleteFields(ability)).length;
+
   const summary = {
     packCatalogDefinitions: definitions.length,
     uniqueExpansionSetCodes: new Set([...prints.values()].map(record => record.setCode)).size,
@@ -68,10 +140,31 @@ function audit(html) {
     embeddedDetailCoveragePercent: Number((matchedIds.length / Math.max(1, prints.size) * 100).toFixed(2)),
     detailRecordsOutsideCurrentPackCatalogue: detailIds.filter(id => !catalogIds.has(id)).length,
     duplicateNormalizedDetailIds: duplicateNormalizedDetailIds.length,
-    scope: 'Embedded index.html snapshot only; runtime external gameplay/collection data is audited separately.'
+    pokemonPrintRecords: pokemonDetails.length,
+    completePokemonDetailRecords,
+    incompletePokemonDetailRecords: incompletePokemonDetails.length,
+    pokemonMissingAttackRecords,
+    pokemonMissingWeaknessRecords,
+    pokemonMissingRetreatRecords,
+    attackEntries: attackEntries.length,
+    attackEntriesMissingEnergyCost,
+    attackEntriesMissingEffectTextField,
+    attackEntriesMissingDamage,
+    abilityEntries: abilityEntries.length,
+    abilityEntriesMissingFields,
+    trainerPrintRecords: trainerDetails.length,
+    trainerEffectTextCompleteRecords: trainerDetails.length - trainerEffectTextGaps.length,
+    trainerEffectTextGapRecords: trainerEffectTextGaps.length,
+    scope: 'Print-level record presence and field-level detail completeness are reported separately; external gameplay/collection data is audited separately.'
   };
 
-  return { summary, missingJapaneseDetails, duplicateNormalizedDetailIds };
+  return {
+    summary,
+    missingJapaneseDetails,
+    incompletePokemonDetails,
+    trainerEffectTextGaps,
+    duplicateNormalizedDetailIds
+  };
 }
 
 if (require.main === module) {
