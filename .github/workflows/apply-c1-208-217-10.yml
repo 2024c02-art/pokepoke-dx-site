@@ -1,6 +1,7 @@
 name: Apply verified C1-208 to C1-217 Japanese details (10 prints)
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
