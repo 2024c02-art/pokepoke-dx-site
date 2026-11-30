@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,669 records**
-- Catalog prints matched to details: **3,665**
-- Missing embedded Japanese detail: **217 prints** (**94.41%** coverage)
+- Embedded Japanese details: **3,672 records**
+- Catalog prints matched to details: **3,668**
+- Missing embedded Japanese detail: **214 prints** (**94.49%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 217 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 214 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -647,3 +647,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regression assertions for all four cards, updated all prior A3b batch tests plus the global coverage regression, and ran the complete regression suite and Japanese detail coverage audit.
 - Updated audit: 3,665 → 3,669 embedded records; 3,661 → 3,665 catalogue prints matched; 221 → 217 missing; coverage 94.31% → 94.41%.
 - Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-101 through /A3b-104; card-set index https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 105–107 (2026-11-30)
+
+- Added three verified Japanese print-level records: A3b-105 サンダーex, A3b-106 エルレイドex, and A3b-107 イーブイのバッグ.
+- Confirmed the exact illustration-variant mappings on each Japanese card page: A3b-105 → A1-104, A3b-106 → A2-095, and A3b-107 → A3b-066.
+- Reused every Japanese stat, weakness, Retreat Cost, Ability/Trainer effect, attack, Energy requirement, ex flag, and effect from the matching verified base print; assigned each A3b print its own collector ID and Japanese source URL.
+- Added full-field equality regressions for all three variants, updated every earlier A3b batch test and the global coverage test, and ran the complete regression suite and detail coverage audit.
+- Updated audit: 3,669 → 3,672 embedded records; 3,665 → 3,668 catalogue prints matched; 217 → 214 missing; coverage 94.41% → 94.49%.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A3b-105 through /A3b-107; individual illustration-variant lists confirm the base mappings; A3b set index https://www.pokemontcgpocket.app/ja/set/eevee-grove. These are community/reference sources, not official Pokémon publications.
+- A3b contains 107 catalogue prints in total; there is no A3b-108. The next missing print in the audit queue is C1-001.
