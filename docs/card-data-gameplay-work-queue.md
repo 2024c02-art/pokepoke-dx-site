@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,577 records**
-- Catalog prints matched to details: **3,573**
-- Missing embedded Japanese detail: **309 prints** (**92.04%** coverage)
+- Embedded Japanese details: **3,585 records**
+- Catalog prints matched to details: **3,581**
+- Missing embedded Japanese detail: **301 prints** (**92.25%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 309 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 301 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -533,3 +533,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused assertions for all eight records, including card identity, ex status, attack/Ability text, costs, and source provenance; then ran the full regression suite and coverage audit.
 - Updated audit: 3,569 → 3,577 embedded records; 3,565 → 3,573 catalogue prints matched; 317 → 309 missing; coverage 91.83% → 92.04%.
 - Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-005 through /A3b-012; cross-checks from https://gamevika.com and https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 013–020 (2026-11-30)
+
+- Added eight individually verified Japanese print-level records: A3b-013 ガオガエン, 014 ヤトウモリ, 015 エンニュート, 016 シャワーズ, 017 グレイシア, 018 バニプッチ, 019 バニリッチ, and 020 バイバニラ.
+- Matched names, HP, types, evolution stages, National Pokédex numbers, weaknesses, Retreat Costs, attack names, damage, Energy costs and printed effects against the individual Japanese card pages and card scans.
+- Preserved DDラリアット’s two-coin ×100 damage, ヤトウモリ’s Fire-Energy discard, エンニュート’s free Retreat, シャワーズ’s coin-until-tails random Energy discard, グレイシア’s selected-Pokémon 50 damage, the shared スイーツリレー +20 condition on バニプッチ/バニリッチ, and バイバニラ’s two-coin ×80 attack.
+- Added focused assertions for all eight records and advanced the previous A3b batch tests and global coverage assertions to the new audit baseline.
+- Updated audit: 3,577 → 3,585 embedded records; 3,573 → 3,581 catalogue prints matched; 309 → 301 missing; coverage 92.04% → 92.25%.
+- Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-013 through /A3b-020; card scans and expansion index https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
