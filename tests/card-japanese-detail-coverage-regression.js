@@ -10,9 +10,9 @@ const { summary, missingJapaneseDetails, duplicateNormalizedDetailIds } = report
 
 assert.equal(summary.packCatalogDefinitions, 30);
 assert.equal(summary.catalogPrints, 3882);
-assert.equal(summary.embeddedJapaneseDetailRecords, 3780);
-assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3776);
-assert.equal(summary.missingJapaneseDetails, 106);
+assert.equal(summary.embeddedJapaneseDetailRecords, 3784);
+assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3780);
+assert.equal(summary.missingJapaneseDetails, 102);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
 assert.equal(summary.duplicateNormalizedDetailIds, 0);

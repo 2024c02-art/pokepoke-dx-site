@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,780 records**
-- Catalog prints matched to details: **3,776**
-- Missing embedded Japanese detail: **106 prints** (**97.27%** coverage)
+- Embedded Japanese details: **3,784 records**
+- Catalog prints matched to details: **3,780**
+- Missing embedded Japanese detail: **102 prints** (**97.37%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 106 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 102 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -916,3 +916,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 41 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,776 → 3,780 embedded records; 3,772 → 3,776 catalogue prints matched; 110 → 106 missing; coverage 97.17% → 97.27%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-105 through /C1-108; Pocket-DB entries https://pocketdb.net/en/cards/10/PK_10_022820_00, /PK_10_022830_00, /PK_10_022840_00, /PK_10_022850_00; Game8 and PokémonLore for set/print confirmation. These are community-maintained references, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 109–112 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-109 ポリゴン2, C1-110 ポリゴンZ, C1-111 カビゴン, and C1-112 ザングース.
+- Checked each Japanese card page and independent card references for print identity, HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, Ability, attack name, damage, Energy cost, and printed effect text.
+- Preserved ポリゴンZ’s next-turn +50 damage condition, カビゴン’s 80-damage coin-flip Paralysis effect, and ザングース’s めんえき Ability preventing Special Conditions. Recorded ポリゴン2’s two-Colorless Retreat Cost and the four cards’ Fighting Weakness.
+- Added field-level regressions for all four records, advanced all 42 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,780 → 3,784 embedded records; 3,776 → 3,780 catalogue prints matched; 106 → 102 missing; coverage 97.27% → 97.37%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-109 through /C1-112; PokemonLore https://pokemonlore.com/ja/tcg-pocket/c1-109 through /c1-112; Poké DB, Game8, and other independent card references. Sources are community-maintained references, not official Pokémon publications.
