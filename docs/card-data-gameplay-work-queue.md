@@ -341,3 +341,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards, including a no-damage switching attack.
 - Updated coverage assertions: 3,117 → 3,123 records; 3,112 → 3,118 matched prints; 770 → 764 missing; 80.32% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-065, https://www.pokemontcgpocket.app/ja/card/A2-066, https://www.pokemontcgpocket.app/ja/card/A2-067, https://www.pokemontcgpocket.app/ja/card/A2-068, https://www.pokemontcgpocket.app/ja/card/A2-069, https://www.pokemontcgpocket.app/ja/card/A2-070, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2 cards 071–076 (2026-11-30)
+
+- Added verified Japanese records for サマヨール, ヨノワール, フワンテ, フワライド, ユクシー, and エムリット.
+- HP, type/stage, weakness, retreat, attacks/costs/effects, and Dusknoir's damage-transfer Ability were cross-checked against Japanese card references.
+- Added field-level regressions for all six cards, including the Uxie/Mesprit condition.
+- Updated coverage assertions: 3,123 → 3,129 records; 3,118 → 3,124 matched prints; 764 → 758 missing; 80.47% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-071, https://www.pokemontcgpocket.app/ja/card/A2-072, https://www.pokemontcgpocket.app/ja/card/A2-073, https://www.pokemontcgpocket.app/ja/card/A2-074, https://www.pokemontcgpocket.app/ja/card/A2-075, https://www.pokemontcgpocket.app/ja/card/A2-076, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
