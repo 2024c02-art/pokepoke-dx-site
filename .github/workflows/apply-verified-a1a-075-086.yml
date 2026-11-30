@@ -1,0 +1,46 @@
+name: Apply verified A1a alternate-art batch 075-086
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/apply-verified-a1a-075-086.yml
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply verified print-level details
+        run: |
+          set -euo pipefail
+          node scripts/apply-verified-a1a-075-086.js
+      - name: Run targeted and full regression suite
+        run: |
+          set -euo pipefail
+          node tests/card-japanese-detail-a1a075-086-regression.js
+          for test_file in tests/*.js; do
+            echo "Running ${test_file}"
+            node "${test_file}"
+          done
+          node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/japanese-card-detail-coverage.json"
+          node -e "const r=require(process.env.RUNNER_TEMP + '/japanese-card-detail-coverage.json'); if(r.summary.missingJapaneseDetails!==834) process.exit(1); console.log(JSON.stringify(r.summary))"
+          git diff --check
+      - name: Commit and push verified changes
+        run: |
+          set -euo pipefail
+          rm -f scripts/apply-verified-a1a-075-086.js .github/workflows/apply-verified-a1a-075-086.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add verified A1a alternate-art Japanese card details"
+          git push origin main
