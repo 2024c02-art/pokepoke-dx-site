@@ -8,7 +8,7 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 - Catalog prints: **3,882**
 - Embedded Japanese details: **3,649 records**
 - Catalog prints matched to details: **3,645**
-- Missing embedded Japanese detail: **237 prints** (**93.90%** coverage)
+- Missing embedded Japanese detail: **237 prints** (**93.89%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
@@ -618,5 +618,5 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Matched each print to its confirmed A3b base card (A3b-043, 055, 009, 024, 034, 053, 056, and 057 respectively) after checking the individual Japanese pages for illustration-variant identity.
 - Reused the complete Japanese card stats, weaknesses, Retreat Costs, Abilities, attacks, Energy requirements, ex status, and effects only from the matching verified base records; retained each new print ID and card-page source.
 - Added field-by-field equality regressions for all eight variants, updated every earlier A3b batch test plus the global coverage test, and ran the complete regression suite and coverage audit.
-- Updated audit: 3,641 → 3,649 embedded records; 3,637 → 3,645 catalogue prints matched; 245 → 237 missing; coverage 93.69% → 93.90%.
+- Updated audit: 3,641 → 3,649 embedded records; 3,637 → 3,645 catalogue prints matched; 245 → 237 missing; coverage 93.69% → 93.89%.
 - Sources: Japanese A3b print pages https://www.pokemontcgpocket.app/ja/card/A3b-077 through /A3b-084 and their individual alternate-art/base-card links; expansion list https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
