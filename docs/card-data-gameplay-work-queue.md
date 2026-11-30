@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,649 records**
-- Catalog prints matched to details: **3,645**
-- Missing embedded Japanese detail: **237 prints** (**93.89%** coverage)
+- Embedded Japanese details: **3,657 records**
+- Catalog prints matched to details: **3,653**
+- Missing embedded Japanese detail: **229 prints** (**94.10%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 237 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 229 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -620,3 +620,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-by-field equality regressions for all eight variants, updated every earlier A3b batch test plus the global coverage test, and ran the complete regression suite and coverage audit.
 - Updated audit: 3,641 → 3,649 embedded records; 3,637 → 3,645 catalogue prints matched; 245 → 237 missing; coverage 93.69% → 93.89%.
 - Sources: Japanese A3b print pages https://www.pokemontcgpocket.app/ja/card/A3b-077 through /A3b-084 and their individual alternate-art/base-card links; expansion list https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 085–092 (2026-11-30)
+
+- Added eight verified high-rarity / alternate-art print records: A3b-085 ハウ, 086 ボタン, 087 ブースターex, 088 アシレーヌex, 089 ニンフィアex, 090 カイリューex, 091 カビゴンex, and 092 イーブイex.
+- Matched each print to its confirmed A3b base card (A3b-068, 069, 079, 080, 081, 082, 084, and 083 respectively) using the individual Japanese pages’ illustration-variant sections.
+- Reused the full Japanese Trainer type/effect or Pokémon stats, weaknesses, Retreat Costs, Abilities, attacks, Energy requirements, ex status, and effects only from the matching verified base print; assigned the new A3b print IDs and individual source URLs.
+- Added field-by-field identity assertions for all eight variants, updated all previous A3b batch tests and the global coverage test, and ran the complete regression suite and coverage audit.
+- Updated audit: 3,649 → 3,657 embedded records; 3,645 → 3,653 catalogue prints matched; 237 → 229 missing; coverage 93.89% → 94.10%.
+- Sources: Japanese A3b print pages https://www.pokemontcgpocket.app/ja/card/A3b-085 through /A3b-092; variant mappings from the individual card-page illustration lists; A3b card table https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
