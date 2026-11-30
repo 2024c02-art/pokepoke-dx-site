@@ -43,7 +43,7 @@ const ATTACK_HELPER = [
 const RANDOM_BOTH_HANDLER = [
   "        if(ge.randomBothPokemonDamage>0){",
   "          const result=this.applyRandomBothPokemonDamage(side,attackingInst,attC,ge);",
-  "          this.log('ぶちまけファイヤー！ランダムに'+result.hitTotal+'回選ばれ、選ばれたポケモンに'+Number(ge.randomBothPokemonDamage)+'ダメージずつ与えた！');",
+  "          this.log('ワザの効果！合計'+result.hitTotal+'回ランダムにポケモンが選ばれた。');",
   "        }",
   ""
 ].join('\n');
