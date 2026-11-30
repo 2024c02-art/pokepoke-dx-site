@@ -1,0 +1,37 @@
+import { patchWeaknessPreview } from './weakness-preview.mjs';
+
+export async function onRequest(context) {
+  const url = new URL(context.request.url);
+  if (url.pathname !== '/' && url.pathname !== '/index.html') {
+    return context.next();
+  }
+
+  const response = await context.next();
+  if (!response.ok || !(response.headers.get('content-type') || '').includes('text/html')) {
+    return response;
+  }
+
+  const originalHtml = await response.text();
+  let html = originalHtml;
+  let patched = false;
+  try {
+    html = patchWeaknessPreview(originalHtml);
+    patched = true;
+  } catch (error) {
+    // Fail open: never take the whole game offline if a future source edit
+    // changes the exact block. The regression suite detects this drift.
+    console.error('[battle-patch] Active-only Weakness preview patch was not applied:', error);
+  }
+
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
+  headers.delete('content-encoding');
+  headers.delete('etag');
+  if (patched) headers.set('cache-control', 'no-store');
+
+  return new Response(html, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+}
