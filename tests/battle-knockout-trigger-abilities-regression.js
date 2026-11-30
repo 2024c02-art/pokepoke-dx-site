@@ -141,7 +141,7 @@ try {
   assert.equal(battle.p.active, null,
     'Cursola retaliation must Knock Out the original attacking Pokémon');
   assert.equal(battle.p.points, 3,
-    'the original Cursola Knockout must award the attacker's third point');
+    "the original Cursola Knockout must award the attacker's third point");
   assert.equal(battle.o.points, 2,
     'the retaliated attacker point must be prevented before the opponent reaches three');
   assert.equal(battle.ends[0]?.winner, 'player',
