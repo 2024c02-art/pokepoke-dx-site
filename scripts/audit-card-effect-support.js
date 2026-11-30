@@ -108,7 +108,17 @@ function auditCard(card, parsers) {
 }
 
 async function main() {
-  const html = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
+  const sourceHtml = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
+  // The public app applies these exact patches at the Cloudflare middleware.
+  // Audit the deployed parser, not the unpatched source HTML, to avoid
+  // re-counting effects that are already enabled at runtime.
+  const [weaknessPatch, randomTargetPatch] = await Promise.all([
+    import('../functions/weakness-preview.mjs'),
+    import('../functions/random-both-pokemon.mjs')
+  ]);
+  const html = randomTargetPatch.patchRandomBothPokemon(
+    weaknessPatch.patchWeaknessPreview(sourceHtml)
+  );
   const parsers = loadParsers(html);
   const codes = getSetCodes(html);
   const report = { source: BASE, generatedAt: new Date().toISOString(), sets: [], candidates: [] };
