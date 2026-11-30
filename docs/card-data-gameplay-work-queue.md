@@ -357,3 +357,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards.
 - Updated coverage assertions: 3,129 → 3,135 records; 3,124 → 3,130 matched prints; 758 → 752 missing; 80.63% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-077, https://www.pokemontcgpocket.app/ja/card/A2-078, https://www.pokemontcgpocket.app/ja/card/A2-079, https://www.pokemontcgpocket.app/ja/card/A2-080, https://www.pokemontcgpocket.app/ja/card/A2-081, https://www.pokemontcgpocket.app/ja/card/A2-082, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2 cards 083–088 (2026-11-30)
+
+- Added verified Japanese records for グライガー, グライオン, カポエラー, ノズパス, レジロック, and ズガイドス.
+- HP, type/stage, weakness, retreat, attacks/costs/effects, coin outcomes, and Regirock's damage-reduction Ability were cross-checked against Japanese card references.
+- Added field-level regressions for all six cards.
+- Updated coverage assertions: 3,135 → 3,141 records; 3,130 → 3,136 matched prints; 752 → 746 missing; 80.78% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-083, https://www.pokemontcgpocket.app/ja/card/A2-084, https://www.pokemontcgpocket.app/ja/card/A2-085, https://www.pokemontcgpocket.app/ja/card/A2-086, https://www.pokemontcgpocket.app/ja/card/A2-087, https://www.pokemontcgpocket.app/ja/card/A2-088, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
