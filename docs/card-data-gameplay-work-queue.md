@@ -301,3 +301,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards, including ポッチャマ's no-damage healing attack and Empoleon's Bench damage.
 - Updated coverage assertions: 3,087 → 3,093 records; 3,082 → 3,088 matched prints; 800 → 794 missing; 79.55% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-035, https://www.pokemontcgpocket.app/ja/card/A2-036, https://www.pokemontcgpocket.app/ja/card/A2-037, https://www.pokemontcgpocket.app/ja/card/A2-038, https://www.pokemontcgpocket.app/ja/card/A2-039, https://www.pokemontcgpocket.app/ja/card/A2-040, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2 cards 041–046 (2026-11-30)
+
+- Added verified Japanese records for トリトドン, ケイコウオ, ネオラント, ユキカブリ, ユキノオー, and グレイシア.
+- HP, type/stage, weakness, retreat, attacks, costs, effects and coin outcomes were cross-checked against Japanese card references.
+- Added field-level regressions for all six cards, including bench damage, immunity and status effects.
+- Updated coverage assertions: 3,093 → 3,099 records; 3,088 → 3,094 matched prints; 794 → 788 missing; 79.70% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-041, https://www.pokemontcgpocket.app/ja/card/A2-042, https://www.pokemontcgpocket.app/ja/card/A2-043, https://www.pokemontcgpocket.app/ja/card/A2-044, https://www.pokemontcgpocket.app/ja/card/A2-045, https://www.pokemontcgpocket.app/ja/card/A2-046, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
