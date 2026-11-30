@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,585 records**
-- Catalog prints matched to details: **3,581**
-- Missing embedded Japanese detail: **301 prints** (**92.25%** coverage)
+- Embedded Japanese details: **3,593 records**
+- Catalog prints matched to details: **3,589**
+- Missing embedded Japanese detail: **293 prints** (**92.45%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 301 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 293 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -548,3 +548,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Normalized グレイシア (A3b-017) 「こおりのやいば」 base-damage field to null; its full 50-damage selected-Pokémon instruction remains in the effect text.
 - Matched the nullable base-damage representation to the existing selected-target-only attack record A1A-021 and added a focused regression assertion.
 - Re-ran the complete regression suite and the Japanese detail coverage audit without changing card counts.
+
+## Japanese detail batch completed — A3b cards 021–028 (2026-11-30)
+
+- Added eight individually verified Japanese print-level records: A3b-021 ママンボウ, 022 アシマリ, 023 オシャマリ, 024 アシレーヌex, 025 サンダース, 026 バチュル, 027 デンチュラ, and 028 エーフィ.
+- Checked card names, HP, type, evolution stage, National Pokédex numbers, weaknesses, Retreat Costs, attack names, Energy costs, and printed attack effects against individual Japanese card pages and card scans.
+- Preserved ママンボウ’s Sleep effect, アシレーヌex’s two distinct attacks and 20-HP recovery, サンダース’s this-turn evolution bonus, バチュル’s coin-gated Paralysis, デンチュラ’s full Energy discard plus Paralysis, and エーフィ’s damage scaling from all opposing Pokémon’s attached Energy.
+- Added focused field-by-field regression assertions and advanced all earlier A3b batch tests and the global coverage test to the new count baseline.
+- Updated audit: 3,585 → 3,593 embedded records; 3,581 → 3,589 catalogue prints matched; 301 → 293 missing; coverage 92.25% → 92.45%.
+- Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-021 through /A3b-028 and the card scans from https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
