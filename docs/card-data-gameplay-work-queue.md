@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,756 records**
-- Catalog prints matched to details: **3,752**
-- Missing embedded Japanese detail: **130 prints** (**96.65%** coverage)
+- Embedded Japanese details: **3,760 records**
+- Catalog prints matched to details: **3,756**
+- Missing embedded Japanese detail: **126 prints** (**96.75%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 130 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 126 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -856,3 +856,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 35 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,752 → 3,756 embedded records; 3,748 → 3,752 catalogue prints matched; 134 → 130 missing; coverage 96.55% → 96.65%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-081 through /C1-084; PokemonLore card pages https://pokemonlore.com/tcg-pocket/c1-081 through /c1-084; Pocket-DB and Limitless card references. These are community-maintained references, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 085–088 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-085 メガバンギラスex, C1-086 ハブネーク, C1-087 ゾロア, and C1-088 ゾロアーク.
+- Checked each Japanese card page and its card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, attack name, damage, Energy cost, and printed effect text; cross-checked with Pocket-DB and Limitless card data.
+- Preserved メガバンギラスex’s ランページクラッシュ (180 damage, then discard the top 2 cards of your deck), ハブネーク’s どくのキバ (40 and Poison), and ゾロアーク’s イカサマ which copies one attack of the opponent’s Active Pokémon. Verified the different weaknesses for メガバンギラスex (Grass), ハブネーク (Fighting), and the Zorua line (Grass).
+- Added field-level regressions for all four records, advanced all 36 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,756 → 3,760 embedded records; 3,752 → 3,756 catalogue prints matched; 130 → 126 missing; coverage 96.65% → 96.75%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-085 through /C1-088; Pocket-DB card entries https://pocketdb.net/ja/cards/10/PK_10_022620_00 and https://pocketdb.net/en/cards/10/PK_10_022640_00, /PK_10_022650_00; Limitless C1-088 https://pocket.limitlesstcg.com/cards/C1/88; Game8 and PokéWaypoint Dual Fusion list https://tcgpockettrades.com/ja/previews/dual-fusion-card-list/. These are community-maintained references, not official Pokémon publications.
