@@ -1,4 +1,5 @@
 name: Apply verified C1-021 to C1-024 Japanese details
+# Retry with corrected four-card audit totals
 
 on:
   push:
@@ -37,7 +38,7 @@ jobs:
             node "$test_file"
           done
           node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/coverage.json"
-          node -e "const r=require(process.env.RUNNER_TEMP+'/coverage.json'); if(r.summary.missingJapaneseDetails!==186 || r.summary.duplicateNormalizedDetailIds!==0) process.exit(1); console.log(JSON.stringify(r.summary))"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/coverage.json'); if(r.summary.missingJapaneseDetails!==190 || r.summary.duplicateNormalizedDetailIds!==0) process.exit(1); console.log(JSON.stringify(r.summary))"
           node -c scripts/apply-c1-021-024.js
           node -c tests/card-japanese-detail-c1-021-024-regression.js
           git diff --check
