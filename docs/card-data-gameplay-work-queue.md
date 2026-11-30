@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,692 records**
-- Catalog prints matched to details: **3,688**
-- Missing embedded Japanese detail: **194 prints** (**95.00%** coverage)
+- Embedded Japanese details: **3,696 records**
+- Catalog prints matched to details: **3,692**
+- Missing embedded Japanese detail: **190 prints** (**95.11%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 194 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 190 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -702,3 +702,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regressions for all four cards, advanced every prior A3b/C1 batch test and the global coverage test, and ran the complete regression suite and coverage audit.
 - Updated audit: 3,688 → 3,692 embedded records; 3,684 → 3,688 catalogue prints matched; 198 → 194 missing; coverage 94.90% → 95.00%.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-017 through /C1-020 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — C1 cards 021–024 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-021 エンニュート, C1-022 ヒバニー, C1-023 ラビフット, and C1-024 エースバーン.
+- Cross-checked Japanese names, HP, Fire type, evolution stages, National Pokédex numbers, Water Weakness (+20), Retreat Costs, attack names, printed effects, and Energy symbols against individual Japanese card pages.
+- Preserved the distinct attack costs: エンニュート uses two Fire Energy; ヒバニー and ラビフット each use one Colorless Energy; エースバーン uses two Fire Energy. Kept ラビフット’s ジャンピングコーチ Ability separate from its ずつき attack.
+- Added focused field-level regressions for all four records, advanced every previous A3b/C1 batch test and the global coverage test, and ran the complete regression suite and coverage audit.
+- Updated audit: 3,692 → 3,696 embedded records; 3,688 → 3,692 catalogue prints matched; 194 → 190 missing; coverage 95.00% → 95.11%.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-021 through /C1-024 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. National Pokédex numbers were cross-checked against https://www.serebii.net/pokemon/salazzle/, https://www.serebii.net/pokemon/scorbunny/, https://www.serebii.net/pokemon/raboot/, and https://www.serebii.net/pokedex-swsh/cinderace/. These are community/reference sources, not official Pokémon publications.
