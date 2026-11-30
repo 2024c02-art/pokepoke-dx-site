@@ -52,6 +52,8 @@ assert.equal(report.summary.abilityEntriesMissingFields,1);
 assert.equal(report.summary.trainerPrintRecords,1);
 assert.equal(report.summary.trainerEffectTextCompleteRecords,0);
 assert.equal(report.summary.trainerEffectTextGapRecords,1);
+assert.equal(report.incompletePokemonDetails[0].id,'A1-002',
+  'the catalogue print ID must be retained when a detail object has no internal id field');
 assert.deepEqual(report.incompletePokemonDetails[0].missingFields,[
   'weakness','retreatCost','attackEnergyCost','attackEffectText','abilityDetails'
 ]);
