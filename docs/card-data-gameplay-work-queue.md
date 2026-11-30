@@ -2,6 +2,53 @@
 
 Generated from the GitHub Actions audits on 2026-11-30 (main).
 
+## Latest field-completeness and effect audit — 2026-12-01
+
+This snapshot supersedes older progress counts below where they conflict. It distinguishes card-print registration from the actual presence of complete Japanese card fields.
+
+### Japanese card-detail completeness
+- Catalogue prints: **3,882**
+- Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
+- Pokémon print records in catalogue: **3,558**
+- Pokémon with all required Japanese detail fields present under the strict audit rules: **991**
+- Pokémon with one or more detail-field gaps to review: **2,567**
+- Pokémon records missing attack entries: **230**
+- Attack entries missing Energy-cost data: **2,263**
+- Attack entries missing an explicit effect-text field: **2,253**
+- Attack entries missing damage notation: **69**
+- Pokémon records missing Weakness data: **144**
+- Pokémon records missing Retreat Cost data: **2,441**
+- Ability entries missing one or more required fields: **343**
+- Trainer print records: **324**
+- Trainer print records with non-empty effect text: **99**
+- Trainer print records with effect-text gaps: **225**
+
+These are **field-completeness review candidates**, not proof that every null/empty field is incorrect on the printed card. In particular, a blank field must be checked against the matching Japanese print before filling it; never infer Retreat Cost, Weakness, Energy cost, or effect text. The audit artifact lists the exact print IDs and missing fields. The four embedded records outside the current catalogue are not counted as catalogue coverage.
+
+### Gameplay effect parser audit
+- Gameplay shards loaded: **26 / 26**
+- Cards scanned: **3,377**
+- Remaining unparsed effect candidates: **299**
+  - Attack-text candidates: **222**
+  - Ability-text candidates: **77**
+- The Magcargo A4-031 repeated-random-target effect is no longer in the candidate list after its runtime parser was added.
+- Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
+
+### Completed this batch
+- Added a reusable runtime handler for Magcargo A4-031: select three times at random from all other Pokémon on both boards and apply 50 damage per selection, with repeated damage accumulating on the same target.
+- Excluded the attacking Pokémon and already Knocked Out targets from the random pool.
+- Applied Weakness only when an opposing Active Pokémon is selected; allied targets and either Bench do not receive Weakness.
+- Reused the existing damage-prevention and Knockout-batch path.
+- Added focused parser/runtime tests for repeated hits, Active-only Weakness, Knocked Out target removal, and CPU-side damage display.
+- Updated the generic effect audit to run against the same runtime-patched parser that Cloudflare serves.
+- Expanded the Japanese detail audit to separate missing print IDs from field-level gaps and added tests for partial records.
+- Latest full CI run: [Regression tests, run 46527260494](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46527260494) — success. This includes the full `tests/*.js` suite and both audit jobs.
+
+### Current next priorities
+1. Verify and complete Japanese card-detail fields in print/set batches, beginning with Ability records and attack costs/effect text that have identifiable source references; keep uncertainty explicit.
+2. Triage the 299 effect candidates by shared effect family, then implement a reusable handler and runtime regression for each genuinely unsupported family.
+3. Check deck eligibility only after required Japanese details and attack/Ability execution are verified; do not unlock cards with unsupported behavior.
+
 ## Baseline audit snapshot
 
 ### Japanese card detail data
