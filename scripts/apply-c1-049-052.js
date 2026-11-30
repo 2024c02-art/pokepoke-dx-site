@@ -127,7 +127,8 @@ function bumpBaseline(path) {
   const fields = [
     ['embeddedJapaneseDetailRecords', 3720, 3724],
     ['catalogPrintsWithEmbeddedJapaneseDetails', 3716, 3720],
-    ['missingJapaneseDetails', 166, 162]
+    ['missingJapaneseDetails', 166, 162],
+    ['embeddedDetailCoveragePercent', 95.72, 95.83]
   ];
   for (const [field, oldValue, newValue] of fields) {
     const expression = new RegExp('assert\\.equal\\((?:report\\.)?summary\\.' + field + ',\\s*' + oldValue + '\\);');
