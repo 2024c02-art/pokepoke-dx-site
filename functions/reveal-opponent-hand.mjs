@@ -1,12 +1,12 @@
-const PARSER_ANCHOR = '        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);';
+const PARSER_ANCHOR = "        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);";
 const PARSER_INSERT = "        if(/^Your opponent reveals their hand$/i.test(t))return {revealOpponentHand:true};\n";
 
-const ABILITY_ANCHOR = '\n      resolveOnBenchAbility(side,benchIndex,useEffect=null) {';
-const HANDLER_ANCHOR = '        if(action===\\'revealOpponentHandOnBench\\'){\\n          if(side===\\'player\\'){\\n            const html=opp.hand.length';
+const ABILITY_ANCHOR = "\n      resolveOnBenchAbility(side,benchIndex,useEffect=null) {";
+const HANDLER_ANCHOR = "        if(action==='revealOpponentHandOnBench'){\n          if(side==='player'){\n            const html=opp.hand.length";
 const HANDLER_END = "            this.log('相手の手札を確認した！');\n          }\n        }else if(action==='switchSelfToActiveMoveAllEnergy'){";
 const HANDLER_REPLACEMENT = "        if(action==='revealOpponentHandOnBench'){\n          this.revealOpponentHandForSide(side,opp);\n        }else if(action==='switchSelfToActiveMoveAllEnergy'){";
 
-const ATTACK_KO_ANCHOR = '        this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});';
+const ATTACK_KO_ANCHOR = "        this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});";
 const ATTACK_HANDLER = "        if(ge.revealOpponentHand)this.revealOpponentHandForSide(side,opp);\n";
 
 const REVEAL_HELPER = [
