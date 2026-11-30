@@ -37,7 +37,8 @@ const CARD_MAP = {
   attacker: { name: 'Attacker', category: 'Pokemon', stage: 'Basic', type: 'Fire', pointValue: 1, isEx: false },
   conkeldurr: { name: 'Conkeldurr', category: 'Pokemon', stage: 'Stage2', type: 'Fighting', pointValue: 1, isEx: false, ability: { genericEffect: survivalAbility } },
   cursola: { name: 'Galarian Cursola', category: 'Pokemon', stage: 'Stage1', type: 'Psychic', pointValue: 1, isEx: false, ability: { genericEffect: retaliationAbility } },
-  spiritomb: { name: 'Spiritomb', category: 'Pokemon', stage: 'Basic', type: 'Darkness', pointValue: 1, isEx: false, ability: { genericEffect: spiritombAbility } }
+  spiritomb: { name: 'Spiritomb', category: 'Pokemon', stage: 'Basic', type: 'Darkness', pointValue: 1, isEx: false, ability: { genericEffect: spiritombAbility } },
+  pointGuard: { name: 'Point Guard', category: 'Pokemon', stage: 'Basic', type: 'Colorless', pointValue: 1, isEx: false, ability: { genericEffect: { preventOpponentPointsOnKnockoutIfHeads: true } } }
 };
 const resolveKnockoutBatch = new Function('CARD_MAP', 'getCardDisplayName',
   'return ({' + method('resolveKnockoutBatch') + '}).resolveKnockoutBatch;'
@@ -157,6 +158,41 @@ try {
   assert.equal(battle.p.bench[0].hp, 80, 'the Bench must not take splash damage from a Benched Spiritomb');
   assert.equal(battle.p.points, 1, 'the normal Knock Out point must still be awarded for the Benched Spiritomb');
   assert.equal(battle.o.discard.includes('spiritomb'), true, 'the Benched Spiritomb should still be Knocked Out normally');
+
+  // Spiritomb's attack-KO splash can itself Knock Out several Pokémon.
+  // A newly Knocked Out Pokémon's unconditional point-prevention Ability
+  // must resolve even though it was Knocked Out by Ability damage.
+  Math.random = () => 0.1;
+  const guardedAttacker = pokemon('pointGuard', 10, 100);
+  const splashKnockout = pokemon('attacker', 10, 100);
+  const playerBackup = pokemon('attacker', 50, 100);
+  const cpuBackup = pokemon('attacker', 50, 100);
+  defender = pokemon('spiritomb', 0, 100);
+  battle = context(
+    board(guardedAttacker, [splashKnockout, playerBackup], '自分'),
+    board(defender, [cpuBackup], '相手')
+  );
+  resolveKnockoutBatch.call(battle, {
+    attackingSide: 'player',
+    attackingInst: guardedAttacker,
+    defendingInst: defender,
+    afterAttack: true
+  });
+  assert.equal(battle.p.active, null,
+    'Spiritomb splash damage must Knock Out the opposing Active when its HP reaches zero');
+  assert.equal(battle.p.bench.length, 1,
+    'all splash-KO Benched Pokémon must be removed while the surviving Bench remains');
+  assert.equal(battle.p.bench[0], playerBackup);
+  assert.equal(battle.p.discard.includes('pointGuard'), true);
+  assert.equal(battle.p.discard.includes('attacker'), true);
+  assert.equal(battle.p.points, 1,
+    'Spiritomb Knock Out awards the attacker one point');
+  assert.equal(battle.o.points, 1,
+    'the ordinary splash-KO awards one point but Point Guard prevents the other');
+  assert.equal(battle.o.active.cardId, 'attacker',
+    'the Spiritomb player must promote its surviving Bench after the Active is Knocked Out');
+  assert.equal(battle.pendingSelfKO, true,
+    'the splash-KO side must enter its normal promotion flow');
 
   // KO-prevention is not triggered by non-attack Knockouts.
   defender = pokemon('conkeldurr', 0, 140);
