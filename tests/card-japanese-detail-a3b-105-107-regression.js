@@ -59,9 +59,9 @@ for (const [id, baseId, name] of variants) {
 }
 
 const report = audit(html);
-assert.equal(report.summary.embeddedJapaneseDetailRecords, 3672);
-assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3668);
-assert.equal(report.summary.missingJapaneseDetails, 214);
+assert.equal(report.summary.embeddedJapaneseDetailRecords, 3676);
+assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3672);
+assert.equal(report.summary.missingJapaneseDetails, 210);
 assert.equal(report.summary.duplicateNormalizedDetailIds, 0);
 for (const [id] of variants) {
   assert.ok(!report.missingJapaneseDetails.some(record => record.id === id), id + ' is no longer missing');

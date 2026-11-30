@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,672 records**
-- Catalog prints matched to details: **3,668**
-- Missing embedded Japanese detail: **214 prints** (**94.49%** coverage)
+- Embedded Japanese details: **3,676 records**
+- Catalog prints matched to details: **3,672**
+- Missing embedded Japanese detail: **210 prints** (**94.59%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 214 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 210 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -657,3 +657,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Updated audit: 3,669 → 3,672 embedded records; 3,665 → 3,668 catalogue prints matched; 217 → 214 missing; coverage 94.41% → 94.49%.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A3b-105 through /A3b-107; individual illustration-variant lists confirm the base mappings; A3b set index https://www.pokemontcgpocket.app/ja/set/eevee-grove. These are community/reference sources, not official Pokémon publications.
 - A3b contains 107 catalogue prints in total; there is no A3b-108. The next missing print in the audit queue is C1-001.
+
+## Japanese detail batch completed — C1 cards 001–004 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-001 フシギダネ, C1-002 フシギソウ, C1-003 フシギバナ, and C1-004 タマタマ.
+- Checked Japanese names, HP, types, evolution stages, National Pokédex numbers, Fire Weakness (+20), Retreat Costs, attack names, Energy symbols, damage, and healing text against the individual Japanese card pages and their Energy-icon assets.
+- Preserved the individual healing amounts: フシギダネ heals itself by 10, フシギソウ heals itself by 20, and タマタマ heals itself by 20. Registered フシギバナ’s サニーヒール as an Ability that heals the Active Pokémon by 30 once per turn, separately from ソーラービーム.
+- Added focused field-level regressions for all four cards, advanced the prior A3b batch tests and global coverage regression to the new audit baseline, and ran the complete regression suite.
+- Updated audit: 3,672 → 3,676 embedded records; 3,668 → 3,672 catalogue prints matched; 214 → 210 missing; coverage 94.49% → 94.59%.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-001 through /C1-004 and the Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. These are community/reference sources, not official Pokémon publications.
