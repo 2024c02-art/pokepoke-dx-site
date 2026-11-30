@@ -10,9 +10,9 @@ const { summary, missingJapaneseDetails, duplicateNormalizedDetailIds } = report
 
 assert.equal(summary.packCatalogDefinitions, 30);
 assert.equal(summary.catalogPrints, 3882);
-assert.equal(summary.embeddedJapaneseDetailRecords, 3179);
-assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3175);
-assert.equal(summary.missingJapaneseDetails, 707);
+assert.equal(summary.embeddedJapaneseDetailRecords, 3185);
+assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3181);
+assert.equal(summary.missingJapaneseDetails, 701);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
 assert.equal(summary.duplicateNormalizedDetailIds, 0);
@@ -27,7 +27,7 @@ assert.ok(missingJapaneseDetails.every(record =>
   record.packCatalogKeys.length > 0 &&
   record.japaneseReferenceUrl === 'https://www.pokemontcgpocket.app/ja/card/' + encodeURIComponent(record.id)
 ), 'every missing print must include its ID, set, collector number, catalogue name, and pack source');
-assert.ok(summary.embeddedDetailCoveragePercent >= 81.7,
+assert.ok(summary.embeddedDetailCoveragePercent >= 81.9,
   'embedded Japanese card detail coverage must not regress below the audited baseline');
 
 
