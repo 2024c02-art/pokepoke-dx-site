@@ -86,7 +86,7 @@ const assert=require('node:assert/strict');
       assert.equal(opponentActive.hp,300,'unselected opposing Active must remain unchanged');
       assert.equal(attacker.hp,100,'the attacking Pokémon must not be an eligible target');
       assert.equal(ctx.events.damage.length,0,'allied Bench damage must not be displayed as Active damage');
-    }finally{Math.random=original;}
+    }finally{Math.random=originalRandom;}
   }
 
   // An opposing Active target receives the normal Active-only +20 Weakness bonus.
