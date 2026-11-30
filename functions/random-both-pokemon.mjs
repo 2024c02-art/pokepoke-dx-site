@@ -1,5 +1,5 @@
 const PARSER_ANCHOR = '        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);';
-const PARSER_INSERT = "        if((m=t.match(/^1 other (?:Pokémon|Pokemon) \\\\(either yours or your opponent['’]s\\\\) is chosen at random (\\\\d+) times?\\\\. For each time a (?:Pokémon|Pokemon) was chosen, do (\\\\d+) damage to it$/i)))return {randomBothPokemonDamage:Number(m[2]),randomBothPokemonDamageCount:Number(m[1])};\n";
+const PARSER_INSERT = "        if((m=t.match(/^1 other (?:Pokémon|Pokemon) \\(either yours or your opponent['’]s\\) is chosen at random (\\d+) times?\\. For each time a (?:Pokémon|Pokemon) was chosen, do (\\d+) damage to it$/i)))return {randomBothPokemonDamage:Number(m[2]),randomBothPokemonDamageCount:Number(m[1])};\n";
 
 const ATTACK_ANCHOR = '\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {';
 const ATTACK_HELPER = [
