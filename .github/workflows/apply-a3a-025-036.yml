@@ -1,0 +1,66 @@
+name: Apply A3a Japanese card details 025-036
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/apply-a3a-025-036.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-a3a-025-036
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add verified Japanese card records
+        run: node scripts/apply-a3a-025-036.js
+      - name: Update work queue
+        run: |
+          cat >> docs/card-data-gameplay-work-queue.md <<'EOF'
+
+          ## Japanese detail batch completed — A3a cards 025–036 (2026-11-30)
+
+          - Added verified Japanese records for オーロット, ネマシュ, マシェード, アサナン, チャーレム, ヤジロン, ネンドール, イワンコ, ルガルガンex, ナゲツケサル, スナバァ, and シロデスナ.
+          - Cross-checked print IDs, Japanese names, HP, types/evolution stages, weaknesses, Retreat Costs, attack names/costs/damage/effects and Ability text against the Japanese 異次元クライシス card table and individual Japanese pages.
+          - Preserved マシェード's once-per-turn random Pokémon search Ability, ネンドール's mutual healing prevention, ルガルガンex's Fighting Energy discard, ナゲツケサル's Bench-count condition, and シロデスナ's next-turn retreat lock.
+          - Added field-level regression assertions for all 12 records, including the two Abilities and ルガルガンex's ex flag.
+          - Updated audit: 3,486 → 3,498 embedded records; 3,482 → 3,494 catalogue prints matched; 400 → 388 missing; coverage 90.00%.
+          - Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and https://www.pokemontcgpocket.app/ja/card/A3a-025 through /A3a-036. These are community/reference sources, not official Pokémon publications.
+          EOF
+      - name: Run focused and complete regression checks
+        run: |
+          set -euo pipefail
+          node tests/card-japanese-detail-a3a-025-036-regression.js
+          for test_file in tests/*.js; do
+            echo "Running ${test_file}"
+            node "${test_file}"
+          done
+          node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/coverage.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/coverage.json'); if(r.summary.missingJapaneseDetails!==388 || r.summary.duplicateNormalizedDetailIds!==0) process.exit(1); console.log(JSON.stringify(r.summary))"
+          node -c scripts/apply-a3a-025-036.js
+          node -c tests/card-japanese-detail-a3a-025-036-regression.js
+          git diff --check
+      - name: Remove temporary helper and workflow
+        run: git rm scripts/apply-a3a-025-036.js .github/workflows/apply-a3a-025-036.yml
+      - name: Commit and push verified changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add verified A3a-025 to A3a-036 Japanese card details"
+          git push origin main
