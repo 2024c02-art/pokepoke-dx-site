@@ -98,6 +98,7 @@ details[buttonId] = {
   attacks: [],
   detailAvailable: true,
   identityVerified: true,
+  isEx: false,
   sourceUrl: 'https://www.pokemontcgpocket.app/ja/card/A3b-069',
   source: sourceLabel,
   secondarySourceUrl: wikiUrl
