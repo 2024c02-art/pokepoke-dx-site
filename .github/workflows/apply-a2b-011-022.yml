@@ -31,7 +31,17 @@ jobs:
         run: node scripts/apply-a2b-011-022.js
       - name: Update work queue
         run: |
-          node -e "require('node:fs').appendFileSync('docs/card-data-gameplay-work-queue.md', "\n## Japanese detail batch completed — A2b cards 011–022 (2026-11-30)\n\n- Added 12 verified Japanese card records: ブーバー, ブーバーン, パルデアケンタロス, メノクラゲ, ドククラゲ, ブイゼル, フローゼル, ウミディグダ, ウミトリオex, ヘイラッシャ, シャリタツ, and ピカチュウex.\n- Cross-checked print IDs, Japanese names, HP, type/stage, weakness, retreat cost, attack names/costs/damage/effect and Ability text against Japanese Pocket card pages and the Japanese Shining High set table.\n- Preserved special effects including random multi-target damage, Bench spread, シャリタツ's ヘイラッシャ retreat Ability, and ex Pokémon Energy discard.\n- Added a dedicated field-level regression test for all 12 cards.\n- Updated audit: 3,361 → 3,373 embedded records; 3,357 → 3,369 catalogue prints matched; 525 → 513 missing; coverage 86.78%.\n- Sources: https://www.pokemontcgpocket.app/ja/card/A2b-011 through /A2b-022 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.\n")"
+          cat >> docs/card-data-gameplay-work-queue.md <<'EOF'
+
+          ## Japanese detail batch completed — A2b cards 011–022 (2026-11-30)
+
+          - Added 12 verified Japanese card records: ブーバー, ブーバーン, パルデアケンタロス, メノクラゲ, ドククラゲ, ブイゼル, フローゼル, ウミディグダ, ウミトリオex, ヘイラッシャ, シャリタツ, and ピカチュウex.
+          - Cross-checked print IDs, Japanese names, HP, type/stage, weakness, retreat cost, attack names/costs/damage/effect and Ability text against the Japanese Pocket card pages and the Japanese Shining High set table.
+          - Preserved special effects including random multi-target damage, Bench spread, シャリタツ's ヘイラッシャ retreat Ability, and ex Pokémon Energy discard.
+          - Added a dedicated field-level regression test for all 12 cards.
+          - Updated audit: 3,361 → 3,373 embedded records; 3,357 → 3,369 catalogue prints matched; 525 → 513 missing; coverage 86.78%.
+          - Sources: https://www.pokemontcgpocket.app/ja/card/A2b-011 through /A2b-022 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
+          EOF
       - name: Run focused and complete regression checks
         run: |
           set -euo pipefail
