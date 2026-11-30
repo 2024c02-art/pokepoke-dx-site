@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,784 records**
-- Catalog prints matched to details: **3,780**
-- Missing embedded Japanese detail: **102 prints** (**97.37%** coverage)
+- Embedded Japanese details: **3,796 records**
+- Catalog prints matched to details: **3,792**
+- Missing embedded Japanese detail: **90 prints** (**97.68%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 102 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 90 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -926,3 +926,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 42 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,780 → 3,784 embedded records; 3,776 → 3,780 catalogue prints matched; 106 → 102 missing; coverage 97.27% → 97.37%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-109 through /C1-112; PokemonLore https://pokemonlore.com/ja/tcg-pocket/c1-109 through /c1-112; Poké DB, Game8, and other independent card references. Sources are community-maintained references, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 113–124 (2026-11-30)
+
+- Completed the remaining twelve records of the sixteen-card batch, after C1-109 through C1-112 were independently completed in a concurrent successful run: C1-113 ビッパ, C1-114 ビーダル, C1-115 ミミロル, C1-116 ミミロップ, C1-117 ヌイコグマ, C1-118 キテルグマex, C1-119 あまいミツ, C1-120 いいきずぐすり, C1-121 ゴールドスプレー, C1-122 なんでもなおし, C1-123 しんかのきせき, and C1-124 でんきだま.
+- Verified the six Pokémon cards’ Japanese names, HP, type, stage, Pokédex number, Weakness, Retreat Cost, attack names, Energy costs, and effects against their individual Japanese card pages and card faces. This includes the double-coin Rabbit Jump attacks on ミミロル/ミミロップ and キテルグマex’s conditional +100 damage.
+- Added the six Trainer entries with exact Japanese classifications and their printed effect text: あまいミツ, いいきずぐすり, ゴールドスプレー, なんでもなおし, しんかのきせき, and でんきだま.
+- Added full-field regression coverage for all twelve remaining records, updated every previous A3b/C1 batch audit assertion and the global coverage regression, and ran focused tests, all tests/*.js, coverage audit, duplicate normalized-ID checks, Node syntax checks, and git diff --check.
+- Updated audit: 3,784 → 3,796 embedded records; 3,780 → 3,792 catalogue prints matched; 102 → 90 missing; coverage 97.37% → 97.68%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-113 through /C1-124; the Dual Fusion index https://www.pokemontcgpocket.app/ja/set/dual-fusion; PokéWaypoint’s Japanese card-list and effect reference. These are community-maintained references, not official Pokémon publications.
