@@ -6,15 +6,18 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const report = audit(html);
-const { summary, missingJapaneseDetails } = report;
+const { summary, missingJapaneseDetails, duplicateNormalizedDetailIds } = report;
 
 assert.equal(summary.packCatalogDefinitions, 30);
 assert.equal(summary.catalogPrints, 3882);
 assert.equal(summary.embeddedJapaneseDetailRecords, 3153);
-assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3148);
-assert.equal(summary.missingJapaneseDetails, 734);
+assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3154);
+assert.equal(summary.missingJapaneseDetails, 728);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
+assert.equal(summary.duplicateNormalizedDetailIds, 0);
+assert.deepEqual(duplicateNormalizedDetailIds, []);
+assert.equal(summary.detailRecordsOutsideCurrentPackCatalogue, 4);
 assert.equal(new Set(missingJapaneseDetails.map(record => record.id)).size, missingJapaneseDetails.length);
 assert.ok(missingJapaneseDetails.every(record =>
   /^[A-Z0-9]+-\d{3}$/.test(record.id) &&
@@ -24,7 +27,7 @@ assert.ok(missingJapaneseDetails.every(record =>
   record.packCatalogKeys.length > 0 &&
   record.japaneseReferenceUrl === 'https://www.pokemontcgpocket.app/ja/card/' + encodeURIComponent(record.id)
 ), 'every missing print must include its ID, set, collector number, catalogue name, and pack source');
-assert.ok(summary.embeddedDetailCoveragePercent >= 77.8,
+assert.ok(summary.embeddedDetailCoveragePercent >= 81.2,
   'embedded Japanese card detail coverage must not regress below the audited baseline');
 
 
