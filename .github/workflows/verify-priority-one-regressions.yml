@@ -36,7 +36,7 @@ jobs:
           {
             echo "# Priority 1 battle regression run"
             echo
-            echo "- Tested commit: `$(git rev-parse HEAD)`"
+            echo "- Tested commit: $(git rev-parse HEAD)"
             echo "- Runtime: Node.js $(node --version)"
             echo "- Scope: Knockout, Ability Knockout, retaliation, simultaneous promotion, Active/Bench Weakness"
             echo
