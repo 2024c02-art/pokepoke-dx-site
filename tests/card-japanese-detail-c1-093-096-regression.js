@@ -78,10 +78,10 @@ for (const item of expected) {
 assert.deepEqual(details['C1-094'].abilities, [], 'C1-094 has no Ability; do not import effects from other Ferrothorn prints');
 
 const report = audit(html);
-assert.equal(report.summary.embeddedJapaneseDetailRecords, 3876);
-assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3872);
-assert.equal(report.summary.missingJapaneseDetails, 10);
-assert.equal(report.summary.embeddedDetailCoveragePercent, 99.74);
+assert.equal(report.summary.embeddedJapaneseDetailRecords, 3886);
+assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3882);
+assert.equal(report.summary.missingJapaneseDetails, 0);
+assert.equal(report.summary.embeddedDetailCoveragePercent, 100);
 assert.equal(report.summary.duplicateNormalizedDetailIds, 0);
 assert.deepEqual(report.duplicateNormalizedDetailIds, []);
 for (const item of expected) {
