@@ -8,16 +8,31 @@ function show(label, startNeedle, endNeedle, limit=9000){
  if(start>=0) console.log(html.slice(start,end>start?Math.min(end,start+limit):start+limit));
 }
 const ds=html.indexOf('const JAPANESE_CARD_DETAILS = ');
-const de=html.indexOf(';\\n    const japaneseCardDetail',ds);
-console.log('HTML length',html.length,'detail range',ds,de);
-if(ds>=0&&de>ds){
- const details=JSON.parse(html.slice(html.indexOf('{',ds),de));
+const os=html.indexOf('{',ds);
+let depth=0,quote='',escaped=false,oe=-1;
+for(let i=os;i<html.length;i++){
+ const ch=html[i];
+ if(quote){
+  if(escaped) escaped=false;
+  else if(ch==='\\\\') escaped=true;
+  else if(ch===quote) quote='';
+  continue;
+ }
+ if(ch==='\\"'||ch==="'"){quote=ch;continue;}
+ if(ch==='{')depth++;
+ else if(ch==='}'){depth--;if(depth===0){oe=i;break;}}
+}
+console.log('HTML length',html.length,'detail range',ds,os,oe);
+if(ds>=0&&os>=0&&oe>os){
+ const details=JSON.parse(html.slice(os,oe+1));
  console.log('TOTAL JP DETAIL KEYS',Object.keys(details).length);
  for(const id of ['A1-218','A1A-063','A1A-064','A1A-065','A1A-066','A1A-067','A1A-068']){
   console.log('DETAIL SAMPLE',id,JSON.stringify(details[id]||null));
  }
- const relevant=Object.entries(details).filter(([id,v])=>v && (v.trainerTypeJa||v.trainerKindJa||v.effectJa||v.trainerEffect||v.kindJa));
- console.log('TRAINER-SHAPE SAMPLES',JSON.stringify(relevant.slice(0,20)));
+ const trainers=Object.entries(details).filter(([id,v])=>v && (v.trainerTypeJa||v.cardEffectText));
+ console.log('TRAINER DETAIL COUNT',trainers.length);
+ console.log('TRAINER SHAPE SAMPLES',JSON.stringify(trainers.slice(0,20)));
+ console.log('OBJECT AFTER',JSON.stringify(html.slice(oe+1,oe+140)));
 }
 show('applySupplementalCardData','function applySupplementalCardData(','// Supplemental card data:',15000);
 show('openCardModal','ui.openCardModal=function(card','ui.closeCardModal=function',7000);
