@@ -123,6 +123,32 @@ try {
   assert.equal(battle.ends[0]?.winner, 'draw',
     'both active Pokémon being Knocked Out simultaneously must resolve as a draw when neither side has a Bench');
 
+  // If Cursola's retaliation Knocks Out the attacker, that attacker's own
+  // Knockout point-prevention Ability must resolve before the match winner is
+  // decided. With both players at two points, only the original attack KO counts.
+  Math.random = () => 0.1;
+  attacker = pokemon('pointGuard', 20, 100);
+  defender = pokemon('cursola', 0, 100);
+  battle = context(board(attacker, [], '自分'), board(defender, [], '相手'));
+  battle.p.points = 2;
+  battle.o.points = 2;
+  resolveKnockoutBatch.call(battle, {
+    attackingSide: 'player',
+    attackingInst: attacker,
+    defendingInst: defender,
+    afterAttack: true
+  });
+  assert.equal(battle.p.active, null,
+    'Cursola retaliation must Knock Out the original attacking Pokémon');
+  assert.equal(battle.p.points, 3,
+    'the original Cursola Knockout must award the attacker's third point');
+  assert.equal(battle.o.points, 2,
+    'the retaliated attacker point must be prevented before the opponent reaches three');
+  assert.equal(battle.ends[0]?.winner, 'player',
+    'the point-prevention Ability must resolve before deciding the match winner');
+  assert.equal(battle.p.discard.includes('pointGuard'), true);
+  assert.equal(battle.o.discard.includes('cursola'), true);
+
   // Spiritomb's KO Ability damages every opposing Pokémon before points are resolved.
   Math.random = () => 0.9;
   attacker = pokemon('attacker', 100, 100);
