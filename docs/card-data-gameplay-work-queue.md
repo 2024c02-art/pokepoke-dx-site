@@ -317,3 +317,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards, including Palkia ex's two attacks and Manaphy's energy acceleration.
 - Updated coverage assertions: 3,099 → 3,105 records; 3,094 → 3,100 matched prints; 788 → 782 missing; 79.86% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-047, https://www.pokemontcgpocket.app/ja/card/A2-048, https://www.pokemontcgpocket.app/ja/card/A2-049, https://www.pokemontcgpocket.app/ja/card/A2-050, https://www.pokemontcgpocket.app/ja/card/A2-051, https://www.pokemontcgpocket.app/ja/card/A2-052, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2 cards 053–058 (2026-11-30)
+
+- Added verified Japanese records for ジバコイル, ビリリダマ, マルマイン, エレブー, エレキブル, and コリンク.
+- HP, type/stage, weakness, retreat, attacks/costs/effects, self-damage, energy discard/attachment, and Shinx's Ability were cross-checked against Japanese card references.
+- Added field-level regressions for all six cards.
+- Updated coverage assertions: 3,105 → 3,111 records; 3,100 → 3,106 matched prints; 782 → 776 missing; 80.01% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-053, https://www.pokemontcgpocket.app/ja/card/A2-054, https://www.pokemontcgpocket.app/ja/card/A2-055, https://www.pokemontcgpocket.app/ja/card/A2-056, https://www.pokemontcgpocket.app/ja/card/A2-057, https://www.pokemontcgpocket.app/ja/card/A2-058, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
