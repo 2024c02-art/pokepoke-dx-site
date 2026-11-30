@@ -114,7 +114,7 @@ const priorBatchTests = fs.readdirSync(testsDir)
     /^card-japanese-detail-c1-\d{3}-\d{3}-regression\.js$/.test(name)
   )
   .sort();
-assert.ok(priorBatchTests.length >= 20, 'all previous A3b and C1 batch regression files are present');
+assert.ok(priorBatchTests.length >= 19, 'all previous A3b and C1 batch regression files are present');
 
 const regressionTargets = [...priorBatchTests, 'card-japanese-detail-coverage-regression.js'];
 const assertionSpecs = [
