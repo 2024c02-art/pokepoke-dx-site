@@ -119326,6 +119326,11 @@ const PACK_CATALOG_DATA = {
         if(/^Discard a random Energy from your opponent's Active (?:Pokémon|Pokemon)$/i.test(t)) return {discardOpponentRandomEnergy:1};
         if((m=t.match(/^Discard all \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i))) return {discardAllEnergyType:this.energyEffectType(m[1])};
         if(/^Discard all Energy from this (?:Pokémon|Pokemon)$/i.test(t)) return {discardAllEnergy:true};
+        const typedEnergyDiscardMatch=t.match(/^Discard a \[([A-Za-z]+)\], \[([A-Za-z]+)\], and \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i);
+        if(typedEnergyDiscardMatch){
+          const discardEnergyTypes=typedEnergyDiscardMatch.slice(1).map(type=>this.energyEffectType(type));
+          if(discardEnergyTypes.every(Boolean))return {discardEnergyTypes};
+        }
         if((m=t.match(/^Discard (?:a|1|(\d+)) random Energy from this (?:Pokémon|Pokemon)$/i))) return {discardRandomEnergyCount:Number(m[1]||1)};
         if((m=t.match(/^Discard (?:a|an) \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i))) return {discardEnergy:1,energyType:this.energyEffectType(m[1])};
         if((m=t.match(/^Discard (\d+) \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i))) return {discardEnergy:Number(m[1]),energyType:this.energyEffectType(m[2])};
@@ -122918,6 +122923,21 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         this.attack(side, atkIdx, copiedAttackIdx, pending.choice || null);
       },
 
+      discardSpecificEnergyTypes(inst, energyTypes, sourceName) {
+        if(!inst||!Array.isArray(inst.energies)||!Array.isArray(energyTypes)||!energyTypes.length)return [];
+        const removed=[];
+        for(const energyType of energyTypes){
+          const index=inst.energies.indexOf(energyType);
+          if(index<0)continue;
+          removed.push(inst.energies.splice(index,1)[0]);
+        }
+        if(removed.length){
+          const labels={Grass:'草',Fire:'炎',Water:'水',Lightning:'雷',Psychic:'超',Fighting:'闘',Darkness:'悪',Metal:'鋼',Colorless:'無色',Dragon:'ドラゴン'};
+          this.log(String(sourceName)+'のワザ効果：'+removed.map(type=>labels[type]||type).join('・')+'エネルギーをトラッシュ。');
+        }
+        return removed;
+      },
+
       attack(side, atkIdx, copiedAttackIdx = null, choice = null) {
         if (this.over || this.actionLocked || this.phase !== 'play' || this.pendingSelfKO) return;
         if (side === 'player' && this.currentSide !== 'player') return;
@@ -123232,6 +123252,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if(ge.healEachOwnPokemon){const amount=Math.max(0,Number(ge.healEachOwnPokemon)||0);[s.active,...s.bench].filter(Boolean).forEach(inst=>{inst.hp=Math.min(inst.maxHp,inst.hp+amount);});this.log(`自分のポケモン全員のHPを${amount}回復！`);}
         if(ge.selfClearSpecialConditions){this.clearSpecialConditions(s.active);this.log(`${getCardDisplayName(attC)}は特殊状態をすべて回復した！`);}
         if(ge.selfCannotUseAttackNextTurn){s.active.blockedAttackNames=[String(ge.selfCannotUseAttackNextTurn)];s.active.attackNameBlockUntilTurn=this.turn+1;this.log(`次の自分の番、${String(ge.selfCannotUseAttackNextTurn)}は使えない！`);}
+        if(Array.isArray(ge.discardEnergyTypes)&&ge.discardEnergyTypes.length)this.discardSpecificEnergyTypes(s.active,ge.discardEnergyTypes,getCardDisplayName(attC));
         if(ge.discardEnergy){
           const energyType=ge.energyType||null;
           for(let n=0;n<Number(ge.discardEnergy);n++){const idx=energyType?s.active.energies.indexOf(energyType):s.active.energies.length-1;if(idx<0)break;s.active.energies.splice(idx,1);}

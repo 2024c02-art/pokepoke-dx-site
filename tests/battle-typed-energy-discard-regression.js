@@ -1,0 +1,23 @@
+'use strict';
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const nl=String.fromCharCode(10);
+function method(name,signature){const start=html.indexOf(signature||(nl+'      '+name+'('));assert.ok(start>=0,'missing '+name);const end=html.indexOf(nl+'      },',start);assert.ok(end>start,'missing end '+name);return html.slice(start,end+8);}
+const energyMap={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'};
+const context={energyMap,energyEffectType(code){return energyMap[String(code||'').trim().toUpperCase()]||null;}};
+const parse=new Function('return ({'+method('parseGenericEffect')+'}).parseGenericEffect;')();
+const parsed=parse.call(context,'Discard a [R], [W], and [L] Energy from this Pokémon.');
+assert.deepEqual(parsed,{discardEnergyTypes:['Fire','Water','Lightning']},'Lugia ex typed Energy parser');
+const discard=new Function('return ({'+method('discardSpecificEnergyTypes')+'}).discardSpecificEnergyTypes;')();
+const logs=[];const inst={energies:['Fire','Water','Lightning','Psychic','Fire']};
+const removed=discard.call({log(message){logs.push(message);}},inst,parsed.discardEnergyTypes,'ルギアex');
+assert.deepEqual(removed,['Fire','Water','Lightning']);
+assert.deepEqual(inst.energies,['Psychic','Fire'],'preserve unrelated and duplicate Energy');
+assert.deepEqual(logs,['ルギアexのワザ効果：炎・水・雷エネルギーをトラッシュ。']);
+const partial={energies:['Fire','Psychic']};
+assert.deepEqual(discard.call({log(){}},partial,parsed.discardEnergyTypes,'ルギアex'),['Fire']);
+assert.deepEqual(partial.energies,['Psychic']);
+const attack=method('attack',nl+'      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
+assert.ok(attack.includes('this.discardSpecificEnergyTypes(s.active,ge.discardEnergyTypes,getCardDisplayName(attC))'),'attack resolver executes typed discard');
+console.log('Lugia ex typed Energy discard regression passed for A4-149 and A4b-289.');
