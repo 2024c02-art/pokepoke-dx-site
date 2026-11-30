@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,700 records**
-- Catalog prints matched to details: **3,696**
-- Missing embedded Japanese detail: **186 prints** (**95.21%** coverage)
+- Embedded Japanese details: **3,704 records**
+- Catalog prints matched to details: **3,700**
+- Missing embedded Japanese detail: **182 prints** (**95.31%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 186 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 182 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -720,3 +720,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regressions for all four cards, updated all prior A3b/C1 batch tests plus the global coverage regression, and ran the full regression suite and coverage audit.
 - Updated audit: 3,696 → 3,700 embedded records; 3,692 → 3,696 catalogue prints matched; 190 → 186 missing; coverage 95.11% → 95.21%.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-025 through /C1-028 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. National Pokédex numbers were cross-checked against https://www.serebii.net/pokemon/fuecoco/, https://www.serebii.net/pokemon/charcadet/, https://www.serebii.net/pokemon/armarouge/, and https://www.serebii.net/pokemon/ceruledge/. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — C1 cards 029–032 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-029 ゼニガメ, C1-030 カメール, C1-031 カメックス, and C1-032 パウワウ.
+- Checked Japanese names, HP, Water type, evolution stages, National Pokédex numbers, Lightning Weakness (+20), Retreat Costs, attack names, damage, Energy costs, and card text against individual Japanese card pages and their Energy icon links.
+- Preserved ゼニガメ’s coin-flip Paralysis effect; recorded カメール’s Water + Colorless attack cost and two-Colorless retreat cost; registered カメックス’s once-per-turn アクアチャージ Ability separately from its 100-damage なみのり; and kept パウワウ’s two-Water-Energy attack cost.
+- Added focused field-level regressions for all four records, advanced all prior A3b/C1 batch tests and the global coverage regression, and ran the complete regression suite and coverage audit.
+- Updated audit: 3,700 → 3,704 embedded records; 3,696 → 3,700 catalogue prints matched; 186 → 182 missing; coverage 95.21% → 95.31%.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-029 through /C1-032 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion; National Pokédex references https://www.serebii.net/pokemon/nationalpokedex.shtml. These are community/reference sources, not official Pokémon publications.
