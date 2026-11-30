@@ -1,4 +1,5 @@
 name: Apply verified C1-025 to C1-028 Japanese details
+# Retry with corrected Japanese detail audit counts
 
 on:
   push:
