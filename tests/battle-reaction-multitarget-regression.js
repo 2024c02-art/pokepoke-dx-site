@@ -83,6 +83,8 @@ const multiKOContext={
   resolvingAttackSide:null,resolvingKnockoutBatch:true,
   pendingSelfKO:false,pendingPromotionNext:null,pendingCpuPromotionAfterPlayer:false,
   promotionModalOpen:false,actionLocked:false,pendingRemotePassTurn:false,
+  attackDamageAfterDefenses(_inst,amount){return amount;},
+  preventFirstAttackDamage(_inst,amount){return amount;},
   p:{active:attacker,bench:[],discard:[],points:0,name:'Player'},
   o:{active:cpuActive,bench:[
     {cardId:'pointGuard',hp:20,maxHp:50,under:[],energies:[]},
