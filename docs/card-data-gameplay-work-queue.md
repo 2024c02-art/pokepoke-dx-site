@@ -453,3 +453,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added detailed regression assertions for all 12 records, including カプ・コケコex's ex flag, レントラー's damage reduction, and ゼラオラ's turn-start Ability.
 - Updated audit: 3,474 → 3,486 embedded records; 3,470 → 3,482 catalogue prints matched; 412 → 400 missing; coverage 89.70%.
 - Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and https://www.pokemontcgpocket.app/ja/card/A3a-013 through /A3a-024. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3a cards 025–036 (2026-11-30)
+
+- Added verified Japanese records for オーロット, ネマシュ, マシェード, アサナン, チャーレム, ヤジロン, ネンドール, イワンコ, ルガルガンex, ナゲツケサル, スナバァ, and シロデスナ.
+- Cross-checked print IDs, Japanese names, HP, types/evolution stages, weaknesses, Retreat Costs, attack names/costs/damage/effects and Ability text against the Japanese 異次元クライシス card table and individual Japanese pages.
+- Preserved マシェード's once-per-turn random Pokémon search Ability, ネンドール's mutual healing prevention, ルガルガンex's Fighting Energy discard, ナゲツケサル's Bench-count condition, and シロデスナ's next-turn retreat lock.
+- Added field-level regression assertions for all 12 records, including the two Abilities and ルガルガンex's ex flag.
+- Updated audit: 3,486 → 3,498 embedded records; 3,482 → 3,494 catalogue prints matched; 400 → 388 missing; coverage 90.00%.
+- Sources: https://wikiwiki.jp/poke-poke/%E7%95%B0%E6%AC%A1%E5%85%83%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B7%E3%82%B9 and https://www.pokemontcgpocket.app/ja/card/A3a-025 through /A3a-036. These are community/reference sources, not official Pokémon publications.
