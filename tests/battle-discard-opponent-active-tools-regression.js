@@ -33,9 +33,9 @@ const assert=require('node:assert/strict');
   const end=attack.indexOf('        const prev = this.calcDamagePreview',start);
   assert.ok(start>=0&&end>start,'attack must execute tool discard before damage preview');
   const code=attack.slice(start,end);
-  const execute=new Function('opp','CARD_MAP','getCardDisplayName','ge',
-    'return function(){'+code+'};')(
-      null,{tool_one:{name:'Lucky Mittens'}},card=>card?.name||'カード',
+  const execute=new Function('CARD_MAP','getCardDisplayName','ge',
+    'return function(opp){'+code+'};')(
+      {tool_one:{name:'Lucky Mittens'}},card=>card?.name||'カード',
       {discardOpponentActiveToolsBeforeDamage:true}
     );
   const logs=[];
