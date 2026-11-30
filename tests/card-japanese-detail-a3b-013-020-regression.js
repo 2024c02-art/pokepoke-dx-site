@@ -70,7 +70,7 @@ const cases = [
     retreatEnergyIcons: ['無', '無'], isEx: false,
     abilities: [],
     attacks: [{
-      name: 'こおりのやいば', damage: '0',
+      name: 'こおりのやいば', damage: null,
       effect: '相手のポケモン1匹に50ダメージ。',
       cost: { '水': 2 }
     }]

@@ -542,3 +542,9 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused assertions for all eight records and advanced the previous A3b batch tests and global coverage assertions to the new audit baseline.
 - Updated audit: 3,577 → 3,585 embedded records; 3,573 → 3,581 catalogue prints matched; 309 → 301 missing; coverage 92.04% → 92.25%.
 - Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-013 through /A3b-020; card scans and expansion index https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
+
+## A3b-017 selected-target attack data normalization (2026-11-30)
+
+- Normalized グレイシア (A3b-017) 「こおりのやいば」 base-damage field to null; its full 50-damage selected-Pokémon instruction remains in the effect text.
+- Matched the nullable base-damage representation to the existing selected-target-only attack record A1A-021 and added a focused regression assertion.
+- Re-ran the complete regression suite and the Japanese detail coverage audit without changing card counts.
