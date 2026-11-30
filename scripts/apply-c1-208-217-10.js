@@ -116,7 +116,8 @@ for (const file of fs.readdirSync(testsDir).filter(file => file.endsWith('.js'))
   const after = before
     .replace(/(embeddedJapaneseDetailRecords,\s*)3876\b/g, '$13886')
     .replace(/(catalogPrintsWithEmbeddedJapaneseDetails,\s*)3872\b/g, '$13882')
-    .replace(/(missingJapaneseDetails,\s*)10\b/g, '$10');
+    .replace(/(missingJapaneseDetails,\s*)10\b/g, '$10')
+    .replace(/99\.74/g, '100');
   if (after !== before) fs.writeFileSync(testPath, after, 'utf8');
 }
 const regression = [
