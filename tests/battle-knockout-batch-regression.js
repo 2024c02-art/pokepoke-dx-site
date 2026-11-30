@@ -52,7 +52,9 @@ function context(pActive,pBench,oActive,oBench){
 // Both Active Pokémon are removed together and both players receive their point.
 let attacker=inst('attacker',20);
 let reactor=inst('reactor',0);
-let ctx=context(attacker,[inst('playerBackup')],reactor,[inst('cpuBackup')]);
+const playerBackupAfterCounter=inst('playerBackup');
+const cpuBackupAfterCounter=inst('cpuBackup');
+let ctx=context(attacker,[playerBackupAfterCounter],reactor,[cpuBackupAfterCounter]);
 batch.call(ctx,{attackingSide:'player',attackingInst:attacker,defendingInst:reactor,afterAttack:true});
 assert.equal(attacker.hp,-10,'counterDamageOnKnockout must damage the original attacker');
 assert.equal(ctx.p.active,null,'the counter should KO the original player Active');
@@ -65,6 +67,23 @@ assert.deepEqual(ctx.o.lastKOByOpponentAttack,{turn:4,types:['Water']},
   'attack KO type must remain available to next-turn attack conditions');
 assert.equal(ctx.pendingSelfKO,true);
 assert.equal(ctx.promotionOpened,true);
+assert.equal(ctx.over,false,
+  'a side with a surviving Bench must not lose just because its Active was Knocked Out by retaliation');
+
+// Finish the mandatory promotion after the counter-KO batch has completed.
+// The CPU has already promoted; selecting the player's Bench must restore two
+// valid Active Pokémon without scoring an elimination loss or dropping either card.
+promote.call(ctx,'player',0);
+assert.equal(ctx.p.active,playerBackupAfterCounter,
+  'the player must be able to promote the surviving Bench after retaliation');
+assert.equal(ctx.o.active,cpuBackupAfterCounter,
+  'the opponent promotion must remain intact while the player chooses');
+assert.equal(ctx.p.bench.length,0);
+assert.equal(ctx.o.bench.length,0);
+assert.equal(ctx.pendingSelfKO,false,
+  'the player promotion must clear the mandatory-KO promotion pause');
+assert.equal(ctx.over,false,
+  'promotion with a surviving Pokémon on each side must leave the match running');
 
 // When the next side is the human player, the CPU promotion waits until after
 // the player makes their mandatory Active choice.
