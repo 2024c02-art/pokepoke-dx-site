@@ -1,0 +1,55 @@
+name: Apply verified C1-208 to C1-217 Japanese details (10 prints)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/apply-c1-208-217-10.yml
+      - scripts/apply-c1-208-217-10.js
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pokepoke-dx-card-detail-main
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ github.token }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add ten verified Japanese print records
+        run: node scripts/apply-c1-208-217-10.js
+      - name: Run focused regression
+        run: node tests/card-japanese-detail-c1-208-217-10-regression.js
+      - name: Run all regression tests
+        run: |
+          set -euo pipefail
+          for test_file in tests/*.js; do
+            echo "Running ${test_file}"
+            node "${test_file}"
+          done
+      - name: Audit Japanese detail coverage
+        run: |
+          node scripts/audit-japanese-card-detail-coverage.js --json "${RUNNER_TEMP}/japanese-card-detail-coverage.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/japanese-card-detail-coverage.json'); if(r.summary.catalogPrints!==3882||r.summary.embeddedJapaneseDetailRecords!==3886||r.summary.catalogPrintsWithEmbeddedJapaneseDetails!==3882||r.summary.missingJapaneseDetails!==0||r.summary.embeddedDetailCoveragePercent!==100||r.summary.duplicateNormalizedDetailIds!==0||r.summary.detailRecordsOutsideCurrentPackCatalogue!==4) process.exit(1); console.log('Audit exact totals and duplicate-ID check passed.');"
+      - name: Remove one-time runner
+        run: |
+          rm -f .github/workflows/apply-c1-208-217-10.yml scripts/apply-c1-208-217-10.js
+      - name: Commit validated batch to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --check
+          git commit -m "Add final 10 verified C1 Japanese card details"
+          git push origin main
