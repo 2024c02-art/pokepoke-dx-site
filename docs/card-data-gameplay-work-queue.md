@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,712 records**
-- Catalog prints matched to details: **3,708**
-- Missing embedded Japanese detail: **174 prints** (**95.52%** coverage)
+- Embedded Japanese details: **3,716 records**
+- Catalog prints matched to details: **3,712**
+- Missing embedded Japanese detail: **170 prints** (**95.62%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 174 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 170 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -747,3 +747,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regressions for all four records, advanced all prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and coverage audit.
 - Updated audit: 3,708 → 3,712 embedded records; 3,704 → 3,708 catalogue prints matched; 178 → 174 missing; coverage 95.41% → 95.52%.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-037 through /C1-040 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion; National Pokédex references https://www.serebii.net/pokemon/nationalpokedex.shtml. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — C1 cards 041–044 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-041 ゲコガシラ, C1-042 メガゲッコウガex, C1-043 ピカチュウex, and C1-044 ビリリダマ.
+- Checked individual Japanese card pages and card-image/energy symbols for names, HP, types (including メガゲッコウガex’s 水・悪 dual type), evolution stage, National Pokédex number, Weakness, Retreat Cost, attacks, printed damage/effects, and Energy costs.
+- Registered ゲコガシラ’s でたとこぶんしん as an Ability, separate from スプラッシュ. Preserved メガゲッコウガex’s no-Retreat rule for the next opponent turn; ピカチュウex’s いなずまテール discards two Lightning Energy; and ビリリダマ’s Colorless-cost ころがる.
+- Added field-level regressions for all four records, advanced the 25 prior A3b/C1 batch tests plus the global coverage regression, and ran the full regression suite and coverage audit.
+- Updated audit: 3,712 → 3,716 embedded records; 3,708 → 3,712 catalogue prints matched; 174 → 170 missing; coverage 95.52% → 95.62%.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-041 through /C1-044 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion; card images on the same individual card pages; National Pokédex cross-check https://www.serebii.net/pokemon/nationalpokedex.shtml. These are community/reference sources, not official Pokémon publications.
