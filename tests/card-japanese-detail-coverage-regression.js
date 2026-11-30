@@ -317,7 +317,7 @@ const twelfthA1aBatch = [
   ['A1A-053', 'フシデ', 60, '悪', 'たね', 'ぶつかる'],
   ['A1A-054', 'ホイーガ', 90, '悪', '1進化', 'どくばり'],
   ['A1A-055', 'ペンドラー', 140, '悪', '2進化', 'ベノムショック'],
-  ['A1A-056', 'クリムガン', 100, 'ドラゴン', 'たね', 'ドラゴンクロー'],
+  ['A1a-056', 'クリムガン', 100, 'ドラゴン', 'たね', 'ドラゴンクロー'],
   ['A1A-057', 'ポッポ', 50, '無色', 'たね', 'はばたく'],
   ['A1A-058', 'ピジョン', 90, '無色', '1進化', 'つばさでうつ'],
   ['A1A-059', 'ピジョットex', 170, '無色', '2進化', 'けちらしサイクロン'],
@@ -339,8 +339,8 @@ for (const [id, name, hp, type, stage, attackName] of twelfthA1aBatch) {
 }
 assert.equal(japaneseDetails['A1A-054'].attacks[0].effect, '相手のバトルポケモンをどくにする。');
 assert.equal(japaneseDetails['A1A-055'].attacks[0].effect, '相手のバトルポケモンがどくなら、50ダメージ追加。');
-assert.equal(japaneseDetails['A1A-056'].abilities[0].name, 'さめはだ');
-assert.equal(japaneseDetails['A1A-056'].abilities[0].effect, 'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、ワザを使ったポケモンに20ダメージ。');
+assert.equal(japaneseDetails['A1a-056'].abilities[0].name, 'さめはだ');
+assert.equal(japaneseDetails['A1a-056'].abilities[0].effect, 'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、ワザを使ったポケモンに20ダメージ。');
 assert.equal(japaneseDetails['A1A-059'].attacks[0].effect, '相手のベンチポケモンの数×20ダメージ追加。');
 assert.equal(japaneseDetails['A1A-060'].attacks[0].effect, '相手のバトルポケモンが「ポケモンex」なら、80ダメージ追加。');
 
