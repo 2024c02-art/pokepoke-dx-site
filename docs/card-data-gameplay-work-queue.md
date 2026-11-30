@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,724 records**
-- Catalog prints matched to details: **3,720**
-- Missing embedded Japanese detail: **162 prints** (**95.83%** coverage)
+- Embedded Japanese details: **3,728 records**
+- Catalog prints matched to details: **3,724**
+- Missing embedded Japanese detail: **158 prints** (**95.93%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 162 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 158 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -776,3 +776,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 27 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,720 → 3,724 embedded records; 3,716 → 3,720 catalogue prints matched; 166 → 162 missing; coverage 95.72% → 95.83%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-049 through /C1-052 and the Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. The site is a community-maintained reference, not an official Pokémon publication.
+
+
+## Japanese detail batch completed — C1 cards 053–056 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-053 ケーシィ, C1-054 ユンゲラー, C1-055 フーディン, and C1-056 メガミュウツーXex.
+- Checked each Japanese card page and its card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, attack name, damage, Energy cost, and printed effect text.
+- Preserved フーディン’s Mind Jack scaling (opponent Bench count ×30 additional damage), and メガミュウツーXex’s dual Psychic/Fighting type plus 40 additional damage when a Stadium is in play. Retained Darkness Weakness (+20) and exact Retreat/Energy costs.
+- Added field-level regressions for all four records, advanced all 28 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,724 → 3,728 embedded records; 3,720 → 3,724 catalogue prints matched; 162 → 158 missing; coverage 95.83% → 95.93%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-053 through /C1-056 and the Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. The site is a community-maintained reference, not an official Pokémon publication.
