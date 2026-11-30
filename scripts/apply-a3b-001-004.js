@@ -153,8 +153,8 @@ queue = replaceOnce(
 );
 queue = replaceOnce(
   queue,
-  'The exact 860 missing print IDs are produced by the CI artifact japanese-card-detail-coverage.',
-  'The exact 317 missing print IDs are produced by the CI artifact japanese-card-detail-coverage.',
+  'The exact 860 missing print IDs are produced by the CI artifact ',
+  'The exact 317 missing print IDs are produced by the CI artifact ',
   'work queue missing-print explanation'
 );
 queue += [
