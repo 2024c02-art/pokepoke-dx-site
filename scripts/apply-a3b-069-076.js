@@ -120,14 +120,19 @@ const assertionSpecs = [
   ['missingJapaneseDetails', 253, 245]
 ];
 
-for (const filename of priorBatchTests) {
+const regressionTargets = [
+  ...priorBatchTests,
+  'card-japanese-detail-coverage-regression.js'
+];
+for (const filename of regressionTargets) {
   const fullPath = path.join(testsDir, filename);
   let content = fs.readFileSync(fullPath, 'utf8');
   for (const [field, before, after] of assertionSpecs) {
-    const pattern = new RegExp('(assert\\\\.equal\\\\((?:summary|report\\\\.summary)\\\\.' + field + ', )' + before + '(\\\\);)');
-    const matches = content.match(pattern);
-    assert.ok(matches, filename + ' ' + field + ' baseline assertion exists');
-    content = content.replace(pattern, '$1' + after + '$2');
+    const summaryAssertion = `assert.equal(summary.${field}, ${before});`;
+    const reportAssertion = `assert.equal(report.summary.${field}, ${before});`;
+    const oldAssertion = content.includes(summaryAssertion) ? summaryAssertion : reportAssertion;
+    assert.ok(content.includes(oldAssertion), filename + ' ' + field + ' baseline assertion exists');
+    content = replaceOnce(content, oldAssertion, oldAssertion.replace(`, ${before});`, `, ${after});`), filename + ' ' + field);
   }
   fs.writeFileSync(fullPath, content);
 }
