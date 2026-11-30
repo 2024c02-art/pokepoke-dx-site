@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,680 records**
-- Catalog prints matched to details: **3,676**
-- Missing embedded Japanese detail: **206 prints** (**94.69%** coverage)
+- Embedded Japanese details: **3,684 records**
+- Catalog prints matched to details: **3,680**
+- Missing embedded Japanese detail: **202 prints** (**94.80%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 206 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 202 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -675,3 +675,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regressions for all four records, advanced previous A3b/C1 batch tests and the global coverage test to the new audit baseline, and ran the complete regression suite.
 - Updated audit: 3,676 → 3,680 embedded records; 3,672 → 3,676 catalogue prints matched; 210 → 206 missing; coverage 94.59% → 94.69%.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-005 through /C1-008 and the Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — C1 cards 009–012 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-009 シキジカ, C1-010 メブキジカ, C1-011 タマゲタケ, and C1-012 モロバレル.
+- Checked names, HP, Grass type, evolution stages, National Pokédex numbers, Fire Weakness (+20), Retreat Costs, attack names, printed damage/effects, and Energy icons against each Japanese card page.
+- Preserved メブキジカ’s discard of one Grass Energy after らくようタックル, and モロバレル’s reveal-and-return of a random card from the opponent’s hand. Recorded the distinct Grass/Colorless attack costs and 1/2 Energy Retreat Costs.
+- Added focused field-level regressions for all four records, advanced all previous A3b/C1 batch tests and the global coverage regression, and ran the full regression suite and coverage audit.
+- Updated audit: 3,680 → 3,684 embedded records; 3,676 → 3,680 catalogue prints matched; 206 → 202 missing; coverage 94.69% → 94.80%.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-009 through /C1-012 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. These are community/reference sources, not official Pokémon publications.
