@@ -1,0 +1,57 @@
+name: Inspect remaining A3a Japanese detail candidates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/inspect-a3a-remaining.yml
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Print remaining IDs and candidate base records
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { audit } = require('./scripts/audit-japanese-card-detail-coverage');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const start = html.indexOf('const JAPANESE_CARD_DETAILS = ');
+          const objectStart = html.indexOf('{', start);
+          let depth = 0, quote = '', escaped = false, end = -1;
+          for (let i = objectStart; i < html.length; i++) {
+            const ch = html[i];
+            if (quote) {
+              if (escaped) escaped = false;
+              else if (ch === String.fromCharCode(92)) escaped = true;
+              else if (ch === quote) quote = '';
+              continue;
+            }
+            if (ch === '"' || ch === "'") { quote = ch; continue; }
+            if (ch === '{') depth++;
+            else if (ch === '}' && --depth === 0) { end = i; break; }
+          }
+          const details = JSON.parse(html.slice(objectStart, end + 1));
+          const report = audit(html);
+          console.log('CURRENT_AUDIT ' + JSON.stringify(report.summary));
+          console.log('NEXT_MISSING ' + JSON.stringify(report.missingJapaneseDetails.slice(0, 30).map(x => ({id:x.id,names:x.catalogNames}))));
+          const ids = ['A1-188','A1-245','A1-210','A1-041','A1A-003','A1A-046','A1A-059','A3A-033','A3A-042'];
+          for (const id of ids) console.log('BASE_RECORD ' + id + ' ' + JSON.stringify(details[id] || null));
+          NODE
+      - name: Remove temporary inspection workflow
+        run: |
+          git rm .github/workflows/inspect-a3a-remaining.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove temporary A3a inspection workflow"
+          git push origin main
