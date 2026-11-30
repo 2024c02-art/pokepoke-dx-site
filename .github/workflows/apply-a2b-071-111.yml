@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/apply-a2b-071-111.yml
+      - scripts/apply-a2b-071-111.js
   workflow_dispatch:
 
 permissions:
