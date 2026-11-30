@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,609 records**
-- Catalog prints matched to details: **3,605**
-- Missing embedded Japanese detail: **277 prints** (**92.86%** coverage)
+- Embedded Japanese details: **3,617 records**
+- Catalog prints matched to details: **3,613**
+- Missing embedded Japanese detail: **269 prints** (**93.07%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 277 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 269 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -575,3 +575,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-by-field regressions for all eight cards and advanced all earlier A3b batch tests plus the overall coverage assertions.
 - Updated audit: 3,601 → 3,609 embedded records; 3,597 → 3,605 catalogue prints matched; 285 → 277 missing; coverage 92.66% → 92.86%.
 - Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-037 through /A3b-044; the A3b card table https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D; card scans https://www.deckgym.com/ja/cards/sets/a3b. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — A3b cards 045–052 (2026-11-30)
+
+- Added eight individually verified Japanese print-level records: A3b-045 チョロネコ, 046 レパルダス, 047 クチート, 048 トゲデマル, 049 メルタン, 050 メルメタル, 051 ミニリュウ, and 052 ハクリュー.
+- Cross-checked HP, type, evolution stage, National Pokédex numbers, weaknesses, Retreat Costs, attack names, Energy costs and effects against individual Japanese card pages, card images and the expansion table.
+- Preserved チョロネコ’s Pokémon Tool discard attack with no printed base damage; クチート’s coin-gated Paralysis; トゲデマル’s next-turn damage retaliation; メルメタル’s four-Energy Retreat Cost; and the Dragon-type cards’ unprinted Weakness fields plus Water/Lightning costs on ハクリュー.
+- Added focused field-level assertions and updated every earlier A3b batch regression to the new coverage baseline.
+- Updated audit: 3,609 → 3,617 embedded records; 3,605 → 3,613 catalogue prints matched; 277 → 269 missing; coverage 92.86% → 93.07%.
+- Sources: Japanese A3b card pages https://www.pokemontcgpocket.app/ja/card/A3b-045 through /A3b-052; A3b card table https://wikiwiki.jp/poke-poke/%E3%83%8F%E3%82%A4%E3%82%AF%E3%83%A9%E3%82%B9%E3%83%91%E3%83%83%E3%82%AFex and https://wikiwiki.jp/poke-poke/%E6%9C%AA%E7%9F%A5%E3%81%AA%E3%82%8B%E6%B0%B4%E5%9F%9F. These are community/reference sources, not official Pokémon publications.
