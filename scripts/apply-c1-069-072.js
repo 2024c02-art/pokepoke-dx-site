@@ -145,7 +145,6 @@ for (const path of [
   'tests/card-japanese-detail-c1-061-064-regression.js',
   'tests/card-japanese-detail-c1-065-068-regression.js'
 ]) {
-  if (path === 'tests/card-japanese-detail-c1-065-068-regression.js') continue;
   let content = fs.readFileSync(path, 'utf8');
   const oldAssertion = 'assert.equal(report.summary.embeddedDetailCoveragePercent, 96.24);';
   assert.equal(content.split(oldAssertion).length - 1, 1, path + ' previous coverage baseline occurs once');
