@@ -277,3 +277,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards, including a no-damage attack and the Ability schema.
 - Updated coverage assertions: 3,069 → 3,075 records; 3,064 → 3,070 matched prints; 818 → 812 missing; 79.08% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-017, https://www.pokemontcgpocket.app/ja/card/A2-018, https://www.pokemontcgpocket.app/ja/card/A2-019, https://www.pokemontcgpocket.app/ja/card/A2-020, https://www.pokemontcgpocket.app/ja/card/A2-021, https://www.pokemontcgpocket.app/ja/card/A2-022, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2 cards 023–028 (2026-11-30)
+
+- Added verified Japanese records for ブーバー, ブーバーン, マグマッグ, マグカルゴ, ヒコザル, and モウカザル.
+- HP, type/stage, weakness, retreat, attack names/damage/cost/effects cross-checked against Japanese card pages/reference tables.
+- Added field-level regressions for all six cards, including ブーバー's no-damage energy-attachment attack.
+- Updated coverage assertions: 3,075 → 3,081 records; 3,070 → 3,076 matched prints; 812 → 806 missing; 79.24% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-023, https://www.pokemontcgpocket.app/ja/card/A2-024, https://www.pokemontcgpocket.app/ja/card/A2-025, https://www.pokemontcgpocket.app/ja/card/A2-026, https://www.pokemontcgpocket.app/ja/card/A2-027, https://www.pokemontcgpocket.app/ja/card/A2-028, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
