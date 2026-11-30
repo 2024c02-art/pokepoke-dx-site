@@ -201,3 +201,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Cross-checked the print numbers, stats, Energy costs, and Japanese attack text against GameVika and Japanese Pocket card listings, with a second independent card database for the Eevee attack notation. These are reference databases, not official Pokémon publications.
 - Added focused regression coverage for both print identities, stats, weaknesses, retreat costs, attack names, damage, Energy costs, and complete effect text.
 - Updated embedded Japanese details from 3,027 to 3,029 records; matched unique catalogue print IDs from 3,022 to 3,024; missing Japanese details from 860 to **858 prints** (**77.90%** print-level coverage).
+
+## Japanese detail batch completed — A1a cards 063–065 (2026-11-30)
+
+- Added three print-level Trainer detail records: A1A-063 (ひみつのコハク), A1A-064 (ポケモンの笛), and A1A-065 (幻の石板).
+- ひみつのコハク is retained as a Trainer Item with its fossil-style text and HP 40, rather than incorrectly converting it into a regular Pokémon record. Its text records the ability to enter play as a Colorless Basic Pokémon and to be discarded during your turn; it cannot retreat.
+- ポケモンの笛 records the effect to choose a Basic Pokémon from the opponent's discard pile and put it on the opponent's Bench.
+- 幻の石板 records the top-deck check: add the revealed card to hand if it is a Psychic Pokémon; otherwise put it on the bottom of the deck.
+- Japanese text and print identities were checked against the Japanese TCG Pocket card pages and independently cross-checked against Game8. These are community/reference databases, not official Pokémon publications.
+- Added dedicated assertions for each Trainer subtype, effect text, identity, and source reference; the full regression suite is run before committing.
+- Updated embedded Japanese details from 3,029 to 3,032 records; matched unique catalogue print IDs from 3,024 to 3,027; missing Japanese details from 858 to **855 prints** (**78.00%** print-level coverage).
