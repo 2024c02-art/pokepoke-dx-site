@@ -90,7 +90,7 @@ function bumpBaseline(path) {
   }
   fs.writeFileSync(path, content);
 }
-const batchTests = fs.readdirSync('tests').filter(file => /^card-japanese-detail-(?:a3b-\d{3}-\d{3}|c1-\d{3}-\d{3})-regression\.js$/.test(file));
+const batchTests = fs.readdirSync('tests').filter(file => /^card-japanese-detail-(?:a3b-\d{3}-\d{3}|c1-\d{3}-\d{3})-regression\.js$/.test(file) && file !== 'card-japanese-detail-c1-045-048-regression.js');
 assert.equal(batchTests.length, 26);
 for (const file of batchTests) bumpBaseline('tests/' + file);
 bumpBaseline('tests/card-japanese-detail-coverage-regression.js');
