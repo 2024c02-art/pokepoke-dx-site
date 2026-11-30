@@ -373,3 +373,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all six cards.
 - Updated coverage assertions: 3,141 → 3,147 records; 3,136 → 3,142 matched prints; 746 → 740 missing; 80.94% coverage.
 - Sources: https://www.pokemontcgpocket.app/ja/card/A2-089, https://www.pokemontcgpocket.app/ja/card/A2-090, https://www.pokemontcgpocket.app/ja/card/A2-091, https://www.pokemontcgpocket.app/ja/card/A2-092, https://www.pokemontcgpocket.app/ja/card/A2-093, https://www.pokemontcgpocket.app/ja/card/A2-094, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
+
+## Japanese detail batch completed — A2 cards 095–100 (2026-11-30)
+
+- Added verified Japanese records for エルレイドex, ヤミカラス, ドンカラス, ニューラ, マニューラex, and ポチエナ.
+- HP, type/stage, weakness, retreat, attacks/costs/effects, coin flips and energy-based damage were cross-checked against Japanese card references.
+- Added field-level regressions for all six cards, including Honchkrow's no-damage targeted attack.
+- Updated coverage assertions: 3,147 → 3,153 records; 3,142 → 3,148 matched prints; 740 → 734 missing; 81.09% coverage.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-095, https://www.pokemontcgpocket.app/ja/card/A2-096, https://www.pokemontcgpocket.app/ja/card/A2-097, https://www.pokemontcgpocket.app/ja/card/A2-098, https://www.pokemontcgpocket.app/ja/card/A2-099, https://www.pokemontcgpocket.app/ja/card/A2-100, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
