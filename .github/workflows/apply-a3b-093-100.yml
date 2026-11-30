@@ -1,4 +1,5 @@
 name: Apply verified A3b-093 to A3b-100 Japanese details
+# Retry after the simultaneous main-branch update was resolved
 
 on:
   push:
