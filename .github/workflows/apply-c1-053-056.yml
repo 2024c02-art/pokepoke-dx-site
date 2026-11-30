@@ -85,7 +85,7 @@ jobs:
             node "${test_file}"
           done
           node scripts/audit-japanese-card-detail-coverage.js --json "${RUNNER_TEMP}/japanese-card-detail-coverage-final.json"
-          node -e "const r=require(process.env.RUNNER_TEMP+'/japanese-card-detail-coverage-final.json'); if(r.summary.embeddedJapaneseDetailRecords!==3728||r.summary.catalogPrintsWithEmbeddedJapaneseDetails!==3724||r.summary.missingJapaneseDetails!==158||r.duplicateNormalizedDetailIds!==0||r.duplicateNormalizedDetailIds.length!==0) process.exit(1); console.log(r.summary);"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/japanese-card-detail-coverage-final.json'); if(r.summary.embeddedJapaneseDetailRecords!==3728||r.summary.catalogPrintsWithEmbeddedJapaneseDetails!==3724||r.summary.missingJapaneseDetails!==158||r.summary.duplicateNormalizedDetailIds!==0||r.duplicateNormalizedDetailIds.length!==0) process.exit(1); console.log(r.summary);"
           for file in scripts/*.js tests/*.js; do node --check "${file}"; done
           git diff --check
       - name: Commit and push to main
