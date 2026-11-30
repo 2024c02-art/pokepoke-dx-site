@@ -245,3 +245,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-by-field regression comparisons for HP, type, stage, weakness, retreat, Abilities, attacks, Trainer type/effect, print identity, and references.
 - Updated audit assertions: embedded records 3,041 → **3,053**; matched unique catalogue prints 3,036 → **3,048**; missing prints 846 → **834**; print-level coverage **78.52%**.
 - References: https://www.pokemontcgpocket.app/ja/card/A1a-075 through /A1a-086; set reference https://wikiwiki.jp/poke-poke/%E5%B9%BB%E3%81%AE%E3%81%84%E3%82%8B%E5%B3%B6.
+
+## Japanese detail batch completed — A2 cards 001–006 (2026-11-30)
+
+- Added verified Japanese records for ナゾノクサ, クサイハナ, キレイハナ, モンジャラ, モジャンボ, and ヤンヤンマ.
+- Card numbers, HP, type/stage, weakness, retreat, attack name/damage/cost/effect were cross-checked against Japanese Pocket card pages and Japanese card reference tables. No details were guessed.
+- Added field-level regressions for all six cards.
+- Updated coverage assertions: 3,053 → 3,059 records; 3,048 → 3,054 catalogue prints matched; 834 → 828 missing; coverage 78.67%.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2-001, https://www.pokemontcgpocket.app/ja/card/A2-002, https://www.pokemontcgpocket.app/ja/card/A2-003, https://www.pokemontcgpocket.app/ja/card/A2-004, https://www.pokemontcgpocket.app/ja/card/A2-005, https://www.pokemontcgpocket.app/ja/card/A2-006, https://wikiwiki.jp/poke-poke/%E6%99%82%E7%A9%BA%E3%81%AE%E6%BF%80%E9%97%98.
