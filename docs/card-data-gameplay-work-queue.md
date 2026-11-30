@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,732 records**
-- Catalog prints matched to details: **3,728**
-- Missing embedded Japanese detail: **154 prints** (**96.03%** coverage)
+- Embedded Japanese details: **3,736 records**
+- Catalog prints matched to details: **3,732**
+- Missing embedded Japanese detail: **150 prints** (**96.14%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 154 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 150 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -796,3 +796,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 29 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,728 → 3,732 embedded records; 3,724 → 3,728 catalogue prints matched; 158 → 154 missing; coverage 95.93% → 96.03%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-057 through /C1-060 and the Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. The site is a community-maintained reference, not an official Pokémon publication.
+
+
+## Japanese detail batch completed — C1 cards 061–064 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-061 ソーナンス, C1-062 デオキシス, C1-063 ミミッキュ, and C1-064 コスモッグ.
+- Checked each Japanese card page and its card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, attack name, damage, Energy cost, and printed effect text; cross-checked Deoxys and Mimikyu energy costs and weakness against a second card database.
+- Preserved デオキシス’s three-Energy サイコブースト (100 damage, with its next-turn damage reduction), ミミッキュ’s Pokémon Tool bonus, and コスモッグ’s draw-one-card attack. Recorded ソーナンス’s two-Colorless retreat cost.
+- Added field-level regressions for all four records, advanced all 30 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,732 → 3,736 embedded records; 3,728 → 3,732 catalogue prints matched; 154 → 150 missing; coverage 96.03% → 96.14%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-061 through /C1-064; PokéWaypoint’s Dual Fusion checklist https://tcgpockettrades.com/ja/previews/dual-fusion-card-list/; and independent card references for Deoxys and Mimikyu. The individual card site is a community-maintained reference, not an official Pokémon publication.
