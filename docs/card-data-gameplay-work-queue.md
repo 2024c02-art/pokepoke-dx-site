@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,676 records**
-- Catalog prints matched to details: **3,672**
-- Missing embedded Japanese detail: **210 prints** (**94.59%** coverage)
+- Embedded Japanese details: **3,680 records**
+- Catalog prints matched to details: **3,676**
+- Missing embedded Japanese detail: **206 prints** (**94.69%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 210 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 206 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -666,3 +666,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regressions for all four cards, advanced the prior A3b batch tests and global coverage regression to the new audit baseline, and ran the complete regression suite.
 - Updated audit: 3,672 → 3,676 embedded records; 3,668 → 3,672 catalogue prints matched; 214 → 210 missing; coverage 94.49% → 94.59%.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-001 through /C1-004 and the Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — C1 cards 005–008 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-005 アローラナッシーex, C1-006 カイロス, C1-007 ミツハニー, and C1-008 ビークイン.
+- Cross-checked Japanese names, HP, types, evolution stages, National Pokédex numbers, Weaknesses, Retreat Costs, attack text, Grass-Energy costs, and printed effects against each individual Japanese card page and its Energy-icon assets.
+- Preserved アローラナッシーex’s random opposing-Bench selection for its additional 50 damage and ビークイン’s hand-revealed あまいミツ count ×50 damage. Also recorded that ミツハニー and ビークイン have Lightning Weakness rather than Fire Weakness.
+- Added focused field-level regressions for all four records, advanced previous A3b/C1 batch tests and the global coverage test to the new audit baseline, and ran the complete regression suite.
+- Updated audit: 3,676 → 3,680 embedded records; 3,672 → 3,676 catalogue prints matched; 210 → 206 missing; coverage 94.59% → 94.69%.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-005 through /C1-008 and the Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. These are community/reference sources, not official Pokémon publications.
