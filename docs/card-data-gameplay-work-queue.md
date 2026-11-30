@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,696 records**
-- Catalog prints matched to details: **3,692**
-- Missing embedded Japanese detail: **190 prints** (**95.11%** coverage)
+- Embedded Japanese details: **3,700 records**
+- Catalog prints matched to details: **3,696**
+- Missing embedded Japanese detail: **186 prints** (**95.21%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 190 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 186 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -711,3 +711,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regressions for all four records, advanced every previous A3b/C1 batch test and the global coverage test, and ran the complete regression suite and coverage audit.
 - Updated audit: 3,692 → 3,696 embedded records; 3,688 → 3,692 catalogue prints matched; 194 → 190 missing; coverage 95.00% → 95.11%.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-021 through /C1-024 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. National Pokédex numbers were cross-checked against https://www.serebii.net/pokemon/salazzle/, https://www.serebii.net/pokemon/scorbunny/, https://www.serebii.net/pokemon/raboot/, and https://www.serebii.net/pokedex-swsh/cinderace/. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — C1 cards 025–028 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-025 ホゲータex, C1-026 カルボウ, C1-027 グレンアルマ, and C1-028 ソウブレイズ.
+- Checked Japanese names, HP, Fire type, evolution stages, National Pokédex numbers, Water Weakness (+20), Retreat Costs, attack names, Energy symbols, and effect wording against the individual Japanese card pages and Energy-icon assets.
+- Registered ホゲータex’s two attacks separately: かみつく (30) and げきおこファイヤー (50+, +70 if damaged). Preserved the next-turn attack lock on グレンアルマ’s そこぢから and the previous-turn Knock Out condition on ソウブレイズ’s まきかえす.
+- Added focused field-level regressions for all four cards, updated all prior A3b/C1 batch tests plus the global coverage regression, and ran the full regression suite and coverage audit.
+- Updated audit: 3,696 → 3,700 embedded records; 3,692 → 3,696 catalogue prints matched; 190 → 186 missing; coverage 95.11% → 95.21%.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-025 through /C1-028 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. National Pokédex numbers were cross-checked against https://www.serebii.net/pokemon/fuecoco/, https://www.serebii.net/pokemon/charcadet/, https://www.serebii.net/pokemon/armarouge/, and https://www.serebii.net/pokemon/ceruledge/. These are community/reference sources, not official Pokémon publications.

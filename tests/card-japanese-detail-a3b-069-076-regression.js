@@ -84,9 +84,9 @@ assert.equal(button.source, 'pokemontcgpocket.app (community database; not offic
 assert.equal(button.secondarySourceUrl, 'https://wikiwiki.jp/poke-poke/%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D');
 
 const report = audit(html);
-assert.equal(report.summary.embeddedJapaneseDetailRecords, 3696);
-assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3692);
-assert.equal(report.summary.missingJapaneseDetails, 190);
+assert.equal(report.summary.embeddedJapaneseDetailRecords, 3700);
+assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3696);
+assert.equal(report.summary.missingJapaneseDetails, 186);
 assert.equal(report.summary.duplicateNormalizedDetailIds, 0);
 for (const id of ['A3B-069', ...reprints.map(item => item[0])]) {
   assert.ok(!report.missingJapaneseDetails.some(record => record.id === id), id + ' is no longer missing');
