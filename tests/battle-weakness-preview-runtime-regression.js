@@ -31,6 +31,10 @@ function method(source, signature) {
   assert.match(middleware, /html = patchWeaknessPreview\(originalHtml\)/,
     'the Pages middleware must apply the tested patch to the served game page');
 
+  const routes = JSON.parse(fs.readFileSync('_routes.json', 'utf8'));
+  assert.deepEqual(routes, { version: 1, include: ['/', '/index.html'], exclude: [] },
+    'only HTML entry routes should invoke Pages Functions; card images and static assets stay static');
+
   const cardMap = {
     fireAttacker: { name: 'Fire Attacker', type: 'Fire', isEx: false },
     weakTarget: { name: 'Weak Target', type: 'Water', weakness: 'Fire', retreat: 1, stage: 'Basic' }
