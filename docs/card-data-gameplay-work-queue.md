@@ -191,3 +191,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Cross-checked the Japanese card fields and attack costs against GameVika and Game8 card references. Both are unofficial reference sites, not official Pokémon publications.
 - Added focused regression assertions for the print identity, stats, both attack names, costs, and effect text.
 - Updated embedded detail coverage from 3,026 to 3,027 records; matched unique catalogue print IDs from 3,021 to 3,022; missing Japanese detail count from 861 to **860 prints** (**77.85%** print-level coverage). The audit now counts unique matched print IDs so alternate key casing cannot inflate coverage.
+
+
+## Japanese detail batch completed — A1a cards 061–062 (2026-11-30)
+
+- Added two verified print-level Japanese records: A1A-061 (イーブイ) and A1A-062 (ペラップ).
+- イーブイ: HP 60, 無色タイプ, たね, 闘弱点, にげるコスト1, 「れんぞくステップ」20×. The printed text is 「ウラが出るまでコインを投げ、オモテの数×20ダメージ。」.
+- ペラップ: HP 60, 無色タイプ, たね, 雷弱点, にげるコスト1, 「ものまね」. The printed text is 「自分の手札をすべて山札にもどす。相手の手札の枚数ぶん、自分の山札を引く。」.
+- Cross-checked the print numbers, stats, Energy costs, and Japanese attack text against GameVika and Japanese Pocket card listings, with a second independent card database for the Eevee attack notation. These are reference databases, not official Pokémon publications.
+- Added focused regression coverage for both print identities, stats, weaknesses, retreat costs, attack names, damage, Energy costs, and complete effect text.
+- Updated embedded Japanese details from 3,027 to 3,029 records; matched unique catalogue print IDs from 3,022 to 3,024; missing Japanese details from 860 to **858 prints** (**77.90%** print-level coverage).
