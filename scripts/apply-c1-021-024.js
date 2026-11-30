@@ -122,9 +122,9 @@ assert.ok(priorBatchTests.length >= 20, 'all previous A3b and C1 batch regressio
 
 const regressionTargets = [...priorBatchTests, 'card-japanese-detail-coverage-regression.js'];
 const assertionSpecs = [
-  ['embeddedJapaneseDetailRecords', 3692, 3700],
-  ['catalogPrintsWithEmbeddedJapaneseDetails', 3688, 3696],
-  ['missingJapaneseDetails', 194, 186]
+  ['embeddedJapaneseDetailRecords', 3692, 3696],
+  ['catalogPrintsWithEmbeddedJapaneseDetails', 3688, 3692],
+  ['missingJapaneseDetails', 194, 190]
 ];
 for (const filename of regressionTargets) {
   const fullPath = path.join(testsDir, filename);
@@ -143,31 +143,31 @@ for (const filename of regressionTargets) {
   }
   fs.writeFileSync(fullPath, testContent);
 }
-fs.writeFileSync(testPath, "'use strict';\n\nconst fs = require('node:fs');\nconst assert = require('node:assert/strict');\nconst { audit } = require('../scripts/audit-japanese-card-detail-coverage');\n\nconst html = fs.readFileSync('index.html', 'utf8');\nconst start = html.indexOf('const JAPANESE_CARD_DETAILS = ');\nconst objectStart = html.indexOf('{', start);\nlet depth = 0, quote = '', escaped = false, objectEnd = -1;\nfor (let i = objectStart; i < html.length; i++) {\n  const ch = html[i];\n  if (quote) {\n    if (escaped) escaped = false;\n    else if (ch === String.fromCharCode(92)) escaped = true;\n    else if (ch === quote) quote = '';\n    continue;\n  }\n  if (ch === '\"' || ch === \"'\") { quote = ch; continue; }\n  if (ch === '{') depth++;\n  else if (ch === '}' && --depth === 0) { objectEnd = i; break; }\n}\nassert.ok(objectEnd > objectStart, 'Japanese detail JSON closes');\nconst details = JSON.parse(html.slice(objectStart, objectEnd + 1));\n\nconst expected = [\n  {\n    id: 'C1-021', nameJa: 'エンニュート', hp: 90, typeJa: '炎', stageJa: '1進化',\n    nationalDexNumber: 758, weaknessText: '水', retreatCost: 1,\n    retreatEnergyIcons: ['無'], isEx: false,\n    abilities: [],\n    attacks: [{ name: 'ヒートブラスト', damage: '70', effect: '', cost: { '炎': 2 } }]\n  },\n  {\n    id: 'C1-022', nameJa: 'ヒバニー', hp: 50, typeJa: '炎', stageJa: 'たね',\n    nationalDexNumber: 813, weaknessText: '水', retreatCost: 1,\n    retreatEnergyIcons: ['無'], isEx: false,\n    abilities: [],\n    attacks: [{\n      name: 'ラビットジャンプ', damage: '20x',\n      effect: 'コインを2回投げ、オモテの数×20ダメージ。',\n      cost: { '無': 1 }\n    }]\n  },\n  {\n    id: 'C1-023', nameJa: 'ラビフット', hp: 70, typeJa: '炎', stageJa: '1進化',\n    nationalDexNumber: 814, weaknessText: '水', retreatCost: 1,\n    retreatEnergyIcons: ['無'], isEx: false,\n    abilities: [{\n      name: 'ジャンピングコーチ',\n      effect: 'このポケモンがいるかぎり、自分のポケモンが使うワザ「ラビットジャンプ」で投げるコインの数を、3回多くする。'\n    }],\n    attacks: [{ name: 'ずつき', damage: '30', effect: '', cost: { '無': 1 } }]\n  },\n  {\n    id: 'C1-024', nameJa: 'エースバーン', hp: 140, typeJa: '炎', stageJa: '2進化',\n    nationalDexNumber: 815, weaknessText: '水', retreatCost: 1,\n    retreatEnergyIcons: ['無'], isEx: false,\n    abilities: [],\n    attacks: [{\n      name: 'スピニングキック', damage: '100',\n      effect: 'このポケモンにも20ダメージ。',\n      cost: { '炎': 2 }\n    }]\n  }\n];\n\nconst sourceLabel = 'pokemontcgpocket.app (community database; not official)';\nconst secondarySourceUrl = 'https://www.pokemontcgpocket.app/ja/set/dual-fusion';\nfor (const item of expected) {\n  const card = details[item.id];\n  assert.ok(card, item.id + ' Japanese card detail exists');\n  assert.equal(card.id, item.id);\n  assert.equal(card.set, 'C1');\n  assert.equal(card.number, Number(item.id.slice(-3)));\n  for (const [field, value] of Object.entries(item)) {\n    if (field !== 'id') assert.deepEqual(card[field], value, item.id + ' ' + field);\n  }\n  assert.equal(card.weaknessValue, '+20');\n  assert.deepEqual(card.retreatEnergyIcons, item.retreatEnergyIcons);\n  assert.equal(card.trainerTypeJa, null);\n  assert.equal(card.cardEffectAvailable, item.abilities.length > 0);\n  assert.equal(card.cardEffectText, '');\n  assert.equal(card.detailAvailable, true);\n  assert.equal(card.identityVerified, true);\n  assert.equal(card.sourceUrl, 'https://www.pokemontcgpocket.app/ja/card/' + item.id);\n  assert.equal(card.source, sourceLabel);\n  assert.equal(card.secondarySourceUrl, secondarySourceUrl);\n}\n\nconst report = audit(html);\nassert.equal(report.summary.embeddedJapaneseDetailRecords, 3700);\nassert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3696);\nassert.equal(report.summary.missingJapaneseDetails, 186);\nassert.equal(report.summary.duplicateNormalizedDetailIds, 0);\nfor (const item of expected) {\n  assert.ok(!report.missingJapaneseDetails.some(record => record.id === item.id), item.id + ' is no longer missing');\n}\nconsole.log('C1-021 through C1-024 Japanese card-detail regressions passed.');\n");
+fs.writeFileSync(testPath, "'use strict';\n\nconst fs = require('node:fs');\nconst assert = require('node:assert/strict');\nconst { audit } = require('../scripts/audit-japanese-card-detail-coverage');\n\nconst html = fs.readFileSync('index.html', 'utf8');\nconst start = html.indexOf('const JAPANESE_CARD_DETAILS = ');\nconst objectStart = html.indexOf('{', start);\nlet depth = 0, quote = '', escaped = false, objectEnd = -1;\nfor (let i = objectStart; i < html.length; i++) {\n  const ch = html[i];\n  if (quote) {\n    if (escaped) escaped = false;\n    else if (ch === String.fromCharCode(92)) escaped = true;\n    else if (ch === quote) quote = '';\n    continue;\n  }\n  if (ch === '\"' || ch === \"'\") { quote = ch; continue; }\n  if (ch === '{') depth++;\n  else if (ch === '}' && --depth === 0) { objectEnd = i; break; }\n}\nassert.ok(objectEnd > objectStart, 'Japanese detail JSON closes');\nconst details = JSON.parse(html.slice(objectStart, objectEnd + 1));\n\nconst expected = [\n  {\n    id: 'C1-021', nameJa: 'エンニュート', hp: 90, typeJa: '炎', stageJa: '1進化',\n    nationalDexNumber: 758, weaknessText: '水', retreatCost: 1,\n    retreatEnergyIcons: ['無'], isEx: false,\n    abilities: [],\n    attacks: [{ name: 'ヒートブラスト', damage: '70', effect: '', cost: { '炎': 2 } }]\n  },\n  {\n    id: 'C1-022', nameJa: 'ヒバニー', hp: 50, typeJa: '炎', stageJa: 'たね',\n    nationalDexNumber: 813, weaknessText: '水', retreatCost: 1,\n    retreatEnergyIcons: ['無'], isEx: false,\n    abilities: [],\n    attacks: [{\n      name: 'ラビットジャンプ', damage: '20x',\n      effect: 'コインを2回投げ、オモテの数×20ダメージ。',\n      cost: { '無': 1 }\n    }]\n  },\n  {\n    id: 'C1-023', nameJa: 'ラビフット', hp: 70, typeJa: '炎', stageJa: '1進化',\n    nationalDexNumber: 814, weaknessText: '水', retreatCost: 1,\n    retreatEnergyIcons: ['無'], isEx: false,\n    abilities: [{\n      name: 'ジャンピングコーチ',\n      effect: 'このポケモンがいるかぎり、自分のポケモンが使うワザ「ラビットジャンプ」で投げるコインの数を、3回多くする。'\n    }],\n    attacks: [{ name: 'ずつき', damage: '30', effect: '', cost: { '無': 1 } }]\n  },\n  {\n    id: 'C1-024', nameJa: 'エースバーン', hp: 140, typeJa: '炎', stageJa: '2進化',\n    nationalDexNumber: 815, weaknessText: '水', retreatCost: 1,\n    retreatEnergyIcons: ['無'], isEx: false,\n    abilities: [],\n    attacks: [{\n      name: 'スピニングキック', damage: '100',\n      effect: 'このポケモンにも20ダメージ。',\n      cost: { '炎': 2 }\n    }]\n  }\n];\n\nconst sourceLabel = 'pokemontcgpocket.app (community database; not official)';\nconst secondarySourceUrl = 'https://www.pokemontcgpocket.app/ja/set/dual-fusion';\nfor (const item of expected) {\n  const card = details[item.id];\n  assert.ok(card, item.id + ' Japanese card detail exists');\n  assert.equal(card.id, item.id);\n  assert.equal(card.set, 'C1');\n  assert.equal(card.number, Number(item.id.slice(-3)));\n  for (const [field, value] of Object.entries(item)) {\n    if (field !== 'id') assert.deepEqual(card[field], value, item.id + ' ' + field);\n  }\n  assert.equal(card.weaknessValue, '+20');\n  assert.deepEqual(card.retreatEnergyIcons, item.retreatEnergyIcons);\n  assert.equal(card.trainerTypeJa, null);\n  assert.equal(card.cardEffectAvailable, item.abilities.length > 0);\n  assert.equal(card.cardEffectText, '');\n  assert.equal(card.detailAvailable, true);\n  assert.equal(card.identityVerified, true);\n  assert.equal(card.sourceUrl, 'https://www.pokemontcgpocket.app/ja/card/' + item.id);\n  assert.equal(card.source, sourceLabel);\n  assert.equal(card.secondarySourceUrl, secondarySourceUrl);\n}\n\nconst report = audit(html);\nassert.equal(report.summary.embeddedJapaneseDetailRecords, 3696);\nassert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3692);\nassert.equal(report.summary.missingJapaneseDetails, 190);\nassert.equal(report.summary.duplicateNormalizedDetailIds, 0);\nfor (const item of expected) {\n  assert.ok(!report.missingJapaneseDetails.some(record => record.id === item.id), item.id + ' is no longer missing');\n}\nconsole.log('C1-021 through C1-024 Japanese card-detail regressions passed.');\n");
 
 let queue = fs.readFileSync(queuePath, 'utf8');
 queue = replaceOnce(
   queue,
   '- Embedded Japanese details: **3,692 records**',
-  '- Embedded Japanese details: **3,700 records**',
+  '- Embedded Japanese details: **3,696 records**',
   'work queue embedded-detail baseline'
 );
 queue = replaceOnce(
   queue,
   '- Catalog prints matched to details: **3,688**',
-  '- Catalog prints matched to details: **3,696**',
+  '- Catalog prints matched to details: **3,692**',
   'work queue matched-print baseline'
 );
 queue = replaceOnce(
   queue,
   '- Missing embedded Japanese detail: **194 prints** (**95.00%** coverage)',
-  '- Missing embedded Japanese detail: **186 prints** (**95.21%** coverage)',
+  '- Missing embedded Japanese detail: **190 prints** (**95.11%** coverage)',
   'work queue missing-print baseline'
 );
 queue = replaceOnce(
   queue,
   'The exact 194 missing print IDs are produced by the CI artifact ',
-  'The exact 186 missing print IDs are produced by the CI artifact ',
+  'The exact 190 missing print IDs are produced by the CI artifact ',
   'work queue missing-print explanation'
 );
 queue += [
@@ -178,7 +178,7 @@ queue += [
   '- Cross-checked Japanese names, HP, Fire type, evolution stages, National Pokédex numbers, Water Weakness (+20), Retreat Costs, attack names, printed effects, and Energy symbols against individual Japanese card pages.',
   '- Preserved the distinct attack costs: エンニュート uses two Fire Energy; ヒバニー and ラビフット each use one Colorless Energy; エースバーン uses two Fire Energy. Kept ラビフット’s ジャンピングコーチ Ability separate from its ずつき attack.',
   '- Added focused field-level regressions for all four records, advanced every previous A3b/C1 batch test and the global coverage test, and ran the complete regression suite and coverage audit.',
-  '- Updated audit: 3,692 → 3,700 embedded records; 3,688 → 3,696 catalogue prints matched; 194 → 186 missing; coverage 95.00% → 95.21%.',
+  '- Updated audit: 3,692 → 3,696 embedded records; 3,688 → 3,692 catalogue prints matched; 194 → 190 missing; coverage 95.00% → 95.11%.',
   '- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-021 through /C1-024 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. National Pokédex numbers were cross-checked against https://www.serebii.net/pokemon/salazzle/, https://www.serebii.net/pokemon/scorbunny/, https://www.serebii.net/pokemon/raboot/, and https://www.serebii.net/pokedex-swsh/cinderace/. These are community/reference sources, not official Pokémon publications.',
   ''
 ].join(String.fromCharCode(10));
