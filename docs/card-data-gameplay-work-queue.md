@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,720 records**
-- Catalog prints matched to details: **3,716**
-- Missing embedded Japanese detail: **166 prints** (**95.72%** coverage)
+- Embedded Japanese details: **3,724 records**
+- Catalog prints matched to details: **3,720**
+- Missing embedded Japanese detail: **162 prints** (**95.83%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 166 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 162 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -766,3 +766,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added a focused field-level regression for all four records, advanced all 26 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,716 → 3,720 embedded records; 3,712 → 3,716 catalogue prints matched; 170 → 166 missing; coverage 95.62% → 95.72%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-045 through /C1-048 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion; card images and icons on those pages; National Pokédex cross-checks https://www.serebii.net/pokemon/electrode/, https://www.serebii.net/pokemon/stunfisk/, https://www.serebii.net/pokemon/zeraora/, and https://www.serebii.net/pokemon/pawmi/. These are community/reference sources, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 049–052 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-049 パモット, C1-050 パーモット, C1-051 プリン, and C1-052 プクリン.
+- Checked each Japanese card page and its card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, attack name, damage, Energy cost, and printed effect text.
+- Preserved パーモット’s でんきづくり Ability: once during your turn, take one Lightning Energy from the Energy Zone and attach it to your Active Lightning Pokémon. Recorded プリン’s two-coin Sleep recovery condition and プクリン’s Bench-count ×30 damage exactly.
+- Added field-level regressions for all four records, advanced all 27 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,720 → 3,724 embedded records; 3,716 → 3,720 catalogue prints matched; 166 → 162 missing; coverage 95.72% → 95.83%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-049 through /C1-052 and the Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. The site is a community-maintained reference, not an official Pokémon publication.
