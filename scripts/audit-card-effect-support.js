@@ -112,12 +112,15 @@ async function main() {
   // The public app applies these exact patches at the Cloudflare middleware.
   // Audit the deployed parser, not the unpatched source HTML, to avoid
   // re-counting effects that are already enabled at runtime.
-  const [weaknessPatch, randomTargetPatch] = await Promise.all([
+  const [weaknessPatch, randomTargetPatch, revealHandPatch] = await Promise.all([
     import('../functions/weakness-preview.mjs'),
-    import('../functions/random-both-pokemon.mjs')
+    import('../functions/random-both-pokemon.mjs'),
+    import('../functions/reveal-opponent-hand.mjs')
   ]);
-  const html = randomTargetPatch.patchRandomBothPokemon(
-    weaknessPatch.patchWeaknessPreview(sourceHtml)
+  const html = revealHandPatch.patchRevealOpponentHand(
+    randomTargetPatch.patchRandomBothPokemon(
+      weaknessPatch.patchWeaknessPreview(sourceHtml)
+    )
   );
   const parsers = loadParsers(html);
   const codes = getSetCodes(html);
