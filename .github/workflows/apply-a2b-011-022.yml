@@ -1,0 +1,66 @@
+name: Apply A2b Japanese card details 011-022
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/apply-a2b-011-022.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-a2b-011-022
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add verified Japanese card records
+        run: node scripts/apply-a2b-011-022.js
+      - name: Update work queue
+        run: |
+          cat >> docs/card-data-gameplay-work-queue.md <<'EOF'
+
+## Japanese detail batch completed — A2b cards 011–022 (2026-11-30)
+
+- Added 12 verified Japanese card records: ブーバー, ブーバーン, パルデアケンタロス, メノクラゲ, ドククラゲ, ブイゼル, フローゼル, ウミディグダ, ウミトリオex, ヘイラッシャ, シャリタツ, and ピカチュウex.
+- Cross-checked print IDs, Japanese names, HP, type/stage, weakness, retreat cost, attack names/costs/damage/effect and Ability text against the Japanese Pocket card pages and the Japanese Shining High set table.
+- Preserved the special effects: ブーバーン's next-turn attack coin restriction, パルデアケンタロス's recoil, フローゼル's single-Pokémon damage, ウミディグダ's random target, ウミトリオex's three random target selections with repeated-target damage accumulation, ヘイラッシャ's Bench spread, シャリタツ's ヘイラッシャ retreat Ability, and ピカチュウex's Energy discard.
+- Added field-by-field regression coverage for all 12 cards, including both ex flags and シャリタツ's Ability.
+- Updated the print-level audit: 3,361 → 3,373 embedded records; 3,357 → 3,369 catalogue prints matched; 525 → 513 missing; coverage 86.78%.
+- Sources: https://www.pokemontcgpocket.app/ja/card/A2b-011 through /A2b-022 and https://wikiwiki.jp/poke-poke/シャイニングハイ. The Pocket card-page database and Wiki are community references, not official Pokémon publications.
+EOF
+      - name: Run focused and complete regression checks
+        run: |
+          set -euo pipefail
+          node tests/card-japanese-detail-a2b-011-022-regression.js
+          for test_file in tests/*.js; do
+            echo "Running ${test_file}"
+            node "${test_file}"
+          done
+          node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/coverage.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/coverage.json'); if(r.summary.missingJapaneseDetails!==513 || r.summary.duplicateNormalizedDetailIds!==0) process.exit(1); console.log(JSON.stringify(r.summary))"
+          node -c scripts/apply-a2b-011-022.js
+          node -c tests/card-japanese-detail-a2b-011-022-regression.js
+          git diff --check
+      - name: Remove temporary helper and workflow
+        run: git rm scripts/apply-a2b-011-022.js .github/workflows/apply-a2b-011-022.yml
+      - name: Commit and push verified changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add verified A2b-011 to A2b-022 Japanese card details"
+          git push origin main
