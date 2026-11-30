@@ -1,0 +1,66 @@
+name: Apply A2b Japanese card details 035-046
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/apply-a2b-035-046.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-a2b-035-046
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add verified Japanese card records
+        run: node scripts/apply-a2b-035-046.js
+      - name: Update work queue
+        run: |
+          cat >> docs/card-data-gameplay-work-queue.md <<'EOF'
+
+          ## Japanese detail batch completed — A2b cards 035–046 (2026-11-30)
+
+          - Added verified Japanese details for ギラティナex, コレクレー, ワンリキー, ゴーリキー, カイリキー, サワムラー, エビワラー, リオル, ルカリオex, カラミンゴ, アーボ, and アーボック.
+          - Cross-checked print IDs, Japanese names, HP, type/stage, weakness, retreat, attacks, Energy costs, effects and Giratina ex's Ability against Japanese Pocket card pages and the Shining High card table.
+          - Preserved the end-turn Energy acceleration of はくうのさけび, Gimmighoul's coin-based protection, Machamp's conditional damage, Lucario ex's Bench damage, Flamigo's two-coin attack, and Arbok's Poison effect.
+          - Added field-level regression coverage for all 12 records, including both ex flags and Giratina ex's Ability.
+          - Updated audit: 3,385 → 3,397 embedded records; 3,381 → 3,393 catalogue prints matched; 501 → 489 missing; coverage 87.40%.
+          - Sources: https://www.pokemontcgpocket.app/ja/card/A2b-035 through /A2b-046 and https://wikiwiki.jp/poke-poke/シャイニングハイ. These are community/reference databases, not official Pokémon publications.
+          EOF
+      - name: Run focused and complete regression checks
+        run: |
+          set -euo pipefail
+          node tests/card-japanese-detail-a2b-035-046-regression.js
+          for test_file in tests/*.js; do
+            echo "Running ${test_file}"
+            node "${test_file}"
+          done
+          node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/coverage.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/coverage.json'); if(r.summary.missingJapaneseDetails!==489 || r.summary.duplicateNormalizedDetailIds!==0) process.exit(1); console.log(JSON.stringify(r.summary))"
+          node -c scripts/apply-a2b-035-046.js
+          node -c tests/card-japanese-detail-a2b-035-046-regression.js
+          git diff --check
+      - name: Remove temporary helper and workflow
+        run: git rm scripts/apply-a2b-035-046.js .github/workflows/apply-a2b-035-046.yml
+      - name: Commit and push verified changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add verified A2b-035 to A2b-046 Japanese card details"
+          git push origin main
