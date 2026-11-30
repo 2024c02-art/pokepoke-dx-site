@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,688 records**
-- Catalog prints matched to details: **3,684**
-- Missing embedded Japanese detail: **198 prints** (**94.90%** coverage)
+- Embedded Japanese details: **3,692 records**
+- Catalog prints matched to details: **3,688**
+- Missing embedded Japanese detail: **194 prints** (**95.00%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 198 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 194 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -693,3 +693,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regressions for all four cards, advanced all prior A3b/C1 batch tests and the global coverage test, and ran the complete regression suite and coverage audit.
 - Updated audit: 3,684 → 3,688 embedded records; 3,680 → 3,684 catalogue prints matched; 202 → 198 missing; coverage 94.80% → 94.90%.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-013 through /C1-016 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — C1 cards 017–020 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-017 リザード, C1-018 リザードン, C1-019 ボルケニオン, and C1-020 ヤトウモリ.
+- Cross-checked Japanese names, HP, Fire type, evolution stages, National Pokédex numbers, Water Weakness (+20), Retreat Costs, attack names, Energy symbols, printed damage and effects against each individual Japanese card page.
+- Preserved リザードン’s フレイムオーラ Ability separately from ほのおのつばさ, including its 30 damage trigger whenever Fire Energy is attached from the Energy Zone; retained ボルケニオン’s two-coin ×110 damage scaling.
+- Added focused field-level regressions for all four cards, advanced every prior A3b/C1 batch test and the global coverage test, and ran the complete regression suite and coverage audit.
+- Updated audit: 3,688 → 3,692 embedded records; 3,684 → 3,688 catalogue prints matched; 198 → 194 missing; coverage 94.90% → 95.00%.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-017 through /C1-020 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. These are community/reference sources, not official Pokémon publications.
