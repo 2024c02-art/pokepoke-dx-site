@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,684 records**
-- Catalog prints matched to details: **3,680**
-- Missing embedded Japanese detail: **202 prints** (**94.80%** coverage)
+- Embedded Japanese details: **3,688 records**
+- Catalog prints matched to details: **3,684**
+- Missing embedded Japanese detail: **198 prints** (**94.90%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 202 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 198 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -684,3 +684,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added focused field-level regressions for all four records, advanced all previous A3b/C1 batch tests and the global coverage regression, and ran the full regression suite and coverage audit.
 - Updated audit: 3,680 → 3,684 embedded records; 3,676 → 3,680 catalogue prints matched; 206 → 202 missing; coverage 94.69% → 94.80%.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-009 through /C1-012 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. These are community/reference sources, not official Pokémon publications.
+
+## Japanese detail batch completed — C1 cards 013–016 (2026-11-30)
+
+- Added four individually verified Japanese card records from Dual Fusion: C1-013 ゲノセクト, C1-014 アブリー, C1-015 アブリボン, and C1-016 ヒトカゲ.
+- Cross-checked Japanese names, HP, types, evolution stages, National Pokédex numbers, Weaknesses, Retreat Costs, attack names, printed effects, and Energy icons against individual Japanese card pages.
+- Preserved ゲノセクト’s Signal Beam Confusion effect, registered アブリボン’s みつあつめ Ability separately from むしのさざめき, and recorded ヒトカゲ’s Fire Energy discard in ひのこ.
+- Added focused field-level regressions for all four cards, advanced all prior A3b/C1 batch tests and the global coverage test, and ran the complete regression suite and coverage audit.
+- Updated audit: 3,684 → 3,688 embedded records; 3,680 → 3,684 catalogue prints matched; 202 → 198 missing; coverage 94.80% → 94.90%.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-013 through /C1-016 and Dual Fusion set index https://www.pokemontcgpocket.app/ja/set/dual-fusion. These are community/reference sources, not official Pokémon publications.
