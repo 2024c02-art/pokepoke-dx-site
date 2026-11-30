@@ -6,13 +6,13 @@ Generated from the GitHub Actions audits on 2026-11-30 (main).
 
 ### Japanese card detail data
 - Catalog prints: **3,882**
-- Embedded Japanese details: **3,752 records**
-- Catalog prints matched to details: **3,748**
-- Missing embedded Japanese detail: **134 prints** (**96.55%** coverage)
+- Embedded Japanese details: **3,756 records**
+- Catalog prints matched to details: **3,752**
+- Missing embedded Japanese detail: **130 prints** (**96.65%** coverage)
 - Embedded detail records outside the current pack catalogue: **4**
 - Scope: embedded index snapshot only; external runtime card data is separate.
 
-The exact 134 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
+The exact 130 missing print IDs are produced by the CI artifact `japanese-card-detail-coverage`. The audit includes collector IDs, catalogue names, pack keys, and a Japanese reference URL for each missing print. Do not fill card details by guessing; verify print-level data against a reliable reference first.
 
 ### Effect parser audit
 - Set shards loaded: **26 / 26**
@@ -846,3 +846,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for all four records, advanced all 34 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
 - Updated audit: 3,748 → 3,752 embedded records; 3,744 → 3,748 catalogue prints matched; 138 → 134 missing; coverage 96.45% → 96.55%.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-077 through /C1-080; PokemonLore card pages https://pokemonlore.com/tcg-pocket/c1-077 through /c1-080; and Limitless card pages https://pocket.limitlesstcg.com/cards/C1/77 through /80. Sources are community-maintained references, not official Pokémon publications.
+
+
+## Japanese detail batch completed — C1 cards 081–084 (2026-11-30)
+
+- Added four individually verified Japanese print-level records from Dual Fusion: C1-081 ゴース, C1-082 ゴースト, C1-083 ゲンガー, and C1-084 ブラッキー.
+- Checked each Japanese card page and card image for print identity, HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, attack name, damage, Energy cost, and printed effect; cross-checked with PokemonLore and/or Pocket-DB/Limitless card data.
+- Preserved ゴース’s Poison-only status attack, ゲンガー’s 50-damage ゆうやみどく that applies both Poison and Sleep, and ブラッキー’s 30+ ムーンレイド that adds 50 damage against an opposing Basic Pokémon. Confirmed ブラッキー has Grass Weakness, unlike the three Ghost-line cards’ Fighting Weakness.
+- Added field-level regressions for all four records, advanced all 35 prior A3b/C1 batch tests plus the global coverage regression, and ran the complete regression suite and Japanese-detail coverage audit.
+- Updated audit: 3,752 → 3,756 embedded records; 3,748 → 3,752 catalogue prints matched; 134 → 130 missing; coverage 96.55% → 96.65%.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-081 through /C1-084; PokemonLore card pages https://pokemonlore.com/tcg-pocket/c1-081 through /c1-084; Pocket-DB and Limitless card references. These are community-maintained references, not official Pokémon publications.

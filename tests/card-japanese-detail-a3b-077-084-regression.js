@@ -60,9 +60,9 @@ for (const [id, baseId, name] of reprints) {
 }
 
 const report = audit(html);
-assert.equal(report.summary.embeddedJapaneseDetailRecords, 3752);
-assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3748);
-assert.equal(report.summary.missingJapaneseDetails, 134);
+assert.equal(report.summary.embeddedJapaneseDetailRecords, 3756);
+assert.equal(report.summary.catalogPrintsWithEmbeddedJapaneseDetails, 3752);
+assert.equal(report.summary.missingJapaneseDetails, 130);
 assert.equal(report.summary.duplicateNormalizedDetailIds, 0);
 for (const [id] of reprints) {
   assert.ok(!report.missingJapaneseDetails.some(record => record.id === id), id + ' is no longer missing');
