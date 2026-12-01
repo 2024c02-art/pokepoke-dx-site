@@ -30,7 +30,7 @@ assert.deepEqual(parse.call(parserContext,'Heal 20 damage from 1 of your Pokémo
 
 const attack=method(patched,'attack','\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
 assert.match(attack,/genericHealOwnPokemonTarget=Number\(atk\.genericEffect\?\.healOwnPokemonTarget\|\|0\)/);
-assert.match(attack,/\(genericSelfPokemonDamageTarget>0\|\|genericHealOwnPokemonTarget>0\)\?'ownPokemon'/);
+assert.match(attack,/\(genericSelfPokemonDamageTarget>0\|\|genericHealOwnPokemonTarget>0\)\s*\?\s*'ownPokemon'/);
 assert.match(attack,/Number\(t\.inst\.hp\)<Number\(t\.inst\.maxHp\)/,
   'full-HP Pokémon must not be offered as healing targets');
 assert.match(attack,/genericHealOwnPokemonTarget>0\?'HPを回復する':'ダメージを受ける'/,
