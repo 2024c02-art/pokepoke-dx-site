@@ -139,12 +139,36 @@ const assert=require('node:assert/strict');
     requests=[];
     global.fetch=async(url,options)=>{
       requests.push({url:String(url),cache:options?.cache});
-      return new Response(JSON.stringify({error:'invalid_card_data_path'}),{
-        status:404,headers:{'content-type':'application/json'}
+      if(requests.length<=2){
+        return new Response(JSON.stringify({error:'invalid_card_data_path'}),{
+          status:404,headers:{'content-type':'application/json'}
+        });
+      }
+      if(requests.length===3){
+        return new Response(JSON.stringify({error:'cdn_temporarily_unavailable'}),{
+          status:503,headers:{'content-type':'application/json'}
+        });
+      }
+      return new Response(JSON.stringify([{id:'a1-001'}]),{
+        status:200,headers:{'content-type':'application/json'}
       });
     };
-    await assert.rejects(fetchShard.call({},'a1','gameplay'),/HTTP 404.*invalid_card_data_path/);
-    assert.equal(requests.length,1,'permanent 4xx errors must not be retried');
+    const recoveredAfterStructured404=await fetchShard.call({},'a1','gameplay');
+    assert.deepEqual(recoveredAfterStructured404,[{id:'a1-001'}],
+      'a structured Pages 404 must not prevent fallback to the raw card-data source');
+    assert.equal(requests.length,4,'the loader must try Pages cache, Pages no-store, jsDelivr, then raw GitHub');
+    assert.equal(requests[2].url,'https://cdn.jsdelivr.net/gh/PocketDecks/pokemon-tcg-pocket-cards@main/data/v5/a1/a1.gameplay.min.json');
+    assert.equal(requests[3].url,'https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/main/data/v5/a1/a1.gameplay.min.json');
+
+    requests=[];
+    global.fetch=async(url,options)=>{
+      requests.push({url:String(url),cache:options?.cache});
+      return new Response(JSON.stringify({error:'upstream_unavailable'}),{
+        status:503,headers:{'content-type':'application/json'}
+      });
+    };
+    await assert.rejects(fetchShard.call({},'a1','gameplay'),/カードデータ取得失敗 a1\/gameplay/);
+    assert.equal(requests.length,4,'all independent sources must be exhausted before failing');
 
     requests=[];
     global.fetch=async(url,options)=>{
