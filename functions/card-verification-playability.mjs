@@ -7,6 +7,17 @@ function replaceExactlyOnce(source, needle, replacement, label) {
   return source.replace(needle, replacement);
 }
 
+function replaceRegexExactlyOnce(source, pattern, replacement, label) {
+  const matches = source.match(pattern) || [];
+  if (matches.length !== 1) {
+    const statusMarkerCount = (source.match(/card\\.dataVerified/g) || []).length;
+    const japaneseWarningCount = (source.match(/カード情報は未照合です/g) || []).length;
+    throw new Error("Expected one " + label + " pattern; found " + matches.length +
+      " (dataVerified markers: " + statusMarkerCount + ", Japanese warning markers: " + japaneseWarningCount + ").");
+  }
+  return source.replace(pattern, replacement);
+}
+
 function patchMethod(html, startMarker, endMarker, replacements, label) {
   const start = html.indexOf(startMarker);
   if (start < 0) throw new Error("Could not find " + label + " method.");
@@ -129,9 +140,15 @@ export function patchCardVerificationPlayability(html) {
     "supplemental set loader"
   );
 
-  patched = replaceExactlyOnce(patched, ORIGINAL_VERIFICATION_BADGE, UPDATED_VERIFICATION_BADGE,
+  // Match the actual template-expression structure rather than the entire localized
+  // HTML snippet; spacing and cosmetic class changes must not disable the patch.
+  const verificationBadgePattern = new RegExp(
+    "\\$\\{\\s*card\\.dataVerified\\s*===\\s*true\\s*\\?\\s*\\u0060[^\\u0060]*\\u0060\\s*:\\s*\\u0060[^\\u0060]*カード情報は未照合です[^\\u0060]*\\u0060\\s*\\}", "g");
+  patched = replaceRegexExactlyOnce(patched, verificationBadgePattern, UPDATED_VERIFICATION_BADGE,
     "three-state card verification badge");
-  patched = replaceExactlyOnce(patched, ORIGINAL_VERIFICATION_COVERAGE, UPDATED_VERIFICATION_COVERAGE,
+  const verificationCoveragePattern = new RegExp(
+    "\\$\\{\\s*card\\.dataVerified\\s*===\\s*true\\s*&&\\s*card\\.dataVerificationCoverage\\?\\.length\\s*\\?\\s*\\u0060[^\\u0060]*\\u0060\\s*:\\s*''\\s*\\}", "g");
+  patched = replaceRegexExactlyOnce(patched, verificationCoveragePattern, UPDATED_VERIFICATION_COVERAGE,
     "show verification coverage even when the card is incomplete");
 
   return patched;
