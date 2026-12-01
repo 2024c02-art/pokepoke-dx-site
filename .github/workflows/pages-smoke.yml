@@ -13,7 +13,7 @@ jobs:
   pages-api-smoke:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_sha == github.sha
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Check out tested main commit
         uses: actions/checkout@v4
@@ -25,3 +25,9 @@ jobs:
           node-version: 20
       - name: Verify deployed Mewtwo pack data API
         run: node scripts/smoke-public-pack-data.js
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Open a Mewtwo pack in the real browser
+        run: node scripts/smoke-public-pack-open.js
