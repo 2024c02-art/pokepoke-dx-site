@@ -1,0 +1,41 @@
+'use strict';
+
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+
+(async()=>{
+  const patches=[
+    ['weakness preview',(await import('../functions/weakness-preview.mjs')).patchWeaknessPreview],
+    ['Team Rocket bonus',(await import('../functions/team-rocket-bonus.mjs')).patchTeamRocketBonus],
+    ['random Active evolution',(await import('../functions/random-active-evolution.mjs')).patchRandomActiveEvolution],
+    ['targeted attack healing',(await import('../functions/targeted-attack-heal.mjs')).patchTargetedAttackHeal],
+    ['Active defending effects',(await import('../functions/ignore-active-defending-effects.mjs')).patchIgnoreActiveDefendingEffects],
+    ['random Energy attachment',(await import('../functions/random-energy-attachment.mjs')).patchRandomEnergyAttachment],
+    ['Dunsparce evolution discard',(await import('../functions/dunsparce-evolution-energy-discard.mjs')).patchDunsparceEvolutionEnergyDiscard],
+    ['random damage to both boards',(await import('../functions/random-both-pokemon.mjs')).patchRandomBothPokemon],
+    ['opponent hand reveal',(await import('../functions/reveal-opponent-hand.mjs')).patchRevealOpponentHand],
+    ['opponent Tool discard',(await import('../functions/discard-opponent-tools.mjs')).patchDiscardOpponentTools],
+    ['Japanese Ability details',(await import('../functions/japanese-ability-details.mjs')).patchJapaneseAbilityDetails],
+    ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime]
+  ];
+
+  let html=fs.readFileSync('index.html','utf8');
+  for(const [name,apply] of patches){
+    try{html=apply(html);}
+    catch(error){throw new Error('Production Pages middleware patch failed at '+name+': '+error.message);}
+  }
+
+  const start=html.indexOf('      async fetchShard(setCode, kind) {');
+  const end=html.indexOf('\n      async loadSet(',start);
+  assert.ok(start>=0&&end>start,'the final production HTML must still contain fetchShard');
+  const source=html.slice(start,end);
+  assert.match(source,/\/api\/card-data\/'\+encodeURIComponent\(code\)\+'\/'\+encodeURIComponent\(kind\)/,
+    'the complete middleware chain must leave the pack loader on the same-origin Pages API');
+  assert.doesNotMatch(source,/raw\.githubusercontent\.com/,
+    'the browser must not perform third-party cross-origin card-data requests');
+
+  const middleware=fs.readFileSync('functions/_middleware.js','utf8');
+  assert.match(middleware,/for \(const \[name, applyPatch\] of htmlPatches\)/,
+    'the production middleware must apply patches independently');
+  console.log('All ordered Pages middleware patch-chain regressions passed.');
+})().catch(error=>{console.error(error);process.exitCode=1;});
