@@ -31,6 +31,8 @@ function extractMethod(html,name,signature){
     'the attack flow must request the optional Energy Blender transfers before resolving the attack');
   assert.match(attackMethod,/applyEnergyBlenderMoves\(side,choice\.energyBlenderMoves\|\|\[\]\)/,
     'the selected Energy transfers must be applied in attack resolution');
+  assert.match(attackMethod,/energyBlenderMoves:this\.chooseCpuEnergyBlenderMoves\(side\)/,
+    'the CPU attack path must use its Energy Blender transfer planner');
 
   const CARD_MAP={
     source:{name:'Source'},
