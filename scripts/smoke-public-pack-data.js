@@ -5,7 +5,7 @@
 // payload, not just the upstream GitHub shard or an in-memory proxy mock.
 
 const BASE_URL = String(process.env.PUBLIC_PAGES_URL || 'https://pokepoke-dx-site.pages.dev')
-  .replace(/\\/+$/, '');
+  .replace(new RegExp('/+$'), '');
 const MAX_ATTEMPTS = 15;
 const RETRY_DELAY_MS = 5000;
 const REQUEST_TIMEOUT_MS = 8000;
