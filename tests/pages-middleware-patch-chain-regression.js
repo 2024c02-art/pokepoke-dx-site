@@ -19,6 +19,7 @@ const assert=require('node:assert/strict');
     ['Japanese card detail fields',(await import('../functions/japanese-card-detail-field-patches.mjs')).patchJapaneseCardDetailFields],
     ['Checkup Ability Knock Out',(await import('../functions/checkup-ability-ko.mjs')).patchCheckupAbilityKnockout],
     ['Energy Blender',(await import('../functions/energy-blender.mjs')).patchEnergyBlender],
+    ['Moltres ex Inferno Dance',(await import('../functions/moltres-inferno-dance.mjs')).patchMoltresInfernoDance],
     ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime],
     ['pack opening cancellation',(await import('../functions/pack-open-cancellation.mjs')).patchPackOpenCancellation],
     ['card verification/playability separation',(await import('../functions/card-verification-playability.mjs')).patchCardVerificationPlayability]
@@ -46,6 +47,11 @@ const assert=require('node:assert/strict');
     'the production Pages patch chain must separate print verification from gameplay eligibility');
   assert.match(html,/card.dataVerificationConflicts.length/,
     'the production Pages patch chain must continue blocking true print-data contradictions');
+
+  assert.match(html,/Moltres ex Inferno Dance runtime patch v1/,
+    'the production Pages patch chain must apply the three-coin Moltres ex Ability resolver');
+  assert.match(html,/const coinFlips = \[Math\.random\(\) < 0\.5, Math\.random\(\) < 0\.5, Math\.random\(\) < 0\.5\]/,
+    'the production Pages patch chain must preserve all three Inferno Dance coin flips');
 
   assert.match(html,/Energy Blender shared transfer v1/,
     'the complete Pages patch chain must include the Energy Blender battle resolver');

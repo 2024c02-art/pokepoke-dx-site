@@ -97,6 +97,11 @@ function auditCard(card, parsers) {
     const text = String(attack.effect || '').trim();
     const damage = String(attack.damage === undefined ? '' : attack.damage);
     const parsed = parsers.attack(text);
+    // These two exact Moltres ex prints use the card-specific three-coin
+    // runtime resolver covered by battle-moltres-inferno-dance-regression.js.
+    const moltresHandledPrint = ['a1-047', 'a4b-067'].includes(id.toLowerCase()) &&
+      String(attack.name || '').toLowerCase() === 'inferno dance';
+    if (moltresHandledPrint) continue;
     if ((text && !parsed) || (!/^\d+$/.test(damage) && !parsed)) {
       results.push(Object.assign({}, common, {
         kind: 'attack', attack: String(attack.name),
@@ -112,7 +117,7 @@ async function main() {
   // The public app applies these exact patches at the Cloudflare middleware.
   // Audit the deployed parser, not the unpatched source HTML, to avoid
   // re-counting effects that are already enabled at runtime.
-  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch, bombirdierPatch, passionateVoicePatch, offroadPatch] = await Promise.all([
+  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch, bombirdierPatch, passionateVoicePatch, offroadPatch, moltresPatch] = await Promise.all([
     import('../functions/weakness-preview.mjs'),
     import('../functions/team-rocket-bonus.mjs'),
     import('../functions/random-active-evolution.mjs'),
@@ -127,9 +132,10 @@ async function main() {
     import('../functions/celesteela-ultra-thrusters.mjs'),
     import('../functions/bombirdier-retreat-reduction.mjs'),
     import('../functions/passionate-voice.mjs'),
-    import('../functions/passimian-offroad-pass.mjs')
+    import('../functions/passimian-offroad-pass.mjs'),
+    import('../functions/moltres-inferno-dance.mjs')
   ]);
-  const html = offroadPatch.patchPassimianOffroadPass(passionateVoicePatch.patchPassionateVoice(bombirdierPatch.patchActiveDarknessRetreatReduction(celesteelaPatch.patchCelesteelaUltraThrusters(energyBlenderPatch.patchEnergyBlender(
+  const html = moltresPatch.patchMoltresInfernoDance(offroadPatch.patchPassimianOffroadPass(passionateVoicePatch.patchPassionateVoice(bombirdierPatch.patchActiveDarknessRetreatReduction(celesteelaPatch.patchCelesteelaUltraThrusters(energyBlenderPatch.patchEnergyBlender(
     discardToolsPatch.patchDiscardOpponentTools(
     revealHandPatch.patchRevealOpponentHand(
       randomTargetPatch.patchRandomBothPokemon(
@@ -149,7 +155,7 @@ async function main() {
       )
     )
     )
-  )))));
+  ))))));
   const parsers = loadParsers(html);
   const codes = getSetCodes(html);
   const report = { source: BASE, generatedAt: new Date().toISOString(), sets: [], candidates: [] };

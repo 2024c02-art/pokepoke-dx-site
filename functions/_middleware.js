@@ -12,6 +12,7 @@ import { patchJapaneseAbilityDetails } from './japanese-ability-details.mjs';
 import { patchJapaneseCardDetailFields } from './japanese-card-detail-field-patches.mjs';
 import { patchCheckupAbilityKnockout } from './checkup-ability-ko.mjs';
 import { patchEnergyBlender } from './energy-blender.mjs';
+import { patchMoltresInfernoDance } from './moltres-inferno-dance.mjs';
 import { patchPackDataProxyRuntime } from './pack-data-proxy-runtime.mjs';
 import { patchCelesteelaUltraThrusters } from './celesteela-ultra-thrusters.mjs';
 import { patchActiveDarknessRetreatReduction } from './bombirdier-retreat-reduction.mjs';
@@ -49,6 +50,7 @@ export async function onRequest(context) {
     ['Japanese card detail fields', patchJapaneseCardDetailFields],
     ['Checkup Ability Knock Out', patchCheckupAbilityKnockout],
     ['Energy Blender', patchEnergyBlender],
+    ['Moltres ex Inferno Dance', patchMoltresInfernoDance],
     ['Celesteela Ultra Thrusters', patchCelesteelaUltraThrusters],
     ['Bombirdier Retreat reduction', patchActiveDarknessRetreatReduction],
     ['Skeledirge Passionate Voice', patchPassionateVoice],
