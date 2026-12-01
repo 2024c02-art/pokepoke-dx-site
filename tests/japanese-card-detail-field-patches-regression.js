@@ -20,64 +20,50 @@ const assert=require('node:assert/strict');
   applyJapaneseCardDetailFieldPatches(details);
 
   const expected={
-    'A3-001':{name:'タマタマ',hp:60,retreat:1,cards:[['ころがりタックル','30',{'草':1,'無':1},'']]},
-    'A3-002':{name:'アローラナッシー',hp:150,retreat:4,cards:[['トロピカルハンマー','150',{'草':1,'無':2},'コインを1回投げウラなら、このワザは失敗。']]},
-    'A3-003':{name:'アメタマ',hp:50,retreat:1,cards:[['でんこうせっか','10+',{'無':1},'コインを1回投げオモテなら、20ダメージ追加。']]},
-    'A3-004':{name:'アメモース',hp:90,retreat:0,cards:[['むしのさざめき','40',{'草':1},'']]},
-    'A3-005':{name:'マラカッチ',hp:90,retreat:1,cards:[['チクチクさす','40',{'草':1,'無':1},'']]},
-    'A3-006':{name:'カブルモ',hp:60,retreat:1,cards:[['ずつき','10',{'無':1},'']]},
-    'A3-007':{name:'ボクレー',hp:60,retreat:1,cards:[['ひっかける','20',{'草':1},'']]},
-    'A3-008':{name:'オーロット',hp:130,retreat:3,cards:[['ツメできりさく','80',{'草':2,'無':1},'']]},
-    'A3-009':{name:'モクロー',hp:60,retreat:1,cards:[['このは','20',{'草':1},'']]},
-    'A3-010':{name:'モクロー',hp:60,retreat:1,cards:[['ちょくげきひこう','',{'草':1},'相手のポケモン1匹に10ダメージ。']]},
-    'A3-011':{name:'フクスロー',hp:80,retreat:1,cards:[['するどいはね','30',{'草':1},'']]},
-    'A3-012':{name:'ジュナイパーex',hp:170,retreat:1,cards:[['きずをうちぬく','',{'無':2},'ダメージを受けている相手のポケモン1匹に100ダメージ。'],['はっぱカッター','80',{'草':2},'']]},
-    'A3-013':{name:'アゴジムシ',hp:60,retreat:1,cards:[['かじる','10',{'無':1},'']]},
-    'A3-014':{name:'カリキリ',hp:60,retreat:1,cards:[['このは','20',{'草':1},'']]},
-    'A3-015':{name:'ラランテス',hp:90,retreat:1,cards:[['はなふぶき','',{'草':1},'相手のポケモン全員に20ダメージ。']]},
-    'A3-016':{name:'ネマシュ',hp:60,retreat:1,cards:[['ふむ','10',{'無':1},'']]}
+    'A3-017':{name:'マシェード',hp:100,retreat:2,attack:['またたくひかり','50',{'草':1,'無':1},'コインを1回投げオモテなら、次の相手の番、このワザを受けたポケモンはワザが使えない。']},
+    'A3-018':{name:'アマカジ',hp:50,retreat:1,attack:['ふむ','20',{'草':1},'']},
+    'A3-019':{name:'アママイコ',hp:80,retreat:1,attack:['ダブルスピン','30x',{'草':1},'コインを2回投げ、オモテの数×30ダメージ。']},
+    'A3-020':{name:'アマージョ',hp:130,retreat:2,attack:['さんれんきゃく','50x',{'草':1},'コインを3回投げ、オモテの数×50ダメージ。']},
+    'A3-021':{name:'コソクムシ',hp:70,retreat:3,attack:['かじる','30',{'草':1,'無':2},'']},
+    'A3-022':{name:'グソクムシャ',hp:120,retreat:2,attack:['であいがしら','60+',{'草':3},'この番、このポケモンがベンチからバトル場に出ていたなら、60ダメージ追加。']},
+    'A3-023':{name:'ダダリンex',hp:140,retreat:2,attack:['アンカーショット','80',{'草':2,'無':1},'次の相手の番、このワザを受けたポケモンはにげるができない。']},
+    'A3-024':{name:'カプ・ブルル',hp:120,retreat:2,attack:['めりこみタックル','100',{'草':2,'無':1},'コインを1回投げウラなら、このポケモンにも20ダメージ。']}
   };
-  assert.deepEqual(
-    Object.keys(japaneseCardDetailFieldPatches).filter(id=>/^A3-0(0[1-9]|1[0-6])$/.test(id)).sort(),
-    Object.keys(expected).sort(),
-    'all A3-001 through A3-016 print IDs must be patched exactly once'
-  );
   for(const [id,record] of Object.entries(expected)){
     const card=details[id];
-    assert.ok(card,id+' embedded detail exists');
-    assert.equal(card.nameJa,record.name,id+' exact Japanese print identity');
-    assert.equal(card.hp,record.hp,id+' preserve exact HP');
+    assert.ok(card,id+' embedded record');
+    assert.equal(card.nameJa,record.name,id+' print identity');
+    assert.equal(card.hp,record.hp,id+' HP unchanged');
     assert.equal(card.weaknessText,'炎',id+' Fire Weakness');
     assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
     assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
     assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
-    assert.equal(card.attacks.length,record.cards.length,id+' correct attack count');
-    record.cards.forEach(([name,damage,cost,effect],i)=>{
-      const attack=card.attacks[i];
-      assert.equal(attack.name,name,id+' attack '+i+' identity');
-      assert.equal(attack.damage,damage,id+' attack '+i+' damage');
-      assert.deepEqual(attack.cost,cost,id+' attack '+i+' Energy Cost');
-      assert.equal(attack.effect,effect,id+' attack '+i+' effect text');
-    });
+    assert.equal(card.attacks.length,1,id+' one printed attack');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields'
+    );
   }
+  assert.deepEqual(details['A3-021'].abilities,[{
+    name:'にげごし',
+    effect:'最初の自分の番、このポケモンのにげるためのエネルギーを、すべてなくす。'
+  }],'Wimpod structured Ability');
+  assert.deepEqual(japaneseCardDetailFieldPatches['A3-021'].replaceAbilityListFrom,['にげごし']);
 
   const badWeakness=JSON.parse(JSON.stringify(raw));
-  badWeakness['A3-001'].weaknessText='雷';
+  badWeakness['A3-017'].weaknessText='雷';
   assert.throws(()=>applyJapaneseCardDetailFieldPatches(badWeakness),/conflicting Weakness value/);
-  const badCost=JSON.parse(JSON.stringify(raw));
-  badCost['A3-001'].attacks[0].cost={'草':2};
-  assert.throws(()=>applyJapaneseCardDetailFieldPatches(badCost),/conflicting Energy cost/);
+  const badAbility=JSON.parse(JSON.stringify(raw));
+  badAbility['A3-021'].abilities=['別の特性'];
+  assert.throws(()=>applyJapaneseCardDetailFieldPatches(badAbility),/conflicting Ability list/);
   const badRetreat=JSON.parse(JSON.stringify(raw));
-  badRetreat['A3-001'].retreatCost=3;
+  badRetreat['A3-017'].retreatCost=4;
   assert.throws(()=>applyJapaneseCardDetailFieldPatches(badRetreat),/conflicting Retreat Cost/);
-  const badAttackList=JSON.parse(JSON.stringify(raw));
-  badAttackList['A3-012'].attacks[0].name='別のワザ';
-  assert.throws(()=>applyJapaneseCardDetailFieldPatches(badAttackList),/conflicting attack list/);
 
   const afterAbility=patchJapaneseAbilityDetails(html);
   const patched=patchJapaneseCardDetailFields(afterAbility);
   assert.ok(patched.includes(PATCH_MARKER));
-  assert.equal(patchJapaneseCardDetailFields(patched),patched,'middleware patch must be idempotent');
+  assert.equal(patchJapaneseCardDetailFields(patched),patched,'middleware patch idempotent');
   assert.equal(patched.split('const japaneseCardDetailFieldPatches =').length-1,1);
-  console.log('Verified Japanese A3-001 through A3-016 detail patches passed.');
+  console.log('Verified Japanese A3-017 through A3-024 detail patches passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

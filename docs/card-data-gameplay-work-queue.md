@@ -10,15 +10,15 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,111**
-- Pokémon with one or more detail-field gaps to review: **2,447**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,119**
+- Pokémon with one or more detail-field gaps to review: **2,439**
 - Pokémon records missing attack entries: **228**
-- Attack entries missing Energy-cost data: **2,245** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,239**
+- Attack entries missing Energy-cost data: **2,237** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,231**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **128** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
-- Pokémon records missing Retreat Cost data: **2,425**
-- Ability entries missing one or more required fields: **295**
+- Pokémon records missing Retreat Cost data: **2,417**
+- Ability entries missing one or more required fields: **294**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
 - Trainer print records with effect-text gaps: **225**
@@ -50,7 +50,13 @@ These are **field-completeness review candidates**, not proof that every null/em
 - This eight-print batch moves the Pokémon detail audit from **1,095 / 2,463** to **1,103 / 2,455** complete/incomplete, reduces missing Retreat Cost 2,441 → 2,433 (the Weakness null-count remains 128 because A3's prior value was malformed `+20`, not null), attack Energy-cost gaps 2,259 → 2,251, and missing effect-text fields 2,253 → 2,245.
 - Completed A3-009 through A3-016: restored the missing Rowlet A3-010 and Lurantis A3-015 attacks; corrected Decidueye ex A3-012 to its two printed attacks (Colorless ×2 effect-only snipe, then Grass ×2 / 80 damage); filled remaining attack costs/effect fields, Fire +20 Weakness, and one-Colorless Retreat Cost.
 - A3-012's first attack deals 100 damage only to an already-damaged opposing Pokémon; its printed damage field is intentionally empty and its effect carries the 100-damage instruction. A3-010 and A3-015 are also effect-only attacks with no numeric damage label.
-- This adds eight complete Pokémon records and three attack entries (one additional attack on Decidueye ex plus two restored missing attacks): **1,111 complete / 2,447 incomplete**, **228** Pokémon with no attack entries, **2,425** missing Retreat Costs, **2,245** missing attack Energy costs, and **2,239** missing attack effect-text fields.
+- This adds eight complete Pokémon records and three attack entries (one additional attack on Decidueye ex plus two restored missing attacks): **1,111 complete / 2,447 incomplete**, **228** Pokémon with no attack entries, **2,417** missing Retreat Costs, **2,237** missing attack Energy costs, and **2,231** missing attack effect-text fields.
+
+- Completed A3-017 through A3-024: restored Fire +20 Weakness and Retreat Cost icons, all attack Energy costs/effect text, and converted Wimpod A3-021's bare Ability-name string into a complete structured Japanese Ability (にげごし).
+- A3-021 Ability: on the first turn only, this Pokémon's Retreat Cost is reduced to zero. Its printed attack remains 30 damage and requires Grass ×1 + Colorless ×2.
+- This eight-print batch produces **1,119 complete / 2,439 incomplete** Pokémon detail records; missing Retreat Cost 2,425 → 2,417; attack Energy gaps 2,245 → 2,237; attack effect-text gaps 2,239 → 2,231; Ability entries missing fields 295 → 294.
+- Reference cross-check: [A3-017 to A3-024 Japanese Grass card list](https://wikiwiki.jp/poke-poke/カード一覧/草タイプ), with [Shiinotic A3-017](https://www.pokemontcgpocket.app/ja/card/A3-017). Sources are community references, not an official data API.
+
 - Source cross-check: [Japanese card-list table for A3-009–A3-016](https://wikiwiki.jp/poke-poke/カード一覧/草タイプ), including the two-attack Decidueye ex and effect-only attacks. This is a community reference, not an official API.
 
 - Reference cross-check: [Grass-type card index A3-001–A3-008](https://wikiwiki.jp/poke-poke/カード一覧/草タイプ), plus individual Japanese card pages such as [A3-003](https://www.pokemontcgpocket.app/ja/card/A3-003) and [A3-004](https://www.pokemontcgpocket.app/ja/card/A3-004). These are independent fan references, not official data endpoints.
