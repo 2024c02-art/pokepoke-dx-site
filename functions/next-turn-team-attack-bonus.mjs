@@ -40,36 +40,33 @@ export function patchNextTurnTeamAttackBonus(html) {
     "team attack bonus effect resolution"
   );
 
-  const initAnchor = "          lastKOByOpponentAttack: {turn:-1,types:[]}, sweetsRelayUsedTurn: -1, sweetsRelayUses: 0,\n          retreated: false, retreatDiscount: 0, dmgBonus: 0";
+  const initAnchor = "          lastKOByOpponentAttack: {turn:-1,types:[]}, sweetsRelayUsedTurn: -1, sweetsRelayUses: 0,";
   patched = replaceExactlyOnce(
     patched,
     initAnchor,
-    "          lastKOByOpponentAttack: {turn:-1,types:[]}, sweetsRelayUsedTurn: -1, sweetsRelayUses: 0,\n" +
+    initAnchor + "\n" +
       "          nextTurnTeamAttackDamageBonus: 0,\n" +
-      "          nextTurnTeamAttackDamageBonusUntilTurn: 0,\n" +
-      "          retreated: false, retreatDiscount: 0, dmgBonus: 0",
+      "          nextTurnTeamAttackDamageBonusUntilTurn: 0," ,
     "side initialization fields"
   );
 
-  const localSnapshotAnchor = "          sweetsRelayUses: Number(this.p.sweetsRelayUses||0),\n          discard:";
+  const localSnapshotAnchor = "          sweetsRelayUses: Number(this.p.sweetsRelayUses||0),";
   patched = replaceExactlyOnce(
     patched,
     localSnapshotAnchor,
-    "          sweetsRelayUses: Number(this.p.sweetsRelayUses||0),\n" +
+    localSnapshotAnchor + "\n" +
       "          nextTurnTeamAttackDamageBonus: Number(this.p.nextTurnTeamAttackDamageBonus||0),\n" +
-      "          nextTurnTeamAttackDamageBonusUntilTurn: Number(this.p.nextTurnTeamAttackDamageBonusUntilTurn||0),\n" +
-      "          discard:",
+      "          nextTurnTeamAttackDamageBonusUntilTurn: Number(this.p.nextTurnTeamAttackDamageBonusUntilTurn||0),",
     "local online board snapshot"
   );
 
-  const shadowSnapshotAnchor = "          sweetsRelayUses: Number(this.o.sweetsRelayUses||0),\n          discard:";
+  const shadowSnapshotAnchor = "          sweetsRelayUses: Number(this.o.sweetsRelayUses||0),";
   patched = replaceExactlyOnce(
     patched,
     shadowSnapshotAnchor,
-    "          sweetsRelayUses: Number(this.o.sweetsRelayUses||0),\n" +
+    shadowSnapshotAnchor + "\n" +
       "          nextTurnTeamAttackDamageBonus: Number(this.o.nextTurnTeamAttackDamageBonus||0),\n" +
-      "          nextTurnTeamAttackDamageBonusUntilTurn: Number(this.o.nextTurnTeamAttackDamageBonusUntilTurn||0),\n" +
-      "          discard:",
+      "          nextTurnTeamAttackDamageBonusUntilTurn: Number(this.o.nextTurnTeamAttackDamageBonusUntilTurn||0),",
     "remote shadow board snapshot"
   );
 
@@ -84,12 +81,12 @@ export function patchNextTurnTeamAttackBonus(html) {
     "remote board effect validation"
   );
 
-  const cleanAnchor = "          lastKOByOpponentAttack:{turn:koTurn,types:[...new Set(koTypes)]}, sweetsRelayUsedTurn, sweetsRelayUses };";
+  const cleanAnchor = "          lastKOByOpponentAttack:{turn:koTurn,types:[...new Set(koTypes)]}, sweetsRelayUsedTurn, sweetsRelayUses,";
   patched = replaceExactlyOnce(
     patched,
     cleanAnchor,
-    "          lastKOByOpponentAttack:{turn:koTurn,types:[...new Set(koTypes)]}, sweetsRelayUsedTurn, sweetsRelayUses,\n" +
-      "          nextTurnTeamAttackDamageBonus,nextTurnTeamAttackDamageBonusUntilTurn };",
+    cleanAnchor + "\n" +
+      "          nextTurnTeamAttackDamageBonus,nextTurnTeamAttackDamageBonusUntilTurn",
     "normalized remote board effect fields"
   );
 
