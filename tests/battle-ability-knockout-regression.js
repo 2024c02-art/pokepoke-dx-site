@@ -187,4 +187,50 @@ assert.equal(context.o.active.cardId,'cpuActive',
   'damaging a Benched target with an Ability must not replace the opponent Active');
 assert.equal(context.p.points,0,'non-KO Ability damage must not award a point');
 
+
+// 8. CPU Active-damage Ability Knock Outs must use the same point and promotion handling.
+context = makeContext(
+  pokemon('victim', 30),
+  [pokemon('playerBackup')],
+  pokemon('abilityActive'),
+  [pokemon('cpuBackup')]
+);
+assert.equal(resolveAbility.call(context, 'opp', 'active', 0), true);
+assert.equal(context.p.active.cardId, 'playerBackup',
+  'a CPU Ability Knock Out must promote the player Bench');
+assert.equal(context.p.discard.includes('victim'), true);
+assert.equal(context.o.points, 1,
+  'the CPU must receive the point for its Ability Knock Out');
+assert.equal(context.p.points, 0);
+
+// 9. CPU target-selecting Abilities must be able to Knock Out the player's Bench only.
+const originalPlayerActive = pokemon('playerBackup', 100);
+context = makeContext(
+  originalPlayerActive,
+  [pokemon('benchVictim', 30), pokemon('playerBackup')],
+  pokemon('abilitySelected'),
+  []
+);
+assert.equal(resolveAbility.call(context, 'opp', 'active', 0, 'bench', 0), true);
+assert.equal(context.p.active, originalPlayerActive,
+  'a CPU selected-Bench Knock Out must preserve the player Active');
+assert.deepEqual(context.p.bench.map(item => item.cardId), ['playerBackup']);
+assert.equal(context.p.discard.includes('benchVictim'), true);
+assert.equal(context.o.points, 1,
+  'the CPU must receive the point for a selected player Bench Knock Out');
+
+// 10. CPU self-Knock Out from an Ability must award the point to the player.
+context = makeContext(
+  pokemon('playerBackup'),
+  [],
+  pokemon('abilitySelf', 20),
+  [pokemon('cpuBackup')]
+);
+assert.equal(resolveAbility.call(context, 'opp', 'active', 0), true);
+assert.equal(context.o.active, null, 'CPU self-Knock Out must clear the CPU Active');
+assert.equal(context.o.discard.includes('abilitySelf'), true);
+assert.equal(context.p.points, 1, 'the player must receive the CPU self-Knock Out point');
+assert.equal(context.o.bench.length, 1, 'the remaining CPU Bench must be preserved');
+assert.equal(context.pendingSelfKO, true, 'CPU self-Knock Out must enter promotion flow');
+
 console.log('All Ability damage and self-Knock Out runtime regression checks passed.');
