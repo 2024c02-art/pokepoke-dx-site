@@ -17,6 +17,7 @@ const assert=require('node:assert/strict');
 
   const start=patched.indexOf('resolveMoltresAbility(side, sourceZ, sourceI, energyCount = null, benchIndex = null) {');
   const end=patched.indexOf('\n      }, resolveMiraidonAbility',start);
+  console.log('MOLTRES_PATCH_DEBUG',JSON.stringify({start,end,signature:patched.indexOf('resolveMoltresAbility'),marker:patched.indexOf('Moltres ex Inferno Dance runtime patch v1'),snippet:patched.slice(Math.max(0,patched.indexOf('Moltres ex Inferno Dance runtime patch v1')-80),patched.indexOf('Moltres ex Inferno Dance runtime patch v1')+160)}));
   assert.ok(start>=0&&end>start,'patched Moltres resolver exists');
   const methodSource=patched.slice(start,end+9);
   const CARD_MAP={
