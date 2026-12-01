@@ -21,7 +21,7 @@ const assert=require('node:assert/strict');
   assert.ok(start>=0&&nextMethod>start&&methodClose>start,'patched Moltres resolver exists');
   const methodSource=patched.slice(start,methodClose+2);
   const CARD_MAP={
-    moltres:{name:'ファイヤーex',type:'Fire'},
+    c_moltres_ex:{name:'ファイヤーex',type:'Fire'},
     fireA:{name:'リザードン',type:'Fire'},
     fireB:{name:'ファイヤー',type:'Fire'},
     water:{name:'カメックス',type:'Water'}
@@ -41,7 +41,7 @@ const assert=require('node:assert/strict');
     );
 
   function makeBattle(sourceZone='active',isOnlineP2P=true){
-    const source={cardId:'moltres',abilityUsed:false,energies:[]};
+    const source={cardId:'c_moltres_ex',abilityUsed:false,energies:[]};
     const fireA={cardId:'fireA',energies:[]};
     const water={cardId:'water',energies:[]};
     const fireB={cardId:'fireB',energies:[]};
@@ -124,7 +124,7 @@ const assert=require('node:assert/strict');
 
   // The same allocation path works when Moltres ex itself is on the Bench.
   {
-    const source={cardId:'moltres',abilityUsed:false,energies:[]};
+    const source={cardId:'c_moltres_ex',abilityUsed:false,energies:[]};
     const fire={cardId:'fireA',energies:[]};
     const board={active:{cardId:'water',energies:[]},bench:[source,fire]};
     const battle={p:board,o:{},isOnlineP2P:false,log(){},render(){},syncToPeer(){}};
