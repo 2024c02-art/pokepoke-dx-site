@@ -1,4 +1,4 @@
-const PARSER_ANCHOR = String.raw\`        const clauses=t.split(/(?<=\.)\s+(?=[A-Z])/);\`;
+const PARSER_ANCHOR = "        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);";
 const PARSER_INSERT = "        if(/^Put a random card from your deck that evolves from this (?:Pokémon|Pokemon) onto this (?:Pokémon|Pokemon) to evolve it$/i.test(t))return {evolveRandomFromDeck:true};\n";
 const ATTACK_ANCHOR = "\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {";
 const EVOLVE_HELPER = [
@@ -28,7 +28,7 @@ const EVOLVE_HELPER = [
   "      },",
   ""
 ].join('\n');
-const EVOLVE_EXECUTION = "        if(ge.evolveRandomFromDeck)this.evolveActiveFromRandomDeck(side,attackingInst);\\n";
+const EVOLVE_EXECUTION = "        if(ge.evolveRandomFromDeck)this.evolveActiveFromRandomDeck(side,attackingInst);\n";
 
 function replaceExactlyOnce(source, needle, replacement, label) {
   const count=source.split(needle).length-1;
