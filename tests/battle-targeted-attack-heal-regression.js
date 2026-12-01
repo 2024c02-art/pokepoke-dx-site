@@ -30,12 +30,17 @@ assert.deepEqual(parse.call(parserContext,'Heal 20 damage from 1 of your Pokémo
 assert.deepEqual(parse.call(parserContext,'Heal 30 damage from 1 of your Pokémon.'),
   {healOwnPokemonTarget:30},
   'the same handler must preserve different printed healing amounts');
+assert.deepEqual(parse.call(parserContext,'Heal 50 damage from 1 of your Benched Pokémon.'),
+  {healOwnPokemonTarget:50,healOwnPokemonTargetZone:'bench'},
+  'A4a-063 Azurill must retain its Bench-only healing restriction');
 
 const attack=method(patched,'attack','\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
 assert.match(attack,/genericHealOwnPokemonTarget=Number\(atk\.genericEffect\?\.healOwnPokemonTarget\|\|0\)/);
 assert.match(attack,/\(genericSelfPokemonDamageTarget>0\|\|genericHealOwnPokemonTarget>0\)\s*\?\s*'ownPokemon'/);
 assert.match(attack,/Number\(t\.inst\.hp\)<Number\(t\.inst\.maxHp\)/,
   'full-HP Pokémon must not be offered as healing targets');
+assert.match(attack,/atk\.genericEffect\?\.healOwnPokemonTargetZone!=='bench'\|\|t\.z==='bench'/,
+  'Bench-only attacks must not offer the Active Pokémon as a healing target');
 assert.match(attack,/genericHealOwnPokemonTarget>0\?'HPを回復する':'ダメージを受ける'/,
   'the target picker explains whether a Pokémon is being healed or damaged');
 
@@ -63,5 +68,18 @@ resolveHeal({healOwnPokemonTarget:20},{active,bench:[alreadyFull]},
   .call({log(message){noHealLogs.push(message);}});
 assert.equal(alreadyFull.hp,100,'a full-HP Pokémon cannot gain more HP');
 assert.deepEqual(noHealLogs,[],'no zero-amount healing log is emitted');
+
+// A4a-063 is Bench-only; even a stale or forged Active selection must be rejected.
+const benchOnlyActive={cardId:'active',hp:80,maxHp:100};
+const benchOnlyTarget={cardId:'bench',hp:40,maxHp:100};
+const benchOnlyState={active:benchOnlyActive,bench:[benchOnlyTarget]};
+const benchOnlyEffect={healOwnPokemonTarget:50,healOwnPokemonTargetZone:'bench'};
+resolveHeal(benchOnlyEffect,benchOnlyState,{targetZone:'active'},cardMap,card=>card.name)
+  .call({log(){}});
+assert.equal(benchOnlyActive.hp,80,'Bench-only healing must not heal the Active Pokémon');
+assert.equal(benchOnlyTarget.hp,40,'an invalid Active choice must not redirect the healing effect');
+resolveHeal(benchOnlyEffect,benchOnlyState,{targetZone:'bench',targetIndex:0},cardMap,card=>card.name)
+  .call({log(){}});
+assert.equal(benchOnlyTarget.hp,90,'a legal Benched target receives the printed healing');
 
 console.log('All targeted attack healing regressions passed.');
