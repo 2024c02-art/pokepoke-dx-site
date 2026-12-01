@@ -106,5 +106,58 @@ function extractMethod(html,name,signature){
   assert.equal(skipped,0,'same-Pokémon and unavailable-Energy transfers must be ignored');
   assert.deepEqual(protectedBoard.active.energies,['Fire']);
 
-  console.log('All Energy Blender parser, player-choice, and transfer regressions passed.');
+
+  const chooseCpuEnergyBlenderMoves=new Function('CARD_MAP',
+    'return ({'+extractMethod(html,'chooseCpuEnergyBlenderMoves')+'}).chooseCpuEnergyBlenderMoves;'
+  )({
+    source:{name:'Source',pointValue:1,attacks:[{name:'Heavy',cost:['Fire','Fire'],damage:20}]},
+    target:{name:'Target',pointValue:1,attacks:[{name:'Heavy',cost:['Fire','Fire'],damage:120}]},
+    weakTarget:{name:'Weak Target',pointValue:1,attacks:[{name:'Weak',cost:['Fire'],damage:10}]}
+  });
+  const cpuBoard={
+    active:{cardId:'source',energies:['Fire','Fire']},
+    bench:[{cardId:'target',energies:['Fire']}]
+  };
+  const cpuContext={
+    o:cpuBoard,
+    p:{active:{cardId:'weakTarget',hp:100},bench:[]},
+    canPay(inst,cost){
+      const pool=[...(inst.energies||[])];
+      for(const type of cost||[]){const index=pool.indexOf(type);if(index<0)return false;pool.splice(index,1);}
+      return true;
+    },
+    calcDamagePreview(_inst,attack){return {final:Number(attack.damage)||0};}
+  };
+  const cpuMoves=chooseCpuEnergyBlenderMoves.call(cpuContext,'opp');
+  assert.equal(cpuMoves.length,1,
+    'CPU should move only one surplus Fire Energy when it makes the Bench attacker stronger');
+  assert.deepEqual(cpuMoves[0],{
+    sourceZone:'active',sourceIndex:0,energyType:'Fire',destinationZone:'bench',destinationIndex:0
+  });
+  const cpuTransferBoard={
+    active:{cardId:'source',energies:['Fire','Fire']},
+    bench:[{cardId:'target',energies:['Fire']}]
+  };
+  const cpuTransferContext={p:{active:null,bench:[]},o:cpuTransferBoard,log(){}};
+  const cpuMoved=fns.applyEnergyBlenderMoves.call(cpuTransferContext,'opp',cpuMoves);
+  assert.equal(cpuMoved,1,'the CPU-selected Energy movement should apply through the shared resolver');
+  assert.deepEqual(cpuTransferBoard.active.energies,['Fire']);
+  assert.deepEqual(cpuTransferBoard.bench[0].energies,['Fire','Fire']);
+
+  const protectedCpuContext={
+    o:{
+      active:{cardId:'weakTarget',energies:['Fire']},
+      bench:[{cardId:'target',energies:[]}]
+    },
+    p:{active:{cardId:'weakTarget',hp:100},bench:[]},
+    canPay:cpuContext.canPay,
+    calcDamagePreview:cpuContext.calcDamagePreview
+  };
+  const protectedCpuMoves=chooseCpuEnergyBlenderMoves.call(protectedCpuContext,'opp');
+  assert.deepEqual(protectedCpuMoves,[],
+    'CPU must not drain an already-ready Active attacker when the transfer does not improve its attack options');
+  assert.deepEqual(chooseCpuEnergyBlenderMoves.call(cpuContext,'player'),[],
+    'the CPU planner must not handle the human player choice path');
+
+  console.log('All Energy Blender parser, player-choice, CPU planning, and transfer regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
