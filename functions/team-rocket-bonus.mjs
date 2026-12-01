@@ -1,5 +1,5 @@
 const PARSER_ANCHOR = "        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);";
-const PARSER_INSERT = "        if((m=t.match(/^If your opponent's Active Pokémon has [“\\"]Team Rocket[”\\"] in its name, this attack does (\\d+) more damage\\.?$/i)))return {bonusVsTeamRocketOpponentActive:Number(m[1])};\\n";
+const PARSER_INSERT = "        if((m=t.match(/^If your opponent's Active Pokémon has .?Team Rocket.? in its name, this attack does (\\d+) more damage\\.?$/i)))return {bonusVsTeamRocketOpponentActive:Number(m[1])};\n";
 
 const ACTIVE_ONLY_WEAKNESS_BLOCK = `        // Keep previews and actual damage on one Active-only Weakness rule.
         // CPU target evaluation also previews Benched Pokémon; those must never
