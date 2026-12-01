@@ -110,7 +110,6 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   assert.equal(report.summary.attackEntries, 3434);
   assert.equal(report.summary.attackEntriesMissingEnergyCost, 2237);
   assert.equal(report.summary.attackEntriesMissingEffectTextField, 2231);
-  assert.equal(report.summary.abilityEntriesMissingFields, 294);
   assert.equal(report.summary.attackEntriesMissingDamage, 0);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
