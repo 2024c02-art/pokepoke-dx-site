@@ -6,8 +6,8 @@
 - Cards scanned: **3,377**
 - Remaining parser candidates: **272** (attacks **195**, Abilities **77**)
 - Unique candidate print IDs: **270**
-- Unique effect-text families: **200** (attack **154**, Ability **46**)
-- Repeated text families: **54**; single-print families: **146**
+- Unique effect-text families: **198** (attack **152**, Ability **46**)
+- Repeated text families: **52**; single-print families: **146**
 
 These are parser-review candidates, **not 276 confirmed unsupported effects**. Some can be implemented by card-specific handlers outside the generic parser. Each candidate must be checked against generic parsing, card-specific handlers, and the actual battle execution path.
 
