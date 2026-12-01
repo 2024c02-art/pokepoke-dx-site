@@ -196,8 +196,13 @@ context = makeContext(
   [pokemon('cpuBackup')]
 );
 assert.equal(resolveAbility.call(context, 'opp', 'active', 0), true);
-assert.equal(context.p.active.cardId, 'playerBackup',
-  'a CPU Ability Knock Out must promote the player Bench');
+assert.equal(context.p.active, null,
+  'a CPU Ability Knock Out must clear the player Active until the user chooses a promotion');
+assert.deepEqual(context.p.bench.map(item => item.cardId), ['playerBackup'],
+  'the player Bench must remain available in the promotion selector');
+assert.equal(context.promotionOpened, true,
+  'a CPU Ability Knock Out must open the player promotion selector');
+assert.equal(context.pendingSelfKO, true);
 assert.equal(context.p.discard.includes('victim'), true);
 assert.equal(context.o.points, 1,
   'the CPU must receive the point for its Ability Knock Out');
@@ -227,10 +232,12 @@ context = makeContext(
   [pokemon('cpuBackup')]
 );
 assert.equal(resolveAbility.call(context, 'opp', 'active', 0), true);
-assert.equal(context.o.active, null, 'CPU self-Knock Out must clear the CPU Active');
+assert.equal(context.o.active.cardId, 'cpuBackup',
+  'the CPU must automatically promote its remaining Bench after self-Knock Out');
 assert.equal(context.o.discard.includes('abilitySelf'), true);
 assert.equal(context.p.points, 1, 'the player must receive the CPU self-Knock Out point');
-assert.equal(context.o.bench.length, 1, 'the remaining CPU Bench must be preserved');
-assert.equal(context.pendingSelfKO, true, 'CPU self-Knock Out must enter promotion flow');
+assert.equal(context.o.bench.length, 0, 'the promoted CPU Bench must leave the Bench zone');
+assert.equal(context.pendingSelfKO, false,
+  'CPU promotion is automatic and must not pause for the human promotion selector');
 
 console.log('All Ability damage and self-Knock Out runtime regression checks passed.');
