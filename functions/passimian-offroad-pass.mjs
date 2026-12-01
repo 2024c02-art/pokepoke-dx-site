@@ -1,9 +1,9 @@
 const PARSER_ANCHOR = "        if(/^When this (?:Pokémon|Pokemon) is Knocked Out, flip a coin\\. If heads, your opponent can't get any points for it$/i.test(t))";
-const PARSER_INSERT = "        if((m=t.match(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is Knocked Out by damage from an attack from your opponent's (?:Pokémon|Pokemon), move all \\[([A-Za-z]+)\\] Energy from this (?:Pokémon|Pokemon) to 1 of your Benched (?:Pokémon|Pokemon)$/i)))return {passive:true,moveEnergyToBenchOnActiveKnockout:true,energyType:typeOf(m[1]),requiresActive:true};\\n";
+const PARSER_INSERT = "        if((m=t.match(/^If this (?:Pokémon|Pokemon) is in the Active Spot and is Knocked Out by damage from an attack from your opponent's (?:Pokémon|Pokemon), move all \\[([A-Za-z]+)\\] Energy from this (?:Pokémon|Pokemon) to 1 of your Benched (?:Pokémon|Pokemon)$/i)))return {passive:true,moveEnergyToBenchOnActiveKnockout:true,energyType:typeOf(m[1]),requiresActive:true};\n";
 const RESOLVE_SIGNATURE = "      resolveKnockoutBatch({attackingSide=null,attackingInst=null,defendingInst=null,nextSide=null,afterAttack=false,afterCheckup=false}={}) {";
 const UPDATED_RESOLVE_SIGNATURE = "      resolveKnockoutBatch({attackingSide=null,attackingInst=null,defendingInst=null,nextSide=null,afterAttack=false,afterCheckup=false,attackDamageApplied=false,resumeAfterOffroadPass=false}={}) {";
-const KO_PREVENTION_ANCHOR = "        if(attackingSide&&defenderSide){\\n          const defenderBoard=boards[defenderSide];";
-const KO_PREVENTION_REPLACEMENT = "        if(!resumeAfterOffroadPass&&attackingSide&&defenderSide){\\n          const defenderBoard=boards[defenderSide];";
+const KO_PREVENTION_ANCHOR = "        if(attackingSide&&defenderSide){\n          const defenderBoard=boards[defenderSide];";
+const KO_PREVENTION_REPLACEMENT = "        if(!resumeAfterOffroadPass&&attackingSide&&defenderSide){\n          const defenderBoard=boards[defenderSide];";
 const COUNTER_ANCHOR = "        if(attackingSide&&defenderSide&&attackingInst&&defendingInst&&boards[defenderSide]?.active===defendingInst&&defendingInst.hp<=0){";
 
 const OFFROAD_METHODS = [
