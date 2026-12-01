@@ -19,7 +19,7 @@ function patchMethod(html, startMarker, endMarker, replacements, label) {
   return html.slice(0, start) + method + html.slice(end);
 }
 
-const VERIFIED_BADGE = '<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-[10px] font-bold text-emerald-900">カードの基本情報・ワザ・特性を参照データと照合済み（非公式データ）</div>';
+const VERIFIED_BADGE = '<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-[10px] font-bold text-emerald-900">カードの基本情報・ワザ・特性を参照データと収録番号単位で照合済み（非公式データ）</div>';
 const MISMATCH_BADGE = '<div class="rounded-xl border border-amber-200 bg-amber-50 p-2 text-[10px] font-bold text-amber-900">参照データと不一致の項目があります。${card.dataVerificationIssues?.length ? \'確認項目: \'+escapeHtml(card.dataVerificationIssues.join(\'、\')) : \'\'}</div>';
 const INCOMPLETE_BADGE = '<div class="rounded-xl border border-amber-100 bg-amber-50 p-2 text-[10px] font-bold text-amber-900">カード詳細に未補完の項目があります。${card.dataVerificationIssues?.length ? \'確認項目: \'+escapeHtml(card.dataVerificationIssues.join(\'、\')) : \'\'}</div>';
 const NOT_VERIFIED_BADGE = '<div class="rounded-xl border border-slate-200 bg-slate-50 p-2 text-[10px] font-bold text-slate-700">日本語カード詳細との照合情報がありません（対戦登録可否とは別判定です）。</div>';
