@@ -25,6 +25,7 @@ const parserContext={
 };
 const parseEffect=new Function('return ({'+method(supplement,'parseGenericEffect(text) {')+'}).parseGenericEffect;')();
 const parseAbility=new Function('return ({'+method(supplement,'parseGenericAbility(text) {')+'}).parseGenericAbility;')();
+parserContext.parseGenericEffect=text=>parseEffect.call(parserContext,text);
 
 const candidates=[
   ['a1-047','attack','Flip 3 coins. Take an amount of [R] Energy from your Energy Zone equal to the number of heads and attach it to your Benched [R] Pokémon in any way you like.'],
