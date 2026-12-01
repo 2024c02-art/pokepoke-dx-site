@@ -1,4 +1,5 @@
 import { patchWeaknessPreview } from './weakness-preview.mjs';
+import { patchTeamRocketBonus } from './team-rocket-bonus.mjs';
 import { patchRandomBothPokemon } from './random-both-pokemon.mjs';
 import { patchRevealOpponentHand } from './reveal-opponent-hand.mjs';
 import { patchDiscardOpponentTools } from './discard-opponent-tools.mjs';
@@ -20,6 +21,7 @@ export async function onRequest(context) {
   let patched = false;
   try {
     html = patchWeaknessPreview(originalHtml);
+    html = patchTeamRocketBonus(html);
     html = patchRandomBothPokemon(html);
     html = patchRevealOpponentHand(html);
     html = patchDiscardOpponentTools(html);
