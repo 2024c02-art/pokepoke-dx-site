@@ -93,7 +93,7 @@ const assert=require('node:assert/strict');
     assert.equal(ui.closed,1);
     assert.equal(ctx.p.active,null,'the original Active Pokémon is Knocked Out after the Ability resolves');
     assert.equal(ctx.o.points,2,'Passimian ex awards its normal two points');
-    assert.equal(ctx.o.discard.includes('passimian'),true);
+    assert.equal(ctx.p.discard.includes('passimian'),true);
     assert.equal(ctx.promotionOpened,true,'the normal promotion flow follows the Energy transfer');
     assert.ok(ctx.logs.some(line=>line.includes('オフロードパス')));
   }
