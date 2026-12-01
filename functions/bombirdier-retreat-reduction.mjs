@@ -4,10 +4,12 @@ const RETREAT_REDUCTION_ANCHOR = "            return sum+(effect?.activeBasicRet
 const RETREAT_REDUCTION_REPLACEMENT = "            return sum+(effect?.activeBasicRetreatCostReduction&&CARD_MAP[inst.cardId]?.stage==='Basic'?Number(effect.activeBasicRetreatCostReduction):0)+(effect?.activeRetreatCostReduction&&effect.activeRetreatPokemonType===CARD_MAP[inst.cardId]?.type?Number(effect.activeRetreatCostReduction):0);";
 const MARKER = "/* Bombirdier active Darkness Retreat reduction v1 */";
 
-function replaceExactlyOnce(source,needle,replacement,label){
-  const count=source.split(needle).length-1;
-  if(count!==1)throw new Error('Expected one '+label+' anchor; found '+count+'.');
-  return source.replace(needle,replacement);
+function replaceExactlyOnce(source,needle,replacement,label) {
+  const first = source.indexOf(needle);
+  const duplicate = first < 0 ? -1 : source.indexOf(needle, first + needle.length);
+  const count = first < 0 ? 0 : duplicate < 0 ? 1 : 2;
+  if (count !== 1) throw new Error('Expected one ' + label + ' anchor; found ' + count + '.');
+  return source.replace(needle, replacement);
 }
 export function patchActiveDarknessRetreatReduction(html){
   if(typeof html!=='string')throw new TypeError('Expected HTML source text.');
