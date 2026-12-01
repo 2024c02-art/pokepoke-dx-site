@@ -7,6 +7,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const JAPANESE_ABILITY_PATCHES = require('../functions/japanese-ability-patches.json');
 
 function audit(html) {
   const packsStart = html.indexOf('const PACK_CATALOG_DATA = {');
@@ -45,6 +46,10 @@ function audit(html) {
   if (detailStart < 0 || detailEnd < 0) throw new Error('JAPANESE_CARD_DETAILS block not found');
   const jsonStart = html.indexOf('{', detailStart);
   const details = JSON.parse(html.slice(jsonStart, detailEnd));
+  // Audit the effective detail data after the same verified patches used by the Pages middleware.
+  for (const [id, abilities] of Object.entries(JAPANESE_ABILITY_PATCHES)) {
+    if (details[id]) details[id].abilities = abilities;
+  }
   const detailIds = Object.keys(details).map(id => id.toUpperCase());
   const duplicateNormalizedDetailIds = [...new Set(detailIds.filter((id, index) => detailIds.indexOf(id) !== index))].sort();
   const catalogIds = new Set(prints.keys());

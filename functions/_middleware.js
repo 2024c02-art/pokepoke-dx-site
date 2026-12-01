@@ -2,6 +2,7 @@ import { patchWeaknessPreview } from './weakness-preview.mjs';
 import { patchRandomBothPokemon } from './random-both-pokemon.mjs';
 import { patchRevealOpponentHand } from './reveal-opponent-hand.mjs';
 import { patchDiscardOpponentTools } from './discard-opponent-tools.mjs';
+import { patchJapaneseAbilityDetails } from './japanese-ability-details.mjs';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -22,6 +23,7 @@ export async function onRequest(context) {
     html = patchRandomBothPokemon(html);
     html = patchRevealOpponentHand(html);
     html = patchDiscardOpponentTools(html);
+    html = patchJapaneseAbilityDetails(html);
     patched = true;
   } catch (error) {
     // Fail open: never take the whole game offline if a future source edit

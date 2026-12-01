@@ -1,0 +1,63 @@
+'use strict';
+
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
+
+(async () => {
+  const { applyJapaneseAbilityPatches, patchJapaneseAbilityDetails, japaneseAbilityPatches } =
+    await import('../functions/japanese-ability-details.mjs');
+  const html = fs.readFileSync('index.html', 'utf8');
+  const report = audit(html);
+  const detailStart = html.indexOf('const JAPANESE_CARD_DETAILS = ');
+  const detailEnd = html.indexOf(';\\n    const japaneseCardDetail', detailStart);
+  assert.ok(detailStart >= 0 && detailEnd > detailStart, 'embedded detail JSON must exist');
+  const details = JSON.parse(html.slice(html.indexOf('{', detailStart), detailEnd));
+
+  const originalCards = Object.fromEntries(Object.keys(japaneseAbilityPatches).map(id => [
+    id,
+    {
+      nameJa: details[id]?.nameJa,
+      hp: details[id]?.hp,
+      typeJa: details[id]?.typeJa,
+      stageJa: details[id]?.stageJa,
+      weaknessText: details[id]?.weaknessText,
+      retreatCost: details[id]?.retreatCost
+    }
+  ]));
+  applyJapaneseAbilityPatches(details);
+
+  const expected = {
+    'A1-007': ['バタフリー', 'パウダーヒール', '自分の番に1回使える。自分のポケモン全員のHPを20回復。'],
+    'A1-020': ['ウツボット', 'かおりのわな', 'このポケモンがバトル場にいるなら、自分の番に1回使える。相手のベンチのたねポケモンを1匹選び、バトルポケモンと入れ替える。'],
+    'A1-089': ['ゲッコウガ', 'みずしゅりけん', '自分の番に1回使える。相手のポケモン1匹に20ダメージ。'],
+    'A1-098': ['レアコイル', 'ボルトチャージ', '自分の番に1回使える。自分のエネルギーゾーンから雷エネルギーを1個出し、このポケモンにつける。']
+  };
+
+  for (const [id, [nameJa, abilityName, effect]] of Object.entries(expected)) {
+    const card = details[id];
+    assert.ok(card, id + ' record exists');
+    assert.equal(card.nameJa, nameJa, id + ' Japanese card name');
+    assert.deepEqual(card.abilities, [{ name: abilityName, effect }], id + ' exact Japanese Ability');
+    const before = originalCards[id];
+    for (const key of Object.keys(before)) {
+      assert.equal(card[key], before[key], id + ' preserve ' + key);
+    }
+  }
+
+  const incompleteIds = new Set(report.incompletePokemonDetails.map(card => card.id));
+  for (const id of Object.keys(expected)) {
+    assert.ok(!incompleteIds.has(id), id + ' must no longer have an Ability detail gap');
+  }
+  assert.equal(report.summary.completePokemonDetailRecords, 995);
+  assert.equal(report.summary.incompletePokemonDetailRecords, 2563);
+  assert.equal(report.summary.abilityEntriesMissingFields, 339);
+
+  const patchedHtml = patchJapaneseAbilityDetails(html);
+  assert.ok(patchedHtml.includes('/* Japanese ability detail patch v1 */'));
+  assert.equal(patchJapaneseAbilityDetails(patchedHtml), patchedHtml, 'middleware patch must be idempotent');
+  console.log('A1 verified Japanese Ability detail batch regression passed.');
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

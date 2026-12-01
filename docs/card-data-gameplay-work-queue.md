@@ -1,6 +1,6 @@
 # Card Data and Gameplay Coverage Work Queue
 
-Generated from the GitHub Actions audits on 2026-11-30 (main).
+Generated from the GitHub Actions audits on 2026-12-01 (main).
 
 ## Latest field-completeness and effect audit — 2026-12-01
 
@@ -10,15 +10,15 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present under the strict audit rules: **991**
-- Pokémon with one or more detail-field gaps to review: **2,567**
+- Pokémon with all required Japanese detail fields present under the strict audit rules: **995**
+- Pokémon with one or more detail-field gaps to review: **2,563**
 - Pokémon records missing attack entries: **230**
 - Attack entries missing Energy-cost data: **2,263**
 - Attack entries missing an explicit effect-text field: **2,253**
 - Attack entries missing damage notation: **69**
 - Pokémon records missing Weakness data: **144**
 - Pokémon records missing Retreat Cost data: **2,441**
-- Ability entries missing one or more required fields: **343**
+- Ability entries missing one or more required fields: **339**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
 - Trainer print records with effect-text gaps: **225**
@@ -44,9 +44,13 @@ These are **field-completeness review candidates**, not proof that every null/em
 - Expanded the Japanese detail audit to separate missing print IDs from field-level gaps and added tests for partial records.
 - Latest full CI run: [Regression tests, run 46528313460](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46528313460) — success. This includes the full `tests/*.js` suite and both audit jobs.
 
+- Verified and supplied complete Japanese Ability entries for A1-007 バタフリー, A1-020 ウツボット, A1-089 ゲッコウガ, and A1-098 レアコイル. The patch updates only each card's single Ability entry and preserves its other embedded fields.
+- Added an idempotent Cloudflare Pages middleware patch plus a strict regression covering the four exact Japanese names/effects and preservation of HP/type/stage/Weakness/Retreat fields.
+- Source check: the matching Japanese print pages on pokemontcgpocket.app, cross-checked against independent Japanese card references where available. These are community-maintained reference pages, not official Pokémon publications.
+
 ### Current next priorities
 1. Verify and complete Japanese card-detail fields in print/set batches, beginning with Ability records and attack costs/effect text that have identifiable source references; keep uncertainty explicit.
-2. Triage the 299 effect candidates by shared effect family, then implement a reusable handler and runtime regression for each genuinely unsupported family.
+2. Triage the 292 effect candidates by shared effect family, then implement a reusable handler and runtime regression for each genuinely unsupported family.
 3. Check deck eligibility only after required Japanese details and attack/Ability execution are verified; do not unlock cards with unsupported behavior.
 
 ## Baseline audit snapshot
