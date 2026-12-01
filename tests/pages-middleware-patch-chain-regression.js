@@ -20,6 +20,7 @@ const assert=require('node:assert/strict');
     ['Checkup Ability Knock Out',(await import('../functions/checkup-ability-ko.mjs')).patchCheckupAbilityKnockout],
     ['Energy Blender',(await import('../functions/energy-blender.mjs')).patchEnergyBlender],
     ['Moltres ex Inferno Dance',(await import('../functions/moltres-inferno-dance.mjs')).patchMoltresInfernoDance],
+    ['next-turn team attack bonus',(await import('../functions/next-turn-team-attack-bonus.mjs')).patchNextTurnTeamAttackBonus],
     ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime],
     ['pack opening cancellation',(await import('../functions/pack-open-cancellation.mjs')).patchPackOpenCancellation],
     ['card verification/playability separation',(await import('../functions/card-verification-playability.mjs')).patchCardVerificationPlayability]
@@ -47,6 +48,11 @@ const assert=require('node:assert/strict');
     'the production Pages patch chain must separate print verification from gameplay eligibility');
   assert.match(html,/card.dataVerificationConflicts.length/,
     'the production Pages patch chain must continue blocking true print-data contradictions');
+
+  assert.match(html,/next-turn team attack bonus runtime patch v1/,
+    'the production Pages patch chain must apply the next-turn whole-team attack bonus');
+  assert.match(html,/nextTurnTeamAttackDamageBonusUntilTurn=this.turn\+2/,
+    'the production Pages patch chain must expire the bonus after the next own turn');
 
   assert.match(html,/Moltres ex Inferno Dance runtime patch v1/,
     'the production Pages patch chain must apply the three-coin Moltres ex Ability resolver');
