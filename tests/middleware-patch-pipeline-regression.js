@@ -1,0 +1,95 @@
+'use strict';
+
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+
+(async () => {
+  const modules = await Promise.all([
+    import('../functions/weakness-preview.mjs'),
+    import('../functions/team-rocket-bonus.mjs'),
+    import('../functions/random-active-evolution.mjs'),
+    import('../functions/targeted-attack-heal.mjs'),
+    import('../functions/ignore-active-defending-effects.mjs'),
+    import('../functions/random-energy-attachment.mjs'),
+    import('../functions/dunsparce-evolution-energy-discard.mjs'),
+    import('../functions/random-both-pokemon.mjs'),
+    import('../functions/reveal-opponent-hand.mjs'),
+    import('../functions/discard-opponent-tools.mjs'),
+    import('../functions/japanese-ability-details.mjs'),
+    import('../functions/japanese-card-detail-field-patches.mjs'),
+    import('../functions/checkup-ability-ko.mjs'),
+    import('../functions/energy-blender.mjs'),
+    import('../functions/moltres-inferno-dance.mjs'),
+    import('../functions/next-turn-team-attack-bonus.mjs'),
+    import('../functions/pack-data-proxy-runtime.mjs'),
+    import('../functions/celesteela-ultra-thrusters.mjs'),
+    import('../functions/bombirdier-retreat-reduction.mjs'),
+    import('../functions/passionate-voice.mjs'),
+    import('../functions/passimian-offroad-pass.mjs'),
+    import('../functions/pack-open-cancellation.mjs'),
+    import('../functions/card-verification-playability.mjs')
+  ]);
+
+  const patches = [
+    ['weakness preview', modules[0].patchWeaknessPreview],
+    ['Team Rocket bonus', modules[1].patchTeamRocketBonus],
+    ['random Active evolution', modules[2].patchRandomActiveEvolution],
+    ['targeted attack healing', modules[3].patchTargetedAttackHeal],
+    ['Active defending effects', modules[4].patchIgnoreActiveDefendingEffects],
+    ['random Energy attachment', modules[5].patchRandomEnergyAttachment],
+    ['Dunsparce evolution discard', modules[6].patchDunsparceEvolutionEnergyDiscard],
+    ['random damage to both boards', modules[7].patchRandomBothPokemon],
+    ['opponent hand reveal', modules[8].patchRevealOpponentHand],
+    ['opponent Tool discard', modules[9].patchDiscardOpponentTools],
+    ['Japanese Ability details', modules[10].patchJapaneseAbilityDetails],
+    ['Japanese card detail fields', modules[11].patchJapaneseCardDetailFields],
+    ['Checkup Ability Knock Out', modules[12].patchCheckupAbilityKnockout],
+    ['Energy Blender', modules[13].patchEnergyBlender],
+    ['Moltres ex Inferno Dance', modules[14].patchMoltresInfernoDance],
+    ['next-turn team attack bonus', modules[15].patchNextTurnTeamAttackBonus],
+    ['pack card-data loader', modules[16].patchPackDataProxyRuntime],
+    ['Celesteela Ultra Thrusters', modules[17].patchCelesteelaUltraThrusters],
+    ['Bombirdier Retreat reduction', modules[18].patchActiveDarknessRetreatReduction],
+    ['Skeledirge Passionate Voice', modules[19].patchPassionateVoice],
+    ['Passimian Off-Road Pass', modules[20].patchPassimianOffroadPass],
+    ['pack opening request cancellation', modules[21].patchPackOpenCancellation],
+    ['card verification/playability separation', modules[22].patchCardVerificationPlayability]
+  ];
+
+  let html = fs.readFileSync('index.html', 'utf8');
+  const failures = [];
+  for (const [name, applyPatch] of patches) {
+    try {
+      const next = applyPatch(html);
+      assert.equal(typeof next, 'string', name + ' must return HTML text');
+      html = next;
+    } catch (error) {
+      failures.push(name + ': ' + String(error?.message || error));
+    }
+  }
+
+  assert.deepEqual(failures, [],
+    'Every Cloudflare middleware patch must apply in the exact production order');
+
+  assert.match(html, /card verification and playability separation v1/,
+    'the card verification fix must be present after the full middleware patch chain');
+  assert.match(html, /card\.dataVerificationStatus === 'not-verified'/,
+    'unverified Japanese details must have a separate display state');
+  assert.match(html, /loadSet\(sourceSet,true,false\)/,
+    'pack opening must request collection data without depending on gameplay loading');
+
+  const gateStart = html.indexOf('function canUnlockSupplementalPokemon(');
+  const gateEnd = html.indexOf('\\n    // Reuse an already-implemented Trainer effect', gateStart);
+  assert.ok(gateStart >= 0 && gateEnd > gateStart,
+    'the supplemental Pokémon playability gate must exist');
+  const gate = html.slice(gateStart, gateEnd);
+  assert.doesNotMatch(gate, /dataVerified/,
+    'Japanese verification status must not gate battle playability');
+  assert.match(gate, /dataVerificationConflicts/,
+    'genuine print-data conflicts must still block automatic unlocking');
+
+  console.log('All Cloudflare runtime patches apply together in production order.');
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
