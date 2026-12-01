@@ -28,8 +28,10 @@ function method(source, signature) {
   const middleware = fs.readFileSync('functions/_middleware.js', 'utf8');
   assert.match(middleware, /import \{ patchWeaknessPreview \} from '\.\/weakness-preview\.mjs'/);
   assert.match(middleware, /url\.pathname !== '\/' && url\.pathname !== '\/index\.html'/);
-  assert.match(middleware, /html = patchWeaknessPreview\(originalHtml\)/,
-    'the Pages middleware must apply the tested patch to the served game page');
+  assert.match(middleware, /\['weakness preview', patchWeaknessPreview\]/,
+    'the Pages middleware must register the tested patch for the served game page');
+  assert.match(middleware, /for \(const \[name, applyPatch\] of htmlPatches\)/,
+    'the Pages middleware must apply registered patches independently');
 
   const routes = JSON.parse(fs.readFileSync('_routes.json', 'utf8'));
   assert.deepEqual(routes, { version: 1, include: ['/', '/index.html', '/api/card-data/*'], exclude: [] },
