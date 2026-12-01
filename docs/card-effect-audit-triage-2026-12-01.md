@@ -4,12 +4,12 @@
 
 - Gameplay shards loaded: **26/26**
 - Cards scanned: **3,377**
-- Remaining parser candidates: **278** (attacks **201**, Abilities **77**)
-- Unique candidate print IDs: **276**
-- Unique effect-text families: **201** (attack **155**, Ability **46**)
-- Repeated text families: **55**; single-print families: **146**
+- Remaining parser candidates: **276** (attacks **199**, Abilities **77**)
+- Unique candidate print IDs: **274**
+- Unique effect-text families: **200** (attack **154**, Ability **46**)
+- Repeated text families: **54**; single-print families: **146**
 
-These are parser-review candidates, **not 278 confirmed unsupported effects**. Some can be implemented by card-specific handlers outside the generic parser. Each candidate must be checked against generic parsing, card-specific handlers, and the actual battle execution path.
+These are parser-review candidates, **not 276 confirmed unsupported effects**. Some can be implemented by card-specific handlers outside the generic parser. Each candidate must be checked against generic parsing, card-specific handlers, and the actual battle execution path.
 
 ## Completed implementation batches — 2026-12-01
 
@@ -42,6 +42,15 @@ These are parser-review candidates, **not 278 confirmed unsupported effects**. S
 - Applied the handler after the shared Active-only Weakness preview patch in both the Cloudflare middleware and the effect audit. Added `tests/battle-ignore-active-defending-effects-regression.js` for player/CPU, Active Weakness and reduction, timed damage prevention, first-hit prevention, and Bench isolation.
 - Audit delta: **281 → 278** candidates; attacks **204 → 201**; Abilities remain **77**; unique candidate IDs **279 → 276**.
 - Latest full regression and both audits passed: https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46556638708
+
+### Random Energy-zone attachment to the Bench
+- Added shared parsing and runtime handling for Sableye's Jeweled Gift on `b3a-040` and `pb-070`.
+- Randomly selects one Energy type from the attack's listed eight types that is actually available in the acting player's Energy Zone, then attaches exactly one to the Bench Pokémon selected through the existing target picker.
+- Player and CPU execution use the same resolver. Empty or incompatible Energy Zones do not fabricate an Energy, and an invalid Bench target never redirects attachment to the Active Pokémon.
+- Added `tests/battle-random-energy-attachment-regression.js` for parsing, available-type filtering, random selection, selected-target isolation, player/CPU execution, and empty/no-valid-type handling.
+- Applied the patch in the Cloudflare middleware and the effect audit chain.
+- Audit delta: **278 → 276** candidates; attacks **201 → 199**; Abilities remain **77**; unique candidate IDs **276 → 274**.
+- Latest full regression and both audits passed: https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46557042797
 
 ## Highest-leverage repeated effect families
 
