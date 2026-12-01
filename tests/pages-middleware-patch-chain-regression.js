@@ -16,6 +16,7 @@ const assert=require('node:assert/strict');
     ['opponent hand reveal',(await import('../functions/reveal-opponent-hand.mjs')).patchRevealOpponentHand],
     ['opponent Tool discard',(await import('../functions/discard-opponent-tools.mjs')).patchDiscardOpponentTools],
     ['Japanese Ability details',(await import('../functions/japanese-ability-details.mjs')).patchJapaneseAbilityDetails],
+    ['Checkup Ability Knock Out',(await import('../functions/checkup-ability-ko.mjs')).patchCheckupAbilityKnockout],
     ['Energy Blender',(await import('../functions/energy-blender.mjs')).patchEnergyBlender],
     ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime]
   ];

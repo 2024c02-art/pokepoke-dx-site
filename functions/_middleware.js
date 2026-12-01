@@ -15,6 +15,8 @@ import { patchPackDataProxyRuntime } from './pack-data-proxy-runtime.mjs';
 import { patchCelesteelaUltraThrusters } from './celesteela-ultra-thrusters.mjs';
 import { patchActiveDarknessRetreatReduction } from './bombirdier-retreat-reduction.mjs';
 import { patchPassionateVoice } from './passionate-voice.mjs';
+import { patchPassimianOffroadPass } from './passimian-offroad-pass.mjs';
+import { patchPackOpenCancellation } from './pack-open-cancellation.mjs';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -47,7 +49,9 @@ export async function onRequest(context) {
     ['Celesteela Ultra Thrusters', patchCelesteelaUltraThrusters],
     ['Bombirdier Retreat reduction', patchActiveDarknessRetreatReduction],
     ['Skeledirge Passionate Voice', patchPassionateVoice],
-    ['pack card-data loader', patchPackDataProxyRuntime]
+    ['Passimian Off-Road Pass', patchPassimianOffroadPass],
+    ['pack card-data loader', patchPackDataProxyRuntime],
+    ['pack opening request cancellation', patchPackOpenCancellation]
   ];
 
   // A failure in one independent patch must not skip later runtime patches.
