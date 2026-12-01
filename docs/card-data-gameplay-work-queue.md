@@ -28,15 +28,18 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **261**
-  - Attack-text candidates: **195**
+- Remaining unparsed effect candidates: **259**
+  - Attack-text candidates: **193**
   - Ability-text candidates: **66**
-- Unique candidate card IDs: **259**; unique effect-text families remain subject to per-card implementation checks.
+- Unique candidate card IDs: **257**; unique effect-text families remain subject to per-card implementation checks.
 - The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), and opponent Active Pokémon Tool discard (Purrloin A3B-045) are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
 ### Completed this batch
 - Separated exact-print verification status from battle eligibility: missing Japanese localization no longer automatically blocks a Pokémon whose gameplay data and effect handlers are complete; real field conflicts and unsupported effects remain blocking.
+- Implemented the exact-print card verification/playability separation and confirmed that Japanese localization gaps no longer block a gameplay-complete Pokémon when effects are supported; true conflicts, incomplete gameplay fields, and unsupported attack/Ability handlers still block deck registration.
+- Fixed Moltres ex (A1-047 and reprint A4b-067) Inferno Dance: flip three coins, then attach one Fire Energy for each heads to any Benched Fire Pokémon. Player chooses each attachment target; CPU uses a legal Fire Bench target. Added dedicated player/CPU, zero-to-three heads, multi-target, invalid-target, and Active/Bench source regressions.
+- Full CI after Moltres integration: all regression tests and Cloudflare Pages deployment succeeded. Effect audit loaded 26/26 shards and scanned 3,377 cards; parser candidates decreased from 195 to 193 attacks and remain 66 Abilities (259 total candidate entries, 257 unique card IDs). Candidates remain provisional pending card-specific runtime checks.
 - Kept verification scoped to the exact print ID rather than copying a reprint peer's incomplete status.
 - Corrected four Dragon-type prints with explicitly absent Weakness: A1-183 ミニリュウ, A1-184 ハクリュー, A1-185 カイリュー, and A1-244 カイリュー (alternate art).
 - Added the verified attack Energy costs for A2-109 ダークライ and A2-110 ダークライex: 悪エネルギー2個 + 無色エネルギー1個.
@@ -1112,3 +1115,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Verified CI run 46569745160: full regression suite passed, all 26/26 gameplay shards loaded, and all 3,377 gameplay cards were audited. Effect candidates: 195 attacks + 66 Abilities = 261 total (previously 266).
 - Japanese detail audit: 3,882/3,882 catalogue print records present; field-level completeness remains 1,010/3,558 Pokémon prints complete and 2,548 incomplete. Trainer effect text is present for 99/324 records; 225 require review/completion.
 - Still required: manual public-page Mewtwo pack opening, online P2P Passimian choice synchronization, and continued Japanese field-level detail completion.
+
+## Latest verification update — 2026-12-01
+
+- Main commit: `e1af667bed4f20b492339e713636b394f3716b61`; Cloudflare Pages deployment and the complete `tests/*.js` regression workflow both succeeded.
+- Card verification/playability split: a missing Japanese verification flag is no longer sufficient to prevent deck registration. A Pokémon is still blocked when gameplay fields are incomplete, exact-print field conflicts exist, an attack Energy cost is unparsed, or an attack/Ability effect lacks a supported handler.
+- Moltres ex Inferno Dance is now implemented and regression-tested for three coin flips and one Fire Energy attachment per heads, with player allocation across any Benched Fire Pokémon and a CPU attachment path.
+- Effect parser audit: 26/26 gameplay shards loaded; 3,377 cards scanned; 193 attack candidates + 66 Ability candidates = 259 candidate entries; 257 unique candidate card IDs. The two Moltres Inferno Dance print candidates (A1-047 and A4b-067) are excluded because their runtime handler is separately implemented and tested. Remaining candidates are not automatically classified as unsupported.
+- Japanese detail audit remains 3,882/3,882 catalogue print IDs present; 1,119/3,558 Pokémon print records have all required Japanese fields and 2,439 have one or more field-level gaps. Trainer effect text is present for 99/324 records; 225 still need review/completion.
+- Pack-opening cancellation, catalogue preservation, Dragonite/Rare Candy, deck construction, KO/weakness/retaliation, and the current battle regression tests are included in the successful full CI run. A manual browser check of the public Mewtwo pack flow is still required; CI success does not substitute for that manual check.
