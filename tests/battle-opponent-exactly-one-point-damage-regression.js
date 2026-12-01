@@ -3,8 +3,9 @@
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const {patchTeamRocketBonus}=require('../functions/team-rocket-bonus.mjs');
+const {patchWeaknessPreview}=require('../functions/weakness-preview.mjs');
 
-const html=patchTeamRocketBonus(fs.readFileSync('index.html','utf8'));
+const html=patchTeamRocketBonus(patchWeaknessPreview(fs.readFileSync('index.html','utf8')));
 
 function method(source,name,signature){
   const start=source.indexOf(signature||('\n      '+name+'('));
