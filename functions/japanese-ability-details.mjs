@@ -41,7 +41,7 @@ export function patchJapaneseAbilityDetails(html) {
   }
   const detailJson = html.slice(jsonStart, detailEnd);
   for (const id of Object.keys(japaneseAbilityPatches)) {
-    const keyPattern = new RegExp('"' + id.replace(/[.*+?^\x24{}()|[\]\\]/g, '\\$&') + '"\\s*:');
+    const keyPattern = new RegExp('"' + id + '"\\s*:');
     if (!keyPattern.test(detailJson)) {
       throw new Error('Japanese card detail block does not contain ' + id + '.');
     }

@@ -10,7 +10,7 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   const html = fs.readFileSync('index.html', 'utf8');
   const report = audit(html);
   const detailStart = html.indexOf('const JAPANESE_CARD_DETAILS = ');
-  const detailEnd = html.indexOf(';\\n    const japaneseCardDetail', detailStart);
+  const detailEnd = html.indexOf(';\n    const japaneseCardDetail', detailStart);
   assert.ok(detailStart >= 0 && detailEnd > detailStart, 'embedded detail JSON must exist');
   const details = JSON.parse(html.slice(html.indexOf('{', detailStart), detailEnd));
 
