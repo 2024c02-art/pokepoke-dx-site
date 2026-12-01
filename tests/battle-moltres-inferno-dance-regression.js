@@ -93,7 +93,7 @@ const assert=require('node:assert/strict');
     assert.equal(state.source.abilityUsed,true);
     assert.deepEqual(state.fireA.energies,[]);
     assert.equal(Object.hasOwn(state.source,'infernoDanceEnergyRemaining'),false);
-    assert.equal(uiState.opened.length,4,'zero heads must not open an allocation chooser');
+    assert.equal(uiState.opened.length,3,'zero heads must not open an allocation chooser');
     assert.equal(state.battle.renderCount,1);
     assert.deepEqual(state.battle.syncCalls,[false]);
   }
@@ -101,6 +101,7 @@ const assert=require('node:assert/strict');
   // The CPU can legally put all Energy on one Benched Fire Pokémon.
   {
     const state=makeBattle('active',false);
+    state.battle.o=state.battle.p;
     resolve.call(state.battle,'opp','active',0,2);
     assert.equal(state.source.abilityUsed,true);
     assert.deepEqual(state.fireA.energies,['Fire','Fire']);

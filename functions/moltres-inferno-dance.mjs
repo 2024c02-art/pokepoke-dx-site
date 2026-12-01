@@ -1,5 +1,5 @@
 const METHOD_SIGNATURE = "resolveMoltresAbility(side, sourceZ, sourceI, benchIndex) {";
-const METHOD_END = "\n      }, resolveMiraidonAbility";
+const NEXT_METHOD_SIGNATURE = "resolveMiraidonAbility(";
 const BRANCH_START = "if (c.id === 'c_moltres_ex') {";
 const BRANCH_END = "if (c.id === 'c_miraidon_ex')";
 
@@ -67,6 +67,17 @@ const BRANCH_REPLACEMENT = [
 "        "
 ].join('\n');
 
+function replaceMethodBeforeNextExactlyOnce(source, startMarker, nextMethodMarker, replacement, label) {
+  const count = source.split(startMarker).length - 1;
+  if (count !== 1) throw new Error('Expected one ' + label + ' start; found ' + count + '.');
+  const start = source.indexOf(startMarker);
+  const nextMethod = source.indexOf(nextMethodMarker, start + startMarker.length);
+  if (nextMethod < 0) throw new Error('Could not find next method after ' + label + '.');
+  const closingDelimiter = source.lastIndexOf('},', nextMethod);
+  if (closingDelimiter < start) throw new Error('Could not find ' + label + ' closing delimiter.');
+  return source.slice(0, start) + replacement + source.slice(closingDelimiter + 2);
+}
+
 function replaceBetweenExactlyOnce(source, startMarker, endMarker, replacement, label) {
   const startCount = source.split(startMarker).length - 1;
   if (startCount !== 1) throw new Error('Expected one ' + label + ' start; found ' + startCount + '.');
@@ -80,10 +91,10 @@ export function patchMoltresInfernoDance(html) {
   if (typeof html !== 'string') throw new TypeError('Expected HTML source text.');
   if (html.includes('Moltres ex Inferno Dance runtime patch v1')) return html;
 
-  let patched = replaceBetweenExactlyOnce(
+  let patched = replaceMethodBeforeNextExactlyOnce(
     html,
     METHOD_SIGNATURE,
-    METHOD_END,
+    NEXT_METHOD_SIGNATURE,
     '/* Moltres ex Inferno Dance runtime patch v1 */\n' + METHOD_REPLACEMENT,
     'Moltres Ability resolver'
   );
