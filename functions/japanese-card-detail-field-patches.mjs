@@ -40,7 +40,16 @@ const japaneseCardDetailFieldPatches = {
   "A3-005": { nameJa: "マラカッチ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "チクチクさす", damage: "40", cost: { "草": 1, "無": 1 }, effect: "" }] },
   "A3-006": { nameJa: "カブルモ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ずつき", damage: "10", cost: { "無": 1 }, effect: "" }] },
   "A3-007": { nameJa: "ボクレー", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ひっかける", damage: "20", cost: { "草": 1 }, effect: "" }] },
-  "A3-008": { nameJa: "オーロット", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 3, retreatEnergyIcons: ["無", "無", "無"], attacks: [{ name: "ツメできりさく", damage: "80", cost: { "草": 2, "無": 1 }, effect: "" }] }
+  "A3-008": { nameJa: "オーロット", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 3, retreatEnergyIcons: ["無", "無", "無"], attacks: [{ name: "ツメできりさく", damage: "80", cost: { "草": 2, "無": 1 }, effect: "" }] },
+
+  "A3-009": { nameJa: "モクロー", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "このは", damage: "20", cost: { "草": 1 }, effect: "" }] },
+  "A3-010": { nameJa: "モクロー", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], replaceAttackListFrom: [], attackList: [{ name: "ちょくげきひこう", damage: "", cost: { "草": 1 }, effect: "相手のポケモン1匹に10ダメージ。" }] },
+  "A3-011": { nameJa: "フクスロー", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "するどいはね", damage: "30", cost: { "草": 1 }, effect: "" }] },
+  "A3-012": { nameJa: "ジュナイパーex", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], replaceAttackListFrom: [{ name: "きずをうちぬく", damage: "80" }], attackList: [{ name: "きずをうちぬく", damage: "", cost: { "無": 2 }, effect: "ダメージを受けている相手のポケモン1匹に100ダメージ。" }, { name: "はっぱカッター", damage: "80", cost: { "草": 2 }, effect: "" }] },
+  "A3-013": { nameJa: "アゴジムシ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "かじる", damage: "10", cost: { "無": 1 }, effect: "" }] },
+  "A3-014": { nameJa: "カリキリ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "このは", damage: "20", cost: { "草": 1 }, effect: "" }] },
+  "A3-015": { nameJa: "ラランテス", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], replaceAttackListFrom: [], attackList: [{ name: "はなふぶき", damage: "", cost: { "草": 1 }, effect: "相手のポケモン全員に20ダメージ。" }] },
+  "A3-016": { nameJa: "ネマシュ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ふむ", damage: "10", cost: { "無": 1 }, effect: "" }] }
 };
 
 function applyOneCardPatch(card, patch, id, runtime = false) {
@@ -59,6 +68,19 @@ function applyOneCardPatch(card, patch, id, runtime = false) {
       throw new Error("Refusing to overwrite a conflicting Weakness value for " + id + ".");
     }
     card.weaknessValue = patch.weaknessValue;
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, "attackList")) {
+    const current = Array.isArray(card.attacks) ? card.attacks : [];
+    const currentJson = JSON.stringify(current);
+    const replacementJson = JSON.stringify(patch.attackList);
+    const previousJson = JSON.stringify(patch.replaceAttackListFrom || []);
+    if (currentJson !== previousJson && currentJson !== replacementJson) {
+      throw new Error("Refusing to replace a conflicting attack list for " + id + ".");
+    }
+    card.attacks = patch.attackList.map(attack => ({
+      ...attack,
+      cost: attack.cost ? { ...attack.cost } : attack.cost
+    }));
   }
   for (const attackPatch of patch.attacks || []) {
     if (!Array.isArray(card.attacks)) throw new Error("Attack list missing for " + id + ".");
@@ -134,6 +156,19 @@ export function patchJapaneseCardDetailFields(html) {
             throw new Error('Conflicting Japanese Weakness value for ' + id + '.');
           }
           card.weaknessValue = patch.weaknessValue;
+        }
+        if (Object.prototype.hasOwnProperty.call(patch, 'attackList')) {
+          const current = Array.isArray(card.attacks) ? card.attacks : [];
+          const currentJson = JSON.stringify(current);
+          const replacementJson = JSON.stringify(patch.attackList);
+          const previousJson = JSON.stringify(patch.replaceAttackListFrom || []);
+          if (currentJson !== previousJson && currentJson !== replacementJson) {
+            throw new Error('Conflicting attack list for ' + id + '.');
+          }
+          card.attacks = patch.attackList.map(attack => ({
+            ...attack,
+            cost: attack.cost ? { ...attack.cost } : attack.cost
+          }));
         }
         for (const attackPatch of patch.attacks || []) {
           if (!Array.isArray(card.attacks)) throw new Error('Missing attack list for ' + id + '.');

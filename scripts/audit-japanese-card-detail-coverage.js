@@ -67,6 +67,19 @@ function audit(html, fieldPatches = {}) {
       }
       card.weaknessValue = patch.weaknessValue;
     }
+    if (Object.prototype.hasOwnProperty.call(patch, 'attackList')) {
+      const current = Array.isArray(card.attacks) ? card.attacks : [];
+      const currentJson = JSON.stringify(current);
+      const replacementJson = JSON.stringify(patch.attackList);
+      const previousJson = JSON.stringify(patch.replaceAttackListFrom || []);
+      if (currentJson !== previousJson && currentJson !== replacementJson) {
+        throw new Error('Japanese card detail audit found conflicting attack list for ' + id);
+      }
+      card.attacks = patch.attackList.map(attack => ({
+        ...attack,
+        cost: attack.cost ? { ...attack.cost } : attack.cost
+      }));
+    }
     for (const attackPatch of patch.attacks || []) {
       const matches = (Array.isArray(card.attacks) ? card.attacks : [])
         .filter(attack => attack && attack.name === attackPatch.name);
