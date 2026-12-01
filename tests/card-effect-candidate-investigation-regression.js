@@ -75,4 +75,14 @@ for(const marker of ['copiedAttackIdx','shuffle','returnToDeck','deck','coinCoun
   if(index>=0)console.log('ATTACK_SNIPPET',marker,attack.slice(Math.max(0,index-450),Math.min(attack.length,index+1200)).replace(/\s+/g,' '));
 }
 
+for(const marker of ['isGenomeHack','c_moltres_ex','c_ditto','c_aerodactyl','returnToDeck','opp.deck.push','opp.hand.push']){
+  const index=attack.indexOf(marker);
+  console.log('ATTACK_MARKER',marker,index);
+  if(index>=0)console.log('ATTACK_DETAIL',marker,attack.slice(Math.max(0,index-500),Math.min(attack.length,index+1700)).replace(/\s+/g,' '));
+}
+for(const marker of ['c_moltres_ex','c_ditto','c_aerodactyl','c_mew_ex','isGenomeHack']){
+  const index=html.indexOf(marker);
+  console.log('HTML_MARKER',marker,index);
+  if(index>=0)console.log('HTML_DETAIL',marker,html.slice(Math.max(0,index-300),Math.min(html.length,index+850)).replace(/\s+/g,' '));
+}
 console.log('Card-effect candidate source investigation completed.');
