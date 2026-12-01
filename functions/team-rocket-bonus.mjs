@@ -1,0 +1,36 @@
+const PARSER_ANCHOR = "        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);";
+const PARSER_INSERT = "        if((m=t.match(/^If your opponent's Active Pokémon has [“\\"]Team Rocket[”\\"] in its name, this attack does (\\d+) more damage\\.?$/i)))return {bonusVsTeamRocketOpponentActive:Number(m[1])};\\n";
+
+const ACTIVE_ONLY_WEAKNESS_BLOCK = `        // Keep previews and actual damage on one Active-only Weakness rule.
+        // CPU target evaluation also previews Benched Pokémon; those must never
+        // receive the +20 bonus because Weakness applies only in the Active Spot.
+        const weaknessResult=this.attackDamageWithActiveWeakness(
+          defInst,dmg,attC.type,attC.isEx,!!atk.genericEffect?.ignoreWeakness
+        );
+        return {
+          final:weaknessResult.final,
+          isWeak:weaknessResult.isWeak,
+          isProtected:this.isAttackProtected(defInst)
+        };`;
+
+const TEAM_ROCKET_DAMAGE_BLOCK = `        const teamRocketBonus=Number(atk.genericEffect?.bonusVsTeamRocketOpponentActive)||0;
+        const opponentBoard=side==='player'?this.o:this.p;
+        if(teamRocketBonus>0&&opponentBoard?.active===defInst&&/team\\s+rocket/i.test(String(defC?.name||''))){
+          dmg+=teamRocketBonus;
+        }
+` + ACTIVE_ONLY_WEAKNESS_BLOCK;
+
+function replaceExactlyOnce(source, needle, replacement, label) {
+  const count=source.split(needle).length-1;
+  if(count!==1)throw new Error('Expected one '+label+' anchor; found '+count+'.');
+  return source.replace(needle,replacement);
+}
+
+export function patchTeamRocketBonus(html) {
+  if(typeof html!=='string')throw new TypeError('Expected HTML source text.');
+  let patched=replaceExactlyOnce(html,PARSER_ANCHOR,PARSER_INSERT+PARSER_ANCHOR,'generic-effect parser');
+  patched=replaceExactlyOnce(patched,ACTIVE_ONLY_WEAKNESS_BLOCK,TEAM_ROCKET_DAMAGE_BLOCK,'Active-only damage calculation');
+  return patched;
+}
+
+export { PARSER_ANCHOR, ACTIVE_ONLY_WEAKNESS_BLOCK };
