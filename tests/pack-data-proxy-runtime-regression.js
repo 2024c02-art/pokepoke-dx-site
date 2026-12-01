@@ -33,8 +33,8 @@ const assert=require('node:assert/strict');
     'collection-only and full loads must not share a pending task');
   assert.match(executeOpenSource,/CARD_DATA_SUPPLEMENT\.loadSet\(sourceSet,true,false\)/,
     'booster opening must request collection data without requiring gameplay data');
-  assert.match(patched,/CARD_DATA_SUPPLEMENT\.loadSet\(code,true\)/,
-    'the card-list screen must still be able to request its full detail data');
+  assert.match(patched,/CARD_DATA_SUPPLEMENT\\.loadSet\\(sourceSet,true\\)/,
+    'the pack-list screen must retain the full collection and gameplay loader');
 
   const fetchShard=new Function('return ({'+source+'}).fetchShard;')();
   const originalFetch=global.fetch;
