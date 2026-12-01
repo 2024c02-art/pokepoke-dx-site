@@ -1,5 +1,5 @@
 const PARSER_ANCHOR = "        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);";
-const PARSER_INSERT = "        if(/^This attack's damage isn't affected by Weakness or by any effects on your opponent's Active (?:Pokémon|Pokemon)$/i.test(t))return {ignoreWeakness:true,ignoreOpponentActiveEffects:true};\n";
+const PARSER_INSERT = "        if(/^This attack's damage isn't affected by Weakness or by any effects on your opponent's Active (?:Pokémon|Pokemon)$/i.test(t))return {ignoreOpponentActiveEffects:true};\n";
 const CALC_DEFENDER_ANCHOR = "        const attC = CARD_MAP[attInst.cardId], defC = CARD_MAP[defInst.cardId];";
 const CALC_WEAKNESS_ANCHOR = "        const isWeak = !atk.genericEffect?.ignoreWeakness && defC.weakness && defC.weakness !== 'None' && defC.weakness === attC.type && dmg > 0;";
 const CALC_FINAL_ANCHOR = "        const final=this.attackDamageAfterDefenses(defInst,dmg,attC.type,attC.isEx);";
