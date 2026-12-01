@@ -15,8 +15,8 @@ const assert=require('node:assert/strict');
   const source=patched.slice(start,end);
   assert.match(source,/\/api\/card-data\/'\+encodeURIComponent\(code\)\+'\/'\+encodeURIComponent\(kind\)/,
     'card shards must be loaded from same-origin Pages API');
-  assert.match(source,/raw\.githubusercontent\.com/,
-    'raw GitHub should be the final direct fallback after Pages and jsDelivr');
+  assert.doesNotMatch(source,/raw\.githubusercontent\.com/,
+    'the browser must not perform direct GitHub card-data requests');
   assert.match(source,/Array\.isArray\(data\)/,
     'the fetched response must be validated as an array before marking the set loaded');
 
@@ -144,21 +144,15 @@ const assert=require('node:assert/strict');
           status:404,headers:{'content-type':'application/json'}
         });
       }
-      if(requests.length===3){
-        return new Response(JSON.stringify({error:'cdn_temporarily_unavailable'}),{
-          status:503,headers:{'content-type':'application/json'}
-        });
-      }
       return new Response(JSON.stringify([{id:'a1-001'}]),{
         status:200,headers:{'content-type':'application/json'}
       });
     };
     const recoveredAfterStructured404=await fetchShard.call({},'a1','gameplay');
     assert.deepEqual(recoveredAfterStructured404,[{id:'a1-001'}],
-      'a structured Pages 404 must not prevent fallback to the raw card-data source');
-    assert.equal(requests.length,4,'the loader must try Pages cache, Pages no-store, jsDelivr, then raw GitHub');
+      'a structured Pages 404 must not prevent fallback to the independent jsDelivr mirror');
+    assert.equal(requests.length,3,'the loader must try Pages cache, Pages no-store, then jsDelivr');
     assert.equal(requests[2].url,'https://cdn.jsdelivr.net/gh/PocketDecks/pokemon-tcg-pocket-cards@main/data/v5/a1/a1.gameplay.min.json');
-    assert.equal(requests[3].url,'https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/main/data/v5/a1/a1.gameplay.min.json');
 
     requests=[];
     global.fetch=async(url,options)=>{
@@ -168,7 +162,7 @@ const assert=require('node:assert/strict');
       });
     };
     await assert.rejects(fetchShard.call({},'a1','gameplay'),/カードデータ取得失敗 a1\/gameplay/);
-    assert.equal(requests.length,4,'all independent sources must be exhausted before failing');
+    assert.equal(requests.length,3,'both Pages attempts and the independent CDN mirror must be exhausted before failing');
 
     requests=[];
     global.fetch=async(url,options)=>{
