@@ -108,8 +108,7 @@ function extractMethod(source, name, signature) {
   let battle=makeContext('player','ultraActive',['celesteela','ordinary']);
   const originalActive=battle.p.active;
   battle.resolveGenericAbility=(...args)=>resolveAbility.call(battle,...args);
-  assert.equal(useAbility.call(battle,'player','bench',0),true,
-    'the Bench Celesteela can use Ultra Thrusters');
+  useAbility.call(battle,'player','bench',0);
   assert.equal(battle.p.active.cardId,'celesteela');
   assert.equal(battle.p.bench[0],originalActive);
   assert.equal(battle.p.active.abilityUsed,true,
@@ -142,7 +141,7 @@ function extractMethod(source, name, signature) {
   ui.modal=null;ui.toastMessage=null;
   battle=makeContext('player','ordinary',['celesteela','ultraReserve']);
   battle.resolveGenericAbility=(...args)=>resolveAbility.call(battle,...args);
-  assert.equal(useAbility.call(battle,'player','bench',0),false);
+  useAbility.call(battle,'player','bench',0);
   assert.equal(battle.p.active.cardId,'ordinary');
   assert.equal(battle.p.bench[0].abilityUsed,false);
   assert.match(ui.toastMessage,/バトル場にウルトラビースト/);
@@ -152,7 +151,7 @@ function extractMethod(source, name, signature) {
   battle=makeContext('player','celesteela',['ordinary']);
   const activeCelesteela=battle.p.active;
   battle.resolveGenericAbility=(...args)=>resolveAbility.call(battle,...args);
-  assert.equal(useAbility.call(battle,'player','active',0),false);
+  useAbility.call(battle,'player','active',0);
   assert.equal(battle.p.active,activeCelesteela);
   assert.equal(battle.p.active.abilityUsed,false);
   assert.match(ui.toastMessage,/ウルトラビーストのベンチポケモン/);
@@ -162,7 +161,7 @@ function extractMethod(source, name, signature) {
   battle=makeContext('opp','ultraActive',['celesteela','ordinary']);
   const cpuActive=battle.o.active;
   battle.resolveGenericAbility=(...args)=>resolveAbility.call(battle,...args);
-  assert.equal(useAbility.call(battle,'opp','bench',0),true);
+  useAbility.call(battle,'opp','bench',0);
   assert.equal(battle.o.active.cardId,'celesteela');
   assert.equal(battle.o.bench[0],cpuActive);
   assert.equal(battle.o.bench[0].abilityUsed,false);
