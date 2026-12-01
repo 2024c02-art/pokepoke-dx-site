@@ -79,7 +79,7 @@ const assert = require('node:assert/strict');
     'pack opening must request collection data without depending on gameplay loading');
 
   const gateStart = html.indexOf('function canUnlockSupplementalPokemon(');
-  const gateEnd = html.indexOf('\\n    // Reuse an already-implemented Trainer effect', gateStart);
+  const gateEnd = html.indexOf('\n    // Reuse an already-implemented Trainer effect', gateStart);
   assert.ok(gateStart >= 0 && gateEnd > gateStart,
     'the supplemental Pokémon playability gate must exist');
   const gate = html.slice(gateStart, gateEnd);
