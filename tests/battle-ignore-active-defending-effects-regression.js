@@ -94,8 +94,8 @@ for(const side of ['player','opp']){
     hasPokemonNamed(){return false;}
   },ctxMethods);
   benchContext[side==='player'?'o':'p'].bench=[benchDefender];
-  assert.equal(calc.call(benchContext,attacker,attack,benchDefender,side).final,30,
-    side+' attack must not bypass effects on an opposing Benched Pokémon');
+  assert.equal(calc.call(benchContext,attacker,attack,benchDefender,side).final,10,
+    side+' attack must still apply Bench damage reduction while bypassing only the opposing Active');
 }
 
 // "Ignore opposing Active effects" must bypass the separate first-hit prevention hook too.
