@@ -41,7 +41,6 @@ The print IDs below share the same effect text. Grouping prevents duplicate impl
 
 | Copies | Kind | Print IDs | Effect family |
 |---:|---|---|---|
-| 6 | Attack | b1-050, b3-105, b4b-059, b4b-145, b4b-277, b4b-329 | Randomly evolve this Pokémon from a matching card in the deck |
 | 4 | Ability | b3-004, b4b-009, b4b-243, pb-079 | Evolved Pokémon can use attacks from previous Evolutions |
 | 4 | Ability | b3-025, b4b-044, b4b-267, pb-049 | Victory Star: re-flip coin results for a Fire Pokémon's attack |
 | 3 | Ability | b2-097, b4b-138, b4b-325 | Basic Pokémon in play have no Abilities |
@@ -56,7 +55,6 @@ The print IDs below share the same effect text. Grouping prevents duplicate impl
 | 3 | Attack | a1-047, a4b-067, pa-025 | Three coin flips determine Fire Energy attached to Bench |
 | 2 | Attack | b2-079, b4-089 | Discard a Stadium in play |
 | 2 | Attack | b3-024, pb-057 | Burn opponent Active if a Stadium is in play |
-| 2 | Attack | b1a-035, pb-034 | Heal 20 damage from one own Pokémon |
 | 2 | Attack | b4-135, pb-100 | Move any amount of Energy among own Pokémon |
 
 ## Triage sequence
