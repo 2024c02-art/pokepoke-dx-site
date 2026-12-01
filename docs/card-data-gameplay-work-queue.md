@@ -1148,3 +1148,10 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added `tests/battle-passimian-offroad-pass-p2p-regression.js` for parser recognition, request/ACK ordering, revision progression, duplicate-request handling, Energy movement, one-time counter-effect resolution, points, and turn synchronization.
 - The patch was applied against the current full `index.html` in an in-memory regression simulation and verified as idempotent. A live two-client P2P match remains the final manual verification; this is separate from the CPU and local-player tests in `tests/battle-passimian-offroad-pass-regression.js`.
 - The public Cloudflare Pages Mewtwo-pack opening check is still outstanding; the upstream shard and fallback regressions do not replace that deployed-site verification.
+
+## Final browser fallback for pack data — 2026-12-02
+
+- Extended the browser-side shard loader beyond the two same-origin Pages API attempts and jsDelivr: when both Pages attempts and jsDelivr fail, it now makes one final request to the original `raw.githubusercontent.com` shard URL.
+- Added runtime regressions proving the final raw GitHub fallback can recover from three preceding failures and that the loader reports an error only after all four requests fail.
+- The full `index.html` runtime patch was applied in an in-memory simulation; idempotency, the raw fallback recovery path, and the exhausted-sources error path passed.
+- This is additional transport resilience, not proof that the current public Pages deployment can open packs. The live Mewtwo-pack opening remains unverified from this environment.
