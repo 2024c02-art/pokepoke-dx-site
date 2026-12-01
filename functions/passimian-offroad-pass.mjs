@@ -5,7 +5,7 @@ const UPDATED_RESOLVE_SIGNATURE = "      resolveKnockoutBatch({attackingSide=nul
 const KO_PREVENTION_ANCHOR = "        if(attackingSide&&defenderSide){\n          const defenderBoard=boards[defenderSide];";
 const KO_PREVENTION_REPLACEMENT = "        if(!resumeAfterOffroadPass&&attackingSide&&defenderSide){\n          const defenderBoard=boards[defenderSide];";
 const COUNTER_ANCHOR = "        if(attackingSide&&defenderSide&&attackingInst&&defendingInst&&boards[defenderSide]?.active===defendingInst&&defendingInst.hp<=0){";
-const PRE_KO_TRIGGER_ANCHOR = COUNTER_ANCHOR.slice("const COUNTER_ANCHOR = ".length,-1);
+const PRE_KO_TRIGGER_ANCHOR = "        if(attackingSide&&defenderSide&&attackingInst&&defendingInst&&boards[defenderSide]?.active===defendingInst&&defendingInst.hp<=0){";
 const PRE_KO_TRIGGER_REPLACEMENT = "        if(!resumeAfterOffroadPass&&attackingSide&&defenderSide&&attackingInst&&defendingInst&&boards[defenderSide]?.active===defendingInst&&defendingInst.hp<=0){";
 const OFFROAD_INSERTION_ANCHOR = "        const knockedOut=[];";
 
