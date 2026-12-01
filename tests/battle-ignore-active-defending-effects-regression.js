@@ -39,7 +39,7 @@ const calc=new Function('CARD_MAP','return ({'+[
 ].join(',')+'}).calcDamagePreview;')({
   attacker:{type:'Fighting',isEx:false},
   reducer:{weakness:'Fighting',ability:{genericEffect:{passiveDamageReduction:30}}},
-  shielded:{weakness:'Fighting',ability:{genericEffect:{preventDamageFromOpponentEx:true}}},
+  shielded:{weakness:'Fighting'},
   firstHit:{weakness:'Fighting',ability:{genericEffect:{preventFirstAttackDamageOnce:true}}},
   clean:{weakness:'Fighting'}
 });
@@ -75,15 +75,15 @@ for(const side of ['player','opp']){
   assert.equal(ordinary.final,30,side+' normal attack must still add Weakness then apply 30 damage reduction');
   assert.equal(ordinary.isWeak,true,side+' normal attack still receives Weakness');
 
-  const protectedDefender={cardId:'shielded',hp:100,maxHp:100,energies:[]};
+  const protectedDefender={cardId:'shielded',hp:100,maxHp:100,energies:[],preventAttackDamageUntilTurn:4};
   const protectedContext=Object.assign(boardFor(side,attacker,protectedDefender),{
     turn:4,
     hasPokemonNamed(){return false;}
   },ctxMethods);
   assert.equal(calc.call(protectedContext,attacker,attack,protectedDefender,side).final,40,
-    side+' attack must bypass the defending Active ex-damage prevention Ability');
+    side+' attack must bypass the defending Active damage-prevention effect');
   assert.equal(calc.call(protectedContext,attacker,normalAttack,protectedDefender,side).final,0,
-    side+' ordinary attack must still be prevented by the defending Ability');
+    side+' ordinary attack must still be prevented by the defending Active effect');
 
   // The wording only bypasses effects on the opponent's Active Pokémon, not on a Benched Pokémon.
   const benchDefender={cardId:'reducer',hp:100,maxHp:100,energies:[]};
