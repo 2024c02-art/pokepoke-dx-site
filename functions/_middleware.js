@@ -2,6 +2,7 @@ import { patchWeaknessPreview } from './weakness-preview.mjs';
 import { patchTeamRocketBonus } from './team-rocket-bonus.mjs';
 import { patchRandomActiveEvolution } from './random-active-evolution.mjs';
 import { patchTargetedAttackHeal } from './targeted-attack-heal.mjs';
+import { patchIgnoreActiveDefendingEffects } from './ignore-active-defending-effects.mjs';
 import { patchRandomBothPokemon } from './random-both-pokemon.mjs';
 import { patchRevealOpponentHand } from './reveal-opponent-hand.mjs';
 import { patchDiscardOpponentTools } from './discard-opponent-tools.mjs';
@@ -26,6 +27,7 @@ export async function onRequest(context) {
     html = patchTeamRocketBonus(html);
     html = patchRandomActiveEvolution(html);
     html = patchTargetedAttackHeal(html);
+    html = patchIgnoreActiveDefendingEffects(html);
     html = patchRandomBothPokemon(html);
     html = patchRevealOpponentHand(html);
     html = patchDiscardOpponentTools(html);
