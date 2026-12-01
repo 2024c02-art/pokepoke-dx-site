@@ -44,7 +44,10 @@ export function patchNextTurnTeamAttackBonus(html) {
   patched = replaceExactlyOnce(
     patched,
     initAnchor,
-    "          lastKOByOpponentAttack: {turn:-1,types:[]}, sweetsRelayUsedTurn: -1, sweetsRelayUses: 0,\n" +\n      "          nextTurnTeamAttackDamageBonus: 0,\n" +\n      "          nextTurnTeamAttackDamageBonusUntilTurn: 0,\n" +\n      "          retreated: false, retreatDiscount: 0, dmgBonus: 0",
+    "          lastKOByOpponentAttack: {turn:-1,types:[]}, sweetsRelayUsedTurn: -1, sweetsRelayUses: 0,\n" +
+      "          nextTurnTeamAttackDamageBonus: 0,\n" +
+      "          nextTurnTeamAttackDamageBonusUntilTurn: 0,\n" +
+      "          retreated: false, retreatDiscount: 0, dmgBonus: 0",
     "side initialization fields"
   );
 
