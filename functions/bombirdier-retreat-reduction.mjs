@@ -12,7 +12,7 @@ function replaceExactlyOnce(source,needle,replacement,label){
 export function patchActiveDarknessRetreatReduction(html){
   if(typeof html!=='string')throw new TypeError('Expected HTML source text.');
   if(html.includes(MARKER))return html;
-  let patched=replaceExactlyOnce(html,ABILITY_TYPE_ANCHOR,ABILITY_TYPE_ANCHOR+'\\n'+ABILITY_TYPE_INSERT,'Ability type helper');
+  let patched=replaceExactlyOnce(html,ABILITY_TYPE_ANCHOR,ABILITY_TYPE_ANCHOR+'\n'+ABILITY_TYPE_INSERT,'Ability type helper');
   patched=replaceExactlyOnce(patched,RETREAT_REDUCTION_ANCHOR,RETREAT_REDUCTION_REPLACEMENT,'Active retreat reduction calculation');
   return patched.replace("      getEffectiveRetreatCost(side,inst) {","      "+MARKER+"\n      getEffectiveRetreatCost(side,inst) {");
 }
