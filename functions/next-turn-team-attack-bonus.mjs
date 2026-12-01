@@ -40,11 +40,11 @@ export function patchNextTurnTeamAttackBonus(html) {
     "team attack bonus effect resolution"
   );
 
-  const initAnchor = "          sweetsRelayUses: 0,\n          retreated: false,";
+  const initAnchor = "          lastKOByOpponentAttack: {turn:-1,types:[]}, sweetsRelayUsedTurn: -1, sweetsRelayUses: 0,\n          retreated: false, retreatDiscount: 0, dmgBonus: 0";
   patched = replaceExactlyOnce(
     patched,
     initAnchor,
-    "          sweetsRelayUses: 0,\n          nextTurnTeamAttackDamageBonus: 0,\n          nextTurnTeamAttackDamageBonusUntilTurn: 0,\n          retreated: false,",
+    "          lastKOByOpponentAttack: {turn:-1,types:[]}, sweetsRelayUsedTurn: -1, sweetsRelayUses: 0,\n" +\n      "          nextTurnTeamAttackDamageBonus: 0,\n" +\n      "          nextTurnTeamAttackDamageBonusUntilTurn: 0,\n" +\n      "          retreated: false, retreatDiscount: 0, dmgBonus: 0",
     "side initialization fields"
   );
 
