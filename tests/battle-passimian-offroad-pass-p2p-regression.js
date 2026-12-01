@@ -82,7 +82,6 @@ const assert=require('node:assert/strict');
       beginRemoteChoiceWait(kind){this.pendingRemoteChoice=kind;},
       endRemoteChoiceWait(){this.pendingRemoteChoice=null;},
       sendBoardAck(extra={}){
-        this.localBoardRevision++;
         this.sentAck={
           ...extra,
           senderRevision:this.localBoardRevision,
