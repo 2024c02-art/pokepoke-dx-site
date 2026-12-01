@@ -148,6 +148,67 @@ async function checkAllCollectionSets() {
   console.log('[Pages smoke] all ' + COLLECTION_SET_CODES.length + ' collection set APIs are healthy.');
 }
 
+async function checkGameplaySet(code) {
+  const url = BASE_URL + '/api/card-data/' + code + '/gameplay';
+  let lastError = null;
+
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const response = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: { accept: 'application/json' },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      });
+      if (!response.ok) {
+        throw new Error('HTTP ' + response.status + ' ' + (await response.text()).slice(0, 180));
+      }
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.toLowerCase().includes('application/json')) {
+        throw new Error('Unexpected content-type: ' + (contentType || '(missing)'));
+      }
+      const cards = await response.json();
+      if (!Array.isArray(cards) || cards.length === 0) {
+        throw new Error('Response was not a non-empty card array.');
+      }
+      const setCards = cards.filter(card => card && card.set_code === code && typeof card.id === 'string');
+      if (setCards.length === 0) {
+        throw new Error('No gameplay records matched set_code=' + code + '.');
+      }
+      console.log('[Pages smoke] gameplay ' + code + ': OK (' + setCards.length + ' set records)');
+      return setCards.length;
+    } catch (error) {
+      lastError = error;
+      console.log('[Pages smoke] gameplay ' + code + ' attempt ' + attempt + '/4 failed: ' +
+        String(error?.message || error));
+      if (attempt < 4) await sleep(1500);
+    }
+  }
+
+  throw new Error('Deployed gameplay API check failed for ' + code + ': ' +
+    String(lastError?.message || lastError));
+}
+
+async function checkAllGameplaySets() {
+  let cursor = 0;
+  const failures = [];
+  const worker = async () => {
+    while (cursor < COLLECTION_SET_CODES.length) {
+      const code = COLLECTION_SET_CODES[cursor++];
+      try {
+        await checkGameplaySet(code);
+      } catch (error) {
+        failures.push(String(error?.message || error));
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, () => worker()));
+  if (failures.length) {
+    throw new Error('One or more public gameplay shards failed: ' + failures.join(' | '));
+  }
+  console.log('[Pages smoke] all ' + COLLECTION_SET_CODES.length + ' gameplay set APIs are healthy.');
+}
+
 async function checkPublicAppShell() {
   const requiredMarkers = [
     'CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true,false)',
@@ -201,8 +262,9 @@ async function checkPublicAppShell() {
   // Check both shards concurrently so the deployment retry window stays bounded.
   await Promise.all(checks.map(checkShard));
   await checkAllCollectionSets();
+  await checkAllGameplaySets();
   await checkPublicAppShell();
-  console.log('[Pages smoke] Mewtwo pack data, all collection sets, A1 gameplay API, and public app shell are healthy.');
+  console.log('[Pages smoke] Mewtwo pack data, all 26 collection and gameplay sets, and public app shell are healthy.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
