@@ -86,6 +86,19 @@ const assert=require('node:assert/strict');
     assert.equal(calls.length,2,'both allowed sources should be attempted');
 
     calls=[];
+    global.fetch=async(url)=>{
+      calls.push(String(url));
+      return new Response(JSON.stringify(calls.length===1?[]:[{id:'a1-001'}]),{status:200});
+    };
+    const recoveredAfterEmpty=await proxy.onRequest({
+      request:new Request('https://example.pages.dev/api/card-data/a1/collection'),
+      params:{code:'a1',kind:'collection'}
+    });
+    assert.equal(recoveredAfterEmpty.status,200,'an empty primary shard must fall back to the independent CDN');
+    assert.deepEqual(await recoveredAfterEmpty.json(),[{id:'a1-001'}]);
+    assert.equal(calls.length,2,'an empty primary response must trigger the CDN fallback');
+
+    calls=[];
     global.fetch=async(url)=>{calls.push(String(url));return new Response('<html>bad gateway</html>',{status:200});};
     const invalidJson=await proxy.onRequest({
       request:new Request('https://example.pages.dev/api/card-data/a1/collection'),
