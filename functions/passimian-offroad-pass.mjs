@@ -143,7 +143,7 @@ export function patchPassimianOffroadPass(html){
       label:'Off-Road Pass insertion after KO-trigger effects'
     },
     {
-      needle:'\n      resolveKnockoutBatch(',
+      needle:'\n'+RESOLVE_SIGNATURE,
       replacement:'\n'+OFFROAD_METHODS+'\n'+UPDATED_RESOLVE_SIGNATURE,
       label:'Knockout batch signature and method insertion'
     },
