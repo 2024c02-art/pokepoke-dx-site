@@ -27,6 +27,9 @@ const parserContext={
 assert.deepEqual(parse.call(parserContext,'Heal 20 damage from 1 of your Pokémon.'),
   {healOwnPokemonTarget:20},
   'Sweet Scent must parse a single-Pokémon healing target and amount');
+assert.deepEqual(parse.call(parserContext,'Heal 30 damage from 1 of your Pokémon.'),
+  {healOwnPokemonTarget:30},
+  'the same handler must preserve different printed healing amounts');
 
 const attack=method(patched,'attack','\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
 assert.match(attack,/genericHealOwnPokemonTarget=Number\(atk\.genericEffect\?\.healOwnPokemonTarget\|\|0\)/);
