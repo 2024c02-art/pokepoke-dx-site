@@ -26,3 +26,25 @@ for(const signature of [
   console.log('[pack-ui-diagnostic] method '+signature+' snippet='+
     html.slice(at,end>at?Math.min(end+8,at+12000):at+12000).replace(/\s+/g,' '));
 }
+
+
+for(const signature of [
+  'preparePackSwipe(packId)',
+  'openTenPacks(packId)',
+  'startSwipe(',
+  'handleSwipe',
+  'completeSwipe',
+  'renderPulled(pulled)',
+  'resetStage()'
+]){
+  const at=html.indexOf(signature);
+  if(at<0){console.log('[pack-ui-diagnostic] method '+signature+' NOT FOUND');continue;}
+  const end=html.indexOf('\n      },',at);
+  console.log('[pack-ui-diagnostic] method '+signature+' snippet='+
+    html.slice(at,end>at?Math.min(end+8,at+9000):at+9000).replace(/\s+/g,' '));
+}
+for(const id of ['pack-stage','pack-swipe-stage','pack-ten-stage','pack-results']){
+  const at=html.indexOf('id="'+id+'"');
+  console.log('[pack-ui-diagnostic] markup '+id+'='+
+    (at<0?'NOT FOUND':html.slice(Math.max(0,at-500),at+4000).replace(/\s+/g,' ')));
+}
