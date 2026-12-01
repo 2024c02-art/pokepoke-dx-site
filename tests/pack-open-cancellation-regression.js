@@ -18,7 +18,10 @@ const assert=require('node:assert/strict');
     assert.ok(end>start,'could not find end for '+name);
     return source.slice(start,end+8);
   }
-  const openSource=method(patched,'executeOpen','      executeOpen(packId, count, requestToken = null) {','\n      sortResults(');
+  const openStart=patched.indexOf('      executeOpen(packId, count, requestToken = null) {');
+  const openEnd=patched.indexOf('\n      sortResults(',openStart);
+  assert.ok(openStart>=0&&openEnd>openStart,'could not locate executeOpen method boundaries');
+  const openSource=patched.slice(openStart,openEnd);
   const resetSource=method(patched,'resetStage','\n      resetStage() {','\n      }\n    };');
   assert.match(openSource,/activeRequestToken!==this\.openingRequestToken/,
     'a late load result must verify that its request is still current');
