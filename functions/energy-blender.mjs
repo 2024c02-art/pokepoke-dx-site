@@ -1,6 +1,72 @@
 const PARSER_ANCHOR = "        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);";
 const PARSER_INSERT = "        if(/^You may move any amount of Energy from your (?:Pokémon|Pokemon) in play to your other (?:Pokémon|Pokemon) in any way you like\\.?$/i.test(t))return {moveEnergyAnyAmount:true};\n";
 const ATTACK_ANCHOR = "\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {";
+const CPU_ENERGY_METHOD = [
+  "      chooseCpuEnergyBlenderMoves(side){",
+  "        if(side!=='opp'||!this.o?.active||!this.p?.active)return [];",
+  "        const board=this.o,opponent=this.p;",
+  "        const slots=[{zone:'active',index:0,inst:board.active},...(board.bench||[]).map((inst,index)=>({zone:'bench',index,inst}))].filter(slot=>slot.inst);",
+  "        const energyState=slots.map(slot=>(slot.inst.energies||[]).map(type=>({type,moved:false})));",
+  "        const scoreBoard=()=>{",
+  "          let total=0;",
+  "          for(let slotIndex=0;slotIndex<slots.length;slotIndex++){",
+  "            const slot=slots[slotIndex];",
+  "            const simulated={...slot.inst,energies:energyState[slotIndex].map(token=>token.type)};",
+  "            let best=0;",
+  "            for(const attack of CARD_MAP[simulated.cardId]?.attacks||[]){",
+  "              const cost=Array.isArray(attack.cost)?attack.cost:[];",
+  "              const ready=this.canPay(simulated,cost);",
+  "              const required={};",
+  "              for(const type of cost){if(type!=='Colorless')required[type]=(required[type]||0)+1;}",
+  "              const held={};",
+  "              for(const type of simulated.energies){held[type]=(held[type]||0)+1;}",
+  "              const missingTyped=Object.entries(required).reduce((sum,[type,count])=>sum+Math.max(0,count-(held[type]||0)),0);",
+  "              const missingTotal=Math.max(0,cost.length-simulated.energies.length);",
+  "              const damage=Number(this.calcDamagePreview(simulated,attack,opponent.active,'opp')?.final??attack.damage??0)||0;",
+  "              let value=ready?100+damage*0.35:Math.max(0,70-missingTyped*30-missingTotal*20)+damage*0.03;",
+  "              if(ready&&damage>=opponent.active.hp)value+=250+Number(CARD_MAP[opponent.active.cardId]?.pointValue||1)*40;",
+  "              if(slot.zone==='active')value+=4;",
+  "              best=Math.max(best,value);",
+  "            }",
+  "            total+=best;",
+  "          }",
+  "          return total;",
+  "        };",
+  "        let currentScore=scoreBoard();",
+  "        const moves=[];",
+  "        const tokenLimit=energyState.reduce((sum,items)=>sum+items.length,0);",
+  "        for(let step=0;step<tokenLimit;step++){",
+  "          let bestMove=null;",
+  "          for(let sourceIndex=0;sourceIndex<slots.length;sourceIndex++){",
+  "            for(let energyIndex=0;energyIndex<energyState[sourceIndex].length;energyIndex++){",
+  "              const token=energyState[sourceIndex][energyIndex];",
+  "              if(token.moved)continue;",
+  "              for(let destinationIndex=0;destinationIndex<slots.length;destinationIndex++){",
+  "                if(destinationIndex===sourceIndex)continue;",
+  "                energyState[sourceIndex].splice(energyIndex,1);",
+  "                energyState[destinationIndex].push(token);",
+  "                const nextScore=scoreBoard();",
+  "                energyState[destinationIndex].pop();",
+  "                energyState[sourceIndex].splice(energyIndex,0,token);",
+  "                const gain=nextScore-currentScore;",
+  "                if(gain>1&&(!bestMove||gain>bestMove.gain)){",
+  "                  bestMove={sourceIndex,energyIndex,destinationIndex,token,gain,nextScore};",
+  "                }",
+  "              }",
+  "            }",
+  "          }",
+  "          if(!bestMove)break;",
+  "          const [token]=energyState[bestMove.sourceIndex].splice(bestMove.energyIndex,1);",
+  "          token.moved=true;",
+  "          energyState[bestMove.destinationIndex].push(token);",
+  "          const source=slots[bestMove.sourceIndex],destination=slots[bestMove.destinationIndex];",
+  "          moves.push({sourceZone:source.zone,sourceIndex:source.index,energyType:token.type,destinationZone:destination.zone,destinationIndex:destination.index});",
+  "          currentScore=bestMove.nextScore;",
+  "        }",
+  "        return moves;",
+  "      },"
+].join('\\n');
+
 const ENERGY_METHODS = [
   "      beginEnergyBlenderChoice(side,atkIdx,copiedAttackIdx,choice){",
   "        const board=side==='player'?this.p:this.o;",
@@ -87,7 +153,7 @@ const CHOICE_ANCHOR = "        if(atk.genericEffect?.discardHandCardOrFail){";
 const CHOICE_INSERT = [
   "        if(ge.moveEnergyAnyAmount&&!choice?.energyBlenderResolved){",
   "          if(side==='player'){this.beginEnergyBlenderChoice(side,atkIdx,copiedAttackIdx,choice);return;}",
-  "          choice={...(choice||{}),energyBlenderResolved:true,energyBlenderMoves:[]};",
+  "          choice={...(choice||{}),energyBlenderResolved:true,energyBlenderMoves:this.chooseCpuEnergyBlenderMoves(side)};",
   "        }",
   ""
 ].join('\n');
@@ -102,7 +168,7 @@ export function patchEnergyBlender(html){
   const marker='/* Energy Blender shared transfer v1 */';
   if(html.includes(marker))return html;
   let patched=replaceExactlyOnce(html,PARSER_ANCHOR,PARSER_INSERT+PARSER_ANCHOR,'generic attack-effect parser');
-  patched=replaceExactlyOnce(patched,ATTACK_ANCHOR,'\n'+ENERGY_METHODS+ATTACK_ANCHOR,'Energy Blender battle methods');
+  patched=replaceExactlyOnce(patched,ATTACK_ANCHOR,'\n'+CPU_ENERGY_METHOD+'\n'+ENERGY_METHODS+ATTACK_ANCHOR,'Energy Blender battle methods');
   patched=replaceExactlyOnce(patched,CHOICE_ANCHOR,CHOICE_INSERT+CHOICE_ANCHOR,'Energy Blender player choice');
   patched=replaceExactlyOnce(patched,RESOLVE_ANCHOR,
     "        if(ge.moveEnergyAnyAmount&&choice?.energyBlenderResolved){\n          this.applyEnergyBlenderMoves(side,choice.energyBlenderMoves||[]);\n        }\n"+RESOLVE_ANCHOR,
