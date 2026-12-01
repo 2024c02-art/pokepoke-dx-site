@@ -10,15 +10,15 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present under the strict audit rules: **1,009**
-- Pokémon with one or more detail-field gaps to review: **2,549**
+- Pokémon with all required Japanese detail fields present under the strict audit rules: **1,015**
+- Pokémon with one or more detail-field gaps to review: **2,543**
 - Pokémon records missing attack entries: **230**
 - Attack entries missing Energy-cost data: **2,263**
 - Attack entries missing an explicit effect-text field: **2,253**
 - Attack entries missing damage notation: **69**
 - Pokémon records missing Weakness data: **144**
 - Pokémon records missing Retreat Cost data: **2,441**
-- Ability entries missing one or more required fields: **325**
+- Ability entries missing one or more required fields: **319**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
 - Trainer print records with effect-text gaps: **225**
@@ -59,6 +59,9 @@ These are **field-completeness review candidates**, not proof that every null/em
 - Verified and supplied Japanese Ability entries for six additional A1 prints: A1-209 / A1-249 ポリゴン（データスキャン）, A1-243 マタドガス（もれだすガス）, A1-245 ピジョット（おいはらう）, and A1-261 / A1-277 ゲンガーex（かげのじゅばく）. Each print ID is patched independently while retaining the same verified text for the corresponding same-effect reprint.
 - Extended the Ability regression to cover all eighteen A1 prints patched so far and the updated completeness totals.
 - Source check: matching Japanese print pages on pokemontcgpocket.app and Japanese card-list references; these are community-maintained references, not official Pokémon publications.
+
+- Verified and supplied six Japanese Ability entries from the A3 set: A3-021 コソクムシ（にげごし）, A3-048 アシレーヌ（ヒールメロディ）, A3-054 ナマコブシ（とびだすなかみ）, A3-066 オドリドリ（しんぴのまもり）, A3-080 キュワワー（フラワーガード）, and A3-087 ルナアーラex（サイココネクト）. The text was checked against Japanese print references, including energy-type symbols where source pages render icons instead of text.
+- Extended the Japanese Ability regression to cover the six A3 entries and updated completeness totals. These Ability descriptions do not by themselves claim that every corresponding battle effect is implemented; effect-runtime coverage remains a separate audit.
 
 ### Current next priorities
 1. Verify and complete Japanese card-detail fields in print/set batches, beginning with Ability records and attack costs/effect text that have identifiable source references; keep uncertainty explicit.

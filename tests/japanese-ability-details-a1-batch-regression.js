@@ -45,7 +45,13 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
     'A1-245': ['ピジョット', 'おいはらう', '自分の番に1回使える。相手のバトルポケモンをベンチポケモンと入れ替える。'],
     'A1-249': ['ポリゴン', 'データスキャン', '自分の番に1回使える。自分の山札を上から1枚見て、もとにもどす。'],
     'A1-261': ['ゲンガーex', 'かげのじゅばく', 'このポケモンがバトル場にいるかぎり、相手は手札からサポートを出して使えない。'],
-    'A1-277': ['ゲンガーex', 'かげのじゅばく', 'このポケモンがバトル場にいるかぎり、相手は手札からサポートを出して使えない。']
+    'A1-277': ['ゲンガーex', 'かげのじゅばく', 'このポケモンがバトル場にいるかぎり、相手は手札からサポートを出して使えない。'],
+    'A3-021': ['コソクムシ', 'にげごし', '最初の自分の番、このポケモンのにげるためのエネルギーを、すべてなくす。'],
+    'A3-048': ['アシレーヌ', 'ヒールメロディ', '自分の番に1回使える。自分の水ポケモン全員のHPを30回復。'],
+    'A3-054': ['ナマコブシ', 'とびだすなかみ', 'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けてきぜつしたとき、ワザを使ったポケモンに50ダメージ。'],
+    'A3-066': ['オドリドリ', 'しんぴのまもり', 'このポケモンは、相手の「ポケモンex」からワザのダメージを受けない。'],
+    'A3-080': ['キュワワー', 'フラワーガード', 'このポケモンがいるかぎり、超エネルギーがついている自分のポケモン全員は、特殊状態にならず、受けている特殊状態は、すべて回復。'],
+    'A3-087': ['ルナアーラex', 'サイココネクト', '自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。']
   };
 
   for (const [id, [nameJa, abilityName, effect]] of Object.entries(expected)) {
@@ -63,9 +69,9 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   for (const id of Object.keys(expected)) {
     assert.ok(!incompleteIds.has(id), id + ' must no longer have an Ability detail gap');
   }
-  assert.equal(report.summary.completePokemonDetailRecords, 1009);
-  assert.equal(report.summary.incompletePokemonDetailRecords, 2549);
-  assert.equal(report.summary.abilityEntriesMissingFields, 325);
+  assert.equal(report.summary.completePokemonDetailRecords, 1015);
+  assert.equal(report.summary.incompletePokemonDetailRecords, 2543);
+  assert.equal(report.summary.abilityEntriesMissingFields, 319);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
   assert.ok(patchedHtml.includes('/* Japanese ability detail patch v1 */'));
