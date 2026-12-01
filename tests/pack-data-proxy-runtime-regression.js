@@ -15,8 +15,10 @@ const assert=require('node:assert/strict');
   const source=patched.slice(start,end);
   assert.match(source,/\/api\/card-data\/'\+encodeURIComponent\(code\)\+'\/'\+encodeURIComponent\(kind\)/,
     'card shards must be loaded from same-origin Pages API');
-  assert.doesNotMatch(source,/raw\.githubusercontent\.com/,
-    'the browser must not perform direct GitHub card-data requests');
+  assert.match(source,/raw\.githubusercontent\.com\/PocketDecks\/pokemon-tcg-pocket-cards\/main\/data\/v5\//,
+    'the browser must retain raw GitHub as a final independent fallback');
+  assert.ok(source.indexOf('https://cdn.jsdelivr.net') < source.indexOf('https://raw.githubusercontent.com'),
+    'the browser must try jsDelivr before the raw GitHub fallback');
   assert.match(source,/Array\.isArray\(data\)/,
     'the fetched response must be validated as an array before marking the set loaded');
 
@@ -169,12 +171,26 @@ const assert=require('node:assert/strict');
     requests=[];
     global.fetch=async(url,options)=>{
       requests.push({url:String(url),cache:options?.cache});
+      if(requests.length<=3)return new Response(JSON.stringify({error:'upstream_unavailable'}),{
+        status:503,headers:{'content-type':'application/json'}
+      });
+      return new Response(JSON.stringify([{id:'a1-001'}]),{status:200,headers:{'content-type':'application/json'}});
+    };
+    const recoveredAfterCdnFailure=await fetchShard.call({},'a1','gameplay');
+    assert.deepEqual(recoveredAfterCdnFailure,[{id:'a1-001'}],
+      'the browser must recover from Pages and jsDelivr failures through raw GitHub');
+    assert.equal(requests.length,4,'the final raw GitHub fallback should be tried after both Pages requests and jsDelivr');
+    assert.equal(requests[3].url,'https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/main/data/v5/a1/a1.gameplay.min.json');
+
+    requests=[];
+    global.fetch=async(url,options)=>{
+      requests.push({url:String(url),cache:options?.cache});
       return new Response(JSON.stringify({error:'upstream_unavailable'}),{
         status:503,headers:{'content-type':'application/json'}
       });
     };
     await assert.rejects(fetchShard.call({},'a1','gameplay'),/カードデータ取得失敗 a1\/gameplay/);
-    assert.equal(requests.length,3,'both Pages attempts and the independent CDN mirror must be exhausted before failing');
+    assert.equal(requests.length,4,'all allowed sources must be exhausted before failing');
 
     requests=[];
     global.fetch=async(url,options)=>{
