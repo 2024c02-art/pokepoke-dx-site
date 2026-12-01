@@ -123,9 +123,10 @@ async function main() {
     import('../functions/random-both-pokemon.mjs'),
     import('../functions/reveal-opponent-hand.mjs'),
     import('../functions/discard-opponent-tools.mjs'),
-    import('../functions/energy-blender.mjs')
+    import('../functions/energy-blender.mjs'),
+    import('../functions/celesteela-ultra-thrusters.mjs')
   ]);
-  const html = energyBlenderPatch.patchEnergyBlender(
+  const html = celesteelaPatch.patchCelesteelaUltraThrusters(energyBlenderPatch.patchEnergyBlender(
     discardToolsPatch.patchDiscardOpponentTools(
     revealHandPatch.patchRevealOpponentHand(
       randomTargetPatch.patchRandomBothPokemon(
@@ -145,7 +146,7 @@ async function main() {
       )
     )
     )
-  );
+  ));
   const parsers = loadParsers(html);
   const codes = getSetCodes(html);
   const report = { source: BASE, generatedAt: new Date().toISOString(), sets: [], candidates: [] };
