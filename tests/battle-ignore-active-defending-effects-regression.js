@@ -99,7 +99,7 @@ for(const side of ['player','opp']){
 // "Ignore opposing Active effects" must bypass the separate first-hit prevention hook too.
 const firstHitDefender={cardId:'firstHit',hp:100,maxHp:100,firstAttackDamagePrevented:false};
 const firstHitContext=Object.assign(boardFor('player',{cardId:'attacker'},firstHitDefender),{
-  turn:4,hasPokemonNamed(){return false;}
+  turn:4,hasPokemonNamed(){return false;},log(){}
 },ctxMethods);
 assert.equal(firstHitContext.preventFirstAttackDamage(firstHitDefender,40,false),0,
   'ordinary damage still activates first-hit prevention');
