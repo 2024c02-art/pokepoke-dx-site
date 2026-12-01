@@ -28,14 +28,18 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **269**
+- Remaining unparsed effect candidates: **266**
   - Attack-text candidates: **195**
-  - Ability-text candidates: **74**
-- Unique candidate card IDs: **267**; unique effect-text families: **197** (152 attack, 45 Ability); repeated families: **51**.
+  - Ability-text candidates: **71**
+- Unique candidate card IDs: **264**; unique effect-text families: **196** (152 attack, 44 Ability); repeated families: **50**.
 - The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), and opponent Active Pokémon Tool discard (Purrloin A3B-045) are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
 ### Completed this batch
+- Implemented Bombirdier's Villainous Delivery for prints `b3-115`, `b4b-151`, and `b4b-332`: each Benched copy reduces the Retreat Cost of its own Active Darkness Pokémon by 1.
+- Added a typed, Bench-scoped passive reduction to the shared retreat-cost calculator. It does not reduce a non-Darkness Active Pokémon or Bombirdier while Bombirdier is Active; multiple Benched copies stack and the final cost is clamped at zero.
+- Added `tests/bombirdier-retreat-reduction-regression.js`, connected the runtime patch to Cloudflare and the effect audit, and tested parser output plus player/CPU cost calculations.
+- Latest audit delta: **269 → 266** candidates; attacks **195 → 195**; Abilities **74 → 71**; unique candidate IDs **267 → 264**; effect-text families **197 → 196**.
 - Implemented Celesteela's Ultra Thrusters Ability for the three matching prints (`a3a-062`, `a4b-304`, `a4b-305`): retain gameplay `special_tags`, require the Active Pokémon and chosen Bench Pokémon to carry the `ultra_beasts` tag, and share the same resolution with CPU turns.
 - Added `functions/celesteela-ultra-thrusters.mjs`, connected it to the Pages middleware and parser audit, and added player/CPU regressions for the Active/Bench tag gates, switch result, Special Condition cleanup, and Ability-use state.
 - Latest audit delta: **272 → 269** candidates; attacks **195 → 195**; Abilities **77 → 74**; unique candidate IDs **270 → 267**; effect-text families **198 → 197**.
