@@ -4,12 +4,12 @@
 
 - Gameplay shards loaded: **26/26**
 - Cards scanned: **3,377**
-- Remaining parser candidates: **281** (attacks **204**, Abilities **77**)
-- Unique candidate print IDs: **279**
-- Unique effect-text families: **202** (attack **156**, Ability **46**)
-- Repeated text families: **56**; single-print families: **146**
+- Remaining parser candidates: **278** (attacks **201**, Abilities **77**)
+- Unique candidate print IDs: **276**
+- Unique effect-text families: **201** (attack **155**, Ability **46**)
+- Repeated text families: **55**; single-print families: **146**
 
-These are parser-review candidates, **not 281 confirmed unsupported effects**. Some can be implemented by card-specific handlers outside the generic parser. Each candidate must be checked against generic parsing, card-specific handlers, and the actual battle execution path.
+These are parser-review candidates, **not 278 confirmed unsupported effects**. Some can be implemented by card-specific handlers outside the generic parser. Each candidate must be checked against generic parsing, card-specific handlers, and the actual battle execution path.
 
 ## Completed implementation batches — 2026-12-01
 
@@ -35,6 +35,14 @@ These are parser-review candidates, **not 281 confirmed unsupported effects**. S
 - Audit delta: **284 → 281** candidates; attacks **207 → 204**; Abilities remain **77**; unique candidate IDs **282 → 279**.
 - Latest full regression and both audits passed: https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46554899990
 
+### Ignore Weakness and effects on the opponent's Active Pokémon
+- Added a shared `ignoreOpponentActiveEffects` parser/runtime path for the Swift attack wording on Ledian `b2-002`, Staryu `b4-032`, and Starmie `b4-033`.
+- The attack damage to the opponent's Active Pokémon bypasses Weakness, Active damage reduction/prevention, and the separate first-hit damage-prevention hook. The bypass is scoped to the opponent's Active target; Benched Pokémon keep normal Bench damage handling.
+- Kept the existing protection gate for secondary Special Conditions and other non-damage attack effects, so this damage wording does not incorrectly remove status-condition immunity.
+- Applied the handler after the shared Active-only Weakness preview patch in both the Cloudflare middleware and the effect audit. Added `tests/battle-ignore-active-defending-effects-regression.js` for player/CPU, Active Weakness and reduction, timed damage prevention, first-hit prevention, and Bench isolation.
+- Audit delta: **281 → 278** candidates; attacks **204 → 201**; Abilities remain **77**; unique candidate IDs **279 → 276**.
+- Latest full regression and both audits passed: https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46556638708
+
 ## Highest-leverage repeated effect families
 
 The print IDs below share the same effect text. Grouping prevents duplicate implementation work.
@@ -51,7 +59,6 @@ The print IDs below share the same effect text. Grouping prevents duplicate impl
 | 3 | Attack | b2a-003, b4b-023, pb-063 | Choose a board spot and deal 70 damage there after opponent's next turn |
 | 3 | Attack | b2-138, c1-056, pb-030 | +40 damage if a Stadium is in play |
 | 3 | Attack | b3-013, b4b-013, b4b-246 | Defending Pokémon loses Abilities until leaving Active |
-| 3 | Attack | b2-002, b4-032, b4-033 | Ignore Weakness and effects on opponent Active |
 | 3 | Attack | a1-047, a4b-067, pa-025 | Three coin flips determine Fire Energy attached to Bench |
 | 2 | Attack | b2-079, b4-089 | Discard a Stadium in play |
 | 2 | Attack | b3-024, pb-057 | Burn opponent Active if a Stadium is in play |
@@ -59,7 +66,7 @@ The print IDs below share the same effect text. Grouping prevents duplicate impl
 
 ## Triage sequence
 
-1. **Simple shared attack rules:** Stadium conditions, self-return/shuffle, and ignoring Weakness or Active effects. Single-target healing is now covered. Confirm the existing Stadium and damage-prevention state before changing runtime logic.
+1. **Simple shared attack rules:** remaining Stadium conditions and self-return/shuffle effects. Single-target healing and the shared opposing-Active damage bypass are now covered. Confirm the existing Stadium and damage-prevention state before changing runtime logic.
 2. **Energy movement:** Energy Zone multi-attach, typed/random Energy selection, discard-pile attachment, and transfer on Knock Out. Verify types, limits, and KO ordering.
 3. **Attack copying and multi-step effects:** copied attacks, repeated attacks across Knock Outs/promotions, and delayed damage on a chosen spot. Test choice state and CPU/online continuation.
 4. **Global Abilities:** Ability suppression, HP boosts, prior-Evolution attacks, Victory Star re-flips, and persistent protections. Test both boards, timing, and cleanup.
