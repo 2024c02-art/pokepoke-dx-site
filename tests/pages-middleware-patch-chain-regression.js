@@ -16,6 +16,7 @@ const assert=require('node:assert/strict');
     ['opponent hand reveal',(await import('../functions/reveal-opponent-hand.mjs')).patchRevealOpponentHand],
     ['opponent Tool discard',(await import('../functions/discard-opponent-tools.mjs')).patchDiscardOpponentTools],
     ['Japanese Ability details',(await import('../functions/japanese-ability-details.mjs')).patchJapaneseAbilityDetails],
+    ['Energy Blender',(await import('../functions/energy-blender.mjs')).patchEnergyBlender],
     ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime]
   ];
 
@@ -33,6 +34,17 @@ const assert=require('node:assert/strict');
     'the complete middleware chain must leave the pack loader on the same-origin Pages API');
   assert.doesNotMatch(source,/raw\.githubusercontent\.com/,
     'the browser must not perform third-party cross-origin card-data requests');
+
+  assert.match(html,/Energy Blender shared transfer v1/,
+    'the complete Pages patch chain must include the Energy Blender battle resolver');
+  const attackStart=html.indexOf('      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
+  const attackEnd=html.indexOf('\\n      },',attackStart);
+  assert.ok(attackStart>=0&&attackEnd>attackStart,'the production attack method must remain available');
+  const attackSource=html.slice(attackStart,attackEnd);
+  assert.match(attackSource,/moveEnergyAnyAmount&&!choice\\?\\.energyBlenderResolved/,
+    'the Pages patch chain must prompt for Energy Blender choices before resolving an attack');
+  assert.match(attackSource,/applyEnergyBlenderMoves\\(side,choice\\.energyBlenderMoves\\|\\|\\[\\]\\)/,
+    'the Pages patch chain must apply selected Energy transfers during attack resolution');
 
   const middleware=fs.readFileSync('functions/_middleware.js','utf8');
   assert.match(middleware,/for \(const \[name, applyPatch\] of htmlPatches\)/,
