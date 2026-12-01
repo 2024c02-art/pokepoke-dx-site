@@ -64,19 +64,19 @@ const assert=require('node:assert/strict');
   const packCardsEnd=patched.indexOf('\n      closePackCards()',packCardsStart);
   assert.ok(packCardsStart>=0&&packCardsEnd>packCardsStart,'pack catalogue view method must be present');
   const packCardsSource=patched.slice(packCardsStart,packCardsEnd);
-  assert.ok(packCardsSource.includes("const missingCodes=neededCodes.filter(code=>!CARD_DATA_SUPPLEMENT.collectionLoaded.has(code));"),
-    'the catalogue must be displayable as soon as its collection shard is loaded');
-  assert.ok(!packCardsSource.includes("!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(code)"),
-    'pack catalogue visibility must not depend on gameplay data');
-  assert.ok(packCardsSource.includes("CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true,false)"),
-    'a single-pack catalogue view should request collection data only');
+  assert.ok(packCardsSource.includes("const missingCodes=neededCodes.filter(code=>!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(code)||!CARD_DATA_SUPPLEMENT.collectionLoaded.has(code));"),
+    'the catalogue must wait for both collection and gameplay shards before presenting battle eligibility');
+  assert.ok(packCardsSource.includes("CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true)"),
+    'a single-pack catalogue view must load gameplay and collection data');
+  assert.ok(!packCardsSource.includes("CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true,false)"),
+    'collection-only loading must be reserved for opening a pack, not catalog inspection');
   const loadAllCollectionStart=patched.indexOf('async loadAllCollection()');
   const loadAllCollectionEnd=patched.indexOf('\n    };',loadAllCollectionStart);
   assert.ok(loadAllCollectionStart>=0&&loadAllCollectionEnd>loadAllCollectionStart,
     'loadAllCollection method should be present');
   const loadAllCollectionSource=patched.slice(loadAllCollectionStart,loadAllCollectionEnd);
-  assert.ok(loadAllCollectionSource.includes('loadSet(code,true,false)'),
-    'the all-pack catalogue should not fetch gameplay shards unnecessarily');
+  assert.ok(loadAllCollectionSource.includes('loadSet(code,true)'),
+    'the all-pack catalogue should load both gameplay and collection shards');
 
   const executeOpenFunction=new Function('PACKS','PACK_CATALOG_DATA','CARD_DATA_SUPPLEMENT','accountMgr','ui','console',
     'return ({'+executeOpenSource+'}).executeOpen;'
