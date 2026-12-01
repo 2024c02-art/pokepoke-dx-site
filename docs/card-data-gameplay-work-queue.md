@@ -18,7 +18,7 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Attack entries missing damage notation: **69**
 - Pokémon records missing Weakness data: **144**
 - Pokémon records missing Retreat Cost data: **2,441**
-- Ability entries missing one or more required fields: **307**
+- Ability entries missing one or more required fields: **301**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
 - Trainer print records with effect-text gaps: **225**
@@ -72,6 +72,11 @@ These are **field-completeness review candidates**, not proof that every null/em
 - Verified and supplied six alternate-print Japanese Ability entries: A3-165 オドリドリ（しんぴのまもり）, A3-168 キュワワー（フラワーガード）, A3-179 ネッコアラ（ぜったいねむり）, A3-186 ルナアーラex（サイココネクト）, A3-187 ナゲツケサルex（オフロードパス）, and A3-189 ソルガレオex（ライジングロード）. Same-effect reprints use the verified text for the corresponding base print; Fighting/Psychic Energy symbols were resolved to 闘/超エネルギー.
 - These print records still have unrelated attack and/or Retreat Cost gaps, so full record counts remain **1,009 complete / 2,549 incomplete**; missing Ability entries fall from **313 to 307**.
 - Extended the Japanese Ability regression to all thirty-six print IDs patched so far.
+
+- Verified and supplied six more A3 Japanese Ability entries: A3-204 ルナアーラex（サイココネクト）, A3-205 ナゲツケサルex（オフロードパス）, A3-207 ソルガレオex（ライジングロード）, A3-229 プクリン（やすらぎのうた）, A3-234 ゲンガーex（かげのじゅばく）, and A3-238 ルナアーラex（サイココネクト）. Psychic/Fighting Energy icon types were recorded as 超/闘エネルギー.
+- These records also retain separate attack and/or Retreat Cost gaps. Full-record counts stay **1,009 complete / 2,549 incomplete**; missing Ability entries fall from **307 to 301**.
+- Expanded the regression to all forty-two individual print IDs patched so far, including distinct alternate-art IDs.
+- Source check: matching Japanese print pages for A3-204, A3-205, A3-207, A3-229, A3-234, and A3-238.
 
 ### Current next priorities
 1. Verify and complete Japanese card-detail fields in print/set batches, beginning with Ability records and attack costs/effect text that have identifiable source references; keep uncertainty explicit.

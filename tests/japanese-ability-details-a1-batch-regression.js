@@ -63,7 +63,13 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
     'A3-179': ['ネッコアラ', 'ぜったいねむり', 'このポケモンがバトル場にいるかぎり、自分のエネルギーゾーンからこのポケモンにエネルギーをつけるたび、このポケモンをねむりにする。'],
     'A3-186': ['ルナアーラex', 'サイココネクト', '自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。'],
     'A3-187': ['ナゲツケサルex', 'オフロードパス', 'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けてきぜつしたとき、このポケモンから闘エネルギーをすべて、ベンチポケモン1匹につけ替える。'],
-    'A3-189': ['ソルガレオex', 'ライジングロード', 'このポケモンがベンチにいるなら、自分の番に1回使える。このポケモンをバトルポケモンと入れ替える。']
+    'A3-189': ['ソルガレオex', 'ライジングロード', 'このポケモンがベンチにいるなら、自分の番に1回使える。このポケモンをバトルポケモンと入れ替える。'],
+    'A3-204': ['ルナアーラex', 'サイココネクト', '自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。'],
+    'A3-205': ['ナゲツケサルex', 'オフロードパス', 'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けてきぜつしたとき、このポケモンから闘エネルギーをすべて、ベンチポケモン1匹につけ替える。'],
+    'A3-207': ['ソルガレオex', 'ライジングロード', 'このポケモンがベンチにいるなら、自分の番に1回使える。このポケモンをバトルポケモンと入れ替える。'],
+    'A3-229': ['プクリン', 'やすらぎのうた', '自分の番に1回使える。自分のバトルポケモンのHPを20回復。'],
+    'A3-234': ['ゲンガーex', 'かげのじゅばく', 'このポケモンがバトル場にいるかぎり、相手は手札からサポートを出して使えない。'],
+    'A3-238': ['ルナアーラex', 'サイココネクト', '自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。']
   };
 
   for (const [id, [nameJa, abilityName, effect]] of Object.entries(expected)) {
@@ -86,7 +92,7 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   // so this batch must not falsely count them as fully complete Pokémon records.
   assert.equal(report.summary.completePokemonDetailRecords, 1009);
   assert.equal(report.summary.incompletePokemonDetailRecords, 2549);
-  assert.equal(report.summary.abilityEntriesMissingFields, 307);
+  assert.equal(report.summary.abilityEntriesMissingFields, 301);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
   assert.ok(patchedHtml.includes('/* Japanese ability detail patch v1 */'));
