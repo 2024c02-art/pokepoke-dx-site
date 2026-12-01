@@ -60,7 +60,7 @@ assert.equal(retreatCost.call(context(null,[normalBench],ariadosActive,[]),'play
   'Trap Territory must not affect a Pokémon on the opponent Bench');
 assert.equal(retreatCost.call(context(ariadosActive,[],normalActive,[]),'opp',normalActive),2,
   'the Ability must work the same way when the CPU retreats');
-assert.equal(retreatCost.call(context(normalActive,[],null,[ariadosBench1]),'player',freeActive),0,
+assert.equal(retreatCost.call(context(freeActive,[],null,[ariadosBench1]),'player',freeActive),0,
   'a separate no-Retreat-Cost effect must take priority over Trap Territory');
 
 console.log('Ariados Trap Territory parser and Active/Bench/player/CPU/stacking Retreat Cost regressions passed.');
