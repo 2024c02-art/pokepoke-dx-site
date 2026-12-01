@@ -5,8 +5,9 @@ const assert=require('node:assert/strict');
 
 (async()=>{
   const proxy=await import('../functions/card-data-proxy.mjs');
+  const {patchPackDataProxyRuntime}=await import('../functions/pack-data-proxy-runtime.mjs');
   const routes=JSON.parse(fs.readFileSync('_routes.json','utf8'));
-  const html=fs.readFileSync('index.html','utf8');
+  const html=patchPackDataProxyRuntime(fs.readFileSync('index.html','utf8'));
   const start=html.indexOf('      async fetchShard(setCode, kind) {');
   const end=html.indexOf('\n      async loadSet(',start);
   assert.ok(start>=0&&end>start,'CARD_DATA_SUPPLEMENT.fetchShard exists');
