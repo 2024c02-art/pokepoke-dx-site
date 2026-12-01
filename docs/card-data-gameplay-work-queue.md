@@ -1132,3 +1132,10 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added proxy and browser-loader regressions for the case where the primary source responds with HTTP 200 and an empty array while the fallback contains valid records.
 - GitHub Actions regression runs for the four sequential commits in this batch all succeeded; latest run: [46660427406](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46660427406).
 - A manual public Pages API and Mewtwo pack-opening check remains outstanding; CI and upstream-shard checks do not prove the deployed site is serving the latest Pages Function.
+## Bench-only targeted healing completed — 2026-12-01
+
+- Added exact parsing for attacks that say **Heal N damage from 1 of your Benched Pokémon**, retaining a Bench-only target restriction separately from general self-Pokémon healing.
+- The target picker excludes the Active Pokémon for Bench-only healing; the final resolver also rejects an invalid/stale Active selection instead of silently applying the effect to the wrong zone.
+- Added the A4a-063 アズリル 50-damage-heal regression, including a valid Benched target, an invalid Active target, HP-cap behavior, and zero-heal handling.
+- GitHub Actions regression run [46661614800](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46661614800) succeeded.
+- Effect audit delta: **257 → 255** unique candidate IDs; attack candidates **191 → 189**, Ability candidates remain **66**. Supplemental Pokémon eligible while ignoring Japanese-only conflicts: **2,814 → 2,816**.
