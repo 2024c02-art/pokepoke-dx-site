@@ -66,7 +66,7 @@ assert.equal(calc.call(context('player',['Water'],[]),attacker,attack,defender,'
   'an Energy type on only the attacker must not qualify');
 
 assert.equal(calc.call(context('opp',['Fire','Water'],['Water','Darkness']),attacker,attack,defender,'opp').final,50,
-  'CPU Kecleon must use its own Energy types and the player's Active Energy types');
+  "CPU Kecleon must use its own Energy types and the player's Active Energy types");
 assert.equal(calc.call(context('opp',['Fire'],['Water']),attacker,attack,defender,'opp').final,20,
   'CPU Kecleon must not gain damage when the Active Energy types differ');
 
