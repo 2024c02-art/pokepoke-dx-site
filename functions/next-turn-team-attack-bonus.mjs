@@ -1,8 +1,10 @@
 const MARKER = "/* next-turn team attack bonus runtime patch v1 */";
 
 function replaceExactlyOnce(source, anchor, replacement, label) {
-  const count = source.split(anchor).length - 1;
-  if (count !== 1) throw new Error("Expected one " + label + " anchor; found " + count + ".");
+  const first = source.indexOf(anchor);
+  const duplicate = first < 0 ? -1 : source.indexOf(anchor, first + anchor.length);
+  const count = first < 0 ? 0 : duplicate < 0 ? 1 : 2;
+  if (count !== 1) throw new Error('Expected one ' + label + ' anchor; found ' + count + '.');
   return source.replace(anchor, replacement);
 }
 
