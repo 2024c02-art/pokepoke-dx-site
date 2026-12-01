@@ -83,27 +83,42 @@ async function checkShard(check) {
 }
 
 async function checkPublicAppShell() {
-  const response = await fetch(BASE_URL + '/', {
-    method: 'GET',
-    cache: 'no-store',
-    headers: { accept: 'text/html' },
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
-  });
-  if (!response.ok) throw new Error('Public app shell returned HTTP ' + response.status);
-  const contentType = response.headers.get('content-type') || '';
-  if (!contentType.toLowerCase().includes('text/html')) {
-    throw new Error('Public app shell has unexpected content-type: ' + (contentType || '(missing)'));
-  }
-  const html = await response.text();
   const requiredMarkers = [
     'CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true,false)',
     'https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/main/data/v5/',
     'カードデータサーバーから取得できず、開封できませんでした'
   ];
-  for (const marker of requiredMarkers) {
-    if (!html.includes(marker)) throw new Error('Public app shell is missing runtime marker: ' + marker);
+  let lastError = null;
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      const response = await fetch(BASE_URL + '/', {
+        method: 'GET',
+        cache: 'no-store',
+        headers: { accept: 'text/html' },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.toLowerCase().includes('text/html')) {
+        throw new Error('Unexpected content-type: ' + (contentType || '(missing)'));
+      }
+      const html = await response.text();
+      for (const marker of requiredMarkers) {
+        if (!html.includes(marker)) throw new Error('Missing runtime marker: ' + marker);
+      }
+      console.log('[Pages smoke] app shell: OK (collection-only opening and final data fallback are deployed)');
+      return;
+    } catch (error) {
+      lastError = error;
+      console.log('[Pages smoke] app shell attempt ' + attempt + '/' + MAX_ATTEMPTS +
+        ' failed: ' + String(error?.message || error));
+      if (attempt < MAX_ATTEMPTS) await sleep(RETRY_DELAY_MS);
+    }
   }
-  console.log('[Pages smoke] app shell: OK (collection-only opening and final data fallback are deployed)');
+
+  throw new Error('Public app shell did not reach the expected deployment: ' +
+    String(lastError?.message || lastError));
 }
 
 (async () => {
