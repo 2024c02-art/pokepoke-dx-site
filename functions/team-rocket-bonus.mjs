@@ -1,5 +1,5 @@
 const PARSER_ANCHOR = "        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);";
-const PARSER_INSERT = "        if((m=t.match(/^If you haven't gotten any points, this attack does (\\d+) more damage\\.?$/i)))return {bonusIfNoPoints:Number(m[1])};\n        if((m=t.match(/^If your opponent's Active Pokémon has .?Team Rocket.? in its name, this attack does (\\d+) more damage\\.?$/i)))return {bonusVsTeamRocketOpponentActive:Number(m[1])};\n        if((m=t.match(/^If your opponent has gotten exactly (\\d+) points?, this attack does (\\d+) more damage\\.?$/i)))return {bonusIfOpponentHasExactPoints:Number(m[1]),bonusIfOpponentHasExactPointsDamage:Number(m[2])};\n        if((m=t.match(/^If your opponent has exactly (.+) cards in their hand, this attack does (\\d+) more damage$/i))){const sizes=(m[1].match(/\\d+/g)||[]).map(Number);if(sizes.length)return {bonusIfOpponentHandSize:sizes,bonusIfOpponentHandSizeDamage:Number(m[2])};}\n        if((m=t.match(/^If you have the same number of cards in your hand as your opponent, this attack does (\\d+) more damage$/i)))return {bonusIfHandsMatchDamage:Number(m[1])};\n";
+const PARSER_INSERT = "        if((m=t.match(/^If you haven't gotten any points, this attack does (\\d+) more damage\\.?$/i)))return {bonusIfNoPoints:Number(m[1])};\n        if((m=t.match(/^If your opponent's Active Pokémon has .?Team Rocket.? in its name, this attack does (\\d+) more damage\\.?$/i)))return {bonusVsTeamRocketOpponentActive:Number(m[1])};\n        if((m=t.match(/^If your opponent has gotten exactly (\\d+) points?, this attack does (\\d+) more damage\\.?$/i)))return {bonusIfOpponentHasExactPoints:Number(m[1]),bonusIfOpponentHasExactPointsDamage:Number(m[2])};\n        if((m=t.match(/^If your opponent has exactly (.+) cards in their hand, this attack does (\\d+) more damage$/i))){const sizes=(m[1].match(/\\d+/g)||[]).map(Number);if(sizes.length)return {bonusIfOpponentHandSize:sizes,bonusIfOpponentHandSizeDamage:Number(m[2])};}\n        if((m=t.match(/^If you have the same number of cards in your hand as your opponent, this attack does (\\d+) more damage$/i)))return {bonusIfHandsMatchDamage:Number(m[1])};\n        if((m=t.match(/^If this Pokémon and your opponent's Active Pokémon have 1 or more of the same type of Energy attached, this attack does (\\d+) more damage$/i)))return {bonusIfSharedEnergyType:Number(m[1])};\n";
 
 const ACTIVE_ONLY_WEAKNESS_BLOCK = `        // Keep previews and actual damage on one Active-only Weakness rule.
         // CPU target evaluation also previews Benched Pokémon; those must never
@@ -37,6 +37,12 @@ const TEAM_ROCKET_DAMAGE_BLOCK = `        const attackerBoard=side==='player'?th
         const defendingHand=opponentBoard?.hand;
         if(matchingHandBonus>0&&Array.isArray(attackingHand)&&Array.isArray(defendingHand)&&attackingHand.length===defendingHand.length){
           dmg+=matchingHandBonus;
+        }
+        const sharedEnergyBonus=Number(atk.genericEffect?.bonusIfSharedEnergyType)||0;
+        const attackingEnergyTypes=attInst?.energies;
+        const defendingEnergyTypes=opponentBoard?.active?.energies;
+        if(sharedEnergyBonus>0&&Array.isArray(attackingEnergyTypes)&&Array.isArray(defendingEnergyTypes)&&attackingEnergyTypes.some(energy=>defendingEnergyTypes.includes(energy))){
+          dmg+=sharedEnergyBonus;
         }
 ` + ACTIVE_ONLY_WEAKNESS_BLOCK;
 
