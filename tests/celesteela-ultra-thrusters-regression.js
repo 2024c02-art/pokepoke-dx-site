@@ -104,25 +104,34 @@ function extractMethod(source, name, signature) {
     };
   }
 
-  // Celesteela may activate the Ability from the Bench, but only if the Active is an Ultra Beast.
-  let battle=makeContext('player','ultraActive',['celesteela','ordinary','ultraReserve']);
+  // Celesteela may activate the Ability from the Bench; if it is the only Benched Ultra Beast, it may switch itself in.
+  let battle=makeContext('player','ultraActive',['celesteela','ordinary']);
   const originalActive=battle.p.active;
   battle.resolveGenericAbility=(...args)=>resolveAbility.call(battle,...args);
-  assert.equal(useAbility.call(battle,'player','bench',0),false,
-    'the player must choose among eligible Ultra Beasts when several are Benched');
-  assert.ok(ui.modal,'the Ability should open its target selector');
-  assert.match(ui.modal.body,/celesteela/);
-  assert.match(ui.modal.body,/ultraReserve/);
-  assert.doesNotMatch(ui.modal.body,/ordinary/,
-    'non-Ultra-Beasts must never appear as selectable targets');
-  assert.equal(battle.p.bench[0].abilityUsed,false,'opening the target selector must not consume the Ability');
+  assert.equal(useAbility.call(battle,'player','bench',0),true,
+    'the Bench Celesteela can use Ultra Thrusters');
+  assert.equal(battle.p.active.cardId,'celesteela');
+  assert.equal(battle.p.bench[0],originalActive);
+  assert.equal(battle.p.active.abilityUsed,true,
+    'the once-per-turn Ability must be spent on the Celesteela that activated it');
+  assert.equal(battle.p.bench[1].cardId,'ordinary',
+    'ordinary Bench Pokémon are not moved by the switch');
 
+  // With multiple Bench Pokémon, a non-Ultra-Beast index must be rejected while a tagged target is accepted.
+  battle=makeContext('player','ultraActive',['celesteela','ordinary','ultraReserve']);
+  const selectedOriginalActive=battle.p.active;
+  battle.resolveGenericAbility=(...args)=>resolveAbility.call(battle,...args);
+  assert.equal(resolveAbility.call(battle,'player','bench',0,'bench',1),false,
+    'the generic target resolver must reject an ordinary Bench Pokémon');
+  assert.equal(battle.p.active.cardId,'ultraActive');
+  assert.equal(battle.p.bench[0].abilityUsed,false,
+    'a rejected target must not consume the once-per-turn Ability');
   assert.equal(resolveAbility.call(battle,'player','bench',0,'bench',2),true,
     'the selected Benched Ultra Beast should be switched with the Active');
   assert.equal(battle.p.active.cardId,'ultraReserve');
-  assert.equal(battle.p.bench[2],originalActive,
+  assert.equal(battle.p.bench[2],selectedOriginalActive,
     'the previous Active must occupy the selected Bench slot');
-  assert.deepEqual(originalActive.statusEffects,[],
+  assert.deepEqual(selectedOriginalActive.statusEffects,[],
     'switching the Active must clear its Special Conditions');
   assert.equal(battle.p.bench[1].cardId,'ordinary',
     'unselected non-Ultra-Beast Pokémon must remain in place');
