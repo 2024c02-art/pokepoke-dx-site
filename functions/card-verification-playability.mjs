@@ -2,8 +2,10 @@ const PATCH_MARKER = "/* card verification and playability separation v1 */";
 const TICK = String.fromCharCode(96);
 
 function replaceExactlyOnce(source, needle, replacement, label) {
-  const count = source.split(needle).length - 1;
-  if (count !== 1) throw new Error("Expected one " + label + " anchor; found " + count + ".");
+  const first = source.indexOf(needle);
+  const duplicate = first < 0 ? -1 : source.indexOf(needle, first + needle.length);
+  const count = first < 0 ? 0 : duplicate < 0 ? 1 : 2;
+  if (count !== 1) throw new Error('Expected one ' + label + ' anchor; found ' + count + '.');
   return source.replace(needle, replacement);
 }
 
