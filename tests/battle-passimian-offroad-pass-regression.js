@@ -112,7 +112,7 @@ const assert=require('node:assert/strict');
     assert.equal(result,true,'CPU promotion completes without a player modal');
     assert.deepEqual(source.energies,['Fire'],'the CPU transfers only Fighting Energy');
     assert.deepEqual(weak.energies,[],'the CPU does not select the first Bench slot blindly');
-    assert.deepEqual(prepared.energies,['Fighting','Fighting','Fighting']);
+    assert.deepEqual(prepared.energies,['Fighting','Fighting','Fighting','Fighting']);
     assert.equal(ctx.p.points,2);
     assert.equal(ctx.pendingOffroadPassChoice,undefined);
     assert.equal(ctx.o.active,weak,'the CPU still promotes through the regular path');
