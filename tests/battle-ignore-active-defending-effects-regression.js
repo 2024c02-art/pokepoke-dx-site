@@ -28,7 +28,7 @@ const parserContext={
 const effectText="This attack's damage isn't affected by Weakness or by any effects on your opponent's Active Pokémon.";
 const effect=parse.call(parserContext,effectText);
 assert.deepEqual(effect,{ignoreOpponentActiveEffects:true},
-  'Swift must parse both the Weakness and opposing Active effect bypass');
+  'Swift must mark the opposing Active damage as unaffected by Weakness or its effects');
 
 const calcMethod=method(patched,'calcDamagePreview','\n      calcDamagePreview(attInst, atk, defInst, side) {');
 const defensesMethod=method(patched,'attackDamageAfterDefenses');
@@ -42,8 +42,8 @@ const calc=new Function('CARD_MAP','return ({'+[
   shielded:{weakness:'Fighting'},
   firstHit:{weakness:'Fighting',ability:{genericEffect:{preventFirstAttackDamageOnce:true}}},
   clean:{weakness:'Fighting'}
-});
-const ctxMethods=new Function('CARD_MAP','return ({'+[
+},card=>card?.name||'Unknown');
+const ctxMethods=new Function('CARD_MAP','getCardDisplayName','return ({'+[
   protectedMethod,defensesMethod,firstHitMethod
 ].join(',')+'});')({
   attacker:{type:'Fighting',isEx:false},
