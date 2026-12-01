@@ -10,15 +10,15 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present under the strict audit rules: **1,003**
-- Pokémon with one or more detail-field gaps to review: **2,555**
+- Pokémon with all required Japanese detail fields present under the strict audit rules: **1,009**
+- Pokémon with one or more detail-field gaps to review: **2,549**
 - Pokémon records missing attack entries: **230**
 - Attack entries missing Energy-cost data: **2,263**
 - Attack entries missing an explicit effect-text field: **2,253**
 - Attack entries missing damage notation: **69**
 - Pokémon records missing Weakness data: **144**
 - Pokémon records missing Retreat Cost data: **2,441**
-- Ability entries missing one or more required fields: **331**
+- Ability entries missing one or more required fields: **325**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
 - Trainer print records with effect-text gaps: **225**
@@ -55,6 +55,10 @@ These are **field-completeness review candidates**, not proof that every null/em
 - Verified and supplied Japanese Ability entries for A1-132 サーナイト（トランスシェイド）, A1-177 マタドガス（もれだすガス）, A1-182 メルメタル（ハードコート）, and A1-188 ピジョット（おいはらう）. Only each card's single Ability entry is changed; all other fields are preserved.
 - Extended the A1 Ability regression to cover all twelve patched prints and the updated completeness totals.
 - Source check: matching Japanese print pages on pokemontcgpocket.app, cross-checked against Japanese card references for text not fully exposed in image labels; these are community-maintained references, not official Pokémon publications.
+
+- Verified and supplied Japanese Ability entries for six additional A1 prints: A1-209 / A1-249 ポリゴン（データスキャン）, A1-243 マタドガス（もれだすガス）, A1-245 ピジョット（おいはらう）, and A1-261 / A1-277 ゲンガーex（かげのじゅばく）. Each print ID is patched independently while retaining the same verified text for the corresponding same-effect reprint.
+- Extended the Ability regression to cover all eighteen A1 prints patched so far and the updated completeness totals.
+- Source check: matching Japanese print pages on pokemontcgpocket.app and Japanese card-list references; these are community-maintained references, not official Pokémon publications.
 
 ### Current next priorities
 1. Verify and complete Japanese card-detail fields in print/set batches, beginning with Ability records and attack costs/effect text that have identifiable source references; keep uncertainty explicit.

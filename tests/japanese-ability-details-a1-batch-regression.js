@@ -39,7 +39,13 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
     'A1-132': ['サーナイト', 'トランスシェイド', '自分の番に1回使える。自分のエネルギーゾーンから超エネルギーを1個出し、バトル場の超ポケモンにつける。'],
     'A1-177': ['マタドガス', 'もれだすガス', 'このポケモンがバトル場にいるなら、自分の番に1回使える。相手のバトルポケモンをどくにする。'],
     'A1-182': ['メルメタル', 'ハードコート', 'このポケモンが受けるワザのダメージを-20する。'],
-    'A1-188': ['ピジョット', 'おいはらう', '自分の番に1回使える。相手のバトルポケモンをベンチポケモンと入れ替える。']
+    'A1-188': ['ピジョット', 'おいはらう', '自分の番に1回使える。相手のバトルポケモンをベンチポケモンと入れ替える。'],
+    'A1-209': ['ポリゴン', 'データスキャン', '自分の番に1回使える。自分の山札を上から1枚見て、もとにもどす。'],
+    'A1-243': ['マタドガス', 'もれだすガス', 'このポケモンがバトル場にいるなら、自分の番に1回使える。相手のバトルポケモンをどくにする。'],
+    'A1-245': ['ピジョット', 'おいはらう', '自分の番に1回使える。相手のバトルポケモンをベンチポケモンと入れ替える。'],
+    'A1-249': ['ポリゴン', 'データスキャン', '自分の番に1回使える。自分の山札を上から1枚見て、もとにもどす。'],
+    'A1-261': ['ゲンガーex', 'かげのじゅばく', 'このポケモンがバトル場にいるかぎり、相手は手札からサポートを出して使えない。'],
+    'A1-277': ['ゲンガーex', 'かげのじゅばく', 'このポケモンがバトル場にいるかぎり、相手は手札からサポートを出して使えない。']
   };
 
   for (const [id, [nameJa, abilityName, effect]] of Object.entries(expected)) {
@@ -57,9 +63,9 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   for (const id of Object.keys(expected)) {
     assert.ok(!incompleteIds.has(id), id + ' must no longer have an Ability detail gap');
   }
-  assert.equal(report.summary.completePokemonDetailRecords, 1003);
-  assert.equal(report.summary.incompletePokemonDetailRecords, 2555);
-  assert.equal(report.summary.abilityEntriesMissingFields, 331);
+  assert.equal(report.summary.completePokemonDetailRecords, 1009);
+  assert.equal(report.summary.incompletePokemonDetailRecords, 2549);
+  assert.equal(report.summary.abilityEntriesMissingFields, 325);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
   assert.ok(patchedHtml.includes('/* Japanese ability detail patch v1 */'));
