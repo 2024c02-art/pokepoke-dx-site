@@ -12,6 +12,7 @@ import { patchJapaneseAbilityDetails } from './japanese-ability-details.mjs';
 import { patchCheckupAbilityKnockout } from './checkup-ability-ko.mjs';
 import { patchEnergyBlender } from './energy-blender.mjs';
 import { patchPackDataProxyRuntime } from './pack-data-proxy-runtime.mjs';
+import { patchCelesteelaUltraThrusters } from './celesteela-ultra-thrusters.mjs';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -41,6 +42,7 @@ export async function onRequest(context) {
     ['Japanese Ability details', patchJapaneseAbilityDetails],
     ['Checkup Ability Knock Out', patchCheckupAbilityKnockout],
     ['Energy Blender', patchEnergyBlender],
+    ['Celesteela Ultra Thrusters', patchCelesteelaUltraThrusters],
     ['pack card-data loader', patchPackDataProxyRuntime]
   ];
 
