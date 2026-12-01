@@ -15,7 +15,7 @@ const ACTIVE_ONLY_WEAKNESS_BLOCK = `        // Keep previews and actual damage o
 
 const TEAM_ROCKET_DAMAGE_BLOCK = `        const teamRocketBonus=Number(atk.genericEffect?.bonusVsTeamRocketOpponentActive)||0;
         const opponentBoard=side==='player'?this.o:this.p;
-        if(teamRocketBonus>0&&opponentBoard?.active===defInst&&/team\\s+rocket/i.test(String(defC?.name||''))){
+        if(teamRocketBonus>0&&opponentBoard?.active===defInst&&/(?:team\\s+rocket|ロケット団)/i.test(String(defC?.name||''))){
           dmg+=teamRocketBonus;
         }
 ` + ACTIVE_ONLY_WEAKNESS_BLOCK;
