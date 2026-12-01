@@ -32,7 +32,7 @@ function method(source, signature) {
     'the Pages middleware must apply the tested patch to the served game page');
 
   const routes = JSON.parse(fs.readFileSync('_routes.json', 'utf8'));
-  assert.deepEqual(routes, { version: 1, include: ['/', '/index.html'], exclude: [] },
+  assert.deepEqual(routes, { version: 1, include: ['/', '/index.html', '/api/card-data/*'], exclude: [] },
     'only HTML entry routes should invoke Pages Functions; card images and static assets stay static');
 
   const cardMap = {
