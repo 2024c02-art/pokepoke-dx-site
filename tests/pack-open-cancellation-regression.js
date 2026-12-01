@@ -27,6 +27,8 @@ const assert=require('node:assert/strict');
     'a late load result must verify that its request is still current');
   assert.match(resetSource,/this\.openingRequestToken=\(Number\(this\.openingRequestToken\)\|\|0\)\+1/,
     'reset/cancel must invalidate the outstanding request token');
+  assert.match(openSource,/カードデータを読み込めず、開封できませんでした：['"]?\+String\(err\?\.message\|\|err\)/,
+    'the UI must show the underlying card-data failure instead of hiding the cause');
 
   const nodeNames=['pack-stage','pack-swipe-stage','pack-ten-stage','pack-results','pack-result-summary'];
   const nodes=Object.fromEntries(nodeNames.map(name=>[name,{
