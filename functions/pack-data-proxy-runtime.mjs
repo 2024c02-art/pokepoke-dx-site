@@ -11,7 +11,12 @@ function replaceExactlyOnce(source,needle,replacement,label){
 
 export function patchPackDataProxyRuntime(html){
   if(typeof html!=='string')throw new TypeError('Expected HTML source text.');
-  let patched=replaceExactlyOnce(html,ORIGINAL_FETCH_SHARD,REPLACEMENT_FETCH_SHARD,'supplemental card-data loader');
-  patched=replaceExactlyOnce(patched,ORIGINAL_OPEN_ERROR,REPLACEMENT_OPEN_ERROR,'pack-open upstream error message');
+  let patched=html;
+  if(!patched.includes(REPLACEMENT_FETCH_SHARD)){
+    patched=replaceExactlyOnce(patched,ORIGINAL_FETCH_SHARD,REPLACEMENT_FETCH_SHARD,'supplemental card-data loader');
+  }
+  if(!patched.includes(REPLACEMENT_OPEN_ERROR)){
+    patched=replaceExactlyOnce(patched,ORIGINAL_OPEN_ERROR,REPLACEMENT_OPEN_ERROR,'pack-open upstream error message');
+  }
   return patched;
 }
