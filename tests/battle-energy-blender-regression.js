@@ -4,9 +4,9 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 
 function extractMethod(html,name,signature){
-  const start=html.indexOf(signature||('\\n      '+name+'('));
+  const start=html.indexOf(signature||('\n      '+name+'('));
   assert.ok(start>=0,'missing method: '+name);
-  const end=html.indexOf('\\n      },',start);
+  const end=html.indexOf('\n      },',start);
   assert.ok(end>start,'could not find method end: '+name);
   return html.slice(start,end+8);
 }
@@ -17,29 +17,34 @@ function extractMethod(html,name,signature){
   const html=patchEnergyBlender(source);
   assert.equal(patchEnergyBlender(html),html,'Energy Blender runtime patch must be idempotent');
 
-  const parsed=new Function('return ({'+extractMethod(html,'parseGenericEffect','        parseGenericEffect(text) {')+'}).parseGenericEffect;')();
+  const supplementStart=html.indexOf('const CARD_DATA_SUPPLEMENT = {');
+  const supplementEnd=html.indexOf('\n    };',supplementStart);
+  assert.ok(supplementStart>=0&&supplementEnd>supplementStart,'card data parser object exists');
+  const supplement=html.slice(supplementStart,supplementEnd);
+  const parsed=new Function('return ({'+extractMethod(supplement,'parseGenericEffect')+'}).parseGenericEffect;')();
   const parserContext={energyMap:{G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'},energyEffectType(){return null;}};
   assert.deepEqual(parsed.call(parserContext,'You may move any amount of Energy from your Pokémon in play to your other Pokémon in any way you like.'),
     {moveEnergyAnyAmount:true});
 
   const CARD_MAP={
-    delcatty:{name:'Delcatty',attacks:[]},
     source:{name:'Source'},
     destination:{name:'Destination'},
     other:{name:'Other'}
   };
   const names=id=>CARD_MAP[id]?.name||'Pokémon';
   const meta={Grass:{code:'草'},Fire:{code:'炎'},Water:{code:'水'}};
+  const ui={
+    lastModal:null,
+    lastToast:null,
+    toast(message){this.lastToast=message;},
+    renderMiniCard(id){return '<card>'+id+'</card>';},
+    openSelectModal(title,body){this.lastModal={title,body};}
+  };
   const methods=['beginEnergyBlenderChoice','showEnergyBlenderSources','selectEnergyBlenderSource','selectEnergyBlenderDestination','finishEnergyBlenderChoice','applyEnergyBlenderMoves'];
   const fns=Object.fromEntries(methods.map(name=>[name,new Function('CARD_MAP','getCardDisplayName','TYPE_META','escapeHtml','ui',
     'return ({'+extractMethod(html,name)+'})['+JSON.stringify(name)+'];')(
-      CARD_MAP,names,meta,String,{
-        toast(message){this.lastToast=message;},
-        renderMiniCard(id){return '<card>'+id+'</card>';},
-        openSelectModal(title,body){this.title=title;this.body=body;}
-      }
+      CARD_MAP,names,meta,String,ui
     )]));
-  const ui={toast(){},renderMiniCard(id){return '<card>'+id+'</card>';},openSelectModal(title,body){this.lastModal={title,body};}};
   const p={
     active:{cardId:'source',energies:['Fire','Water']},
     bench:[{cardId:'destination',energies:[]},{cardId:'other',energies:['Grass']}]
@@ -54,8 +59,10 @@ function extractMethod(html,name,signature){
   battle.beginEnergyBlenderChoice('player',0,null,{attackStatusResolved:true});
   assert.equal(battle.actionLocked,true);
   assert.match(ui.lastModal.title,/移動するエネルギー/);
+  assert.match(ui.lastModal.body,/selectEnergyBlenderSource/);
   battle.selectEnergyBlenderSource('active',0,0);
   assert.match(ui.lastModal.title,/移動先/);
+  assert.match(ui.lastModal.body,/selectEnergyBlenderDestination/);
   battle.selectEnergyBlenderDestination('bench',0);
   battle.selectEnergyBlenderSource('bench',1,0);
   battle.selectEnergyBlenderDestination('active',0);
@@ -72,9 +79,9 @@ function extractMethod(html,name,signature){
   };
   const transferContext={p:transferBoard,o:null,logs:[],log(message){this.logs.push(message);}};
   const moved=fns.applyEnergyBlenderMoves.call(transferContext,'player',[
-    {sourceZone:'active',sourceIndex:0,energyType:'Fire',destinationZone:'bench',destinationIndex:0},
-    {sourceZone:'bench',sourceIndex:1,energyType:'Grass',destinationZone:'active',destinationIndex:0},
-    {sourceZone:'active',sourceIndex:0,energyType:'Water',destinationZone:'bench',destinationIndex:0}
+    {sourceZone:'active',sourceIndex:0,energyIndex:0,energyType:'Fire',destinationZone:'bench',destinationIndex:0},
+    {sourceZone:'bench',sourceIndex:1,energyIndex:0,energyType:'Grass',destinationZone:'active',destinationIndex:0},
+    {sourceZone:'active',sourceIndex:0,energyIndex:1,energyType:'Water',destinationZone:'bench',destinationIndex:0}
   ]);
   assert.equal(moved,3,'multiple transfers between Active and Bench must be supported');
   assert.deepEqual(transferBoard.active.energies,['Grass']);
