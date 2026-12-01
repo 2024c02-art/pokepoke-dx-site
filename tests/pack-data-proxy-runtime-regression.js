@@ -19,6 +19,54 @@ const assert=require('node:assert/strict');
     'browser must not fetch GitHub raw URLs directly');
   assert.match(source,/Array\.isArray\(data\)/,
     'the fetched response must be validated as an array before marking the set loaded');
+
+  const fetchShard=new Function('return ({'+source+'}).fetchShard;')();
+  const originalFetch=global.fetch;
+  try{
+    let requests=[];
+    global.fetch=async(url,options)=>{
+      requests.push({url:String(url),cache:options?.cache,credentials:options?.credentials});
+      if(requests.length===1){
+        return new Response(JSON.stringify({error:'card_data_upstream_unavailable'}),{
+          status:502,headers:{'content-type':'application/json'}
+        });
+      }
+      return new Response(JSON.stringify([{id:'a1-001'}]),{
+        status:200,headers:{'content-type':'application/json'}
+      });
+    };
+    const recovered=await fetchShard.call({},'A1','collection');
+    assert.deepEqual(recovered,[{id:'a1-001'}],
+      'a transient server error must recover through one cache-bypassing retry');
+    assert.equal(requests.length,2,'a transient failure should trigger exactly one retry');
+    assert.equal(requests[0].url,'/api/card-data/a1/collection');
+    assert.equal(requests[0].cache,'force-cache');
+    assert.equal(requests[1].cache,'no-store');
+    assert.equal(requests[1].credentials,'same-origin');
+
+    requests=[];
+    global.fetch=async(url,options)=>{
+      requests.push({url:String(url),cache:options?.cache});
+      return new Response(JSON.stringify({error:'invalid_card_data_path'}),{
+        status:404,headers:{'content-type':'application/json'}
+      });
+    };
+    await assert.rejects(fetchShard.call({},'a1','gameplay'),/HTTP 404.*invalid_card_data_path/);
+    assert.equal(requests.length,1,'permanent 4xx errors must not be retried');
+
+    requests=[];
+    global.fetch=async(url,options)=>{
+      requests.push({url:String(url),cache:options?.cache});
+      if(requests.length===1)throw new TypeError('temporary network failure');
+      return new Response(JSON.stringify([{id:'a1-001'}]),{status:200});
+    };
+    const recoveredNetwork=await fetchShard.call({},'a1','gameplay');
+    assert.equal(recoveredNetwork.length,1,'a network exception must also receive one retry');
+    assert.equal(requests.length,2);
+    assert.equal(requests[1].cache,'no-store');
+  }finally{
+    global.fetch=originalFetch;
+  }
   const middleware=fs.readFileSync('functions/_middleware.js','utf8');
   assert.match(middleware,/for \(const \[name, applyPatch\] of htmlPatches\)/,
     'a separate runtime patch failure must not prevent the card-data loader patch');
