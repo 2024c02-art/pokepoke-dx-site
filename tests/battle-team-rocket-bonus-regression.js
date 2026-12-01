@@ -41,7 +41,8 @@ const calcSource=html.slice(calcStart,calcEnd);
 const cardMap={
   'b4a-036':{name:'Marowak',type:'Fighting',isEx:false,weakness:'None'},
   'pb-092':{name:'Marowak',type:'Fighting',isEx:false,weakness:'None'},
-  teamRocketTarget:{name:"Team Rocket's Meowth",type:'Darkness',isEx:false,weakness:'None'},
+  teamRocketTarget:{name:'ロケット団のニャース',type:'Darkness',isEx:false,weakness:'None'},
+  teamRocketEnglishTarget:{name:"Team Rocket's Meowth",type:'Darkness',isEx:false,weakness:'None'},
   ordinaryTarget:{name:'Meowth',type:'Darkness',isEx:false,weakness:'None'}
 };
 const calc=new Function('CARD_MAP','return ({'+calcSource+'}).calcDamagePreview;')(cardMap);
@@ -58,7 +59,8 @@ function makeContext(attacker,opponentActive){
     hasPokemonNamed(){return false;},
     energyEffectType(value){return value;},
     isAttackProtected(){return false;},
-    attackDamageAfterDefenses(_inst,amount){return amount;}
+    attackDamageAfterDefenses(_inst,amount){return amount;},
+    attackDamageWithActiveWeakness(_inst,amount){return {final:amount,isWeak:false};}
   };
 }
 
@@ -85,7 +87,8 @@ for(const cardId of attackerCards){
     hasPokemonNamed(){return false;},
     energyEffectType(value){return value;},
     isAttackProtected(){return false;},
-    attackDamageAfterDefenses(_inst,amount){return amount;}
+    attackDamageAfterDefenses(_inst,amount){return amount;},
+    attackDamageWithActiveWeakness(_inst,amount){return {final:amount,isWeak:false};}
   };
   assert.equal(calc.call(cpuContext,cpuAttacker,attack,playerRocket,'opp').final,110,
     cardId+' must also apply when the CPU uses Punish');
