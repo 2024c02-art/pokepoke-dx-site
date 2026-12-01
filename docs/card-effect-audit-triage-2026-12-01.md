@@ -4,8 +4,8 @@
 
 - Gameplay shards loaded: **26/26**
 - Cards scanned: **3,377**
-- Remaining parser candidates: **276** (attacks **199**, Abilities **77**)
-- Unique candidate print IDs: **274**
+- Remaining parser candidates: **272** (attacks **195**, Abilities **77**)
+- Unique candidate print IDs: **270**
 - Unique effect-text families: **200** (attack **154**, Ability **46**)
 - Repeated text families: **54**; single-print families: **146**
 
@@ -52,6 +52,15 @@ These are parser-review candidates, **not 276 confirmed unsupported effects**. S
 - Audit delta: **278 → 276** candidates; attacks **201 → 199**; Abilities remain **77**; unique candidate IDs **276 → 274**.
 - Latest full regression and both audits passed: https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46557042797
 
+### Energy Blender multi-Pokémon Energy movement
+- Added shared parsing and battle resolution for Delcatty's Energy Blender on `b4-135` and the `pb-100` reprint.
+- The official effect permits moving any amount of Energy from any of your Pokémon in play to other Pokémon in play. The former handler only moved Energy from the Active Pokémon to one selected Benched Pokémon.
+- Added an interactive source-Energy and destination-Pokémon flow. It supports Active-to-Bench, Bench-to-Active, and Bench-to-Bench movement, multiple Energy transfers in one attack, and prevents moving Energy to the same Pokémon or selecting the same Energy twice.
+- The CPU can resolve the optional effect without getting stuck in a player-choice modal; its automatic Energy-allocation strategy remains a future improvement.
+- Added `tests/battle-energy-blender-regression.js` and included the effect patch in both the production Pages middleware and the audit parser chain.
+- Audit delta since the prior verified baseline: attack candidates **199 → 195**; Ability candidates remain **77**; unique candidate IDs **274 → 270**.
+- Latest full regression and audit passed: https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46562024626
+
 ## Highest-leverage repeated effect families
 
 The print IDs below share the same effect text. Grouping prevents duplicate implementation work.
@@ -71,7 +80,6 @@ The print IDs below share the same effect text. Grouping prevents duplicate impl
 | 3 | Attack | a1-047, a4b-067, pa-025 | Three coin flips determine Fire Energy attached to Bench |
 | 2 | Attack | b2-079, b4-089 | Discard a Stadium in play |
 | 2 | Attack | b3-024, pb-057 | Burn opponent Active if a Stadium is in play |
-| 2 | Attack | b4-135, pb-100 | Move any amount of Energy among own Pokémon |
 
 ## Triage sequence
 
