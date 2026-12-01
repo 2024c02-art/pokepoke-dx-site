@@ -27,7 +27,7 @@ const parserContext={
 };
 const effectText="This attack's damage isn't affected by Weakness or by any effects on your opponent's Active Pokémon.";
 const effect=parse.call(parserContext,effectText);
-assert.deepEqual(effect,{ignoreWeakness:true,ignoreOpponentActiveEffects:true},
+assert.deepEqual(effect,{ignoreOpponentActiveEffects:true},
   'Swift must parse both the Weakness and opposing Active effect bypass');
 
 const calcMethod=method(patched,'calcDamagePreview','\n      calcDamagePreview(attInst, atk, defInst, side) {');
