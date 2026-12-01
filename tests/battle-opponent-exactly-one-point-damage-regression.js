@@ -67,7 +67,7 @@ assert.equal(calc.call(context('player',1,1),attacker,attack,defender,'player').
   'the player own point count must not suppress the opponent-point condition');
 
 assert.equal(calc.call(context('opp',0,1),attacker,attack,defender,'opp').final,80,
-  'the CPU attack must receive the bonus when the player's point total is exactly one');
+  "the CPU attack must receive the bonus when the player's point total is exactly one");
 assert.equal(calc.call(context('opp',0,0),attacker,attack,defender,'opp').final,40,
   'the CPU attack must not receive the bonus when the player has zero points');
 assert.equal(calc.call(context('opp',0,2),attacker,attack,defender,'opp').final,40,
