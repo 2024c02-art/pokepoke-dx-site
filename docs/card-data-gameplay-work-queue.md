@@ -16,7 +16,7 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Attack entries missing Energy-cost data: **2,251** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
 - Attack entries missing an explicit effect-text field: **2,245**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **120** (Dragon / Mew ex / Eevee / Chatot / Darkrai values and A3-001 to A3-008 Fire Weakness values corrected)
+- Pokémon records missing Weakness data: **128** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
 - Pokémon records missing Retreat Cost data: **2,433**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
@@ -47,7 +47,7 @@ These are **field-completeness review candidates**, not proof that every null/em
 - GitHub Actions: [full regression and audit run 46586132716](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46586132716) — **success**, including pack catalogue, data proxy, cancellation, deck, and battle-related regression checks.
 
 - Completed A3-001 through A3-008 from the Japanese set card index: filled each print's Fire Weakness +20, exact Retreat Cost and energy icons, and the attack's Energy cost / damage / explicit effect text. A3-004's Retreat Cost is zero. No HP values were changed; the existing A3-001 HP 60 was already correct.
-- This eight-print batch moves the Pokémon detail audit from **1,095 / 2,463** to **1,103 / 2,455** complete/incomplete, reduces missing Weakness 128 → 120, missing Retreat Cost 2,441 → 2,433, attack Energy-cost gaps 2,259 → 2,251, and missing effect-text fields 2,253 → 2,245.
+- This eight-print batch moves the Pokémon detail audit from **1,095 / 2,463** to **1,103 / 2,455** complete/incomplete, reduces missing Retreat Cost 2,441 → 2,433 (the Weakness null-count remains 128 because A3's prior value was malformed `+20`, not null), attack Energy-cost gaps 2,259 → 2,251, and missing effect-text fields 2,253 → 2,245.
 - Reference cross-check: [Grass-type card index A3-001–A3-008](https://wikiwiki.jp/poke-poke/カード一覧/草タイプ), plus individual Japanese card pages such as [A3-003](https://www.pokemontcgpocket.app/ja/card/A3-003) and [A3-004](https://www.pokemontcgpocket.app/ja/card/A3-004). These are independent fan references, not official data endpoints.
 
 - Implemented Bombirdier's Villainous Delivery for prints `b3-115`, `b4b-151`, and `b4b-332`: each Benched copy reduces the Retreat Cost of its own Active Darkness Pokémon by 1.
