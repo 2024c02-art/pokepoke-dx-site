@@ -1078,3 +1078,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Recorded HP, type, evolution stage, National Pokédex number, Weakness, Retreat Cost, Ability text, attack names, damage, Japanese effect wording, and Energy costs. Matching existing prints were copied only where card-face data and text matched; the other records were completed from their individual Japanese card faces.
 - Added full field-level regression coverage for all ten print IDs. The audit reports 3,886 embedded detail records, all 3,882 catalogue prints matched, zero missing prints, four records outside the current pack catalogue, and zero normalized duplicate IDs (100.00% print coverage).
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/C1-208 through /C1-217 and their card-face images served by the same community-maintained database. These are community-maintained references, not official Pokémon publications.
+
+## Battle and pack-opening follow-up — 2026-12-01
+
+- Implemented Passimian ex (ナゲツケサルex) Off-Road Pass for local player/CPU battles: only an Active Pokémon Knocked Out by an opponent Pokémon attack can move all attached Fighting Energy to one living Benched Pokémon. Player target selection is mandatory; CPU target selection uses existing attack readiness scoring. Online P2P remote recipient selection remains unimplemented.
+- Added cancel-safe pack loading: returning to the pack list invalidates the pending data request so a late response cannot restart a cancelled opening or interfere with a newer pack selection.
+- Added focused battle and pack cancellation regressions and wired both runtime patches into the Pages middleware and effect audit.
+- Verified CI run 46569745160: full regression suite passed, all 26/26 gameplay shards loaded, and all 3,377 gameplay cards were audited. Effect candidates: 195 attacks + 66 Abilities = 261 total (previously 266).
+- Japanese detail audit: 3,882/3,882 catalogue print records present; field-level completeness remains 1,010/3,558 Pokémon prints complete and 2,548 incomplete. Trainer effect text is present for 99/324 records; 225 require review/completion.
+- Still required: manual public-page Mewtwo pack opening, online P2P Passimian choice synchronization, and continued Japanese field-level detail completion.
