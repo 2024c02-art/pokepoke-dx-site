@@ -85,7 +85,7 @@ const assert=require('node:assert/strict');
   executeOpen.call(openContext,'a1_mewtwo',1);
   assert.equal(openContext.executingOpen,true,'the open action should remain locked while collection data is loading');
   rejectCollectionLoad(new Error('temporary upstream outage'));
-  await Promise.resolve();
+  await new Promise(resolve=>setImmediate(resolve));
   assert.equal(openContext.executingOpen,false,'a failed data load must release the opening lock');
   assert.equal(openContext.resetStageCalled,true,'a failed data load must return to the pack-selection stage');
   assert.equal(openAccount.data.hourglass,200,'a failed collection load must not spend hourglasses');
