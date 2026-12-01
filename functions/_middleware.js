@@ -25,24 +25,31 @@ export async function onRequest(context) {
   const originalHtml = await response.text();
   let html = originalHtml;
   let patched = false;
-  try {
-    html = patchWeaknessPreview(originalHtml);
-    html = patchTeamRocketBonus(html);
-    html = patchRandomActiveEvolution(html);
-    html = patchTargetedAttackHeal(html);
-    html = patchIgnoreActiveDefendingEffects(html);
-    html = patchRandomEnergyAttachment(html);
-    html = patchDunsparceEvolutionEnergyDiscard(html);
-    html = patchRandomBothPokemon(html);
-    html = patchRevealOpponentHand(html);
-    html = patchDiscardOpponentTools(html);
-    html = patchJapaneseAbilityDetails(html);
-    html = patchPackDataProxyRuntime(html);
-    patched = true;
-  } catch (error) {
-    // Fail open: never take the whole game offline if a future source edit
-    // changes an exact patch anchor. The regression suite detects this drift.
-    console.error('[battle-patch] A gameplay patch was not applied:', error);
+  const htmlPatches = [
+    ['weakness preview', patchWeaknessPreview],
+    ['Team Rocket bonus', patchTeamRocketBonus],
+    ['random Active evolution', patchRandomActiveEvolution],
+    ['targeted attack healing', patchTargetedAttackHeal],
+    ['Active defending effects', patchIgnoreActiveDefendingEffects],
+    ['random Energy attachment', patchRandomEnergyAttachment],
+    ['Dunsparce evolution discard', patchDunsparceEvolutionEnergyDiscard],
+    ['random damage to both boards', patchRandomBothPokemon],
+    ['opponent hand reveal', patchRevealOpponentHand],
+    ['opponent Tool discard', patchDiscardOpponentTools],
+    ['Japanese Ability details', patchJapaneseAbilityDetails],
+    ['pack card-data loader', patchPackDataProxyRuntime]
+  ];
+
+  // A failure in one independent patch must not skip later runtime patches.
+  for (const [name, applyPatch] of htmlPatches) {
+    try {
+      const nextHtml = applyPatch(html);
+      if (typeof nextHtml !== 'string') throw new TypeError('Patch did not return HTML text.');
+      if (nextHtml !== html) patched = true;
+      html = nextHtml;
+    } catch (error) {
+      console.error('[pages-patch] '+name+' patch was not applied:', error);
+    }
   }
 
   const headers = new Headers(response.headers);
