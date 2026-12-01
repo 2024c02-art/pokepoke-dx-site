@@ -172,4 +172,19 @@ assert.equal(resolveAbility.call(context,'player','active',0),true,
   'Arceus ex also satisfies the Arceus prerequisite');
 assert.equal(conditionalTarget.hp,70,'conditional Ability deals its printed damage when enabled');
 
+// 7. Ability damage to a Benched opposing Pokémon must not receive attack Weakness.
+const protectedBenchTarget=pokemon('benchVictim',60);
+context=makeContext(
+  pokemon('abilitySelected'),
+  [],
+  pokemon('cpuActive'),
+  [protectedBenchTarget,pokemon('cpuBackup')]
+);
+assert.equal(resolveAbility.call(context,'player','active',0,'bench',0),true);
+assert.equal(protectedBenchTarget.hp,30,
+  'Ability damage to an opposing Bench Pokémon must remain at the printed 30, not gain Weakness +20');
+assert.equal(context.o.active.cardId,'cpuActive',
+  'damaging a Benched target with an Ability must not replace the opponent Active');
+assert.equal(context.p.points,0,'non-KO Ability damage must not award a point');
+
 console.log('All Ability damage and self-Knock Out runtime regression checks passed.');
