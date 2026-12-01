@@ -1124,3 +1124,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Effect parser audit: 26/26 gameplay shards loaded; 3,377 cards scanned; 193 attack candidates + 66 Ability candidates = 259 candidate entries; 257 unique candidate card IDs. The two Moltres Inferno Dance print candidates (A1-047 and A4b-067) are excluded because their runtime handler is separately implemented and tested. Remaining candidates are not automatically classified as unsupported.
 - Japanese detail audit remains 3,882/3,882 catalogue print IDs present; 1,119/3,558 Pokémon print records have all required Japanese fields and 2,439 have one or more field-level gaps. Trainer effect text is present for 99/324 records; 225 still need review/completion.
 - Pack-opening cancellation, catalogue preservation, Dragonite/Rare Candy, deck construction, KO/weakness/retaliation, and the current battle regression tests are included in the successful full CI run. A manual browser check of the public Mewtwo pack flow is still required; CI success does not substitute for that manual check.
+## Pack data fallback hardening — 2026-12-01
+
+- Verified the upstream v5 collection JSON for all **26 supported set codes**. Every file returned a non-empty JSON array; the A1 Mewtwo pack category contains **79** matching card records.
+- Hardened the Cloudflare Pages card-data proxy: an empty array is now treated as an invalid shard, and the proxy continues to the independent CDN mirror rather than returning HTTP 200 with unusable pack data.
+- Hardened the browser-side fetchShard loader the same way. It no longer marks an empty shard as loaded and continues through the Pages cache retry and CDN fallback.
+- Added proxy and browser-loader regressions for the case where the primary source responds with HTTP 200 and an empty array while the fallback contains valid records.
+- GitHub Actions regression runs for the four sequential commits in this batch all succeeded; latest run: [46660427406](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46660427406).
+- A manual public Pages API and Mewtwo pack-opening check remains outstanding; CI and upstream-shard checks do not prove the deployed site is serving the latest Pages Function.
