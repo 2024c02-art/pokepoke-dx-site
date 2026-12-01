@@ -4,10 +4,10 @@
 
 - Gameplay shards loaded: **26/26**
 - Cards scanned: **3,377**
-- Remaining parser candidates: **269** (attacks **195**, Abilities **74**)
-- Unique candidate print IDs: **267**
-- Unique effect-text families: **197** (attack **152**, Ability **45**)
-- Repeated text families: **51**; single-print families: **146**
+- Remaining parser candidates: **266** (attacks **195**, Abilities **71**)
+- Unique candidate print IDs: **264**
+- Unique effect-text families: **196** (attack **152**, Ability **44**)
+- Repeated text families: **50**; single-print families: **146**
 
 These are parser-review candidates, **not 276 confirmed unsupported effects**. Some can be implemented by card-specific handlers outside the generic parser. Each candidate must be checked against generic parsing, card-specific handlers, and the actual battle execution path.
 
@@ -68,6 +68,12 @@ These are parser-review candidates, **not 276 confirmed unsupported effects**. S
 - Celesteela can activate the Ability from the Bench when the current Active is an Ultra Beast. A non-Ultra-Beast Active or Bench target is rejected without consuming the Ability. The previous Active's Special Conditions are cleared by the existing switch path.
 - CPU uses the same tag filter and shared switch resolver. Added `tests/celesteela-ultra-thrusters-regression.js`; the patch is included in both Cloudflare middleware and the effect-audit parser chain.
 - Audit delta: **272 → 269** candidates; attacks remain **195**; Abilities **77 → 74**; unique candidate print IDs **270 → 267**. All 26 gameplay shards loaded and the full regression plus audits passed in [CI run 46565274517](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46565274517).
+
+### Bombirdier — Villainous Delivery
+- Implemented the passive Ability on prints `b3-115`, `b4b-151`, and `b4b-332`. While Bombirdier is on the Bench, your Active Darkness Pokémon's Retreat Cost is 1 less.
+- Preserved the Ability as a Bench-sourced, Darkness-Active-only reduction in the shared `getEffectiveRetreatCost` path. Each eligible Benched Bombirdier contributes one reduction; it does not affect a Water/other-type Active Pokémon or Bombirdier when it occupies the Active Spot. The final retreat cost remains clamped at zero.
+- Added `functions/bombirdier-retreat-reduction.mjs` and `tests/bombirdier-retreat-reduction-regression.js`; wired the patch into Cloudflare middleware and the effect audit.
+- Audit delta: **269 → 266** candidates; attacks remain **195**; Abilities **74 → 71**; unique candidate IDs **267 → 264**. Full regression and audits passed in [CI run 46565903374](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46565903374).
 
 ## Highest-leverage repeated effect families
 
