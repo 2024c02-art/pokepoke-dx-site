@@ -98,14 +98,23 @@ async function checkPublicAppShell() {
         headers: { accept: 'text/html' },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
       });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
+      if (!response.ok) {
+        const body = (await response.text()).slice(0, 600).replace(/\\s+/g, ' ');
+        const server = response.headers.get('server') || '(unknown server)';
+        const ray = response.headers.get('cf-ray') || '(no cf-ray)';
+        throw new Error('HTTP ' + response.status + '; server=' + server + '; cf-ray=' + ray + '; body=' + body);
+      }
       const contentType = response.headers.get('content-type') || '';
       if (!contentType.toLowerCase().includes('text/html')) {
         throw new Error('Unexpected content-type: ' + (contentType || '(missing)'));
       }
       const html = await response.text();
-      for (const marker of requiredMarkers) {
-        if (!html.includes(marker)) throw new Error('Missing runtime marker: ' + marker);
+      const missingMarkers = requiredMarkers.filter(marker => !html.includes(marker));
+      if (missingMarkers.length) {
+        console.log('[Pages smoke] app shell diagnostics: HTML chars=' + html.length +
+          '; marker hits=' + requiredMarkers.map(marker => (html.includes(marker) ? 'yes' : 'no')).join(',') +
+          '; opening=' + html.slice(0, 180).replace(/\\s+/g, ' '));
+        throw new Error('Missing runtime marker: ' + missingMarkers[0]);
       }
       console.log('[Pages smoke] app shell: OK (collection-only opening and final data fallback are deployed)');
       return;
