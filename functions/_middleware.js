@@ -9,6 +9,7 @@ import { patchRandomBothPokemon } from './random-both-pokemon.mjs';
 import { patchRevealOpponentHand } from './reveal-opponent-hand.mjs';
 import { patchDiscardOpponentTools } from './discard-opponent-tools.mjs';
 import { patchJapaneseAbilityDetails } from './japanese-ability-details.mjs';
+import { patchCheckupAbilityKnockout } from './checkup-ability-ko.mjs';
 import { patchPackDataProxyRuntime } from './pack-data-proxy-runtime.mjs';
 
 export async function onRequest(context) {
@@ -37,6 +38,7 @@ export async function onRequest(context) {
     ['opponent hand reveal', patchRevealOpponentHand],
     ['opponent Tool discard', patchDiscardOpponentTools],
     ['Japanese Ability details', patchJapaneseAbilityDetails],
+    ['Checkup Ability Knock Out', patchCheckupAbilityKnockout],
     ['pack card-data loader', patchPackDataProxyRuntime]
   ];
 
