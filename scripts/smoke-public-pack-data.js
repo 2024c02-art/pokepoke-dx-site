@@ -23,14 +23,20 @@ const checks = [
         card && card.set_code === 'a1' && card.pack === 'Mewtwo' &&
         typeof card.id === 'string'
       );
-      if (mewtwoCards.length < 50) {
-        throw new Error('A1 collection returned only ' + mewtwoCards.length +
-          ' Mewtwo-pack cards; expected the full pack catalogue.');
+      const sharedCards = cards.filter(card =>
+        card && card.set_code === 'a1' && card.pack === 'Shared(Genetic Apex)' &&
+        typeof card.id === 'string'
+      );
+      const packPool = [...mewtwoCards, ...sharedCards];
+      if (mewtwoCards.length !== 79 || sharedCards.length !== 47 || packPool.length !== 126) {
+        throw new Error('A1 Mewtwo pool mismatch: ' + mewtwoCards.length +
+          ' exclusive + ' + sharedCards.length + ' shared = ' + packPool.length +
+          '; the current pack catalogue expects 79 + 47 = 126.');
       }
       if (!mewtwoCards.some(card => card.id === 'a1-001')) {
         throw new Error('A1 Mewtwo pack is missing the known a1-001 collection record.');
       }
-      return mewtwoCards.length;
+      return { total: packPool.length, exclusive: mewtwoCards.length, shared: sharedCards.length };
     }
   },
   {
@@ -72,8 +78,10 @@ async function checkShard(check) {
         throw new Error('Response was not a non-empty card array.');
       }
       const count = check.validate(cards);
-      console.log('[Pages smoke] ' + check.kind + ': OK (' + cards.length +
-        ' records; Mewtwo pack cards=' + (check.kind === 'collection' ? count : 'n/a') + ')');
+      const detail = check.kind === 'collection'
+        ? ' records; Mewtwo pool=' + count.total + ' (' + count.exclusive + ' exclusive + ' + count.shared + ' shared)'
+        : ' records';
+      console.log('[Pages smoke] ' + check.kind + ': OK (' + cards.length + detail + ')');
       return;
     } catch (error) {
       lastError = error;
