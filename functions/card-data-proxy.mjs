@@ -43,8 +43,8 @@ export async function onRequest(context) {
         continue;
       }
       const data=await upstream.json();
-      if(!Array.isArray(data)){
-        failures.push('invalid JSON shape from '+new URL(url).hostname);
+      if(!Array.isArray(data)||data.length===0){
+        failures.push('empty or invalid JSON array from '+new URL(url).hostname);
         continue;
       }
       return jsonResponse(data,200,{
