@@ -65,7 +65,7 @@ const CPU_ENERGY_METHOD = [
   "        }",
   "        return moves;",
   "      },"
-].join('\\n');
+].join('\n');
 
 const ENERGY_METHODS = [
   "      beginEnergyBlenderChoice(side,atkIdx,copiedAttackIdx,choice){",
