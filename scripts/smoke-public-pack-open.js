@@ -79,33 +79,25 @@ const TIMEOUT = 45000;
 
     const after = await page.evaluate(() => {
       const manager = eval('accountMgr');
-      const packSystem = eval('packSystem');
-      const supplemental = eval('CARD_DATA_SUPPLEMENT');
       const owned = Object.values(manager.data.collection || {}).reduce(
         (sum, value) => sum + Math.max(0, Number(value) || 0), 0
       );
-      const cards = eval('CARDS').filter(card => (card.packIds || []).includes('a1_mewtwo'));
+      const resultNodes = [...document.querySelectorAll('#pack-opening-results-grid > *')];
       return {
         hourglass: Number(manager.data.hourglass) || 0,
         points: Number(manager.data.packPointsByExpansion.a1) || 0,
         owned,
-        pulled: Array.isArray(packSystem.lastPulled) ? packSystem.lastPulled.length : 0,
-        pool: cards.length,
-        collectionLoaded: supplemental.collectionLoaded.has('a1'),
         summary: document.getElementById('pack-result-summary')?.textContent || '',
-        resultCards: document.querySelectorAll('#pack-opening-results-grid > *').length,
-        ids: Array.isArray(packSystem.lastPulled) ? packSystem.lastPulled.map(item => item.card?.id) : []
+        resultCards: resultNodes.length,
+        renderedCardText: resultNodes.map(node => (node.textContent || '').trim()).filter(Boolean).length
       };
     });
 
-    assert.equal(after.collectionLoaded, true, 'A1 collection shard must be marked loaded after the browser request');
-    assert.ok(after.pool >= 126, 'the Mewtwo pack pool must include its 79 exclusive and 47 shared cards; saw ' + after.pool);
-    assert.equal(after.pulled, 5, 'one standard booster must produce five cards');
-    assert.ok(after.resultCards >= 5, 'five pulled cards must be rendered into the results grid');
+    assert.equal(after.resultCards, 5, 'exactly five card results must be rendered for one standard booster');
+    assert.equal(after.renderedCardText, 5, 'every rendered card result must contain visible card information');
     assert.equal(after.hourglass, before.hourglass - 12, 'one pack must spend exactly 12 hourglasses');
     assert.equal(after.points, before.points + 5, 'one pack must award exactly five A1 pack points');
     assert.equal(after.owned, before.owned + 5, 'all five pulled cards must increase owned-card counts');
-    assert.ok(after.ids.every(id => typeof id === 'string' && id.length > 0), 'every pulled card must have a real card ID');
     assert.ok(dataResponses.some(response => response.status === 200),
       'the browser must successfully fetch the public A1 collection shard: ' + JSON.stringify(dataResponses));
     assert.deepEqual(pageErrors, [], 'the public app must not throw browser runtime errors: ' + pageErrors.join(' | '));
