@@ -68,9 +68,10 @@ const BRANCH_REPLACEMENT = [
 ].join('\n');
 
 function replaceMethodBeforeNextExactlyOnce(source, startMarker, nextMethodMarker, replacement, label) {
-  const count = source.split(startMarker).length - 1;
-  if (count !== 1) throw new Error('Expected one ' + label + ' start; found ' + count + '.');
   const start = source.indexOf(startMarker);
+  const duplicate = start < 0 ? -1 : source.indexOf(startMarker, start + startMarker.length);
+  const count = start < 0 ? 0 : duplicate < 0 ? 1 : 2;
+  if (count !== 1) throw new Error('Expected one ' + label + ' start; found ' + count + '.');
   const nextMethod = source.indexOf(nextMethodMarker, start + startMarker.length);
   if (nextMethod < 0) throw new Error('Could not find next method after ' + label + '.');
   const closingDelimiter = source.lastIndexOf('},', nextMethod);
@@ -79,9 +80,10 @@ function replaceMethodBeforeNextExactlyOnce(source, startMarker, nextMethodMarke
 }
 
 function replaceBetweenExactlyOnce(source, startMarker, endMarker, replacement, label) {
-  const startCount = source.split(startMarker).length - 1;
-  if (startCount !== 1) throw new Error('Expected one ' + label + ' start; found ' + startCount + '.');
   const start = source.indexOf(startMarker);
+  const duplicate = start < 0 ? -1 : source.indexOf(startMarker, start + startMarker.length);
+  const startCount = start < 0 ? 0 : duplicate < 0 ? 1 : 2;
+  if (startCount !== 1) throw new Error('Expected one ' + label + ' start; found ' + startCount + '.');
   const end = source.indexOf(endMarker, start + startMarker.length);
   if (end < 0) throw new Error('Could not find ' + label + ' end marker.');
   return source.slice(0, start) + replacement + source.slice(end);
