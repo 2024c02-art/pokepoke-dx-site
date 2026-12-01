@@ -69,7 +69,8 @@ const assert=require('node:assert/strict');
   let rejectCollectionLoad;
   const failingLoader={
     collectionLoaded:new Set(),
-    loadSet(){return new Promise((_,reject)=>{rejectCollectionLoad=reject;});}
+    loadArgs:null,
+    loadSet(...args){this.loadArgs=args;return new Promise((_,reject)=>{rejectCollectionLoad=reject;});}
   };
   const openAccount={data:{hourglass:200,packPoints:9,packPointsByExpansion:{a1:25},collection:{existing:2}}};
   const openUi={message:null,toast(message){this.message=message;}};
@@ -83,6 +84,8 @@ const assert=require('node:assert/strict');
   );
   const openContext={executingOpen:false,resetStage(){this.resetStageCalled=true;}};
   executeOpen.call(openContext,'a1_mewtwo',1);
+  assert.deepEqual(failingLoader.loadArgs,['a1',true,false],
+    'the Mewtwo pack must request only A1 collection data, not the gameplay shard');
   assert.equal(openContext.executingOpen,true,'the open action should remain locked while collection data is loading');
   rejectCollectionLoad(new Error('temporary upstream outage'));
   await new Promise(resolve=>setImmediate(resolve));

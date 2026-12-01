@@ -9,7 +9,7 @@
 - Unique effect-text families: **196** (attack **152**, Ability **44**)
 - Repeated text families: **50**; single-print families: **146**
 
-These are parser-review candidates, **not 276 confirmed unsupported effects**. Some can be implemented by card-specific handlers outside the generic parser. Each candidate must be checked against generic parsing, card-specific handlers, and the actual battle execution path.
+These are parser-review candidates, **not confirmed unsupported effects**. Some can be implemented by card-specific handlers outside the generic parser. Each candidate must be checked against generic parsing, card-specific handlers, and the actual battle execution path.
 
 ## Completed implementation batches — 2026-12-01
 
@@ -69,6 +69,14 @@ These are parser-review candidates, **not 276 confirmed unsupported effects**. S
 - CPU uses the same tag filter and shared switch resolver. Added `tests/celesteela-ultra-thrusters-regression.js`; the patch is included in both Cloudflare middleware and the effect-audit parser chain.
 - Audit delta: **272 → 269** candidates; attacks remain **195**; Abilities **77 → 74**; unique candidate print IDs **270 → 267**. All 26 gameplay shards loaded and the full regression plus audits passed in [CI run 46565274517](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46565274517).
 
+
+### Skeledirge — Passionate Voice
+- Implemented the shared Ability on prints `b2a-018`, `b4b-048`, and `b4b-270`. Discarding one Fire Energy from Skeledirge grants the user's Fire Pokémon attacks +50 damage against the opponent's Active Pokémon for the rest of that turn.
+- The bonus applies in the shared Active damage calculation only when the attack already deals damage, before Weakness and defending effects; Bench damage is not incorrectly boosted. The effect resets at the owner's next turn and is included in online board snapshots and validation.
+- CPU only spends the Fire Energy when its Active Fire Pokémon can still pay at least one attack after the discard. Player and CPU use the same Ability resolver; separate Skeledirge copies can each activate once and stack the turn's bonus.
+- Added `functions/passionate-voice.mjs` and `tests/battle-passionate-voice-regression.js`; wired the runtime patch into Cloudflare middleware and the effect audit.
+- Expected audit delta: **266 → 263** candidates; attacks remain **195**; Abilities **71 → 68**; unique candidate print IDs **264 → 261**. The full 26-shard CI audit will confirm the final counts. Pack regressions also now explicitly pin the Mewtwo pack to `A1` and verify collection-only loading before payment.
+
 ### Bombirdier — Villainous Delivery
 - Implemented the passive Ability on prints `b3-115`, `b4b-151`, and `b4b-332`. While Bombirdier is on the Bench, your Active Darkness Pokémon's Retreat Cost is 1 less.
 - Preserved the Ability as a Bench-sourced, Darkness-Active-only reduction in the shared `getEffectiveRetreatCost` path. Each eligible Benched Bombirdier contributes one reduction; it does not affect a Water/other-type Active Pokémon or Bombirdier when it occupies the Active Spot. The final retreat cost remains clamped at zero.
@@ -86,7 +94,6 @@ The print IDs below share the same effect text. Grouping prevents duplicate impl
 | 3 | Ability | b2-097, b4b-138, b4b-325 | Basic Pokémon in play have no Abilities |
 | 3 | Ability | b1-018, b4b-019, b4b-250 | Each own Grass Pokémon gets +20 HP |
 | 3 | Ability | b1-120, b4b-113, b4b-311 | Bench Ability discards Tools from opponent Active, then itself |
-| 3 | Ability | b2a-018, b4b-048, b4b-270 | Discard Fire Energy to grant own Fire attacks +50 vs Active |
 | 3 | Attack | a1a-032, a4b-159, c1-088 | Copy an attack from opponent Active |
 | 3 | Attack | b2a-003, b4b-023, pb-063 | Choose a board spot and deal 70 damage there after opponent's next turn |
 | 3 | Attack | b2-138, c1-056, pb-030 | +40 damage if a Stadium is in play |

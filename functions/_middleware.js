@@ -14,6 +14,7 @@ import { patchEnergyBlender } from './energy-blender.mjs';
 import { patchPackDataProxyRuntime } from './pack-data-proxy-runtime.mjs';
 import { patchCelesteelaUltraThrusters } from './celesteela-ultra-thrusters.mjs';
 import { patchActiveDarknessRetreatReduction } from './bombirdier-retreat-reduction.mjs';
+import { patchPassionateVoice } from './passionate-voice.mjs';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -45,6 +46,7 @@ export async function onRequest(context) {
     ['Energy Blender', patchEnergyBlender],
     ['Celesteela Ultra Thrusters', patchCelesteelaUltraThrusters],
     ['Bombirdier Retreat reduction', patchActiveDarknessRetreatReduction],
+    ['Skeledirge Passionate Voice', patchPassionateVoice],
     ['pack card-data loader', patchPackDataProxyRuntime]
   ];
 
