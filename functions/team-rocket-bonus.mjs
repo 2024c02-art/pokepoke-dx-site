@@ -1,5 +1,5 @@
 const PARSER_ANCHOR = "        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);";
-const PARSER_INSERT = "        if((m=t.match(/^If you haven't gotten any points, this attack does (\\d+) more damage\\.?$/i)))return {bonusIfNoPoints:Number(m[1])};\n        if((m=t.match(/^If your opponent's Active Pokémon has .?Team Rocket.? in its name, this attack does (\\d+) more damage\\.?$/i)))return {bonusVsTeamRocketOpponentActive:Number(m[1])};\n";
+const PARSER_INSERT = "        if((m=t.match(/^If you haven't gotten any points, this attack does (\\d+) more damage\\.?$/i)))return {bonusIfNoPoints:Number(m[1])};\n        if((m=t.match(/^If your opponent's Active Pokémon has .?Team Rocket.? in its name, this attack does (\\d+) more damage\\.?$/i)))return {bonusVsTeamRocketOpponentActive:Number(m[1])};\n        if((m=t.match(/^If your opponent has gotten exactly (\\d+) points?, this attack does (\\d+) more damage\\.?$/i)))return {bonusIfOpponentHasExactPoints:Number(m[1]),bonusIfOpponentHasExactPointsDamage:Number(m[2])};\n";
 
 const ACTIVE_ONLY_WEAKNESS_BLOCK = `        // Keep previews and actual damage on one Active-only Weakness rule.
         // CPU target evaluation also previews Benched Pokémon; those must never
@@ -22,6 +22,11 @@ const TEAM_ROCKET_DAMAGE_BLOCK = `        const attackerBoard=side==='player'?th
         const opponentBoard=side==='player'?this.o:this.p;
         if(teamRocketBonus>0&&opponentBoard?.active===defInst&&/(?:team\\s+rocket|ロケット団)/i.test(String(defC?.name||''))){
           dmg+=teamRocketBonus;
+        }
+        const exactPointsRequirement=atk.genericEffect?.bonusIfOpponentHasExactPoints;
+        const exactPointsBonus=Number(atk.genericEffect?.bonusIfOpponentHasExactPointsDamage)||0;
+        if(exactPointsRequirement!=null&&exactPointsBonus>0&&Number(opponentBoard?.points||0)===Number(exactPointsRequirement)){
+          dmg+=exactPointsBonus;
         }
 ` + ACTIVE_ONLY_WEAKNESS_BLOCK;
 
