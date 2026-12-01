@@ -28,10 +28,10 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **276**
-  - Attack-text candidates: **199**
+- Remaining unparsed effect candidates: **272**
+  - Attack-text candidates: **195**
   - Ability-text candidates: **77**
-- Unique candidate card IDs: **274**; unique effect-text families: **200** (154 attack, 46 Ability); repeated families: **54**.
+- Unique candidate card IDs: **270**; unique effect-text families: **198** (152 attack, 46 Ability); repeated families: **52**.
 - The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), and opponent Active Pokémon Tool discard (Purrloin A3B-045) are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
