@@ -78,7 +78,7 @@ const initSideSource = extractMethod(
   'battle.initSide'
 );
 const sideMethods = new Function('normalizeEnergyTypes', 'CARD_MAP',
-  'return ({' + pickRandomEnergySource.trimEnd() + ',\\n' + initSideSource.trimStart() + '});'
+  'return ({' + pickRandomEnergySource.trimEnd() + ',\n' + initSideSource.trimStart() + '});'
 )(normalizeEnergyTypes, {});
 const battle = {
   shuffle(cards) { return [...cards]; },
