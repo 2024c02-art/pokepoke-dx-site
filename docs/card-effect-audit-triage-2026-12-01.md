@@ -4,10 +4,10 @@
 
 - Gameplay shards loaded: **26/26**
 - Cards scanned: **3,377**
-- Remaining parser candidates: **272** (attacks **195**, Abilities **77**)
-- Unique candidate print IDs: **270**
-- Unique effect-text families: **198** (attack **152**, Ability **46**)
-- Repeated text families: **52**; single-print families: **146**
+- Remaining parser candidates: **269** (attacks **195**, Abilities **74**)
+- Unique candidate print IDs: **267**
+- Unique effect-text families: **197** (attack **152**, Ability **45**)
+- Repeated text families: **51**; single-print families: **146**
 
 These are parser-review candidates, **not 276 confirmed unsupported effects**. Some can be implemented by card-specific handlers outside the generic parser. Each candidate must be checked against generic parsing, card-specific handlers, and the actual battle execution path.
 
@@ -60,6 +60,14 @@ These are parser-review candidates, **not 276 confirmed unsupported effects**. S
 - Added `tests/battle-energy-blender-regression.js` and included the effect patch in both the production Pages middleware and the audit parser chain.
 - Audit delta since the prior verified baseline: attack candidates **199 → 195**; Ability candidates remain **77**; unique candidate IDs **274 → 270**.
 - Latest full regression and audit passed: https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46562024626
+
+
+### Celesteela — Ultra Thrusters
+- Implemented the shared Ability on prints `a3a-062`, `a4b-304`, and `a4b-305`. The printed effect allows switching the Active Ultra Beast with one Benched Ultra Beast.
+- The gameplay import now preserves `special_tags` from the card dataset. The Ability resolver checks the `ultra_beasts` tag on both the current Active and eligible Bench targets; it does not infer membership from type or card name.
+- Celesteela can activate the Ability from the Bench when the current Active is an Ultra Beast. A non-Ultra-Beast Active or Bench target is rejected without consuming the Ability. The previous Active's Special Conditions are cleared by the existing switch path.
+- CPU uses the same tag filter and shared switch resolver. Added `tests/celesteela-ultra-thrusters-regression.js`; the patch is included in both Cloudflare middleware and the effect-audit parser chain.
+- Audit delta: **272 → 269** candidates; attacks remain **195**; Abilities **77 → 74**; unique candidate print IDs **270 → 267**. All 26 gameplay shards loaded and the full regression plus audits passed in [CI run 46565274517](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46565274517).
 
 ## Highest-leverage repeated effect families
 
