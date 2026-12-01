@@ -69,6 +69,6 @@ for(const size of [0,1,3,5,7]){
     'player hand size '+size+' must not qualify for CPU Grumpig');
 }
 assert.equal(calc.call(context('player',2,3),attacker,attack,defender,'player').final,40,
-  'the attacking player's own qualifying hand size must not trigger an opponent-hand effect');
+  "the attacking player's own qualifying hand size must not trigger an opponent-hand effect");
 
 console.log('Grumpig Swaying Dance opponent hand-size damage regressions passed.');
