@@ -28,14 +28,17 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **272**
+- Remaining unparsed effect candidates: **269**
   - Attack-text candidates: **195**
-  - Ability-text candidates: **77**
-- Unique candidate card IDs: **270**; unique effect-text families: **198** (152 attack, 46 Ability); repeated families: **52**.
+  - Ability-text candidates: **74**
+- Unique candidate card IDs: **267**; unique effect-text families: **197** (152 attack, 45 Ability); repeated families: **51**.
 - The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), and opponent Active Pokémon Tool discard (Purrloin A3B-045) are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
 ### Completed this batch
+- Implemented Celesteela's Ultra Thrusters Ability for the three matching prints (`a3a-062`, `a4b-304`, `a4b-305`): retain gameplay `special_tags`, require the Active Pokémon and chosen Bench Pokémon to carry the `ultra_beasts` tag, and share the same resolution with CPU turns.
+- Added `functions/celesteela-ultra-thrusters.mjs`, connected it to the Pages middleware and parser audit, and added player/CPU regressions for the Active/Bench tag gates, switch result, Special Condition cleanup, and Ability-use state.
+- Latest audit delta: **272 → 269** candidates; attacks **195 → 195**; Abilities **77 → 74**; unique candidate IDs **270 → 267**; effect-text families **198 → 197**.
 - Added a reusable runtime handler for Magcargo A4-031: select three times at random from all other Pokémon on both boards and apply 50 damage per selection, with repeated damage accumulating on the same target.
 - Excluded the attacking Pokémon and already Knocked Out targets from the random pool.
 - Applied Weakness only when an opposing Active Pokémon is selected; allied targets and either Bench do not receive Weakness.
