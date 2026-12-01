@@ -1,5 +1,5 @@
 const PARSER_ANCHOR = "        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);";
-const PARSER_INSERT = "        if((m=t.match(/^If you haven't gotten any points, this attack does (\\d+) more damage\\.?$/i)))return {bonusIfNoPoints:Number(m[1])};\n        if((m=t.match(/^If your opponent's Active Pokémon has .?Team Rocket.? in its name, this attack does (\\d+) more damage\\.?$/i)))return {bonusVsTeamRocketOpponentActive:Number(m[1])};\n        if((m=t.match(/^If your opponent has gotten exactly (\\d+) points?, this attack does (\\d+) more damage\\.?$/i)))return {bonusIfOpponentHasExactPoints:Number(m[1]),bonusIfOpponentHasExactPointsDamage:Number(m[2])};\n";
+const PARSER_INSERT = "        if((m=t.match(/^If you haven't gotten any points, this attack does (\\d+) more damage\\.?$/i)))return {bonusIfNoPoints:Number(m[1])};\n        if((m=t.match(/^If your opponent's Active Pokémon has .?Team Rocket.? in its name, this attack does (\\d+) more damage\\.?$/i)))return {bonusVsTeamRocketOpponentActive:Number(m[1])};\n        if((m=t.match(/^If your opponent has gotten exactly (\\d+) points?, this attack does (\\d+) more damage\\.?$/i)))return {bonusIfOpponentHasExactPoints:Number(m[1]),bonusIfOpponentHasExactPointsDamage:Number(m[2])};\n        if((m=t.match(/^If your opponent has exactly (.+) cards in their hand, this attack does (\\d+) more damage$/i))){const sizes=(m[1].match(/\\d+/g)||[]).map(Number);if(sizes.length)return {bonusIfOpponentHandSize:sizes,bonusIfOpponentHandSizeDamage:Number(m[2])};}\n";
 
 const ACTIVE_ONLY_WEAKNESS_BLOCK = `        // Keep previews and actual damage on one Active-only Weakness rule.
         // CPU target evaluation also previews Benched Pokémon; those must never
@@ -27,6 +27,10 @@ const TEAM_ROCKET_DAMAGE_BLOCK = `        const attackerBoard=side==='player'?th
         const exactPointsBonus=Number(atk.genericEffect?.bonusIfOpponentHasExactPointsDamage)||0;
         if(exactPointsRequirement!=null&&exactPointsBonus>0&&Number(opponentBoard?.points||0)===Number(exactPointsRequirement)){
           dmg+=exactPointsBonus;
+        }
+        const requiredOpponentHandSizes=atk.genericEffect?.bonusIfOpponentHandSize;
+        if(Array.isArray(requiredOpponentHandSizes)&&requiredOpponentHandSizes.includes((opponentBoard?.hand||[]).length)){
+          dmg+=Number(atk.genericEffect?.bonusIfOpponentHandSizeDamage)||0;
         }
 ` + ACTIVE_ONLY_WEAKNESS_BLOCK;
 
