@@ -17,7 +17,9 @@ const ACTIVE_ONLY_WEAKNESS_BLOCK = `        // Keep previews and actual damage o
 
 export function patchWeaknessPreview(html) {
   if (typeof html !== 'string') throw new TypeError('Expected HTML source text.');
-  const matches = html.split(ORIGINAL_WEAKNESS_BLOCK).length - 1;
+  const first = html.indexOf(ORIGINAL_WEAKNESS_BLOCK);
+  const duplicate = first < 0 ? -1 : html.indexOf(ORIGINAL_WEAKNESS_BLOCK, first + ORIGINAL_WEAKNESS_BLOCK.length);
+  const matches = first < 0 ? 0 : duplicate < 0 ? 1 : 2;
   if (matches !== 1) {
     throw new Error(`Expected one original damage-preview Weakness block; found ${matches}.`);
   }
