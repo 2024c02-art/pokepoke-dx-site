@@ -1,0 +1,93 @@
+'use strict';
+
+// Smoke-test the deployed Cloudflare Pages card-data route after the main
+// regression workflow succeeds. This checks the real Mewtwo pack collection
+// payload, not just the upstream GitHub shard or an in-memory proxy mock.
+
+const BASE_URL = String(process.env.PUBLIC_PAGES_URL || 'https://pokepoke-dx-site.pages.dev')
+  .replace(/\\/+$/, '');
+const MAX_ATTEMPTS = 15;
+const RETRY_DELAY_MS = 5000;
+const REQUEST_TIMEOUT_MS = 8000;
+
+const checks = [
+  {
+    kind: 'collection',
+    validate(cards) {
+      const mewtwoCards = cards.filter(card =>
+        card && card.set_code === 'a1' && card.pack === 'Mewtwo' &&
+        typeof card.id === 'string'
+      );
+      if (mewtwoCards.length < 50) {
+        throw new Error('A1 collection returned only ' + mewtwoCards.length +
+          ' Mewtwo-pack cards; expected the full pack catalogue.');
+      }
+      if (!mewtwoCards.some(card => card.id === 'a1-001')) {
+        throw new Error('A1 Mewtwo pack is missing the known a1-001 collection record.');
+      }
+      return mewtwoCards.length;
+    }
+  },
+  {
+    kind: 'gameplay',
+    validate(cards) {
+      if (!cards.some(card => card && card.id === 'a1-001')) {
+        throw new Error('A1 gameplay shard is missing the known a1-001 card record.');
+      }
+      return cards.length;
+    }
+  }
+];
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function checkShard(check) {
+  const url = BASE_URL + '/api/card-data/a1/' + check.kind;
+  let lastError = null;
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      const response = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: { accept: 'application/json' },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      });
+      if (!response.ok) {
+        throw new Error('HTTP ' + response.status + ' ' + (await response.text()).slice(0, 240));
+      }
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.toLowerCase().includes('application/json')) {
+        throw new Error('Unexpected content-type: ' + (contentType || '(missing)'));
+      }
+      const cards = await response.json();
+      if (!Array.isArray(cards) || cards.length === 0) {
+        throw new Error('Response was not a non-empty card array.');
+      }
+      const count = check.validate(cards);
+      console.log('[Pages smoke] ' + check.kind + ': OK (' + cards.length +
+        ' records; Mewtwo pack cards=' + (check.kind === 'collection' ? count : 'n/a') + ')');
+      return;
+    } catch (error) {
+      lastError = error;
+      console.log('[Pages smoke] ' + check.kind + ' attempt ' + attempt + '/' +
+        MAX_ATTEMPTS + ' failed: ' + String(error?.message || error));
+      if (attempt < MAX_ATTEMPTS) await sleep(RETRY_DELAY_MS);
+    }
+  }
+
+  throw new Error('Deployed Pages API check failed for ' + check.kind + ': ' +
+    String(lastError?.message || lastError));
+}
+
+(async () => {
+  console.log('[Pages smoke] Checking deployed URL: ' + BASE_URL);
+  // Check both shards concurrently so the deployment retry window stays bounded.
+  await Promise.all(checks.map(checkShard));
+  console.log('[Pages smoke] Mewtwo pack collection and A1 gameplay API are healthy.');
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
