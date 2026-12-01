@@ -28,9 +28,10 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **292**
-  - Attack-text candidates: **215**
+- Remaining unparsed effect candidates: **281**
+  - Attack-text candidates: **204**
   - Ability-text candidates: **77**
+- Unique candidate card IDs: **279**; unique effect-text families: **202** (156 attack, 46 Ability); repeated families: **56**.
 - The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), and opponent Active Pokémon Tool discard (Purrloin A3B-045) are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
@@ -42,7 +43,10 @@ These are **field-completeness review candidates**, not proof that every null/em
 - Added focused parser/runtime tests for repeated hits, Active-only Weakness, Knocked Out target removal, and CPU-side damage display.\n- Reused the existing hand-reveal modal for Mew/Noctowl-style attacks and the existing pre-damage Tool-discard handler for Purrloin; CPU-side reveal remains private to the CPU rather than incorrectly displaying the player's hand to the player.
 - Updated the generic effect audit to run against the same runtime-patched parser that Cloudflare serves.
 - Expanded the Japanese detail audit to separate missing print IDs from field-level gaps and added tests for partial records.
-- Latest full CI run: [Regression tests, run 46528313460](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46528313460) — success. This includes the full `tests/*.js` suite and both audit jobs.
+- Latest full CI run: [Regression tests, run 46554899990](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46554899990) — success. This includes the full `tests/*.js` suite and both audit jobs.
+- Added the shared random Active evolution handler for Magikarp `b1-050`, `b4b-059`, `b4b-277` and Zorua `b3-105`, `b4b-145`, `b4b-329`; the six matching parser candidates are now resolved by the runtime.
+- Added shared targeted attack healing for `Heal N damage from 1 of your Pokémon`, covering `b1a-035`, `pb-034`, and `b3-127`. The printed 20/30 healing values are preserved, only damaged targets are selectable, and healing is capped at maximum HP.
+- Latest effect audit: **281 candidates** (204 attack, 77 Ability), **279** unique candidate card IDs; **26/26** shards loaded and **3,377** cards scanned.
 
 - Verified and supplied complete Japanese Ability entries for A1-007 バタフリー, A1-020 ウツボット, A1-089 ゲッコウガ, and A1-098 レアコイル. The patch updates only each card's single Ability entry and preserves its other embedded fields.
 - Added an idempotent Cloudflare Pages middleware patch plus a strict regression covering the four exact Japanese names/effects and preservation of HP/type/stage/Weakness/Retreat fields.
