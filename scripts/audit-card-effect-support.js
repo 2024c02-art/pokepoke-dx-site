@@ -112,11 +112,12 @@ async function main() {
   // The public app applies these exact patches at the Cloudflare middleware.
   // Audit the deployed parser, not the unpatched source HTML, to avoid
   // re-counting effects that are already enabled at runtime.
-  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, randomTargetPatch, revealHandPatch, discardToolsPatch] = await Promise.all([
+  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomTargetPatch, revealHandPatch, discardToolsPatch] = await Promise.all([
     import('../functions/weakness-preview.mjs'),
     import('../functions/team-rocket-bonus.mjs'),
     import('../functions/random-active-evolution.mjs'),
     import('../functions/targeted-attack-heal.mjs'),
+    import('../functions/ignore-active-defending-effects.mjs'),
     import('../functions/random-both-pokemon.mjs'),
     import('../functions/reveal-opponent-hand.mjs'),
     import('../functions/discard-opponent-tools.mjs')
@@ -124,10 +125,12 @@ async function main() {
   const html = discardToolsPatch.patchDiscardOpponentTools(
     revealHandPatch.patchRevealOpponentHand(
       randomTargetPatch.patchRandomBothPokemon(
-        targetedHealPatch.patchTargetedAttackHeal(
-          activeEvolutionPatch.patchRandomActiveEvolution(
+        ignoreActivePatch.patchIgnoreActiveDefendingEffects(
+          targetedHealPatch.patchTargetedAttackHeal(
+            activeEvolutionPatch.patchRandomActiveEvolution(
             teamRocketPatch.patchTeamRocketBonus(
             weaknessPatch.patchWeaknessPreview(sourceHtml)
+              )
             )
           )
         )
