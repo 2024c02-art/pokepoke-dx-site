@@ -56,7 +56,7 @@ These are parser-review candidates, **not 276 confirmed unsupported effects**. S
 - Added shared parsing and battle resolution for Delcatty's Energy Blender on `b4-135` and the `pb-100` reprint.
 - The official effect permits moving any amount of Energy from any of your Pokémon in play to other Pokémon in play. The former handler only moved Energy from the Active Pokémon to one selected Benched Pokémon.
 - Added an interactive source-Energy and destination-Pokémon flow. It supports Active-to-Bench, Bench-to-Active, and Bench-to-Bench movement, multiple Energy transfers in one attack, and prevents moving Energy to the same Pokémon or selecting the same Energy twice.
-- The CPU can resolve the optional effect without getting stuck in a player-choice modal; its automatic Energy-allocation strategy remains a future improvement.
+- The CPU now scores its Active and Benched attackers against the available Energy costs and predicted damage, then moves only Energies that improve its overall attack options. It does not drain a ready attacker when the transfer has no net benefit. Added regression coverage for the CPU plan and shared transfer resolver.
 - Added `tests/battle-energy-blender-regression.js` and included the effect patch in both the production Pages middleware and the audit parser chain.
 - Audit delta since the prior verified baseline: attack candidates **199 → 195**; Ability candidates remain **77**; unique candidate IDs **274 → 270**.
 - Latest full regression and audit passed: https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46562024626
