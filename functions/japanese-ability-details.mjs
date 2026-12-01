@@ -1,4 +1,4 @@
-import japaneseAbilityPatches from './japanese-ability-patches.json' with { type: 'json' };
+import japaneseAbilityPatches from './japanese-ability-patches.mjs';
 
 const DETAIL_DECLARATION = 'const JAPANESE_CARD_DETAILS = ';
 const DETAIL_TAIL = ';\n    const japaneseCardDetail';
