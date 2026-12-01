@@ -20,6 +20,22 @@ const assert=require('node:assert/strict');
   assert.match(source,/Array\.isArray\(data\)/,
     'the fetched response must be validated as an array before marking the set loaded');
 
+  const loadSetStart=patched.indexOf('      async loadSet(setCode, wantCollection=false, loadGameplay=true) {');
+  const openPackStart=patched.indexOf('      executeOpen(packId, count) {');
+  const afterOpenPack=patched.indexOf('\n      sortResults(',openPackStart);
+  assert.ok(loadSetStart>=0&&openPackStart>loadSetStart&&afterOpenPack>openPackStart,
+    'the loader and pack execution method must be present');
+  const loadSetSource=patched.slice(loadSetStart,openPackStart);
+  const executeOpenSource=patched.slice(openPackStart,afterOpenPack);
+  assert.match(loadSetSource,/(!loadGameplay \|\| this\.gameplayLoaded\.has\(code\))\?Promise\.resolve\(null\):this\.fetchShard\(code,'gameplay'\)/,
+    'collection-only loading must not depend on the gameplay shard');
+  assert.match(loadSetSource,/const taskKey=\x60\$\{code\}:\$\{wantCollection\?'both':'gameplay'\}:\$\{loadGameplay\?'with-gameplay':'collection-only'\}\x60;/,
+    'collection-only and full loads must not share a pending task');
+  assert.match(executeOpenSource,/CARD_DATA_SUPPLEMENT\.loadSet\(sourceSet,true,false\)/,
+    'booster opening must request collection data without requiring gameplay data');
+  assert.match(patched,/CARD_DATA_SUPPLEMENT\.loadSet\(code,true\)/,
+    'the card-list screen must still be able to request its full detail data');
+
   const fetchShard=new Function('return ({'+source+'}).fetchShard;')();
   const originalFetch=global.fetch;
   try{
