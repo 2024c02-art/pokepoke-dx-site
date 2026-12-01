@@ -10,15 +10,15 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present under the strict audit rules: **1,009**
-- Pokémon with one or more detail-field gaps to review: **2,549**
+- Pokémon with all required Japanese detail fields present under the strict audit rules: **1,010**
+- Pokémon with one or more detail-field gaps to review: **2,548**
 - Pokémon records missing attack entries: **230**
 - Attack entries missing Energy-cost data: **2,263**
 - Attack entries missing an explicit effect-text field: **2,253**
 - Attack entries missing damage notation: **69**
 - Pokémon records missing Weakness data: **144**
 - Pokémon records missing Retreat Cost data: **2,441**
-- Ability entries missing one or more required fields: **301**
+- Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
 - Trainer print records with effect-text gaps: **225**
@@ -77,6 +77,11 @@ These are **field-completeness review candidates**, not proof that every null/em
 - These records also retain separate attack and/or Retreat Cost gaps. Full-record counts stay **1,009 complete / 2,549 incomplete**; missing Ability entries fall from **307 to 301**.
 - Expanded the regression to all forty-two individual print IDs patched so far, including distinct alternate-art IDs.
 - Source check: matching Japanese print pages for A3-204, A3-205, A3-207, A3-229, A3-234, and A3-238.
+
+- Verified and supplied six more Japanese Ability details: A3-239 ソルガレオex（ライジングロード）, A3A-097 ピジョット（おいはらう）, A4-015 ワタッコ（コットンフライト）, A4-021 ツボツボex（かたいこうら）, A4-023 チェリンボ（はりきりフルーツ）, and A4-029 バクフーン（バーニングブレス）.
+- A3A-097 had only an Ability gap, so it becomes one fully complete record. The other five retain separate Attack/Retreat gaps. Strict totals: **1,010 complete / 2,548 incomplete**; missing Ability entries fall from **301 to 295**.
+- The Cherubi A4-023 reduction is specifically one Grass Energy, matching the Japanese energy symbol on the card; it is not a generic Colorless-energy reduction.
+- Extended the regression to all forty-eight individual print IDs patched so far.
 
 ### Current next priorities
 1. Verify and complete Japanese card-detail fields in print/set batches, beginning with Ability records and attack costs/effect text that have identifiable source references; keep uncertainty explicit.

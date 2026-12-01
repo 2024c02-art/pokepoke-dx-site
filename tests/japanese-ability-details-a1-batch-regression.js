@@ -69,7 +69,13 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
     'A3-207': ['ソルガレオex', 'ライジングロード', 'このポケモンがベンチにいるなら、自分の番に1回使える。このポケモンをバトルポケモンと入れ替える。'],
     'A3-229': ['プクリン', 'やすらぎのうた', '自分の番に1回使える。自分のバトルポケモンのHPを20回復。'],
     'A3-234': ['ゲンガーex', 'かげのじゅばく', 'このポケモンがバトル場にいるかぎり、相手は手札からサポートを出して使えない。'],
-    'A3-238': ['ルナアーラex', 'サイココネクト', '自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。']
+    'A3-238': ['ルナアーラex', 'サイココネクト', '自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。'],
+    'A3-239': ['ソルガレオex', 'ライジングロード', 'このポケモンがベンチにいるなら、自分の番に1回使える。このポケモンをバトルポケモンと入れ替える。'],
+    'A3A-097': ['ピジョット', 'おいはらう', '自分の番に1回使える。相手のバトルポケモンをベンチポケモンと入れ替える。'],
+    'A4-015': ['ワタッコ', 'コットンフライト', 'このポケモンがいるかぎり、自分のバトルポケモンのにげるためのエネルギーを、すべてなくす。'],
+    'A4-021': ['ツボツボex', 'かたいこうら', 'このポケモンが受けるワザのダメージを-20する。'],
+    'A4-023': ['チェリンボ', 'はりきりフルーツ', 'このポケモンに「ポケモンのどうぐ」がついているなら、このポケモンがワザを使うためのエネルギーを、草エネルギー1個ぶん少なくする。'],
+    'A4-029': ['バクフーン', 'バーニングブレス', '自分の番に1回使える。相手のバトルポケモンをやけどにする。']
   };
 
   for (const [id, [nameJa, abilityName, effect]] of Object.entries(expected)) {
@@ -90,9 +96,9 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   }
   // Some A3 cards still have unrelated gaps (for example Retreat Cost or attack fields),
   // so this batch must not falsely count them as fully complete Pokémon records.
-  assert.equal(report.summary.completePokemonDetailRecords, 1009);
-  assert.equal(report.summary.incompletePokemonDetailRecords, 2549);
-  assert.equal(report.summary.abilityEntriesMissingFields, 301);
+  assert.equal(report.summary.completePokemonDetailRecords, 1010);
+  assert.equal(report.summary.incompletePokemonDetailRecords, 2548);
+  assert.equal(report.summary.abilityEntriesMissingFields, 295);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
   assert.ok(patchedHtml.includes('/* Japanese ability detail patch v1 */'));
