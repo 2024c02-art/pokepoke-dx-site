@@ -27,9 +27,9 @@ const assert=require('node:assert/strict');
     'the loader and pack execution method must be present');
   const loadSetSource=patched.slice(loadSetStart,openPackStart);
   const executeOpenSource=patched.slice(openPackStart,afterOpenPack);
-  assert.match(loadSetSource,/(!loadGameplay \|\| this\.gameplayLoaded\.has\(code\))\?Promise\.resolve\(null\):this\.fetchShard\(code,'gameplay'\)/,
+  assert.ok(loadSetSource.includes("(!loadGameplay || this.gameplayLoaded.has(code))?Promise.resolve(null):this.fetchShard(code,'gameplay')"),
     'collection-only loading must not depend on the gameplay shard');
-  assert.match(loadSetSource,/const taskKey=\x60\$\{code\}:\$\{wantCollection\?'both':'gameplay'\}:\$\{loadGameplay\?'with-gameplay':'collection-only'\}\x60;/,
+  assert.ok(loadSetSource.includes("const taskKey=`\${code}:\${wantCollection?'both':'gameplay'}:\${loadGameplay?'with-gameplay':'collection-only'}`;"),
     'collection-only and full loads must not share a pending task');
   assert.match(executeOpenSource,/CARD_DATA_SUPPLEMENT\.loadSet\(sourceSet,true,false\)/,
     'booster opening must request collection data without requiring gameplay data');
