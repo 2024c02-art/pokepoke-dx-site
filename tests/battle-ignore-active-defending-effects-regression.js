@@ -34,9 +34,10 @@ assert.deepEqual(effect,{ignoreOpponentActiveEffects:true},
 const calcMethod=method(patched,'calcDamagePreview','\n      calcDamagePreview(attInst, atk, defInst, side) {');
 const defensesMethod=method(patched,'attackDamageAfterDefenses');
 const protectedMethod=method(patched,'isAttackProtected');
+const weaknessMethod=method(patched,'attackDamageWithActiveWeakness');
 const firstHitMethod=method(patched,'preventFirstAttackDamage');
 const calc=new Function('CARD_MAP','return ({'+[
-  protectedMethod,defensesMethod,calcMethod
+  protectedMethod,defensesMethod,weaknessMethod,calcMethod
 ].join(',')+'}).calcDamagePreview;')({
   attacker:{type:'Fighting',isEx:false},
   reducer:{weakness:'Fighting',ability:{genericEffect:{passiveDamageReduction:30}}},
@@ -45,7 +46,7 @@ const calc=new Function('CARD_MAP','return ({'+[
   clean:{weakness:'Fighting'}
 });
 const ctxMethods=new Function('CARD_MAP','getCardDisplayName','return ({'+[
-  protectedMethod,defensesMethod,firstHitMethod
+  protectedMethod,defensesMethod,weaknessMethod,firstHitMethod
 ].join(',')+'});')({
   attacker:{type:'Fighting',isEx:false},
   reducer:{weakness:'Fighting',ability:{genericEffect:{passiveDamageReduction:30}}},
