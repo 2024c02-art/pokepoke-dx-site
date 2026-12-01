@@ -28,10 +28,10 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **281**
-  - Attack-text candidates: **204**
+- Remaining unparsed effect candidates: **278**
+  - Attack-text candidates: **201**
   - Ability-text candidates: **77**
-- Unique candidate card IDs: **279**; unique effect-text families: **202** (156 attack, 46 Ability); repeated families: **56**.
+- Unique candidate card IDs: **276**; unique effect-text families: **201** (155 attack, 46 Ability); repeated families: **55**.
 - The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), and opponent Active Pokémon Tool discard (Purrloin A3B-045) are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
@@ -43,10 +43,11 @@ These are **field-completeness review candidates**, not proof that every null/em
 - Added focused parser/runtime tests for repeated hits, Active-only Weakness, Knocked Out target removal, and CPU-side damage display.\n- Reused the existing hand-reveal modal for Mew/Noctowl-style attacks and the existing pre-damage Tool-discard handler for Purrloin; CPU-side reveal remains private to the CPU rather than incorrectly displaying the player's hand to the player.
 - Updated the generic effect audit to run against the same runtime-patched parser that Cloudflare serves.
 - Expanded the Japanese detail audit to separate missing print IDs from field-level gaps and added tests for partial records.
-- Latest full CI run: [Regression tests, run 46554899990](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46554899990) — success. This includes the full `tests/*.js` suite and both audit jobs.
+- Latest full CI run: [Regression tests, run 46556638708](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46556638708) — success. This includes the full `tests/*.js` suite, Japanese-detail coverage audit, and card-effect support audit.
 - Added the shared random Active evolution handler for Magikarp `b1-050`, `b4b-059`, `b4b-277` and Zorua `b3-105`, `b4b-145`, `b4b-329`; the six matching parser candidates are now resolved by the runtime.
 - Added shared targeted attack healing for `Heal N damage from 1 of your Pokémon`, covering `b1a-035`, `pb-034`, and `b3-127`. The printed 20/30 healing values are preserved, only damaged targets are selectable, and healing is capped at maximum HP.
-- Latest effect audit: **281 candidates** (204 attack, 77 Ability), **279** unique candidate card IDs; **26/26** shards loaded and **3,377** cards scanned.
+- Added the shared opposing-Active damage bypass for Swift on Ledian `b2-002`, Staryu `b4-032`, and Starmie `b4-033`. It ignores Weakness and defending Active damage effects, while preserving secondary-effect protection and normal Bench calculations.
+- Latest effect audit: **278 candidates** (201 attack, 77 Ability), **276** unique candidate card IDs; **26/26** shards loaded and **3,377** cards scanned.
 
 - Verified and supplied complete Japanese Ability entries for A1-007 バタフリー, A1-020 ウツボット, A1-089 ゲッコウガ, and A1-098 レアコイル. The patch updates only each card's single Ability entry and preserves its other embedded fields.
 - Added an idempotent Cloudflare Pages middleware patch plus a strict regression covering the four exact Japanese names/effects and preservation of HP/type/stage/Weakness/Retreat fields.
@@ -121,7 +122,7 @@ These are review candidates, not confirmed unsupported cards. Some may already h
 - Fixed a mismatch in CPU damage previews: `calcDamagePreview` previously added Weakness +20 to a weak Benched target even though actual Bench damage correctly does not receive Weakness. The served game now uses the shared Active-only Weakness helper in previews as well.
 - The large embedded `index.html` is kept intact. Cloudflare Pages middleware applies the narrow source correction to the homepage response; `_routes.json` limits Function invocation to `/` and `/index.html`, leaving image and other static assets outside the middleware route.
 - Added `tests/battle-weakness-preview-runtime-regression.js`, which patches the current source, executes the resulting `calcDamagePreview`, and verifies Active +20, Bench +0, and ignore-Weakness behavior.
-- Latest full CI run: [Regression tests, run 46520879642](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46520879642) — success. This includes the full `tests/*.js` suite and the embedded Japanese-detail/effect-support audits.
+- Latest full CI run: [Regression tests, run 46556638708](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46556638708) — success. This includes the full `tests/*.js` suite and both audits.
 - Verified main commit: `8cfe2d2966e9e3f6b913359bc6ba38c8ab991754`.
 - Scope boundary: this closes the tracked P0 battle-correctness pass; it does not claim every card-specific effect in the later parser-candidate audit is already implemented. Cloudflare's actual deployment status is not exposed by this GitHub Actions run and is not independently confirmed here.
 
