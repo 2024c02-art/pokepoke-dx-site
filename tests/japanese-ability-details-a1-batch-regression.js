@@ -7,8 +7,10 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
 (async () => {
   const { applyJapaneseAbilityPatches, patchJapaneseAbilityDetails, japaneseAbilityPatches } =
     await import('../functions/japanese-ability-details.mjs');
+  const { japaneseCardDetailFieldPatches } =
+    await import('../functions/japanese-card-detail-field-patches.mjs');
   const html = fs.readFileSync('index.html', 'utf8');
-  const report = audit(html);
+  const report = audit(html, japaneseCardDetailFieldPatches);
   const jsonAbilityPatches = JSON.parse(fs.readFileSync('functions/japanese-ability-patches.json', 'utf8'));
   assert.deepEqual(japaneseAbilityPatches, jsonAbilityPatches,
     'the Cloudflare ESM patch data must stay synchronized with the audit JSON');
@@ -99,9 +101,12 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   }
   // Some A3 cards still have unrelated gaps (for example Retreat Cost or attack fields),
   // so this batch must not falsely count them as fully complete Pokémon records.
-  assert.equal(report.summary.completePokemonDetailRecords, 1075);
-  assert.equal(report.summary.incompletePokemonDetailRecords, 2483);
+  assert.equal(report.summary.completePokemonDetailRecords, 1081);
+  assert.equal(report.summary.incompletePokemonDetailRecords, 2477);
   assert.equal(report.summary.abilityEntriesMissingFields, 295);
+  assert.equal(report.summary.pokemonMissingWeaknessRecords, 140);
+  assert.equal(report.summary.attackEntriesMissingEnergyCost, 2261);
+  assert.equal(report.summary.attackEntriesMissingDamage, 0);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
   assert.ok(patchedHtml.includes('/* Japanese ability detail patch v1 */'));

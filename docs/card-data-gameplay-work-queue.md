@@ -10,13 +10,13 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present under the strict audit rules: **1,010**
-- Pokémon with one or more detail-field gaps to review: **2,548**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,081**
+- Pokémon with one or more detail-field gaps to review: **2,477**
 - Pokémon records missing attack entries: **230**
-- Attack entries missing Energy-cost data: **2,263**
+- Attack entries missing Energy-cost data: **2,261** (A2-109 Darkrai and A2-110 Darkrai ex now have the verified Darkness ×2 + Colorless ×1 costs)
 - Attack entries missing an explicit effect-text field: **2,253**
-- Attack entries missing damage notation: **69**
-- Pokémon records missing Weakness data: **144**
+- Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
+- Pokémon records missing Weakness data: **140** (four Dragon-type prints now explicitly record no Weakness)
 - Pokémon records missing Retreat Cost data: **2,441**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
@@ -28,14 +28,22 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **266**
+- Remaining unparsed effect candidates: **261**
   - Attack-text candidates: **195**
-  - Ability-text candidates: **71**
-- Unique candidate card IDs: **264**; unique effect-text families: **196** (152 attack, 44 Ability); repeated families: **50**.
+  - Ability-text candidates: **66**
+- Unique candidate card IDs: **259**; unique effect-text families remain subject to per-card implementation checks.
 - The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), and opponent Active Pokémon Tool discard (Purrloin A3B-045) are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
 ### Completed this batch
+- Separated exact-print verification status from battle eligibility: missing Japanese localization no longer automatically blocks a Pokémon whose gameplay data and effect handlers are complete; real field conflicts and unsupported effects remain blocking.
+- Kept verification scoped to the exact print ID rather than copying a reprint peer's incomplete status.
+- Corrected four Dragon-type prints with explicitly absent Weakness: A1-183 ミニリュウ, A1-184 ハクリュー, A1-185 カイリュー, and A1-244 カイリュー (alternate art).
+- Added the verified attack Energy costs for A2-109 ダークライ and A2-110 ダークライex: 悪エネルギー2個 + 無色エネルギー1個.
+- Fixed the Japanese-detail completeness audit so a non-empty explicit effect is sufficient for an effect-only attack with no printed numeric damage. This removed 65 false-positive incomplete records.
+- Effective Japanese Pokémon detail coverage after these changes: **1,081 complete / 2,477 incomplete**; all six print-scoped field corrections are included in both runtime and audit output.
+- GitHub Actions: [full regression and audit run 46585202458](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46585202458) — **success**, including pack catalogue, data proxy, cancellation, deck, and battle-related regression checks.
+
 - Implemented Bombirdier's Villainous Delivery for prints `b3-115`, `b4b-151`, and `b4b-332`: each Benched copy reduces the Retreat Cost of its own Active Darkness Pokémon by 1.
 - Added a typed, Bench-scoped passive reduction to the shared retreat-cost calculator. It does not reduce a non-Darkness Active Pokémon or Bombirdier while Bombirdier is Active; multiple Benched copies stack and the final cost is clamped at zero.
 - Added `tests/bombirdier-retreat-reduction-regression.js`, connected the runtime patch to Cloudflare and the effect audit, and tested parser output plus player/CPU cost calculations.

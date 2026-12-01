@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const JAPANESE_ABILITY_PATCHES = require('../functions/japanese-ability-patches.json');
 
-function audit(html) {
+function audit(html, fieldPatches = {}) {
   const packsStart = html.indexOf('const PACK_CATALOG_DATA = {');
   const packsEnd = html.indexOf('\n};', packsStart);
   if (packsStart < 0 || packsEnd < 0) throw new Error('PACK_CATALOG_DATA not found');
@@ -49,6 +49,29 @@ function audit(html) {
   // Audit the effective detail data after the same verified patches used by the Pages middleware.
   for (const [id, abilities] of Object.entries(JAPANESE_ABILITY_PATCHES)) {
     if (details[id]) details[id].abilities = abilities;
+  }
+  // Keep the audit aligned with the exact print-scoped Pages middleware field patches.
+  for (const [id, patch] of Object.entries(fieldPatches)) {
+    const card = details[id];
+    if (!card) throw new Error('Japanese card detail not found for field patch: ' + id);
+    if (Object.prototype.hasOwnProperty.call(patch, 'weaknessText')) {
+      if (card.weaknessText != null && card.weaknessText !== patch.weaknessText) {
+        throw new Error('Japanese card detail audit found conflicting Weakness for ' + id);
+      }
+      card.weaknessText = patch.weaknessText;
+    }
+    for (const attackPatch of patch.attacks || []) {
+      const matches = (Array.isArray(card.attacks) ? card.attacks : [])
+        .filter(attack => attack && attack.name === attackPatch.name);
+      if (matches.length !== 1) throw new Error('Japanese card detail audit expected one attack for ' + id + ': ' + attackPatch.name);
+      const attack = matches[0];
+      if (attack.cost && Object.keys(attack.cost).length &&
+          JSON.stringify(Object.fromEntries(Object.entries(attack.cost).sort())) !==
+          JSON.stringify(Object.fromEntries(Object.entries(attackPatch.cost).sort()))) {
+        throw new Error('Japanese card detail audit found conflicting Energy cost for ' + id + ': ' + attackPatch.name);
+      }
+      attack.cost = { ...attackPatch.cost };
+    }
   }
   const detailIds = Object.keys(details).map(id => id.toUpperCase());
   const duplicateNormalizedDetailIds = [...new Set(detailIds.filter((id, index) => detailIds.indexOf(id) !== index))].sort();
@@ -179,9 +202,11 @@ function audit(html) {
 }
 
 if (require.main === module) {
-  try {
+  (async () => {
     const html = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
-    const report = audit(html);
+    const { japaneseCardDetailFieldPatches } =
+      await import('../functions/japanese-card-detail-field-patches.mjs');
+    const report = audit(html, japaneseCardDetailFieldPatches);
     for (const [key, value] of Object.entries(report.summary)) console.log(key + ': ' + value);
     const jsonArg = process.argv.indexOf('--json');
     if (jsonArg >= 0 && process.argv[jsonArg + 1]) {
@@ -190,10 +215,10 @@ if (require.main === module) {
       fs.writeFileSync(outputPath, JSON.stringify(report, null, 2) + '\n');
       console.log('Missing print-level detail list written to ' + outputPath);
     }
-  } catch (error) {
+  })().catch(error => {
     console.error(error);
     process.exitCode = 1;
-  }
+  });
 }
 
 module.exports = { audit };

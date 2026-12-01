@@ -4,8 +4,11 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const { audit } = require('../scripts/audit-japanese-card-detail-coverage');
 
+(async () => {
 const html = fs.readFileSync('index.html', 'utf8');
-const report = audit(html);
+const { japaneseCardDetailFieldPatches } =
+  await import('../functions/japanese-card-detail-field-patches.mjs');
+const report = audit(html, japaneseCardDetailFieldPatches);
 const { summary, missingJapaneseDetails, duplicateNormalizedDetailIds } = report;
 
 assert.equal(summary.packCatalogDefinitions, 30);
@@ -20,6 +23,10 @@ assert.equal(incompletePokemonById.has('A1A-001'), false,
   'Exeggcute has a non-damaging Energy-acceleration attack; missing damage is intentional');
 assert.equal(incompletePokemonById.has('A1A-017'), false,
   'Mythical Island Magikarp only switches itself to the Bench; missing damage is intentional');
+for (const id of ['A1-183','A1-184','A1-185','A1-244','A2-109','A2-110']) {
+  assert.equal(incompletePokemonById.has(id), false,
+    id + ' has a verified print-scoped field patch applied by the Pages middleware');
+}
 assert.equal(summary.duplicateNormalizedDetailIds, 0);
 assert.deepEqual(duplicateNormalizedDetailIds, []);
 assert.equal(summary.detailRecordsOutsideCurrentPackCatalogue, 4);
@@ -350,3 +357,5 @@ assert.equal(japaneseDetails['A1A-059'].attacks[0].effect, '相手のベンチ�
 assert.equal(japaneseDetails['A1A-060'].attacks[0].effect, '相手のバトルポケモンが「ポケモンex」なら、80ダメージ追加。');
 
 console.log('All embedded Japanese card detail coverage regression checks passed.');
+
+})().catch(error => { console.error(error); process.exitCode = 1; });
