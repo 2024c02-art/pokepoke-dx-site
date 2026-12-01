@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,095**
-- Pokémon with one or more detail-field gaps to review: **2,463**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,103**
+- Pokémon with one or more detail-field gaps to review: **2,455**
 - Pokémon records missing attack entries: **230**
-- Attack entries missing Energy-cost data: **2,259** (the four Darkrai prints A2-109, A2-110, A2-187, and A2-202 have verified Darkness ×2 + Colorless ×1 costs)
-- Attack entries missing an explicit effect-text field: **2,253**
+- Attack entries missing Energy-cost data: **2,251** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,245**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **128** (Dragon / Mew ex / Eevee / Chatot / Darkrai print values corrected in this batch)
-- Pokémon records missing Retreat Cost data: **2,441**
+- Pokémon records missing Weakness data: **120** (Dragon / Mew ex / Eevee / Chatot / Darkrai values and A3-001 to A3-008 Fire Weakness values corrected)
+- Pokémon records missing Retreat Cost data: **2,433**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -44,7 +44,11 @@ These are **field-completeness review candidates**, not proof that every null/em
 - Effective Japanese Pokémon detail coverage after these changes: **1,095 complete / 2,463 incomplete**; all twenty print-scoped field corrections are included in both runtime and audit output.
 - Additional exact-print corrections: Mew ex prints A1A-032/077/083/086 use Darkness +20; Druddigon A1a-056, Gible/Gabite/Garchomp A2-121/122/123/175, and Giratina A2a-061 record no Weakness; Eevee A1A-061 uses Fighting +20 and Chatot A1A-062 uses Lightning +20.
 - Corrected malformed value-only Weakness entries on all four Darkrai prints (A2-109/110/187/202) to Grass +20, alongside their Darkness ×2 + Colorless ×1 attack costs.
-- GitHub Actions: [full regression and audit run 46585202458](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46585202458) — **success**, including pack catalogue, data proxy, cancellation, deck, and battle-related regression checks.
+- GitHub Actions: [full regression and audit run 46586132716](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46586132716) — **success**, including pack catalogue, data proxy, cancellation, deck, and battle-related regression checks.
+
+- Completed A3-001 through A3-008 from the Japanese set card index: filled each print's Fire Weakness +20, exact Retreat Cost and energy icons, and the attack's Energy cost / damage / explicit effect text. A3-004's Retreat Cost is zero. No HP values were changed; the existing A3-001 HP 60 was already correct.
+- This eight-print batch moves the Pokémon detail audit from **1,095 / 2,463** to **1,103 / 2,455** complete/incomplete, reduces missing Weakness 128 → 120, missing Retreat Cost 2,441 → 2,433, attack Energy-cost gaps 2,259 → 2,251, and missing effect-text fields 2,253 → 2,245.
+- Reference cross-check: [Grass-type card index A3-001–A3-008](https://wikiwiki.jp/poke-poke/カード一覧/草タイプ), plus individual Japanese card pages such as [A3-003](https://www.pokemontcgpocket.app/ja/card/A3-003) and [A3-004](https://www.pokemontcgpocket.app/ja/card/A3-004). These are independent fan references, not official data endpoints.
 
 - Implemented Bombirdier's Villainous Delivery for prints `b3-115`, `b4b-151`, and `b4b-332`: each Benched copy reduces the Retreat Cost of its own Active Darkness Pokémon by 1.
 - Added a typed, Bench-scoped passive reduction to the shared retreat-cost calculator. It does not reduce a non-Darkness Active Pokémon or Bombirdier while Bombirdier is Active; multiple Benched copies stack and the final cost is clamped at zero.

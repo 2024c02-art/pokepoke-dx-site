@@ -23,7 +23,7 @@ assert.equal(incompletePokemonById.has('A1A-001'), false,
   'Exeggcute has a non-damaging Energy-acceleration attack; missing damage is intentional');
 assert.equal(incompletePokemonById.has('A1A-017'), false,
   'Mythical Island Magikarp only switches itself to the Bench; missing damage is intentional');
-for (const id of ['A1-183','A1-184','A1-185','A1-244','A1A-032','A1A-056','A1A-061','A1A-062','A1A-077','A1A-083','A1A-086','A2-109','A2-110','A2-121','A2-122','A2-123','A2-175','A2-187','A2-202','A2A-061']) {
+for (const id of ['A1-183','A1-184','A1-185','A1-244','A1A-032','A1A-056','A1A-061','A1A-062','A1A-077','A1A-083','A1A-086','A2-109','A2-110','A2-121','A2-122','A2-123','A2-175','A2-187','A2-202','A2A-061','A3-001','A3-002','A3-003','A3-004','A3-005','A3-006','A3-007','A3-008']) {
   assert.equal(incompletePokemonById.has(id), false,
     id + ' has a verified print-scoped field patch applied by the Pages middleware');
 }

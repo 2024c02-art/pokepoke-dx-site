@@ -78,6 +78,25 @@ function audit(html, fieldPatches = {}) {
         throw new Error('Japanese card detail audit found conflicting Energy cost for ' + id + ': ' + attackPatch.name);
       }
       attack.cost = { ...attackPatch.cost };
+      if (attackPatch.damage !== undefined) {
+        if (attack.damage != null && String(attack.damage) !== String(attackPatch.damage)) {
+          throw new Error('Japanese card detail audit found conflicting damage for ' + id + ': ' + attackPatch.name);
+        }
+        attack.damage = attackPatch.damage;
+      }
+      if (Object.prototype.hasOwnProperty.call(attackPatch, 'effect')) {
+        if (Object.prototype.hasOwnProperty.call(attack, 'effect') &&
+            attack.effect != null && attack.effect !== attackPatch.effect) {
+          throw new Error('Japanese card detail audit found conflicting effect text for ' + id + ': ' + attackPatch.name);
+        }
+        attack.effect = attackPatch.effect;
+      }
+    }
+    if (Object.prototype.hasOwnProperty.call(patch, 'retreatCost')) {
+      if (card.retreatCost != null && card.retreatCost !== patch.retreatCost) {
+        throw new Error('Japanese card detail audit found conflicting Retreat Cost for ' + id);
+      }
+      card.retreatCost = patch.retreatCost;
     }
   }
   const detailIds = Object.keys(details).map(id => id.toUpperCase());

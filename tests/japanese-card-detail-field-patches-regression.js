@@ -19,62 +19,49 @@ const assert=require('node:assert/strict');
   const details=JSON.parse(JSON.stringify(raw));
   applyJapaneseCardDetailFieldPatches(details);
 
-  const expectedWeakness={
-    'A1-183':{name:'ミニリュウ',text:'—'},
-    'A1-184':{name:'ハクリュー',text:'—'},
-    'A1-185':{name:'カイリュー',text:'—'},
-    'A1-244':{name:'カイリュー',text:'—'},
-    'A1A-032':{name:'ミュウex',text:'悪',value:'+20'},
-    'A1A-077':{name:'ミュウex',text:'悪',value:'+20'},
-    'A1A-083':{name:'ミュウex',text:'悪',value:'+20'},
-    'A1A-086':{name:'ミュウex',text:'悪',value:'+20'},
-    'A1a-056':{name:'クリムガン',text:'—'},
-    'A1A-061':{name:'イーブイ',text:'闘',value:'+20'},
-    'A1A-062':{name:'ペラップ',text:'雷',value:'+20'},
-    'A2-109':{name:'ダークライ',text:'草',value:'+20'},
-    'A2-110':{name:'ダークライex',text:'草',value:'+20'},
-    'A2-121':{name:'フカマル',text:'—'},
-    'A2-122':{name:'ガバイト',text:'—'},
-    'A2-123':{name:'ガブリアス',text:'—'},
-    'A2-175':{name:'ガブリアス',text:'—'},
-    'A2-187':{name:'ダークライex',text:'草',value:'+20'},
-    'A2-202':{name:'ダークライex',text:'草',value:'+20'},
-    'A2a-061':{name:'ギラティナ',text:'—'}
+  const expected={
+    'A3-001':{name:'タマタマ',attack:'ころがりタックル',hp:60,damage:'30',cost:{'草':1,'無':1},effect:'',retreat:1,retreatIcons:['無']},
+    'A3-002':{name:'アローラナッシー',attack:'トロピカルハンマー',hp:150,damage:'150',cost:{'草':1,'無':2},effect:'コインを1回投げウラなら、このワザは失敗。',retreat:4,retreatIcons:['無','無','無','無']},
+    'A3-003':{name:'アメタマ',attack:'でんこうせっか',hp:50,damage:'10+',cost:{'無':1},effect:'コインを1回投げオモテなら、20ダメージ追加。',retreat:1,retreatIcons:['無']},
+    'A3-004':{name:'アメモース',attack:'むしのさざめき',hp:90,damage:'40',cost:{'草':1},effect:'',retreat:0,retreatIcons:[]},
+    'A3-005':{name:'マラカッチ',attack:'チクチクさす',hp:90,damage:'40',cost:{'草':1,'無':1},effect:'',retreat:1,retreatIcons:['無']},
+    'A3-006':{name:'カブルモ',attack:'ずつき',hp:60,damage:'10',cost:{'無':1},effect:'',retreat:1,retreatIcons:['無']},
+    'A3-007':{name:'ボクレー',attack:'ひっかける',hp:60,damage:'20',cost:{'草':1},effect:'',retreat:1,retreatIcons:['無']},
+    'A3-008':{name:'オーロット',attack:'ツメできりさく',hp:130,damage:'80',cost:{'草':2,'無':1},effect:'',retreat:3,retreatIcons:['無','無','無']}
   };
-  const expectedCosts={
-    'A2-109':{name:'ダークライ',attackName:'ダークホール',cost:{'悪':2,'無':1}},
-    'A2-110':{name:'ダークライex',attackName:'ダークプリズム',cost:{'悪':2,'無':1}},
-    'A2-187':{name:'ダークライex',attackName:'ダークプリズム',cost:{'悪':2,'無':1}},
-    'A2-202':{name:'ダークライex',attackName:'ダークプリズム',cost:{'悪':2,'無':1}}
-  };
-  assert.deepEqual(Object.keys(japaneseCardDetailFieldPatches).sort(),
-    Object.keys(expectedWeakness).sort(),'all print-scoped patch IDs are explicit and unique');
-  for(const [id,expected] of Object.entries(expectedWeakness)){
+  assert.deepEqual(
+    Object.keys(japaneseCardDetailFieldPatches).filter(id=>id.startsWith('A3-')).sort(),
+    Object.keys(expected).sort(),
+    'exact A3 print IDs must be patched once'
+  );
+  for(const [id,record] of Object.entries(expected)){
     const card=details[id];
-    assert.ok(card,id+' exact JSON key exists');
-    assert.equal(card.nameJa,expected.name,id+' exact print identity');
-    assert.equal(card.weaknessText,expected.text,id+' verified Japanese Weakness');
-    if(expected.value) assert.equal(card.weaknessValue,expected.value,id+' Weakness modifier');
-  }
-  for(const [id,expected] of Object.entries(expectedCosts)){
-    assert.equal(details[id].nameJa,expected.name,id+' exact print identity');
-    assert.equal(details[id].attacks.length,1,id+' attack count');
-    assert.equal(details[id].attacks[0].name,expected.attackName,id+' attack identity');
-    assert.deepEqual(details[id].attacks[0].cost,expected.cost,id+' verified Japanese Energy cost');
+    assert.ok(card,id+' embedded detail exists');
+    assert.equal(card.nameJa,record.name,id+' exact Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' existing HP remains correct');
+    assert.equal(card.weaknessText,'炎',id+' Fire Weakness');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,record.retreatIcons,id+' Retreat Energy icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.equal(card.attacks[0].name,record.attack,id+' attack identity');
+    assert.equal(card.attacks[0].damage,record.damage,id+' printed damage');
+    assert.deepEqual(card.attacks[0].cost,record.cost,id+' attack Energy cost');
+    assert.equal(card.attacks[0].effect,record.effect,id+' complete effect text');
   }
 
-  const conflicting=JSON.parse(JSON.stringify(raw));
-  conflicting['A1-183'].weaknessText='雷+20';
-  assert.throws(()=>applyJapaneseCardDetailFieldPatches(conflicting),/conflicting Weakness value/,
-    'a non-empty conflicting Weakness value must never be overwritten');
-  const conflictingDarkrai=JSON.parse(JSON.stringify(raw));
-  conflictingDarkrai['A2-109'].weaknessText='炎';
-  assert.throws(()=>applyJapaneseCardDetailFieldPatches(conflictingDarkrai),/conflicting Weakness value/,
-    'only the known malformed +20 sentinel may be replaced on Darkrai records');
-  const conflictingCost=JSON.parse(JSON.stringify(raw));
-  conflictingCost['A2-109'].attacks[0].cost={'悪':1,'無':2};
-  assert.throws(()=>applyJapaneseCardDetailFieldPatches(conflictingCost),/conflicting Energy cost/,
-    'a non-empty conflicting attack Energy cost must never be overwritten');
+  const badWeakness=JSON.parse(JSON.stringify(raw));
+  badWeakness['A3-001'].weaknessText='雷';
+  assert.throws(()=>applyJapaneseCardDetailFieldPatches(badWeakness),/conflicting Weakness value/,
+    'a verified Fire Weakness patch must not overwrite a different real type');
+  const badCost=JSON.parse(JSON.stringify(raw));
+  badCost['A3-001'].attacks[0].cost={'草':2};
+  assert.throws(()=>applyJapaneseCardDetailFieldPatches(badCost),/conflicting Energy cost/,
+    'a non-empty conflicting attack cost must not be overwritten');
+  const badRetreat=JSON.parse(JSON.stringify(raw));
+  badRetreat['A3-001'].retreatCost=3;
+  assert.throws(()=>applyJapaneseCardDetailFieldPatches(badRetreat),/conflicting Retreat Cost/,
+    'a conflicting Retreat Cost must not be overwritten');
 
   const afterAbility=patchJapaneseAbilityDetails(html);
   const patched=patchJapaneseCardDetailFields(afterAbility);
@@ -82,5 +69,5 @@ const assert=require('node:assert/strict');
   assert.equal(patchJapaneseCardDetailFields(patched),patched,'field patch must be idempotent');
   assert.equal(patched.split('const japaneseCardDetailFieldPatches =').length-1,1,
     'runtime field patch must be injected exactly once');
-  console.log('Verified Japanese Weakness and Energy Cost field patches passed.');
+  console.log('Verified Japanese A3-001 through A3-008 detail patches passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

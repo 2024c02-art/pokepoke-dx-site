@@ -30,7 +30,17 @@ const japaneseCardDetailFieldPatches = {
   "A2-175": { nameJa: "ガブリアス", weaknessText: "—" },
   "A2-187": { nameJa: "ダークライex", weaknessText: "草", weaknessValue: "+20", replaceWeaknessText: ["+20"], attacks: [{ name: "ダークプリズム", cost: { "悪": 2, "無": 1 } }] },
   "A2-202": { nameJa: "ダークライex", weaknessText: "草", weaknessValue: "+20", replaceWeaknessText: ["+20"], attacks: [{ name: "ダークプリズム", cost: { "悪": 2, "無": 1 } }] },
-  "A2a-061": { nameJa: "ギラティナ", weaknessText: "—" }
+  "A2a-061": { nameJa: "ギラティナ", weaknessText: "—" },
+
+  // A3-001 through A3-008: verified from the Japanese print index and per-card data pages.
+  "A3-001": { nameJa: "タマタマ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ころがりタックル", damage: "30", cost: { "草": 1, "無": 1 }, effect: "" }] },
+  "A3-002": { nameJa: "アローラナッシー", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 4, retreatEnergyIcons: ["無", "無", "無", "無"], attacks: [{ name: "トロピカルハンマー", damage: "150", cost: { "草": 1, "無": 2 }, effect: "コインを1回投げウラなら、このワザは失敗。" }] },
+  "A3-003": { nameJa: "アメタマ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "でんこうせっか", damage: "10+", cost: { "無": 1 }, effect: "コインを1回投げオモテなら、20ダメージ追加。" }] },
+  "A3-004": { nameJa: "アメモース", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 0, retreatEnergyIcons: [], attacks: [{ name: "むしのさざめき", damage: "40", cost: { "草": 1 }, effect: "" }] },
+  "A3-005": { nameJa: "マラカッチ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "チクチクさす", damage: "40", cost: { "草": 1, "無": 1 }, effect: "" }] },
+  "A3-006": { nameJa: "カブルモ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ずつき", damage: "10", cost: { "無": 1 }, effect: "" }] },
+  "A3-007": { nameJa: "ボクレー", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ひっかける", damage: "20", cost: { "草": 1 }, effect: "" }] },
+  "A3-008": { nameJa: "オーロット", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 3, retreatEnergyIcons: ["無", "無", "無"], attacks: [{ name: "ツメできりさく", damage: "80", cost: { "草": 2, "無": 1 }, effect: "" }] }
 };
 
 function applyOneCardPatch(card, patch, id, runtime = false) {
@@ -61,6 +71,32 @@ function applyOneCardPatch(card, patch, id, runtime = false) {
       throw new Error("Refusing to overwrite a conflicting Energy cost for " + id + ": " + attackPatch.name + ".");
     }
     attack.cost = { ...attackPatch.cost };
+    if (attackPatch.damage !== undefined) {
+      if (attack.damage != null && String(attack.damage) !== String(attackPatch.damage)) {
+        throw new Error("Refusing to overwrite a conflicting damage value for " + id + ": " + attackPatch.name + ".");
+      }
+      attack.damage = attackPatch.damage;
+    }
+    if (Object.prototype.hasOwnProperty.call(attackPatch, "effect")) {
+      if (Object.prototype.hasOwnProperty.call(attack, "effect") &&
+          attack.effect != null && attack.effect !== attackPatch.effect) {
+        throw new Error("Refusing to overwrite a conflicting effect text for " + id + ": " + attackPatch.name + ".");
+      }
+      attack.effect = attackPatch.effect;
+    }
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, "retreatCost")) {
+    if (card.retreatCost != null && card.retreatCost !== patch.retreatCost) {
+      throw new Error("Refusing to overwrite a conflicting Retreat Cost for " + id + ".");
+    }
+    card.retreatCost = patch.retreatCost;
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, "retreatEnergyIcons")) {
+    const current = Array.isArray(card.retreatEnergyIcons) ? card.retreatEnergyIcons : [];
+    if (current.length && JSON.stringify(current) !== JSON.stringify(patch.retreatEnergyIcons)) {
+      throw new Error("Refusing to overwrite conflicting Retreat Energy icons for " + id + ".");
+    }
+    card.retreatEnergyIcons = [...patch.retreatEnergyIcons];
   }
 }
 
@@ -110,6 +146,32 @@ export function patchJapaneseCardDetailFields(html) {
             throw new Error('Conflicting Energy cost for ' + id + ': ' + attackPatch.name + '.');
           }
           attack.cost = { ...attackPatch.cost };
+          if (attackPatch.damage !== undefined) {
+            if (attack.damage != null && String(attack.damage) !== String(attackPatch.damage)) {
+              throw new Error('Conflicting damage value for ' + id + ': ' + attackPatch.name + '.');
+            }
+            attack.damage = attackPatch.damage;
+          }
+          if (Object.prototype.hasOwnProperty.call(attackPatch, 'effect')) {
+            if (Object.prototype.hasOwnProperty.call(attack, 'effect') &&
+                attack.effect != null && attack.effect !== attackPatch.effect) {
+              throw new Error('Conflicting effect text for ' + id + ': ' + attackPatch.name + '.');
+            }
+            attack.effect = attackPatch.effect;
+          }
+        }
+        if (Object.prototype.hasOwnProperty.call(patch, 'retreatCost')) {
+          if (card.retreatCost != null && card.retreatCost !== patch.retreatCost) {
+            throw new Error('Conflicting Retreat Cost for ' + id + '.');
+          }
+          card.retreatCost = patch.retreatCost;
+        }
+        if (Object.prototype.hasOwnProperty.call(patch, 'retreatEnergyIcons')) {
+          const current = Array.isArray(card.retreatEnergyIcons) ? card.retreatEnergyIcons : [];
+          if (current.length && JSON.stringify(current) !== JSON.stringify(patch.retreatEnergyIcons)) {
+            throw new Error('Conflicting Retreat Energy icons for ' + id + '.');
+          }
+          card.retreatEnergyIcons = [...patch.retreatEnergyIcons];
         }
       }
     }
