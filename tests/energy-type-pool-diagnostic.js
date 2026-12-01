@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const html = fs.readFileSync('index.html', 'utf8');
 
-function show(label, needle, radius = 500, limit = 8) {
+function show(label, needle, radius = 700, limit = 8) {
   let from = 0;
   let found = 0;
   while (found < limit) {
@@ -48,10 +48,13 @@ function showEnergyFunctions() {
   console.log('[energy diagnostic] energy functions: ' + shown + ' shown');
 }
 
-show('battle energy pool UI', 'id="battle-energy-type-pool"', 900, 1);
-show('normalizeEnergyTypes helper', 'function normalizeEnergyTypes', 450, 1);
-show('normalizeEnergyTypes call', 'normalizeEnergyTypes(', 250, 8);
-show('energy type picker names', 'energyType', 180, 30);
+show('energy selection UI', 'id="energy-type-toggles"', 1200, 1);
+show('energy type toggler', 'toggleEnergyType(t)', 1500, 1);
+show('temporary energy state', 'this.tempEnergies', 450, 12);
+show('battle initSide method', 'initSide(deckIds, energyTypes, name, autoPlace = false)', 1600, 1);
+show('initSide calls', 'initSide(', 650, 12);
+show('current selected deck read', 'selected.energies', 700, 6);
+show('battle energy pool UI', 'id="battle-energy-type-pool"', 500, 1);
 showPattern('energy-related element IDs', /id="[^"]*energy[^"]*"/gi, 35);
 showPattern('energy-related click/change handlers', /on(?:click|change)="[^"]*energy[^"]*"/gi, 50);
 showEnergyFunctions();
