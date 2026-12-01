@@ -1,0 +1,27 @@
+name: Cloudflare Pages smoke test
+
+on:
+  workflow_run:
+    workflows: ["Regression tests"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pages-api-smoke:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check out tested main commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify deployed Mewtwo pack data API
+        run: node scripts/smoke-public-pack-data.js
