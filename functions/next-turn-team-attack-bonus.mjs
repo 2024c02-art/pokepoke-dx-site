@@ -81,14 +81,10 @@ export function patchNextTurnTeamAttackBonus(html) {
     "remote board effect validation"
   );
 
-  const cleanAnchor = "          lastKOByOpponentAttack:{turn:koTurn,types:[...new Set(koTypes)]}, sweetsRelayUsedTurn, sweetsRelayUses,";
-  patched = replaceExactlyOnce(
-    patched,
-    cleanAnchor,
-    cleanAnchor + "\n" +
-      "          nextTurnTeamAttackDamageBonus,nextTurnTeamAttackDamageBonusUntilTurn",
-    "normalized remote board effect fields"
-  );
+  const cleanPattern = /(          lastKOByOpponentAttack:\{turn:koTurn,types:\[\.\.\.new Set\(koTypes\)\]\}, sweetsRelayUsedTurn, sweetsRelayUses(?:, fireAttackDamageBonus)?)(\s*};)/g;
+  const cleanMatches = patched.match(cleanPattern) || [];
+  if (cleanMatches.length !== 1) throw new Error("Expected one normalized remote board effect fields anchor; found " + cleanMatches.length + ".");
+  patched = patched.replace(cleanPattern, "$1, nextTurnTeamAttackDamageBonus,nextTurnTeamAttackDamageBonusUntilTurn$2");
 
   const senderAnchor = "        this.o.sweetsRelayUses = clean.sweetsRelayUses;\n";
   patched = replaceExactlyOnce(
