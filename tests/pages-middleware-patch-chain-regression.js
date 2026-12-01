@@ -38,8 +38,12 @@ const assert=require('node:assert/strict');
   const source=html.slice(start,end);
   assert.match(source,/\/api\/card-data\/'\+encodeURIComponent\(code\)\+'\/'\+encodeURIComponent\(kind\)/,
     'the complete middleware chain must leave the pack loader on the same-origin Pages API');
-  assert.doesNotMatch(source,/raw\.githubusercontent\.com/,
-    'the browser must not perform third-party cross-origin card-data requests');
+  const cdnFallback=source.indexOf('https://cdn.jsdelivr.net/gh/PocketDecks/pokemon-tcg-pocket-cards@main/data/v5/');
+  const rawFallback=source.indexOf('https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/main/data/v5/');
+  assert.ok(cdnFallback>=0,'the complete middleware chain must retain jsDelivr as the first independent fallback');
+  assert.ok(rawFallback>cdnFallback,'raw GitHub must be the final fallback after jsDelivr, not an earlier primary request');
+  assert.match(source,/\{url:pagesUrl,cache:'force-cache'\}[\s\S]*\{url:pagesUrl,cache:'no-store'\}/,
+    'the browser must retry the same-origin Pages API before using external mirrors');
 
   assert.match(html,/verified Japanese card detail field patch v1/,
     'the Pages patch chain must apply verified explicit no-Weakness corrections');
