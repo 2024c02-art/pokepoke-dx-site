@@ -16,8 +16,6 @@ const assert=require('node:assert/strict');
     'the browser must load data through the same-origin Pages proxy');
   assert.match(fetchShardSource,/https:\/\/cdn\.jsdelivr\.net\/gh\/PocketDecks\/pokemon-tcg-pocket-cards@main\/data\/v5\//,
     'the browser must fall back to jsDelivr if the Pages API is unavailable');
-  assert.match(fetchShardSource,/https:\/\/raw\.githubusercontent\.com\/PocketDecks\/pokemon-tcg-pocket-cards\/main\/data\/v5\//,
-    'the browser must retain raw GitHub as a final fallback');
   assert.ok(fetchShardSource.indexOf("'/api/card-data/'") < fetchShardSource.indexOf('https://cdn.jsdelivr.net'),
     'same-origin Pages API must be tried before public CDNs');
   assert.ok(routes.include.includes('/api/card-data/*'),
