@@ -26,10 +26,10 @@ function extractMethod(html,name,signature){
   assert.deepEqual(parsed.call(parserContext,'You may move any amount of Energy from your Pokémon in play to your other Pokémon in any way you like.'),
     {moveEnergyAnyAmount:true});
 
-  const attackMethod=extractMethod(html,'attack','\\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
-  assert.match(attackMethod,/moveEnergyAnyAmount&&!choice\\?\\.energyBlenderResolved/,
+  const attackMethod=extractMethod(html,'attack','\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
+  assert.match(attackMethod,/moveEnergyAnyAmount&&!choice\?\.energyBlenderResolved/,
     'the attack flow must request the optional Energy Blender transfers before resolving the attack');
-  assert.match(attackMethod,/applyEnergyBlenderMoves\\(side,choice\\.energyBlenderMoves\\|\\|\\[\\]\\)/,
+  assert.match(attackMethod,/applyEnergyBlenderMoves\(side,choice\.energyBlenderMoves\|\|\[\]\)/,
     'the selected Energy transfers must be applied in attack resolution');
 
   const CARD_MAP={
