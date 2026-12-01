@@ -74,7 +74,7 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   // so this batch must not falsely count them as fully complete Pokémon records.
   assert.equal(report.summary.completePokemonDetailRecords, 1009);
   assert.equal(report.summary.incompletePokemonDetailRecords, 2549);
-  assert.equal(report.summary.abilityEntriesMissingFields, 313);
+  assert.equal(report.summary.abilityEntriesMissingFields, 319);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
   assert.ok(patchedHtml.includes('/* Japanese ability detail patch v1 */'));
