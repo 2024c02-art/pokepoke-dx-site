@@ -18,7 +18,7 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Attack entries missing damage notation: **69**
 - Pokémon records missing Weakness data: **144**
 - Pokémon records missing Retreat Cost data: **2,441**
-- Ability entries missing one or more required fields: **313**
+- Ability entries missing one or more required fields: **307**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
 - Trainer print records with effect-text gaps: **225**
@@ -63,11 +63,15 @@ These are **field-completeness review candidates**, not proof that every null/em
 - Verified and supplied six Japanese Ability entries from the A3 set: A3-021 コソクムシ（にげごし）, A3-048 アシレーヌ（ヒールメロディ）, A3-054 ナマコブシ（とびだすなかみ）, A3-066 オドリドリ（しんぴのまもり）, A3-080 キュワワー（フラワーガード）, and A3-087 ルナアーラex（サイココネクト）. The text was checked against Japanese print references, including energy-type symbols where source pages render icons instead of text.
 - Extended the Japanese Ability regression to cover the six A3 entries and updated completeness totals. These Ability descriptions do not by themselves claim that every corresponding battle effect is implemented; effect-runtime coverage remains a separate audit.
 
-- These six A3 Ability additions do not make the full Pokémon records complete by themselves: the cards still have separate attack-cost/effect or Retreat Cost gaps. The audit therefore keeps the full-record count at **1,009 complete / 2,549 incomplete**, while the missing-Ability-entry count falls to **313**.
+- These six A3 Ability additions do not make the full Pokémon records complete by themselves: the cards still have separate attack-cost/effect or Retreat Cost gaps. The audit therefore keeps the full-record count at **1,009 complete / 2,549 incomplete**, while the missing-Ability-entry count falls to **307**.
 - Verified and supplied six more Japanese Ability entries from the A3 set: A3-096 ローブシン（こんじょう）, A3-104 ナゲツケサルex（オフロードパス）, A3-109 アローラペルシアン（ファーコート）, A3-122 ソルガレオex（ライジングロード）, A3-141 ネッコアラ（ぜったいねむり）, and A3-163 ナマコブシ（とびだすなかみ）. For A3-104, the Japanese card list confirms the transferred energy is 闘エネルギー, not every energy type.
 - The six records still have separate attack-cost/effect and/or Retreat Cost gaps, so they remain in the incomplete-record list. Full detail counts remain **1,009 complete / 2,549 incomplete**; the missing-Ability-entry count falls from **319 to 313**.
 - The regression now covers all thirty verified Ability print IDs and asserts that A3 records have no Ability gap without falsely requiring their unrelated missing fields to be complete.
 - Source check: matching Japanese card entries: ローブシン A3-096, ナゲツケサルex A3-104, アローラペルシアン A3-109, ソルガレオex A3-122, ネッコアラ A3-141, and ナマコブシ A3-163.
+
+- Verified and supplied six alternate-print Japanese Ability entries: A3-165 オドリドリ（しんぴのまもり）, A3-168 キュワワー（フラワーガード）, A3-179 ネッコアラ（ぜったいねむり）, A3-186 ルナアーラex（サイココネクト）, A3-187 ナゲツケサルex（オフロードパス）, and A3-189 ソルガレオex（ライジングロード）. Same-effect reprints use the verified text for the corresponding base print; Fighting/Psychic Energy symbols were resolved to 闘/超エネルギー.
+- These print records still have unrelated attack and/or Retreat Cost gaps, so full record counts remain **1,009 complete / 2,549 incomplete**; missing Ability entries fall from **313 to 307**.
+- Extended the Japanese Ability regression to all thirty-six print IDs patched so far.
 
 ### Current next priorities
 1. Verify and complete Japanese card-detail fields in print/set batches, beginning with Ability records and attack costs/effect text that have identifiable source references; keep uncertainty explicit.
