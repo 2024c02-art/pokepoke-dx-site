@@ -15,7 +15,7 @@ const TIMEOUT = 45000;
 
   page.on('response', response => {
     const url = response.url();
-    if (url.includes('/api/card-data/a1/collection')) {
+    if (/\/api\/card-data\/(?:a1|a2)\/collection/.test(url)) {
       dataResponses.push({
         status: response.status(),
         source: response.headers()['x-card-data-source'] || null,
@@ -25,6 +25,43 @@ const TIMEOUT = 45000;
   });
   page.on('pageerror', error => pageErrors.push(error.message));
 
+  async function openOnePack(tileTitle) {
+    const tile = page.locator('#pack-grid .pack-3d').filter({ hasText: tileTitle }).first();
+    await tile.waitFor({ state: 'visible', timeout: TIMEOUT });
+    await tile.getByRole('button', { name: /1パック開封/ }).click({ timeout: TIMEOUT });
+    await page.waitForFunction(() => {
+      const stage = document.getElementById('pack-swipe-stage');
+      return !!stage && !stage.classList.contains('hidden');
+    }, null, { timeout: TIMEOUT });
+    await page.locator('#swipe-pack-box').click({ timeout: TIMEOUT });
+    await page.waitForFunction(() => {
+      const results = document.getElementById('pack-results');
+      const summary = document.getElementById('pack-result-summary')?.textContent || '';
+      return !!results && !results.classList.contains('hidden') && summary.includes('1パック(5枚)開封');
+    }, null, { timeout: TIMEOUT });
+    return page.evaluate(() => ({
+      summary: document.getElementById('pack-result-summary')?.textContent || '',
+      resultCards: document.querySelectorAll('#pack-opening-results-grid > *').length,
+      renderedCardText: [...document.querySelectorAll('#pack-opening-results-grid > *')]
+        .map(node => (node.textContent || '').trim()).filter(Boolean).length
+    }));
+  }
+
+  async function readAccount() {
+    return page.evaluate(() => {
+      const manager = eval('accountMgr');
+      const owned = Object.values(manager.data.collection || {}).reduce(
+        (sum, value) => sum + Math.max(0, Number(value) || 0), 0
+      );
+      return {
+        hourglass: Number(manager.data.hourglass) || 0,
+        a1Points: Number(manager.data.packPointsByExpansion.a1) || 0,
+        a2Points: Number(manager.data.packPointsByExpansion.a2) || 0,
+        owned
+      };
+    });
+  }
+
   try {
     console.log('[pack browser smoke] Loading ' + BASE_URL);
     await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -33,87 +70,66 @@ const TIMEOUT = 45000;
       catch { return false; }
     }, null, { timeout: TIMEOUT });
 
-    const before = await page.evaluate(() => {
+    await page.evaluate(() => {
       const manager = eval('accountMgr');
       manager.data.hourglass = 200;
       manager.data.packPointsByExpansion = manager.data.packPointsByExpansion || {};
       manager.saveCurrent();
-      const owned = Object.values(manager.data.collection || {}).reduce(
-        (sum, value) => sum + Math.max(0, Number(value) || 0), 0
-      );
-      return {
-        hourglass: Number(manager.data.hourglass) || 0,
-        points: Number(manager.data.packPointsByExpansion.a1) || 0,
-        owned
-      };
     });
-
+    const before = await readAccount();
     assert.equal(before.hourglass, 200, 'the isolated browser account must have enough test hourglasses');
 
     // Navigate through the same home-screen button a user would press.
-    const homeOpenButton = page.getByRole('button', { name: /拡張パック開封/ }).first();
-    await homeOpenButton.click({ timeout: TIMEOUT });
+    await page.getByRole('button', { name: /拡張パック開封/ }).first().click({ timeout: TIMEOUT });
     await page.waitForFunction(() => {
       const screen = document.getElementById('screen-pack');
       return !!screen && !screen.classList.contains('hidden');
     }, null, { timeout: TIMEOUT });
 
-    // Choose the actual Mewtwo pack tile and its one-pack opening button.
-    const mewtwoTile = page.locator('#pack-grid .pack-3d')
-      .filter({ hasText: '最強の遺伝子 ミュウツー' }).first();
-    await mewtwoTile.waitFor({ state: 'visible', timeout: TIMEOUT });
-    await mewtwoTile.getByRole('button', { name: /1パック開封/ }).click({ timeout: TIMEOUT });
+    // First, verify the Mewtwo pack in A1.
+    const mewtwo = await openOnePack('最強の遺伝子 ミュウツー');
+    const afterMewtwo = await readAccount();
+    assert.equal(mewtwo.resultCards, 5, 'Mewtwo pack must render exactly five card results');
+    assert.equal(mewtwo.renderedCardText, 5, 'all Mewtwo result cards must show visible information');
+    assert.equal(afterMewtwo.hourglass, before.hourglass - 12, 'Mewtwo pack must spend 12 hourglasses');
+    assert.equal(afterMewtwo.a1Points, before.a1Points + 5, 'Mewtwo pack must award five A1 points');
+    assert.equal(afterMewtwo.owned, before.owned + 5, 'Mewtwo pack must add five owned cards');
 
+    // Return to the pack grid and verify a separate expansion data shard.
+    await page.locator('#pack-results').getByRole('button', { name: 'パック一覧へ' }).click({ timeout: TIMEOUT });
     await page.waitForFunction(() => {
-      const stage = document.getElementById('pack-swipe-stage');
+      const stage = document.getElementById('pack-stage');
       return !!stage && !stage.classList.contains('hidden');
     }, null, { timeout: TIMEOUT });
 
-    // The pack is opened by the actual tap/click surface, including its 280 ms animation.
-    await page.locator('#swipe-pack-box').click({ timeout: TIMEOUT });
-    await page.waitForFunction(() => {
-      const results = document.getElementById('pack-results');
-      const summary = document.getElementById('pack-result-summary')?.textContent || '';
-      return !!results && !results.classList.contains('hidden') && summary.includes('1パック(5枚)開封');
-    }, null, { timeout: TIMEOUT });
+    const palkia = await openOnePack('時空の激闘 パルキア');
+    const afterPalkia = await readAccount();
+    assert.equal(palkia.resultCards, 5, 'Palkia pack must render exactly five card results');
+    assert.equal(palkia.renderedCardText, 5, 'all Palkia result cards must show visible information');
+    assert.equal(afterPalkia.hourglass, before.hourglass - 24, 'both packs must spend 24 hourglasses');
+    assert.equal(afterPalkia.a1Points, before.a1Points + 5, 'Mewtwo pack must award five A1 points');
+    assert.equal(afterPalkia.a2Points, before.a2Points + 5, 'Palkia pack must award five A2 points');
+    assert.equal(afterPalkia.owned, before.owned + 10, 'both packs must add ten owned cards');
 
-    const after = await page.evaluate(() => {
-      const manager = eval('accountMgr');
-      const owned = Object.values(manager.data.collection || {}).reduce(
-        (sum, value) => sum + Math.max(0, Number(value) || 0), 0
-      );
-      const resultNodes = [...document.querySelectorAll('#pack-opening-results-grid > *')];
-      return {
-        hourglass: Number(manager.data.hourglass) || 0,
-        points: Number(manager.data.packPointsByExpansion.a1) || 0,
-        owned,
-        summary: document.getElementById('pack-result-summary')?.textContent || '',
-        resultCards: resultNodes.length,
-        renderedCardText: resultNodes.map(node => (node.textContent || '').trim()).filter(Boolean).length
-      };
-    });
-
-    assert.equal(after.resultCards, 5, 'exactly five card results must be rendered for one standard booster');
-    assert.equal(after.renderedCardText, 5, 'every rendered card result must contain visible card information');
-    assert.equal(after.hourglass, before.hourglass - 12, 'one pack must spend exactly 12 hourglasses');
-    assert.equal(after.points, before.points + 5, 'one pack must award exactly five A1 pack points');
-    assert.equal(after.owned, before.owned + 5, 'all five pulled cards must increase owned-card counts');
-    assert.ok(dataResponses.some(response => response.status === 200),
+    assert.ok(dataResponses.some(response =>
+      response.status === 200 && response.url.includes('/api/card-data/a1/collection')),
       'the browser must successfully fetch the public A1 collection shard: ' + JSON.stringify(dataResponses));
+    assert.ok(dataResponses.some(response =>
+      response.status === 200 && response.url.includes('/api/card-data/a2/collection')),
+      'the browser must successfully fetch the public A2 collection shard: ' + JSON.stringify(dataResponses));
     assert.deepEqual(pageErrors, [], 'the public app must not throw browser runtime errors: ' + pageErrors.join(' | '));
 
     console.log('[pack browser smoke] REAL OPEN SUCCESS: ' + JSON.stringify({
-      pack: 'a1_mewtwo',
-      pool: after.pool,
-      pulled: after.pulled,
-      rendered: after.resultCards,
-      hourglassesSpent: before.hourglass - after.hourglass,
-      packPointsEarned: after.points - before.points,
-      ownedCardsAdded: after.owned - before.owned,
+      packs: [
+        { id: 'a1_mewtwo', rendered: mewtwo.resultCards, pointsEarned: afterMewtwo.a1Points - before.a1Points },
+        { id: 'a2_palkia', rendered: palkia.resultCards, pointsEarned: afterPalkia.a2Points - before.a2Points }
+      ],
+      hourglassesSpent: before.hourglass - afterPalkia.hourglass,
+      ownedCardsAdded: afterPalkia.owned - before.owned,
       dataResponses
     }));
   } catch (error) {
-    await page.screenshot({ path: '/tmp/mewtwo-pack-open-failure.png', fullPage: true }).catch(() => {});
+    await page.screenshot({ path: '/tmp/multi-pack-open-failure.png', fullPage: true }).catch(() => {});
     console.error('[pack browser smoke] FAILED: ' + (error?.stack || error));
     const details = await page.evaluate(() => ({
       url: location.href,
