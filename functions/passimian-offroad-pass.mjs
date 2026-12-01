@@ -25,7 +25,7 @@ const OFFROAD_METHODS = [
   "        const source=pending.defendingInst;",
   "        const energyType=pending.energyType;",
   "        const moved=(source?.energies||[]).filter(type=>type===energyType);",
-  "        if(!moved.length){this.pendingOffroadPassChoice=null;this.pendingSelfKO=false;this.actionLocked=false;ui.closeSelectModal();return this.resolveKnockoutBatch({...pending,resumeAfterOffroadPass:true});}",
+  "        if(!moved.length){this.pendingOffroadPassChoice=null;this.pendingSelfKO=false;this.actionLocked=false;ui.closeSelectModal();if(pending.remote){this.localBoardRevision++;this.sendBoardAck({effectDone:'offroad_pass',offroadPassAccepted:false,effectToken:pending.effectToken});return false;}return this.resolveKnockoutBatch({...pending,resumeAfterOffroadPass:true});}",
   "        source.energies=source.energies.filter(type=>type!==energyType);",
   "        target.energies.push(...moved);",
   "        this.log('オフロードパス！'+getCardDisplayName(CARD_MAP[source.cardId])+'から'+getCardDisplayName(CARD_MAP[target.cardId])+'へ闘エネルギーを'+moved.length+'個つけ替えた！');",
@@ -33,6 +33,7 @@ const OFFROAD_METHODS = [
   "        this.pendingSelfKO=false;",
   "        this.actionLocked=false;",
   "        ui.closeSelectModal();",
+  "        if(pending.remote){this.localBoardRevision++;this.render();this.sendBoardAck({effectDone:'offroad_pass',offroadPassAccepted:true,effectToken:pending.effectToken});return true;}",
   "        return this.resolveKnockoutBatch({...pending,resumeAfterOffroadPass:true});",
   "      },"
 ].join("\n");
@@ -60,10 +61,33 @@ const OFFROAD_TRIGGER = [
   "              defendingInst.energies=defendingInst.energies.filter(type=>type!==transferType);",
   "              this.log('オフロードパス！'+getCardDisplayName(CARD_MAP[defendingInst.cardId])+'から'+getCardDisplayName(CARD_MAP[target.cardId])+'へ闘エネルギーを'+transferable.length+'個つけ替えた！');",
   "            }",
+  "            if(defenderSide==='opp'&&this.isOnlineP2P&&onlineLobby.conn){",
+  "              const effectToken=String(this.sessionId)+':'+String(this.localBoardRevision+1);",
+  "              const pending={session:this.sessionId,side:'opp',energyType:transferType,attackingSide,attackingInst,defendingInst,nextSide,afterAttack,afterCheckup,attackDamageApplied,effectToken};",
+  "              this.pendingOffroadPassChoice=pending;",
+  "              this.pendingSelfKO=true;",
+  "              this.actionLocked=true;",
+  "              this.render();",
+  "              try{",
+  "                this.syncToPeer(false);",
+  "                onlineLobby.conn.send({type:'REMOTE_EFFECT',effect:'offroad_pass',energyType:transferType,effectToken});",
+  "                this.beginRemoteChoiceWait('offroad_pass');",
+  "                return false;",
+  "              }catch(error){",
+  "                this.pendingOffroadPassChoice=null;",
+  "                this.pendingSelfKO=false;",
+  "                this.actionLocked=false;",
+  "                ui.toast('オフロードパスの選択要求を送信できませんでした');",
+  "              }",
+  "            }",
   "          }",
   "        }"
 ].join("\n") + "\n";
 
+const REMOTE_ACK_ANCHOR = "        this.remoteBoardRevision = rev;\\n        this.render();\\n      },\\n\\n      receiveRemoteEffect(msg) {";
+const REMOTE_ACK_REPLACEMENT = "        this.remoteBoardRevision = rev;\\n        if(msg.effectDone==='offroad_pass'){\\n          const pending=this.pendingOffroadPassChoice;\\n          if(this.pendingRemoteChoice!=='offroad_pass'||!pending||msg.effectToken!==pending.effectToken)return;\\n          this.pendingOffroadPassChoice=null;\\n          this.pendingSelfKO=false;\\n          this.endRemoteChoiceWait();\\n          this.render();\\n          return this.resolveKnockoutBatch({...pending,resumeAfterOffroadPass:true});\\n        }\\n        this.render();\\n      },\\n\\n      receiveRemoteEffect(msg) {";
+const REMOTE_EFFECT_ANCHOR = "          this.pendingGustChoice = { session: this.sessionId, online: true };\\n          this.actionLocked = true;\\n          this.render();\\n          this.openSabrinaChoice();\\n        }\\n      },\\n\\n      receiveRemoteState(msg) {";
+const REMOTE_EFFECT_REPLACEMENT = "          this.pendingGustChoice = { session: this.sessionId, online: true };\\n          this.actionLocked = true;\\n          this.render();\\n          this.openSabrinaChoice();\\n        } else if(msg.effect==='offroad_pass'){\\n          const source=this.p?.active;\\n          const energyType=String(msg.energyType||'');\\n          const abilityEffect=source?CARD_MAP[source.cardId]?.ability?.genericEffect:null;\\n          const hasBench=(this.p?.bench||[]).some(inst=>inst&&inst.hp>0);\\n          const hasEnergy=(source?.energies||[]).includes(energyType);\\n          if(!source||source.hp>0||!energyType||!abilityEffect?.moveEnergyToBenchOnActiveKnockout||abilityEffect.energyType!==energyType||!hasEnergy||!hasBench){\\n            this.localBoardRevision++;\\n            this.sendBoardAck({effectDone:'offroad_pass',offroadPassAccepted:false,effectToken:msg.effectToken});\\n            return;\\n          }\\n          this.pendingOffroadPassChoice={session:this.sessionId,side:'player',energyType,defendingInst:source,remote:true,effectToken:msg.effectToken};\\n          this.log('オフロードパス：闘エネルギーを移動するベンチポケモンを選択してください');\\n          this.actionLocked=true;\\n          this.render();\\n          this.openOffroadPassChoice();\\n        } else if(msg.effect==='offroad_pass_cancel'){\\n          const pending=this.pendingOffroadPassChoice;\\n          if(pending?.remote&&pending.effectToken===msg.effectToken){\\n            this.pendingOffroadPassChoice=null;\\n            this.actionLocked=false;\\n            ui.closeSelectModal();\\n            this.render();\\n          }\\n        }\\n      },\\n\\n      receiveRemoteState(msg) {";
 function replaceExactlyOnce(source,needle,replacement,label){
   const count=source.split(needle).length-1;
   if(count!==1)throw new Error('Expected one '+label+' anchor; found '+count+'.');
@@ -86,6 +110,11 @@ export function patchPassimianOffroadPass(html){
   const attackCall='this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});';
   const attackReplacement='this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true,attackDamageApplied:damageToApply>0&&defendingInst===opp.active});';
   patched=replaceExactlyOnce(patched,attackCall,attackReplacement,'attack Knockout call');
+  patched=replaceExactlyOnce(patched,REMOTE_ACK_ANCHOR,REMOTE_ACK_REPLACEMENT,'P2P Off-Road Pass acknowledgement handler');
+  patched=replaceExactlyOnce(patched,REMOTE_EFFECT_ANCHOR,REMOTE_EFFECT_REPLACEMENT,'P2P Off-Road Pass remote selection handler');
+  const remoteWaitAnchor = "        this.remoteChoiceTimer = setTimeout(() => {\\n          if (sess !== this.sessionId || !this.pendingRemoteChoice) return;\\n          this.endRemoteChoiceWait();\\n          ui.toast('相手の応答がありません。操作を再開します');\\n          this.render();\\n        }, 60000);";
+  const remoteWaitReplacement = "        this.remoteChoiceTimer = setTimeout(() => {\\n          if (sess !== this.sessionId || !this.pendingRemoteChoice) return;\\n          if(this.pendingRemoteChoice==='offroad_pass'&&this.pendingOffroadPassChoice){\\n            const pending=this.pendingOffroadPassChoice;\\n            try{onlineLobby.conn?.send({type:'REMOTE_EFFECT',effect:'offroad_pass',energyType:pending.energyType,effectToken:pending.effectToken});}catch(e){}\\n            ui.toast('オフロードパスの移動先選択を待っています。相手に選択要求を再送しました');\\n            this.beginRemoteChoiceWait('offroad_pass');\\n            return;\\n          }\\n          this.endRemoteChoiceWait();\\n          ui.toast('相手の応答がありません。操作を再開します');\\n          this.render();\\n        }, 60000);";
+  patched=replaceExactlyOnce(patched,remoteWaitAnchor,remoteWaitReplacement,'P2P Off-Road Pass wait retry');
   return patched;
 }
 export {PARSER_ANCHOR,PARSER_INSERT,UPDATED_RESOLVE_SIGNATURE,OFFROAD_METHODS,OFFROAD_TRIGGER};
