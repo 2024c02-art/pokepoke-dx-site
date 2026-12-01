@@ -112,7 +112,7 @@ async function main() {
   // The public app applies these exact patches at the Cloudflare middleware.
   // Audit the deployed parser, not the unpatched source HTML, to avoid
   // re-counting effects that are already enabled at runtime.
-  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, revealHandPatch, discardToolsPatch, energyBlenderPatch] = await Promise.all([
+  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch] = await Promise.all([
     import('../functions/weakness-preview.mjs'),
     import('../functions/team-rocket-bonus.mjs'),
     import('../functions/random-active-evolution.mjs'),
