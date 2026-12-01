@@ -9,6 +9,9 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
     await import('../functions/japanese-ability-details.mjs');
   const html = fs.readFileSync('index.html', 'utf8');
   const report = audit(html);
+  const jsonAbilityPatches = JSON.parse(fs.readFileSync('functions/japanese-ability-patches.json', 'utf8'));
+  assert.deepEqual(japaneseAbilityPatches, jsonAbilityPatches,
+    'the Cloudflare ESM patch data must stay synchronized with the audit JSON');
   const detailStart = html.indexOf('const JAPANESE_CARD_DETAILS = ');
   const detailEnd = html.indexOf(';\n    const japaneseCardDetail', detailStart);
   assert.ok(detailStart >= 0 && detailEnd > detailStart, 'embedded detail JSON must exist');
