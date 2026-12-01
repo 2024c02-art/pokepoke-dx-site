@@ -17,6 +17,7 @@ import { patchActiveDarknessRetreatReduction } from './bombirdier-retreat-reduct
 import { patchPassionateVoice } from './passionate-voice.mjs';
 import { patchPassimianOffroadPass } from './passimian-offroad-pass.mjs';
 import { patchPackOpenCancellation } from './pack-open-cancellation.mjs';
+import { patchCardVerificationPlayability } from './card-verification-playability.mjs';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -51,7 +52,8 @@ export async function onRequest(context) {
     ['Skeledirge Passionate Voice', patchPassionateVoice],
     ['Passimian Off-Road Pass', patchPassimianOffroadPass],
     ['pack card-data loader', patchPackDataProxyRuntime],
-    ['pack opening request cancellation', patchPackOpenCancellation]
+    ['pack opening request cancellation', patchPackOpenCancellation],
+    ['card verification/playability separation', patchCardVerificationPlayability]
   ];
 
   // A failure in one independent patch must not skip later runtime patches.

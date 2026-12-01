@@ -18,7 +18,9 @@ const assert=require('node:assert/strict');
     ['Japanese Ability details',(await import('../functions/japanese-ability-details.mjs')).patchJapaneseAbilityDetails],
     ['Checkup Ability Knock Out',(await import('../functions/checkup-ability-ko.mjs')).patchCheckupAbilityKnockout],
     ['Energy Blender',(await import('../functions/energy-blender.mjs')).patchEnergyBlender],
-    ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime]
+    ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime],
+    ['pack opening cancellation',(await import('../functions/pack-open-cancellation.mjs')).patchPackOpenCancellation],
+    ['card verification/playability separation',(await import('../functions/card-verification-playability.mjs')).patchCardVerificationPlayability]
   ];
 
   let html=fs.readFileSync('index.html','utf8');
@@ -35,6 +37,11 @@ const assert=require('node:assert/strict');
     'the complete middleware chain must leave the pack loader on the same-origin Pages API');
   assert.doesNotMatch(source,/raw\.githubusercontent\.com/,
     'the browser must not perform third-party cross-origin card-data requests');
+
+  assert.match(html,/card verification and playability separation v1/,
+    'the production Pages patch chain must separate print verification from gameplay eligibility');
+  assert.match(html,/card.dataVerificationConflicts.length/,
+    'the production Pages patch chain must continue blocking true print-data contradictions');
 
   assert.match(html,/Energy Blender shared transfer v1/,
     'the complete Pages patch chain must include the Energy Blender battle resolver');

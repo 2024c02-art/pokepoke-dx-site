@@ -1,0 +1,140 @@
+const PATCH_MARKER = "/* card verification and playability separation v1 */";
+const TICK = String.fromCharCode(96);
+
+function replaceExactlyOnce(source, needle, replacement, label) {
+  const count = source.split(needle).length - 1;
+  if (count !== 1) throw new Error("Expected one " + label + " anchor; found " + count + ".");
+  return source.replace(needle, replacement);
+}
+
+function patchMethod(html, startMarker, endMarker, replacements, label) {
+  const start = html.indexOf(startMarker);
+  if (start < 0) throw new Error("Could not find " + label + " method.");
+  const end = html.indexOf(endMarker, start);
+  if (end < 0) throw new Error("Could not find end of " + label + " method.");
+  let method = html.slice(start, end);
+  for (const [needle, replacement, name] of replacements) {
+    method = replaceExactlyOnce(method, needle, replacement, label + " " + name);
+  }
+  return html.slice(0, start) + method + html.slice(end);
+}
+
+const VERIFIED_BADGE = '<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-[10px] font-bold text-emerald-900">カードの基本情報・ワザ・特性を参照データと照合済み（非公式データ）</div>';
+const MISMATCH_BADGE = '<div class="rounded-xl border border-amber-200 bg-amber-50 p-2 text-[10px] font-bold text-amber-900">参照データと不一致の項目があります。${card.dataVerificationIssues?.length ? \'確認項目: \'+escapeHtml(card.dataVerificationIssues.join(\'、\')) : \'\'}</div>';
+const INCOMPLETE_BADGE = '<div class="rounded-xl border border-amber-100 bg-amber-50 p-2 text-[10px] font-bold text-amber-900">カード詳細に未補完の項目があります。${card.dataVerificationIssues?.length ? \'確認項目: \'+escapeHtml(card.dataVerificationIssues.join(\'、\')) : \'\'}</div>';
+const NOT_VERIFIED_BADGE = '<div class="rounded-xl border border-slate-200 bg-slate-50 p-2 text-[10px] font-bold text-slate-700">日本語カード詳細との照合情報がありません（対戦登録可否とは別判定です）。</div>';
+
+const ORIGINAL_VERIFICATION_BADGE =
+  "${card.dataVerified === true ? " + TICK + VERIFIED_BADGE + TICK +
+  " : " + TICK +
+  '<div class="rounded-xl border border-amber-200 bg-amber-50 p-2 text-[10px] font-bold text-amber-900">カード情報は未照合です。${card.dataVerificationIssues?.length ? \'確認項目: \'+escapeHtml(card.dataVerificationIssues.join(\'、\')) : \'\'}</div>' +
+  TICK + "}";
+const UPDATED_VERIFICATION_BADGE =
+  "${card.dataVerificationStatus === 'verified' ? " + TICK + VERIFIED_BADGE + TICK +
+  " : card.dataVerificationStatus === 'mismatch' ? " + TICK + MISMATCH_BADGE + TICK +
+  " : card.dataVerificationStatus === 'incomplete' ? " + TICK + INCOMPLETE_BADGE + TICK +
+  " : card.dataVerificationStatus === 'not-verified' ? " + TICK + NOT_VERIFIED_BADGE + TICK +
+  " : ''}";
+
+const ORIGINAL_VERIFICATION_COVERAGE =
+  "${card.dataVerified === true && card.dataVerificationCoverage?.length ? " + TICK +
+  '<div class="text-[9px] text-slate-500">${escapeHtml(card.dataVerificationCoverage.join(\'。\'))}。ゲーム効果データは参照元の内容を使用しています。</div>' +
+  TICK + " : ''}";
+const UPDATED_VERIFICATION_COVERAGE =
+  "${card.dataVerificationCoverage?.length ? " + TICK +
+  '<div class="text-[9px] text-slate-500">参照データの補足: ${escapeHtml(card.dataVerificationCoverage.join(\'。\'))}。</div>' +
+  TICK + " : ''}";
+
+export function patchCardVerificationPlayability(html) {
+  if (typeof html !== "string") throw new TypeError("Expected HTML source text.");
+  if (html.includes(PATCH_MARKER)) return html;
+
+  let patched = patchMethod(html,
+    "function applySupplementalCardData(card,enDetail,japaneseDetail,sourceAttacks,sourceAbility,sourceText) {",
+    "\n    // Only unlock supplemental Pokémon",
+    [
+      [
+        "if(hasJapaneseAttackList||canCheckJapaneseEffects){",
+        "if(hasJapaneseAttackList){",
+        "Japanese attack-list completeness must be checked only when a Japanese attack list exists"
+      ],
+      [
+        "if(!normalText(jaAbilityText)) conflicts.push('特性効果文');",
+        "if(!normalText(jaAbilityText)) missing.push('特性効果文');",
+        "missing Japanese Ability text must not be treated as a gameplay contradiction"
+      ],
+      [
+        "      card.dataVerificationIssues=[...new Set([...missing,...conflicts])];\n      card.dataVerified=card.dataVerificationIssues.length===0;\n      card.dataVerificationCoverage=[...new Set(coverage)];",
+        "      card.dataVerificationMissingFields=[...new Set(missing)];\n      card.dataVerificationConflicts=[...new Set(conflicts)];\n      card.dataVerificationIssues=[...new Set([...card.dataVerificationMissingFields,...card.dataVerificationConflicts])];\n      card.dataVerificationCoverage=[...new Set(coverage)];\n      " + PATCH_MARKER + "\n      card.dataVerificationStatus=!japaneseDetail?'not-verified':conflicts.length?'mismatch':(missing.length||coverage.length)?'incomplete':'verified';\n      card.dataVerified=card.dataVerificationStatus==='verified';",
+        "separate missing fields, true conflicts, and overall verification status"
+      ],
+      [
+        "card.japaneseEffectDataVerified=canCheckJapaneseEffects&&conflicts.length===0&&missing.length===0;",
+        "card.japaneseEffectDataVerified=canCheckJapaneseEffects&&conflicts.length===0&&missing.length===0&&coverage.length===0;",
+        "only report Japanese effects verified when no Japanese coverage gaps remain"
+      ]
+    ],
+    "Japanese card verification"
+  );
+
+  patched = patchMethod(patched,
+    "      attacksFrom(game) {",
+    "\n      async fetchShard(",
+    [
+      [
+        "          return { name:String(a.name), cost:this.parseCost(a.cost), damage:Number(match?.[0] || 0), damageLabel, text, genericEffect, unsupportedEffect };",
+        "          const rawCost=String(a.cost??'');\n          const costComplete=rawCost==='0'||(rawCost.length>0&&[...rawCost].every(symbol=>!!this.energyMap[symbol]));\n          return { name:String(a.name), cost:this.parseCost(a.cost), costComplete, damage:Number(match?.[0] || 0), damageLabel, text, genericEffect, unsupportedEffect };",
+        "retain whether every attack Energy-cost symbol was parsed"
+      ]
+    ],
+    "supplemental attack parser"
+  );
+
+  patched = patchMethod(patched,
+    "function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,subtype2) {",
+    "\n    // Reuse an already-implemented Trainer effect",
+    [
+      [
+        "      if(category!=='Pokemon'||card?.dataVerified!==true||enDetail?.gameplayFieldsComplete!==true) return false;",
+        "      if(category!=='Pokemon'||enDetail?.gameplayFieldsComplete!==true) return false;\n      if(!Array.isArray(card?.dataVerificationConflicts)||card.dataVerificationConflicts.length) return false;",
+        "separate gameplay eligibility from Japanese-detail completeness"
+      ],
+      [
+        "      if(!attacks.every(attack=>attack&&String(attack.name||'').trim()&&Array.isArray(attack.cost)&&!attack.unsupportedEffect)) return false;",
+        "      if(!attacks.every(attack=>attack&&String(attack.name||'').trim()&&attack.costComplete===true&&Array.isArray(attack.cost)&&!attack.unsupportedEffect&&(String(attack.damageLabel??'').trim()||attack.genericEffect))) return false;",
+        "require parsed attack cost and a damage value or implemented effect"
+      ],
+      [
+        "      if(ability&&!ability.genericEffect) return false;",
+        "      if(ability&&(!String(ability.name||'').trim()||!String(ability.text||'').trim()||!ability.genericEffect)) return false;",
+        "require a complete, implemented Ability when one exists"
+      ]
+    ],
+    "supplemental Pokémon playability"
+  );
+
+  const loadSetStart = patched.includes("      async loadSet(setCode, wantCollection=false, loadGameplay=true) {")
+    ? "      async loadSet(setCode, wantCollection=false, loadGameplay=true) {"
+    : "      async loadSet(setCode, wantCollection=false) {";
+  patched = patchMethod(patched,
+    loadSetStart,
+    "\n      async loadAllGameplay()",
+    [
+      [
+        "                card.dataVerificationIssues=[...new Set([...(card.dataVerificationIssues||[]),...(playablePeer.dataVerificationIssues||[])])];\n                card.dataVerified=!!card.dataVerified&&!!playablePeer.dataVerified&&card.dataVerificationIssues.length===0;",
+        "                // Verification belongs to this exact print; do not inherit a peer print's missing fields or status.\n                card.dataVerified=card.dataVerificationStatus==='verified';",
+        "keep reprint verification scoped to its own print ID"
+      ]
+    ],
+    "supplemental set loader"
+  );
+
+  patched = replaceExactlyOnce(patched, ORIGINAL_VERIFICATION_BADGE, UPDATED_VERIFICATION_BADGE,
+    "three-state card verification badge");
+  patched = replaceExactlyOnce(patched, ORIGINAL_VERIFICATION_COVERAGE, UPDATED_VERIFICATION_COVERAGE,
+    "show verification coverage even when the card is incomplete");
+
+  return patched;
+}
+
+export { PATCH_MARKER };
