@@ -60,8 +60,23 @@ const assert=require('node:assert/strict');
   await loadSetForTest.call(fullLoader,'a1',true);
   assert.deepEqual(fullRequests,['gameplay','collection'],
     'the full catalogue/detail path should continue loading both shards');
-  assert.ok(patched.includes("CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true)"),
-    'the pack-list screen must retain the full collection and gameplay loader');
+  const packCardsStart=patched.indexOf('openPackCards(packId, showAll = false');
+  const packCardsEnd=patched.indexOf('\\n      closePackCards()',packCardsStart);
+  assert.ok(packCardsStart>=0&&packCardsEnd>packCardsStart,'pack catalogue view method must be present');
+  const packCardsSource=patched.slice(packCardsStart,packCardsEnd);
+  assert.match(packCardsSource,/const missingCodes=neededCodes.filter(code=>!CARD_DATA_SUPPLEMENT.collectionLoaded.has(code))/,
+    'the catalogue must be displayable as soon as its collection shard is loaded');
+  assert.doesNotMatch(packCardsSource,/!CARD_DATA_SUPPLEMENT.gameplayLoaded.has\\(code\\)/,
+    'pack catalogue visibility must not depend on gameplay data');
+  assert.match(packCardsSource,/CARD_DATA_SUPPLEMENT.loadSet\\(sourceSet,true,false\\)/,
+    'a single-pack catalogue view should request collection data only');
+  const loadAllCollectionStart=patched.indexOf('async loadAllCollection()');
+  const loadAllCollectionEnd=patched.indexOf('\\n    };',loadAllCollectionStart);
+  assert.ok(loadAllCollectionStart>=0&&loadAllCollectionEnd>loadAllCollectionStart,
+    'loadAllCollection method should be present');
+  const loadAllCollectionSource=patched.slice(loadAllCollectionStart,loadAllCollectionEnd);
+  assert.match(loadAllCollectionSource,/loadSet\\(code,true,false\\)/,
+    'the all-pack catalogue should not fetch gameplay shards unnecessarily');
 
   const executeOpenFunction=new Function('PACKS','PACK_CATALOG_DATA','CARD_DATA_SUPPLEMENT','accountMgr','ui','console',
     'return ({'+executeOpenSource+'}).executeOpen;'
