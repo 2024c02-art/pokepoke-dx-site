@@ -4,7 +4,7 @@ const OPEN_END = "\n      sortResults(";
 const OPEN_GUARD = "        if (this.executingOpen) return;";
 const UPDATED_OPEN_GUARD = "        if (this.executingOpen && requestToken === null) return;\n        const activeRequestToken=requestToken===null?(this.openingRequestToken=(Number(this.openingRequestToken)||0)+1):requestToken;\n        if(activeRequestToken!==this.openingRequestToken)return;";
 const ORIGINAL_LOAD_CALLBACK = "CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true,false).then(()=>{this.executingOpen=false;this.executeOpen(packId,count);}).catch(err=>{this.executingOpen=false;console.warn(err);this.resetStage();ui.toast('カードデータサーバーから取得できず、開封できませんでした。時間をおいて再度お試しください');});";
-const UPDATED_LOAD_CALLBACK = "CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true,false).then(()=>{if(activeRequestToken!==this.openingRequestToken)return;this.executingOpen=false;this.executeOpen(packId,count,activeRequestToken);}).catch(err=>{if(activeRequestToken!==this.openingRequestToken)return;this.executingOpen=false;console.warn(err);this.resetStage();ui.toast('カードデータサーバーから取得できず、開封できませんでした。時間をおいて再度お試しください');});";
+const UPDATED_LOAD_CALLBACK = "CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true,false).then(()=>{if(activeRequestToken!==this.openingRequestToken)return;this.executingOpen=false;this.executeOpen(packId,count,activeRequestToken);}).catch(err=>{if(activeRequestToken!==this.openingRequestToken)return;this.executingOpen=false;console.warn(err);this.resetStage();ui.toast('カードデータを読み込めず、開封できませんでした：'+String(err?.message||err));});";
 const RESET_SIGNATURE = "      resetStage() {";
 const RESET_END = "\n      }\n    };";
 const RESET_TIMER_LINE = "        this.openingTimer = null;";
