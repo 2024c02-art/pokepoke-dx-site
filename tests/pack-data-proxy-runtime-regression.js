@@ -157,6 +157,18 @@ const assert=require('node:assert/strict');
     requests=[];
     global.fetch=async(url,options)=>{
       requests.push({url:String(url),cache:options?.cache});
+      if(requests.length<=2)return new Response('[]',{status:200,headers:{'content-type':'application/json'}});
+      return new Response(JSON.stringify([{id:'a1-001'}]),{status:200,headers:{'content-type':'application/json'}});
+    };
+    const recoveredAfterEmpty=await fetchShard.call({},'a1','collection');
+    assert.deepEqual(recoveredAfterEmpty,[{id:'a1-001'}],
+      'empty Pages shards must not be marked loaded when the independent CDN has data');
+    assert.equal(requests.length,3,'an empty Pages response must fall through to the CDN');
+    assert.equal(requests[2].url,'https://cdn.jsdelivr.net/gh/PocketDecks/pokemon-tcg-pocket-cards@main/data/v5/a1/a1.collection.min.json');
+
+    requests=[];
+    global.fetch=async(url,options)=>{
+      requests.push({url:String(url),cache:options?.cache});
       return new Response(JSON.stringify({error:'upstream_unavailable'}),{
         status:503,headers:{'content-type':'application/json'}
       });
