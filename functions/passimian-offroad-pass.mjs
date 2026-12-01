@@ -144,7 +144,7 @@ export function patchPassimianOffroadPass(html){
     },
     {
       needle:'\n      resolveKnockoutBatch(',
-      replacement:'\n'+OFFROAD_METHODS+'\n      '+UPDATED_RESOLVE_SIGNATURE,
+      replacement:'\n'+OFFROAD_METHODS+'\n'+UPDATED_RESOLVE_SIGNATURE,
       label:'Knockout batch signature and method insertion'
     },
     {
