@@ -91,37 +91,82 @@ const REMOTE_ACK_ANCHOR = "        this.remoteBoardRevision = rev;\n        this
 const REMOTE_ACK_REPLACEMENT = "        this.remoteBoardRevision = rev;\n        if(msg.effectDone==='offroad_pass'){\n          const pending=this.pendingOffroadPassChoice;\n          if(this.pendingRemoteChoice!=='offroad_pass'||!pending||msg.effectToken!==pending.effectToken)return;\n          this.pendingOffroadPassChoice=null;\n          this.pendingSelfKO=false;\n          this.endRemoteChoiceWait();\n          this.render();\n          const resolved=this.resolveKnockoutBatch({...pending,resumeAfterOffroadPass:true});\n          if(resolved!==false&&!this.over&&this.pendingPromotionNext?.onlinePassTurn&&this.isOnlineP2P){this.pendingPromotionNext=null;this.currentSide='opp';this.log('相手のターンを待っています...');this.syncToPeer(true);}\n          return resolved;\n        }\n        this.render();\n      },\n\n      receiveRemoteEffect(msg) {";
 const REMOTE_EFFECT_ANCHOR = "          this.pendingGustChoice = { session: this.sessionId, online: true };\n          this.actionLocked = true;\n          this.render();\n          this.openSabrinaChoice();\n        }\n      },\n\n      receiveRemoteState(msg) {";
 const REMOTE_EFFECT_REPLACEMENT = "          this.pendingGustChoice = { session: this.sessionId, online: true };\n          this.actionLocked = true;\n          this.render();\n          this.openSabrinaChoice();\n        } else if(msg.effect==='offroad_pass'){\n          const existing=this.pendingOffroadPassChoice;\n          if(existing?.remote&&existing.effectToken===msg.effectToken)return;\n          const source=this.p?.active;\n          const energyType=String(msg.energyType||'');\n          const abilityEffect=source?CARD_MAP[source.cardId]?.ability?.genericEffect:null;\n          const hasBench=(this.p?.bench||[]).some(inst=>inst&&inst.hp>0);\n          const hasEnergy=(source?.energies||[]).includes(energyType);\n          if(!source||source.hp>0||!energyType||!abilityEffect?.moveEnergyToBenchOnActiveKnockout||abilityEffect.energyType!==energyType||!hasEnergy||!hasBench){\n            this.localBoardRevision++;\n            this.sendBoardAck({effectDone:'offroad_pass',offroadPassAccepted:false,effectToken:msg.effectToken});\n            return;\n          }\n          this.pendingOffroadPassChoice={session:this.sessionId,side:'player',energyType,defendingInst:source,remote:true,effectToken:msg.effectToken};\n          this.log('オフロードパス：闘エネルギーを移動するベンチポケモンを選択してください');\n          this.actionLocked=true;\n          this.render();\n          this.openOffroadPassChoice();\n        } else if(msg.effect==='offroad_pass_cancel'){\n          const pending=this.pendingOffroadPassChoice;\n          if(pending?.remote&&pending.effectToken===msg.effectToken){\n            this.pendingOffroadPassChoice=null;\n            this.actionLocked=false;\n            ui.closeSelectModal();\n            this.render();\n          }\n        }\n      },\n\n      receiveRemoteState(msg) {";
-function replaceExactlyOnce(source,needle,replacement,label) {
-  const first = source.indexOf(needle);
-  const duplicate = first < 0 ? -1 : source.indexOf(needle, first + needle.length);
-  const count = first < 0 ? 0 : duplicate < 0 ? 1 : 2;
-  if (count !== 1) throw new Error('Expected one ' + label + ' anchor; found ' + count + '.');
-  return source.replace(needle, replacement);
-}
-function replaceFirst(source,needle,replacement,label){
-  const index=source.indexOf(needle);
-  if(index<0)throw new Error('Could not find '+label+' anchor.');
-  return source.slice(0,index)+replacement+source.slice(index+needle.length);
+function replaceManyWithExpectedCounts(source, operations, label) {
+  const counts = new Map(operations.map(operation => [operation.needle, 0]));
+  const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const sorted = [...operations].sort((a,b) => b.needle.length - a.needle.length);
+  const pattern = new RegExp(sorted.map(operation => escape(operation.needle)).join('|'), 'g');
+  const result = source.replace(pattern, match => {
+    const operation = operations.find(item => item.needle === match);
+    if (!operation) return match;
+    counts.set(match, counts.get(match) + 1);
+    return operation.replacement;
+  });
+  for (const operation of operations) {
+    const count = counts.get(operation.needle);
+    const expected = operation.expectedCount ?? 1;
+    if (count !== expected) {
+      throw new Error('Expected ' + expected + ' ' + operation.label +
+        ' anchor(s); found ' + count + '.');
+    }
+  }
+  return result;
 }
 export function patchPassimianOffroadPass(html){
   if(typeof html!=='string')throw new TypeError('Expected HTML source text.');
   const marker='Passimian ex Off-Road Pass: Active attack-KO Energy transfer v1';
   if(html.includes(marker))return html;
-  let patched=replaceExactlyOnce(html,PARSER_ANCHOR,PARSER_INSERT+PARSER_ANCHOR,'generic Ability parser');
-  patched=replaceExactlyOnce(patched,RESOLVE_SIGNATURE,UPDATED_RESOLVE_SIGNATURE,'Knockout batch signature');
-  patched=replaceExactlyOnce(patched,KO_PREVENTION_ANCHOR,KO_PREVENTION_REPLACEMENT,'Knockout-prevention gate');
-  patched=replaceFirst(patched,PRE_KO_TRIGGER_ANCHOR,PRE_KO_TRIGGER_REPLACEMENT,'first pre-KO trigger resume guard');
-  patched=replaceFirst(patched,PRE_KO_TRIGGER_ANCHOR,PRE_KO_TRIGGER_REPLACEMENT,'second pre-KO trigger resume guard');
-  patched=replaceExactlyOnce(patched,OFFROAD_INSERTION_ANCHOR,OFFROAD_TRIGGER+OFFROAD_INSERTION_ANCHOR,'Off-Road Pass insertion after KO-trigger effects');
-  patched=replaceExactlyOnce(patched,'\n      resolveKnockoutBatch(','\n'+OFFROAD_METHODS+'\n      resolveKnockoutBatch(','Knockout batch method insertion');
   const attackCall='this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});';
   const attackReplacement='this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true,attackDamageApplied:damageToApply>0&&defendingInst===opp.active});';
-  patched=replaceExactlyOnce(patched,attackCall,attackReplacement,'attack Knockout call');
-  patched=replaceExactlyOnce(patched,REMOTE_ACK_ANCHOR,REMOTE_ACK_REPLACEMENT,'P2P Off-Road Pass acknowledgement handler');
-  patched=replaceExactlyOnce(patched,REMOTE_EFFECT_ANCHOR,REMOTE_EFFECT_REPLACEMENT,'P2P Off-Road Pass remote selection handler');
   const remoteWaitAnchor = "        this.remoteChoiceTimer = setTimeout(() => {\n          if (sess !== this.sessionId || !this.pendingRemoteChoice) return;\n          this.endRemoteChoiceWait();\n          ui.toast('相手の応答がありません。操作を再開します');\n          this.render();\n        }, 60000);";
   const remoteWaitReplacement = "        this.remoteChoiceTimer = setTimeout(() => {\n          if (sess !== this.sessionId || !this.pendingRemoteChoice) return;\n          if(this.pendingRemoteChoice==='offroad_pass'&&this.pendingOffroadPassChoice){\n            const pending=this.pendingOffroadPassChoice;\n            try{onlineLobby.conn?.send({type:'REMOTE_EFFECT',effect:'offroad_pass',energyType:pending.energyType,effectToken:pending.effectToken});}catch(e){}\n            ui.toast('オフロードパスの移動先選択を待っています。相手に選択要求を再送しました');\n            this.beginRemoteChoiceWait('offroad_pass');\n            return;\n          }\n          this.endRemoteChoiceWait();\n          ui.toast('相手の応答がありません。操作を再開します');\n          this.render();\n        }, 60000);";
-  patched=replaceExactlyOnce(patched,remoteWaitAnchor,remoteWaitReplacement,'P2P Off-Road Pass wait retry');
-  return patched;
+  return replaceManyWithExpectedCounts(html,[
+    {
+      needle:PARSER_ANCHOR,
+      replacement:PARSER_INSERT+PARSER_ANCHOR,
+      label:'generic Ability parser'
+    },
+    {
+      needle:KO_PREVENTION_ANCHOR,
+      replacement:KO_PREVENTION_REPLACEMENT,
+      label:'Knockout-prevention gate'
+    },
+    {
+      needle:PRE_KO_TRIGGER_ANCHOR,
+      replacement:PRE_KO_TRIGGER_REPLACEMENT,
+      expectedCount:2,
+      label:'pre-KO trigger resume guard'
+    },
+    {
+      needle:OFFROAD_INSERTION_ANCHOR,
+      replacement:OFFROAD_TRIGGER+OFFROAD_INSERTION_ANCHOR,
+      label:'Off-Road Pass insertion after KO-trigger effects'
+    },
+    {
+      needle:'\n      resolveKnockoutBatch(',
+      replacement:'\n'+OFFROAD_METHODS+'\n      '+UPDATED_RESOLVE_SIGNATURE,
+      label:'Knockout batch signature and method insertion'
+    },
+    {
+      needle:attackCall,
+      replacement:attackReplacement,
+      label:'attack Knockout call'
+    },
+    {
+      needle:REMOTE_ACK_ANCHOR,
+      replacement:REMOTE_ACK_REPLACEMENT,
+      label:'P2P Off-Road Pass acknowledgement handler'
+    },
+    {
+      needle:REMOTE_EFFECT_ANCHOR,
+      replacement:REMOTE_EFFECT_REPLACEMENT,
+      label:'P2P Off-Road Pass remote selection handler'
+    },
+    {
+      needle:remoteWaitAnchor,
+      replacement:remoteWaitReplacement,
+      label:'P2P Off-Road Pass wait retry'
+    }
+  ],'Passimian Off-Road Pass');
 }
 export {PARSER_ANCHOR,PARSER_INSERT,UPDATED_RESOLVE_SIGNATURE,OFFROAD_METHODS,OFFROAD_TRIGGER};
