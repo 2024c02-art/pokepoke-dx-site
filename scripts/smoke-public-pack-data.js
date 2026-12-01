@@ -82,11 +82,36 @@ async function checkShard(check) {
     String(lastError?.message || lastError));
 }
 
+async function checkPublicAppShell() {
+  const response = await fetch(BASE_URL + '/', {
+    method: 'GET',
+    cache: 'no-store',
+    headers: { accept: 'text/html' },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+  });
+  if (!response.ok) throw new Error('Public app shell returned HTTP ' + response.status);
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().includes('text/html')) {
+    throw new Error('Public app shell has unexpected content-type: ' + (contentType || '(missing)'));
+  }
+  const html = await response.text();
+  const requiredMarkers = [
+    'CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true,false)',
+    'https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/main/data/v5/',
+    'カードデータサーバーから取得できず、開封できませんでした'
+  ];
+  for (const marker of requiredMarkers) {
+    if (!html.includes(marker)) throw new Error('Public app shell is missing runtime marker: ' + marker);
+  }
+  console.log('[Pages smoke] app shell: OK (collection-only opening and final data fallback are deployed)');
+}
+
 (async () => {
   console.log('[Pages smoke] Checking deployed URL: ' + BASE_URL);
   // Check both shards concurrently so the deployment retry window stays bounded.
   await Promise.all(checks.map(checkShard));
-  console.log('[Pages smoke] Mewtwo pack collection and A1 gameplay API are healthy.');
+  await checkPublicAppShell();
+  console.log('[Pages smoke] Mewtwo pack collection, A1 gameplay API, and public app shell are healthy.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
