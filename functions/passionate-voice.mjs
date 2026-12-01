@@ -44,33 +44,97 @@ const LOCAL_APPLY_ANCHOR = "        this.p.sweetsRelayUses = clean.sweetsRelayUs
 const LOCAL_APPLY_REPLACEMENT = LOCAL_APPLY_ANCHOR+"\n        this.p.fireAttackDamageBonus = clean.fireAttackDamageBonus;";
 const MARKER = "/* Skeledirge Passionate Voice shared damage boost v1 */";
 
-function replaceExactlyOnce(source,needle,replacement,label) {
-  const first = source.indexOf(needle);
-  const duplicate = first < 0 ? -1 : source.indexOf(needle, first + needle.length);
-  const count = first < 0 ? 0 : duplicate < 0 ? 1 : 2;
-  if (count !== 1) throw new Error('Expected one ' + label + ' anchor; found ' + count + '.');
-  return source.replace(needle, replacement);
+function replaceManyExactlyOnce(source, operations, label) {
+  const counts = new Map(operations.map(operation => [operation.needle, 0]));
+  const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(operations.map(operation => escape(operation.needle)).join('|'), 'g');
+  const result = source.replace(pattern, match => {
+    const operation = operations.find(item => item.needle === match);
+    if (!operation) return match;
+    counts.set(match, counts.get(match) + 1);
+    return operation.replacement;
+  });
+  for (const operation of operations) {
+    const count = counts.get(operation.needle);
+    if (count !== 1) throw new Error('Expected one ' + operation.label + ' anchor; found ' + count + '.');
+  }
+  return result;
 }
-
 export function patchPassionateVoice(html){
   if(typeof html!=='string')throw new TypeError('Expected HTML source text.');
   if(html.includes(MARKER))return html;
-  let patched=replaceExactlyOnce(html,ABILITY_TYPE_ANCHOR,ABILITY_TYPE_ANCHOR+'\n'+ABILITY_TYPE_INSERT,'generic Ability parser');
-  patched=replaceExactlyOnce(patched,OWN_ENEMY_ANCHOR,OWN_ENEMY_ANCHOR+'\n'+CPU_GUARD_INSERT,'generic Ability target setup');
-  patched=replaceExactlyOnce(patched,STATUS_BRANCH_ANCHOR,PASSIONATE_BRANCH_INSERT+'\n'+STATUS_BRANCH_ANCHOR,'generic Ability resolver');
-  patched=replaceExactlyOnce(patched,WEAKNESS_ANCHOR,DAMAGE_INSERT+WEAKNESS_ANCHOR,'Active attack damage calculation');
-  patched=replaceExactlyOnce(patched,START_TURN_ANCHOR,START_TURN_REPLACEMENT,'turn-start effect cleanup');
-  patched=replaceExactlyOnce(patched,SIDE_INIT_ANCHOR,SIDE_INIT_REPLACEMENT,'side state initialization');
-  patched=replaceExactlyOnce(patched,REMOTE_SNAPSHOT_ANCHOR,REMOTE_SNAPSHOT_REPLACEMENT,'online remote snapshot');
-  patched=replaceExactlyOnce(patched,LOCAL_SNAPSHOT_ANCHOR,LOCAL_SNAPSHOT_REPLACEMENT,'online local snapshot');
-  patched=replaceExactlyOnce(patched,NORMALIZE_VAR_ANCHOR,NORMALIZE_VAR_REPLACEMENT,'online state normalization');
-  patched=replaceExactlyOnce(patched,NORMALIZE_VALIDATION_ANCHOR,NORMALIZE_VALIDATION_REPLACEMENT,'online state validation');
+  const methodMarkerAnchor = "      resolveGenericAbility(side,z,i,targetZone=null,targetIndex=0,handCardIndex=null) {";
+  let patched=replaceManyExactlyOnce(html,[
+    {
+      needle:ABILITY_TYPE_ANCHOR,
+      replacement:ABILITY_TYPE_ANCHOR+'\n'+ABILITY_TYPE_INSERT,
+      label:'generic Ability parser'
+    },
+    {
+      needle:OWN_ENEMY_ANCHOR,
+      replacement:OWN_ENEMY_ANCHOR+'\n'+CPU_GUARD_INSERT,
+      label:'generic Ability target setup'
+    },
+    {
+      needle:STATUS_BRANCH_ANCHOR,
+      replacement:PASSIONATE_BRANCH_INSERT+'\n'+STATUS_BRANCH_ANCHOR,
+      label:'generic Ability resolver'
+    },
+    {
+      needle:WEAKNESS_ANCHOR,
+      replacement:DAMAGE_INSERT+WEAKNESS_ANCHOR,
+      label:'Active attack damage calculation'
+    },
+    {
+      needle:START_TURN_ANCHOR,
+      replacement:START_TURN_REPLACEMENT,
+      label:'turn-start effect cleanup'
+    },
+    {
+      needle:SIDE_INIT_ANCHOR,
+      replacement:SIDE_INIT_REPLACEMENT,
+      label:'side state initialization'
+    },
+    {
+      needle:REMOTE_SNAPSHOT_ANCHOR,
+      replacement:REMOTE_SNAPSHOT_REPLACEMENT,
+      label:'online remote snapshot'
+    },
+    {
+      needle:LOCAL_SNAPSHOT_ANCHOR,
+      replacement:LOCAL_SNAPSHOT_REPLACEMENT,
+      label:'online local snapshot'
+    },
+    {
+      needle:NORMALIZE_VAR_ANCHOR,
+      replacement:NORMALIZE_VAR_REPLACEMENT,
+      label:'online state normalization'
+    },
+    {
+      needle:NORMALIZE_VALIDATION_ANCHOR,
+      replacement:NORMALIZE_VALIDATION_REPLACEMENT,
+      label:'online state validation'
+    },
+    {
+      needle:REMOTE_APPLY_ANCHOR,
+      replacement:REMOTE_APPLY_REPLACEMENT,
+      label:'remote board application'
+    },
+    {
+      needle:LOCAL_APPLY_ANCHOR,
+      replacement:LOCAL_APPLY_REPLACEMENT,
+      label:'local shadow board application'
+    },
+    {
+      needle:methodMarkerAnchor,
+      replacement:'      '+MARKER+'\n'+methodMarkerAnchor,
+      label:'generic Ability runtime patch marker'
+    }
+  ],'Skeledirge Passionate Voice');
   const normalizedBoardMatches=patched.match(NORMALIZE_CLEAN_PATTERN)||[];
   if(normalizedBoardMatches.length!==1)throw new Error('Expected one online normalized board anchor; found '+normalizedBoardMatches.length+'.');
   patched=patched.replace(NORMALIZE_CLEAN_PATTERN,'$1$2, fireAttackDamageBonus$3');
-  patched=replaceExactlyOnce(patched,REMOTE_APPLY_ANCHOR,REMOTE_APPLY_REPLACEMENT,'remote board application');
-  patched=replaceExactlyOnce(patched,LOCAL_APPLY_ANCHOR,LOCAL_APPLY_REPLACEMENT,'local shadow board application');
-  return patched.replace("      resolveGenericAbility(side,z,i,targetZone=null,targetIndex=0,handCardIndex=null) {","      "+MARKER+"\n      resolveGenericAbility(side,z,i,targetZone=null,targetIndex=0,handCardIndex=null) {");
+  return patched;
 }
 
 export {ABILITY_TYPE_ANCHOR,OWN_ENEMY_ANCHOR,WEAKNESS_ANCHOR};
