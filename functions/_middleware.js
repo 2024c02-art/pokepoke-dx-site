@@ -10,6 +10,7 @@ import { patchRevealOpponentHand } from './reveal-opponent-hand.mjs';
 import { patchDiscardOpponentTools } from './discard-opponent-tools.mjs';
 import { patchJapaneseAbilityDetails } from './japanese-ability-details.mjs';
 import { patchCheckupAbilityKnockout } from './checkup-ability-ko.mjs';
+import { patchEnergyBlender } from './energy-blender.mjs';
 import { patchPackDataProxyRuntime } from './pack-data-proxy-runtime.mjs';
 
 export async function onRequest(context) {
@@ -39,6 +40,7 @@ export async function onRequest(context) {
     ['opponent Tool discard', patchDiscardOpponentTools],
     ['Japanese Ability details', patchJapaneseAbilityDetails],
     ['Checkup Ability Knock Out', patchCheckupAbilityKnockout],
+    ['Energy Blender', patchEnergyBlender],
     ['pack card-data loader', patchPackDataProxyRuntime]
   ];
 
