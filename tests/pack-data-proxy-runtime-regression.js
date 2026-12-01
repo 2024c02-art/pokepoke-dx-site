@@ -33,6 +33,33 @@ const assert=require('node:assert/strict');
     'collection-only and full loads must not share a pending task');
   assert.match(executeOpenSource,/CARD_DATA_SUPPLEMENT\.loadSet\(sourceSet,true,false\)/,
     'booster opening must request collection data without requiring gameplay data');
+
+  const loadSetEnd=patched.indexOf('\n      async loadAllGameplay(',loadSetStart);
+  assert.ok(loadSetEnd>loadSetStart,'loadSet method should end before loadAllGameplay');
+  const loadSetMethod=patched.slice(loadSetStart,loadSetEnd);
+  const loadSetForTest=new Function('CARDS','PACK_CATALOG_PRINTS','CARD_PRINT_MAP','CARD_CATALOG_STATS',
+    'return ({'+loadSetMethod+'}).loadSet;'
+  )([],{}, {}, {});
+  const collectionRequests=[];
+  const collectionOnlyLoader={
+    gameplayLoaded:new Set(),collectionLoaded:new Set(),pending:new Map(),
+    async fetchShard(_code,kind){collectionRequests.push(kind);return [];}
+  };
+  await loadSetForTest.call(collectionOnlyLoader,'a1',true,false);
+  assert.deepEqual(collectionRequests,['collection'],
+    'opening a pack should load only its collection/rarity shard');
+  assert.equal(collectionOnlyLoader.collectionLoaded.has('a1'),true);
+  assert.equal(collectionOnlyLoader.gameplayLoaded.has('a1'),false,
+    'a collection-only pack load must not mark gameplay data as loaded');
+
+  const fullRequests=[];
+  const fullLoader={
+    gameplayLoaded:new Set(),collectionLoaded:new Set(),pending:new Map(),
+    async fetchShard(_code,kind){fullRequests.push(kind);return [];}
+  };
+  await loadSetForTest.call(fullLoader,'a1',true);
+  assert.deepEqual(fullRequests,['gameplay','collection'],
+    'the full catalogue/detail path should continue loading both shards');
   assert.ok(patched.includes("CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true)"),
     'the pack-list screen must retain the full collection and gameplay loader');
 
