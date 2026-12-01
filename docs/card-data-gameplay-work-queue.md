@@ -1139,3 +1139,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added the A4a-063 アズリル 50-damage-heal regression, including a valid Benched target, an invalid Active target, HP-cap behavior, and zero-heal handling.
 - GitHub Actions regression run [46661614800](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46661614800) succeeded.
 - Effect audit delta: **257 → 255** unique candidate IDs; attack candidates **191 → 189**, Ability candidates remain **66**. Supplemental Pokémon eligible while ignoring Japanese-only conflicts: **2,814 → 2,816**.
+
+## Passimian ex Off-Road Pass P2P synchronization — 2026-12-02
+
+- Added the remote choice path for a Passimian ex Active Pokémon that is Knocked Out by attack damage in P2P battles. The attacking client first synchronizes the post-damage board, then sends a tokenized remote selection request; the defending client validates the current Active Pokémon, Fighting Energy, and available Bench before opening the mandatory target selector.
+- The defending client transfers all Fighting Energy to the chosen living Benched Pokémon and returns a revisioned `BOARD_ACK`. The attacker validates the matching token, applies the returned board, completes the Knockout batch once, and sends the final Knockout state with the turn handoff.
+- Guarded Knockout-prevention and Knockout-trigger effects against being replayed when the interrupted Knockout batch resumes. Repeated request messages for the same active selection token do not open duplicate selectors.
+- Added `tests/battle-passimian-offroad-pass-p2p-regression.js` for parser recognition, request/ACK ordering, revision progression, duplicate-request handling, Energy movement, one-time counter-effect resolution, points, and turn synchronization.
+- The patch was applied against the current full `index.html` in an in-memory regression simulation and verified as idempotent. A live two-client P2P match remains the final manual verification; this is separate from the CPU and local-player tests in `tests/battle-passimian-offroad-pass-regression.js`.
+- The public Cloudflare Pages Mewtwo-pack opening check is still outstanding; the upstream shard and fallback regressions do not replace that deployed-site verification.
