@@ -15,8 +15,8 @@ const assert=require('node:assert/strict');
   const source=patched.slice(start,end);
   assert.match(source,/\/api\/card-data\/'\+encodeURIComponent\(code\)\+'\/'\+encodeURIComponent\(kind\)/,
     'card shards must be loaded from same-origin Pages API');
-  assert.doesNotMatch(source,/raw\.githubusercontent\.com/,
-    'browser must not fetch GitHub raw URLs directly');
+  assert.match(source,/raw\.githubusercontent\.com/,
+    'raw GitHub should be the final direct fallback after Pages and jsDelivr');
   assert.match(source,/Array\.isArray\(data\)/,
     'the fetched response must be validated as an array before marking the set loaded');
 
