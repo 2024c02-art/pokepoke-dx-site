@@ -112,7 +112,7 @@ async function main() {
   // The public app applies these exact patches at the Cloudflare middleware.
   // Audit the deployed parser, not the unpatched source HTML, to avoid
   // re-counting effects that are already enabled at runtime.
-  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, revealHandPatch, discardToolsPatch] = await Promise.all([
+  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, revealHandPatch, discardToolsPatch, energyBlenderPatch] = await Promise.all([
     import('../functions/weakness-preview.mjs'),
     import('../functions/team-rocket-bonus.mjs'),
     import('../functions/random-active-evolution.mjs'),
@@ -122,9 +122,11 @@ async function main() {
     import('../functions/dunsparce-evolution-energy-discard.mjs'),
     import('../functions/random-both-pokemon.mjs'),
     import('../functions/reveal-opponent-hand.mjs'),
-    import('../functions/discard-opponent-tools.mjs')
+    import('../functions/discard-opponent-tools.mjs'),
+    import('../functions/energy-blender.mjs')
   ]);
-  const html = discardToolsPatch.patchDiscardOpponentTools(
+  const html = energyBlenderPatch.patchEnergyBlender(
+    discardToolsPatch.patchDiscardOpponentTools(
     revealHandPatch.patchRevealOpponentHand(
       randomTargetPatch.patchRandomBothPokemon(
         dunsparceDiscardPatch.patchDunsparceEvolutionEnergyDiscard(
@@ -141,6 +143,7 @@ async function main() {
           )
         )
       )
+    )
     )
   );
   const parsers = loadParsers(html);
