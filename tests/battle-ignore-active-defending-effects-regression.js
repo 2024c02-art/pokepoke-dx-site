@@ -42,7 +42,7 @@ const calc=new Function('CARD_MAP','return ({'+[
   shielded:{weakness:'Fighting'},
   firstHit:{weakness:'Fighting',ability:{genericEffect:{preventFirstAttackDamageOnce:true}}},
   clean:{weakness:'Fighting'}
-},card=>card?.name||'Unknown');
+});
 const ctxMethods=new Function('CARD_MAP','getCardDisplayName','return ({'+[
   protectedMethod,defensesMethod,firstHitMethod
 ].join(',')+'});')({
@@ -51,7 +51,7 @@ const ctxMethods=new Function('CARD_MAP','getCardDisplayName','return ({'+[
   shielded:{weakness:'Fighting',ability:{genericEffect:{preventDamageFromOpponentEx:true}}},
   firstHit:{weakness:'Fighting',ability:{genericEffect:{preventFirstAttackDamageOnce:true}}},
   clean:{weakness:'Fighting'}
-});
+},card=>card?.name||'Unknown');
 
 function boardFor(side,attacker,defender){
   const own={active:attacker,bench:[],hand:[],dmgBonus:0,points:0};
