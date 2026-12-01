@@ -64,7 +64,35 @@ const TIMEOUT = 45000;
 
   try {
     console.log('[pack browser smoke] Loading ' + BASE_URL);
-    await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    const failedRequests = [];
+    const documentResponses = [];
+    page.on('requestfailed', request => failedRequests.push({
+      url: request.url(),
+      error: request.failure()?.errorText || 'unknown'
+    }));
+    page.on('response', response => {
+      if (response.request().resourceType() === 'document') {
+        documentResponses.push({ url: response.url(), status: response.status() });
+      }
+    });
+
+    const documentResponse = await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    console.log('[pack browser smoke] Main document HTTP status: ' +
+      (documentResponse?.status() ?? 'no response'));
+    const initialPage = await page.evaluate(() => ({
+      title: document.title,
+      url: location.href,
+      htmlLength: document.documentElement?.outerHTML?.length || 0,
+      homeScreenPresent: !!document.getElementById('screen-home'),
+      packScreenPresent: !!document.getElementById('screen-pack'),
+      bodyText: (document.body?.innerText || '').slice(0, 700),
+      scriptSources: [...document.scripts].map(script => script.src || '(inline)').slice(0, 20)
+    }));
+    console.log('[pack browser smoke] Initial page: ' + JSON.stringify(initialPage));
+    if (!initialPage.homeScreenPresent || !initialPage.packScreenPresent) {
+      throw new Error('The browser did not receive the application HTML shell: ' +
+        JSON.stringify({ initialPage, documentResponses, failedRequests }));
+    }
     await page.waitForFunction(() => {
       try { return !!eval('app') && !!eval('packSystem') && !!eval('accountMgr'); }
       catch { return false; }
@@ -140,9 +168,16 @@ const TIMEOUT = 45000;
         id, hidden: document.getElementById(id)?.classList.contains('hidden')
       })),
       summary: document.getElementById('pack-result-summary')?.textContent || '',
-      toast: document.getElementById('modal-result')?.textContent || ''
+      toast: document.getElementById('modal-result')?.textContent || '',
+      title: document.title,
+      bodyText: (document.body?.innerText || '').slice(0, 700),
+      htmlLength: document.documentElement?.outerHTML?.length || 0
     })).catch(() => null);
-    console.error('[pack browser smoke] State: ' + JSON.stringify({ details, dataResponses, pageErrors }));
+    console.error('[pack browser smoke] State: ' + JSON.stringify({
+      details, dataResponses, pageErrors,
+      failedRequests: typeof failedRequests === 'undefined' ? [] : failedRequests,
+      documentResponses: typeof documentResponses === 'undefined' ? [] : documentResponses
+    }));
     process.exitCode = 1;
   } finally {
     await browser.close();
