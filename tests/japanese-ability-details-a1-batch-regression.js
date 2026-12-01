@@ -65,13 +65,16 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
     }
   }
 
-  const incompleteIds = new Set(report.incompletePokemonDetails.map(card => card.id));
+  const missingFieldsById = new Map(report.incompletePokemonDetails.map(card => [card.id, card.missingFields]));
   for (const id of Object.keys(expected)) {
-    assert.ok(!incompleteIds.has(id), id + ' must no longer have an Ability detail gap');
+    const missingFields = missingFieldsById.get(id) || [];
+    assert.ok(!missingFields.includes('abilityDetails'), id + ' must no longer have an Ability detail gap');
   }
-  assert.equal(report.summary.completePokemonDetailRecords, 1015);
-  assert.equal(report.summary.incompletePokemonDetailRecords, 2543);
-  assert.equal(report.summary.abilityEntriesMissingFields, 319);
+  // Some A3 cards still have unrelated gaps (for example Retreat Cost or attack fields),
+  // so this batch must not falsely count them as fully complete Pokémon records.
+  assert.equal(report.summary.completePokemonDetailRecords, 1009);
+  assert.equal(report.summary.incompletePokemonDetailRecords, 2549);
+  assert.equal(report.summary.abilityEntriesMissingFields, 313);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
   assert.ok(patchedHtml.includes('/* Japanese ability detail patch v1 */'));
