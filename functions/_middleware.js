@@ -13,6 +13,7 @@ import { patchCheckupAbilityKnockout } from './checkup-ability-ko.mjs';
 import { patchEnergyBlender } from './energy-blender.mjs';
 import { patchPackDataProxyRuntime } from './pack-data-proxy-runtime.mjs';
 import { patchCelesteelaUltraThrusters } from './celesteela-ultra-thrusters.mjs';
+import { patchActiveDarknessRetreatReduction } from './bombirdier-retreat-reduction.mjs';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -43,6 +44,7 @@ export async function onRequest(context) {
     ['Checkup Ability Knock Out', patchCheckupAbilityKnockout],
     ['Energy Blender', patchEnergyBlender],
     ['Celesteela Ultra Thrusters', patchCelesteelaUltraThrusters],
+    ['Bombirdier Retreat reduction', patchActiveDarknessRetreatReduction],
     ['pack card-data loader', patchPackDataProxyRuntime]
   ];
 
