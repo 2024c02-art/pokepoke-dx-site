@@ -129,5 +129,33 @@ const assert=require('node:assert/strict');
   assert.doesNotMatch(html,/card\.dataVerified === true \?[\s\S]{0,120}カード情報は未照合です/);
   assert.match(html,/dataVerificationCoverage\?\.length \?/);
 
+  // One failed set must not prevent later gameplay shards from loading.
+  const gameplayLoaderStart=html.indexOf('async loadAllGameplay(){');
+  const gameplayLoaderEnd=html.indexOf('\n      async loadAllCollection()',gameplayLoaderStart);
+  assert.ok(gameplayLoaderStart>=0&&gameplayLoaderEnd>gameplayLoaderStart,
+    'patched gameplay batch loader must exist');
+  const gameplayLoaderSource=html.slice(gameplayLoaderStart,gameplayLoaderEnd);
+  const loadAllGameplay=new Function('return ({'+gameplayLoaderSource+'}).loadAllGameplay;')();
+  const attemptedSets=[];
+  const mockSupplement={
+    sourceCodes:['a1','a2','a3','a4','a5'],
+    gameplayLoaded:new Set(),
+    async loadSet(code){
+      attemptedSets.push(code);
+      if(code==='a2')throw new Error('temporary shard failure');
+      this.gameplayLoaded.add(code);
+    }
+  };
+  const loadResult=await loadAllGameplay.call(mockSupplement);
+  assert.deepEqual(attemptedSets,['a1','a2','a3','a4','a5'],
+    'all expansion sets must be attempted even after one fetch fails');
+  assert.deepEqual(loadResult.failures.map(failure=>failure.code),['a2']);
+  assert.ok(mockSupplement.gameplayLoaded.has('a5'),
+    'sets after a failed shard must still be loaded');
+  assert.equal(mockSupplement.gameplayLoaded.has('a2'),false,
+    'failed shards remain eligible for retry on a later load');
+  assert.match(html,/result\?\.failures\?\.length/,
+    'partial gameplay loading must be reported instead of showing a full-success notice');
+
   console.log('All card verification/playability separation regression checks passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
