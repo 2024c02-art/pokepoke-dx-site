@@ -140,6 +140,22 @@ export function patchCardVerificationPlayability(html) {
     "supplemental set loader"
   );
 
+  patched = patchMethod(patched,
+    "      async loadAllGameplay(){",
+    "\n      async loadAllCollection()",
+    [[
+      "        const codes=this.sourceCodes.filter(c=>!this.gameplayLoaded.has(c));\n        for(let i=0;i<codes.length;i+=4) await Promise.all(codes.slice(i,i+4).map(code=>this.loadSet(code,false)));",
+      "        const codes=this.sourceCodes.filter(c=>!this.gameplayLoaded.has(c));\n        const failures=[];\n        for(let i=0;i<codes.length;i+=4){\n          await Promise.all(codes.slice(i,i+4).map(async code=>{\n            try{await this.loadSet(code,false);}\n            catch(error){failures.push({code,message:String(error?.message||error)});console.warn('Supplemental gameplay shard failed:',code,error);}\n          }));\n        }\n        this.lastGameplayLoadFailures=failures;\n        return {loaded:[...this.gameplayLoaded],failures};",
+      "continue loading other expansion sets when one gameplay shard fails"
+    ]],
+    "supplemental gameplay batch loader"
+  );
+
+  const originalGameplayLoadNotice = "CARD_DATA_SUPPLEMENT.loadAllGameplay().then(()=>{this._supplementLoading=false;this.render();ui.toast('固定ダメージ・対応済み簡易効果の追加ポケモンをデッキに使えるようにしました');}).catch(()=>{this._supplementLoading=false;ui.toast('追加データ取得に失敗。既存カードは引き続き使用できます');});";
+  const updatedGameplayLoadNotice = "CARD_DATA_SUPPLEMENT.loadAllGameplay().then(result=>{this._supplementLoading=false;this.render();if(result?.failures?.length){ui.toast('追加カードの対戦データを一部読み込めませんでした（'+result.failures.length+'セット）。他のセットは次回再試行します');}else{ui.toast('固定ダメージ・対応済み簡易効果の追加ポケモンをデッキに使えるようにしました');}}).catch(()=>{this._supplementLoading=false;ui.toast('追加データ取得に失敗。既存カードは引き続き使用できます');});";
+  patched = replaceExactlyOnce(patched, originalGameplayLoadNotice, updatedGameplayLoadNotice,
+    "report partial supplemental gameplay loading");
+
   // Match the actual template-expression structure rather than the entire localized
   // HTML snippet; spacing and cosmetic class changes must not disable the patch.
   const verificationBadgePattern = new RegExp(
