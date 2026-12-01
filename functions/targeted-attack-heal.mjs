@@ -1,14 +1,14 @@
 const PARSER_ANCHOR = "        const clauses=t.split(/(?<=\\.)\\s+(?=[A-Z])/);";
-const PARSER_INSERT = "        if((m=t.match(/^Heal (\\d+) damage from 1 of your (?:Pokémon|Pokemon)$/i)))return {healOwnPokemonTarget:Number(m[1])};\n";
+const PARSER_INSERT = "        if((m=t.match(/^Heal (\\d+) damage from 1 of your Benched (?:Pokémon|Pokemon)$/i)))return {healOwnPokemonTarget:Number(m[1]),healOwnPokemonTargetZone:'bench'};\n        if((m=t.match(/^Heal (\\d+) damage from 1 of your (?:Pokémon|Pokemon)$/i)))return {healOwnPokemonTarget:Number(m[1])};\n";
 const SELF_DAMAGE_AMOUNT = "        const genericSelfPokemonDamageTarget=Number(atk.genericEffect?.selfPokemonDamageTarget||0);";
 const SELF_DAMAGE_PICK = "        const pickKind = genericOpponentPokemonDamage>0 ? 'oppPokemon' : genericSelfPokemonDamageTarget>0 ? 'ownPokemon' :";
-const OWN_TARGETS = "          const targets=[...(s.active?[{z:'active',i:0,inst:s.active}]:[]),...s.bench.map((inst,i)=>({z:'bench',i,inst}))];";
+const OWN_TARGETS = "          const targets=[...(s.active?[{z:'active',i:0,inst:s.active}]:[]),...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>(genericHealOwnPokemonTarget>0?Number(t.inst.hp)<Number(t.inst.maxHp):true)&&(atk.genericEffect?.healOwnPokemonTargetZone!=='bench'||t.z==='bench'));";
 const CPU_SCORE = "              const score=(t.inst.hp<=genericSelfPokemonDamageTarget?1000:0)-t.inst.hp+(t.z==='active'?5:0);";
 const UI_TITLE = "            ui.openSelectModal(\`\${attackLabel}：ダメージを受ける自分のポケモンを選択\`,html,true);";
 const HEAL_EXECUTION = [
   "        if(ge.healOwnPokemonTarget>0&&choice?.targetZone){",
   "          const target=choice.targetZone==='active'?s.active:s.bench[choice.targetIndex];",
-  "          if(target&&Number(target.hp)<Number(target.maxHp)){",
+  "          if(target&&(ge.healOwnPokemonTargetZone!=='bench'||choice.targetZone==='bench')&&Number(target.hp)<Number(target.maxHp)){",
   "            const amount=Math.min(Number(ge.healOwnPokemonTarget),Math.max(0,Number(target.maxHp)-Number(target.hp)));",
   "            if(amount>0){target.hp=Number(target.hp)+amount;this.log(\`ワザの効果！自分の\${getCardDisplayName(CARD_MAP[target.cardId])}のHPを\${amount}回復！\`);}",
   "          }",
