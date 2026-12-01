@@ -15,6 +15,11 @@ assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3882);
 assert.equal(summary.missingJapaneseDetails, 0);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
+const incompletePokemonById = new Map(report.incompletePokemonDetails.map(record => [record.id, record]));
+assert.equal(incompletePokemonById.has('A1A-001'), false,
+  'Exeggcute has a non-damaging Energy-acceleration attack; missing damage is intentional');
+assert.equal(incompletePokemonById.has('A1A-017'), false,
+  'Mythical Island Magikarp only switches itself to the Bench; missing damage is intentional');
 assert.equal(summary.duplicateNormalizedDetailIds, 0);
 assert.deepEqual(duplicateNormalizedDetailIds, []);
 assert.equal(summary.detailRecordsOutsideCurrentPackCatalogue, 4);

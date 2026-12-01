@@ -16,6 +16,7 @@ const assert=require('node:assert/strict');
     ['opponent hand reveal',(await import('../functions/reveal-opponent-hand.mjs')).patchRevealOpponentHand],
     ['opponent Tool discard',(await import('../functions/discard-opponent-tools.mjs')).patchDiscardOpponentTools],
     ['Japanese Ability details',(await import('../functions/japanese-ability-details.mjs')).patchJapaneseAbilityDetails],
+    ['Japanese card detail fields',(await import('../functions/japanese-card-detail-field-patches.mjs')).patchJapaneseCardDetailFields],
     ['Checkup Ability Knock Out',(await import('../functions/checkup-ability-ko.mjs')).patchCheckupAbilityKnockout],
     ['Energy Blender',(await import('../functions/energy-blender.mjs')).patchEnergyBlender],
     ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime],
@@ -37,6 +38,9 @@ const assert=require('node:assert/strict');
     'the complete middleware chain must leave the pack loader on the same-origin Pages API');
   assert.doesNotMatch(source,/raw\.githubusercontent\.com/,
     'the browser must not perform third-party cross-origin card-data requests');
+
+  assert.match(html,/verified Japanese card detail field patch v1/,
+    'the Pages patch chain must apply verified explicit no-Weakness corrections');
 
   assert.match(html,/card verification and playability separation v1/,
     'the production Pages patch chain must separate print verification from gameplay eligibility');

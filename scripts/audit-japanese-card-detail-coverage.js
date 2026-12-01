@@ -78,8 +78,9 @@ function audit(html) {
   const attackEntries = pokemonDetails.flatMap(record => Array.isArray(record.attacks) ? record.attacks : []);
   const abilityEntries = pokemonDetails.flatMap(record => Array.isArray(record.abilities) ? record.abilities : []);
   const hasEnergyCost = attack => !!attack.cost && typeof attack.cost === 'object' && Object.keys(attack.cost).length > 0;
+  const hasNonDamageEffect = attack => typeof attack.effect === 'string' && !!attack.effect.trim();
   const attackHasCompleteFields = attack =>
-    !!attack.name && attack.damage != null && hasEnergyCost(attack) &&
+    !!attack.name && (attack.damage != null || hasNonDamageEffect(attack)) && hasEnergyCost(attack) &&
     Object.prototype.hasOwnProperty.call(attack, 'effect');
   const abilityHasCompleteFields = ability =>
     !!ability && typeof ability === 'object' && !!ability.name &&
@@ -98,7 +99,7 @@ function audit(html) {
       missing.push('attacks');
     } else {
       if (attacks.some(attack => !attack.name)) missing.push('attackName');
-      if (attacks.some(attack => attack.damage == null)) missing.push('attackDamage');
+      if (attacks.some(attack => attack.damage == null && !hasNonDamageEffect(attack))) missing.push('attackDamage');
       if (attacks.some(attack => !hasEnergyCost(attack))) missing.push('attackEnergyCost');
       if (attacks.some(attack => !Object.prototype.hasOwnProperty.call(attack, 'effect'))) {
         missing.push('attackEffectText');
@@ -137,7 +138,7 @@ function audit(html) {
   const attackEntriesMissingEffectTextField = attackEntries.filter(attack =>
     !Object.prototype.hasOwnProperty.call(attack, 'effect')
   ).length;
-  const attackEntriesMissingDamage = attackEntries.filter(attack => attack.damage == null).length;
+  const attackEntriesMissingDamage = attackEntries.filter(attack => attack.damage == null && !hasNonDamageEffect(attack)).length;
   const abilityEntriesMissingFields = abilityEntries.filter(ability => !abilityHasCompleteFields(ability)).length;
 
   const summary = {

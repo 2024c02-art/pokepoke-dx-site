@@ -1,0 +1,47 @@
+const PATCH_MARKER = '/* verified Japanese card detail field patch v1 */';
+const CARD_LOOKUP_ANCHOR = '    const japaneseCardDetail =';
+
+const japaneseCardDetailFieldPatches = {
+  "A1-183": { nameJa: "ミニリュウ", weaknessText: "—" },
+  "A1-184": { nameJa: "ハクリュー", weaknessText: "—" },
+  "A1-185": { nameJa: "カイリュー", weaknessText: "—" },
+  "A1-244": { nameJa: "カイリュー", weaknessText: "—" }
+};
+
+export function applyJapaneseCardDetailFieldPatches(details) {
+  if (!details || typeof details !== "object" || Array.isArray(details)) {
+    throw new TypeError("Expected the Japanese card detail object.");
+  }
+  for (const [id, patch] of Object.entries(japaneseCardDetailFieldPatches)) {
+    const card = details[id];
+    if (!card) throw new Error("Japanese card detail not found for " + id + ".");
+    if (card.nameJa !== patch.nameJa) throw new Error("Japanese card identity mismatch for " + id + ".");
+    if (card.weaknessText != null && card.weaknessText !== patch.weaknessText) {
+      throw new Error("Refusing to overwrite a conflicting Weakness value for " + id + ".");
+    }
+    card.weaknessText = patch.weaknessText;
+  }
+  return details;
+}
+
+export function patchJapaneseCardDetailFields(html) {
+  if (typeof html !== "string") throw new TypeError("Expected HTML source text.");
+  if (html.includes(PATCH_MARKER)) return html;
+  const replacement = `    ${PATCH_MARKER}
+    {
+      const japaneseCardDetailFieldPatches = ${JSON.stringify(japaneseCardDetailFieldPatches)};
+      for (const [id, patch] of Object.entries(japaneseCardDetailFieldPatches)) {
+        const card = JAPANESE_CARD_DETAILS[id];
+        if (!card) throw new Error('Missing Japanese card detail for ' + id + '.');
+        if (card.nameJa !== patch.nameJa) throw new Error('Japanese card identity mismatch for ' + id + '.');
+        if (card.weaknessText != null && card.weaknessText !== patch.weaknessText) {
+          throw new Error('Conflicting Japanese Weakness value for ' + id + '.');
+        }
+        card.weaknessText = patch.weaknessText;
+      }
+    }
+    const japaneseCardDetail =`;
+  return once(html, CARD_LOOKUP_ANCHOR, replacement, "Japanese card detail lookup");
+}
+
+export { japaneseCardDetailFieldPatches, PATCH_MARKER };

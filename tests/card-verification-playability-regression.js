@@ -75,6 +75,12 @@ const assert=require('node:assert/strict');
   assert.equal(card.dataVerificationConflicts.length,0);
   assert.equal(canUnlock(card,'Pokemon',noWeakness,[makeAttack()],null,'',null),true);
 
+  card={};
+  apply(card,noWeakness,{...baseJp,weaknessText:'—'});
+  assert.deepEqual(card.dataVerificationConflicts,[],
+    'the Japanese no-Weakness dash must agree with the gameplay source None value');
+  assert.equal(card.dataVerificationStatus,'verified');
+
   // A real print-data conflict still prevents unlocking.
   card={};
   apply(card,baseEn,{...baseJp,hp:80});

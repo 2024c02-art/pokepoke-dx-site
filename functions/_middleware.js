@@ -9,6 +9,7 @@ import { patchRandomBothPokemon } from './random-both-pokemon.mjs';
 import { patchRevealOpponentHand } from './reveal-opponent-hand.mjs';
 import { patchDiscardOpponentTools } from './discard-opponent-tools.mjs';
 import { patchJapaneseAbilityDetails } from './japanese-ability-details.mjs';
+import { patchJapaneseCardDetailFields } from './japanese-card-detail-field-patches.mjs';
 import { patchCheckupAbilityKnockout } from './checkup-ability-ko.mjs';
 import { patchEnergyBlender } from './energy-blender.mjs';
 import { patchPackDataProxyRuntime } from './pack-data-proxy-runtime.mjs';
@@ -45,6 +46,7 @@ export async function onRequest(context) {
     ['opponent hand reveal', patchRevealOpponentHand],
     ['opponent Tool discard', patchDiscardOpponentTools],
     ['Japanese Ability details', patchJapaneseAbilityDetails],
+    ['Japanese card detail fields', patchJapaneseCardDetailFields],
     ['Checkup Ability Knock Out', patchCheckupAbilityKnockout],
     ['Energy Blender', patchEnergyBlender],
     ['Celesteela Ultra Thrusters', patchCelesteelaUltraThrusters],
