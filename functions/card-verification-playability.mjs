@@ -58,101 +58,118 @@ const UPDATED_VERIFICATION_COVERAGE =
   '<div class="text-[9px] text-slate-500">参照データの補足: ${escapeHtml(card.dataVerificationCoverage.join(\'。\'))}。</div>' +
   TICK + " : ''}";
 
+function patchMethodsBatch(html, tasks) {
+  const edits = tasks.map(task => {
+    const start = html.indexOf(task.startMarker);
+    if (start < 0) throw new Error("Could not find " + task.label + " method.");
+    const end = html.indexOf(task.endMarker, start);
+    if (end < 0) throw new Error("Could not find end of " + task.label + " method.");
+    let method = html.slice(start, end);
+    for (const [needle, replacement, name] of task.replacements) {
+      method = replaceExactlyOnce(method, needle, replacement, task.label + " " + name);
+    }
+    return {start, end, method, label:task.label};
+  }).sort((a,b)=>a.start-b.start);
+
+  let cursor = 0;
+  const parts = [];
+  for (const edit of edits) {
+    if (edit.start < cursor) throw new Error("Overlapping method patch ranges at " + edit.label + ".");
+    parts.push(html.slice(cursor, edit.start), edit.method);
+    cursor = edit.end;
+  }
+  parts.push(html.slice(cursor));
+  return parts.join("");
+}
+
 export function patchCardVerificationPlayability(html) {
   if (typeof html !== "string") throw new TypeError("Expected HTML source text.");
   if (html.includes(PATCH_MARKER)) return html;
 
-  let patched = patchMethod(html,
-    "function applySupplementalCardData(card,enDetail,japaneseDetail,sourceAttacks,sourceAbility,sourceText) {",
-    "\n    // Only unlock supplemental Pokémon",
-    [
-      [
-        "if(hasJapaneseAttackList||canCheckJapaneseEffects){",
-        "if(hasJapaneseAttackList){",
-        "Japanese attack-list completeness must be checked only when a Japanese attack list exists"
-      ],
-      [
-        "if(!normalText(jaAbilityText)) conflicts.push('特性効果文');",
-        "if(!normalText(jaAbilityText)) missing.push('特性効果文');",
-        "missing Japanese Ability text must not be treated as a gameplay contradiction"
-      ],
-      [
-        "      card.dataVerificationIssues=[...new Set([...missing,...conflicts])];\n      card.dataVerified=card.dataVerificationIssues.length===0;\n      card.dataVerificationCoverage=[...new Set(coverage)];",
-        "      card.dataVerificationMissingFields=[...new Set(missing)];\n      card.dataVerificationConflicts=[...new Set(conflicts)];\n      card.dataVerificationIssues=[...new Set([...card.dataVerificationMissingFields,...card.dataVerificationConflicts])];\n      card.dataVerificationCoverage=[...new Set(coverage)];\n      " + PATCH_MARKER + "\n      card.dataVerificationStatus=!japaneseDetail?'not-verified':conflicts.length?'mismatch':(missing.length||coverage.length)?'incomplete':'verified';\n      card.dataVerified=card.dataVerificationStatus==='verified';",
-        "separate missing fields, true conflicts, and overall verification status"
-      ],
-      [
-        "card.japaneseEffectDataVerified=canCheckJapaneseEffects&&conflicts.length===0&&missing.length===0;",
-        "card.japaneseEffectDataVerified=canCheckJapaneseEffects&&conflicts.length===0&&missing.length===0&&coverage.length===0;",
-        "only report Japanese effects verified when no Japanese coverage gaps remain"
+  const loadSetStart = html.includes("      async loadSet(setCode, wantCollection=false, loadGameplay=true) {")
+    ? "      async loadSet(setCode, wantCollection=false, loadGameplay=true) {"
+    : "      async loadSet(setCode, wantCollection=false) {";
+  let patched = patchMethodsBatch(html, [
+    {
+      startMarker: "function applySupplementalCardData(card,enDetail,japaneseDetail,sourceAttacks,sourceAbility,sourceText) {",
+      endMarker: "\n    // Only unlock supplemental Pokémon",
+      label: "Japanese card verification",
+      replacements: [
+        [
+          "if(hasJapaneseAttackList||canCheckJapaneseEffects){",
+          "if(hasJapaneseAttackList){",
+          "Japanese attack-list completeness must be checked only when a Japanese attack list exists"
+        ],
+        [
+          "if(!normalText(jaAbilityText)) conflicts.push('特性効果文');",
+          "if(!normalText(jaAbilityText)) missing.push('特性効果文');",
+          "missing Japanese Ability text must not be treated as a gameplay contradiction"
+        ],
+        [
+          "      card.dataVerificationIssues=[...new Set([...missing,...conflicts])];\n      card.dataVerified=card.dataVerificationIssues.length===0;\n      card.dataVerificationCoverage=[...new Set(coverage)];",
+          "      card.dataVerificationMissingFields=[...new Set(missing)];\n      card.dataVerificationConflicts=[...new Set(conflicts)];\n      card.dataVerificationIssues=[...new Set([...card.dataVerificationMissingFields,...card.dataVerificationConflicts])];\n      card.dataVerificationCoverage=[...new Set(coverage)];\n      " + PATCH_MARKER + "\n      card.dataVerificationStatus=!japaneseDetail?'not-verified':conflicts.length?'mismatch':(missing.length||coverage.length)?'incomplete':'verified';\n      card.dataVerified=card.dataVerificationStatus==='verified';",
+          "separate missing fields, true conflicts, and overall verification status"
+        ],
+        [
+          "card.japaneseEffectDataVerified=canCheckJapaneseEffects&&conflicts.length===0&&missing.length===0;",
+          "card.japaneseEffectDataVerified=canCheckJapaneseEffects&&conflicts.length===0&&missing.length===0&&coverage.length===0;",
+          "only report Japanese effects verified when no Japanese coverage gaps remain"
+        ]
       ]
-    ],
-    "Japanese card verification"
-  );
-
-  patched = patchMethod(patched,
-    "      attacksFrom(game) {",
-    "\n      async fetchShard(",
-    [
-      [
+    },
+    {
+      startMarker: "      attacksFrom(game) {",
+      endMarker: "\n      async fetchShard(",
+      label: "supplemental attack parser",
+      replacements: [[
         "          return { name:String(a.name), cost:this.parseCost(a.cost), damage:Number(match?.[0] || 0), damageLabel, text, genericEffect, unsupportedEffect };",
         "          const rawCost=String(a.cost??'');\n          const costComplete=rawCost==='0'||(rawCost.length>0&&[...rawCost].every(symbol=>!!this.energyMap[symbol]));\n          return { name:String(a.name), cost:this.parseCost(a.cost), costComplete, damage:Number(match?.[0] || 0), damageLabel, text, genericEffect, unsupportedEffect };",
         "retain whether every attack Energy-cost symbol was parsed"
+      ]]
+    },
+    {
+      startMarker: "function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,subtype2) {",
+      endMarker: "\n    // Reuse an already-implemented Trainer effect",
+      label: "supplemental Pokémon playability",
+      replacements: [
+        [
+          "      if(category!=='Pokemon'||card?.dataVerified!==true||enDetail?.gameplayFieldsComplete!==true) return false;",
+          "      if(category!=='Pokemon'||enDetail?.gameplayFieldsComplete!==true) return false;\n      if(!Array.isArray(card?.dataVerificationConflicts)||card.dataVerificationConflicts.length) return false;",
+          "separate gameplay eligibility from Japanese-detail completeness"
+        ],
+        [
+          "      if(!attacks.every(attack=>attack&&String(attack.name||'').trim()&&Array.isArray(attack.cost)&&!attack.unsupportedEffect)) return false;",
+          "      if(!attacks.every(attack=>attack&&String(attack.name||'').trim()&&attack.costComplete===true&&Array.isArray(attack.cost)&&!attack.unsupportedEffect&&(String(attack.damageLabel??'').trim()||attack.genericEffect))) return false;",
+          "require parsed attack cost and a damage value or implemented effect"
+        ],
+        [
+          "      if(ability&&!ability.genericEffect) return false;",
+          "      if(ability&&(!String(ability.name||'').trim()||!String(ability.text||'').trim()||!ability.genericEffect)) return false;",
+          "require a complete, implemented Ability when one exists"
+        ]
       ]
-    ],
-    "supplemental attack parser"
-  );
-
-  patched = patchMethod(patched,
-    "function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,subtype2) {",
-    "\n    // Reuse an already-implemented Trainer effect",
-    [
-      [
-        "      if(category!=='Pokemon'||card?.dataVerified!==true||enDetail?.gameplayFieldsComplete!==true) return false;",
-        "      if(category!=='Pokemon'||enDetail?.gameplayFieldsComplete!==true) return false;\n      if(!Array.isArray(card?.dataVerificationConflicts)||card.dataVerificationConflicts.length) return false;",
-        "separate gameplay eligibility from Japanese-detail completeness"
-      ],
-      [
-        "      if(!attacks.every(attack=>attack&&String(attack.name||'').trim()&&Array.isArray(attack.cost)&&!attack.unsupportedEffect)) return false;",
-        "      if(!attacks.every(attack=>attack&&String(attack.name||'').trim()&&attack.costComplete===true&&Array.isArray(attack.cost)&&!attack.unsupportedEffect&&(String(attack.damageLabel??'').trim()||attack.genericEffect))) return false;",
-        "require parsed attack cost and a damage value or implemented effect"
-      ],
-      [
-        "      if(ability&&!ability.genericEffect) return false;",
-        "      if(ability&&(!String(ability.name||'').trim()||!String(ability.text||'').trim()||!ability.genericEffect)) return false;",
-        "require a complete, implemented Ability when one exists"
-      ]
-    ],
-    "supplemental Pokémon playability"
-  );
-
-  const loadSetStart = patched.includes("      async loadSet(setCode, wantCollection=false, loadGameplay=true) {")
-    ? "      async loadSet(setCode, wantCollection=false, loadGameplay=true) {"
-    : "      async loadSet(setCode, wantCollection=false) {";
-  patched = patchMethod(patched,
-    loadSetStart,
-    "\n      async loadAllGameplay()",
-    [
-      [
+    },
+    {
+      startMarker: loadSetStart,
+      endMarker: "\n      async loadAllGameplay()",
+      label: "supplemental set loader",
+      replacements: [[
         "                card.dataVerificationIssues=[...new Set([...(card.dataVerificationIssues||[]),...(playablePeer.dataVerificationIssues||[])])];\n                card.dataVerified=!!card.dataVerified&&!!playablePeer.dataVerified&&card.dataVerificationIssues.length===0;",
         "                // Verification belongs to this exact print; do not inherit a peer print's missing fields or status.\n                card.dataVerified=card.dataVerificationStatus==='verified';",
         "keep reprint verification scoped to its own print ID"
-      ]
-    ],
-    "supplemental set loader"
-  );
-
-  patched = patchMethod(patched,
-    "      async loadAllGameplay(){",
-    "\n      async loadAllCollection()",
-    [[
-      "        const codes=this.sourceCodes.filter(c=>!this.gameplayLoaded.has(c));\n        for(let i=0;i<codes.length;i+=4) await Promise.all(codes.slice(i,i+4).map(code=>this.loadSet(code,false)));",
-      "        const codes=this.sourceCodes.filter(c=>!this.gameplayLoaded.has(c));\n        const failures=[];\n        for(let i=0;i<codes.length;i+=4){\n          await Promise.all(codes.slice(i,i+4).map(async code=>{\n            try{await this.loadSet(code,false);}\n            catch(error){failures.push({code,message:String(error?.message||error)});console.warn('Supplemental gameplay shard failed:',code,error);}\n          }));\n        }\n        this.lastGameplayLoadFailures=failures;\n        return {loaded:[...this.gameplayLoaded],failures};",
-      "continue loading other expansion sets when one gameplay shard fails"
-    ]],
-    "supplemental gameplay batch loader"
-  );
-
+      ]]
+    },
+    {
+      startMarker: "      async loadAllGameplay(){",
+      endMarker: "\n      async loadAllCollection()",
+      label: "supplemental gameplay batch loader",
+      replacements: [[
+        "        const codes=this.sourceCodes.filter(c=>!this.gameplayLoaded.has(c));\n        for(let i=0;i<codes.length;i+=4) await Promise.all(codes.slice(i,i+4).map(code=>this.loadSet(code,false)));",
+        "        const codes=this.sourceCodes.filter(c=>!this.gameplayLoaded.has(c));\n        const failures=[];\n        for(let i=0;i<codes.length;i+=4){\n          await Promise.all(codes.slice(i,i+4).map(async code=>{\n            try{await this.loadSet(code,false);}\n            catch(error){failures.push({code,message:String(error?.message||error)});console.warn('Supplemental gameplay shard failed:',code,error);}\n          }));\n        }\n        this.lastGameplayLoadFailures=failures;\n        return {loaded:[...this.gameplayLoaded],failures};",
+        "continue loading other expansion sets when one gameplay shard fails"
+      ]]
+    }
+  ]);
   const originalGameplayLoadNotice = "CARD_DATA_SUPPLEMENT.loadAllGameplay().then(()=>{this._supplementLoading=false;this.render();ui.toast('固定ダメージ・対応済み簡易効果の追加ポケモンをデッキに使えるようにしました');}).catch(()=>{this._supplementLoading=false;ui.toast('追加データ取得に失敗。既存カードは引き続き使用できます');});";
   const updatedGameplayLoadNotice = "CARD_DATA_SUPPLEMENT.loadAllGameplay().then(result=>{this._supplementLoading=false;this.render();if(result?.failures?.length){ui.toast('追加カードの対戦データを一部読み込めませんでした（'+result.failures.length+'セット）。他のセットは次回再試行します');}else{ui.toast('固定ダメージ・対応済み簡易効果の追加ポケモンをデッキに使えるようにしました');}}).catch(()=>{this._supplementLoading=false;ui.toast('追加データ取得に失敗。既存カードは引き続き使用できます');});";
   patched = replaceExactlyOnce(patched, originalGameplayLoadNotice, updatedGameplayLoadNotice,
