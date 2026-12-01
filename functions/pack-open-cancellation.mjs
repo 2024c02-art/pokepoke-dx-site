@@ -10,10 +10,12 @@ const RESET_END = "\n      }\n    };";
 const RESET_TIMER_LINE = "        this.openingTimer = null;";
 const RESET_TOKEN_LINE = "        this.openingTimer = null;\n        this.openingRequestToken=(Number(this.openingRequestToken)||0)+1;";
 
-function replaceExactlyOnce(source,needle,replacement,label){
-  const count=source.split(needle).length-1;
-  if(count!==1)throw new Error('Expected one '+label+' anchor; found '+count+'.');
-  return source.replace(needle,replacement);
+function replaceExactlyOnce(source,needle,replacement,label) {
+  const first = source.indexOf(needle);
+  const duplicate = first < 0 ? -1 : source.indexOf(needle, first + needle.length);
+  const count = first < 0 ? 0 : duplicate < 0 ? 1 : 2;
+  if (count !== 1) throw new Error('Expected one ' + label + ' anchor; found ' + count + '.');
+  return source.replace(needle, replacement);
 }
 function patchMethod(html,startMarker,endMarker,replacements,label){
   const start=html.indexOf(startMarker);
