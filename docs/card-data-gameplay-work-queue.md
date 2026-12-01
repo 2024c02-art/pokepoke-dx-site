@@ -18,7 +18,7 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **128** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
 - Pokémon records missing Retreat Cost data: **2,417**
-- Ability entries missing one or more required fields: **294**
+- Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
 - Trainer print records with effect-text gaps: **225**
