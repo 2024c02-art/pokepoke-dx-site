@@ -37,8 +37,7 @@ const NORMALIZE_VAR_ANCHOR = "        const sweetsRelayUses=Number(board.sweetsR
 const NORMALIZE_VAR_REPLACEMENT = NORMALIZE_VAR_ANCHOR+"\n        const fireAttackDamageBonus=Number(board.fireAttackDamageBonus||0);";
 const NORMALIZE_VALIDATION_ANCHOR = "           !Number.isInteger(sweetsRelayUses)||sweetsRelayUses<0||sweetsRelayUses>1000)return null;";
 const NORMALIZE_VALIDATION_REPLACEMENT = "           !Number.isInteger(sweetsRelayUses)||sweetsRelayUses<0||sweetsRelayUses>1000||\n           !Number.isInteger(fireAttackDamageBonus)||fireAttackDamageBonus<0||fireAttackDamageBonus>500)return null;";
-const NORMALIZE_CLEAN_ANCHOR = "          lastKOByOpponentAttack:{turn:koTurn,types:[...new Set(koTypes)]}, sweetsRelayUsedTurn, sweetsRelayUses };";
-const NORMALIZE_CLEAN_REPLACEMENT = "          lastKOByOpponentAttack:{turn:koTurn,types:[...new Set(koTypes)]}, sweetsRelayUsedTurn, sweetsRelayUses, fireAttackDamageBonus };";
+const NORMALIZE_CLEAN_PATTERN = /(          lastKOByOpponentAttack:\{turn:koTurn,types:\[\.\.\.new Set\(koTypes\)\]\}, sweetsRelayUsedTurn, sweetsRelayUses)(,\s*nextTurnTeamAttackDamageBonus,nextTurnTeamAttackDamageBonusUntilTurn)?(\s*};)/g;
 const REMOTE_APPLY_ANCHOR = "        this.o.sweetsRelayUses = clean.sweetsRelayUses;";
 const REMOTE_APPLY_REPLACEMENT = REMOTE_APPLY_ANCHOR+"\n        this.o.fireAttackDamageBonus = clean.fireAttackDamageBonus;";
 const LOCAL_APPLY_ANCHOR = "        this.p.sweetsRelayUses = clean.sweetsRelayUses;";
@@ -64,7 +63,9 @@ export function patchPassionateVoice(html){
   patched=replaceExactlyOnce(patched,LOCAL_SNAPSHOT_ANCHOR,LOCAL_SNAPSHOT_REPLACEMENT,'online local snapshot');
   patched=replaceExactlyOnce(patched,NORMALIZE_VAR_ANCHOR,NORMALIZE_VAR_REPLACEMENT,'online state normalization');
   patched=replaceExactlyOnce(patched,NORMALIZE_VALIDATION_ANCHOR,NORMALIZE_VALIDATION_REPLACEMENT,'online state validation');
-  patched=replaceExactlyOnce(patched,NORMALIZE_CLEAN_ANCHOR,NORMALIZE_CLEAN_REPLACEMENT,'online normalized board');
+  const normalizedBoardMatches=patched.match(NORMALIZE_CLEAN_PATTERN)||[];
+  if(normalizedBoardMatches.length!==1)throw new Error('Expected one online normalized board anchor; found '+normalizedBoardMatches.length+'.');
+  patched=patched.replace(NORMALIZE_CLEAN_PATTERN,'$1$2, fireAttackDamageBonus$3');
   patched=replaceExactlyOnce(patched,REMOTE_APPLY_ANCHOR,REMOTE_APPLY_REPLACEMENT,'remote board application');
   patched=replaceExactlyOnce(patched,LOCAL_APPLY_ANCHOR,LOCAL_APPLY_REPLACEMENT,'local shadow board application');
   return patched.replace("      resolveGenericAbility(side,z,i,targetZone=null,targetIndex=0,handCardIndex=null) {","      "+MARKER+"\n      resolveGenericAbility(side,z,i,targetZone=null,targetIndex=0,handCardIndex=null) {");
