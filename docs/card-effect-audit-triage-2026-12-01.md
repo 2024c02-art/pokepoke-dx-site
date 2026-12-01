@@ -4,12 +4,19 @@
 
 - Gameplay shards loaded: **26/26**
 - Cards scanned: **3,377**
-- Remaining parser candidates: **266** (attacks **195**, Abilities **71**)
-- Unique candidate print IDs: **264**
-- Unique effect-text families: **196** (attack **152**, Ability **44**)
-- Repeated text families: **50**; single-print families: **146**
+- Remaining parser candidates: **263** (attacks **195**, Abilities **68**)
+- Unique candidate print IDs: **261**
+- Unique effect-text families: **195** (attack **152**, Ability **43**)
+- Repeated text families: **49**; single-print families: **146**
 
 These are parser-review candidates, **not confirmed unsupported effects**. Some can be implemented by card-specific handlers outside the generic parser. Each candidate must be checked against generic parsing, card-specific handlers, and the actual battle execution path.
+
+### Japanese card-detail field audit (same CI run)
+- Print-level coverage is **3,882/3,882 catalogue prints (100%)**, with **0 missing print records**, 4 detail records outside the current catalogue, and 0 duplicate normalized IDs.
+- This does **not** mean every field is complete: **2,548/3,558 Pokémon print records** are still incomplete. The audit lists 230 Pokémon records missing attack entries, 144 missing Weakness, and 2,441 missing Retreat Cost.
+- Across 3,431 attack entries, 2,263 lack an Energy-cost field, 2,253 lack an effect-text field, and 69 lack a damage field. Of 460 Ability entries, 295 lack one or more required fields. Of 324 Trainer prints, 99 have complete effect text and 225 remain gaps.
+- Treat these field-level counts as work queues, not permission to invent official card text or infer that an empty effect is non-empty. Fill them from individually checked Japanese card faces and preserve legitimate no-effect/blank fields.
+- CI audit artifact and full-shard check: [run 46568584661](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46568584661).
 
 ## Completed implementation batches — 2026-12-01
 
@@ -75,7 +82,7 @@ These are parser-review candidates, **not confirmed unsupported effects**. Some 
 - The bonus applies in the shared Active damage calculation only when the attack already deals damage, before Weakness and defending effects; Bench damage is not incorrectly boosted. The effect resets at the owner's next turn and is included in online board snapshots and validation.
 - CPU only spends the Fire Energy when its Active Fire Pokémon can still pay at least one attack after the discard. Player and CPU use the same Ability resolver; separate Skeledirge copies can each activate once and stack the turn's bonus.
 - Added `functions/passionate-voice.mjs` and `tests/battle-passionate-voice-regression.js`; wired the runtime patch into Cloudflare middleware and the effect audit.
-- Expected audit delta: **266 → 263** candidates; attacks remain **195**; Abilities **71 → 68**; unique candidate print IDs **264 → 261**. The full 26-shard CI audit will confirm the final counts. Pack regressions also now explicitly pin the Mewtwo pack to `A1` and verify collection-only loading before payment.
+- Verified audit delta: **266 → 263** candidates; attacks remain **195**; Abilities **71 → 68**; unique candidate print IDs **264 → 261**. The 26/26-shard CI audit passed. Pack regressions also now explicitly pin the Mewtwo pack to `A1` and verify collection-only loading before payment.
 
 ### Bombirdier — Villainous Delivery
 - Implemented the passive Ability on prints `b3-115`, `b4b-151`, and `b4b-332`. While Bombirdier is on the Bench, your Active Darkness Pokémon's Retreat Cost is 1 less.
