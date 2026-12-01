@@ -38,12 +38,12 @@ const assert=require('node:assert/strict');
   assert.match(html,/Energy Blender shared transfer v1/,
     'the complete Pages patch chain must include the Energy Blender battle resolver');
   const attackStart=html.indexOf('      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
-  const attackEnd=html.indexOf('\\n      },',attackStart);
+  const attackEnd=html.indexOf('\n      },',attackStart);
   assert.ok(attackStart>=0&&attackEnd>attackStart,'the production attack method must remain available');
   const attackSource=html.slice(attackStart,attackEnd);
-  assert.match(attackSource,/moveEnergyAnyAmount&&!choice\\?\\.energyBlenderResolved/,
+  assert.match(attackSource,/moveEnergyAnyAmount&&!choice\?\.energyBlenderResolved/,
     'the Pages patch chain must prompt for Energy Blender choices before resolving an attack');
-  assert.match(attackSource,/applyEnergyBlenderMoves\\(side,choice\\.energyBlenderMoves\\|\\|\\[\\]\\)/,
+  assert.match(attackSource,/applyEnergyBlenderMoves\(side,choice\.energyBlenderMoves\|\|\[\]\)/,
     'the Pages patch chain must apply selected Energy transfers during attack resolution');
 
   const middleware=fs.readFileSync('functions/_middleware.js','utf8');
