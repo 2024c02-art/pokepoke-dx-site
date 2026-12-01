@@ -112,7 +112,7 @@ async function main() {
   // The public app applies these exact patches at the Cloudflare middleware.
   // Audit the deployed parser, not the unpatched source HTML, to avoid
   // re-counting effects that are already enabled at runtime.
-  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch] = await Promise.all([
+  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch, bombirdierPatch] = await Promise.all([
     import('../functions/weakness-preview.mjs'),
     import('../functions/team-rocket-bonus.mjs'),
     import('../functions/random-active-evolution.mjs'),
@@ -124,9 +124,10 @@ async function main() {
     import('../functions/reveal-opponent-hand.mjs'),
     import('../functions/discard-opponent-tools.mjs'),
     import('../functions/energy-blender.mjs'),
-    import('../functions/celesteela-ultra-thrusters.mjs')
+    import('../functions/celesteela-ultra-thrusters.mjs'),
+    import('../functions/bombirdier-retreat-reduction.mjs')
   ]);
-  const html = celesteelaPatch.patchCelesteelaUltraThrusters(energyBlenderPatch.patchEnergyBlender(
+  const html = bombirdierPatch.patchActiveDarknessRetreatReduction(celesteelaPatch.patchCelesteelaUltraThrusters(energyBlenderPatch.patchEnergyBlender(
     discardToolsPatch.patchDiscardOpponentTools(
     revealHandPatch.patchRevealOpponentHand(
       randomTargetPatch.patchRandomBothPokemon(
@@ -146,7 +147,7 @@ async function main() {
       )
     )
     )
-  ));
+  )));
   const parsers = loadParsers(html);
   const codes = getSetCodes(html);
   const report = { source: BASE, generatedAt: new Date().toISOString(), sets: [], candidates: [] };
