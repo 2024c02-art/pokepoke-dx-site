@@ -10,15 +10,15 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present under the strict audit rules: **995**
-- Pokémon with one or more detail-field gaps to review: **2,563**
+- Pokémon with all required Japanese detail fields present under the strict audit rules: **999**
+- Pokémon with one or more detail-field gaps to review: **2,559**
 - Pokémon records missing attack entries: **230**
 - Attack entries missing Energy-cost data: **2,263**
 - Attack entries missing an explicit effect-text field: **2,253**
 - Attack entries missing damage notation: **69**
 - Pokémon records missing Weakness data: **144**
 - Pokémon records missing Retreat Cost data: **2,441**
-- Ability entries missing one or more required fields: **339**
+- Ability entries missing one or more required fields: **335**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
 - Trainer print records with effect-text gaps: **225**
@@ -47,6 +47,10 @@ These are **field-completeness review candidates**, not proof that every null/em
 - Verified and supplied complete Japanese Ability entries for A1-007 バタフリー, A1-020 ウツボット, A1-089 ゲッコウガ, and A1-098 レアコイル. The patch updates only each card's single Ability entry and preserves its other embedded fields.
 - Added an idempotent Cloudflare Pages middleware patch plus a strict regression covering the four exact Japanese names/effects and preservation of HP/type/stage/Weakness/Retreat fields.
 - Source check: the matching Japanese print pages on pokemontcgpocket.app, cross-checked against independent Japanese card references where available. These are community-maintained reference pages, not official Pokémon publications.
+
+- Verified and supplied Japanese Ability entries for A1-061 ニョロボン（はんげき）, A1-067 パルシェン（シェルアーマー）, A1-123 ゲンガーex（かげのじゅばく）, and A1-125 スリーパー（ねむりのふりこ）. Only each card's single Ability entry is changed; all other fields are preserved.
+- Expanded the same regression to assert all eight patched Japanese Ability entries and the updated completeness totals.
+- Source check: the matching Japanese card pages on pokemontcgpocket.app and independent Japanese card references where available; these are community-maintained reference pages, not official Pokémon publications.
 
 ### Current next priorities
 1. Verify and complete Japanese card-detail fields in print/set batches, beginning with Ability records and attack costs/effect text that have identifiable source references; keep uncertainty explicit.

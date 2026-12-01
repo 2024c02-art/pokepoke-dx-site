@@ -31,7 +31,11 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
     'A1-007': ['バタフリー', 'パウダーヒール', '自分の番に1回使える。自分のポケモン全員のHPを20回復。'],
     'A1-020': ['ウツボット', 'かおりのわな', 'このポケモンがバトル場にいるなら、自分の番に1回使える。相手のベンチのたねポケモンを1匹選び、バトルポケモンと入れ替える。'],
     'A1-089': ['ゲッコウガ', 'みずしゅりけん', '自分の番に1回使える。相手のポケモン1匹に20ダメージ。'],
-    'A1-098': ['レアコイル', 'ボルトチャージ', '自分の番に1回使える。自分のエネルギーゾーンから雷エネルギーを1個出し、このポケモンにつける。']
+    'A1-098': ['レアコイル', 'ボルトチャージ', '自分の番に1回使える。自分のエネルギーゾーンから雷エネルギーを1個出し、このポケモンにつける。'],
+    'A1-061': ['ニョロボン', 'はんげき', 'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、ワザを使ったポケモンに20ダメージ。'],
+    'A1-067': ['パルシェン', 'シェルアーマー', 'このポケモンが受けるワザのダメージを-10する。'],
+    'A1-123': ['ゲンガーex', 'かげのじゅばく', 'このポケモンがバトル場にいるかぎり、相手は手札からサポートを出して使えない。'],
+    'A1-125': ['スリーパー', 'ねむりのふりこ', '自分の番に1回使える。コインを1回投げオモテなら、相手のバトルポケモンをねむりにする。']
   };
 
   for (const [id, [nameJa, abilityName, effect]] of Object.entries(expected)) {
@@ -49,9 +53,9 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   for (const id of Object.keys(expected)) {
     assert.ok(!incompleteIds.has(id), id + ' must no longer have an Ability detail gap');
   }
-  assert.equal(report.summary.completePokemonDetailRecords, 995);
-  assert.equal(report.summary.incompletePokemonDetailRecords, 2563);
-  assert.equal(report.summary.abilityEntriesMissingFields, 339);
+  assert.equal(report.summary.completePokemonDetailRecords, 999);
+  assert.equal(report.summary.incompletePokemonDetailRecords, 2559);
+  assert.equal(report.summary.abilityEntriesMissingFields, 335);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
   assert.ok(patchedHtml.includes('/* Japanese ability detail patch v1 */'));
