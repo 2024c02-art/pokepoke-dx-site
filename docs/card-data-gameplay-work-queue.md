@@ -10,13 +10,13 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,081**
-- Pokémon with one or more detail-field gaps to review: **2,477**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,095**
+- Pokémon with one or more detail-field gaps to review: **2,463**
 - Pokémon records missing attack entries: **230**
-- Attack entries missing Energy-cost data: **2,261** (A2-109 Darkrai and A2-110 Darkrai ex now have the verified Darkness ×2 + Colorless ×1 costs)
+- Attack entries missing Energy-cost data: **2,259** (the four Darkrai prints A2-109, A2-110, A2-187, and A2-202 have verified Darkness ×2 + Colorless ×1 costs)
 - Attack entries missing an explicit effect-text field: **2,253**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **140** (four Dragon-type prints now explicitly record no Weakness)
+- Pokémon records missing Weakness data: **128** (Dragon / Mew ex / Eevee / Chatot / Darkrai print values corrected in this batch)
 - Pokémon records missing Retreat Cost data: **2,441**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
@@ -41,7 +41,9 @@ These are **field-completeness review candidates**, not proof that every null/em
 - Corrected four Dragon-type prints with explicitly absent Weakness: A1-183 ミニリュウ, A1-184 ハクリュー, A1-185 カイリュー, and A1-244 カイリュー (alternate art).
 - Added the verified attack Energy costs for A2-109 ダークライ and A2-110 ダークライex: 悪エネルギー2個 + 無色エネルギー1個.
 - Fixed the Japanese-detail completeness audit so a non-empty explicit effect is sufficient for an effect-only attack with no printed numeric damage. This removed 65 false-positive incomplete records.
-- Effective Japanese Pokémon detail coverage after these changes: **1,081 complete / 2,477 incomplete**; all six print-scoped field corrections are included in both runtime and audit output.
+- Effective Japanese Pokémon detail coverage after these changes: **1,095 complete / 2,463 incomplete**; all twenty print-scoped field corrections are included in both runtime and audit output.
+- Additional exact-print corrections: Mew ex prints A1A-032/077/083/086 use Darkness +20; Druddigon A1a-056, Gible/Gabite/Garchomp A2-121/122/123/175, and Giratina A2a-061 record no Weakness; Eevee A1A-061 uses Fighting +20 and Chatot A1A-062 uses Lightning +20.
+- Corrected malformed value-only Weakness entries on all four Darkrai prints (A2-109/110/187/202) to Grass +20, alongside their Darkness ×2 + Colorless ×1 attack costs.
 - GitHub Actions: [full regression and audit run 46585202458](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46585202458) — **success**, including pack catalogue, data proxy, cancellation, deck, and battle-related regression checks.
 
 - Implemented Bombirdier's Villainous Delivery for prints `b3-115`, `b4b-151`, and `b4b-332`: each Benched copy reduces the Retreat Cost of its own Active Darkness Pokémon by 1.

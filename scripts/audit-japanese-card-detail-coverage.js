@@ -55,10 +55,17 @@ function audit(html, fieldPatches = {}) {
     const card = details[id];
     if (!card) throw new Error('Japanese card detail not found for field patch: ' + id);
     if (Object.prototype.hasOwnProperty.call(patch, 'weaknessText')) {
-      if (card.weaknessText != null && card.weaknessText !== patch.weaknessText) {
+      const canReplace = (patch.replaceWeaknessText || []).includes(card.weaknessText);
+      if (card.weaknessText != null && card.weaknessText !== patch.weaknessText && !canReplace) {
         throw new Error('Japanese card detail audit found conflicting Weakness for ' + id);
       }
       card.weaknessText = patch.weaknessText;
+    }
+    if (Object.prototype.hasOwnProperty.call(patch, 'weaknessValue')) {
+      if (card.weaknessValue != null && card.weaknessValue !== patch.weaknessValue) {
+        throw new Error('Japanese card detail audit found conflicting Weakness value for ' + id);
+      }
+      card.weaknessValue = patch.weaknessValue;
     }
     for (const attackPatch of patch.attacks || []) {
       const matches = (Array.isArray(card.attacks) ? card.attacks : [])
