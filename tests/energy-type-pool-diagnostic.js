@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const html = fs.readFileSync('index.html', 'utf8');
 
-function show(label, needle, radius = 500, limit = 6) {
+function show(label, needle, radius = 500, limit = 8) {
   let from = 0;
   let found = 0;
   while (found < limit) {
@@ -19,8 +19,22 @@ function show(label, needle, radius = 500, limit = 6) {
   console.log('[energy diagnostic] ' + label + ': ' + found + ' occurrence(s) shown');
 }
 
-show('battle energy pool UI', 'id="battle-energy-type-pool"', 1100, 2);
-show('normalizeEnergyTypes helper', 'function normalizeEnergyTypes', 650, 2);
-show('normalizeEnergyTypes call', 'normalizeEnergyTypes(', 550, 8);
-show('energyTypes config', 'energyTypes', 350, 12);
+function showPattern(label, pattern, limit = 40) {
+  let match;
+  let found = 0;
+  pattern.lastIndex = 0;
+  while ((match = pattern.exec(html)) && found < limit) {
+    console.log('[energy diagnostic] ' + label + ' @' + match.index + ': ' + match[0]);
+    found++;
+  }
+  console.log('[energy diagnostic] ' + label + ': ' + found + ' match(es) shown');
+}
+
+show('battle energy pool UI', 'id="battle-energy-type-pool"', 900, 1);
+show('normalizeEnergyTypes helper', 'function normalizeEnergyTypes', 450, 1);
+show('normalizeEnergyTypes call', 'normalizeEnergyTypes(', 250, 8);
+show('energy type picker names', 'energyType', 180, 30);
+showPattern('energy-related element IDs', /id="[^"]*energy[^"]*"/gi, 35);
+showPattern('energy-related click/change handlers', /on(?:click|change)="[^"]*energy[^"]*"/gi, 50);
+showPattern('energy config function signatures', /(?:function\\s+)?[A-Za-z_$][A-Za-z0-9_$]*[Ee]nergy[A-Za-z0-9_$]*\\s*\\(/g, 80);
 console.log('[energy diagnostic] index.html chars=' + html.length);
