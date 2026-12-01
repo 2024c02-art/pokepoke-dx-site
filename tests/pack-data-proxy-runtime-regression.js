@@ -63,6 +63,37 @@ const assert=require('node:assert/strict');
   assert.ok(patched.includes("CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true)"),
     'the pack-list screen must retain the full collection and gameplay loader');
 
+  const executeOpenFunction=new Function('PACKS','PACK_CATALOG_DATA','CARD_DATA_SUPPLEMENT','accountMgr','ui','console',
+    'return ({'+executeOpenSource+'}).executeOpen;'
+  );
+  let rejectCollectionLoad;
+  const failingLoader={
+    collectionLoaded:new Set(),
+    loadSet(){return new Promise((_,reject)=>{rejectCollectionLoad=reject;});}
+  };
+  const openAccount={data:{hourglass:200,packPoints:9,packPointsByExpansion:{a1:25},collection:{existing:2}}};
+  const openUi={message:null,toast(message){this.message=message;}};
+  const executeOpen=executeOpenFunction(
+    [{id:'a1_mewtwo',code:'A1'}],
+    {a1_mewtwo:{sourceSet:'A1'}},
+    failingLoader,
+    openAccount,
+    openUi,
+    {warn(){}}
+  );
+  const openContext={executingOpen:false,resetStage(){this.resetStageCalled=true;}};
+  executeOpen.call(openContext,'a1_mewtwo',1);
+  assert.equal(openContext.executingOpen,true,'the open action should remain locked while collection data is loading');
+  rejectCollectionLoad(new Error('temporary upstream outage'));
+  await Promise.resolve();
+  assert.equal(openContext.executingOpen,false,'a failed data load must release the opening lock');
+  assert.equal(openContext.resetStageCalled,true,'a failed data load must return to the pack-selection stage');
+  assert.equal(openAccount.data.hourglass,200,'a failed collection load must not spend hourglasses');
+  assert.equal(openAccount.data.packPointsByExpansion.a1,25,'a failed collection load must not award pack points');
+  assert.deepEqual(openAccount.data.collection,{existing:2},'a failed collection load must not change ownership');
+  assert.match(openUi.message,/カードデータサーバーから取得できず/,
+    'a failed collection load must show a retry-oriented server error message');
+
   const fetchShard=new Function('return ({'+source+'}).fetchShard;')();
   const originalFetch=global.fetch;
   try{
