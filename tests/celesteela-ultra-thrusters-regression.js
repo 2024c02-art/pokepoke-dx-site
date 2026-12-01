@@ -60,7 +60,8 @@ function extractMethod(source, name, signature) {
     modal:null,
     toastMessage:null,
     openSelectModal(title, body) { this.modal = {title,body}; },
-    toast(message) { this.toastMessage = message; }
+    toast(message) { this.toastMessage = message; },
+    renderMiniCard(id) { return '<card>' + String(id) + '</card>'; }
   };
   const resolveAbility = new Function(
     'CARD_MAP','getCardDisplayName','ui','sound','battleVfx','TYPE_META',
@@ -78,6 +79,13 @@ function extractMethod(source, name, signature) {
   function pokemon(cardId, statusEffects=[]) {
     return {cardId,hp:100,maxHp:100,energies:[],statusEffects:[...statusEffects],abilityUsed:false};
   }
+
+  const useAbility = new Function(
+    'CARD_MAP','ui','sound','battleVfx','getCardDisplayName','TYPE_META',
+    'return ({' + extractMethod(html, 'useAbility', 'useAbility(side, z, i) {') + '}).useAbility;'
+  )(
+    CARD_MAP,ui,{energy(){}},{triggerBurst(){}},card=>card?.name||'Pokémon',{}
+  );
   function makeContext(side, activeId, benchIds) {
     const playerBoard={active:pokemon('opponent'),bench:[],discard:[],hand:[],deck:[],energyTypes:[],points:0};
     const cpuBoard={active:pokemon('opponent'),bench:[],discard:[],hand:[],deck:[],energyTypes:[],points:0};
@@ -99,7 +107,8 @@ function extractMethod(source, name, signature) {
   // Celesteela may activate the Ability from the Bench, but only if the Active is an Ultra Beast.
   let battle=makeContext('player','ultraActive',['celesteela','ordinary','ultraReserve']);
   const originalActive=battle.p.active;
-  assert.equal(resolveAbility.call(battle,'player','bench',0),false,
+  battle.resolveGenericAbility=(...args)=>resolveAbility.call(battle,...args);
+  assert.equal(useAbility.call(battle,'player','bench',0),false,
     'the player must choose among eligible Ultra Beasts when several are Benched');
   assert.ok(ui.modal,'the Ability should open its target selector');
   assert.match(ui.modal.body,/celesteela/);
@@ -123,7 +132,8 @@ function extractMethod(source, name, signature) {
   // An ordinary Active cannot use the Ability, even with an Ultra Beast on the Bench.
   ui.modal=null;ui.toastMessage=null;
   battle=makeContext('player','ordinary',['celesteela','ultraReserve']);
-  assert.equal(resolveAbility.call(battle,'player','bench',0),false);
+  battle.resolveGenericAbility=(...args)=>resolveAbility.call(battle,...args);
+  assert.equal(useAbility.call(battle,'player','bench',0),false);
   assert.equal(battle.p.active.cardId,'ordinary');
   assert.equal(battle.p.bench[0].abilityUsed,false);
   assert.match(ui.toastMessage,/バトル場にウルトラビースト/);
@@ -132,7 +142,8 @@ function extractMethod(source, name, signature) {
   ui.modal=null;ui.toastMessage=null;
   battle=makeContext('player','celesteela',['ordinary']);
   const activeCelesteela=battle.p.active;
-  assert.equal(resolveAbility.call(battle,'player','active',0),false);
+  battle.resolveGenericAbility=(...args)=>resolveAbility.call(battle,...args);
+  assert.equal(useAbility.call(battle,'player','active',0),false);
   assert.equal(battle.p.active,activeCelesteela);
   assert.equal(battle.p.active.abilityUsed,false);
   assert.match(ui.toastMessage,/ウルトラビーストのベンチポケモン/);
@@ -141,10 +152,11 @@ function extractMethod(source, name, signature) {
   ui.modal=null;ui.toastMessage=null;
   battle=makeContext('opp','ultraActive',['celesteela','ordinary']);
   const cpuActive=battle.o.active;
-  assert.equal(resolveAbility.call(battle,'opp','bench',0),true);
+  battle.resolveGenericAbility=(...args)=>resolveAbility.call(battle,...args);
+  assert.equal(useAbility.call(battle,'opp','bench',0),true);
   assert.equal(battle.o.active.cardId,'celesteela');
   assert.equal(battle.o.bench[0],cpuActive);
-  assert.equal(battle.o.bench[0].abilityUsed,undefined);
+  assert.equal(battle.o.bench[0].abilityUsed,false);
   assert.equal(battle.o.active.abilityUsed,true);
   assert.equal(ui.modal,null,'the CPU should resolve its only legal Ultra Beast target without opening a player modal');
 
