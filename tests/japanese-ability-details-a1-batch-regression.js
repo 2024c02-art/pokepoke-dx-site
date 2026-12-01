@@ -51,7 +51,13 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
     'A3-054': ['ナマコブシ', 'とびだすなかみ', 'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けてきぜつしたとき、ワザを使ったポケモンに50ダメージ。'],
     'A3-066': ['オドリドリ', 'しんぴのまもり', 'このポケモンは、相手の「ポケモンex」からワザのダメージを受けない。'],
     'A3-080': ['キュワワー', 'フラワーガード', 'このポケモンがいるかぎり、超エネルギーがついている自分のポケモン全員は、特殊状態にならず、受けている特殊状態は、すべて回復。'],
-    'A3-087': ['ルナアーラex', 'サイココネクト', '自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。']
+    'A3-087': ['ルナアーラex', 'サイココネクト', '自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。'],
+    'A3-096': ['ローブシン', 'こんじょう', 'このポケモンが、ワザのダメージを受けてきぜつするとき、自分はコインを1回投げる。オモテなら、このポケモンはきぜつせず、残りHPが10の状態で場に残る。'],
+    'A3-104': ['ナゲツケサルex', 'オフロードパス', 'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けてきぜつしたとき、このポケモンから闘エネルギーをすべて、ベンチポケモン1匹につけ替える。'],
+    'A3-109': ['アローラペルシアン', 'ファーコート', 'このポケモンが受けるワザのダメージを-20する。'],
+    'A3-122': ['ソルガレオex', 'ライジングロード', 'このポケモンがベンチにいるなら、自分の番に1回使える。このポケモンをバトルポケモンと入れ替える。'],
+    'A3-141': ['ネッコアラ', 'ぜったいねむり', 'このポケモンがバトル場にいるかぎり、自分のエネルギーゾーンからこのポケモンにエネルギーをつけるたび、このポケモンをねむりにする。'],
+    'A3-163': ['ナマコブシ', 'とびだすなかみ', 'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けてきぜつしたとき、ワザを使ったポケモンに50ダメージ。']
   };
 
   for (const [id, [nameJa, abilityName, effect]] of Object.entries(expected)) {
@@ -74,7 +80,7 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   // so this batch must not falsely count them as fully complete Pokémon records.
   assert.equal(report.summary.completePokemonDetailRecords, 1009);
   assert.equal(report.summary.incompletePokemonDetailRecords, 2549);
-  assert.equal(report.summary.abilityEntriesMissingFields, 319);
+  assert.equal(report.summary.abilityEntriesMissingFields, 313);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
   assert.ok(patchedHtml.includes('/* Japanese ability detail patch v1 */'));
