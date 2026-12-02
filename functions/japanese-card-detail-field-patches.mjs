@@ -106,6 +106,67 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A4-001": {
+    nameJa: "ナゾノクサ",
+    nationalDexNumber: 43,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "どくのこな",
+      cost: { "草": 1 },
+      damage: "10",
+      effect: "相手のバトルポケモンをどくにする。"
+    }]
+  },
+  "A4-002": {
+    nameJa: "クサイハナ",
+    nationalDexNumber: 44,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "リーフステップ",
+      cost: { "草": 2 },
+      damage: "40",
+      effect: ""
+    }]
+  },
+  "A4-003": {
+    nameJa: "キレイハナ",
+    nationalDexNumber: 182,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "はなびらのまい",
+      cost: { "草": 2 },
+      damage: "60x",
+      effect: "コインを3回投げ、オモテの数×60ダメージ。このポケモンをこんらんにする。"
+    }]
+  },
+  "A4-004": {
+    nameJa: "モンジャラ",
+    nationalDexNumber: 114,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ねむりごな",
+      cost: { "草": 1, "無": 1 },
+      damage: "20",
+      effect: "相手のバトルポケモンをねむりにする。"
+    }]
+  },
+
   "A3B-051": {
     nameJa: "ミニリュウ",
     weaknessText: "—"
