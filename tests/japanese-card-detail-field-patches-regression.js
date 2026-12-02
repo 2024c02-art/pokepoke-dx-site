@@ -11,6 +11,7 @@ const assert=require('node:assert/strict');
     PATCH_MARKER
   }=await import('../functions/japanese-card-detail-field-patches.mjs');
   const {patchJapaneseAbilityDetails}=await import('../functions/japanese-ability-details.mjs');
+  const japaneseAbilityPatches=require('../functions/japanese-ability-patches.json');
   const html=fs.readFileSync('index.html','utf8');
   const start=html.indexOf('const JAPANESE_CARD_DETAILS = ');
   const end=html.indexOf(';\n    const japaneseCardDetail',start);
@@ -1703,10 +1704,10 @@ const assert=require('node:assert/strict');
       record.attack,id+' exact Japanese attack fields'
     );
   }
-  assert.deepEqual(details['A3-163'].abilities,[{
+  assert.deepEqual(japaneseAbilityPatches['A3-163'],[{
     name:'とびだすなかみ',
     effect:'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けてきぜつしたとき、ワザを使ったポケモンに50ダメージ。'
-  }],'A3-163 exact Japanese Ability detail');
+  }],'A3-163 exact Japanese Ability detail registry');
 
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
