@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-053": {
+    nameJa: "オニシズクモ",
+    nationalDexNumber: 752,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "デンジャラスクロー",
+      cost: { "水": 2, "無": 1 },
+      damage: "60+",
+      effect: "相手のバトルポケモンがたねポケモンなら、60ダメージ追加。"
+    }]
+  },
+  "A3-054": {
+    nameJa: "ナマコブシ",
+    nationalDexNumber: 771,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "うちみず",
+      cost: { "水": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-055": {
+    nameJa: "ハギギシリ",
+    nationalDexNumber: 779,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "スプラッシュ",
+      cost: { "水": 1, "無": 1 },
+      damage: "50",
+      effect: ""
+    }]
+  },
+  "A3-056": {
+    nameJa: "カプ・レヒレ",
+    nationalDexNumber: 788,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "スパイラルドレイン",
+      cost: { "水": 2, "無": 1 },
+      damage: "60",
+      effect: "このポケモンのHPを20回復。"
+    }]
+  },
+
   "A3-049": {
     nameJa: "ケケンカニex",
     nationalDexNumber: 740,

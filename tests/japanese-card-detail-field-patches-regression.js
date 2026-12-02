@@ -244,6 +244,30 @@ const assert=require('node:assert/strict');
     );
   }
 
+  const a3WaterCards053To056 = {
+    'A3-053': {name:'オニシズクモ',hp:110,type:'水',stage:'1進化',dex:752,weakness:'雷',retreat:2,attack:['デンジャラスクロー','60+',{'水':2,'無':1},'相手のバトルポケモンがたねポケモンなら、60ダメージ追加。']},
+    'A3-054': {name:'ナマコブシ',hp:60,type:'水',stage:'たね',dex:771,weakness:'雷',retreat:1,attack:['うちみず','20',{'水':1},'']},
+    'A3-055': {name:'ハギギシリ',hp:80,type:'水',stage:'たね',dex:779,weakness:'雷',retreat:1,attack:['スプラッシュ','50',{'水':1,'無':1},'']},
+    'A3-056': {name:'カプ・レヒレ',hp:100,type:'水',stage:'たね',dex:788,weakness:'雷',retreat:1,attack:['スパイラルドレイン','60',{'水':2,'無':1},'このポケモンのHPを20回復。']}
+  };
+  for (const [id,record] of Object.entries(a3WaterCards053To056)) {
+    const card=details[id];
+    assert.equal(card.nameJa,record.name,id+' print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields and Energy cost'
+    );
+  }
+
   const megaPinsir=details['B1-002'];
   assert.equal(megaPinsir.nameJa,'メガカイロスex','Mega Pinsir ex print identity');
   assert.equal(megaPinsir.hp,170,'Mega Pinsir ex HP');
