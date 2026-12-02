@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A4-021": {
+    nameJa: "ツボツボex",
+    nationalDexNumber: 213,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "トリプルビンタ",
+      cost: { "草": 1 },
+      damage: "20×",
+      effect: "コインを3回投げ、オモテの数×20ダメージ。"
+    }]
+  },
+  "A4-022": {
+    nameJa: "ヘラクロス",
+    nationalDexNumber: 214,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "いってんづき",
+      cost: { "草": 2 },
+      damage: "40+",
+      effect: "このポケモンがダメージを受けていないなら、40ダメージ追加。"
+    }]
+  },
+  "A4-023": {
+    nameJa: "チェリンボ",
+    nationalDexNumber: 420,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "スイーツリレー",
+      cost: { "草": 1 },
+      damage: "10+",
+      effect: "前の自分の番、自分のポケモンが「スイーツリレー」を使っていたなら、20ダメージ追加。"
+    }]
+  },
+  "A4-024": {
+    nameJa: "チェリム",
+    nationalDexNumber: 421,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "タネばくだん",
+      cost: { "無": 1 },
+      damage: "40",
+      effect: ""
+    }]
+  },
+
   "A4-017": {
     nameJa: "キマワリ",
     nationalDexNumber: 192,

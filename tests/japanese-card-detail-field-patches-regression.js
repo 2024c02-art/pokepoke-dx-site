@@ -2488,6 +2488,75 @@ const assert=require('node:assert/strict');
     'A4-020 exact Japanese attack fields'
   );
 
+  const shuckle=details['A4-021'];
+  assert.equal(shuckle.nameJa,'ツボツボex','A4-021 print identity');
+  assert.equal(shuckle.hp,120,'A4-021 HP');
+  assert.equal(shuckle.typeJa,'草','A4-021 Grass type');
+  assert.equal(shuckle.stageJa,'たね','A4-021 Basic stage');
+  assert.equal(shuckle.nationalDexNumber,213,'A4-021 Pokédex number');
+  assert.equal(shuckle.weaknessText,'炎','A4-021 Fire Weakness');
+  assert.equal(shuckle.weaknessValue,'+20','A4-021 Weakness modifier');
+  assert.equal(shuckle.retreatCost,1,'A4-021 Retreat Cost');
+  assert.deepEqual(shuckle.retreatEnergyIcons,['無'],'A4-021 Retreat icon');
+  assert.deepEqual(
+    [shuckle.attacks[0].name,shuckle.attacks[0].damage,shuckle.attacks[0].cost,shuckle.attacks[0].effect],
+    ['トリプルビンタ','20×',{'草':1},'コインを3回投げ、オモテの数×20ダメージ。'],
+    'A4-021 exact Japanese attack fields'
+  );
+  assert.deepEqual(japaneseAbilityPatches['A4-021'],[{
+    name:'かたいこうら',
+    effect:'このポケモンが受けるワザのダメージを-20する。'
+  }],'A4-021 exact Japanese Ability registry');
+  const heracross=details['A4-022'];
+  assert.equal(heracross.nameJa,'ヘラクロス','A4-022 print identity');
+  assert.equal(heracross.hp,90,'A4-022 HP');
+  assert.equal(heracross.typeJa,'草','A4-022 Grass type');
+  assert.equal(heracross.stageJa,'たね','A4-022 Basic stage');
+  assert.equal(heracross.nationalDexNumber,214,'A4-022 Pokédex number');
+  assert.equal(heracross.weaknessText,'炎','A4-022 Fire Weakness');
+  assert.equal(heracross.weaknessValue,'+20','A4-022 Weakness modifier');
+  assert.equal(heracross.retreatCost,2,'A4-022 Retreat Cost');
+  assert.deepEqual(heracross.retreatEnergyIcons,['無','無'],'A4-022 Retreat icons');
+  assert.deepEqual(
+    [heracross.attacks[0].name,heracross.attacks[0].damage,heracross.attacks[0].cost,heracross.attacks[0].effect],
+    ['いってんづき','40+',{'草':2},'このポケモンがダメージを受けていないなら、40ダメージ追加。'],
+    'A4-022 exact Japanese attack fields'
+  );
+  const cherubi=details['A4-023'];
+  assert.equal(cherubi.nameJa,'チェリンボ','A4-023 print identity');
+  assert.equal(cherubi.hp,50,'A4-023 HP');
+  assert.equal(cherubi.typeJa,'草','A4-023 Grass type');
+  assert.equal(cherubi.stageJa,'たね','A4-023 Basic stage');
+  assert.equal(cherubi.nationalDexNumber,420,'A4-023 Pokédex number');
+  assert.equal(cherubi.weaknessText,'炎','A4-023 Fire Weakness');
+  assert.equal(cherubi.weaknessValue,'+20','A4-023 Weakness modifier');
+  assert.equal(cherubi.retreatCost,1,'A4-023 Retreat Cost');
+  assert.deepEqual(cherubi.retreatEnergyIcons,['無'],'A4-023 Retreat icon');
+  assert.deepEqual(
+    [cherubi.attacks[0].name,cherubi.attacks[0].damage,cherubi.attacks[0].cost,cherubi.attacks[0].effect],
+    ['スイーツリレー','10+',{'草':1},'前の自分の番、自分のポケモンが「スイーツリレー」を使っていたなら、20ダメージ追加。'],
+    'A4-023 exact Japanese attack fields'
+  );
+  assert.deepEqual(japaneseAbilityPatches['A4-023'],[{
+    name:'はりきりフルーツ',
+    effect:'このポケモンに「ポケモンのどうぐ」がついているなら、このポケモンがワザを使うためのエネルギーを、草エネルギー1個ぶん少なくする。'
+  }],'A4-023 exact Japanese Ability registry');
+  const cherrim=details['A4-024'];
+  assert.equal(cherrim.nameJa,'チェリム','A4-024 print identity');
+  assert.equal(cherrim.hp,80,'A4-024 HP');
+  assert.equal(cherrim.typeJa,'草','A4-024 Grass type');
+  assert.equal(cherrim.stageJa,'1進化','A4-024 Stage 1');
+  assert.equal(cherrim.nationalDexNumber,421,'A4-024 Pokédex number');
+  assert.equal(cherrim.weaknessText,'炎','A4-024 Fire Weakness');
+  assert.equal(cherrim.weaknessValue,'+20','A4-024 Weakness modifier');
+  assert.equal(cherrim.retreatCost,1,'A4-024 Retreat Cost');
+  assert.deepEqual(cherrim.retreatEnergyIcons,['無'],'A4-024 Retreat icon');
+  assert.deepEqual(
+    [cherrim.attacks[0].name,cherrim.attacks[0].damage,cherrim.attacks[0].cost,cherrim.attacks[0].effect],
+    ['タネばくだん','40',{'無':1},''],
+    'A4-024 exact Japanese attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
