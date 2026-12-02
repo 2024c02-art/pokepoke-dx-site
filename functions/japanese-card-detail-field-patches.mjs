@@ -9,6 +9,71 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-093": {
+    nameJa: "モグリュー",
+    nationalDexNumber: 529,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ひっかく",
+      cost: { "無": 1 },
+      damage: "10",
+      effect: ""
+    }]
+  },
+  "A3-094": {
+    nameJa: "ドッコラー",
+    nationalDexNumber: 532,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "どつく",
+      cost: { "闘": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-095": {
+    nameJa: "ドテッコツ",
+    nationalDexNumber: 533,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "かいりき",
+      cost: { "闘": 1, "無": 1 },
+      damage: "40",
+      effect: ""
+    }]
+  },
+  "A3-096": {
+    nameJa: "ローブシン",
+    nationalDexNumber: 534,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    replaceAbilityListFrom: ["こんじょう"],
+    abilityList: [{
+      name: "こんじょう",
+      effect: "このポケモンが、ワザのダメージを受けてきぜつするとき、自分はコインを1回投げる。オモテなら、このポケモンはきぜつせず、残りHPが10の状態で場に残る。"
+    }],
+    attacks: [{
+      name: "メガトンパンチ",
+      cost: { "闘": 1, "無": 2 },
+      damage: "80",
+      effect: ""
+    }]
+  },
   "A3-089": {
     nameJa: "カラカラ",
     nationalDexNumber: 104,

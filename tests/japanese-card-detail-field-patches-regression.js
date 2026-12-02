@@ -124,6 +124,34 @@ const assert=require('node:assert/strict');
       record.attack,id+' exact Japanese attack fields'
     );
   }
+  const a3ConkeldurrBatch = {
+    'A3-093': {name:'モグリュー',hp:60,type:'闘',stage:'たね',dex:529,weakness:'草',retreat:1,attack:['ひっかく','10',{'無':1},'']},
+    'A3-094': {name:'ドッコラー',hp:60,type:'闘',stage:'たね',dex:532,weakness:'超',retreat:1,attack:['どつく','20',{'闘':1},'']},
+    'A3-095': {name:'ドテッコツ',hp:90,type:'闘',stage:'1進化',dex:533,weakness:'超',retreat:2,attack:['かいりき','40',{'闘':1,'無':1},'']},
+    'A3-096': {name:'ローブシン',hp:150,type:'闘',stage:'2進化',dex:534,weakness:'超',retreat:3,attack:['メガトンパンチ','80',{'闘':1,'無':2},'']}
+  };
+  for (const [id,record] of Object.entries(a3ConkeldurrBatch)) {
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields'
+    );
+  }
+  assert.deepEqual(details['A3-096'].abilities,[{
+    name:'こんじょう',
+    effect:'このポケモンが、ワザのダメージを受けてきぜつするとき、自分はコインを1回投げる。オモテなら、このポケモンはきぜつせず、残りHPが10の状態で場に残る。'
+  }],'A3-096 exact Japanese Ability data');
   const nextFireBatch = {
     'A3-025': {name:'ガーディ',hp:70,type:'炎',stage:'たね',dex:58,weakness:'水',retreat:2,attack:['かえん','30',{'炎':1,'無':1},'']},
     'A3-026': {name:'ウインディ',hp:130,type:'炎',stage:'1進化',dex:59,weakness:'水',retreat:3,attack:['ほのおのたてがみ','80',{'炎':2,'無':1},'']},
