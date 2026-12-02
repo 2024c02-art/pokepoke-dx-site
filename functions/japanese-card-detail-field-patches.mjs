@@ -97,6 +97,69 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  "A3-162": {
+    nameJa: "アローラロコン",
+    nationalDexNumber: 37,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "れいきをよぶ",
+      cost: { "水": 1 },
+      damage: "",
+      effect: "自分のエネルギーゾーンから水エネルギーを1個出し、このポケモンにつける。"
+    }]
+  },
+  "A3-163": {
+    nameJa: "ナマコブシ",
+    nationalDexNumber: 771,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "うちみず",
+      cost: { "水": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-164": {
+    nameJa: "カプ・レヒレ",
+    nationalDexNumber: 788,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "スパイラルドレイン",
+      cost: { "水": 2, "無": 1 },
+      damage: "60",
+      effect: "このポケモンのHPを20回復。"
+    }]
+  },
+  "A3-170": {
+    nameJa: "カプ・テテフ",
+    nationalDexNumber: 786,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "エナジーアロー",
+      cost: { "超": 1 },
+      damage: "",
+      effect: "相手のポケモン1匹に、そのポケモンのエネルギーの数×20ダメージ。"
+    }]
+  },
+
   "A3-156": {
     nameJa: "アローラナッシー",
     nationalDexNumber: 103,
