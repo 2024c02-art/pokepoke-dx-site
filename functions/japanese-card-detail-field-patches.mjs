@@ -9,6 +9,70 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-173": {
+    nameJa: "バンバドロ",
+    nationalDexNumber: 750,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 4,
+    retreatEnergyIcons: ["無", "無", "無", "無"],
+    attacks: [{
+      name: "10まんばりき",
+      cost: { "闘": 3, "無": 1 },
+      damage: "140",
+      effect: "このポケモンにも40ダメージ。"
+    }]
+  },
+  "A3-175": {
+    nameJa: "マギアナ",
+    nationalDexNumber: 801,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "シルバーカノン",
+      cost: { "鋼": 2 },
+      damage: "40+",
+      effect: "相手のバトルポケモンが特性を持っているなら、40ダメージ追加。"
+    }]
+  },
+  "A3-176": {
+    nameJa: "ジジーロン",
+    nationalDexNumber: 780,
+    weaknessText: "—",
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ぎゃくじょう",
+      cost: { "無": 2 },
+      damage: "20+",
+      effect: "自分のベンチポケモンがダメージを受けているなら、50ダメージ追加。"
+    }]
+  },
+  "A3-179": {
+    nameJa: "ネッコアラ",
+    nationalDexNumber: 775,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    abilityList: [{
+      name: "ぜったいねむり",
+      effect: "このポケモンがバトル場にいるかぎり、自分のエネルギーゾーンからこのポケモンにエネルギーをつけるたび、このポケモンをねむりにする。"
+    }],
+    replaceAbilityListFrom: ["ぜったいねむり"],
+    attacks: [{
+      name: "ころがりタックル",
+      cost: { "無": 2 },
+      damage: "70",
+      effect: ""
+    }]
+  },
+
   "A3-148": {
     nameJa: "アセロラ",
     trainerTypeJa: "サポート",

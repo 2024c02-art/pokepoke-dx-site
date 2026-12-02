@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,277**
-- Pokémon with one or more detail-field gaps to review: **2,281**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,281**
+- Pokémon with one or more detail-field gaps to review: **2,277**
 - Pokémon records missing attack entries: **218**
-- Attack entries missing Energy-cost data: **2,088** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,082**
+- Attack entries missing Energy-cost data: **2,084** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,078**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **121** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,259**
+- Pokémon records missing Weakness data: **120** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,255**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **109**
@@ -1678,3 +1678,14 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for each Trainer ID, name, subtype, effect-availability flag, and exact Japanese effect text. Updated the Trainer print-effect audit baseline.
 - Trainer effect audit delta: complete effect-text records **105 → 109 / 324**; effect-text gaps **219 → 215 / 324**. No Pokémon completeness or gameplay handler/deck eligibility values changed; this is printed detail text only.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-148 through /A3-151; effect cross-checks https://wikiwiki.jp/poke-poke/アセロラ, https://www.pokemontcgpocket.app/ja/card/A3-149, https://www.pokemontcgpocket.app/ja/card/A3-150, and https://www.pokemontcgpocket.app/ja/card/A3-151. These card pages/Wiki sources are community-maintained references; text was checked against each Japanese print ID.
+
+
+## Verified Japanese detail batch — A3-173 / A3-175 / A3-176 / A3-179（2026-12-02）
+
+- Completed four Japanese Pokémon print records: A3-173 バンバドロ, A3-175 マギアナ, A3-176 ジジーロン, and A3-179 ネッコアラ.
+- Added National Pokédex numbers 750, 801, 780, and 775; corrected Weaknesses to Grass (+20), Fire (+20), no Weakness (—), and Fighting (+20); and supplied Retreat Costs 4, 1, 2, and 2.
+- Completed 10まんばりき (Fighting ×3 + Colorless ×1, 140; also deals 40 damage to this Pokémon), シルバーカノン (Steel ×2, 40+; add 40 damage if the opponent's Active Pokémon has an Ability), ぎゃくじょう (Colorless ×2, 20+; add 50 damage if one of your Benched Pokémon has damage), and ころがりタックル (Colorless ×2, 70).
+- Completed ネッコアラ's ぜったいねむり Ability: while it is in the Active Spot, whenever Energy is attached to it from the Energy Zone, make it Asleep.
+- Added all four IDs to global Japanese detail coverage and per-print regression checks for identity, HP, type, stage, National Pokédex number, Weakness/no-Weakness state, Retreat, Energy costs, damage/effect text, and the full Ability text.
+- Audit delta: **1,277 complete / 2,281 incomplete → 1,281 complete / 2,277 incomplete**; missing Weakness fields **121 → 120** (A3-176 is explicitly recorded as having no Weakness); missing Retreat Costs **2,259 → 2,255**; attack Energy-cost gaps **2,088 → 2,084**; missing explicit attack effect fields **2,082 → 2,078**. Missing attack-list records remain **218**; total attack entries remain **3,444**; Ability field audit gaps remain **295**; missing damage notation remains **0**.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-173, /A3-175, /A3-176, and /A3-179; card-face and field cross-checks https://wikiwiki.jp/poke-poke/バンバドロ, https://wikiwiki.jp/poke-poke/カード一覧/鋼タイプ, https://www.pokemontcgpocket.app/ja/card/A3-176, https://gamevika.com/ja/ptcgp/card/a3-176-drampa, and https://wikiwiki.jp/poke-poke/ネッコアラ; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0750, /0801, /0780, and /0775. Card pages/indexes are community-maintained; National Pokédex references are official.
