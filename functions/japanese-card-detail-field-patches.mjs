@@ -106,6 +106,67 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3-212": {
+    nameJa: "フシギバナ",
+    nationalDexNumber: 3,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "メガドレイン",
+      cost: { "草": 2, "無": 2 },
+      damage: "80",
+      effect: "このポケモンのHPを30回復。"
+    }]
+  },
+  "A3-213": {
+    nameJa: "タマタマ",
+    nationalDexNumber: 102,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ころがりタックル",
+      cost: { "草": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A3-214": {
+    nameJa: "ナッシー",
+    nationalDexNumber: 103,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "サイコキネシス",
+      cost: { "草": 1, "無": 3 },
+      damage: "80+",
+      effect: "相手のバトルポケモンのエネルギーの数×20ダメージ追加。"
+    }]
+  },
+  "A3-215": {
+    nameJa: "ゼニガメ",
+    nationalDexNumber: 7,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "みずでっぽう",
+      cost: { "水": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+
   "A3-208": {
     nameJa: "グズマ",
     trainerTypeJa: "サポート",
