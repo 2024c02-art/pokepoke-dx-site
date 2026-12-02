@@ -2110,6 +2110,38 @@ const assert=require('node:assert/strict');
     effect:'自分の番に1回使える。自分のバトルポケモンのHPを20回復。'
   }],'A3-229 exact Japanese Ability registry');
 
+  const a3GuardianExWaterPsychicFightingBatch = {
+    'A3-232': {
+      name:'カメックスex',hp:180,type:'水',stage:'2進化',dex:9,weakness:'雷',retreat:3,
+      attacks:[
+        ['なみのり','40',{'水':1,'無':1},''],
+        ['ハイドロバズーカ','100+',{'水':2,'無':1},'追加で水エネルギーが2個ついているなら、60ダメージ追加。']
+      ]
+    },
+    'A3-233': {name:'スターミーex',hp:130,type:'水',stage:'1進化',dex:121,weakness:'雷',retreat:0,attacks:[['ハイドロスプラッシュ','90',{'水':2},'']]},
+    'A3-234': {name:'ゲンガーex',hp:170,type:'超',stage:'2進化',dex:94,weakness:'悪',retreat:2,attacks:[['ホロウショット','100',{'超':3},'']]},
+    'A3-235': {name:'カイリキーex',hp:180,type:'闘',stage:'2進化',dex:68,weakness:'超',retreat:3,attacks:[['メガトンパンチ','120',{'闘':3},'']]}
+  };
+  for(const [id,record] of Object.entries(a3GuardianExWaterPsychicFightingBatch)){
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,record.attacks.length,id+' attack count');
+    assert.deepEqual(card.attacks.map(attack=>[attack.name,attack.damage,attack.cost,attack.effect]),record.attacks,id+' exact Japanese attack fields');
+  }
+  assert.deepEqual(japaneseAbilityPatches['A3-234'],[{
+    name:'かげのじゅばく',
+    effect:'このポケモンがバトル場にいるかぎり、相手は手札からサポートを出して使えない。'
+  }],'A3-234 exact Japanese Ability registry');
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
