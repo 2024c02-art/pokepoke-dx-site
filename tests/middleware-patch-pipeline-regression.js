@@ -27,7 +27,10 @@ const assert = require('node:assert/strict');
     import('../functions/passionate-voice.mjs'),
     import('../functions/passimian-offroad-pass.mjs'),
     import('../functions/pack-open-cancellation.mjs'),
-    import('../functions/card-verification-playability.mjs')
+    import('../functions/card-verification-playability.mjs'),
+    import('../functions/pack-catalogue-runtime.mjs'),
+    import('../functions/battle-attack-availability.mjs'),
+    import('../functions/battle-attack-state.mjs')
   ]);
 
   const patches = [
@@ -47,13 +50,16 @@ const assert = require('node:assert/strict');
     ['Energy Blender', modules[13].patchEnergyBlender],
     ['Moltres ex Inferno Dance', modules[14].patchMoltresInfernoDance],
     ['next-turn team attack bonus', modules[15].patchNextTurnTeamAttackBonus],
-    ['pack card-data loader', modules[16].patchPackDataProxyRuntime],
     ['Celesteela Ultra Thrusters', modules[17].patchCelesteelaUltraThrusters],
     ['Bombirdier Retreat reduction', modules[18].patchActiveDarknessRetreatReduction],
     ['Skeledirge Passionate Voice', modules[19].patchPassionateVoice],
     ['Passimian Off-Road Pass', modules[20].patchPassimianOffroadPass],
+    ['pack card-data loader', modules[16].patchPackDataProxyRuntime],
+    ['pack catalogue runtime', modules[23].patchPackCatalogueRuntime],
     ['pack opening request cancellation', modules[21].patchPackOpenCancellation],
-    ['card verification/playability separation', modules[22].patchCardVerificationPlayability]
+    ['card verification/playability separation', modules[22].patchCardVerificationPlayability],
+    ['battle attack availability', modules[24].patchBattleAttackAvailability],
+    ['battle attack state unification', modules[25].patchBattleAttackState]
   ];
 
   let html = fs.readFileSync('index.html', 'utf8');
@@ -87,6 +93,13 @@ const assert = require('node:assert/strict');
     'Japanese verification status must not gate battle playability');
   assert.match(gate, /dataVerificationConflicts/,
     'genuine print-data conflicts must still block automatic unlocking');
+
+  assert.ok(html.includes('battle attack availability lazy gameplay patch v1'),
+    'the production patch chain must include battle deck gameplay preloading');
+  assert.ok(html.includes('battle attack state unification patch v2'),
+    'the production patch chain must include unified attack availability');
+  assert.ok(html.includes('getAttackAvailability(side, availabilityInst, availabilityAttack'),
+    'the final production HTML must guard attack execution with the shared availability check');
 
   console.log('All Cloudflare runtime patches apply together in production order.');
 })().catch(error => {
