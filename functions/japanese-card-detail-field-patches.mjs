@@ -106,6 +106,75 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3-232": {
+    nameJa: "カメックスex",
+    nationalDexNumber: 9,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [
+      {
+        name: "なみのり",
+        cost: { "水": 1, "無": 1 },
+        damage: "40",
+        effect: ""
+      },
+      {
+        name: "ハイドロバズーカ",
+        cost: { "水": 2, "無": 1 },
+        damage: "100+",
+        effect: "追加で水エネルギーが2個ついているなら、60ダメージ追加。"
+      }
+    ]
+  },
+  "A3-233": {
+    nameJa: "スターミーex",
+    nationalDexNumber: 121,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    attacks: [{
+      name: "ハイドロスプラッシュ",
+      cost: { "水": 2 },
+      damage: "90",
+      effect: ""
+    }]
+  },
+  "A3-234": {
+    nameJa: "ゲンガーex",
+    nationalDexNumber: 94,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ホロウショット",
+      cost: { "超": 3 },
+      damage: "100",
+      effect: ""
+    }]
+  },
+  "A3-235": {
+    nameJa: "カイリキーex",
+    nationalDexNumber: 68,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "メガトンパンチ",
+      cost: { "闘": 3 },
+      damage: "120",
+      effect: ""
+    }]
+  },
+
   "A3-228": {
     nameJa: "プリン",
     nationalDexNumber: 39,
