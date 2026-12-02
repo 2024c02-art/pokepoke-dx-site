@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-097": {
+    nameJa: "マケンカニ",
+    nationalDexNumber: 739,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "パンチ",
+      cost: { "無": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-098": {
+    nameJa: "イワンコ",
+    nationalDexNumber: 744,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "しんかのきざし",
+      damage: "",
+      cost: { "闘": 1 },
+      effect: "「イワンコ」から進化するカードを、自分の山札からランダムに1枚、手札に加える。"
+    }]
+  },
+  "A3-099": {
+    nameJa: "イワンコ",
+    nationalDexNumber: 744,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "たいあたり",
+      cost: { "闘": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-100": {
+    nameJa: "ルガルガン",
+    nationalDexNumber: 745,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "かみくだく",
+      cost: { "闘": 2, "無": 1 },
+      damage: "80",
+      effect: "コインを1回投げオモテなら、相手のバトルポケモンからエネルギーをランダムに1個トラッシュ。"
+    }]
+  },
   "A3-093": {
     nameJa: "モグリュー",
     nationalDexNumber: 529,

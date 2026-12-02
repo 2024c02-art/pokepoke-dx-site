@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,224**
-- Pokémon with one or more detail-field gaps to review: **2,334**
-- Pokémon records missing attack entries: **221**
-- Attack entries missing Energy-cost data: **2,138** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,132**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,228**
+- Pokémon with one or more detail-field gaps to review: **2,330**
+- Pokémon records missing attack entries: **220**
+- Attack entries missing Energy-cost data: **2,134** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,128**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-096 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,312**
+- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-100 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,308**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1505,3 +1505,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, Energy costs, damage/effect text, and the full Japanese Ability text.
 - Audit delta: **1,220 complete / 2,338 incomplete → 1,224 complete / 2,334 incomplete**; missing Retreat Costs **2,316 → 2,312**; attack Energy-cost gaps **2,142 → 2,138**; missing attack effect fields **2,136 → 2,132**. Attack-list count, total attack count, Ability gaps, and missing Weakness count remain unchanged.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-093 through /A3-096; Japanese Fighting-type card index https://wikiwiki.jp/poke-poke/カード一覧/闘タイプ and print-specific cross-checks https://game8.jp/pokemon-tcg-pocket/686068, https://game8.jp/pokemon-tcg-pocket/686069, https://wikiwiki.jp/poke-poke/ドテッコツ, https://wikiwiki.jp/poke-poke/ローブシン, and https://gamepedia.jp/pokemon-tcgp/card/6243; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0529, /0532, /0533, and /0534. Card indexes and databases are community-maintained; National Pokédex pages are official.
+
+
+## Verified Japanese detail batch — A3-097 to A3-100（2026-12-02）
+
+- Completed four Fighting-type Pokémon print records: A3-097 マケンカニ, A3-098 イワンコ (Signs of Evolution), A3-099 イワンコ (Tackle), and A3-100 ルガルガン.
+- Added National Pokédex numbers 739, 744, 744, and 745; corrected Weakness types (+20) to Psychic for A3-097 and Grass for A3-098/099/100; and supplied Retreat Costs 2, 1, 1, and 1 with exact Colorless Energy icons.
+- Completed パンチ (Colorless ×1, 20 damage), restored the missing A3-098 しんかのきざし attack (Fighting ×1, effect-only: randomly search your deck for one card that evolves from イワンコ and add it to hand), たいあたり (Fighting ×1, 20 damage), and かみくだく (Fighting ×2 + Colorless ×1, 80 damage; on coin heads discard one random Energy from the opponent's Active Pokémon).
+- Added all four IDs to global Japanese detail coverage and field-level regression tests for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, Energy costs, printed damage, and exact effect text. A3-098's blank printed numeric damage is intentionally retained because its attack deals no fixed numeric damage.
+- Audit delta: **1,224 complete / 2,334 incomplete → 1,228 complete / 2,330 incomplete**; missing attack-list records **221 → 220**; total attack entries **3,441 → 3,442**; missing Retreat Costs **2,312 → 2,308**; attack Energy-cost gaps **2,138 → 2,134**; missing explicit attack effect fields **2,132 → 2,128**. Null Weakness count, Ability-gap count, and missing damage-notation count remain unchanged.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-097 through /A3-100; the Fighting-card index https://wikiwiki.jp/poke-poke/カード一覧/闘タイプ and set list https://wikiwiki.jp/poke-poke/双天の守護者; A3-098 individual detail https://wikiwiki.jp/poke-poke/イワンコ and A3-100 detail https://www.pokemontcgpocket.app/ja/card/A3-100; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0739, https://zukan.pokemon.co.jp/detail/0744, and https://zukan.pokemon.co.jp/detail/0745. Card pages and indexes are community-maintained; National Pokédex references are official.
