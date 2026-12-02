@@ -114,6 +114,38 @@ const TIMEOUT = 45000;
       return !!screen && !screen.classList.contains('hidden');
     }, null, { timeout: TIMEOUT });
 
+    // Verify the in-pack catalogue before opening: the public collection list must render cards.
+    const mewtwoTile = page.locator('#pack-grid .pack-3d').filter({ hasText: '最強の遺伝子 ミュウツー' }).first();
+    await mewtwoTile.getByRole('button', { name: /収録カードを見る/ }).click({ timeout: TIMEOUT });
+    await page.waitForFunction(() => {
+      const modal = document.getElementById('modal-pack-cards');
+      const grid = document.getElementById('game-pack-cards-grid');
+      const title = document.getElementById('pack-cards-title')?.textContent || '';
+      return !!modal && !modal.classList.contains('hidden') &&
+        !!grid && /収録カード/.test(title) &&
+        grid.querySelectorAll(':scope > div').length > 0 &&
+        !grid.textContent.includes('読み込み中');
+    }, null, { timeout: TIMEOUT });
+    const catalogue = await page.evaluate(() => ({
+      title: document.getElementById('pack-cards-title')?.textContent || '',
+      count: document.getElementById('pack-cards-count')?.textContent || '',
+      renderedEntries: document.getElementById('game-pack-cards-grid')?.querySelectorAll(':scope > div').length || 0,
+      hasJapaneseNames: /ミュウ|フシギ|ヒトカゲ|ゼニガメ/.test(
+        document.getElementById('game-pack-cards-grid')?.textContent || ''
+      )
+    }));
+    assert.match(catalogue.title, /収録カード/,
+      'the Mewtwo pack catalogue must open with its pack-specific title');
+    assert.ok(catalogue.renderedEntries > 0,
+      'the Mewtwo pack catalogue must render card entries: ' + JSON.stringify(catalogue));
+    assert.ok(catalogue.hasJapaneseNames,
+      'the Mewtwo pack catalogue must render Japanese card names: ' + JSON.stringify(catalogue));
+    await page.locator('#modal-pack-cards').getByRole('button', { name: '閉じる' }).click({ timeout: TIMEOUT });
+    await page.waitForFunction(() => {
+      const modal = document.getElementById('modal-pack-cards');
+      return !!modal && modal.classList.contains('hidden');
+    }, null, { timeout: TIMEOUT });
+
     // First, verify the Mewtwo pack in A1.
     const mewtwo = await openOnePack('最強の遺伝子 ミュウツー');
     const afterMewtwo = await readAccount();
