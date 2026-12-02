@@ -177,6 +177,34 @@ const assert=require('node:assert/strict');
     );
   }
   assert.equal(details['A3-098'].attacks[0].damage,'','A3-098 Signs of Evolution is an effect-only attack');
+  const a3MudbrayBatch = {
+    'A3-101': {name:'ルガルガン',hp:100,type:'闘',stage:'1進化',dex:745,weakness:'草',retreat:1,attack:['ブラッドファング','50+',{'闘':2},'相手のバトルポケモンの残りHPが、このポケモンの残りHPより多いなら、50ダメージ追加。']},
+    'A3-102': {name:'ドロバンコ',hp:80,type:'闘',stage:'たね',dex:749,weakness:'草',retreat:2,attack:['うしろげり','30',{'闘':1,'無':1},'']},
+    'A3-103': {name:'バンバドロ',hp:140,type:'闘',stage:'1進化',dex:750,weakness:'草',retreat:4,attack:['10まんばりき','140',{'闘':3,'無':1},'このポケモンにも40ダメージ。']},
+    'A3-104': {name:'ナゲツケサルex',hp:130,type:'闘',stage:'たね',dex:766,weakness:'超',retreat:2,attack:['ちきゅうなげ','60',{'闘':1,'無':1},'']}
+  };
+  for (const [id,record] of Object.entries(a3MudbrayBatch)) {
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields'
+    );
+  }
+  assert.deepEqual(details['A3-104'].abilities,[{
+    name:'オフロードパス',
+    effect:'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けてきぜつしたとき、このポケモンから闘エネルギーをすべて、ベンチポケモン1匹につけ替える。'
+  }],'A3-104 exact Japanese Ability data');
   const nextFireBatch = {
     'A3-025': {name:'ガーディ',hp:70,type:'炎',stage:'たね',dex:58,weakness:'水',retreat:2,attack:['かえん','30',{'炎':1,'無':1},'']},
     'A3-026': {name:'ウインディ',hp:130,type:'炎',stage:'1進化',dex:59,weakness:'水',retreat:3,attack:['ほのおのたてがみ','80',{'炎':2,'無':1},'']},

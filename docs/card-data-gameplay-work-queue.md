@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,228**
-- Pokémon with one or more detail-field gaps to review: **2,330**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,232**
+- Pokémon with one or more detail-field gaps to review: **2,326**
 - Pokémon records missing attack entries: **220**
-- Attack entries missing Energy-cost data: **2,135** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,129**
+- Attack entries missing Energy-cost data: **2,131** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,125**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-100 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,308**
+- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-104 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,304**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1515,3 +1515,14 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level regression tests for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, Energy costs, printed damage, and exact effect text. A3-098's blank printed numeric damage is intentionally retained because its attack deals no fixed numeric damage.
 - Audit delta: **1,224 complete / 2,334 incomplete → 1,228 complete / 2,330 incomplete**; missing attack-list records **221 → 220**; total attack entries **3,441 → 3,442**; missing Retreat Costs **2,312 → 2,308**; attack Energy-cost gaps **2,138 → 2,135**; missing explicit attack effect fields **2,132 → 2,129**. Null Weakness count, Ability-gap count, and missing damage-notation count remain unchanged.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-097 through /A3-100; the Fighting-card index https://wikiwiki.jp/poke-poke/カード一覧/闘タイプ and set list https://wikiwiki.jp/poke-poke/双天の守護者; A3-098 individual detail https://wikiwiki.jp/poke-poke/イワンコ and A3-100 detail https://www.pokemontcgpocket.app/ja/card/A3-100; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0739, https://zukan.pokemon.co.jp/detail/0744, and https://zukan.pokemon.co.jp/detail/0745. Card pages and indexes are community-maintained; National Pokédex references are official.
+
+
+## Verified Japanese detail batch — A3-101 to A3-104（2026-12-02）
+
+- Completed four Fighting-type Pokémon print records: A3-101 ルガルガン, A3-102 ドロバンコ, A3-103 バンバドロ, and A3-104 ナゲツケサルex.
+- Added National Pokédex numbers 745, 749, 750, and 766; corrected each Weakness type (+20) to Grass for A3-101/102/103 and Psychic for A3-104; and supplied Retreat Costs 1, 2, 4, and 2 with exact Colorless Energy icons.
+- Completed ブラッドファング (Fighting ×2, 50+; add 50 damage if the opponent's Active Pokémon has more remaining HP than this Pokémon), うしろげり (Fighting ×1 + Colorless ×1, 30), 10まんばりき (Fighting ×3 + Colorless ×1, 140; also deals 40 damage to this Pokémon), and ちきゅうなげ (Fighting ×1 + Colorless ×1, 60).
+- Added the exact A3-104 ナゲツケサルex Ability オフロードパス: when it is Knocked Out in the Active Spot by damage from an opponent's attack, move all Fighting Energy attached to it to one Benched Pokémon. The same text was already present in the shared Japanese Ability patch; this field-scoped record keeps the card detail and middleware output aligned without double-counting it as a new Ability completion.
+- Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack costs/damage/effect text, and the full Japanese Ability text.
+- Audit delta: **1,228 complete / 2,330 incomplete → 1,232 complete / 2,326 incomplete**; missing Retreat Costs **2,308 → 2,304**; attack Energy-cost gaps **2,135 → 2,131**; missing explicit attack effect fields **2,129 → 2,125**. Attack-list count, total attack count, Ability gaps, missing Weakness count, and missing damage notation remain unchanged.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-101 through /A3-104; Japanese Fighting-type index https://wikiwiki.jp/poke-poke/カード一覧/闘タイプ (rows for A3-101 to A3-104); additional card cross-checks https://gamevika.com/ja/ptcgp/card/a3-101-lycanroc, https://gamevika.com/ja/ptcgp/card/a3-102-mudbray, https://game8.jp/pokemon-tcg-pocket/686007; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0745, /0749, /0750, and /0766. Card indexes and card databases are community-maintained; National Pokédex references are official.

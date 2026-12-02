@@ -9,6 +9,72 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-101": {
+    nameJa: "ルガルガン",
+    nationalDexNumber: 745,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ブラッドファング",
+      cost: { "闘": 2 },
+      damage: "50+",
+      effect: "相手のバトルポケモンの残りHPが、このポケモンの残りHPより多いなら、50ダメージ追加。"
+    }]
+  },
+  "A3-102": {
+    nameJa: "ドロバンコ",
+    nationalDexNumber: 749,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "うしろげり",
+      cost: { "闘": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A3-103": {
+    nameJa: "バンバドロ",
+    nationalDexNumber: 750,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 4,
+    retreatEnergyIcons: ["無", "無", "無", "無"],
+    attacks: [{
+      name: "10まんばりき",
+      cost: { "闘": 3, "無": 1 },
+      damage: "140",
+      effect: "このポケモンにも40ダメージ。"
+    }]
+  },
+  "A3-104": {
+    nameJa: "ナゲツケサルex",
+    nationalDexNumber: 766,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    replaceAbilityListFrom: ["オフロードパス"],
+    abilityList: [{
+      name: "オフロードパス",
+      effect: "このポケモンが、バトル場で相手のポケモンからワザのダメージを受けてきぜつしたとき、このポケモンから闘エネルギーをすべて、ベンチポケモン1匹につけ替える。"
+    }],
+    attacks: [{
+      name: "ちきゅうなげ",
+      cost: { "闘": 1, "無": 1 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+
   "A3-097": {
     nameJa: "マケンカニ",
     nationalDexNumber: 739,
