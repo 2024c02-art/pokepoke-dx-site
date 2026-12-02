@@ -340,6 +340,23 @@ const assert=require('node:assert/strict');
       id+' exact Japanese attack fields'
     );
   }
+  for (const id of ['B1a-080','B1a-086']) {
+    const steelix=details[id];
+    assert.equal(steelix.nameJa,'メガハガネールex',id+' print identity');
+    assert.equal(steelix.hp,220,id+' HP');
+    assert.equal(steelix.typeJa,'鋼',id+' Steel type');
+    assert.equal(steelix.stageJa,'1進化',id+' Stage 1');
+    assert.equal(steelix.nationalDexNumber,208,id+' Pokédex number');
+    assert.equal(steelix.weaknessText,'炎',id+' Fire Weakness');
+    assert.equal(steelix.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(steelix.retreatCost,4,id+' Retreat Cost');
+    assert.deepEqual(steelix.retreatEnergyIcons,['無','無','無','無'],id+' Retreat icons');
+    assert.deepEqual(
+      [steelix.attacks[0].name,steelix.attacks[0].damage,steelix.attacks[0].cost,steelix.attacks[0].effect],
+      ['アダマントローリング','120',{'鋼':2,'無':2},'次の相手の番、このポケモンが受けるワザのダメージを-20し、弱点もすべてなくす。'],
+      id+' exact Japanese attack fields'
+    );
+  }
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
