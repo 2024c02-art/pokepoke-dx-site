@@ -255,6 +255,23 @@ const assert=require('node:assert/strict');
       id+' exact Japanese attack fields'
     );
   }
+  for (const id of ['B1-262','B1-280']) {
+    const absol=details[id];
+    assert.equal(absol.nameJa,'メガアブソルex',id+' print identity');
+    assert.equal(absol.hp,170,id+' HP');
+    assert.equal(absol.typeJa,'悪',id+' Darkness type');
+    assert.equal(absol.stageJa,'たね',id+' Basic stage');
+    assert.equal(absol.nationalDexNumber,359,id+' Pokédex number');
+    assert.equal(absol.weaknessText,'草',id+' Grass Weakness');
+    assert.equal(absol.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(absol.retreatCost,1,id+' Retreat Cost');
+    assert.deepEqual(absol.retreatEnergyIcons,['無'],id+' Retreat icon');
+    assert.deepEqual(
+      [absol.attacks[0].name,absol.attacks[0].damage,absol.attacks[0].cost,absol.attacks[0].effect],
+      ['ダークネスクロー','80',{'悪':2},'相手の手札のオモテをすべて見て、その中からサポートを1枚選び、トラッシュ。'],
+      id+' exact Japanese attack fields'
+    );
+  }
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
