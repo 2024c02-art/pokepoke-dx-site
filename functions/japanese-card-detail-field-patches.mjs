@@ -106,6 +106,75 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3-228": {
+    nameJa: "プリン",
+    nationalDexNumber: 39,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ころがる",
+      cost: { "無": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-229": {
+    nameJa: "プクリン",
+    nationalDexNumber: 40,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ひっぱたく",
+      cost: { "無": 2 },
+      damage: "50",
+      effect: ""
+    }]
+  },
+  "A3-230": {
+    nameJa: "フシギバナex",
+    nationalDexNumber: 3,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [
+      {
+        name: "はっぱカッター",
+        cost: { "草": 1, "無": 2 },
+        damage: "60",
+        effect: ""
+      },
+      {
+        name: "ジャイアントブルーム",
+        cost: { "草": 2, "無": 2 },
+        damage: "100",
+        effect: "このポケモンのHPを30回復。"
+      }
+    ]
+  },
+  "A3-231": {
+    nameJa: "ナッシーex",
+    nationalDexNumber: 103,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "トロピカルスイング",
+      cost: { "草": 1 },
+      damage: "40+",
+      effect: "コインを1回投げオモテなら、40ダメージ追加。"
+    }]
+  },
+
   "A3-220": {
     nameJa: "ゴース",
     nationalDexNumber: 92,
