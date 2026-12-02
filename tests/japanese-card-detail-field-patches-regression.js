@@ -1382,6 +1382,26 @@ const assert=require('node:assert/strict');
     'A3-140 exact attack fields'
   );
 
+  const komala=details['A3-141'];
+  assert.equal(komala.nameJa,'ネッコアラ','A3-141 print identity');
+  assert.equal(komala.hp,90,'A3-141 HP');
+  assert.equal(komala.typeJa,'無色','A3-141 Colorless type');
+  assert.equal(komala.stageJa,'たね','A3-141 Basic stage');
+  assert.equal(komala.nationalDexNumber,775,'A3-141 Pokédex number');
+  assert.equal(komala.weaknessText,'闘','A3-141 Fighting Weakness');
+  assert.equal(komala.weaknessValue,'+20','A3-141 Weakness modifier');
+  assert.equal(komala.retreatCost,2,'A3-141 Retreat Cost');
+  assert.deepEqual(komala.retreatEnergyIcons,['無','無'],'A3-141 Retreat icons');
+  assert.deepEqual(komala.abilities,[{
+    name:'ぜったいねむり',
+    effect:'このポケモンがバトル場にいるかぎり、自分のエネルギーゾーンからこのポケモンにエネルギーをつけるたび、このポケモンをねむりにする。'
+  }],'A3-141 exact Ability text');
+  assert.deepEqual(
+    [komala.attacks[0].name,komala.attacks[0].damage,komala.attacks[0].cost,komala.attacks[0].effect],
+    ['ころがりタックル','70',{'無':2},''],
+    'A3-141 exact attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

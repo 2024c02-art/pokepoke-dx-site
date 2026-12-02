@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,268**
-- Pokémon with one or more detail-field gaps to review: **2,290**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,269**
+- Pokémon with one or more detail-field gaps to review: **2,289**
 - Pokémon records missing attack entries: **219**
-- Attack entries missing Energy-cost data: **2,096** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,090**
+- Attack entries missing Energy-cost data: **2,095** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,089**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **121** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,268**
+- Pokémon records missing Retreat Cost data: **2,267**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1617,3 +1617,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy cost, damage notation, and exact Japanese effect text.
 - Audit delta: **1,264 complete / 2,294 incomplete → 1,268 complete / 2,290 incomplete**; missing Retreat Costs **2,272 → 2,268**; attack Energy-cost gaps **2,100 → 2,096**; missing explicit attack effect fields **2,094 → 2,090**. Null Weakness fields remain **121** because all four records contained +20 Weakness values; Ability gaps remain **295**; missing attack-list records remain **219**; total attack entries remain **3,443**; missing damage notation remains **0**.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-137 through /A3-140; set/type-list card-face cross-check https://wikiwiki.jp/poke-poke/カード一覧/無色タイプ and entries for A3-137–A3-140; attack/effect/energy/retreat cross-check https://gamevika.com/ja/ptcgp/card/a3-139-bewear and https://gamevika.com/ja/ptcgp/card/a3-140-oranguru; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0735, /0759, /0760, and /0765. Card databases/Wiki are community-maintained; National Pokédex references are official.
+
+
+## Verified Japanese detail correction — A3-141 ネッコアラ（2026-12-02）
+
+- Completed the A3-141 Japanese print record: HP90, Colorless type, Basic stage, National Pokédex number 775, Fighting Weakness (+20), and Retreat Cost 2.
+- Completed the printed ぜったいねむり Ability: while this Pokémon is in the Active Spot, whenever Energy is attached to it from the Energy Zone, make this Pokémon Asleep.
+- Completed ころがりタックル at 70 damage with Colorless ×2 and an explicit empty effect field.
+- Added A3-141 to global Japanese detail coverage and field-level regression checks for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, full Ability text, attack Energy cost, damage, and effect field.
+- Audit delta: **1,268 complete / 2,290 incomplete → 1,269 complete / 2,289 incomplete**; missing Retreat Costs **2,268 → 2,267**; attack Energy-cost gaps **2,096 → 2,095**; missing explicit attack effect fields **2,090 → 2,089**. Ability audit count remains **295** because this print-scoped Ability detail patch does not change the separate shared Ability completeness audit; null Weakness fields and missing attack-list count are unchanged.
+- Sources: Japanese card page and card image https://www.pokemontcgpocket.app/ja/card/A3-141; independent card-face/effect references https://game8.jp/pokemon-tcg-pocket/686018, https://wikiwiki.jp/poke-poke/ネッコアラ, and https://gamevika.com/ja/ptcgp/card/a3-141-komala; official National Pokédex page https://zukan.pokemon.co.jp/detail/0775. Card databases/Wiki are community-maintained; National Pokédex entry is official.

@@ -9,6 +9,27 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-141": {
+    nameJa: "ネッコアラ",
+    nationalDexNumber: 775,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    abilityList: [{
+      name: "ぜったいねむり",
+      effect: "このポケモンがバトル場にいるかぎり、自分のエネルギーゾーンからこのポケモンにエネルギーをつけるたび、このポケモンをねむりにする。"
+    }],
+    replaceAbilityListFrom: ["ぜったいねむり"],
+    attacks: [{
+      name: "ころがりタックル",
+      cost: { "無": 2 },
+      damage: "70",
+      effect: ""
+    }]
+  },
+
   "A3-137": {
     nameJa: "デカグース",
     nationalDexNumber: 735,
