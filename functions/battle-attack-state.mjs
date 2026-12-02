@@ -59,7 +59,7 @@ export function patchBattleAttackState(html) {
   );
   patched = replaceExactlyOnce(
     patched,
-    "      loadBattleDeckGameplay(cardIds, session = this.sessionId) {";
+    "      loadBattleDeckGameplay(cardIds, session = this.sessionId) {",
     ATTACK_AVAILABILITY_METHOD + "      loadBattleDeckGameplay(cardIds, session = this.sessionId) {",
     "shared attack availability method"
   );
