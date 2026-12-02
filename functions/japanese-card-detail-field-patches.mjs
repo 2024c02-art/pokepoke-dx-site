@@ -97,6 +97,69 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  "A3-171": {
+    nameJa: "コスモッグ",
+    nationalDexNumber: 789,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "テレポート",
+      cost: { "無": 1 },
+      damage: "",
+      effect: "このポケモンをベンチポケモンと入れ替える。"
+    }]
+  },
+  "A3-174": {
+    nameJa: "メテノ",
+    nationalDexNumber: 774,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "ほしおとし",
+      cost: { "闘": 2 },
+      damage: "",
+      effect: "相手のポケモン1匹に40ダメージ。"
+    }]
+  },
+  "A3-177": {
+    nameJa: "ツツケラ",
+    nationalDexNumber: 731,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "つつく",
+      cost: { "無": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-178": {
+    nameJa: "キテルグマ",
+    nationalDexNumber: 760,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "あばれまわる",
+      cost: { "無": 4 },
+      damage: "130",
+      effect: "このポケモンをこんらんにする。"
+    }]
+  },
+
   "A3-162": {
     nameJa: "アローラロコン",
     nationalDexNumber: 37,
