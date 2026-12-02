@@ -323,6 +323,23 @@ const assert=require('node:assert/strict');
       id+' exact Japanese attack fields'
     );
   }
+  for (const id of ['B1a-079','B1a-085']) {
+    const lopunny=details[id];
+    assert.equal(lopunny.nameJa,'メガミミロップex',id+' print identity');
+    assert.equal(lopunny.hp,190,id+' HP');
+    assert.equal(lopunny.typeJa,'闘',id+' Fighting type');
+    assert.equal(lopunny.stageJa,'1進化',id+' Stage 1');
+    assert.equal(lopunny.nationalDexNumber,428,id+' Pokédex number');
+    assert.equal(lopunny.weaknessText,'超',id+' Psychic Weakness');
+    assert.equal(lopunny.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(lopunny.retreatCost,1,id+' Retreat Cost');
+    assert.deepEqual(lopunny.retreatEnergyIcons,['無'],id+' Retreat icon');
+    assert.deepEqual(
+      [lopunny.attacks[0].name,lopunny.attacks[0].damage,lopunny.attacks[0].cost,lopunny.attacks[0].effect],
+      ['ラピッドスマッシャー','90×',{'闘':2},'コインを2回投げ、オモテの数×90ダメージ。相手のバトルポケモンをこんらんにする。'],
+      id+' exact Japanese attack fields'
+    );
+  }
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

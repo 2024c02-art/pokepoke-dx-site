@@ -9,6 +9,36 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "B1a-079": {
+    nameJa: "メガミミロップex",
+    nationalDexNumber: 428,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ラピッドスマッシャー",
+      cost: { "闘": 2 },
+      damage: "90×",
+      effect: "コインを2回投げ、オモテの数×90ダメージ。相手のバトルポケモンをこんらんにする。"
+    }]
+  },
+  "B1a-085": {
+    nameJa: "メガミミロップex",
+    nationalDexNumber: 428,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ラピッドスマッシャー",
+      cost: { "闘": 2 },
+      damage: "90×",
+      effect: "コインを2回投げ、オモテの数×90ダメージ。相手のバトルポケモンをこんらんにする。"
+    }]
+  },
   "B1a-077": {
     nameJa: "メガリザードンYex",
     nationalDexNumber: 6,
