@@ -566,6 +566,72 @@ const japaneseCardDetailFieldPatches = {
   "A3-016": { nameJa: "ネマシュ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ふむ", damage: "10", cost: { "無": 1 }, effect: "" }] },
 
   // A3-017 through A3-024: verified against the Japanese Grass card index.
+  "A3-045": {
+    nameJa: "アシマリ",
+    hp: 60,
+    nationalDexNumber: 728,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "うたう",
+      damage: "",
+      cost: { "無": 1 },
+      effect: "相手のバトルポケモンをねむりにする。"
+    }]
+  },
+  "A3-046": {
+    nameJa: "アシマリ",
+    hp: 60,
+    nationalDexNumber: 728,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "みずでっぽう",
+      cost: { "水": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-047": {
+    nameJa: "オシャマリ",
+    hp: 80,
+    nationalDexNumber: 729,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "スプラッシュ",
+      cost: { "水": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A3-048": {
+    nameJa: "アシレーヌ",
+    hp: 140,
+    nationalDexNumber: 730,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "なみのり",
+      cost: { "水": 1, "無": 1 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+
   "A3-041": {
     nameJa: "アローラキュウコン",
     hp: 110,

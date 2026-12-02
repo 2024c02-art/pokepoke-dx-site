@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,172**
-- Pokémon with one or more detail-field gaps to review: **2,386**
-- Pokémon records missing attack entries: **227**
-- Attack entries missing Energy-cost data: **2,184** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,178**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,176**
+- Pokémon with one or more detail-field gaps to review: **2,382**
+- Pokémon records missing attack entries: **226**
+- Attack entries missing Energy-cost data: **2,181** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,175**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-044 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,364**
+- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-048 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,360**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1368,3 +1368,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex numbers 38 (Alolan form), 90, 91, and 131, with regression assertions for each print's identity, HP, type, evolution stage, Pokédex number, Weakness, Retreat, attack cost, damage, and Japanese effect text.
 - Added all four IDs to global Japanese detail coverage. Audit delta: **1,168 complete / 2,390 incomplete → 1,172 complete / 2,386 incomplete**; missing Retreat Costs **2,368 → 2,364**; missing attack Energy-cost entries **2,188 → 2,184**; missing attack effect-text entries **2,182 → 2,178**. The number of attack entries remains **3,435**.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-041, https://www.pokemontcgpocket.app/ja/card/A3-042, https://www.pokemontcgpocket.app/ja/card/A3-043, and https://www.pokemontcgpocket.app/ja/card/A3-044; original card-face images served by those records; card-list cross-check https://wikiwiki.jp/poke-poke/カード一覧/水タイプ; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0038-1, https://zukan.pokemon.co.jp/detail/0090, https://zukan.pokemon.co.jp/detail/0091, and https://zukan.pokemon.co.jp/detail/0131. The card database/Wiki is community-maintained; Pokédex references are official.
+
+
+## Verified Japanese detail batch — A3-045 to A3-048 (2026-12-02)
+
+- Completed four Japanese card print records: A3-045 アシマリ, A3-046 アシマリ (different print with a different attack), A3-047 オシャマリ, and A3-048 アシレーヌ.
+- Restored A3-045's previously missing attack list from the card-face image: うたう costs Colorless ×1, has no numeric damage, and puts the opponent's Active Pokémon to Sleep.
+- Preserved the distinct A3-046 みずでっぽう (Water ×1, 20 damage), A3-047 スプラッシュ (Water ×1, 30 damage), and A3-048 なみのり (Water ×1 + Colorless ×1, 60 damage). Preserved A3-048's existing ヒールメロディ Ability unchanged.
+- Added Lightning Weakness (+20) to all four, Retreat Costs (1, 1, 1, and 2), National Pokédex numbers 728, 728, 729, and 730, and field-level regression assertions for identity, HP, type, stage, Dex number, Weakness, Retreat, attack count, Energy cost, damage, and effect text.
+- Added all four IDs to global Japanese detail coverage. Audit delta: **1,172 complete / 2,386 incomplete → 1,176 complete / 2,382 incomplete**; missing attack-list records **227 → 226**; missing Retreat Costs **2,364 → 2,360**; missing attack Energy-cost entries **2,184 → 2,181**; missing attack effect-text entries **2,178 → 2,175**. Attack entries increase **3,435 → 3,436** because A3-045's previously absent attack row is restored; only the three pre-existing attacks reduce the missing-field counters.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-045, https://www.pokemontcgpocket.app/ja/card/A3-046, https://www.pokemontcgpocket.app/ja/card/A3-047, and https://www.pokemontcgpocket.app/ja/card/A3-048; original card-face images from those pages; independent card-face cross-check https://pocketcards.net/card/popplio-a3-045 and https://gamepedia.jp/pokemon-tcg-pocket/card/6193; official National Pokédex numbers shown on the card faces are 0728, 0729, and 0730. The card database/other card references are community-maintained, not official Pokémon publications.
