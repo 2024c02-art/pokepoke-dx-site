@@ -9,6 +9,68 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-069": {
+    nameJa: "バリヤード",
+    nationalDexNumber: 122,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "バリアプッシュ",
+      cost: { "超": 1, "無": 1 },
+      damage: "30",
+      effect: "コインを1回投げオモテなら、次の相手の番、このポケモンはワザのダメージや効果を受けない。"
+    }]
+  },
+  "A3-070": {
+    nameJa: "ヤミラミ",
+    nationalDexNumber: 302,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "おいつめる",
+      cost: { "超": 1, "無": 1 },
+      damage: "40",
+      effect: "次の相手の番、このワザを受けたポケモンはにげるができない。"
+    }]
+  },
+  "A3-071": {
+    nameJa: "バネブー",
+    nationalDexNumber: 325,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "サイコチャージ",
+      damage: "",
+      cost: { "超": 1 },
+      effect: "自分のエネルギーゾーンから超エネルギーを1個出し、このポケモンにつける。"
+    }]
+  },
+  "A3-072": {
+    nameJa: "ブーピッグ",
+    nationalDexNumber: 326,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "しねんのずつき",
+      cost: { "超": 1, "無": 2 },
+      damage: "70",
+      effect: ""
+    }]
+  },
+
   "A3-065": {
     nameJa: "クワガノン",
     nationalDexNumber: 738,

@@ -340,6 +340,30 @@ const assert=require('node:assert/strict');
     );
   }
 
+  const a3PsychicCards069To072 = {
+    'A3-069': {name:'バリヤード',hp:80,type:'超',stage:'たね',dex:122,weakness:'悪',retreat:1,attack:['バリアプッシュ','30',{'超':1,'無':1},'コインを1回投げオモテなら、次の相手の番、このポケモンはワザのダメージや効果を受けない。']},
+    'A3-070': {name:'ヤミラミ',hp:80,type:'超',stage:'たね',dex:302,weakness:'悪',retreat:1,attack:['おいつめる','40',{'超':1,'無':1},'次の相手の番、このワザを受けたポケモンはにげるができない。']},
+    'A3-071': {name:'バネブー',hp:60,type:'超',stage:'たね',dex:325,weakness:'悪',retreat:1,attack:['サイコチャージ','',{'超':1},'自分のエネルギーゾーンから超エネルギーを1個出し、このポケモンにつける。']},
+    'A3-072': {name:'ブーピッグ',hp:110,type:'超',stage:'1進化',dex:326,weakness:'悪',retreat:1,attack:['しねんのずつき','70',{'超':1,'無':2},'']}
+  };
+  for (const [id,record] of Object.entries(a3PsychicCards069To072)) {
+    const card=details[id];
+    assert.equal(card.nameJa,record.name,id+' print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,['無'],id+' Retreat icon');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields and Energy cost'
+    );
+  }
+
   const megaPinsir=details['B1-002'];
   assert.equal(megaPinsir.nameJa,'メガカイロスex','Mega Pinsir ex print identity');
   assert.equal(megaPinsir.hp,170,'Mega Pinsir ex HP');
