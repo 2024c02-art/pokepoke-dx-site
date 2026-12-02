@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,252**
-- Pokémon with one or more detail-field gaps to review: **2,306**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,256**
+- Pokémon with one or more detail-field gaps to review: **2,302**
 - Pokémon records missing attack entries: **219**
-- Attack entries missing Energy-cost data: **2,112** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,106**
+- Attack entries missing Energy-cost data: **2,108** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,102**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **124** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,284**
+- Pokémon records missing Weakness data: **121** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,280**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1577,3 +1577,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Completed the A3-122 ライジングロード Ability with its exact once-per-turn Bench-to-Active switch text. Added full field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness or no-Weakness state, Retreat, attack Energy costs, damage/effect text, and Ability text.
 - Audit delta: **1,248 complete / 2,310 incomplete → 1,252 complete / 2,306 incomplete**; null Weakness fields **125 → 124** (A3-124 is now explicitly recorded as having no Weakness); missing Retreat Costs **2,288 → 2,284**; attack Energy-cost gaps **2,116 → 2,112**; missing explicit attack effect fields **2,110 → 2,106**. Ability field gaps remain **295**; missing attack-list records remain **219**; total attack entries remain **3,443**; missing damage notation remains **0**.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-121 through /A3-124; card-face/effect cross-checks https://wikiwiki.jp/poke-poke/クレッフィ, https://tcgpocket.centropkmn.com/ja_JP/a3/122-solgaleo-ex, https://pocketcards.net/card/magearna-a3-123, https://pokemongo-raku.com/post115730, and https://gamevika.com/ja/ptcgp/card/a3-124-drampa; official National Pokédex references https://zukan.pokemon.co.jp/detail/0707, /0791, /0801, and /0780. Card references are community-maintained; National Pokédex references are official.
+
+
+## Verified Japanese detail batch — A3-125 to A3-128（2026-12-02）
+
+- Completed four print records: A3-125 ジャラコ, A3-126 ジャランゴ, A3-127 ジャラランガ, and A3-128 ケンタロス.
+- Added National Pokédex numbers 782, 783, 784, and 128; explicitly recorded no Weakness ("—") for the three Dragon-type cards and Fighting Weakness (+20) for Tauros; and supplied Retreat Costs 1, 2, 2, and 2.
+- Completed ずつき (Colorless ×1, 20), ドラゴンクロー (Lightning ×1 + Fighting ×1, 60), スケイルノイズ (Lightning ×1 + Fighting ×1, 130; the opponent's next turn, this Pokémon takes 30 more damage from attacks), and つきあげる (Colorless ×3, 50+; flip one coin and add 50 damage on heads).
+- Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/no-Weakness state, Retreat, attack Energy costs, damage notation, and exact Japanese effects.
+- Audit delta: **1,252 complete / 2,306 incomplete → 1,256 complete / 2,302 incomplete**; null Weakness fields **124 → 121** (the three Dragon cards are now explicitly marked as having no Weakness); missing Retreat Costs **2,284 → 2,280**; attack Energy-cost gaps **2,112 → 2,108**; missing explicit attack effect fields **2,106 → 2,102**. Ability gaps remain **295**; missing attack-list records remain **219**; total attack entries remain **3,443**; missing damage notation remains **0**.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-125 through /A3-128; card-face/effect cross-checks https://wikiwiki.jp/poke-poke/カード一覧/ドラゴンタイプ, https://wikiwiki.jp/poke-poke/ジャランゴ, https://wikiwiki.jp/poke-poke/ジャラランガ, https://wikiwiki.jp/poke-poke/ケンタロス, and https://note.com/puqqu/n/n9f35e8d2dd19; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0782, /0783, /0784, and /0128. Card indexes are community-maintained; National Pokédex pages are official.

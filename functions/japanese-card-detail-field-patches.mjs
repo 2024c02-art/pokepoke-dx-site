@@ -9,6 +9,61 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-125": {
+    nameJa: "ジャラコ",
+    nationalDexNumber: 782,
+    weaknessText: "—",
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ずつき",
+      cost: { "無": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-126": {
+    nameJa: "ジャランゴ",
+    nationalDexNumber: 783,
+    weaknessText: "—",
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ドラゴンクロー",
+      cost: { "雷": 1, "闘": 1 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+  "A3-127": {
+    nameJa: "ジャラランガ",
+    nationalDexNumber: 784,
+    weaknessText: "—",
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "スケイルノイズ",
+      cost: { "雷": 1, "闘": 1 },
+      damage: "130",
+      effect: "次の相手の番、このポケモンが受けるワザのダメージを+30する。"
+    }]
+  },
+  "A3-128": {
+    nameJa: "ケンタロス",
+    nationalDexNumber: 128,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "つきあげる",
+      cost: { "無": 3 },
+      damage: "50+",
+      effect: "コインを1回投げオモテなら、50ダメージ追加。"
+    }]
+  },
+
   "A3-121": {
     nameJa: "クレッフィ",
     nationalDexNumber: 707,

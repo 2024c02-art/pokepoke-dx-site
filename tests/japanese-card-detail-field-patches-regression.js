@@ -1141,6 +1141,64 @@ const assert=require('node:assert/strict');
     'A3-124 exact attack fields'
   );
 
+  const jangmoO=details['A3-125'];
+  assert.equal(jangmoO.nameJa,'ジャラコ','A3-125 print identity');
+  assert.equal(jangmoO.hp,60,'A3-125 HP');
+  assert.equal(jangmoO.typeJa,'ドラゴン','A3-125 Dragon type');
+  assert.equal(jangmoO.stageJa,'たね','A3-125 Basic stage');
+  assert.equal(jangmoO.nationalDexNumber,782,'A3-125 Pokédex number');
+  assert.equal(jangmoO.weaknessText,'—','A3-125 no Weakness');
+  assert.equal(jangmoO.retreatCost,1,'A3-125 Retreat Cost');
+  assert.deepEqual(jangmoO.retreatEnergyIcons,['無'],'A3-125 Retreat icon');
+  assert.deepEqual(
+    [jangmoO.attacks[0].name,jangmoO.attacks[0].damage,jangmoO.attacks[0].cost,jangmoO.attacks[0].effect],
+    ['ずつき','20',{'無':1},''],
+    'A3-125 exact attack fields'
+  );
+  const hakamoO=details['A3-126'];
+  assert.equal(hakamoO.nameJa,'ジャランゴ','A3-126 print identity');
+  assert.equal(hakamoO.hp,100,'A3-126 HP');
+  assert.equal(hakamoO.typeJa,'ドラゴン','A3-126 Dragon type');
+  assert.equal(hakamoO.stageJa,'1進化','A3-126 Stage 1');
+  assert.equal(hakamoO.nationalDexNumber,783,'A3-126 Pokédex number');
+  assert.equal(hakamoO.weaknessText,'—','A3-126 no Weakness');
+  assert.equal(hakamoO.retreatCost,2,'A3-126 Retreat Cost');
+  assert.deepEqual(hakamoO.retreatEnergyIcons,['無','無'],'A3-126 Retreat icons');
+  assert.deepEqual(
+    [hakamoO.attacks[0].name,hakamoO.attacks[0].damage,hakamoO.attacks[0].cost,hakamoO.attacks[0].effect],
+    ['ドラゴンクロー','60',{'雷':1,'闘':1},''],
+    'A3-126 exact attack fields'
+  );
+  const kommoO=details['A3-127'];
+  assert.equal(kommoO.nameJa,'ジャラランガ','A3-127 print identity');
+  assert.equal(kommoO.hp,150,'A3-127 HP');
+  assert.equal(kommoO.typeJa,'ドラゴン','A3-127 Dragon type');
+  assert.equal(kommoO.stageJa,'2進化','A3-127 Stage 2');
+  assert.equal(kommoO.nationalDexNumber,784,'A3-127 Pokédex number');
+  assert.equal(kommoO.weaknessText,'—','A3-127 no Weakness');
+  assert.equal(kommoO.retreatCost,2,'A3-127 Retreat Cost');
+  assert.deepEqual(kommoO.retreatEnergyIcons,['無','無'],'A3-127 Retreat icons');
+  assert.deepEqual(
+    [kommoO.attacks[0].name,kommoO.attacks[0].damage,kommoO.attacks[0].cost,kommoO.attacks[0].effect],
+    ['スケイルノイズ','130',{'雷':1,'闘':1},'次の相手の番、このポケモンが受けるワザのダメージを+30する。'],
+    'A3-127 exact attack fields'
+  );
+  const tauros=details['A3-128'];
+  assert.equal(tauros.nameJa,'ケンタロス','A3-128 print identity');
+  assert.equal(tauros.hp,100,'A3-128 HP');
+  assert.equal(tauros.typeJa,'無色','A3-128 Colorless type');
+  assert.equal(tauros.stageJa,'たね','A3-128 Basic stage');
+  assert.equal(tauros.nationalDexNumber,128,'A3-128 Pokédex number');
+  assert.equal(tauros.weaknessText,'闘','A3-128 Fighting Weakness');
+  assert.equal(tauros.weaknessValue,'+20','A3-128 Weakness modifier');
+  assert.equal(tauros.retreatCost,2,'A3-128 Retreat Cost');
+  assert.deepEqual(tauros.retreatEnergyIcons,['無','無'],'A3-128 Retreat icons');
+  assert.deepEqual(
+    [tauros.attacks[0].name,tauros.attacks[0].damage,tauros.attacks[0].cost,tauros.attacks[0].effect],
+    ['つきあげる','50+',{'無':3},'コインを1回投げオモテなら、50ダメージ追加。'],
+    'A3-128 exact attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
