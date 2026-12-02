@@ -13,6 +13,8 @@ const TIMEOUT = 45000;
   const dataResponses = [];
   const pageErrors = [];
   const browserConsoleErrors = [];
+  let attackDiagnostic = null;
+  page.on('console', message => { if(message.type()==='error') browserConsoleErrors.push(message.text()); });
 
   page.on('response', response => {
     const url = response.url();
@@ -312,6 +314,7 @@ const TIMEOUT = 45000;
         defenderHpBefore: simulator.o.active.hp
       };
     });
+    attackDiagnostic = battleAttack.runtimePatchProbe;
     const liveAttackButton = page.locator('#smoke-attack-button');
     await liveAttackButton.waitFor({ state: 'visible', timeout: TIMEOUT });
     const liveAttackButtonState = await liveAttackButton.evaluate(button => ({
@@ -373,7 +376,7 @@ const TIMEOUT = 45000;
       htmlLength: document.documentElement?.outerHTML?.length || 0
     })).catch(() => null);
     console.error('[pack browser smoke] State: ' + JSON.stringify({
-      details, dataResponses, pageErrors, browserConsoleErrors,
+      details, dataResponses, pageErrors, browserConsoleErrors, attackDiagnostic,
       runtimePatchProbe: (() => { try { return document.documentElement.outerHTML.includes('battle attack state unification patch v2'); } catch(error) { return String(error); } })(),
       runtimeAttackSource: (() => {
         try {
