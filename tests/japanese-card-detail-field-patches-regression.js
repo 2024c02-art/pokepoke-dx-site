@@ -19,6 +19,19 @@ const assert=require('node:assert/strict');
   const details=JSON.parse(JSON.stringify(raw));
   applyJapaneseCardDetailFieldPatches(details);
 
+  const verifiedTrainerTools={
+    'A3-146':['どくバリ','ポケモンのどうぐ','このカードをつけているポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、ワザを使ったポケモンをどくにする。'],
+    'A3-147':['リーフマント','ポケモンのどうぐ','このカードをつけている草ポケモンの最大HPを+30する。']
+  };
+  for(const [id,[name,subtype,effect]] of Object.entries(verifiedTrainerTools)){
+    const card=details[id];
+    assert.ok(card,id+' Trainer Tool record');
+    assert.equal(card.nameJa,name,id+' Trainer Tool name');
+    assert.equal(card.trainerTypeJa,subtype,id+' Trainer subtype');
+    assert.equal(card.cardEffectAvailable,true,id+' Trainer effect availability');
+    assert.equal(card.cardEffectText,effect,id+' exact Japanese Trainer Tool effect');
+  }
+
   const trainerExpected={
     'A3-142':['おおきいマラサダ','グッズ','自分のバトルポケモンのHPを10回復し、特殊状態もランダムに1つ回復。'],
     'A3-143':['おさかなネット','グッズ','自分のトラッシュから水タイプのたねポケモンをランダムに1枚、手札に加える。'],

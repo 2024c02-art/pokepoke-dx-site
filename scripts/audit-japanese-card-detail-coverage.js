@@ -72,6 +72,24 @@ function audit(html, fieldPatches = {}) {
       }
       card.cardEffectText = patch.cardEffectText;
     }
+    if (Object.prototype.hasOwnProperty.call(patch, 'trainerTypeJa')) {
+      if (card.trainerTypeJa != null && card.trainerTypeJa !== patch.trainerTypeJa) {
+        throw new Error('Japanese card detail audit found conflicting Trainer subtype for ' + id);
+      }
+      card.trainerTypeJa = patch.trainerTypeJa;
+    }
+    if (Object.prototype.hasOwnProperty.call(patch, 'cardEffectAvailable')) {
+      if (card.cardEffectAvailable != null && card.cardEffectAvailable !== patch.cardEffectAvailable) {
+        throw new Error('Japanese card detail audit found conflicting Trainer effect-availability flag for ' + id);
+      }
+      card.cardEffectAvailable = patch.cardEffectAvailable;
+    }
+    if (Object.prototype.hasOwnProperty.call(patch, 'cardEffectText')) {
+      if (card.cardEffectText != null && card.cardEffectText !== patch.cardEffectText) {
+        throw new Error('Japanese card detail audit found conflicting Trainer effect text for ' + id);
+      }
+      card.cardEffectText = patch.cardEffectText;
+    }
     if (Object.prototype.hasOwnProperty.call(patch, 'weaknessText')) {
       const canReplace = (patch.replaceWeaknessText || []).includes(card.weaknessText);
       if (card.weaknessText != null && card.weaknessText !== patch.weaknessText && !canReplace) {

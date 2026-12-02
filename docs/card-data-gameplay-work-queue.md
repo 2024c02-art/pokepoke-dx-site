@@ -20,8 +20,8 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Pokémon records missing Retreat Cost data: **2,259**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
-- Trainer print records with non-empty effect text: **103**
-- Trainer print records with effect-text gaps: **221**
+- Trainer print records with non-empty effect text: **105**
+- Trainer print records with effect-text gaps: **219**
 
 These are **field-completeness review candidates**, not proof that every null/empty field is incorrect on the printed card. In particular, a blank field must be checked against the matching Japanese print before filling it; never infer Retreat Cost, Weakness, Energy cost, or effect text. The audit artifact lists the exact print IDs and missing fields. The four embedded records outside the current catalogue are not counted as catalogue coverage.
 
@@ -1659,3 +1659,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and per-print regression checks for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat (including zero-cost Retreat), attack Energy costs, damage/effect text, and the complete Ability. The effect-only Rockruff attack is tested with an explicit blank damage value and is not counted as missing numeric damage.
 - Audit delta: **1,273 complete / 2,285 incomplete → 1,277 complete / 2,281 incomplete**; missing attack-list records **219 → 218**; total attack entries **3,443 → 3,444**; missing Retreat Costs **2,263 → 2,259**; attack Energy-cost gaps **2,091 → 2,087**; missing explicit attack effect fields **2,085 → 2,081**. Null Weakness fields remain **121** because all four raw records contained a +20 modifier; Ability audit gaps remain **295**; missing damage notation remains **0**.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-167, /A3-168, /A3-169, and /A3-172; card-face and field cross-checks https://gamevika.com/ja/ptcgp/card/a3-167-cutiefly, https://w.atwiki.jp/pokemontcg/pages/676.html, https://gamevika.com/ja/ptcgp/card/a3-169-sandygast, https://tcgpocket.centropkmn.com/ja_JP/a3/172-rockruff, and https://pokemonlore.com/ja/tcg-pocket/a3-172; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0742, /0764, /0769, and /0744. Card databases/Wiki are community-maintained; National Pokédex entries are official.
+
+
+## Verified Japanese Trainer Tool detail batch — A3-146 / A3-147（2026-12-02）
+
+- Completed A3-146 どくバリ and A3-147 リーフマント, retaining the printed subtype ポケモンのどうぐ for both.
+- Added どくバリ's full effect: when the Pokémon this Tool is attached to is in the Active Spot and takes attack damage from an opponent's Pokémon, Poison the attacking Pokémon.
+- Added リーフマント's full effect: the Grass Pokémon this Tool is attached to gets +30 maximum HP.
+- Added field-level regressions for both print IDs, names, subtype, effect-availability flags, and exact Japanese effect text. Updated Trainer effect-text audit expectations.
+- Trainer effect audit delta: complete effect-text records **103 → 105 / 324**; effect-text gaps **221 → 219 / 324**. No Pokémon field-completeness counts changed. No Trainer gameplay handler, deck eligibility, or collection-only flag was changed; this batch restores printed card detail text only.
+- Sources: Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-146 and https://www.pokemontcgpocket.app/ja/card/A3-147; Japanese Trainer index https://wikiwiki.jp/poke-poke/カード一覧/トレーナーズ; card detail cross-check https://wikiwiki.jp/poke-poke/リーフマント and https://www.pokemontcgpocket.app/ja/card/A3-146. These card databases/Wiki pages are community-maintained; printed card text was checked per print ID.

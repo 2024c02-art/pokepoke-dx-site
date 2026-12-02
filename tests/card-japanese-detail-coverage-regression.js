@@ -19,8 +19,8 @@ assert.equal(summary.missingJapaneseDetails, 0);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
 assert.equal(summary.trainerPrintRecords,324);
-assert.equal(summary.trainerEffectTextCompleteRecords,103);
-assert.equal(summary.trainerEffectTextGapRecords,221);
+assert.equal(summary.trainerEffectTextCompleteRecords,105);
+assert.equal(summary.trainerEffectTextGapRecords,219);
 const incompletePokemonById = new Map(report.incompletePokemonDetails.map(record => [record.id, record]));
 assert.equal(incompletePokemonById.has('A1A-001'), false,
   'Exeggcute has a non-damaging Energy-acceleration attack; missing damage is intentional');
@@ -57,6 +57,8 @@ for (const [id,name,effect] of [
   ['A3-143','おさかなネット','自分のトラッシュから水タイプのたねポケモンをランダムに1枚、手札に加える。'],
   ['A3-144','ふしぎなアメ','自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)'],
   ['A3-145','ロトム図鑑','自分の山札を上から1枚見て、もとにもどす。のぞむなら、自分の山札を切る。']
+  ['A3-146','どくバリ','ポケモンのどうぐ','このカードをつけているポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、ワザを使ったポケモンをどくにする。'],
+  ['A3-147','リーフマント','ポケモンのどうぐ','このカードをつけている草ポケモンの最大HPを+30する。'],
 ]) {
   assert.equal(patchedTrainerDetails[id].nameJa,name,id+' Trainer print name');
   assert.equal(patchedTrainerDetails[id].trainerTypeJa,'グッズ',id+' Trainer subtype');
