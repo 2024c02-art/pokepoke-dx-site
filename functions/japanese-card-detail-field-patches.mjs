@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A4-013": {
+    nameJa: "ハネッコ",
+    nationalDexNumber: 187,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "たいあたり",
+      cost: { "草": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A4-014": {
+    nameJa: "ポポッコ",
+    nationalDexNumber: 188,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "タネばくだん",
+      cost: { "草": 1 },
+      damage: "40",
+      effect: ""
+    }]
+  },
+  "A4-015": {
+    nameJa: "ワタッコ",
+    nationalDexNumber: 189,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "かいてんアタック",
+      cost: { "草": 1 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+  "A4-016": {
+    nameJa: "ヒマナッツ",
+    nationalDexNumber: 191,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ちょっとすいとる",
+      cost: { "草": 1 },
+      damage: "20",
+      effect: "このポケモンのHPを10回復。"
+    }]
+  },
+
   "A4-009": {
     nameJa: "ベイリーフ",
     nationalDexNumber: 153,

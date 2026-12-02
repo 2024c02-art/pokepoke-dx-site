@@ -2362,6 +2362,71 @@ const assert=require('node:assert/strict');
     'A4-012 exact Japanese attack fields'
   );
 
+  const hoppip=details['A4-013'];
+  assert.equal(hoppip.nameJa,'ハネッコ','A4-013 print identity');
+  assert.equal(hoppip.hp,50,'A4-013 HP');
+  assert.equal(hoppip.typeJa,'草','A4-013 Grass type');
+  assert.equal(hoppip.stageJa,'たね','A4-013 Basic stage');
+  assert.equal(hoppip.nationalDexNumber,187,'A4-013 Pokédex number');
+  assert.equal(hoppip.weaknessText,'炎','A4-013 Fire Weakness');
+  assert.equal(hoppip.weaknessValue,'+20','A4-013 Weakness modifier');
+  assert.equal(hoppip.retreatCost,1,'A4-013 Retreat Cost');
+  assert.deepEqual(hoppip.retreatEnergyIcons,['無'],'A4-013 Retreat icon');
+  assert.deepEqual(
+    [hoppip.attacks[0].name,hoppip.attacks[0].damage,hoppip.attacks[0].cost,hoppip.attacks[0].effect],
+    ['たいあたり','20',{'草':1},''],
+    'A4-013 exact Japanese attack fields'
+  );
+  const skiploom=details['A4-014'];
+  assert.equal(skiploom.nameJa,'ポポッコ','A4-014 print identity');
+  assert.equal(skiploom.hp,70,'A4-014 HP');
+  assert.equal(skiploom.typeJa,'草','A4-014 Grass type');
+  assert.equal(skiploom.stageJa,'1進化','A4-014 Stage 1');
+  assert.equal(skiploom.nationalDexNumber,188,'A4-014 Pokédex number');
+  assert.equal(skiploom.weaknessText,'炎','A4-014 Fire Weakness');
+  assert.equal(skiploom.weaknessValue,'+20','A4-014 Weakness modifier');
+  assert.equal(skiploom.retreatCost,1,'A4-014 Retreat Cost');
+  assert.deepEqual(skiploom.retreatEnergyIcons,['無'],'A4-014 Retreat icon');
+  assert.deepEqual(
+    [skiploom.attacks[0].name,skiploom.attacks[0].damage,skiploom.attacks[0].cost,skiploom.attacks[0].effect],
+    ['タネばくだん','40',{'草':1},''],
+    'A4-014 exact Japanese attack fields'
+  );
+  const jumpluff=details['A4-015'];
+  assert.equal(jumpluff.nameJa,'ワタッコ','A4-015 print identity');
+  assert.equal(jumpluff.hp,120,'A4-015 HP');
+  assert.equal(jumpluff.typeJa,'草','A4-015 Grass type');
+  assert.equal(jumpluff.stageJa,'2進化','A4-015 Stage 2');
+  assert.equal(jumpluff.nationalDexNumber,189,'A4-015 Pokédex number');
+  assert.equal(jumpluff.weaknessText,'炎','A4-015 Fire Weakness');
+  assert.equal(jumpluff.weaknessValue,'+20','A4-015 Weakness modifier');
+  assert.equal(jumpluff.retreatCost,1,'A4-015 Retreat Cost');
+  assert.deepEqual(jumpluff.retreatEnergyIcons,['無'],'A4-015 Retreat icon');
+  assert.deepEqual(
+    [jumpluff.attacks[0].name,jumpluff.attacks[0].damage,jumpluff.attacks[0].cost,jumpluff.attacks[0].effect],
+    ['かいてんアタック','60',{'草':1},''],
+    'A4-015 exact Japanese attack fields'
+  );
+  assert.deepEqual(japaneseAbilityPatches['A4-015'],[{
+    name:'コットンフライト',
+    effect:'このポケモンがいるかぎり、自分のバトルポケモンのにげるためのエネルギーを、すべてなくす。'
+  }],'A4-015 exact Japanese Ability registry');
+  const sunkern=details['A4-016'];
+  assert.equal(sunkern.nameJa,'ヒマナッツ','A4-016 print identity');
+  assert.equal(sunkern.hp,40,'A4-016 HP');
+  assert.equal(sunkern.typeJa,'草','A4-016 Grass type');
+  assert.equal(sunkern.stageJa,'たね','A4-016 Basic stage');
+  assert.equal(sunkern.nationalDexNumber,191,'A4-016 Pokédex number');
+  assert.equal(sunkern.weaknessText,'炎','A4-016 Fire Weakness');
+  assert.equal(sunkern.weaknessValue,'+20','A4-016 Weakness modifier');
+  assert.equal(sunkern.retreatCost,1,'A4-016 Retreat Cost');
+  assert.deepEqual(sunkern.retreatEnergyIcons,['無'],'A4-016 Retreat icon');
+  assert.deepEqual(
+    [sunkern.attacks[0].name,sunkern.attacks[0].damage,sunkern.attacks[0].cost,sunkern.attacks[0].effect],
+    ['ちょっとすいとる','20',{'草':1},'このポケモンのHPを10回復。'],
+    'A4-016 exact Japanese self-healing attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
