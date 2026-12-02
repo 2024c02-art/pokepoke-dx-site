@@ -1260,6 +1260,67 @@ const assert=require('node:assert/strict');
     'A3-132 exact attack fields'
   );
 
+  const pikipek=details['A3-133'];
+  assert.equal(pikipek.nameJa,'ツツケラ','A3-133 print identity');
+  assert.equal(pikipek.hp,50,'A3-133 HP');
+  assert.equal(pikipek.typeJa,'無色','A3-133 Colorless type');
+  assert.equal(pikipek.stageJa,'たね','A3-133 Basic stage');
+  assert.equal(pikipek.nationalDexNumber,731,'A3-133 Pokédex number');
+  assert.equal(pikipek.weaknessText,'雷','A3-133 Lightning Weakness');
+  assert.equal(pikipek.weaknessValue,'+20','A3-133 Weakness modifier');
+  assert.equal(pikipek.retreatCost,1,'A3-133 Retreat Cost');
+  assert.deepEqual(pikipek.retreatEnergyIcons,['無'],'A3-133 Retreat icon');
+  assert.deepEqual(
+    [pikipek.attacks[0].name,pikipek.attacks[0].damage,pikipek.attacks[0].cost,pikipek.attacks[0].effect],
+    ['つつく','20',{'無':1},''],
+    'A3-133 exact attack fields'
+  );
+  const trumbeak=details['A3-134'];
+  assert.equal(trumbeak.nameJa,'ケララッパ','A3-134 print identity');
+  assert.equal(trumbeak.hp,80,'A3-134 HP');
+  assert.equal(trumbeak.typeJa,'無色','A3-134 Colorless type');
+  assert.equal(trumbeak.stageJa,'1進化','A3-134 Stage 1');
+  assert.equal(trumbeak.nationalDexNumber,732,'A3-134 Pokédex number');
+  assert.equal(trumbeak.weaknessText,'雷','A3-134 Lightning Weakness');
+  assert.equal(trumbeak.weaknessValue,'+20','A3-134 Weakness modifier');
+  assert.equal(trumbeak.retreatCost,1,'A3-134 Retreat Cost');
+  assert.deepEqual(trumbeak.retreatEnergyIcons,['無'],'A3-134 Retreat icon');
+  assert.deepEqual(
+    [trumbeak.attacks[0].name,trumbeak.attacks[0].damage,trumbeak.attacks[0].cost,trumbeak.attacks[0].effect],
+    ['かっくう','30',{'無':1},''],
+    'A3-134 exact attack fields'
+  );
+  const toucannon=details['A3-135'];
+  assert.equal(toucannon.nameJa,'ドデカバシ','A3-135 print identity');
+  assert.equal(toucannon.hp,140,'A3-135 HP');
+  assert.equal(toucannon.typeJa,'無色','A3-135 Colorless type');
+  assert.equal(toucannon.stageJa,'2進化','A3-135 Stage 2');
+  assert.equal(toucannon.nationalDexNumber,733,'A3-135 Pokédex number');
+  assert.equal(toucannon.weaknessText,'雷','A3-135 Lightning Weakness');
+  assert.equal(toucannon.weaknessValue,'+20','A3-135 Weakness modifier');
+  assert.equal(toucannon.retreatCost,2,'A3-135 Retreat Cost');
+  assert.deepEqual(toucannon.retreatEnergyIcons,['無','無'],'A3-135 Retreat icons');
+  assert.deepEqual(
+    [toucannon.attacks[0].name,toucannon.attacks[0].damage,toucannon.attacks[0].cost,toucannon.attacks[0].effect],
+    ['ドリルくちばし','70',{'無':1},''],
+    'A3-135 exact attack fields'
+  );
+  const yungoos=details['A3-136'];
+  assert.equal(yungoos.nameJa,'ヤングース','A3-136 print identity');
+  assert.equal(yungoos.hp,60,'A3-136 HP');
+  assert.equal(yungoos.typeJa,'無色','A3-136 Colorless type');
+  assert.equal(yungoos.stageJa,'たね','A3-136 Basic stage');
+  assert.equal(yungoos.nationalDexNumber,734,'A3-136 Pokédex number');
+  assert.equal(yungoos.weaknessText,'闘','A3-136 Fighting Weakness');
+  assert.equal(yungoos.weaknessValue,'+20','A3-136 Weakness modifier');
+  assert.equal(yungoos.retreatCost,1,'A3-136 Retreat Cost');
+  assert.deepEqual(yungoos.retreatEnergyIcons,['無'],'A3-136 Retreat icon');
+  assert.deepEqual(
+    [yungoos.attacks[0].name,yungoos.attacks[0].damage,yungoos.attacks[0].cost,yungoos.attacks[0].effect],
+    ['たいあたり','20',{'無':1},''],
+    'A3-136 exact attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
