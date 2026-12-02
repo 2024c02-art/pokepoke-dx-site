@@ -115,6 +115,19 @@ const assert = require('node:assert/strict');
   assert.match(battle.getAttackAvailability('player', inst, attack).reason, /今の番ワザを使えません/,
     'temporary attack locks must remain in force');
 
+  // CPU attacks use the same availability gate, but are legal only on the CPU turn.
+  inst.status = null;
+  inst.attackBlockedUntilTurn = 0;
+  const cpuActive = { cardId: 'attacker', energies: ['Fire'], status: null, attackBlockedUntilTurn: 0 };
+  battle.p = { active: { cardId: 'defender' } };
+  battle.o = { active: cpuActive };
+  battle.currentSide = 'opp';
+  assert.deepEqual(battle.getAttackAvailability('opp', cpuActive, attack), { ok: true, reason: '' },
+    'a legal CPU attack must remain available during the CPU turn');
+  battle.currentSide = 'player';
+  assert.equal(battle.getAttackAvailability('opp', cpuActive, attack).reason, '自分の番ではありません',
+    'the CPU must not attack during the player turn');
+
   console.log('Battle shared attack-state regressions passed.');
 })().catch(error => {
   console.error(error);
