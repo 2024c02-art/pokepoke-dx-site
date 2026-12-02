@@ -1804,7 +1804,7 @@ const assert=require('node:assert/strict');
   }],'A3-187 exact Japanese Ability registry');
 
 
-  const a3GuardianExBatch = {  const a3GuardianExBatch = {
+  const a3GuardianExBatch = {
     'A3-180': {
       name:'ジュナイパーex',hp:170,type:'草',stage:'2進化',dex:724,weakness:'炎',retreat:1,
       attacks:[
