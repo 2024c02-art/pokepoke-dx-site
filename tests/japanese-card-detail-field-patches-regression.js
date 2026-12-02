@@ -2213,6 +2213,31 @@ const assert=require('node:assert/strict');
     assert.equal(card.weaknessValue,null,id+' no Weakness modifier is printed');
   }
 
+  const a4FirstGrassEvolutionBatch = {
+    'A4-001': {name:'ナゾノクサ',hp:50,type:'草',stage:'たね',dex:43,weakness:'炎',retreat:1,attack:['どくのこな','10',{'草':1},'相手のバトルポケモンをどくにする。']},
+    'A4-002': {name:'クサイハナ',hp:80,type:'草',stage:'1進化',dex:44,weakness:'炎',retreat:1,attack:['リーフステップ','40',{'草':2},'']},
+    'A4-003': {name:'キレイハナ',hp:130,type:'草',stage:'2進化',dex:182,weakness:'炎',retreat:1,attack:['はなびらのまい','60x',{'草':2},'コインを3回投げ、オモテの数×60ダメージ。このポケモンをこんらんにする。']},
+    'A4-004': {name:'モンジャラ',hp:80,type:'草',stage:'たね',dex:114,weakness:'炎',retreat:2,attack:['ねむりごな','20',{'草':1,'無':1},'相手のバトルポケモンをねむりにする。']}
+  };
+  for(const [id,record] of Object.entries(a4FirstGrassEvolutionBatch)){
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields'
+    );
+  }
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
