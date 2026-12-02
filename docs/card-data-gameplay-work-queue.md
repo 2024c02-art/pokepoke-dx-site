@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,240**
-- Pokémon with one or more detail-field gaps to review: **2,318**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,244**
+- Pokémon with one or more detail-field gaps to review: **2,314**
 - Pokémon records missing attack entries: **219**
-- Attack entries missing Energy-cost data: **2,124** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,118**
+- Attack entries missing Energy-cost data: **2,120** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,114**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,296**
+- Pokémon records missing Retreat Cost data: **2,292**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1547,3 +1547,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, Ability text, attack Energy costs, damage, and exact Japanese effects.
 - Audit delta: **1,236 complete / 2,322 incomplete → 1,240 complete / 2,318 incomplete**; missing Retreat Costs **2,300 → 2,296**; attack Energy-cost gaps **2,128 → 2,124**; missing explicit attack effect fields **2,122 → 2,118**. Missing Weakness fields remain **125** because all four source rows already contained a +20 modifier rather than a null field. Missing attack-list records remain **219**; total attack entries remain **3,443**; missing damage notation remains **0**.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-109 through /A3-112 and their card-face images (directly checked); independent A3-109 card cross-check https://tcgdex.fr/database/tcgp-pokemon-tcg-pocket/A3-celestial-guardians/109-alolan-persian; A3-109 to A3-112 card-face/effect cross-checks https://gamepedia.jp/pokemon-tcgp/card/6256, /6257, /6258, and /6259; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0053-1, /0088-1, /0089-1, and /0359. Card pages/indexes are community-maintained; National Pokédex entries are official.
+
+
+## Verified Japanese detail batch — A3-113 to A3-116（2026-12-02）
+
+- Completed four Dark-type Japanese Pokémon print records: A3-113 ヤブクロン, A3-114 ダストダス, A3-115 ヒドイデ, and A3-116 ドヒドイデ.
+- Added National Pokédex numbers 568, 569, 747, and 748; corrected each Weakness to Fighting (+20); and supplied Retreat Costs 1, 3, 2, and 2 with exact Colorless Energy icons.
+- Completed はたく (Darkness ×1, 20), どくのいき (Darkness ×2 + Colorless ×1, 70; Poison the opponent's Active Pokémon), つきさす (Darkness ×1, 20), and とげキャノン (Darkness ×1, 20×; flip four coins and deal 20 damage per heads).
+- Added all four IDs to global Japanese detail coverage and field-level tests for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy costs, damage notation, and exact Japanese effects.
+- Audit delta: **1,240 complete / 2,318 incomplete → 1,244 complete / 2,314 incomplete**; missing Retreat Costs **2,296 → 2,292**; attack Energy-cost gaps **2,124 → 2,120**; missing explicit attack effect fields **2,118 → 2,114**. Null Weakness fields remain **125** because all four records contained a +20 modifier; Ability gaps remain **295**; missing attack-list records remain **219**; total attack entries remain **3,443**; missing damage notation remains **0**.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-113 through /A3-116; individual card-face and field cross-checks https://tcgpocket.centropkmn.com/ja_JP/a3/113-trubbish, https://gamevika.com/ja/ptcgp/card/a3-114-garbodor, https://gamepedia.jp/pokemon-tcgp/card/6261, https://gamepedia.jp/pokemon-tcgp/card/6262, and https://gamevika.com/ja/ptcgp/card/a3-116-toxapex; official National Pokédex pages https://zukan.pokemon.co.jp/detail/0568, /0569, /0747, and /0748. Card pages/indexes are community-maintained; National Pokédex pages are official.

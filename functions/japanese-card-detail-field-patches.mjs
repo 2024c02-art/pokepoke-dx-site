@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-113": {
+    nameJa: "ヤブクロン",
+    nationalDexNumber: 568,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "はたく",
+      cost: { "悪": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-114": {
+    nameJa: "ダストダス",
+    nationalDexNumber: 569,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "どくのいき",
+      cost: { "悪": 2, "無": 1 },
+      damage: "70",
+      effect: "相手のバトルポケモンをどくにする。"
+    }]
+  },
+  "A3-115": {
+    nameJa: "ヒドイデ",
+    nationalDexNumber: 747,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "つきさす",
+      cost: { "悪": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-116": {
+    nameJa: "ドヒドイデ",
+    nationalDexNumber: 748,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "とげキャノン",
+      cost: { "悪": 1 },
+      damage: "20x",
+      effect: "コインを4回投げ、オモテの数×20ダメージ。"
+    }]
+  },
+
   "A3-109": {
     nameJa: "アローラペルシアン",
     nationalDexNumber: 53,

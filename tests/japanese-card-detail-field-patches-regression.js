@@ -955,6 +955,67 @@ const assert=require('node:assert/strict');
     'A3-112 exact attack fields'
   );
 
+  const trubbish=details['A3-113'];
+  assert.equal(trubbish.nameJa,'ヤブクロン','A3-113 print identity');
+  assert.equal(trubbish.hp,60,'A3-113 HP');
+  assert.equal(trubbish.typeJa,'悪','A3-113 Dark type');
+  assert.equal(trubbish.stageJa,'たね','A3-113 Basic stage');
+  assert.equal(trubbish.nationalDexNumber,568,'A3-113 Pokédex number');
+  assert.equal(trubbish.weaknessText,'闘','A3-113 Fighting Weakness');
+  assert.equal(trubbish.weaknessValue,'+20','A3-113 Weakness modifier');
+  assert.equal(trubbish.retreatCost,1,'A3-113 Retreat Cost');
+  assert.deepEqual(trubbish.retreatEnergyIcons,['無'],'A3-113 Retreat icon');
+  assert.deepEqual(
+    [trubbish.attacks[0].name,trubbish.attacks[0].damage,trubbish.attacks[0].cost,trubbish.attacks[0].effect],
+    ['はたく','20',{'悪':1},''],
+    'A3-113 exact attack fields'
+  );
+  const garbodor=details['A3-114'];
+  assert.equal(garbodor.nameJa,'ダストダス','A3-114 print identity');
+  assert.equal(garbodor.hp,120,'A3-114 HP');
+  assert.equal(garbodor.typeJa,'悪','A3-114 Dark type');
+  assert.equal(garbodor.stageJa,'1進化','A3-114 Stage 1');
+  assert.equal(garbodor.nationalDexNumber,569,'A3-114 Pokédex number');
+  assert.equal(garbodor.weaknessText,'闘','A3-114 Fighting Weakness');
+  assert.equal(garbodor.weaknessValue,'+20','A3-114 Weakness modifier');
+  assert.equal(garbodor.retreatCost,3,'A3-114 Retreat Cost');
+  assert.deepEqual(garbodor.retreatEnergyIcons,['無','無','無'],'A3-114 Retreat icons');
+  assert.deepEqual(
+    [garbodor.attacks[0].name,garbodor.attacks[0].damage,garbodor.attacks[0].cost,garbodor.attacks[0].effect],
+    ['どくのいき','70',{'悪':2,'無':1},'相手のバトルポケモンをどくにする。'],
+    'A3-114 exact attack fields'
+  );
+  const mareanie=details['A3-115'];
+  assert.equal(mareanie.nameJa,'ヒドイデ','A3-115 print identity');
+  assert.equal(mareanie.hp,70,'A3-115 HP');
+  assert.equal(mareanie.typeJa,'悪','A3-115 Dark type');
+  assert.equal(mareanie.stageJa,'たね','A3-115 Basic stage');
+  assert.equal(mareanie.nationalDexNumber,747,'A3-115 Pokédex number');
+  assert.equal(mareanie.weaknessText,'闘','A3-115 Fighting Weakness');
+  assert.equal(mareanie.weaknessValue,'+20','A3-115 Weakness modifier');
+  assert.equal(mareanie.retreatCost,2,'A3-115 Retreat Cost');
+  assert.deepEqual(mareanie.retreatEnergyIcons,['無','無'],'A3-115 Retreat icons');
+  assert.deepEqual(
+    [mareanie.attacks[0].name,mareanie.attacks[0].damage,mareanie.attacks[0].cost,mareanie.attacks[0].effect],
+    ['つきさす','20',{'悪':1},''],
+    'A3-115 exact attack fields'
+  );
+  const toxapex=details['A3-116'];
+  assert.equal(toxapex.nameJa,'ドヒドイデ','A3-116 print identity');
+  assert.equal(toxapex.hp,110,'A3-116 HP');
+  assert.equal(toxapex.typeJa,'悪','A3-116 Dark type');
+  assert.equal(toxapex.stageJa,'1進化','A3-116 Stage 1');
+  assert.equal(toxapex.nationalDexNumber,748,'A3-116 Pokédex number');
+  assert.equal(toxapex.weaknessText,'闘','A3-116 Fighting Weakness');
+  assert.equal(toxapex.weaknessValue,'+20','A3-116 Weakness modifier');
+  assert.equal(toxapex.retreatCost,2,'A3-116 Retreat Cost');
+  assert.deepEqual(toxapex.retreatEnergyIcons,['無','無'],'A3-116 Retreat icons');
+  assert.deepEqual(
+    [toxapex.attacks[0].name,toxapex.attacks[0].damage,toxapex.attacks[0].cost,toxapex.attacks[0].effect],
+    ['とげキャノン','20x',{'悪':1},'コインを4回投げ、オモテの数×20ダメージ。'],
+    'A3-116 exact attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
