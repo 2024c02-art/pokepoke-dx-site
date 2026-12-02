@@ -1813,3 +1813,14 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to the global Pokémon coverage regression and field-level tests.
 - Audit delta: **1,309 complete / 2,249 incomplete → 1,313 complete / 2,245 incomplete**; missing Retreat Costs **2,227 → 2,223**; attack Energy-cost gaps **2,058 → 2,054**; missing explicit attack effect fields **2,052 → 2,048**. Missing Weakness fields remain **120** because the raw source records already contained +20; total attack entries remain **3,450**; missing attack-list records remain **214**; Ability field gaps remain **295**.
 - Sources: Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-204 through /A3-207; card-face and field cross-checks https://gamevika.com/ja/ptcgp/card/a3-204-lunala-ex, https://gamevika.com/en/ptcgp/card/a3-205-passimian-ex, https://gamevika.com/en/ptcgp/card/a3-206-alolan-muk-ex, and https://gamevika.com/en/ptcgp/card/a3-207-solgaleo-ex; Japanese print effect pages https://www.pokemontcgpocket.app/ja/card/A3-205, /A3-206, and /A3-207. National Pokédex entries: 792, 766, 89 (Alolan), and 791.
+
+
+
+## Verified Japanese detail batch — A3-208 / A3-209 / A3-210 / A3-211（2026-12-02）
+
+- Completed four Japanese prints: A3-208 グズマ, A3-209 リーリエ, A3-210 フシギダネ, and A3-211 フシギソウ.
+- Added the print-specific Supporter effects: グズマ discards all Pokémon Tools from all opposing Pokémon; リーリエ heals 60 HP from one Stage 2 Pokémon. Both remain classified as サポート.
+- Completed フシギダネ (Grass, 70 HP, Basic, National Pokédex 1, Fire Weakness +20, Retreat 1, つるのムチ: Grass ×1 + Colorless ×1, 40) and フシギソウ (Grass, 90 HP, Stage 1, National Pokédex 2, Fire Weakness +20, Retreat 2, はっぱカッター: Grass ×1 + Colorless ×2, 60).
+- Added per-print regression checks for both Supporter names/types/effects and both Pokémon records, including all attack costs and Retreat icons.
+- Audit delta: **1,313 complete / 2,245 incomplete → 1,315 complete / 2,243 incomplete**; missing Retreat Costs **2,223 → 2,221**; attack Energy-cost gaps **2,054 → 2,052**; missing explicit attack effect fields **2,048 → 2,046**. Missing Weakness fields remain **120** because the source rows already carried +20; total attack entries remain **3,450**; missing attack-list records remain **214**; Ability field gaps remain **295**. Trainer effect text complete records **121 → 123 / 324** and gaps **203 → 201 / 324**.
+- Sources: Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-208, /A3-209, /A3-210, and /A3-211; Supporter effect pages https://www.pokemontcgpocket.app/ja/card/A3-208 and https://www.pokemontcgpocket.app/ja/card/A3-209; Pokémon card-face and field cross-checks https://gamevika.com/en/ptcgp/card/a3-210-bulbasaur, https://gamevika.com/ja/ptcgp/card/a3-211-ivysaur, and https://tcgpocket.centropkmn.com/en_US/a3/210-bulbasaur. Official Pokédex page https://www.pokemon.com/pokedex/ confirms Bulbasaur #1 and Ivysaur #2.
