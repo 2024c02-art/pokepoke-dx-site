@@ -11,13 +11,13 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
 - Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,124**
-- Pokémon with one or more detail-field gaps to review: **2,432**
+- Pokémon with one or more detail-field gaps to review: **2,431**
 - Pokémon records missing attack entries: **228**
-- Attack entries missing Energy-cost data: **2,230** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,224**
+- Attack entries missing Energy-cost data: **2,229** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,223**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **128** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
-- Pokémon records missing Retreat Cost data: **2,410**
+- Pokémon records missing Retreat Cost data: **2,409**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1191,3 +1191,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex number 3 and regression assertions for card identity, HP, Weakness/modifier, Retreat icons, Energy cost, damage and Japanese effect text. Added B1a-004 to the global detail completeness regression.
 - Audit delta from the previous verified main baseline: **1,125 complete / 2,433 incomplete → 1,126 complete / 2,432 incomplete** Pokémon records; missing Retreat Costs **2,411 → 2,410**; missing attack Energy costs **2,231 → 2,230**; missing attack effect-text fields **2,225 → 2,224**.
 - Sources: Japanese card-face image and B1a-004 page https://www.pokemontcgpocket.app/ja/card/B1a-004 (community-maintained reference page; card-face image checked); independent cross-check https://gamevika.com/ja/ptcgp/card/b1a-004-mega-venusaur-ex.
+
+
+## Verified Japanese detail correction — B1a-020 メガカメックスex（2026-12-02）
+
+- Completed the print-level Japanese detail fields from the matching card-face image: Lightning Weakness (+20), Retreat Cost 3, and the exact attack cost (Water ×2 + Colorless ×1).
+- Preserved トリプルボンバード at 130 damage and its exact effect: if this Pokémon has 3 additional Water Energy attached, deal 50 damage to each of 2 opposing Benched Pokémon. Existing HP 230, Water type, and Stage 2 were retained after comparison.
+- Added National Pokédex number 9 and regression assertions for card identity, HP, Weakness/modifier, Retreat icons, Energy cost, damage, and Japanese effect text. Added B1a-020 to the global detail completeness regression.
+- Audit delta from the previous verified main baseline: **1,126 complete / 2,432 incomplete → 1,127 complete / 2,431 incomplete** Pokémon records; missing Retreat Costs **2,410 → 2,409**; missing attack Energy costs **2,230 → 2,229**; missing attack effect-text fields **2,224 → 2,223**.
+- Sources: Japanese card-face image and B1a-020 page https://www.pokemontcgpocket.app/ja/card/B1a-020 (community-maintained reference page; card-face image checked); independent cross-check https://tcgpocket.centropkmn.com/ja_JP/b1a/020-mega-blastoise-ex.

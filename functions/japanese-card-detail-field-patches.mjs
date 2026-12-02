@@ -9,6 +9,23 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "B1a-020": {
+    nameJa: "メガカメックスex",
+    hp: 230,
+    nationalDexNumber: 9,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "トリプルボンバード",
+      cost: { "水": 2, "無": 1 },
+      damage: "130",
+      effect: "追加で水エネルギーが3個ついているなら、相手のベンチポケモン2匹にも、それぞれ50ダメージ。"
+    }]
+  },
+
   "B1a-004": {
     nameJa: "メガフシギバナex",
     hp: 240,

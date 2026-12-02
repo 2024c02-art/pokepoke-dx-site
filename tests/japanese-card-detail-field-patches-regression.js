@@ -73,6 +73,19 @@ const assert=require('node:assert/strict');
     ['クリティカルシザー','80+',{'草':2,'無':1},'コインを1回投げオモテなら、70ダメージ追加。'],
     'Mega Pinsir ex exact Japanese attack fields'
   );
+  const megaBlastoise=details['B1a-020'];
+  assert.equal(megaBlastoise.nameJa,'メガカメックスex','Mega Blastoise ex print identity');
+  assert.equal(megaBlastoise.hp,230,'Mega Blastoise ex HP');
+  assert.equal(megaBlastoise.nationalDexNumber,9,'Mega Blastoise ex Pokédex number');
+  assert.equal(megaBlastoise.weaknessText,'雷','Mega Blastoise ex Lightning Weakness');
+  assert.equal(megaBlastoise.weaknessValue,'+20','Mega Blastoise ex Weakness modifier');
+  assert.equal(megaBlastoise.retreatCost,3,'Mega Blastoise ex Retreat Cost');
+  assert.deepEqual(megaBlastoise.retreatEnergyIcons,['無','無','無'],'Mega Blastoise ex Retreat icons');
+  assert.deepEqual(
+    [megaBlastoise.attacks[0].name,megaBlastoise.attacks[0].damage,megaBlastoise.attacks[0].cost,megaBlastoise.attacks[0].effect],
+    ['トリプルボンバード','130',{'水':2,'無':1},'追加で水エネルギーが3個ついているなら、相手のベンチポケモン2匹にも、それぞれ50ダメージ。'],
+    'Mega Blastoise ex exact Japanese attack fields'
+  );
   const megaVenusaur=details['B1a-004'];
   assert.equal(megaVenusaur.nameJa,'メガフシギバナex','Mega Venusaur ex print identity');
   assert.equal(megaVenusaur.hp,240,'Mega Venusaur ex HP');
@@ -177,5 +190,5 @@ const assert=require('node:assert/strict');
   assert.ok(patched.includes('メガバーニング'));
   assert.equal(patchJapaneseCardDetailFields(patched),patched,'middleware patch idempotent');
   assert.equal(patched.split('const japaneseCardDetailFieldPatches =').length-1,1);
-  console.log('Verified Japanese A3-017 through A3-024, Mega Pinsir ex, and Mega Ampharos ex, and Mega Absol ex, and Mega Venusaur ex detail patches passed.');
+  console.log('Verified Japanese A3-017 through A3-024, Mega Pinsir ex, and Mega Ampharos ex, and Mega Absol ex, and Mega Venusaur ex, and Mega Blastoise ex detail patches passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
