@@ -2079,6 +2079,37 @@ const assert=require('node:assert/strict');
     );
   }
 
+  const a3GuardianColorlessGrassBatch = {
+    'A3-228': {name:'プリン',hp:60,type:'無色',stage:'たね',dex:39,weakness:'闘',retreat:1,attacks:[['ころがる','20',{'無':1},'']]},
+    'A3-229': {name:'プクリン',hp:100,type:'無色',stage:'1進化',dex:40,weakness:'闘',retreat:2,attacks:[['ひっぱたく','50',{'無':2},'']]},
+    'A3-230': {name:'フシギバナex',hp:190,type:'草',stage:'2進化',dex:3,weakness:'炎',retreat:3,attacks:[
+      ['はっぱカッター','60',{'草':1,'無':2},''],
+      ['ジャイアントブルーム','100',{'草':2,'無':2},'このポケモンのHPを30回復。']
+    ]},
+    'A3-231': {name:'ナッシーex',hp:160,type:'草',stage:'1進化',dex:103,weakness:'炎',retreat:3,attacks:[
+      ['トロピカルスイング','40+',{'草':1},'コインを1回投げオモテなら、40ダメージ追加。']
+    ]}
+  };
+  for(const [id,record] of Object.entries(a3GuardianColorlessGrassBatch)){
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,record.attacks.length,id+' attack count');
+    assert.deepEqual(card.attacks.map(attack=>[attack.name,attack.damage,attack.cost,attack.effect]),record.attacks,id+' exact Japanese attack fields');
+  }
+  assert.deepEqual(japaneseAbilityPatches['A3-229'],[{
+    name:'やすらぎのうた',
+    effect:'自分の番に1回使える。自分のバトルポケモンのHPを20回復。'
+  }],'A3-229 exact Japanese Ability registry');
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
