@@ -101,15 +101,15 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   }
   // Some A3 cards still have unrelated gaps (for example Retreat Cost or attack fields),
   // so this batch must not falsely count them as fully complete Pokémon records.
-  assert.equal(report.summary.completePokemonDetailRecords, 1184);
-  assert.equal(report.summary.incompletePokemonDetailRecords, 2374);
+  assert.equal(report.summary.completePokemonDetailRecords, 1188);
+  assert.equal(report.summary.incompletePokemonDetailRecords, 2370);
   assert.equal(report.summary.abilityEntriesMissingFields, 295);
   assert.equal(report.summary.pokemonMissingWeaknessRecords, 125);
-  assert.equal(report.summary.pokemonMissingRetreatRecords, 2352);
+  assert.equal(report.summary.pokemonMissingRetreatRecords, 2348);
   assert.equal(report.summary.pokemonMissingAttackRecords, 225);
   assert.equal(report.summary.attackEntries, 3437);
-  assert.equal(report.summary.attackEntriesMissingEnergyCost, 2174);
-  assert.equal(report.summary.attackEntriesMissingEffectTextField, 2168);
+  assert.equal(report.summary.attackEntriesMissingEnergyCost, 2170);
+  assert.equal(report.summary.attackEntriesMissingEffectTextField, 2164);
   assert.equal(report.summary.attackEntriesMissingDamage, 0);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);

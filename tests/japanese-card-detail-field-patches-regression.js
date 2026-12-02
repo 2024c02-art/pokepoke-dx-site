@@ -268,6 +268,30 @@ const assert=require('node:assert/strict');
     );
   }
 
+  const a3ElectricCards057To060 = {
+    'A3-057': {name:'ピカチュウ',hp:60,type:'雷',stage:'たね',dex:25,weakness:'闘',retreat:1,attack:['しっぽでたたく','30',{'無':2},'']},
+    'A3-058': {name:'アローラライチュウex',hp:140,type:'雷',stage:'1進化',dex:26,weakness:'闘',retreat:1,attack:['サイコキネシス','60+',{'無':3},'相手のバトルポケモンのエネルギーの数×30ダメージ追加。']},
+    'A3-059': {name:'アローライシツブテ',hp:70,type:'雷',stage:'たね',dex:74,weakness:'闘',retreat:2,attack:['げんこつ','40',{'雷':1,'無':1},'']},
+    'A3-060': {name:'アローラゴローン',hp:110,type:'雷',stage:'1進化',dex:75,weakness:'闘',retreat:3,attack:['ヘビーインパクト','60',{'雷':1,'無':2},'']}
+  };
+  for (const [id,record] of Object.entries(a3ElectricCards057To060)) {
+    const card=details[id];
+    assert.equal(card.nameJa,record.name,id+' print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields and Energy cost'
+    );
+  }
+
   const megaPinsir=details['B1-002'];
   assert.equal(megaPinsir.nameJa,'メガカイロスex','Mega Pinsir ex print identity');
   assert.equal(megaPinsir.hp,170,'Mega Pinsir ex HP');
