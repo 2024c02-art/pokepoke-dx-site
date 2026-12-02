@@ -59,6 +59,18 @@ export function patchBattleAttackState(html) {
   );
   patched = replaceExactlyOnce(
     patched,
+    "        const opponentActiveProtected=this.isAttackProtected(opp.active);",
+    "",
+    "remove the late opponent Active protection declaration"
+  );
+  patched = replaceExactlyOnce(
+    patched,
+    "        const damageToApply=this.preventFirstAttackDamage(opp.active,dmg,opponentActiveProtected||!!ge.ignoreOpponentActiveEffects);",
+    "        const opponentActiveProtected=this.isAttackProtected(opp.active);\n        const damageToApply=this.preventFirstAttackDamage(opp.active,dmg,opponentActiveProtected||!!ge.ignoreOpponentActiveEffects);",
+    "initialize opponent Active protection before its first use"
+  );
+  patched = replaceExactlyOnce(
+    patched,
     "      loadBattleDeckGameplay(cardIds, session = this.sessionId) {",
     ATTACK_AVAILABILITY_METHOD + "      loadBattleDeckGameplay(cardIds, session = this.sessionId) {",
     "shared attack availability method"

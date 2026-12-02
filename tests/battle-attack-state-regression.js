@@ -6,9 +6,10 @@ const assert = require('node:assert/strict');
 (async () => {
   const { patchBattleAttackAvailability } = await import('../functions/battle-attack-availability.mjs');
   const { patchEnergyBlender } = await import('../functions/energy-blender.mjs');
+  const { patchIgnoreActiveDefendingEffects } = await import('../functions/ignore-active-defending-effects.mjs');
   const { patchBattleAttackState } = await import('../functions/battle-attack-state.mjs');
   const source = fs.readFileSync('index.html', 'utf8');
-  const patched = patchBattleAttackState(patchBattleAttackAvailability(patchEnergyBlender(source)));
+  const patched = patchBattleAttackState(patchBattleAttackAvailability(patchEnergyBlender(patchIgnoreActiveDefendingEffects(source))));
 
   assert.notEqual(patched, source, 'attack state patch must apply');
   assert.equal(patchBattleAttackState(patched), patched, 'attack state patch must be idempotent');
@@ -36,6 +37,15 @@ const assert = require('node:assert/strict');
   const geDeclarations = attackMethodSource.match(/const ge=atk\.genericEffect\|\|\{\};/g) || [];
   assert.equal(geDeclarations.length, 1,
     'the attack method must declare its generic-effect object exactly once');
+
+  const opponentProtectionUse = patched.indexOf('this.preventFirstAttackDamage(opp.active,dmg,opponentActiveProtected||!!ge.ignoreOpponentActiveEffects);', attackStart);
+  const opponentProtectionDeclaration = patched.indexOf('const opponentActiveProtected=this.isAttackProtected(opp.active);', attackStart);
+  assert.ok(opponentProtectionDeclaration > attackStart && opponentProtectionUse > attackStart,
+    'the opponent Active protection flag must be declared and used in the attack method');
+  assert.ok(opponentProtectionDeclaration < opponentProtectionUse,
+    'the opponent Active protection flag must be initialized before first-hit damage calculation');
+  assert.equal((attackMethodSource.match(/const opponentActiveProtected=this\.isAttackProtected\(opp\.active\);/g)||[]).length, 1,
+    'opponent Active protection must be declared exactly once in the attack method');
 
   const methodStart = patched.indexOf('      getAttackAvailability(side, inst, attack, options = {}) {');
   const methodEnd = patched.indexOf('      loadBattleDeckGameplay(cardIds, session = this.sessionId) {', methodStart);
