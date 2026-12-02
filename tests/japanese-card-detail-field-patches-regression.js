@@ -306,6 +306,23 @@ const assert=require('node:assert/strict');
       id+' exact Japanese attack fields'
     );
   }
+  for (const id of ['B1a-077','B1a-087']) {
+    const charizard=details[id];
+    assert.equal(charizard.nameJa,'メガリザードンYex',id+' print identity');
+    assert.equal(charizard.hp,220,id+' HP');
+    assert.equal(charizard.typeJa,'炎',id+' Fire type');
+    assert.equal(charizard.stageJa,'2進化',id+' Stage 2');
+    assert.equal(charizard.nationalDexNumber,6,id+' Pokédex number');
+    assert.equal(charizard.weaknessText,'水',id+' Water Weakness');
+    assert.equal(charizard.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(charizard.retreatCost,2,id+' Retreat Cost');
+    assert.deepEqual(charizard.retreatEnergyIcons,['無','無'],id+' Retreat icons');
+    assert.deepEqual(
+      [charizard.attacks[0].name,charizard.attacks[0].damage,charizard.attacks[0].cost,charizard.attacks[0].effect],
+      ['グレンダイブ','250',{'炎':3,'無':1},'このポケモンにも50ダメージ。'],
+      id+' exact Japanese attack fields'
+    );
+  }
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
