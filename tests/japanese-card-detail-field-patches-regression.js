@@ -2788,6 +2788,60 @@ const assert=require('node:assert/strict');
   assert.deepEqual([politoed.attacks[0].name,politoed.attacks[0].damage,politoed.attacks[0].cost,politoed.attacks[0].effect],
     ['ハイパーボイス','60',{'水':1,'無':1},''],'A4-040 attack fields');
 
+  const horsea=details['A4-041'];
+  assert.equal(horsea.nameJa,'タッツー','A4-041 print identity');
+  assert.equal(horsea.hp,50,'A4-041 HP');
+  assert.equal(horsea.typeJa,'水','A4-041 Water type');
+  assert.equal(horsea.stageJa,'たね','A4-041 Basic stage');
+  assert.equal(horsea.nationalDexNumber,116,'A4-041 Pokédex number');
+  assert.equal(horsea.weaknessText,'雷','A4-041 Lightning Weakness');
+  assert.equal(horsea.weaknessValue,'+20','A4-041 Weakness modifier');
+  assert.equal(horsea.retreatCost,1,'A4-041 Retreat Cost');
+  assert.deepEqual(horsea.retreatEnergyIcons,['無'],'A4-041 Retreat icon');
+  assert.deepEqual([horsea.attacks[0].name,horsea.attacks[0].damage,horsea.attacks[0].cost,horsea.attacks[0].effect],
+    ['ひっかける','30',{'水':1},''],'A4-041 exact Japanese attack fields');
+
+  const seadra=details['A4-042'];
+  assert.equal(seadra.nameJa,'シードラ','A4-042 print identity');
+  assert.equal(seadra.hp,80,'A4-042 HP');
+  assert.equal(seadra.typeJa,'水','A4-042 Water type');
+  assert.equal(seadra.stageJa,'1進化','A4-042 Stage 1');
+  assert.equal(seadra.nationalDexNumber,117,'A4-042 Pokédex number');
+  assert.equal(seadra.weaknessText,'雷','A4-042 Lightning Weakness');
+  assert.equal(seadra.weaknessValue,'+20','A4-042 Weakness modifier');
+  assert.equal(seadra.retreatCost,1,'A4-042 Retreat Cost');
+  assert.deepEqual(seadra.retreatEnergyIcons,['無'],'A4-042 Retreat icon');
+  assert.deepEqual([seadra.attacks[0].name,seadra.attacks[0].damage,seadra.attacks[0].cost,seadra.attacks[0].effect],
+    ['ひれカッター','50',{'水':2},''],'A4-042 exact Japanese attack fields');
+
+  const kingdra=details['A4-043'];
+  assert.equal(kingdra.nameJa,'キングドラex','A4-043 print identity');
+  assert.equal(kingdra.hp,170,'A4-043 HP');
+  assert.equal(kingdra.typeJa,'水','A4-043 Water type');
+  assert.equal(kingdra.stageJa,'2進化','A4-043 Stage 2');
+  assert.equal(kingdra.nationalDexNumber,230,'A4-043 Pokédex number');
+  assert.equal(kingdra.weaknessText,'雷','A4-043 Lightning Weakness');
+  assert.equal(kingdra.weaknessValue,'+20','A4-043 Weakness modifier');
+  assert.equal(kingdra.retreatCost,1,'A4-043 Retreat Cost');
+  assert.deepEqual(kingdra.retreatEnergyIcons,['無'],'A4-043 Retreat icon');
+  assert.deepEqual([kingdra.attacks[0].name,kingdra.attacks[0].damage,kingdra.attacks[0].cost,kingdra.attacks[0].effect],
+    ['ストームジェイル','90',{'水':2},'次の相手の番、このワザを受けたポケモンはにげるができない。'],
+    'A4-043 exact Japanese attack fields');
+
+  const magikarp=details['A4-044'];
+  assert.equal(magikarp.nameJa,'コイキング','A4-044 print identity');
+  assert.equal(magikarp.hp,30,'A4-044 HP');
+  assert.equal(magikarp.typeJa,'水','A4-044 Water type');
+  assert.equal(magikarp.stageJa,'たね','A4-044 Basic stage');
+  assert.equal(magikarp.nationalDexNumber,129,'A4-044 Pokédex number');
+  assert.equal(magikarp.weaknessText,'雷','A4-044 Lightning Weakness');
+  assert.equal(magikarp.weaknessValue,'+20','A4-044 Weakness modifier');
+  assert.equal(magikarp.retreatCost,1,'A4-044 Retreat Cost');
+  assert.deepEqual(magikarp.retreatEnergyIcons,['無'],'A4-044 Retreat icon');
+  assert.deepEqual([magikarp.attacks[0].name,magikarp.attacks[0].damage,magikarp.attacks[0].cost,magikarp.attacks[0].effect],
+    ['はねてかわす','10',{'水':1},'コインを1回投げオモテなら、次の相手の番、このポケモンはワザのダメージや効果を受けない。'],
+    'A4-044 exact Japanese attack fields');
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
