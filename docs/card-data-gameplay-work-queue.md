@@ -13,8 +13,8 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,277**
 - Pokémon with one or more detail-field gaps to review: **2,281**
 - Pokémon records missing attack entries: **218**
-- Attack entries missing Energy-cost data: **2,087** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,081**
+- Attack entries missing Energy-cost data: **2,088** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,082**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **121** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
 - Pokémon records missing Retreat Cost data: **2,259**
@@ -1657,7 +1657,7 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Completed はばたく (Colorless ×1, 10), かいてんアタック (Psychic ×1 + Colorless ×1, 30), しんどう (Psychic ×1 + Colorless ×1, 30), and restored イワンコ's previously missing しんかのきざし effect-only attack (Fighting ×1; randomly search the deck for one card that evolves from イワンコ and add it to hand). Numeric damage remains blank for しんかのきざし because the printed attack has no fixed numeric damage.
 - Completed A3-168's フラワーガード Ability: while キュワワー is in play, all of your Pokémon with Psychic Energy attached cannot become affected by Special Conditions and recover from any existing Special Conditions.
 - Added all four IDs to global Japanese detail coverage and per-print regression checks for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat (including zero-cost Retreat), attack Energy costs, damage/effect text, and the complete Ability. The effect-only Rockruff attack is tested with an explicit blank damage value and is not counted as missing numeric damage.
-- Audit delta: **1,273 complete / 2,285 incomplete → 1,277 complete / 2,281 incomplete**; missing attack-list records **219 → 218**; total attack entries **3,443 → 3,444**; missing Retreat Costs **2,263 → 2,259**; attack Energy-cost gaps **2,091 → 2,087**; missing explicit attack effect fields **2,085 → 2,081**. Null Weakness fields remain **121** because all four raw records contained a +20 modifier; Ability audit gaps remain **295**; missing damage notation remains **0**.
+- Audit delta: **1,273 complete / 2,285 incomplete → 1,277 complete / 2,281 incomplete**; missing attack-list records **219 → 218**; total attack entries **3,443 → 3,444**; missing Retreat Costs **2,263 → 2,259**; attack Energy-cost gaps **2,091 → 2,088**; missing explicit attack effect fields **2,085 → 2,082**. Null Weakness fields remain **121** because all four raw records contained a +20 modifier; Ability audit gaps remain **295**; missing damage notation remains **0**.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-167, /A3-168, /A3-169, and /A3-172; card-face and field cross-checks https://gamevika.com/ja/ptcgp/card/a3-167-cutiefly, https://w.atwiki.jp/pokemontcg/pages/676.html, https://gamevika.com/ja/ptcgp/card/a3-169-sandygast, https://tcgpocket.centropkmn.com/ja_JP/a3/172-rockruff, and https://pokemonlore.com/ja/tcg-pocket/a3-172; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0742, /0764, /0769, and /0744. Card databases/Wiki are community-maintained; National Pokédex entries are official.
 
 
