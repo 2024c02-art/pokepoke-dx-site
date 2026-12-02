@@ -2175,6 +2175,28 @@ const assert=require('node:assert/strict');
     effect:'このポケモンがベンチにいるなら、自分の番に1回使える。このポケモンをバトルポケモンと入れ替える。'
   }],'A3-239 exact Japanese Ability registry');
 
+  const a3GuardianFightingEvolutionBatch = {
+    'A3-224': {name:'ゴーリキー',hp:100,type:'闘',stage:'1進化',dex:67,weakness:'超',retreat:2,attacks:[['かいりき','50',{'闘':2},'']]},
+    'A3-225': {name:'カイリキー',hp:150,type:'闘',stage:'2進化',dex:68,weakness:'超',retreat:2,attacks:[['パワープレス','70+',{'闘':2},'追加で闘エネルギーが2個ついているなら、50ダメージ追加。']]},
+    'A3-226': {name:'カラカラ',hp:60,type:'闘',stage:'たね',dex:104,weakness:'草',retreat:1,attacks:[['なきごえ','',{'無':1},'次の相手の番、このワザを受けたポケモンが使うワザのダメージを-20する。']]},
+    'A3-227': {name:'ガラガラ',hp:100,type:'闘',stage:'1進化',dex:105,weakness:'草',retreat:1,attacks:[['ホネなぐり','40',{'闘':1},'']]}
+  };
+  for(const [id,record] of Object.entries(a3GuardianFightingEvolutionBatch)){
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,record.attacks.length,id+' attack count');
+    assert.deepEqual(card.attacks.map(attack=>[attack.name,attack.damage,attack.cost,attack.effect]),record.attacks,id+' exact Japanese attack fields');
+  }
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
