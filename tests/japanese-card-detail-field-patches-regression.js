@@ -221,6 +221,23 @@ const assert=require('node:assert/strict');
       id+' exact Japanese attack fields'
     );
   }
+  for (const [id,variantLabel] of [['B1-258','Mega Ampharos full-art'],['B1-277','Mega Ampharos special-art']]) {
+    const ampharos=details[id];
+    assert.equal(ampharos.nameJa,'メガデンリュウex',id+' print identity');
+    assert.equal(ampharos.hp,210,id+' HP');
+    assert.equal(ampharos.typeJa,'雷',id+' Lightning type');
+    assert.equal(ampharos.stageJa,'2進化',id+' Stage 2');
+    assert.equal(ampharos.nationalDexNumber,181,id+' Pokédex number');
+    assert.equal(ampharos.weaknessText,'闘',id+' Fighting Weakness');
+    assert.equal(ampharos.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(ampharos.retreatCost,2,id+' Retreat Cost');
+    assert.deepEqual(ampharos.retreatEnergyIcons,['無','無'],id+' Retreat icons');
+    assert.deepEqual(
+      [ampharos.attacks[0].name,ampharos.attacks[0].damage,ampharos.attacks[0].cost,ampharos.attacks[0].effect],
+      ['ライトニングランサー','100',{'雷':2,'無':1},'相手のベンチポケモンがランダムに3回選ばれ、選ばれたポケモン全員にも、選ばれた回数×20ダメージ。'],
+      id+' exact Japanese attack fields'
+    );
+  }
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
