@@ -106,6 +106,31 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3-192": {
+    nameJa: "カキ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードを使ったら、自分の番は終わる。自分の「アローラガラガラ」または「バクガメス」を1匹選ぶ。自分のエネルギーゾーンから炎エネルギーを2個出し、そのポケモンにつける。"
+  },
+  "A3-193": {
+    nameJa: "グズマ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "相手のポケモン全員から「ポケモンのどうぐ」をすべてトラッシュ。"
+  },
+  "A3-194": {
+    nameJa: "スイレン",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードは、自分の場に「オニシズクモ」がいるときにしか使えない。相手のベンチポケモンを1匹選び、バトルポケモンと入れ替える。"
+  },
+  "A3-195": {
+    nameJa: "マーマネ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "この番、自分の「アローラゴローニャ」「クワガノン」「トゲデマル」が使うワザの、相手のバトルポケモンへのダメージを+30する。"
+  },
+
   "A3-190": {
     nameJa: "アセロラ",
     trainerTypeJa: "サポート",
