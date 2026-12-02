@@ -289,6 +289,23 @@ const assert=require('node:assert/strict');
       id+' exact Japanese attack fields'
     );
   }
+  for (const id of ['B1a-078','B1a-084']) {
+    const blastoise=details[id];
+    assert.equal(blastoise.nameJa,'メガカメックスex',id+' print identity');
+    assert.equal(blastoise.hp,230,id+' HP');
+    assert.equal(blastoise.typeJa,'水',id+' Water type');
+    assert.equal(blastoise.stageJa,'2進化',id+' Stage 2');
+    assert.equal(blastoise.nationalDexNumber,9,id+' Pokédex number');
+    assert.equal(blastoise.weaknessText,'雷',id+' Lightning Weakness');
+    assert.equal(blastoise.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(blastoise.retreatCost,3,id+' Retreat Cost');
+    assert.deepEqual(blastoise.retreatEnergyIcons,['無','無','無'],id+' Retreat icons');
+    assert.deepEqual(
+      [blastoise.attacks[0].name,blastoise.attacks[0].damage,blastoise.attacks[0].cost,blastoise.attacks[0].effect],
+      ['トリプルボンバード','130',{'水':2,'無':1},'追加で水エネルギーが3個ついているなら、相手のベンチポケモン2匹にも、それぞれ50ダメージ。'],
+      id+' exact Japanese attack fields'
+    );
+  }
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,144**
-- Pokémon with one or more detail-field gaps to review: **2,414**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,146**
+- Pokémon with one or more detail-field gaps to review: **2,412**
 - Pokémon records missing attack entries: **228**
-- Attack entries missing Energy-cost data: **2,212** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,206**
+- Attack entries missing Energy-cost data: **2,210** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,204**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **127** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
-- Pokémon records missing Retreat Cost data: **2,392**
+- Pokémon records missing Retreat Cost data: **2,390**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1283,3 +1283,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex number 3 for both print IDs and full regression assertions for identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icons, Energy cost, damage, and exact Japanese effect text.
 - Added B1a-076 and B1a-083 to the global detail completeness regression. Audit delta: **1,142 complete / 2,416 incomplete → 1,144 complete / 2,414 incomplete** Pokémon records; missing Retreat Costs **2,394 → 2,392**; missing attack Energy costs **2,214 → 2,212**; missing attack effect-text fields **2,208 → 2,206**. Null Weakness records remain **127** because the raw records contained the modifier but not the Weakness type.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/B1a-076 and https://www.pokemontcgpocket.app/ja/card/B1a-083; full card-face cross-check https://tcgpocket.centropkmn.com/ja_JP/b1a/076-mega-venusaur-ex and related Japanese card data https://gamepedia.jp/pokemon-tcgp/card/13266. These are community-maintained references, not official Pokémon publications.
+
+
+## Verified Japanese detail corrections — B1a-078 / B1a-084 メガカメックスex（2026-12-02）
+
+- Completed both alternate-art print records from their individual Japanese pages and matching card-face data. Each matches the previously verified B1a-020 print: HP230, Water type, Stage 2, Lightning Weakness (+20), Retreat Cost 3, and トリプルボンバード at 130 damage (Water ×2 + Colorless ×1; if it has three additional Water Energy attached, also deal 50 damage to each of two opposing Benched Pokémon).
+- Added National Pokédex number 9 for both print IDs and full regression assertions for identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icons, Energy cost, damage, and exact Japanese effect text.
+- Added B1a-078 and B1a-084 to the global detail completeness regression. Audit delta: **1,144 complete / 2,414 incomplete → 1,146 complete / 2,412 incomplete** Pokémon records; missing Retreat Costs **2,392 → 2,390**; missing attack Energy costs **2,212 → 2,210**; missing attack effect-text fields **2,206 → 2,204**. Null Weakness records remain **127** because the raw records contained the modifier but not the Weakness type.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/B1a-078 and https://www.pokemontcgpocket.app/ja/card/B1a-084; matching card-face and full-field cross-checks https://tcgpocket.centropkmn.com/ja_JP/b1a/078-mega-blastoise-ex, https://tcgpocket.centropkmn.com/ja_JP/b1a/084-mega-blastoise-ex, and https://game8.jp/pokemon-tcg-pocket/749689. These are community-maintained references, not official Pokémon publications.
