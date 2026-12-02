@@ -41,6 +41,7 @@ const attackCases = [
   ["Discard a random Energy from both Active Pokémon.", 'discardRandomEnergyFromActives', 1],
   ["This attack does 20 damage for each Energy attached to all of your opponent's Pokémon.", 'damagePerOpponentEnergyInPlay', 20],
   ["This attack does 20 damage to 1 of your opponent's Pokémon for each Energy attached to that Pokémon.", 'opponentPokemonDamagePerEnergy', 20],
+  ["This attack does 50 damage to 1 of your opponent's Pokémon.", 'opponentPokemonDamage', 50],
   ["This attack also does 20 damage to each of your opponent's Benched Pokémon that has any Energy attached.", 'benchRequiresEnergy', true],
   ["Put 1 random [Grass] Pokémon from your deck into your hand.", 'searchDeckPokemonType', 'Grass'],
   ["Put 1 random Basic Pokémon from your deck onto your Bench.", 'searchDeckStage', 'Basic'],
