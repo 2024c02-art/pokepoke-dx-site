@@ -1937,6 +1937,38 @@ const assert=require('node:assert/strict');
     assert.deepEqual(card.attacks.map(attack=>[attack.name,attack.damage,attack.cost,attack.effect]),record.attacks,id+' exact Japanese attack fields');
   }
 
+  const a3GuardianLastAltArtBatch = {
+    'A3-204': {name:'ルナアーラex',hp:180,type:'超',stage:'2進化',dex:792,weakness:'悪',retreat:1,attack:['ルナブラスト','100',{'超':1,'無':2},'']},
+    'A3-205': {name:'ナゲツケサルex',hp:130,type:'闘',stage:'たね',dex:766,weakness:'超',retreat:2,attack:['ちきゅうなげ','60',{'闘':1,'無':1},'']},
+    'A3-206': {name:'アローラベトベトンex',hp:160,type:'悪',stage:'1進化',dex:89,weakness:'闘',retreat:3,attack:['ケミカルパニック','80',{'悪':2,'無':1},'どく・やけど・ねむり・マヒ・こんらんの中からランダムに1つが選ばれ、相手のバトルポケモンをその特殊状態にする。すでに受けている特殊状態は、選ばれない。']},
+    'A3-207': {name:'ソルガレオex',hp:180,type:'鋼',stage:'2進化',dex:791,weakness:'炎',retreat:2,attack:['ソルブレイク','120',{'鋼':2},'このポケモンにも10ダメージ。']}
+  };
+  for (const [id,record] of Object.entries(a3GuardianLastAltArtBatch)) {
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields'
+    );
+  }
+  for(const [id,abilities] of Object.entries({
+    'A3-204': [{name:'サイココネクト',effect:'自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。'}],
+    'A3-205': [{name:'オフロードパス',effect:'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けてきぜつしたとき、このポケモンから闘エネルギーをすべて、ベンチポケモン1匹につけ替える。'}],
+    'A3-207': [{name:'ライジングロード',effect:'このポケモンがベンチにいるなら、自分の番に1回使える。このポケモンをバトルポケモンと入れ替える。'}]
+  })){
+    assert.deepEqual(japaneseAbilityPatches[id],abilities,id+' exact Japanese Ability registry');
+  }
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
