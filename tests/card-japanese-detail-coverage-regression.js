@@ -6,7 +6,7 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage');
 
 (async () => {
 const html = fs.readFileSync('index.html', 'utf8');
-const { japaneseCardDetailFieldPatches } =
+const { japaneseCardDetailFieldPatches, applyJapaneseCardDetailFieldPatches } =
   await import('../functions/japanese-card-detail-field-patches.mjs');
 const report = audit(html, japaneseCardDetailFieldPatches);
 const { summary, missingJapaneseDetails, duplicateNormalizedDetailIds } = report;
@@ -18,6 +18,9 @@ assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails, 3882);
 assert.equal(summary.missingJapaneseDetails, 0);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
+assert.equal(summary.trainerPrintRecords,324);
+assert.equal(summary.trainerEffectTextCompleteRecords,103);
+assert.equal(summary.trainerEffectTextGapRecords,221);
 const incompletePokemonById = new Map(report.incompletePokemonDetails.map(record => [record.id, record]));
 assert.equal(incompletePokemonById.has('A1A-001'), false,
   'Exeggcute has a non-damaging Energy-acceleration attack; missing damage is intentional');
@@ -47,6 +50,19 @@ const detailStart = html.indexOf('const JAPANESE_CARD_DETAILS = ');
 const detailEnd = html.indexOf(';' + String.fromCharCode(10) + '    const japaneseCardDetail', detailStart);
 assert.ok(detailStart >= 0 && detailEnd > detailStart, 'embedded Japanese detail JSON must exist');
 const japaneseDetails = JSON.parse(html.slice(html.indexOf('{', detailStart), detailEnd));
+const patchedTrainerDetails = JSON.parse(JSON.stringify(japaneseDetails));
+applyJapaneseCardDetailFieldPatches(patchedTrainerDetails);
+for (const [id,name,effect] of [
+  ['A3-142','おおきいマラサダ','自分のバトルポケモンのHPを10回復し、特殊状態もランダムに1つ回復。'],
+  ['A3-143','おさかなネット','自分のトラッシュから水タイプのたねポケモンをランダムに1枚、手札に加える。'],
+  ['A3-144','ふしぎなアメ','自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)'],
+  ['A3-145','ロトム図鑑','自分の山札を上から1枚見て、もとにもどす。のぞむなら、自分の山札を切る。']
+]) {
+  assert.equal(patchedTrainerDetails[id].nameJa,name,id+' Trainer print name');
+  assert.equal(patchedTrainerDetails[id].trainerTypeJa,'グッズ',id+' Trainer subtype');
+  assert.equal(patchedTrainerDetails[id].cardEffectText,effect,id+' printed effect text');
+  assert.equal(patchedTrainerDetails[id].cardEffectAvailable,true,id+' Trainer effect availability');
+}
 const normalizedDetailIds = Object.keys(japaneseDetails).map(id => id.toUpperCase());
 assert.equal(new Set(normalizedDetailIds).size, normalizedDetailIds.length, 'embedded card-detail IDs must be unique after normalization');
 const firstA1aBatch = [

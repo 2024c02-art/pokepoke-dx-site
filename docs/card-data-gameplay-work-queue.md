@@ -20,8 +20,8 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Pokémon records missing Retreat Cost data: **2,263**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
-- Trainer print records with non-empty effect text: **99**
-- Trainer print records with effect-text gaps: **225**
+- Trainer print records with non-empty effect text: **103**
+- Trainer print records with effect-text gaps: **221**
 
 These are **field-completeness review candidates**, not proof that every null/empty field is incorrect on the printed card. In particular, a blank field must be checked against the matching Japanese print before filling it; never infer Retreat Cost, Weakness, Energy cost, or effect text. The audit artifact lists the exact print IDs and missing fields. The four embedded records outside the current catalogue are not counted as catalogue coverage.
 
@@ -1638,3 +1638,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack costs, damage/effect text, and Oricorio's complete Ability text.
 - Audit delta: **1,269 complete / 2,289 incomplete → 1,273 complete / 2,285 incomplete**; missing Retreat Costs **2,267 → 2,263**; attack Energy-cost gaps **2,095 → 2,091**; missing explicit attack effect fields **2,089 → 2,085**. Null Weakness fields remain **121** (all four raw rows had a +20 modifier without type); Ability audit gaps remain **295**; missing attack-list records remain **219**; total attack entries remain **3,443**; missing damage notation remains **0**.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-158, /A3-159, /A3-165, and /A3-166; card-face and full-field cross-checks https://gamevika.com/ja/ptcgp/card/a3-158-tsareena, https://gamevika.com/ja/ptcgp/card/a3-159-tapu-bulu, https://w.atwiki.jp/pokemontcg/pages/662.html, and https://wikiwiki.jp/poke-poke/カプ・コケコ; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0763, /0787, /0741, and /0785. Card databases/Wiki are community-maintained; National Pokédex entries are official.
+
+
+## Verified Japanese Trainer detail batch — A3-142 to A3-145（2026-12-02）
+
+- Added print-scoped Japanese Trainer effect details for A3-142 おおきいマラサダ, A3-143 おさかなネット, A3-144 ふしぎなアメ, and A3-145 ロトム図鑑. All four remain classified as グッズ.
+- Added the complete Japanese printed effects: heal 10 HP and randomly recover one Special Condition on your Active Pokémon; randomly retrieve one Water-type Basic Pokémon from your discard pile to your hand; evolve one of your in-play Basic Pokémon directly into its matching Stage 2 Pokémon while skipping Stage 1 (not on your first turn or a Pokémon played this turn); and look at the top card of your deck, put it back, then optionally shuffle your deck.
+- Extended the shared Japanese card-detail middleware and its static audit to apply and validate Trainer classification, effect-availability flag, and printed effect text without overwriting conflicting existing values.
+- Added field-level regression tests for the four names, Trainer subtypes, exact Japanese effect text, effect-availability flags, and runtime middleware inclusion; added separate audit assertions for Trainer effect-text completeness.
+- Trainer effect audit delta: complete effect-text records **99 → 103 / 324**; effect-text gaps **225 → 221 / 324**. Pokémon field-completeness counts are unchanged. This is a printed-detail correction only: no Trainer gameplay handler, deck eligibility, or collection-only flag was changed.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-142, /A3-143, /A3-144, and /A3-145; community cross-checks https://wikiwiki.jp/poke-poke/おおきいマラサダ, https://wikiwiki.jp/poke-poke/ふしぎなアメ, https://wikiwiki.jp/poke-poke/ロトム図鑑, and the A3-143 Japanese card detail page. These are community-maintained card references; printed Japanese effect text was checked against the respective print pages.

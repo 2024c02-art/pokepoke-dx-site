@@ -19,6 +19,21 @@ const assert=require('node:assert/strict');
   const details=JSON.parse(JSON.stringify(raw));
   applyJapaneseCardDetailFieldPatches(details);
 
+  const trainerExpected={
+    'A3-142':['おおきいマラサダ','グッズ','自分のバトルポケモンのHPを10回復し、特殊状態もランダムに1つ回復。'],
+    'A3-143':['おさかなネット','グッズ','自分のトラッシュから水タイプのたねポケモンをランダムに1枚、手札に加える。'],
+    'A3-144':['ふしぎなアメ','グッズ','自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)'],
+    'A3-145':['ロトム図鑑','グッズ','自分の山札を上から1枚見て、もとにもどす。のぞむなら、自分の山札を切る。']
+  };
+  for(const [id,[name,subtype,effect]] of Object.entries(trainerExpected)){
+    const card=details[id];
+    assert.ok(card,id+' Trainer print exists');
+    assert.equal(card.nameJa,name,id+' Trainer name');
+    assert.equal(card.trainerTypeJa,subtype,id+' Trainer subtype');
+    assert.equal(card.cardEffectAvailable,true,id+' effect availability flag');
+    assert.equal(card.cardEffectText,effect,id+' exact Japanese card effect');
+  }
+
   const expected={
     'A3-017':{name:'マシェード',hp:100,retreat:2,attack:['またたくひかり','50',{'草':1,'無':1},'コインを1回投げオモテなら、次の相手の番、このワザを受けたポケモンはワザが使えない。']},
     'A3-018':{name:'アマカジ',hp:50,retreat:1,attack:['ふむ','20',{'草':1},'']},
@@ -1530,6 +1545,8 @@ const assert=require('node:assert/strict');
   assert.ok(patched.includes(PATCH_MARKER));
   assert.ok(patched.includes('const japaneseBattleCardPatches ='));
   assert.ok(patched.includes('メガバーニング'));
+  assert.ok(patched.includes('cardEffectText'),'runtime patch includes Trainer printed-effect fields');
+  assert.ok(patched.includes('おさかなネット'),'runtime patch includes A3 Trainer data');
   assert.equal(patchJapaneseCardDetailFields(patched),patched,'middleware patch idempotent');
   assert.equal(patched.split('const japaneseCardDetailFieldPatches =').length-1,1);
   console.log('Verified Japanese A3-017 through A3-048, Mega Pinsir ex, and Mega Ampharos ex, and Mega Absol ex, and Mega Venusaur ex, and Mega Blastoise ex detail patches passed.');

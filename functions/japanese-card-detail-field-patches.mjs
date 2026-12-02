@@ -9,6 +9,30 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-142": {
+    nameJa: "おおきいマラサダ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分のバトルポケモンのHPを10回復し、特殊状態もランダムに1つ回復。"
+  },
+  "A3-143": {
+    nameJa: "おさかなネット",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分のトラッシュから水タイプのたねポケモンをランダムに1枚、手札に加える。"
+  },
+  "A3-144": {
+    nameJa: "ふしぎなアメ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)"
+  },
+  "A3-145": {
+    nameJa: "ロトム図鑑",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分の山札を上から1枚見て、もとにもどす。のぞむなら、自分の山札を切る。"
+  },
   "A3-158": {
     nameJa: "アマージョ",
     nationalDexNumber: 763,
@@ -2450,6 +2474,24 @@ function applyOneCardPatch(card, patch, id, runtime = false) {
   if (card.nameJa !== patch.nameJa) {
     throw new Error((runtime ? "Japanese card identity mismatch for " : "Japanese card identity mismatch for ") + id + ".");
   }
+  if (Object.prototype.hasOwnProperty.call(patch, "trainerTypeJa")) {
+    if (card.trainerTypeJa != null && card.trainerTypeJa !== patch.trainerTypeJa) {
+      throw new Error("Refusing to overwrite a conflicting Trainer subtype for " + id + ".");
+    }
+    card.trainerTypeJa = patch.trainerTypeJa;
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, "cardEffectAvailable")) {
+    if (card.cardEffectAvailable != null && card.cardEffectAvailable !== patch.cardEffectAvailable) {
+      throw new Error("Refusing to overwrite a conflicting Trainer effect-availability flag for " + id + ".");
+    }
+    card.cardEffectAvailable = patch.cardEffectAvailable;
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, "cardEffectText")) {
+    if (card.cardEffectText != null && card.cardEffectText !== patch.cardEffectText) {
+      throw new Error("Refusing to overwrite conflicting Trainer effect text for " + id + ".");
+    }
+    card.cardEffectText = patch.cardEffectText;
+  }
   if (Object.prototype.hasOwnProperty.call(patch, "weaknessText")) {
     const canReplace = (patch.replaceWeaknessText || []).includes(card.weaknessText);
     if (card.weaknessText != null && card.weaknessText !== patch.weaknessText && !canReplace) {
@@ -2592,6 +2634,24 @@ export function patchJapaneseCardDetailFields(html) {
         const card = JAPANESE_CARD_DETAILS[id];
         if (!card) throw new Error('Missing Japanese card detail for ' + id + '.');
         if (card.nameJa !== patch.nameJa) throw new Error('Japanese card identity mismatch for ' + id + '.');
+        if (Object.prototype.hasOwnProperty.call(patch, 'trainerTypeJa')) {
+          if (card.trainerTypeJa != null && card.trainerTypeJa !== patch.trainerTypeJa) {
+            throw new Error('Conflicting Trainer subtype for ' + id + '.');
+          }
+          card.trainerTypeJa = patch.trainerTypeJa;
+        }
+        if (Object.prototype.hasOwnProperty.call(patch, 'cardEffectAvailable')) {
+          if (card.cardEffectAvailable != null && card.cardEffectAvailable !== patch.cardEffectAvailable) {
+            throw new Error('Conflicting Trainer effect-availability flag for ' + id + '.');
+          }
+          card.cardEffectAvailable = patch.cardEffectAvailable;
+        }
+        if (Object.prototype.hasOwnProperty.call(patch, 'cardEffectText')) {
+          if (card.cardEffectText != null && card.cardEffectText !== patch.cardEffectText) {
+            throw new Error('Conflicting Trainer effect text for ' + id + '.');
+          }
+          card.cardEffectText = patch.cardEffectText;
+        }
         if (Object.prototype.hasOwnProperty.call(patch, 'weaknessText')) {
           const canReplace = (patch.replaceWeaknessText || []).includes(card.weaknessText);
           if (card.weaknessText != null && card.weaknessText !== patch.weaknessText && !canReplace) {
