@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A4-017": {
+    nameJa: "キマワリ",
+    nationalDexNumber: 192,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ソーラービーム",
+      cost: { "草": 2 },
+      damage: "70",
+      effect: ""
+    }]
+  },
+  "A4-018": {
+    nameJa: "ヤンヤンマ",
+    nationalDexNumber: 193,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "とんぼがえり",
+      cost: { "無": 2 },
+      damage: "20",
+      effect: "このポケモンをベンチポケモンと入れ替える。"
+    }]
+  },
+  "A4-019": {
+    nameJa: "メガヤンマ",
+    nationalDexNumber: 469,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "むしのさざめき",
+      cost: { "無": 2 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+  "A4-020": {
+    nameJa: "クヌギダマ",
+    nationalDexNumber: 204,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ぶつかる",
+      cost: { "無": 2 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+
   "A4-013": {
     nameJa: "ハネッコ",
     nationalDexNumber: 187,

@@ -2427,6 +2427,67 @@ const assert=require('node:assert/strict');
     'A4-016 exact Japanese self-healing attack fields'
   );
 
+  const sunflora=details['A4-017'];
+  assert.equal(sunflora.nameJa,'キマワリ','A4-017 print identity');
+  assert.equal(sunflora.hp,90,'A4-017 HP');
+  assert.equal(sunflora.typeJa,'草','A4-017 Grass type');
+  assert.equal(sunflora.stageJa,'1進化','A4-017 Stage 1');
+  assert.equal(sunflora.nationalDexNumber,192,'A4-017 Pokédex number');
+  assert.equal(sunflora.weaknessText,'炎','A4-017 Fire Weakness');
+  assert.equal(sunflora.weaknessValue,'+20','A4-017 Weakness modifier');
+  assert.equal(sunflora.retreatCost,1,'A4-017 Retreat Cost');
+  assert.deepEqual(sunflora.retreatEnergyIcons,['無'],'A4-017 Retreat icon');
+  assert.deepEqual(
+    [sunflora.attacks[0].name,sunflora.attacks[0].damage,sunflora.attacks[0].cost,sunflora.attacks[0].effect],
+    ['ソーラービーム','70',{'草':2},''],
+    'A4-017 exact Japanese attack fields'
+  );
+  const yanma=details['A4-018'];
+  assert.equal(yanma.nameJa,'ヤンヤンマ','A4-018 print identity');
+  assert.equal(yanma.hp,60,'A4-018 HP');
+  assert.equal(yanma.typeJa,'草','A4-018 Grass type');
+  assert.equal(yanma.stageJa,'たね','A4-018 Basic stage');
+  assert.equal(yanma.nationalDexNumber,193,'A4-018 Pokédex number');
+  assert.equal(yanma.weaknessText,'雷','A4-018 Lightning Weakness');
+  assert.equal(yanma.weaknessValue,'+20','A4-018 Weakness modifier');
+  assert.equal(yanma.retreatCost,1,'A4-018 Retreat Cost');
+  assert.deepEqual(yanma.retreatEnergyIcons,['無'],'A4-018 Retreat icon');
+  assert.deepEqual(
+    [yanma.attacks[0].name,yanma.attacks[0].damage,yanma.attacks[0].cost,yanma.attacks[0].effect],
+    ['とんぼがえり','20',{'無':2},'このポケモンをベンチポケモンと入れ替える。'],
+    'A4-018 exact switch-to-Bench attack fields'
+  );
+  const yanmega=details['A4-019'];
+  assert.equal(yanmega.nameJa,'メガヤンマ','A4-019 print identity');
+  assert.equal(yanmega.hp,90,'A4-019 HP');
+  assert.equal(yanmega.typeJa,'草','A4-019 Grass type');
+  assert.equal(yanmega.stageJa,'1進化','A4-019 Stage 1');
+  assert.equal(yanmega.nationalDexNumber,469,'A4-019 Pokédex number');
+  assert.equal(yanmega.weaknessText,'雷','A4-019 Lightning Weakness');
+  assert.equal(yanmega.weaknessValue,'+20','A4-019 Weakness modifier');
+  assert.equal(yanmega.retreatCost,1,'A4-019 Retreat Cost');
+  assert.deepEqual(yanmega.retreatEnergyIcons,['無'],'A4-019 Retreat icon');
+  assert.deepEqual(
+    [yanmega.attacks[0].name,yanmega.attacks[0].damage,yanmega.attacks[0].cost,yanmega.attacks[0].effect],
+    ['むしのさざめき','60',{'無':2},''],
+    'A4-019 exact Japanese attack fields'
+  );
+  const pineco=details['A4-020'];
+  assert.equal(pineco.nameJa,'クヌギダマ','A4-020 print identity');
+  assert.equal(pineco.hp,60,'A4-020 HP');
+  assert.equal(pineco.typeJa,'草','A4-020 Grass type');
+  assert.equal(pineco.stageJa,'たね','A4-020 Basic stage');
+  assert.equal(pineco.nationalDexNumber,204,'A4-020 Pokédex number');
+  assert.equal(pineco.weaknessText,'炎','A4-020 Fire Weakness');
+  assert.equal(pineco.weaknessValue,'+20','A4-020 Weakness modifier');
+  assert.equal(pineco.retreatCost,1,'A4-020 Retreat Cost');
+  assert.deepEqual(pineco.retreatEnergyIcons,['無'],'A4-020 Retreat icon');
+  assert.deepEqual(
+    [pineco.attacks[0].name,pineco.attacks[0].damage,pineco.attacks[0].cost,pineco.attacks[0].effect],
+    ['ぶつかる','30',{'無':2},''],
+    'A4-020 exact Japanese attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,365**
-- Pokémon with one or more detail-field gaps to review: **2,193**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,369**
+- Pokémon with one or more detail-field gaps to review: **2,189**
 - Pokémon records missing attack entries: **212**
-- Attack entries missing Energy-cost data: **2,008** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,002**
+- Attack entries missing Energy-cost data: **2,004** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **1,998**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **114** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,177**
+- Pokémon records missing Retreat Cost data: **2,173**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **123**
@@ -1975,3 +1975,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy costs, damage, Ability text, and exact Japanese effect text/empty effect fields.
 - Audit delta: **1,361 complete / 2,197 incomplete → 1,365 complete / 2,193 incomplete**; missing Retreat Costs **2,181 → 2,177**; attack Energy-cost gaps **2,012 → 2,008**; missing explicit attack effect fields **2,006 → 2,002**. Null Weakness fields remain **114** because all four raw records contained the +20 modifier; missing attack-list records remain **212**; total attack entries remain **3,452**; Ability gaps remain **295**; Trainer effect text remains **123 / 324 complete** with 201 gaps; missing damage notation remains **0**.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A4-013, /A4-014, /A4-015, and /A4-016; full-field card-face references https://tcgpocket.centropkmn.com/ja_JP/a4/013-hoppip, /014-skiploom, /015-jumpluff, and /016-sunkern; cross-checks https://gamevika.com/ja/ptcgp/card/a4-013-hoppip, https://gamevika.com/ja/ptcgp/card/a4-014-skiploom, https://gamevika.com/ja/ptcgp/card/a4-015-jumpluff, and https://gamevika.com/ja/ptcgp/card/a4-016-sunkern. National Pokédex numbers 187, 188, 189, and 191 are shown on the matching card database pages. Card databases are community-maintained.
+
+
+## Verified Japanese detail batch — A4-017 to A4-020（2026-12-02）
+
+- Completed four Grass-type Japanese print records: A4-017 キマワリ, A4-018 ヤンヤンマ, A4-019 メガヤンマ, and A4-020 クヌギダマ.
+- Added National Pokédex numbers 192, 193, 469, and 204; corrected Weaknesses to Fire (+20), Lightning (+20), Lightning (+20), and Fire (+20); and supplied Retreat Cost 1 for each.
+- Completed ソーラービーム (Grass ×2, 70), とんぼがえり (Colorless ×2, 20; switch this Pokémon with one of your Benched Pokémon), むしのさざめき (Colorless ×2, 60), and ぶつかる (Colorless ×2, 30).
+- Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy costs, damage, and exact Japanese switch effect/blank effect fields.
+- Audit delta: **1,365 complete / 2,193 incomplete → 1,369 complete / 2,189 incomplete**; missing Retreat Costs **2,177 → 2,173**; attack Energy-cost gaps **2,008 → 2,004**; missing explicit attack effect fields **2,002 → 1,998**. Null Weakness fields remain **114** because all four raw records contained the +20 modifier; missing attack-list records remain **212**; total attack entries remain **3,452**; Ability gaps remain **295**; Trainer effect text remains **123 / 324 complete** with 201 gaps; missing damage notation remains **0**.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A4-017, /A4-018, /A4-019, and /A4-020; full-field card-face references https://tcgpocket.centropkmn.com/ja_JP/a4/017-sunflora, /018-yanma, /019-yanmega, and /020-pineco; cross-checks https://gamevika.com/ja/ptcgp/card/a4-017-sunflora, https://gamevika.com/ja/ptcgp/card/a4-018-yanma, and https://gamevika.com/ja/ptcgp/card/a4-019-yanmega. National Pokédex numbers 192, 193, 469, and 204 are listed on the matching A4 card references. Card databases are community-maintained.
