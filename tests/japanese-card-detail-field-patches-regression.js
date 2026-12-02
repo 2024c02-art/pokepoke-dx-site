@@ -2142,6 +2142,39 @@ const assert=require('node:assert/strict');
     effect:'このポケモンがバトル場にいるかぎり、相手は手札からサポートを出して使えない。'
   }],'A3-234 exact Japanese Ability registry');
 
+  const a3GuardianExFinalBatch = {
+    'A3-236': {name:'ガラガラex',hp:140,type:'闘',stage:'1進化',dex:105,weakness:'草',retreat:1,attack:['ホネブーメラン','80x',{'闘':2},'コインを2回投げ、オモテの数×80ダメージ。']},
+    'A3-237': {name:'プクリンex',hp:140,type:'無色',stage:'1進化',dex:40,weakness:'闘',retreat:2,attack:['スリーピーソング','80',{'無':3},'相手のバトルポケモンをねむりにする。']},
+    'A3-238': {name:'ルナアーラex',hp:180,type:'超',stage:'2進化',dex:792,weakness:'悪',retreat:1,attack:['ルナブラスト','100',{'超':1,'無':2},'']},
+    'A3-239': {name:'ソルガレオex',hp:180,type:'鋼',stage:'2進化',dex:791,weakness:'炎',retreat:2,attack:['ソルブレイク','120',{'鋼':2},'このポケモンにも10ダメージ。']}
+  };
+  for(const [id,record] of Object.entries(a3GuardianExFinalBatch)){
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields'
+    );
+  }
+  assert.deepEqual(japaneseAbilityPatches['A3-238'],[{
+    name:'サイココネクト',
+    effect:'自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。'
+  }],'A3-238 exact Japanese Ability registry');
+  assert.deepEqual(japaneseAbilityPatches['A3-239'],[{
+    name:'ライジングロード',
+    effect:'このポケモンがベンチにいるなら、自分の番に1回使える。このポケモンをバトルポケモンと入れ替える。'
+  }],'A3-239 exact Japanese Ability registry');
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
