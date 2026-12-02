@@ -155,6 +155,21 @@ const assert=require('node:assert/strict');
     ['ラピッドスマッシャー','90×',{'闘':2},'コインを2回投げ、オモテの数×90ダメージ。相手のバトルポケモンをこんらんにする。'],
     'Mega Lopunny ex exact Japanese attack fields'
   );
+  const megaSteelix=details['B1a-052'];
+  assert.equal(megaSteelix.nameJa,'メガハガネールex','Mega Steelix ex print identity');
+  assert.equal(megaSteelix.hp,220,'Mega Steelix ex HP');
+  assert.equal(megaSteelix.typeJa,'鋼','Mega Steelix ex Steel type');
+  assert.equal(megaSteelix.stageJa,'1進化','Mega Steelix ex evolution stage');
+  assert.equal(megaSteelix.nationalDexNumber,208,'Mega Steelix ex Pokédex number');
+  assert.equal(megaSteelix.weaknessText,'炎','Mega Steelix ex Fire Weakness');
+  assert.equal(megaSteelix.weaknessValue,'+20','Mega Steelix ex Weakness modifier');
+  assert.equal(megaSteelix.retreatCost,4,'Mega Steelix ex Retreat Cost');
+  assert.deepEqual(megaSteelix.retreatEnergyIcons,['無','無','無','無'],'Mega Steelix ex Retreat icons');
+  assert.deepEqual(
+    [megaSteelix.attacks[0].name,megaSteelix.attacks[0].damage,megaSteelix.attacks[0].cost,megaSteelix.attacks[0].effect],
+    ['アダマントローリング','120',{'鋼':2,'無':2},'次の相手の番、このポケモンが受けるワザのダメージを-20し、弱点もすべてなくす。'],
+    'Mega Steelix ex exact Japanese attack fields'
+  );
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
