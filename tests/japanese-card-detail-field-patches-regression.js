@@ -73,6 +73,19 @@ const assert=require('node:assert/strict');
     ['クリティカルシザー','80+',{'草':2,'無':1},'コインを1回投げオモテなら、70ダメージ追加。'],
     'Mega Pinsir ex exact Japanese attack fields'
   );
+  const megaVenusaur=details['B1a-004'];
+  assert.equal(megaVenusaur.nameJa,'メガフシギバナex','Mega Venusaur ex print identity');
+  assert.equal(megaVenusaur.hp,240,'Mega Venusaur ex HP');
+  assert.equal(megaVenusaur.nationalDexNumber,3,'Mega Venusaur ex Pokédex number');
+  assert.equal(megaVenusaur.weaknessText,'炎','Mega Venusaur ex Fire Weakness');
+  assert.equal(megaVenusaur.weaknessValue,'+20','Mega Venusaur ex Weakness modifier');
+  assert.equal(megaVenusaur.retreatCost,4,'Mega Venusaur ex Retreat Cost');
+  assert.deepEqual(megaVenusaur.retreatEnergyIcons,['無','無','無','無'],'Mega Venusaur ex Retreat icons');
+  assert.deepEqual(
+    [megaVenusaur.attacks[0].name,megaVenusaur.attacks[0].damage,megaVenusaur.attacks[0].cost,megaVenusaur.attacks[0].effect],
+    ['クライシスブルーム','120',{'草':2,'無':2},'相手のバトルポケモンをどくとねむりにする。'],
+    'Mega Venusaur ex exact Japanese attack fields'
+  );
   const megaAbsol=details['B1-151'];
   assert.equal(megaAbsol.nameJa,'メガアブソルex','Mega Absol ex print identity');
   assert.equal(megaAbsol.hp,170,'Mega Absol ex HP');
@@ -164,5 +177,5 @@ const assert=require('node:assert/strict');
   assert.ok(patched.includes('メガバーニング'));
   assert.equal(patchJapaneseCardDetailFields(patched),patched,'middleware patch idempotent');
   assert.equal(patched.split('const japaneseCardDetailFieldPatches =').length-1,1);
-  console.log('Verified Japanese A3-017 through A3-024, Mega Pinsir ex, and Mega Ampharos ex, and Mega Absol ex detail patches passed.');
+  console.log('Verified Japanese A3-017 through A3-024, Mega Pinsir ex, and Mega Ampharos ex, and Mega Absol ex, and Mega Venusaur ex detail patches passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
