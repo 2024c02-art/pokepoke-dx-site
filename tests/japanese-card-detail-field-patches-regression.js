@@ -60,9 +60,36 @@ const assert=require('node:assert/strict');
   badRetreat['A3-017'].retreatCost=4;
   assert.throws(()=>applyJapaneseCardDetailFieldPatches(badRetreat),/conflicting Retreat Cost/);
 
+  const megaBlaziken=details['B1-036'];
+  assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
+  assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
+  assert.equal(megaBlaziken.weaknessText,'水','Mega Blaziken ex Water Weakness');
+  assert.equal(megaBlaziken.weaknessValue,'+20','Mega Blaziken ex Weakness modifier');
+  assert.equal(megaBlaziken.retreatCost,1,'Mega Blaziken ex Retreat Cost');
+  assert.deepEqual(megaBlaziken.retreatEnergyIcons,['無'],'Mega Blaziken ex Retreat icon');
+  assert.deepEqual(
+    [megaBlaziken.attacks[0].name,megaBlaziken.attacks[0].damage,megaBlaziken.attacks[0].cost,megaBlaziken.attacks[0].effect],
+    ['メガバーニング','120',{'炎':2},'このポケモンから炎エネルギーを1個トラッシュ。相手のバトルポケモンをやけどにする。'],
+    'Mega Blaziken ex exact Japanese attack fields'
+  );
+  const {applyJapaneseBattleCardPatches,japaneseBattleCardPatches}=await import('../functions/japanese-card-detail-field-patches.mjs');
+  const seed=[{id:'c_mega_blaziken_ex',name:'メガバシャーモex',stage:'Basic',hp:200,retreat:1,weakness:'Water',attacks:[{name:'ブレイズキック',cost:['Fire','Fire'],damage:140,text:''}]}];
+  applyJapaneseBattleCardPatches(seed);
+  assert.equal(seed[0].stage,'Stage2','battle stage corrected');
+  assert.equal(seed[0].hp,210,'battle HP corrected');
+  assert.equal(seed[0].attacks[0].name,'メガバーニング','battle attack name corrected');
+  assert.deepEqual(seed[0].attacks[0].cost,['Fire','Fire'],'battle attack cost');
+  assert.equal(seed[0].attacks[0].damage,120,'battle damage corrected');
+  assert.deepEqual(seed[0].attacks[0].genericEffect,{discardEnergy:1,energyType:'Fire',opponentStatuses:['Burned']},'battle energy discard and Burn effect');
+  assert.equal(japaneseBattleCardPatches['c_mega_blaziken_ex'].attacks[0].damage,120);
+  const wrongBattleIdentity=[{id:'c_mega_blaziken_ex',name:'別のカード',stage:'Basic',hp:200,attacks:[]}];
+  assert.throws(()=>applyJapaneseBattleCardPatches(wrongBattleIdentity),/identity mismatch/);
+
   const afterAbility=patchJapaneseAbilityDetails(html);
   const patched=patchJapaneseCardDetailFields(afterAbility);
   assert.ok(patched.includes(PATCH_MARKER));
+  assert.ok(patched.includes('const japaneseBattleCardPatches ='));
+  assert.ok(patched.includes('メガバーニング'));
   assert.equal(patchJapaneseCardDetailFields(patched),patched,'middleware patch idempotent');
   assert.equal(patched.split('const japaneseCardDetailFieldPatches =').length-1,1);
   console.log('Verified Japanese A3-017 through A3-024 detail patches passed.');
