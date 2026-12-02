@@ -238,6 +238,23 @@ const assert=require('node:assert/strict');
       id+' exact Japanese attack fields'
     );
   }
+  for (const id of ['B1-259','B1-286']) {
+    const altaria=details[id];
+    assert.equal(altaria.nameJa,'メガチルタリスex',id+' print identity');
+    assert.equal(altaria.hp,190,id+' HP');
+    assert.equal(altaria.typeJa,'超',id+' Psychic type');
+    assert.equal(altaria.stageJa,'1進化',id+' Stage 1');
+    assert.equal(altaria.nationalDexNumber,334,id+' Pokédex number');
+    assert.equal(altaria.weaknessText,'鋼',id+' Steel Weakness');
+    assert.equal(altaria.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(altaria.retreatCost,1,id+' Retreat Cost');
+    assert.deepEqual(altaria.retreatEnergyIcons,['無'],id+' Retreat icon');
+    assert.deepEqual(
+      [altaria.attacks[0].name,altaria.attacks[0].damage,altaria.attacks[0].cost,altaria.attacks[0].effect],
+      ['メガハーモニー','40+',{'超':2},'自分のベンチポケモンの数×30ダメージ追加。'],
+      id+' exact Japanese attack fields'
+    );
+  }
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

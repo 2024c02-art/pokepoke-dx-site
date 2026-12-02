@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,138**
-- Pokémon with one or more detail-field gaps to review: **2,420**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,140**
+- Pokémon with one or more detail-field gaps to review: **2,418**
 - Pokémon records missing attack entries: **228**
-- Attack entries missing Energy-cost data: **2,218** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,212**
+- Attack entries missing Energy-cost data: **2,216** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,210**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **127** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
-- Pokémon records missing Retreat Cost data: **2,398**
+- Pokémon records missing Retreat Cost data: **2,396**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1259,3 +1259,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex number 181 for both print IDs and full regression assertions for identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icons, Energy cost, damage, and exact Japanese effect text.
 - Added B1-258 and B1-277 to the global detail completeness regression. Audit delta: **1,136 complete / 2,422 incomplete → 1,138 complete / 2,420 incomplete** Pokémon records; missing Retreat Costs **2,400 → 2,398**; missing attack Energy costs **2,220 → 2,218**; missing attack effect-text fields **2,214 → 2,212**. Null Weakness records remain **127** because the raw records contained the modifier but not the Weakness type.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/B1-258 and https://www.pokemontcgpocket.app/ja/card/B1-277; card-face and full-field cross-checks https://tcgpocket.centropkmn.com/ja_JP/b1/258-mega-ampharos-ex, https://tcgpocket.centropkmn.com/ja_JP/b1/277-mega-ampharos-ex, and https://gamevika.com/ja/ptcgp/card/b1-258-mega-ampharos-ex. These are community-maintained card references, not official Pokémon publications.
+
+
+## Verified Japanese detail corrections — B1-259 / B1-286 メガチルタリスex（2026-12-02）
+
+- Completed both alternate-art print records from their individual Japanese pages and matching card-face data. Each matches the previously verified B1-102 print: HP190, Psychic type, Stage 1, Steel Weakness (+20), Retreat Cost 1, and メガハーモニー at 40+ damage (Psychic ×2; add 30 damage for each of your Benched Pokémon).
+- Added National Pokédex number 334 for both print IDs and full regression assertions for identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icon, Energy cost, damage, and exact Japanese effect text.
+- Added B1-259 and B1-286 to the global detail completeness regression. Audit delta: **1,138 complete / 2,420 incomplete → 1,140 complete / 2,418 incomplete** Pokémon records; missing Retreat Costs **2,398 → 2,396**; missing attack Energy costs **2,218 → 2,216**; missing attack effect-text fields **2,212 → 2,210**. Null Weakness records remain **127** because the raw records contained the modifier but not the Weakness type.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/B1-259 and https://www.pokemontcgpocket.app/ja/card/B1-286; matching card-face and full-field cross-checks https://tcgpocket.centropkmn.com/ja_JP/b1/259-mega-altaria-ex, https://tcgpocket.centropkmn.com/ja_JP/b1/286-mega-altaria-ex, https://pokemonlore.com/ja/tcg-pocket/b1-259, and https://pocketdb.net/ja/cards/20/PK_20_011840_01. These are community-maintained card references, not official Pokémon publications.
