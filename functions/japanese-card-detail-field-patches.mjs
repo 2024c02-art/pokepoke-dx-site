@@ -70,6 +70,67 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  "A4-041": {
+    nameJa: "タッツー",
+    nationalDexNumber: 116,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ひっかける",
+      cost: { "水": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A4-042": {
+    nameJa: "シードラ",
+    nationalDexNumber: 117,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ひれカッター",
+      cost: { "水": 2 },
+      damage: "50",
+      effect: ""
+    }]
+  },
+  "A4-043": {
+    nameJa: "キングドラex",
+    nationalDexNumber: 230,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ストームジェイル",
+      cost: { "水": 2 },
+      damage: "90",
+      effect: "次の相手の番、このワザを受けたポケモンはにげるができない。"
+    }]
+  },
+  "A4-044": {
+    nameJa: "コイキング",
+    nationalDexNumber: 129,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "はねてかわす",
+      cost: { "水": 1 },
+      damage: "10",
+      effect: "コインを1回投げオモテなら、次の相手の番、このポケモンはワザのダメージや効果を受けない。"
+    }]
+  },
+
   "A4-033": {
     nameJa: "エンテイ",
     nationalDexNumber: 244,
