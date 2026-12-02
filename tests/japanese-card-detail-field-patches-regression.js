@@ -1900,6 +1900,43 @@ const assert=require('node:assert/strict');
     assert.equal(card.cardEffectText,effect,id+' exact Japanese Supporter effect');
   }
 
+  const a3GuardianAlternateArtsBatch = {
+    'A3-200': {
+      name:'ガオガエンex',hp:180,type:'炎',stage:'2進化',dex:727,weakness:'水',retreat:2,
+      attacks:[
+        ['ほのおのキバ','30',{'炎':1},'相手のバトルポケモンをやけどにする。'],
+        ['スカースマッシュ','80+',{'炎':2,'無':1},'このポケモンがダメージを受けているなら、60ダメージ追加。']
+      ]
+    },
+    'A3-201': {
+      name:'ケケンカニex',hp:160,type:'水',stage:'1進化',dex:740,weakness:'鋼',retreat:3,
+      attacks:[['がつがつボンバー','40',{'水':1},'次の自分の番、このポケモンの「がつがつボンバー」のダメージを+40する。']]
+    },
+    'A3-202': {
+      name:'ヨワシex',hp:170,type:'水',stage:'たね',dex:746,weakness:'雷',retreat:3,
+      attacks:[['ぎょぐんストーム','30+',{'水':3},'自分のベンチの「ヨワシ」と「ヨワシex」の数×40ダメージ追加。']]
+    },
+    'A3-203': {
+      name:'アローラライチュウex',hp:140,type:'雷',stage:'1進化',dex:26,weakness:'闘',retreat:1,
+      attacks:[['サイコキネシス','60+',{'無':3},'相手のバトルポケモンのエネルギーの数×30ダメージ追加。']]
+    }
+  };
+  for (const [id,record] of Object.entries(a3GuardianAlternateArtsBatch)) {
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,record.attacks.length,id+' attack count');
+    assert.deepEqual(card.attacks.map(attack=>[attack.name,attack.damage,attack.cost,attack.effect]),record.attacks,id+' exact Japanese attack fields');
+  }
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
