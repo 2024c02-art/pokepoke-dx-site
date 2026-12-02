@@ -1906,3 +1906,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to the global coverage regression and to per-print field tests for identity, HP, type, stage, Pokédex number, Weakness, Retreat, Energy cost, damage/effect text.
 - Audit delta: **1,339 complete / 2,219 incomplete → 1,343 complete / 2,215 incomplete**; missing Retreat Costs **2,197 → 2,193**; missing attack-list records **213 → 212**; attack entries **3,451 → 3,452**; attack Energy-cost gaps **2,027 → 2,024**; missing explicit attack effect fields **2,021 → 2,018**. Weakness null count remains **120** because raw rows already contained +20; Ability field gaps remain **295**; Trainer effect text remains **123 / 324 complete**.
 - Sources: Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-224, /A3-225, /A3-226, and /A3-227; card-face and field cross-checks https://gamevika.com/ja/ptcgp/card/a3-224-machoke, https://gamevika.com/ja/ptcgp/card/a3-225-machamp, https://gamevika.com/ja/ptcgp/card/a3-226-cubone, and https://wikiwiki.jp/poke-poke/ガラガラ. National Pokédex species numbers: Machoke 67, Machamp 68, Cubone 104, and Marowak 105.
+
+
+
+## Verified Japanese detail batch — A3B-051 / A3B-052 / A3B-053 / A3B-054（2026-12-02）
+
+- Completed the four remaining field gaps on A3B-051 ミニリュウ, A3B-052 ハクリュー, A3B-053 カイリューex, and A3B-054 ジジーロン.
+- Verified that all four are Dragon-type cards with no Weakness printed; recorded weaknessText as the explicit no-Weakness marker "—" rather than assigning a guessed type or +20 modifier. Their existing HP, evolution, attacks, Energy costs, effects, and Retreat Costs were already complete and remain unchanged.
+- Added print-specific regression assertions for Japanese identity, National Pokédex number (147, 148, 149, 780), Dragon type, explicit no-Weakness marker, and absence of a Weakness modifier. Added all four print IDs to the global coverage regression.
+- Audit delta: complete Pokémon detail records 1,343 → 1,347; incomplete records 2,215 → 2,211; missing Weakness fields 120 → 116. Retreat gaps, attack list gaps, attack Energy costs, attack effect fields, and Ability gaps are unchanged.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3b-051 through /A3b-054; Japanese Dragon card cross-checks https://wikiwiki.jp/poke-poke/空と海の導き, https://pocketdb.net/ja/cards/10/PK_10_008430_00, and https://game8.jp/pokemon-tcg-pocket/700671. All four official print pages show no Weakness; species numbers are 147, 148, 149, and 780.
