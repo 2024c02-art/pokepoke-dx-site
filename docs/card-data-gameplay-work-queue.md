@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,168**
-- Pokémon with one or more detail-field gaps to review: **2,390**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,172**
+- Pokémon with one or more detail-field gaps to review: **2,386**
 - Pokémon records missing attack entries: **227**
-- Attack entries missing Energy-cost data: **2,187** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,181**
+- Attack entries missing Energy-cost data: **2,184** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,178**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-040 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,368**
+- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-044 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,364**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1357,3 +1357,14 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex numbers 776, 27 (Alolan form), 28 (Alolan form), and 37 (Alolan form), and full print-level regression assertions for identity, HP, type, stage, Pokédex number, Weakness, Retreat, attack count, Energy costs, damage, and Japanese effect text.
 - Added all four IDs to global Japanese detail coverage. Audit delta: **1,164 complete / 2,394 incomplete → 1,168 complete / 2,390 incomplete**; missing attack-list records **228 → 227**; missing Retreat Costs **2372 → 2368**; missing attack Energy-cost entries **2191 → 2188**; missing attack effect-text entries **2185 → 2182**. Only the three existing attacks reduce the missing-field entry counts; A3-040 adds one new, already complete non-damaging attack row, so total attack entries increase **3434 → 3435**.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-037, https://www.pokemontcgpocket.app/ja/card/A3-038, https://www.pokemontcgpocket.app/ja/card/A3-039, and https://www.pokemontcgpocket.app/ja/card/A3-040; card-face images from those pages; community attack-icon/cost references https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ and https://wikiwiki.jp/poke-poke/カード一覧/水タイプ; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0776, https://zukan.pokemon.co.jp/detail/0027, https://zukan.pokemon.co.jp/detail/0028, and https://zukan.pokemon.co.jp/detail/0037. Card data/Wiki sources are community-maintained; Pokédex number references are official.
+
+
+## Verified Japanese detail batch — A3-041 to A3-044 (2026-12-02)
+
+- Completed four Japanese card print records: A3-041 アローラキュウコン, A3-042 シェルダー, A3-043 パルシェン, and A3-044 ラプラス.
+- Added Weakness types and modifiers (Steel +20 for A3-041; Lightning +20 for A3-042 through A3-044), Retreat Costs (1, 1, 3, and 2), and the printed attack Energy costs.
+- Preserved the exact attacks: ふぶき Water ×3, 60 damage and 20 damage to each opposing Benched Pokémon; たいあたり Water ×1, 10 damage; ガードプレス Water ×2, 50 damage and reduce attack damage to this Pokémon by 20 during the opponent's next turn; なみのり Water ×2 + Colorless ×1, 70 damage.
+- The A3-041 reference sources disagree on HP: one community list records 100, while the individual Japanese card image and individual card page both show HP110. The printed card-face value 110 was retained.
+- Added National Pokédex numbers 38 (Alolan form), 90, 91, and 131, with regression assertions for each print's identity, HP, type, evolution stage, Pokédex number, Weakness, Retreat, attack cost, damage, and Japanese effect text.
+- Added all four IDs to global Japanese detail coverage. Audit delta: **1,168 complete / 2,390 incomplete → 1,172 complete / 2,386 incomplete**; missing Retreat Costs **2,368 → 2,364**; missing attack Energy-cost entries **2,188 → 2,184**; missing attack effect-text entries **2,182 → 2,178**. The number of attack entries remains **3,435**.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-041, https://www.pokemontcgpocket.app/ja/card/A3-042, https://www.pokemontcgpocket.app/ja/card/A3-043, and https://www.pokemontcgpocket.app/ja/card/A3-044; original card-face images served by those records; card-list cross-check https://wikiwiki.jp/poke-poke/カード一覧/水タイプ; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0038-1, https://zukan.pokemon.co.jp/detail/0090, https://zukan.pokemon.co.jp/detail/0091, and https://zukan.pokemon.co.jp/detail/0131. The card database/Wiki is community-maintained; Pokédex references are official.

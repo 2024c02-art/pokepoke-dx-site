@@ -566,6 +566,71 @@ const japaneseCardDetailFieldPatches = {
   "A3-016": { nameJa: "ネマシュ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ふむ", damage: "10", cost: { "無": 1 }, effect: "" }] },
 
   // A3-017 through A3-024: verified against the Japanese Grass card index.
+  "A3-041": {
+    nameJa: "アローラキュウコン",
+    hp: 110,
+    nationalDexNumber: 38,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ふぶき",
+      cost: { "水": 3 },
+      damage: "60",
+      effect: "相手のベンチポケモン全員にも20ダメージ。"
+    }]
+  },
+  "A3-042": {
+    nameJa: "シェルダー",
+    hp: 70,
+    nationalDexNumber: 90,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "たいあたり",
+      cost: { "水": 1 },
+      damage: "10",
+      effect: ""
+    }]
+  },
+  "A3-043": {
+    nameJa: "パルシェン",
+    hp: 110,
+    nationalDexNumber: 91,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ガードプレス",
+      cost: { "水": 2 },
+      damage: "50",
+      effect: "次の相手の番、このポケモンが受けるワザのダメージを-20する。"
+    }]
+  },
+  "A3-044": {
+    nameJa: "ラプラス",
+    hp: 110,
+    nationalDexNumber: 131,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "なみのり",
+      cost: { "水": 2, "無": 1 },
+      damage: "70",
+      effect: ""
+    }]
+  },
+
   "A3-037": {
     nameJa: "バクガメス",
     hp: 120,
