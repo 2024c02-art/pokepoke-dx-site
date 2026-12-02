@@ -243,7 +243,8 @@ assert.equal(context.pendingSelfKO, false,
 
  // 11. An Ability Knock Out of the last opposing Active must end the match and count an ex worth two points.
  const victimEx={name:'Victim ex',pointValue:2,isEx:true,type:'Water',weakness:'Fire'};
- const exCardMap={...cardMap,victimEx};
+ cardMap.victimEx=victimEx;
+ const exCardMap=cardMap;
  const resolveAbilityWithEx=new Function(
    'CARD_MAP','getCardDisplayName','ui','sound','battleVfx','TYPE_META',
    'return ({'+method('resolveGenericAbility')+'}).resolveGenericAbility;'
