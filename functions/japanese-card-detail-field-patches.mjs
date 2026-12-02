@@ -9,6 +9,72 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-158": {
+    nameJa: "アマージョ",
+    nationalDexNumber: 763,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "さんれんきゃく",
+      cost: { "草": 1 },
+      damage: "50x",
+      effect: "コインを3回投げ、オモテの数×50ダメージ。"
+    }]
+  },
+  "A3-159": {
+    nameJa: "カプ・ブルル",
+    nationalDexNumber: 787,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "めりこみタックル",
+      cost: { "草": 2, "無": 1 },
+      damage: "100",
+      effect: "コインを1回投げウラなら、このポケモンにも20ダメージ。"
+    }]
+  },
+  "A3-165": {
+    nameJa: "オドリドリ",
+    nationalDexNumber: 741,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    abilityList: [{
+      name: "しんぴのまもり",
+      effect: "このポケモンは、相手の「ポケモンex」からワザのダメージを受けない。"
+    }],
+    replaceAbilityListFrom: ["しんぴのまもり"],
+    attacks: [{
+      name: "パチパチ",
+      cost: { "雷": 1, "無": 1 },
+      damage: "50",
+      effect: ""
+    }]
+  },
+  "A3-166": {
+    nameJa: "カプ・コケコ",
+    nationalDexNumber: 785,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ボルトチェンジ",
+      cost: { "雷": 3 },
+      damage: "70",
+      effect: "このポケモンをベンチの雷ポケモンと入れ替える。"
+    }]
+  },
+
   "A3-141": {
     nameJa: "ネッコアラ",
     nationalDexNumber: 775,

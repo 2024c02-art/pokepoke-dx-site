@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,269**
-- Pokémon with one or more detail-field gaps to review: **2,289**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,273**
+- Pokémon with one or more detail-field gaps to review: **2,285**
 - Pokémon records missing attack entries: **219**
-- Attack entries missing Energy-cost data: **2,095** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,089**
+- Attack entries missing Energy-cost data: **2,091** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,085**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **121** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,267**
+- Pokémon records missing Retreat Cost data: **2,263**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1627,3 +1627,14 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added A3-141 to global Japanese detail coverage and field-level regression checks for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, full Ability text, attack Energy cost, damage, and effect field.
 - Audit delta: **1,268 complete / 2,290 incomplete → 1,269 complete / 2,289 incomplete**; missing Retreat Costs **2,268 → 2,267**; attack Energy-cost gaps **2,096 → 2,095**; missing explicit attack effect fields **2,090 → 2,089**. Ability audit count remains **295** because this print-scoped Ability detail patch does not change the separate shared Ability completeness audit; null Weakness fields and missing attack-list count are unchanged.
 - Sources: Japanese card page and card image https://www.pokemontcgpocket.app/ja/card/A3-141; independent card-face/effect references https://game8.jp/pokemon-tcg-pocket/686018, https://wikiwiki.jp/poke-poke/ネッコアラ, and https://gamevika.com/ja/ptcgp/card/a3-141-komala; official National Pokédex page https://zukan.pokemon.co.jp/detail/0775. Card databases/Wiki are community-maintained; National Pokédex entry is official.
+
+
+## Verified Japanese detail batch — A3-158 / A3-159 / A3-165 / A3-166（2026-12-02）
+
+- Completed four Japanese Pokémon print records: A3-158 アマージョ, A3-159 カプ・ブルル, A3-165 オドリドリ（ぱちぱちスタイル）, and A3-166 カプ・コケコ.
+- Added National Pokédex numbers 763, 787, 741, and 785; Weaknesses Fire (+20), Fire (+20), Fighting (+20), and Fighting (+20); Retreat Costs 2, 2, 1, and 1.
+- Completed さんれんきゃく (Grass ×1, 50×; flip three coins and deal 50 damage per heads), めりこみタックル (Grass ×2 + Colorless ×1, 100; on tails, this Pokémon also takes 20 damage), パチパチ (Lightning ×1 + Colorless ×1, 50), and ボルトチェンジ (Lightning ×3, 70; switch this Pokémon with one of your Benched Lightning Pokémon).
+- Completed A3-165's しんぴのまもり Ability: this Pokémon takes no attack damage from the opponent's Pokémon ex.
+- Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack costs, damage/effect text, and Oricorio's complete Ability text.
+- Audit delta: **1,269 complete / 2,289 incomplete → 1,273 complete / 2,285 incomplete**; missing Retreat Costs **2,267 → 2,263**; attack Energy-cost gaps **2,095 → 2,091**; missing explicit attack effect fields **2,089 → 2,085**. Null Weakness fields remain **121** (all four raw rows had a +20 modifier without type); Ability audit gaps remain **295**; missing attack-list records remain **219**; total attack entries remain **3,443**; missing damage notation remains **0**.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-158, /A3-159, /A3-165, and /A3-166; card-face and full-field cross-checks https://gamevika.com/ja/ptcgp/card/a3-158-tsareena, https://gamevika.com/ja/ptcgp/card/a3-159-tapu-bulu, https://w.atwiki.jp/pokemontcg/pages/662.html, and https://wikiwiki.jp/poke-poke/カプ・コケコ; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0763, /0787, /0741, and /0785. Card databases/Wiki are community-maintained; National Pokédex entries are official.

@@ -1402,6 +1402,71 @@ const assert=require('node:assert/strict');
     'A3-141 exact attack fields'
   );
 
+  const tsareena=details['A3-158'];
+  assert.equal(tsareena.nameJa,'アマージョ','A3-158 print identity');
+  assert.equal(tsareena.hp,130,'A3-158 HP');
+  assert.equal(tsareena.typeJa,'草','A3-158 Grass type');
+  assert.equal(tsareena.stageJa,'2進化','A3-158 Stage 2');
+  assert.equal(tsareena.nationalDexNumber,763,'A3-158 Pokédex number');
+  assert.equal(tsareena.weaknessText,'炎','A3-158 Fire Weakness');
+  assert.equal(tsareena.weaknessValue,'+20','A3-158 Weakness modifier');
+  assert.equal(tsareena.retreatCost,2,'A3-158 Retreat Cost');
+  assert.deepEqual(tsareena.retreatEnergyIcons,['無','無'],'A3-158 Retreat icons');
+  assert.deepEqual(
+    [tsareena.attacks[0].name,tsareena.attacks[0].damage,tsareena.attacks[0].cost,tsareena.attacks[0].effect],
+    ['さんれんきゃく','50x',{'草':1},'コインを3回投げ、オモテの数×50ダメージ。'],
+    'A3-158 exact attack fields'
+  );
+  const tapuBulu=details['A3-159'];
+  assert.equal(tapuBulu.nameJa,'カプ・ブルル','A3-159 print identity');
+  assert.equal(tapuBulu.hp,120,'A3-159 HP');
+  assert.equal(tapuBulu.typeJa,'草','A3-159 Grass type');
+  assert.equal(tapuBulu.stageJa,'たね','A3-159 Basic stage');
+  assert.equal(tapuBulu.nationalDexNumber,787,'A3-159 Pokédex number');
+  assert.equal(tapuBulu.weaknessText,'炎','A3-159 Fire Weakness');
+  assert.equal(tapuBulu.weaknessValue,'+20','A3-159 Weakness modifier');
+  assert.equal(tapuBulu.retreatCost,2,'A3-159 Retreat Cost');
+  assert.deepEqual(tapuBulu.retreatEnergyIcons,['無','無'],'A3-159 Retreat icons');
+  assert.deepEqual(
+    [tapuBulu.attacks[0].name,tapuBulu.attacks[0].damage,tapuBulu.attacks[0].cost,tapuBulu.attacks[0].effect],
+    ['めりこみタックル','100',{'草':2,'無':1},'コインを1回投げウラなら、このポケモンにも20ダメージ。'],
+    'A3-159 exact attack fields'
+  );
+  const oricorio=details['A3-165'];
+  assert.equal(oricorio.nameJa,'オドリドリ','A3-165 print identity');
+  assert.equal(oricorio.hp,70,'A3-165 HP');
+  assert.equal(oricorio.typeJa,'雷','A3-165 Lightning type');
+  assert.equal(oricorio.stageJa,'たね','A3-165 Basic stage');
+  assert.equal(oricorio.nationalDexNumber,741,'A3-165 Pokédex number');
+  assert.equal(oricorio.weaknessText,'闘','A3-165 Fighting Weakness');
+  assert.equal(oricorio.weaknessValue,'+20','A3-165 Weakness modifier');
+  assert.equal(oricorio.retreatCost,1,'A3-165 Retreat Cost');
+  assert.deepEqual(oricorio.retreatEnergyIcons,['無'],'A3-165 Retreat icon');
+  assert.deepEqual(oricorio.abilities,[{
+    name:'しんぴのまもり',
+    effect:'このポケモンは、相手の「ポケモンex」からワザのダメージを受けない。'
+  }],'A3-165 exact Ability text');
+  assert.deepEqual(
+    [oricorio.attacks[0].name,oricorio.attacks[0].damage,oricorio.attacks[0].cost,oricorio.attacks[0].effect],
+    ['パチパチ','50',{'雷':1,'無':1},''],
+    'A3-165 exact attack fields'
+  );
+  const tapuKoko=details['A3-166'];
+  assert.equal(tapuKoko.nameJa,'カプ・コケコ','A3-166 print identity');
+  assert.equal(tapuKoko.hp,100,'A3-166 HP');
+  assert.equal(tapuKoko.typeJa,'雷','A3-166 Lightning type');
+  assert.equal(tapuKoko.stageJa,'たね','A3-166 Basic stage');
+  assert.equal(tapuKoko.nationalDexNumber,785,'A3-166 Pokédex number');
+  assert.equal(tapuKoko.weaknessText,'闘','A3-166 Fighting Weakness');
+  assert.equal(tapuKoko.weaknessValue,'+20','A3-166 Weakness modifier');
+  assert.equal(tapuKoko.retreatCost,1,'A3-166 Retreat Cost');
+  assert.deepEqual(tapuKoko.retreatEnergyIcons,['無'],'A3-166 Retreat icon');
+  assert.deepEqual(
+    [tapuKoko.attacks[0].name,tapuKoko.attacks[0].damage,tapuKoko.attacks[0].cost,tapuKoko.attacks[0].effect],
+    ['ボルトチェンジ','70',{'雷':3},'このポケモンをベンチの雷ポケモンと入れ替える。'],
+    'A3-166 exact attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
