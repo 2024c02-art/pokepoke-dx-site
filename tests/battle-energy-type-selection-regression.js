@@ -124,4 +124,65 @@ assert.deepEqual(peerDeck.energies, ['Water', 'Lightning']);
 assert.match(html, /選択したタイプから毎ターン1個がランダムに発生/,
   'the lobby must explain the one-random-Energy-per-turn rule');
 
-console.log('Multi-type Energy selection, persistence, battle initialization, random draw, and online validation regressions passed.');
+// Home, online lobby, and battle Energy Zone candidate displays must render every selected type.
+assert.match(html, /const energyBadges = normalizeEnergyTypes\(ad\.energies\)\.map\(t => renderTypeBadgeSvg\(t, 16\)\)/,
+  'the Home deck summary must display all Energy candidates');
+assert.match(html, /lobbyEnergies\.innerHTML = normalizeEnergyTypes\(ad\.energies\)\.map\(t => renderTypeBadgeSvg\(t, 16\)\)/,
+  'the online lobby deck summary must display all Energy candidates');
+assert.match(html, /energyPool\.innerHTML = normalizeEnergyTypes\(this\.p\.energyTypes\)\.map\(t => renderTypeBadgeSvg\(t, 12\)\)/,
+  'the battle Energy Zone must display all selected candidates, not only the next generated Energy');
+
+// Verify the actual turn-start routine carries both types through consecutive random Energy generations.
+const startTurnSource = extractMethod('\n      startTurn(side) {', 'battle.startTurn');
+const startTurn = new Function('RULES', 'CARD_MAP',
+  'return ({' + startTurnSource + '}).startTurn;'
+)({ DECK_OUT_LOSES: true }, {});
+const dualEnergyBoard = {
+  energyTypes: ['Water', 'Lightning'],
+  currentEnergy: null,
+  nextEnergy: 'Water',
+  deck: ['draw-card'],
+  hand: [],
+  active: null,
+  bench: [],
+  supporterUsed: false
+};
+const turnContext = {
+  over: false,
+  turn: 2,
+  lastCheckupTurn: 2,
+  currentSide: 'player',
+  isFirstTurnPlayer: true,
+  isOnlineP2P: false,
+  p: dualEnergyBoard,
+  o: { energyTypes: ['Fire'], deck: ['draw-card'], hand: [], bench: [], active: null },
+  drawCards() {},
+  pickRandomEnergy(types) { return types[Math.floor(Math.random() * types.length)]; },
+  log() {},
+  render() {},
+  syncToPeer() {}
+};
+const savedStartRandom = Math.random;
+try {
+  Math.random = () => 0.999999;
+  startTurn.call(turnContext, 'player');
+  assert.equal(dualEnergyBoard.currentEnergy, 'Water',
+    'the previously generated Water Energy must become this turn’s single output');
+  assert.equal(dualEnergyBoard.nextEnergy, 'Lightning',
+    'Lightning must remain reachable for the next Energy generation');
+  assert.deepEqual(dualEnergyBoard.energyTypes, ['Water', 'Lightning']);
+
+  turnContext.turn = 3;
+  turnContext.lastCheckupTurn = 3;
+  Math.random = () => 0;
+  startTurn.call(turnContext, 'player');
+  assert.equal(dualEnergyBoard.currentEnergy, 'Lightning',
+    'the next turn must use the previously generated Lightning Energy');
+  assert.equal(dualEnergyBoard.nextEnergy, 'Water',
+    'Water must remain reachable on a later generation');
+  assert.deepEqual(dualEnergyBoard.energyTypes, ['Water', 'Lightning']);
+} finally {
+  Math.random = savedStartRandom;
+}
+
+console.log('Multi-type Energy selection, persistence, Home/lobby/battle display, turn-by-turn random generation, and online validation regressions passed.');
