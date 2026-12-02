@@ -5,9 +5,10 @@ const assert = require('node:assert/strict');
 
 (async () => {
   const { patchBattleAttackAvailability } = await import('../functions/battle-attack-availability.mjs');
+  const { patchEnergyBlender } = await import('../functions/energy-blender.mjs');
   const { patchBattleAttackState } = await import('../functions/battle-attack-state.mjs');
   const source = fs.readFileSync('index.html', 'utf8');
-  const patched = patchBattleAttackState(patchBattleAttackAvailability(source));
+  const patched = patchBattleAttackState(patchBattleAttackAvailability(patchEnergyBlender(source)));
 
   assert.notEqual(patched, source, 'attack state patch must apply');
   assert.equal(patchBattleAttackState(patched), patched, 'attack state patch must be idempotent');
@@ -24,15 +25,17 @@ const assert = require('node:assert/strict');
 
 
   const attackStart = patched.indexOf('      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
-  const firstGeUse = patched.indexOf('if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){', attackStart);
+  const firstGeUse = patched.indexOf('if(ge.moveEnergyAnyAmount&&!choice?.energyBlenderResolved){', attackStart);
   const geDeclaration = patched.indexOf('const ge=atk.genericEffect||{};', attackStart);
   assert.ok(attackStart >= 0 && firstGeUse > attackStart && geDeclaration > attackStart,
-    'the attack method must contain its generic-effect guard and declaration');
+    'the attack method must contain the Energy Blender generic-effect guard and declaration');
   assert.ok(geDeclaration < firstGeUse,
-    'generic attack effects must be initialized before their first access');
-  const geDeclarations = patched.slice(attackStart, firstGeUse).match(/const ge=atk\.genericEffect\|\|\{\};/g) || [];
+    'generic attack effects must be initialized before the Energy Blender branch reads them');
+  const attackMethodEnd = patched.indexOf('      runCpuTurn() {', attackStart);
+  const attackMethodSource = patched.slice(attackStart, attackMethodEnd > attackStart ? attackMethodEnd : undefined);
+  const geDeclarations = attackMethodSource.match(/const ge=atk\.genericEffect\|\|\{\};/g) || [];
   assert.equal(geDeclarations.length, 1,
-    'the attack method must declare its generic-effect object exactly once before use');
+    'the attack method must declare its generic-effect object exactly once');
 
   const methodStart = patched.indexOf('      getAttackAvailability(side, inst, attack, options = {}) {');
   const methodEnd = patched.indexOf('      loadBattleDeckGameplay(cardIds, session = this.sessionId) {', methodStart);

@@ -53,8 +53,8 @@ export function patchBattleAttackState(html) {
   );
   patched = replaceExactlyOnce(
     patched,
-    "        if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){",
-    "        const ge=atk.genericEffect||{};\n        if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){",
+    "        if(ge.moveEnergyAnyAmount&&!choice?.energyBlenderResolved){",
+    "        const ge=atk.genericEffect||{};\n        if(ge.moveEnergyAnyAmount&&!choice?.energyBlenderResolved){",
     "initialize generic attack effects before their first use"
   );
   patched = replaceExactlyOnce(
