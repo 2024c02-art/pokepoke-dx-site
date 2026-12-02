@@ -140,6 +140,21 @@ const assert=require('node:assert/strict');
     ['メガハーモニー','40+',{'超':2},'自分のベンチポケモンの数×30ダメージ追加。'],
     'Mega Altaria ex exact Japanese attack fields'
   );
+  const megaLopunny=details['B1a-042'];
+  assert.equal(megaLopunny.nameJa,'メガミミロップex','Mega Lopunny ex print identity');
+  assert.equal(megaLopunny.hp,190,'Mega Lopunny ex HP');
+  assert.equal(megaLopunny.typeJa,'闘','Mega Lopunny ex Fighting type');
+  assert.equal(megaLopunny.stageJa,'1進化','Mega Lopunny ex evolution stage');
+  assert.equal(megaLopunny.nationalDexNumber,428,'Mega Lopunny ex Pokédex number');
+  assert.equal(megaLopunny.weaknessText,'超','Mega Lopunny ex Psychic Weakness');
+  assert.equal(megaLopunny.weaknessValue,'+20','Mega Lopunny ex Weakness modifier');
+  assert.equal(megaLopunny.retreatCost,1,'Mega Lopunny ex Retreat Cost');
+  assert.deepEqual(megaLopunny.retreatEnergyIcons,['無'],'Mega Lopunny ex Retreat icon');
+  assert.deepEqual(
+    [megaLopunny.attacks[0].name,megaLopunny.attacks[0].damage,megaLopunny.attacks[0].cost,megaLopunny.attacks[0].effect],
+    ['ラピッドスマッシャー','90×',{'闘':2},'コインを2回投げ、オモテの数×90ダメージ。相手のバトルポケモンをこんらんにする。'],
+    'Mega Lopunny ex exact Japanese attack fields'
+  );
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

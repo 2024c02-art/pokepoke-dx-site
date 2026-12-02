@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,128**
-- Pokémon with one or more detail-field gaps to review: **2,430**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,129**
+- Pokémon with one or more detail-field gaps to review: **2,429**
 - Pokémon records missing attack entries: **228**
-- Attack entries missing Energy-cost data: **2,228** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,222**
+- Attack entries missing Energy-cost data: **2,227** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,221**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **128** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
-- Pokémon records missing Retreat Cost data: **2,408**
+- Pokémon records missing Retreat Cost data: **2,407**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1209,3 +1209,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex number 334, verified against the Pokémon Card Game Trainers Website, and added field-level regression assertions for card identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icons, Energy cost, damage, and Japanese effect text.
 - Added B1-102 to the global detail completeness regression. Audit delta: **1,127 complete / 2,431 incomplete → 1,128 complete / 2,430 incomplete** Pokémon records; missing Retreat Costs **2,409 → 2,408**; missing attack Energy costs **2,229 → 2,228**; missing attack effect-text fields **2,223 → 2,222**.
 - Sources: Japanese card detail/image https://www.pokemontcgpocket.app/ja/card/B1-102; independent card-face cross-check https://game8.jp/pokemon-tcg-pocket/711010 and https://gamevika.com/ja/ptcgp/card/b1-102-mega-altaria-ex; National Pokédex number confirmed by https://www.pokemon-card.com/card-search/details.php/card/42365. The Mega Altaria print-detail databases are community-maintained references, not official Pokémon publications.
+
+
+## Verified Japanese detail correction — B1a-042 メガミミロップex（2026-12-02）
+
+- Completed the remaining print-level Japanese fields from the matching B1a-042 card image: Psychic Weakness (+20), Retreat Cost 1, and Fighting ×2 attack Energy cost.
+- Preserved ラピッドスマッシャー at 90× damage and its exact effect: flip two coins, deal 90 damage per heads, then Confuse the opponent's Active Pokémon. Existing HP 190, Fighting type, and Stage 1 classification were retained after comparison.
+- Added National Pokédex number 428, confirmed by the Pokémon Card Game Trainers Website, plus field-level regression assertions for identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icons, Energy cost, damage, and full Japanese effect text.
+- Added B1a-042 to the global detail completeness regression. Audit delta: **1,128 complete / 2,430 incomplete → 1,129 complete / 2,429 incomplete** Pokémon records; missing Retreat Costs **2,408 → 2,407**; missing attack Energy costs **2,228 → 2,227**; missing attack effect-text fields **2,222 → 2,221**.
+- Sources: Japanese card detail and image https://www.pokemontcgpocket.app/ja/card/B1a-042; card-face/effect cross-check https://note.com/azarashoshi/n/n356f6eb4aee6 and https://gamepedia.jp/pokemon-tcgp/card/13398; National Pokédex number confirmed by https://www.pokemon-card.com/card-search/details.php/card/17142. The Mega Lopunny card databases are community-maintained references, not official Pokémon publications.
