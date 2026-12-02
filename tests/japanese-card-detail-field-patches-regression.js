@@ -204,6 +204,23 @@ const assert=require('node:assert/strict');
       id+' exact Japanese attack fields'
     );
   }
+  for (const [id,variantLabel] of [['B1-255','Mega Gyarados rare art'],['B1-285','Mega Gyarados immersive art']]) {
+    const gyarados=details[id];
+    assert.equal(gyarados.nameJa,'メガギャラドスex',id+' print identity');
+    assert.equal(gyarados.hp,210,id+' HP');
+    assert.equal(gyarados.typeJa,'水',id+' Water type');
+    assert.equal(gyarados.stageJa,'1進化',id+' Stage 1');
+    assert.equal(gyarados.nationalDexNumber,130,id+' Pokédex number');
+    assert.equal(gyarados.weaknessText,'雷',id+' Lightning Weakness');
+    assert.equal(gyarados.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(gyarados.retreatCost,3,id+' Retreat Cost');
+    assert.deepEqual(gyarados.retreatEnergyIcons,['無','無','無'],id+' Retreat icons');
+    assert.deepEqual(
+      [gyarados.attacks[0].name,gyarados.attacks[0].damage,gyarados.attacks[0].cost,gyarados.attacks[0].effect],
+      ['メガブラスター','140',{'水':3,'無':1},'相手の山札を上から3枚トラッシュ。'],
+      id+' exact Japanese attack fields'
+    );
+  }
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

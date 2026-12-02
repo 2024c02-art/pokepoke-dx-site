@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,134**
-- Pokémon with one or more detail-field gaps to review: **2,424**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,136**
+- Pokémon with one or more detail-field gaps to review: **2,422**
 - Pokémon records missing attack entries: **228**
-- Attack entries missing Energy-cost data: **2,222** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,216**
+- Attack entries missing Energy-cost data: **2,220** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,214**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **127** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
-- Pokémon records missing Retreat Cost data: **2,402**
+- Pokémon records missing Retreat Cost data: **2,400**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1243,3 +1243,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex number 257 for both print IDs and full regression assertions for identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icon, Energy cost, damage, and exact Japanese effect text.
 - Added B1-254 and B1-284 to the global detail completeness regression. Audit delta: **1,132 complete / 2,426 incomplete → 1,134 complete / 2,424 incomplete** Pokémon records; missing Retreat Costs **2,404 → 2,402**; missing attack Energy costs **2,224 → 2,222**; missing attack effect-text fields **2,218 → 2,216**. Null Weakness records remain **127** because each raw card row contained the modifier but not its type.
 - Sources: Japanese print pages https://www.pokemontcgpocket.app/ja/card/B1-254 and https://www.pokemontcgpocket.app/ja/card/B1-284; independent print/card-face cross-checks https://gamevika.com/ja/ptcgp/card/b1-254-mega-blaziken-ex, https://tcgpocket.centropkmn.com/ja_JP/b1/284-mega-blaziken-ex, and https://gamevika.com/ja/ptcgp/card/b1-284-mega-blaziken-ex. These are community-maintained card references, not official Pokémon publications.
+
+
+## Verified Japanese detail corrections — B1-255 / B1-285 メガギャラドスex（2026-12-02）
+
+- Completed both alternate-art print records from their individual Japanese pages and matching card-face data. Each matches the previously verified B1-052 print: HP210, Water type, Stage 1, Lightning Weakness (+20), Retreat Cost 3, and メガブラスター at 140 damage (Water ×3 + Colorless ×1; discard the top 3 cards of the opponent's deck).
+- Added National Pokédex number 130 for both print IDs and full regression assertions for identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icons, Energy cost, damage, and exact Japanese effect text.
+- Added B1-255 and B1-285 to the global detail completeness regression. Audit delta: **1,134 complete / 2,424 incomplete → 1,136 complete / 2,422 incomplete** Pokémon records; missing Retreat Costs **2,402 → 2,400**; missing attack Energy costs **2,222 → 2,220**; missing attack effect-text fields **2,216 → 2,214**. Null Weakness records remain **127** because the raw records held the modifier but not the Weakness type.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/B1-255 and https://www.pokemontcgpocket.app/ja/card/B1-285; card-face and print-level cross-checks https://gamevika.com/ja/ptcgp/card/b1-255-mega-gyarados-ex, https://gamevika.com/ja/ptcgp/card/b1-285-mega-gyarados-ex, and https://tcgpocket.centropkmn.com/ja_JP/b1/255-mega-gyarados-ex / b1/285-mega-gyarados-ex. These are community-maintained references, not official Pokémon publications.
