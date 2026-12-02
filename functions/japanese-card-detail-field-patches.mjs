@@ -236,6 +236,68 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  "A3-224": {
+    nameJa: "ゴーリキー",
+    nationalDexNumber: 67,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "かいりき",
+      cost: { "闘": 2 },
+      damage: "50",
+      effect: ""
+    }]
+  },
+  "A3-225": {
+    nameJa: "カイリキー",
+    nationalDexNumber: 68,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "パワープレス",
+      cost: { "闘": 2 },
+      damage: "70+",
+      effect: "追加で闘エネルギーが2個ついているなら、50ダメージ追加。"
+    }]
+  },
+  "A3-226": {
+    nameJa: "カラカラ",
+    nationalDexNumber: 104,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "なきごえ",
+      cost: { "無": 1 },
+      damage: "",
+      effect: "次の相手の番、このワザを受けたポケモンが使うワザのダメージを-20する。"
+    }]
+  },
+  "A3-227": {
+    nameJa: "ガラガラ",
+    nationalDexNumber: 105,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ホネなぐり",
+      cost: { "闘": 1 },
+      damage: "40",
+      effect: ""
+    }]
+  },
+
   "A3-228": {
     nameJa: "プリン",
     nationalDexNumber: 39,
