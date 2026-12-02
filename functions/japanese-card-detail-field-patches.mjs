@@ -106,6 +106,58 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3-196": {
+    nameJa: "マオ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "自分の「マシェード」または「アマージョ」1匹のHPをすべて回復。その後、そのポケモンからエネルギーをすべてトラッシュ。"
+  },
+  "A3-197": {
+    nameJa: "リーリエ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "自分の2進化ポケモン1匹のHPを60回復。"
+  },
+  "A3-198": {
+    nameJa: "ジュナイパーex",
+    nationalDexNumber: 724,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [{ name: "きずをうちぬく", damage: "80" }],
+    attackList: [
+      {
+        name: "きずをうちぬく",
+        cost: { "無": 2 },
+        damage: "",
+        effect: "ダメージを受けている相手のポケモン1匹に100ダメージ。"
+      },
+      {
+        name: "はっぱカッター",
+        cost: { "草": 2 },
+        damage: "80",
+        effect: ""
+      }
+    ]
+  },
+  "A3-199": {
+    nameJa: "ダダリンex",
+    nationalDexNumber: 781,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "アンカーショット",
+      cost: { "草": 2, "無": 1 },
+      damage: "80",
+      effect: "次の相手の番、このワザを受けたポケモンはにげるができない。"
+    }]
+  },
+
   "A3-192": {
     nameJa: "カキ",
     trainerTypeJa: "サポート",
