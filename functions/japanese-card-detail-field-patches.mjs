@@ -9,6 +9,72 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-109": {
+    nameJa: "アローラペルシアン",
+    nationalDexNumber: 53,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    abilityList: [{
+      name: "ファーコート",
+      effect: "このポケモンが受けるワザのダメージを-20する。"
+    }],
+    replaceAbilityListFrom: ["ファーコート"],
+    attacks: [{
+      name: "ツメできりさく",
+      cost: { "悪": 1, "無": 1 },
+      damage: "50",
+      effect: ""
+    }]
+  },
+  "A3-110": {
+    nameJa: "アローラベトベター",
+    nationalDexNumber: 88,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ヘドロなげ",
+      cost: { "悪": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A3-111": {
+    nameJa: "アローラベトベトンex",
+    nationalDexNumber: 89,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ケミカルパニック",
+      cost: { "悪": 2, "無": 1 },
+      damage: "80",
+      effect: "どく・やけど・ねむり・マヒ・こんらんの中からランダムに1つが選ばれ、相手のバトルポケモンをその特殊状態にする。すでに受けている特殊状態は、選ばれない。"
+    }]
+  },
+  "A3-112": {
+    nameJa: "アブソル",
+    nationalDexNumber: 359,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "アサシンクロー",
+      cost: { "悪": 1, "無": 1 },
+      damage: "20+",
+      effect: "相手のバトルポケモンが特殊状態なら、60ダメージ追加。"
+    }]
+  },
+
   "A3-105": {
     nameJa: "メテノ",
     nationalDexNumber: 774,

@@ -892,6 +892,69 @@ const assert=require('node:assert/strict');
       id+' exact Japanese attack fields'
     );
   }
+  const alolanPersian=details['A3-109'];
+  assert.equal(alolanPersian.nameJa,'アローラペルシアン','A3-109 print identity');
+  assert.equal(alolanPersian.hp,100,'A3-109 HP');
+  assert.equal(alolanPersian.typeJa,'悪','A3-109 Dark type');
+  assert.equal(alolanPersian.stageJa,'1進化','A3-109 Stage 1');
+  assert.equal(alolanPersian.nationalDexNumber,53,'A3-109 Pokédex number');
+  assert.equal(alolanPersian.weaknessText,'草','A3-109 Grass Weakness');
+  assert.equal(alolanPersian.weaknessValue,'+20','A3-109 Weakness modifier');
+  assert.equal(alolanPersian.retreatCost,1,'A3-109 Retreat Cost');
+  assert.deepEqual(alolanPersian.retreatEnergyIcons,['無'],'A3-109 Retreat icon');
+  assert.deepEqual(alolanPersian.abilities,[{name:'ファーコート',effect:'このポケモンが受けるワザのダメージを-20する。'}],
+    'A3-109 exact Ability text');
+  assert.deepEqual(
+    [alolanPersian.attacks[0].name,alolanPersian.attacks[0].damage,alolanPersian.attacks[0].cost,alolanPersian.attacks[0].effect],
+    ['ツメできりさく','50',{'悪':1,'無':1},''],
+    'A3-109 exact attack fields'
+  );
+  const alolanGrimer=details['A3-110'];
+  assert.equal(alolanGrimer.nameJa,'アローラベトベター','A3-110 print identity');
+  assert.equal(alolanGrimer.hp,70,'A3-110 HP');
+  assert.equal(alolanGrimer.typeJa,'悪','A3-110 Dark type');
+  assert.equal(alolanGrimer.stageJa,'たね','A3-110 Basic stage');
+  assert.equal(alolanGrimer.nationalDexNumber,88,'A3-110 Pokédex number');
+  assert.equal(alolanGrimer.weaknessText,'闘','A3-110 Fighting Weakness');
+  assert.equal(alolanGrimer.weaknessValue,'+20','A3-110 Weakness modifier');
+  assert.equal(alolanGrimer.retreatCost,2,'A3-110 Retreat Cost');
+  assert.deepEqual(alolanGrimer.retreatEnergyIcons,['無','無'],'A3-110 Retreat icons');
+  assert.deepEqual(
+    [alolanGrimer.attacks[0].name,alolanGrimer.attacks[0].damage,alolanGrimer.attacks[0].cost,alolanGrimer.attacks[0].effect],
+    ['ヘドロなげ','30',{'悪':1,'無':1},''],
+    'A3-110 exact attack fields'
+  );
+  const alolanMuk=details['A3-111'];
+  assert.equal(alolanMuk.nameJa,'アローラベトベトンex','A3-111 print identity');
+  assert.equal(alolanMuk.hp,160,'A3-111 HP');
+  assert.equal(alolanMuk.typeJa,'悪','A3-111 Dark type');
+  assert.equal(alolanMuk.stageJa,'1進化','A3-111 Stage 1');
+  assert.equal(alolanMuk.nationalDexNumber,89,'A3-111 Pokédex number');
+  assert.equal(alolanMuk.weaknessText,'闘','A3-111 Fighting Weakness');
+  assert.equal(alolanMuk.weaknessValue,'+20','A3-111 Weakness modifier');
+  assert.equal(alolanMuk.retreatCost,3,'A3-111 Retreat Cost');
+  assert.deepEqual(alolanMuk.retreatEnergyIcons,['無','無','無'],'A3-111 Retreat icons');
+  assert.deepEqual(
+    [alolanMuk.attacks[0].name,alolanMuk.attacks[0].damage,alolanMuk.attacks[0].cost,alolanMuk.attacks[0].effect],
+    ['ケミカルパニック','80',{'悪':2,'無':1},'どく・やけど・ねむり・マヒ・こんらんの中からランダムに1つが選ばれ、相手のバトルポケモンをその特殊状態にする。すでに受けている特殊状態は、選ばれない。'],
+    'A3-111 exact attack fields'
+  );
+  const absol=details['A3-112'];
+  assert.equal(absol.nameJa,'アブソル','A3-112 print identity');
+  assert.equal(absol.hp,80,'A3-112 HP');
+  assert.equal(absol.typeJa,'悪','A3-112 Dark type');
+  assert.equal(absol.stageJa,'たね','A3-112 Basic stage');
+  assert.equal(absol.nationalDexNumber,359,'A3-112 Pokédex number');
+  assert.equal(absol.weaknessText,'草','A3-112 Grass Weakness');
+  assert.equal(absol.weaknessValue,'+20','A3-112 Weakness modifier');
+  assert.equal(absol.retreatCost,1,'A3-112 Retreat Cost');
+  assert.deepEqual(absol.retreatEnergyIcons,['無'],'A3-112 Retreat icon');
+  assert.deepEqual(
+    [absol.attacks[0].name,absol.attacks[0].damage,absol.attacks[0].cost,absol.attacks[0].effect],
+    ['アサシンクロー','20+',{'悪':1,'無':1},'相手のバトルポケモンが特殊状態なら、60ダメージ追加。'],
+    'A3-112 exact attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
