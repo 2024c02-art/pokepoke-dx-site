@@ -9,6 +9,30 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-152": {
+    nameJa: "スイレン",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードは、自分の場に「オニシズクモ」がいるときにしか使えない。相手のベンチポケモンを1匹選び、バトルポケモンと入れ替える。"
+  },
+  "A3-153": {
+    nameJa: "マーマネ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "この番、自分の「アローラゴローニャ」「クワガノン」「トゲデマル」が使うワザの、相手のバトルポケモンへのダメージを+30する。"
+  },
+  "A3-154": {
+    nameJa: "マオ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "自分の「マシェード」または「アマージョ」1匹のHPをすべて回復。その後、そのポケモンからエネルギーをすべてトラッシュ。"
+  },
+  "A3-155": {
+    nameJa: "リーリエ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "自分の2進化ポケモン1匹のHPを60回復。"
+  },
   "A3-173": {
     nameJa: "バンバドロ",
     nationalDexNumber: 750,

@@ -19,8 +19,8 @@ assert.equal(summary.missingJapaneseDetails, 0);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
 assert.equal(summary.trainerPrintRecords,324);
-assert.equal(summary.trainerEffectTextCompleteRecords,109);
-assert.equal(summary.trainerEffectTextGapRecords,215);
+assert.equal(summary.trainerEffectTextCompleteRecords,113);
+assert.equal(summary.trainerEffectTextGapRecords,211);
 const incompletePokemonById = new Map(report.incompletePokemonDetails.map(record => [record.id, record]));
 assert.equal(incompletePokemonById.has('A1A-001'), false,
   'Exeggcute has a non-damaging Energy-acceleration attack; missing damage is intentional');
@@ -63,6 +63,10 @@ for (const [id,name,subtype,effect] of [
   ['A3-149','イリマ','サポート','ダメージを受けている自分の無色ポケモンを1匹選び、手札にもどす。'],
   ['A3-150','カキ','サポート','このカードを使ったら、自分の番は終わる。自分の「アローラガラガラ」または「バクガメス」を1匹選ぶ。自分のエネルギーゾーンから炎エネルギーを2個出し、そのポケモンにつける。'],
   ['A3-151','グズマ','サポート','相手のポケモン全員から「ポケモンのどうぐ」をすべてトラッシュ。']
+  ['A3-152','スイレン','サポート','このカードは、自分の場に「オニシズクモ」がいるときにしか使えない。相手のベンチポケモンを1匹選び、バトルポケモンと入れ替える。'],
+  ['A3-153','マーマネ','サポート','この番、自分の「アローラゴローニャ」「クワガノン」「トゲデマル」が使うワザの、相手のバトルポケモンへのダメージを+30する。'],
+  ['A3-154','マオ','サポート','自分の「マシェード」または「アマージョ」1匹のHPをすべて回復。その後、そのポケモンからエネルギーをすべてトラッシュ。'],
+  ['A3-155','リーリエ','サポート','自分の2進化ポケモン1匹のHPを60回復。']
 ]) {
   assert.equal(patchedTrainerDetails[id].nameJa,name,id+' Trainer print name');
   assert.equal(patchedTrainerDetails[id].trainerTypeJa,subtype,id+' Trainer subtype');

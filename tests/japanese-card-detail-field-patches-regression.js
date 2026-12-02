@@ -47,6 +47,21 @@ const assert=require('node:assert/strict');
     assert.equal(card.cardEffectText,effect,id+' exact Japanese Supporter effect');
   }
 
+  const verifiedTrainerSupportersB={
+    'A3-152':['スイレン','サポート','このカードは、自分の場に「オニシズクモ」がいるときにしか使えない。相手のベンチポケモンを1匹選び、バトルポケモンと入れ替える。'],
+    'A3-153':['マーマネ','サポート','この番、自分の「アローラゴローニャ」「クワガノン」「トゲデマル」が使うワザの、相手のバトルポケモンへのダメージを+30する。'],
+    'A3-154':['マオ','サポート','自分の「マシェード」または「アマージョ」1匹のHPをすべて回復。その後、そのポケモンからエネルギーをすべてトラッシュ。'],
+    'A3-155':['リーリエ','サポート','自分の2進化ポケモン1匹のHPを60回復。']
+  };
+  for(const [id,[name,subtype,effect]] of Object.entries(verifiedTrainerSupportersB)){
+    const card=details[id];
+    assert.ok(card,id+' Trainer Supporter record');
+    assert.equal(card.nameJa,name,id+' Trainer Supporter name');
+    assert.equal(card.trainerTypeJa,subtype,id+' Trainer subtype');
+    assert.equal(card.cardEffectAvailable,true,id+' Trainer effect availability');
+    assert.equal(card.cardEffectText,effect,id+' exact Japanese Supporter effect');
+  }
+
   const trainerExpected={
     'A3-142':['おおきいマラサダ','グッズ','自分のバトルポケモンのHPを10回復し、特殊状態もランダムに1つ回復。'],
     'A3-143':['おさかなネット','グッズ','自分のトラッシュから水タイプのたねポケモンをランダムに1枚、手札に加える。'],

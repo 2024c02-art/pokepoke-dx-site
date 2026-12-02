@@ -20,8 +20,8 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Pokémon records missing Retreat Cost data: **2,255**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
-- Trainer print records with non-empty effect text: **109**
-- Trainer print records with effect-text gaps: **215**
+- Trainer print records with non-empty effect text: **113**
+- Trainer print records with effect-text gaps: **211**
 
 These are **field-completeness review candidates**, not proof that every null/empty field is incorrect on the printed card. In particular, a blank field must be checked against the matching Japanese print before filling it; never infer Retreat Cost, Weakness, Energy cost, or effect text. The audit artifact lists the exact print IDs and missing fields. The four embedded records outside the current catalogue are not counted as catalogue coverage.
 
@@ -1689,3 +1689,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and per-print regression checks for identity, HP, type, stage, National Pokédex number, Weakness/no-Weakness state, Retreat, Energy costs, damage/effect text, and the full Ability text.
 - Audit delta: **1,277 complete / 2,281 incomplete → 1,281 complete / 2,277 incomplete**; missing Weakness fields **121 → 120** (A3-176 is explicitly recorded as having no Weakness); missing Retreat Costs **2,259 → 2,255**; attack Energy-cost gaps **2,088 → 2,084**; missing explicit attack effect fields **2,082 → 2,078**. Missing attack-list records remain **218**; total attack entries remain **3,444**; Ability field audit gaps remain **295**; missing damage notation remains **0**.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-173, /A3-175, /A3-176, and /A3-179; card-face and field cross-checks https://wikiwiki.jp/poke-poke/バンバドロ, https://wikiwiki.jp/poke-poke/カード一覧/鋼タイプ, https://www.pokemontcgpocket.app/ja/card/A3-176, https://gamevika.com/ja/ptcgp/card/a3-176-drampa, and https://wikiwiki.jp/poke-poke/ネッコアラ; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0750, /0801, /0780, and /0775. Card pages/indexes are community-maintained; National Pokédex references are official.
+
+
+## Verified Japanese Supporter detail batch — A3-152 to A3-155（2026-12-02）
+
+- Completed four Trainer Supporter print records: A3-152 スイレン, A3-153 マーマネ, A3-154 マオ, and A3-155 リーリエ. All retain the printed subtype サポート.
+- Added the full Japanese effects and restrictions: スイレン requires オニシズクモ in play and switches one opposing Benched Pokémon with the Active Pokémon; マーマネ adds 30 damage for this turn to attacks against the opponent's Active Pokémon by アローラゴローニャ, クワガノン, and トゲデマル; マオ fully heals one マシェード or アマージョ then discards all Energy attached to it; リーリエ heals 60 HP from one Stage 2 Pokémon.
+- Added field-level regressions for each Trainer ID, name, subtype, effect-availability flag, and exact Japanese effect text. Updated the Trainer print-effect audit baseline.
+- Trainer effect audit delta: complete effect-text records **109 → 113 / 324**; effect-text gaps **215 → 211 / 324**. No Pokémon completeness or gameplay handler/deck eligibility values changed; this is printed detail text only.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-152 through /A3-155; Japanese A3 set card list https://wikiwiki.jp/poke-poke/双天の守護者; effect cross-checks https://www.pokemontcgpocket.app/ja/card/A3-152, https://www.pokemontcgpocket.app/ja/card/A3-153, https://www.pokemontcgpocket.app/ja/card/A3-154, and https://www.pokemontcgpocket.app/ja/card/A3-155. These card pages/Wiki sources are community-maintained references; text was checked against each Japanese print ID.
