@@ -23,7 +23,7 @@ const TIMEOUT = 45000;
       });
     }
   });
-  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('pageerror', error => pageErrors.push({message:error.message,stack:String(error.stack||'').split('\\n').slice(0,10).join('\\n')}));
 
   async function openOnePack(tileTitle) {
     const tile = page.locator('#pack-grid .pack-3d').filter({ hasText: tileTitle }).first();
@@ -365,6 +365,14 @@ const TIMEOUT = 45000;
     })).catch(() => null);
     console.error('[pack browser smoke] State: ' + JSON.stringify({
       details, dataResponses, pageErrors,
+      runtimeAttackSource: (() => {
+        try {
+          const source = eval('battle').attack.toString();
+          const at = source.indexOf('ge.discardOpponentActiveToolsBeforeDamage');
+          return { patchedMarker: source.includes('const ge=atk.genericEffect||{};'),
+            snippet: at >= 0 ? source.slice(Math.max(0,at-700),at+1400) : source.slice(0,1800) };
+        } catch(error) { return { error:String(error) }; }
+      })(),
       failedRequests: typeof failedRequests === 'undefined' ? [] : failedRequests,
       documentResponses: typeof documentResponses === 'undefined' ? [] : documentResponses
     }));
