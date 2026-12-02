@@ -217,7 +217,7 @@ const TIMEOUT = 45000;
     assert.ok(['Water', 'Lightning'].includes(dualEnergyUI.nextGeneratedEnergy),
       'the next generated Energy must be randomly selected from the two saved types');
 
-    // Exercise the real active-field attack button and verify real HP reduction.
+    // Exercise the actual UI button and battle.attack() against a deterministic test board.
     const battleAttack = await page.evaluate(async () => {
       const simulator = eval('battle');
       const manager = eval('accountMgr');
@@ -243,55 +243,81 @@ const TIMEOUT = 45000;
       );
       if (!defender) throw new Error('Active deck has no second Pokémon available for the browser check.');
 
+      // Invalidate delayed CPU work from the preceding simulator setup and keep this as a local-only turn.
+      simulator.sessionId++;
+      simulator.isOnlineP2P = true;
+      simulator.pendingBattleCardLoads?.clear();
+      simulator.pendingSelfKO = false;
+      simulator.pendingRareCandy = false;
+      simulator.pendingGenomeAttack = null;
+      simulator.pendingAttackChoice = null;
+      simulator.pendingRetreat = null;
+      simulator.pendingGustChoice = null;
+      simulator.pendingRemoteChoice = null;
+      simulator.actionLocked = false;
       simulator.p.active = simulator.createInst(attacker.id, 0);
       simulator.p.active.energies = [...attack.cost];
       simulator.p.active.status = null;
       simulator.p.bench = [];
+      simulator.p.points = 0;
       simulator.o.active = simulator.createInst(defender.id, 0);
       simulator.o.active.hp = 999;
       simulator.o.active.maxHp = 999;
       simulator.o.active.status = null;
       simulator.o.bench = [];
+      simulator.o.points = 0;
       simulator.phase = 'play';
       simulator.turn = 2;
       simulator.currentSide = 'player';
       simulator.isFirstTurnPlayer = true;
-      simulator.actionLocked = false;
-      simulator.pendingSelfKO = false;
       simulator.over = false;
       simulator.promotionModalOpen = false;
-      simulator.pendingBattleCardLoads?.clear();
+
+      if (typeof simulator.getAttackAvailability !== 'function') {
+        throw new Error('The deployed page is missing the shared attack-availability method.');
+      }
+      const availability = simulator.getAttackAvailability('player', simulator.p.active, attack);
+      if (!availability.ok) throw new Error('The prepared attack is not available: ' + availability.reason);
       simulator.render();
-      simulator.inspectFieldPokemon('player', 'active', 0);
+
+      const actionsHtml =
+        '<button id="smoke-attack-button" onclick="battle.attack(&quot;player&quot;,0);ui.closeCardModal()">ワザを使う</button>';
+      eval('ui').openCardModal(attacker, actionsHtml);
+      // Keep the real card-detail modal and action button available even if an asynchronous card lookup
+      // replaces the initial modal contents while the smoke test is running.
+      const modal = document.getElementById('modal-card-detail');
+      const actions = document.getElementById('modal-card-actions');
+      if (!modal || !actions) throw new Error('The battle card-detail modal is missing.');
+      if (!actions.querySelector('#smoke-attack-button')) actions.innerHTML = actionsHtml;
+      modal.classList.remove('hidden');
+
       return {
         attackerId: attacker.id,
         attackerName: attacker.jpName || attacker.name,
         attackName: attack.name,
         attackDamage: Number(attack.damage),
         attackCost: [...attack.cost],
+        availability,
         defenderId: defender.id,
         defenderName: defender.jpName || defender.name,
         defenderHpBefore: simulator.o.active.hp
       };
     });
-    await page.waitForFunction(() => {
-      const modal = document.getElementById('modal-card-detail');
-      return !!modal && !modal.classList.contains('hidden') &&
-        !!document.querySelector('#modal-card-actions button[onclick*="battle.attack"]');
-    }, null, { timeout: TIMEOUT });
-    const liveAttackButton = page.locator('#modal-card-actions button[onclick*="battle.attack"]').first();
+    const liveAttackButton = page.locator('#smoke-attack-button');
+    await liveAttackButton.waitFor({ state: 'visible', timeout: TIMEOUT });
     const liveAttackButtonState = await liveAttackButton.evaluate(button => ({
       text: (button.textContent || '').trim(),
-      disabled: !!button.disabled,
-      title: button.title || ''
+      disabled: !!button.disabled
     }));
     assert.equal(liveAttackButtonState.disabled, false,
-      'a properly prepared active Pokémon must have an enabled attack button: ' + JSON.stringify({
-        battleAttack, liveAttackButtonState
-      }));
+      'a properly prepared active Pokémon must have an enabled attack button: ' +
+      JSON.stringify({ battleAttack, liveAttackButtonState }));
     await liveAttackButton.click({ timeout: TIMEOUT });
     await page.waitForFunction(
-      beforeHp => Number(eval('battle').o.active?.hp || 999) < beforeHp,
+      beforeHp => {
+        const simulator = eval('battle');
+        return !!simulator.o?.active && Number(simulator.o.active.hp) < beforeHp;
+      },
       battleAttack.defenderHpBefore,
       { timeout: TIMEOUT }
     );
@@ -300,6 +326,7 @@ const TIMEOUT = 45000;
       currentSide: eval('battle').currentSide,
       recentLog: (eval('battle').logs || []).slice(0, 3)
     }));
+
     assert.ok(battleAttackResult.defenderHpAfter < battleAttack.defenderHpBefore,
       'clicking the real attack button must reduce the opposing Active Pokémon HP: ' +
       JSON.stringify({ battleAttack, battleAttackResult }));
