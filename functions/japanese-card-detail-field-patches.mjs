@@ -566,6 +566,71 @@ const japaneseCardDetailFieldPatches = {
   "A3-016": { nameJa: "ネマシュ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ふむ", damage: "10", cost: { "無": 1 }, effect: "" }] },
 
   // A3-017 through A3-024: verified against the Japanese Grass card index.
+  "A3-029": {
+    nameJa: "ファイアロー",
+    hp: 120,
+    nationalDexNumber: 663,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ほのおのつばさ",
+      cost: { "炎": 2 },
+      damage: "90",
+      effect: ""
+    }]
+  },
+  "A3-030": {
+    nameJa: "ニャビー",
+    hp: 60,
+    nationalDexNumber: 725,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ヒートタックル",
+      cost: { "炎": 1 },
+      damage: "30",
+      effect: "このポケモンにも10ダメージ。"
+    }]
+  },
+  "A3-031": {
+    nameJa: "ニャビー",
+    hp: 60,
+    nationalDexNumber: 725,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ひっかく",
+      cost: { "炎": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-032": {
+    nameJa: "ニャヒート",
+    hp: 80,
+    nationalDexNumber: 726,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ヒートタックル",
+      cost: { "炎": 1 },
+      damage: "40",
+      effect: "このポケモンにも10ダメージ。"
+    }]
+  },
+
   "A3-025": {
     nameJa: "ガーディ",
     hp: 70,
