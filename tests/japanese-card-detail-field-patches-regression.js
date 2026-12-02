@@ -1859,7 +1859,7 @@ const assert=require('node:assert/strict');
     assert.equal(card.cardEffectText,effect,id+' exact Japanese Supporter effect');
   }
 
-  const megaBlaziken=details['B1-036'];  const megaBlaziken=details['B1-036'];
+  const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
   assert.equal(megaBlaziken.weaknessText,'水','Mega Blaziken ex Water Weakness');
