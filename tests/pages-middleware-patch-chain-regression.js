@@ -77,5 +77,15 @@ const assert=require('node:assert/strict');
   const middleware=fs.readFileSync('functions/_middleware.js','utf8');
   assert.match(middleware,/for \(const \[name, applyPatch\] of htmlPatches\)/,
     'the production middleware must apply patches independently');
+  assert.match(middleware,/caches\.default/,
+    'the production middleware must reuse the patched HTML through the Pages Cache API');
+  assert.match(middleware,/CF_PAGES_COMMIT_SHA/,
+    'the patched HTML cache key must change with every Pages deployment commit');
+  assert.match(middleware,/PATCHED_HTML_CACHE_TTL_SECONDS = 600/,
+    'the patched HTML cache must have a finite ten-minute lifetime');
+  assert.match(middleware,/context\.waitUntil\(htmlCache\.put\(htmlCacheKey, cacheResponse\)/,
+    'cache writes must not delay the visitor response');
+  assert.match(middleware,/x-pages-html-patch-cache/,
+    'the runtime must expose whether the patched HTML was served from cache');
   console.log('All ordered Pages middleware patch-chain regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

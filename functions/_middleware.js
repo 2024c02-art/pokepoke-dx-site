@@ -22,10 +22,51 @@ import { patchPassimianOffroadPass } from './passimian-offroad-pass.mjs';
 import { patchPackOpenCancellation } from './pack-open-cancellation.mjs';
 import { patchCardVerificationPlayability } from './card-verification-playability.mjs';
 
+const PATCHED_HTML_CACHE_TTL_SECONDS = 600;
+const PATCHED_HTML_CACHE_PATH = '/__pages_runtime_html_cache__/';
+
+function createPatchedHTMLCacheKey(requestURL, deploymentSha) {
+  const keyURL = new URL(requestURL);
+  keyURL.pathname = PATCHED_HTML_CACHE_PATH + encodeURIComponent(deploymentSha || 'local');
+  keyURL.search = '';
+  keyURL.hash = '';
+  return new Request(keyURL.toString(), { method: 'GET' });
+}
+
+function responseFromPatchedHTMLCache(cached) {
+  const headers = new Headers(cached.headers);
+  headers.set('cache-control', 'no-store');
+  headers.set('x-pages-html-patch-cache', 'HIT');
+  return new Response(cached.body, {
+    status: cached.status,
+    statusText: cached.statusText,
+    headers
+  });
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
-  if (url.pathname !== '/' && url.pathname !== '/index.html') {
+  if ((url.pathname !== '/' && url.pathname !== '/index.html') ||
+      (context.request.method !== 'GET' && context.request.method !== 'HEAD')) {
     return context.next();
+  }
+  if (context.request.method === 'HEAD') {
+    return context.next();
+  }
+
+  let htmlCache = null;
+  let htmlCacheKey = null;
+  let cacheStatus = 'BYPASS';
+  try {
+    htmlCache = caches.default;
+    const deploymentSha = String(context.env?.CF_PAGES_COMMIT_SHA || 'local');
+    htmlCacheKey = createPatchedHTMLCacheKey(context.request.url, deploymentSha);
+    const cached = await htmlCache.match(htmlCacheKey);
+    if (cached) return responseFromPatchedHTMLCache(cached);
+    cacheStatus = 'MISS';
+  } catch (error) {
+    cacheStatus = 'ERROR';
+    console.error('[pages-patch] HTML cache lookup failed:', error);
   }
 
   const response = await context.next();
@@ -78,7 +119,26 @@ export async function onRequest(context) {
   headers.delete('content-length');
   headers.delete('content-encoding');
   headers.delete('etag');
-  if (patched) headers.set('cache-control', 'no-store');
+  if (patched) {
+    headers.set('cache-control', 'no-store');
+    headers.set('x-pages-html-patch-cache', cacheStatus);
+    if (htmlCache && htmlCacheKey) {
+      try {
+        const cacheHeaders = new Headers(headers);
+        cacheHeaders.set('cache-control', 'public, max-age=' + PATCHED_HTML_CACHE_TTL_SECONDS);
+        const cacheResponse = new Response(html, {
+          status: response.status,
+          statusText: response.statusText,
+          headers: cacheHeaders
+        });
+        context.waitUntil(htmlCache.put(htmlCacheKey, cacheResponse).catch(error => {
+          console.error('[pages-patch] HTML cache write failed:', error);
+        }));
+      } catch (error) {
+        console.error('[pages-patch] HTML cache write could not be queued:', error);
+      }
+    }
+  }
 
   return new Response(html, {
     status: response.status,
