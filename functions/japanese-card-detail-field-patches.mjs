@@ -106,6 +106,67 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3-216": {
+    nameJa: "カメール",
+    nationalDexNumber: 8,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "スプラッシュ",
+      cost: { "水": 1, "無": 1 },
+      damage: "40",
+      effect: ""
+    }]
+  },
+  "A3-217": {
+    nameJa: "カメックス",
+    nationalDexNumber: 9,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ハイドロポンプ",
+      cost: { "水": 2, "無": 1 },
+      damage: "80+",
+      effect: "追加で水エネルギーが2個ついているなら、60ダメージ追加。"
+    }]
+  },
+  "A3-218": {
+    nameJa: "ヒトデマン",
+    nationalDexNumber: 120,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ひらてうち",
+      cost: { "水": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-219": {
+    nameJa: "スターミー",
+    nationalDexNumber: 121,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    attacks: [{
+      name: "スプラッシュ",
+      cost: { "水": 1 },
+      damage: "40",
+      effect: ""
+    }]
+  },
+
   "A3-212": {
     nameJa: "フシギバナ",
     nationalDexNumber: 3,
