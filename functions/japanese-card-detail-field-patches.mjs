@@ -329,4 +329,4 @@ export function patchJapaneseCardDetailFields(html) {
   return replaceExactlyOnce(html, CARD_LOOKUP_ANCHOR, replacement, "Japanese card detail lookup");
 }
 
-export { japaneseCardDetailFieldPatches, PATCH_MARKER };
+export { japaneseCardDetailFieldPatches, japaneseBattleCardPatches, PATCH_MARKER };
