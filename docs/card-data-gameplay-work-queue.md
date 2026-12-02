@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,264**
-- Pokémon with one or more detail-field gaps to review: **2,294**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,268**
+- Pokémon with one or more detail-field gaps to review: **2,290**
 - Pokémon records missing attack entries: **219**
-- Attack entries missing Energy-cost data: **2,100** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,094**
+- Attack entries missing Energy-cost data: **2,096** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,090**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **121** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,272**
+- Pokémon records missing Retreat Cost data: **2,268**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1607,3 +1607,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy cost, damage notation, and explicit blank effect fields.
 - Audit delta: **1,260 complete / 2,298 incomplete → 1,264 complete / 2,294 incomplete**; missing Retreat Costs **2,276 → 2,272**; attack Energy-cost gaps **2,104 → 2,100**; missing explicit attack effect fields **2,098 → 2,094**. Null Weakness fields remain **121** because all four raw records already contained the +20 modifier; Ability gaps remain **295**; missing attack-list records remain **219**; total attack entries remain **3,443**; missing damage notation remains **0**.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-133 through /A3-136; card-face and field cross-checks https://wikiwiki.jp/poke-poke/双天の守護者, https://wikiwiki.jp/poke-poke/ドデカバシ, https://gamevika.com/ja/ptcgp/card/a3-135-toucannon, and https://w.atwiki.jp/pokemontcg/pages/732.html; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0731, /0732, /0733, and /0734. Card pages/indexes are community-maintained; National Pokédex pages are official.
+
+
+## Verified Japanese detail batch — A3-137 to A3-140（2026-12-02）
+
+- Completed four Japanese Colorless-type Pokémon print records: A3-137 デカグース, A3-138 ヌイコグマ, A3-139 キテルグマ, and A3-140 ヤレユータン.
+- Added National Pokédex numbers 735, 759, 760, and 765; recorded Fighting Weakness (+20) for all four; and supplied Retreat Costs 1, 2, 3, and 2.
+- Completed ヘッドバング (Colorless ×2, 50), ぶちかます (Colorless ×3, 60), あばれまわる (Colorless ×4, 130; Confuse this Pokémon), and さるのわな (Colorless ×2, 40; during the opponent's next turn, the attack and Retreat costs of the Pokémon hit by this attack each require one additional Colorless Energy).
+- Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy cost, damage notation, and exact Japanese effect text.
+- Audit delta: **1,264 complete / 2,294 incomplete → 1,268 complete / 2,290 incomplete**; missing Retreat Costs **2,272 → 2,268**; attack Energy-cost gaps **2,100 → 2,096**; missing explicit attack effect fields **2,094 → 2,090**. Null Weakness fields remain **121** because all four records contained +20 Weakness values; Ability gaps remain **295**; missing attack-list records remain **219**; total attack entries remain **3,443**; missing damage notation remains **0**.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-137 through /A3-140; set/type-list card-face cross-check https://wikiwiki.jp/poke-poke/カード一覧/無色タイプ and entries for A3-137–A3-140; attack/effect/energy/retreat cross-check https://gamevika.com/ja/ptcgp/card/a3-139-bewear and https://gamevika.com/ja/ptcgp/card/a3-140-oranguru; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0735, /0759, /0760, and /0765. Card databases/Wiki are community-maintained; National Pokédex references are official.

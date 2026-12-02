@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-137": {
+    nameJa: "デカグース",
+    nationalDexNumber: 735,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ヘッドバング",
+      cost: { "無": 2 },
+      damage: "50",
+      effect: ""
+    }]
+  },
+  "A3-138": {
+    nameJa: "ヌイコグマ",
+    nationalDexNumber: 759,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ぶちかます",
+      cost: { "無": 3 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+  "A3-139": {
+    nameJa: "キテルグマ",
+    nationalDexNumber: 760,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "あばれまわる",
+      cost: { "無": 4 },
+      damage: "130",
+      effect: "このポケモンをこんらんにする。"
+    }]
+  },
+  "A3-140": {
+    nameJa: "ヤレユータン",
+    nationalDexNumber: 765,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "さるのわな",
+      cost: { "無": 2 },
+      damage: "40",
+      effect: "次の相手の番、このワザを受けたポケモンの、ワザを使うためのエネルギーとにげるためのエネルギーを、無色エネルギー1個ぶん多くする。"
+    }]
+  },
+
   "A3-133": {
     nameJa: "ツツケラ",
     nationalDexNumber: 731,

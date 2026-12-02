@@ -1321,6 +1321,67 @@ const assert=require('node:assert/strict');
     'A3-136 exact attack fields'
   );
 
+  const gumshoos=details['A3-137'];
+  assert.equal(gumshoos.nameJa,'デカグース','A3-137 print identity');
+  assert.equal(gumshoos.hp,100,'A3-137 HP');
+  assert.equal(gumshoos.typeJa,'無色','A3-137 Colorless type');
+  assert.equal(gumshoos.stageJa,'1進化','A3-137 Stage 1');
+  assert.equal(gumshoos.nationalDexNumber,735,'A3-137 Pokédex number');
+  assert.equal(gumshoos.weaknessText,'闘','A3-137 Fighting Weakness');
+  assert.equal(gumshoos.weaknessValue,'+20','A3-137 Weakness modifier');
+  assert.equal(gumshoos.retreatCost,1,'A3-137 Retreat Cost');
+  assert.deepEqual(gumshoos.retreatEnergyIcons,['無'],'A3-137 Retreat icon');
+  assert.deepEqual(
+    [gumshoos.attacks[0].name,gumshoos.attacks[0].damage,gumshoos.attacks[0].cost,gumshoos.attacks[0].effect],
+    ['ヘッドバング','50',{'無':2},''],
+    'A3-137 exact attack fields'
+  );
+  const stufful=details['A3-138'];
+  assert.equal(stufful.nameJa,'ヌイコグマ','A3-138 print identity');
+  assert.equal(stufful.hp,70,'A3-138 HP');
+  assert.equal(stufful.typeJa,'無色','A3-138 Colorless type');
+  assert.equal(stufful.stageJa,'たね','A3-138 Basic stage');
+  assert.equal(stufful.nationalDexNumber,759,'A3-138 Pokédex number');
+  assert.equal(stufful.weaknessText,'闘','A3-138 Fighting Weakness');
+  assert.equal(stufful.weaknessValue,'+20','A3-138 Weakness modifier');
+  assert.equal(stufful.retreatCost,2,'A3-138 Retreat Cost');
+  assert.deepEqual(stufful.retreatEnergyIcons,['無','無'],'A3-138 Retreat icons');
+  assert.deepEqual(
+    [stufful.attacks[0].name,stufful.attacks[0].damage,stufful.attacks[0].cost,stufful.attacks[0].effect],
+    ['ぶちかます','60',{'無':3},''],
+    'A3-138 exact attack fields'
+  );
+  const bewear=details['A3-139'];
+  assert.equal(bewear.nameJa,'キテルグマ','A3-139 print identity');
+  assert.equal(bewear.hp,130,'A3-139 HP');
+  assert.equal(bewear.typeJa,'無色','A3-139 Colorless type');
+  assert.equal(bewear.stageJa,'1進化','A3-139 Stage 1');
+  assert.equal(bewear.nationalDexNumber,760,'A3-139 Pokédex number');
+  assert.equal(bewear.weaknessText,'闘','A3-139 Fighting Weakness');
+  assert.equal(bewear.weaknessValue,'+20','A3-139 Weakness modifier');
+  assert.equal(bewear.retreatCost,3,'A3-139 Retreat Cost');
+  assert.deepEqual(bewear.retreatEnergyIcons,['無','無','無'],'A3-139 Retreat icons');
+  assert.deepEqual(
+    [bewear.attacks[0].name,bewear.attacks[0].damage,bewear.attacks[0].cost,bewear.attacks[0].effect],
+    ['あばれまわる','130',{'無':4},'このポケモンをこんらんにする。'],
+    'A3-139 exact attack fields'
+  );
+  const oranguru=details['A3-140'];
+  assert.equal(oranguru.nameJa,'ヤレユータン','A3-140 print identity');
+  assert.equal(oranguru.hp,100,'A3-140 HP');
+  assert.equal(oranguru.typeJa,'無色','A3-140 Colorless type');
+  assert.equal(oranguru.stageJa,'たね','A3-140 Basic stage');
+  assert.equal(oranguru.nationalDexNumber,765,'A3-140 Pokédex number');
+  assert.equal(oranguru.weaknessText,'闘','A3-140 Fighting Weakness');
+  assert.equal(oranguru.weaknessValue,'+20','A3-140 Weakness modifier');
+  assert.equal(oranguru.retreatCost,2,'A3-140 Retreat Cost');
+  assert.deepEqual(oranguru.retreatEnergyIcons,['無','無'],'A3-140 Retreat icons');
+  assert.deepEqual(
+    [oranguru.attacks[0].name,oranguru.attacks[0].damage,oranguru.attacks[0].cost,oranguru.attacks[0].effect],
+    ['さるのわな','40',{'無':2},'次の相手の番、このワザを受けたポケモンの、ワザを使うためのエネルギーとにげるためのエネルギーを、無色エネルギー1個ぶん多くする。'],
+    'A3-140 exact attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
