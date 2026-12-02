@@ -4,12 +4,27 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 (async () => {
-  const { patchBattleAttackAvailability } = await import('../functions/battle-attack-availability.mjs');
-  const { patchEnergyBlender } = await import('../functions/energy-blender.mjs');
+  const { patchWeaknessPreview } = await import('../functions/weakness-preview.mjs');
+  const { patchTeamRocketBonus } = await import('../functions/team-rocket-bonus.mjs');
+  const { patchRandomActiveEvolution } = await import('../functions/random-active-evolution.mjs');
+  const { patchTargetedAttackHeal } = await import('../functions/targeted-attack-heal.mjs');
   const { patchIgnoreActiveDefendingEffects } = await import('../functions/ignore-active-defending-effects.mjs');
+  const { patchEnergyBlender } = await import('../functions/energy-blender.mjs');
+  const { patchBattleAttackAvailability } = await import('../functions/battle-attack-availability.mjs');
   const { patchBattleAttackState } = await import('../functions/battle-attack-state.mjs');
   const source = fs.readFileSync('index.html', 'utf8');
-  const patched = patchBattleAttackState(patchBattleAttackAvailability(patchEnergyBlender(patchIgnoreActiveDefendingEffects(source))));
+  const beforeDefending = patchTargetedAttackHeal(
+    patchRandomActiveEvolution(
+      patchTeamRocketBonus(patchWeaknessPreview(source))
+    )
+  );
+  const patched = patchBattleAttackState(
+    patchBattleAttackAvailability(
+      patchEnergyBlender(
+        patchIgnoreActiveDefendingEffects(beforeDefending)
+      )
+    )
+  );
 
   assert.notEqual(patched, source, 'attack state patch must apply');
   assert.equal(patchBattleAttackState(patched), patched, 'attack state patch must be idempotent');
