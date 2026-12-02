@@ -9,6 +9,68 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-049": {
+    nameJa: "ケケンカニex",
+    nationalDexNumber: 740,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "がつがつボンバー",
+      cost: { "水": 1 },
+      damage: "40",
+      effect: "次の自分の番、このポケモンの「がつがつボンバー」のダメージを+40する。"
+    }]
+  },
+  "A3-050": {
+    nameJa: "ヨワシ",
+    nationalDexNumber: 746,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "なかまをよぶ",
+      damage: "",
+      cost: { "水": 1 },
+      effect: "自分の山札から「ヨワシ」または「ヨワシex」をランダムに1枚、ベンチに出す。"
+    }]
+  },
+  "A3-051": {
+    nameJa: "ヨワシex",
+    nationalDexNumber: 746,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ぎょぐんストーム",
+      cost: { "水": 3 },
+      damage: "30+",
+      effect: "自分のベンチの「ヨワシ」と「ヨワシex」の数×40ダメージ追加。"
+    }]
+  },
+  "A3-052": {
+    nameJa: "シズクモ",
+    nationalDexNumber: 751,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ひっかける",
+      cost: { "水": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+
   "B1a-080": {
     nameJa: "メガハガネールex",
     nationalDexNumber: 208,

@@ -220,6 +220,30 @@ const assert=require('node:assert/strict');
   badRetreat['A3-017'].retreatCost=4;
   assert.throws(()=>applyJapaneseCardDetailFieldPatches(badRetreat),/conflicting Retreat Cost/);
 
+  const nextWaterBatch = {
+    'A3-049': {name:'ケケンカニex',hp:160,type:'水',stage:'1進化',dex:740,weakness:'鋼',retreat:3,attack:['がつがつボンバー','40',{'水':1},'次の自分の番、このポケモンの「がつがつボンバー」のダメージを+40する。']},
+    'A3-050': {name:'ヨワシ',hp:30,type:'水',stage:'たね',dex:746,weakness:'雷',retreat:1,attack:['なかまをよぶ','',{'水':1},'自分の山札から「ヨワシ」または「ヨワシex」をランダムに1枚、ベンチに出す。']},
+    'A3-051': {name:'ヨワシex',hp:170,type:'水',stage:'たね',dex:746,weakness:'雷',retreat:3,attack:['ぎょぐんストーム','30+',{'水':3},'自分のベンチの「ヨワシ」と「ヨワシex」の数×40ダメージ追加。']},
+    'A3-052': {name:'シズクモ',hp:60,type:'水',stage:'たね',dex:751,weakness:'雷',retreat:1,attack:['ひっかける','30',{'水':1,'無':1},'']}
+  };
+  for (const [id,record] of Object.entries(nextWaterBatch)) {
+    const card=details[id];
+    assert.equal(card.nameJa,record.name,id+' print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields and Energy cost'
+    );
+  }
+
   const megaPinsir=details['B1-002'];
   assert.equal(megaPinsir.nameJa,'メガカイロスex','Mega Pinsir ex print identity');
   assert.equal(megaPinsir.hp,170,'Mega Pinsir ex HP');

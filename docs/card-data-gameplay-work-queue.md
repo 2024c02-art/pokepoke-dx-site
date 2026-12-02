@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,176**
-- Pokémon with one or more detail-field gaps to review: **2,382**
-- Pokémon records missing attack entries: **226**
-- Attack entries missing Energy-cost data: **2,181** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,175**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,180**
+- Pokémon with one or more detail-field gaps to review: **2,378**
+- Pokémon records missing attack entries: **225**
+- Attack entries missing Energy-cost data: **2,177** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,171**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-048 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,360**
+- Pokémon records missing Retreat Cost data: **2,356**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1378,3 +1378,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added Lightning Weakness (+20) to all four, Retreat Costs (1, 1, 1, and 2), National Pokédex numbers 728, 728, 729, and 730, and field-level regression assertions for identity, HP, type, stage, Dex number, Weakness, Retreat, attack count, Energy cost, damage, and effect text.
 - Added all four IDs to global Japanese detail coverage. Audit delta: **1,172 complete / 2,386 incomplete → 1,176 complete / 2,382 incomplete**; missing attack-list records **227 → 226**; missing Retreat Costs **2,364 → 2,360**; missing attack Energy-cost entries **2,184 → 2,181**; missing attack effect-text entries **2,178 → 2,175**. Attack entries increase **3,435 → 3,436** because A3-045's previously absent attack row is restored; only the three pre-existing attacks reduce the missing-field counters.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-045, https://www.pokemontcgpocket.app/ja/card/A3-046, https://www.pokemontcgpocket.app/ja/card/A3-047, and https://www.pokemontcgpocket.app/ja/card/A3-048; original card-face images from those pages; independent card-face cross-check https://pocketcards.net/card/popplio-a3-045 and https://gamepedia.jp/pokemon-tcg-pocket/card/6193; official National Pokédex numbers shown on the card faces are 0728, 0729, and 0730. The card database/other card references are community-maintained, not official Pokémon publications.
+
+
+## Verified Japanese detail batch — A3-049 to A3-052（2026-12-02）
+
+- Completed four Japanese Pokémon print records: A3-049 ケケンカニex, A3-050 ヨワシ, A3-051 ヨワシex, and A3-052 シズクモ.
+- Added exact Weakness types/modifiers (Steel +20 for ケケンカニex; Lightning +20 for the three other prints), Retreat Costs (3, 1, 3, and 1), National Pokédex numbers (740, 746, 746, and 751), and printed attack Energy costs.
+- Preserved がつがつボンバー at 40 with its next-turn +40 effect; restored A3-050's missing attack entry なかまをよぶ (Water ×1, non-damaging; randomly put one ヨワシ or ヨワシex from the deck onto the Bench); preserved ぎょぐんストーム at 30+ with +40 per own Benched ヨワシ/ヨワシex (Water ×3); and preserved ひっかける at 30 (Water ×1 + Colorless ×1).
+- Added all four IDs to the global detail completeness regression and full field-level checks for identity, HP, type, stage, National Pokédex number, Weakness, Retreat, attack names, damage, Energy costs, and Japanese effects. A3-050's missing attack list is now restored with an explicit regression for the non-damaging effect-only attack.
+- Audit delta: **1,176 complete / 2,382 incomplete → 1,180 complete / 2,378 incomplete**; missing attack-list records **226 → 225**; missing Retreat Costs **2,360 → 2,356**; missing attack Energy-cost entries **2,181 → 2,177**; missing attack effect-text entries **2,175 → 2,171**. Attack entries increase **3,436 → 3,437** because the A3-050 non-damaging attack row was restored.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-049, /A3-050, /A3-051, and /A3-052; the card-face/effect cross-checks https://wikiwiki.jp/poke-poke/ケケンカニex, https://wikiwiki.jp/poke-poke/ヨワシ, https://wikiwiki.jp/poke-poke/ヨワシex, and https://wikiwiki.jp/poke-poke/カード一覧/水タイプ; secondary print-level checks https://tcgpocket.centropkmn.com/ja_JP/a3/049-crabominable-ex and https://pokemonlore.com/ja/tcg-pocket/a3-052. National Pokédex entries for 746, 740, and 751 were checked against the official Pokédex. The card databases/Wiki are community-maintained; Pokédex number references are official.
