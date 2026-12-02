@@ -2004,6 +2004,31 @@ const assert=require('node:assert/strict');
     assert.equal(card.cardEffectText,effect,id+' exact Japanese Supporter effect');
   }
 
+  const a3GuardianKantoBatch = {
+    'A3-212': {name:'フシギバナ',hp:160,type:'草',stage:'2進化',dex:3,weakness:'炎',retreat:3,attack:['メガドレイン','80',{'草':2,'無':2},'このポケモンのHPを30回復。']},
+    'A3-213': {name:'タマタマ',hp:60,type:'草',stage:'たね',dex:102,weakness:'炎',retreat:1,attack:['ころがりタックル','30',{'草':1,'無':1},'']},
+    'A3-214': {name:'ナッシー',hp:130,type:'草',stage:'1進化',dex:103,weakness:'炎',retreat:3,attack:['サイコキネシス','80+',{'草':1,'無':3},'相手のバトルポケモンのエネルギーの数×20ダメージ追加。']},
+    'A3-215': {name:'ゼニガメ',hp:60,type:'水',stage:'たね',dex:7,weakness:'雷',retreat:1,attack:['みずでっぽう','20',{'水':1},'']}
+  };
+  for(const [id,record] of Object.entries(a3GuardianKantoBatch)){
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields'
+    );
+  }
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
