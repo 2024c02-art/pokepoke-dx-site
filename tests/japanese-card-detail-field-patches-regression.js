@@ -1077,6 +1077,70 @@ const assert=require('node:assert/strict');
     'A3-120 exact attack fields'
   );
 
+  const klefki=details['A3-121'];
+  assert.equal(klefki.nameJa,'クレッフィ','A3-121 print identity');
+  assert.equal(klefki.hp,70,'A3-121 HP');
+  assert.equal(klefki.typeJa,'鋼','A3-121 Steel type');
+  assert.equal(klefki.stageJa,'たね','A3-121 Basic stage');
+  assert.equal(klefki.nationalDexNumber,707,'A3-121 Pokédex number');
+  assert.equal(klefki.weaknessText,'炎','A3-121 Fire Weakness');
+  assert.equal(klefki.weaknessValue,'+20','A3-121 Weakness modifier');
+  assert.equal(klefki.retreatCost,1,'A3-121 Retreat Cost');
+  assert.deepEqual(klefki.retreatEnergyIcons,['無'],'A3-121 Retreat icon');
+  assert.deepEqual(
+    [klefki.attacks[0].name,klefki.attacks[0].damage,klefki.attacks[0].cost,klefki.attacks[0].effect],
+    ['アンロック','10',{'鋼':1},'自分の山札を1枚引く。'],
+    'A3-121 exact attack fields'
+  );
+  const solgaleo=details['A3-122'];
+  assert.equal(solgaleo.nameJa,'ソルガレオex','A3-122 print identity');
+  assert.equal(solgaleo.hp,180,'A3-122 HP');
+  assert.equal(solgaleo.typeJa,'鋼','A3-122 Steel type');
+  assert.equal(solgaleo.stageJa,'2進化','A3-122 Stage 2');
+  assert.equal(solgaleo.nationalDexNumber,791,'A3-122 Pokédex number');
+  assert.equal(solgaleo.weaknessText,'炎','A3-122 Fire Weakness');
+  assert.equal(solgaleo.weaknessValue,'+20','A3-122 Weakness modifier');
+  assert.equal(solgaleo.retreatCost,2,'A3-122 Retreat Cost');
+  assert.deepEqual(solgaleo.retreatEnergyIcons,['無','無'],'A3-122 Retreat icons');
+  assert.deepEqual(solgaleo.abilities,[{
+    name:'ライジングロード',
+    effect:'このポケモンがベンチにいるなら、自分の番に1回使える。このポケモンをバトルポケモンと入れ替える。'
+  }],'A3-122 exact Ability text');
+  assert.deepEqual(
+    [solgaleo.attacks[0].name,solgaleo.attacks[0].damage,solgaleo.attacks[0].cost,solgaleo.attacks[0].effect],
+    ['ソルブレイク','120',{'鋼':2},'このポケモンにも10ダメージ。'],
+    'A3-122 exact attack fields'
+  );
+  const magearna=details['A3-123'];
+  assert.equal(magearna.nameJa,'マギアナ','A3-123 print identity');
+  assert.equal(magearna.hp,90,'A3-123 HP');
+  assert.equal(magearna.typeJa,'鋼','A3-123 Steel type');
+  assert.equal(magearna.stageJa,'たね','A3-123 Basic stage');
+  assert.equal(magearna.nationalDexNumber,801,'A3-123 Pokédex number');
+  assert.equal(magearna.weaknessText,'炎','A3-123 Fire Weakness');
+  assert.equal(magearna.weaknessValue,'+20','A3-123 Weakness modifier');
+  assert.equal(magearna.retreatCost,1,'A3-123 Retreat Cost');
+  assert.deepEqual(magearna.retreatEnergyIcons,['無'],'A3-123 Retreat icon');
+  assert.deepEqual(
+    [magearna.attacks[0].name,magearna.attacks[0].damage,magearna.attacks[0].cost,magearna.attacks[0].effect],
+    ['シルバーカノン','40+',{'鋼':2},'相手のバトルポケモンが特性を持っているなら、40ダメージ追加。'],
+    'A3-123 exact attack fields'
+  );
+  const drampa=details['A3-124'];
+  assert.equal(drampa.nameJa,'ジジーロン','A3-124 print identity');
+  assert.equal(drampa.hp,100,'A3-124 HP');
+  assert.equal(drampa.typeJa,'ドラゴン','A3-124 Dragon type');
+  assert.equal(drampa.stageJa,'たね','A3-124 Basic stage');
+  assert.equal(drampa.nationalDexNumber,780,'A3-124 Pokédex number');
+  assert.equal(drampa.weaknessText,'—','A3-124 no Weakness');
+  assert.equal(drampa.retreatCost,2,'A3-124 Retreat Cost');
+  assert.deepEqual(drampa.retreatEnergyIcons,['無','無'],'A3-124 Retreat icons');
+  assert.deepEqual(
+    [drampa.attacks[0].name,drampa.attacks[0].damage,drampa.attacks[0].cost,drampa.attacks[0].effect],
+    ['ぎゃくじょう','20+',{'無':2},'自分のベンチポケモンがダメージを受けているなら、50ダメージ追加。'],
+    'A3-124 exact attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

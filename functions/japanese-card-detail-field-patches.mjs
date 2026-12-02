@@ -9,6 +9,70 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-121": {
+    nameJa: "クレッフィ",
+    nationalDexNumber: 707,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "アンロック",
+      cost: { "鋼": 1 },
+      damage: "10",
+      effect: "自分の山札を1枚引く。"
+    }]
+  },
+  "A3-122": {
+    nameJa: "ソルガレオex",
+    nationalDexNumber: 791,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    abilityList: [{
+      name: "ライジングロード",
+      effect: "このポケモンがベンチにいるなら、自分の番に1回使える。このポケモンをバトルポケモンと入れ替える。"
+    }],
+    replaceAbilityListFrom: ["ライジングロード"],
+    attacks: [{
+      name: "ソルブレイク",
+      cost: { "鋼": 2 },
+      damage: "120",
+      effect: "このポケモンにも10ダメージ。"
+    }]
+  },
+  "A3-123": {
+    nameJa: "マギアナ",
+    nationalDexNumber: 801,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "シルバーカノン",
+      cost: { "鋼": 2 },
+      damage: "40+",
+      effect: "相手のバトルポケモンが特性を持っているなら、40ダメージ追加。"
+    }]
+  },
+  "A3-124": {
+    nameJa: "ジジーロン",
+    nationalDexNumber: 780,
+    weaknessText: "—",
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ぎゃくじょう",
+      cost: { "無": 2 },
+      damage: "20+",
+      effect: "自分のベンチポケモンがダメージを受けているなら、50ダメージ追加。"
+    }]
+  },
+
   "A3-117": {
     nameJa: "アローラディグダ",
     nationalDexNumber: 50,
