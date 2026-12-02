@@ -1,4 +1,4 @@
-const MARKER = "/* battle attack state unification patch v1 */";
+const MARKER = "/* battle attack state unification patch v2 */";
 
 function replaceExactlyOnce(source, needle, replacement, label) {
   const first = source.indexOf(needle);
@@ -47,7 +47,19 @@ export function patchBattleAttackState(html) {
   let patched = html;
   patched = replaceExactlyOnce(
     patched,
-    "      loadBattleDeckGameplay(cardIds, session = this.sessionId) {",
+    "        if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){",
+    "        const ge=atk.genericEffect||{};\\n        if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){",
+    "initialize generic attack effects before their first use"
+  );
+  patched = replaceExactlyOnce(
+    patched,
+    "        if (atk.fx === 'heal20') s.active.hp = Math.min(s.active.maxHp, s.active.hp + 20);\\n        const ge=atk.genericEffect||{};\\n        if(Array.isArray(ge.randomizeNextGeneratedEnergyForOpponent)",
+    "        if (atk.fx === 'heal20') s.active.hp = Math.min(s.active.maxHp, s.active.hp + 20);\\n        if(Array.isArray(ge.randomizeNextGeneratedEnergyForOpponent)",
+    "remove late duplicate generic attack effect declaration"
+  );
+  patched = replaceExactlyOnce(
+    patched,
+    "      loadBattleDeckGameplay(cardIds, session = this.sessionId) {";
     ATTACK_AVAILABILITY_METHOD + "      loadBattleDeckGameplay(cardIds, session = this.sessionId) {",
     "shared attack availability method"
   );

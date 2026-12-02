@@ -22,6 +22,18 @@ const assert = require('node:assert/strict');
   assert.match(patched, /benchIndex = this\.p\?\.bench\?\.indexOf\(inst\)/,
     'the selected field Pokemon must be inspected again after loading');
 
+
+  const attackStart = patched.indexOf('      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
+  const firstGeUse = patched.indexOf('if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){', attackStart);
+  const geDeclaration = patched.indexOf('const ge=atk.genericEffect||{};', attackStart);
+  assert.ok(attackStart >= 0 && firstGeUse > attackStart && geDeclaration > attackStart,
+    'the attack method must contain its generic-effect guard and declaration');
+  assert.ok(geDeclaration < firstGeUse,
+    'generic attack effects must be initialized before their first access');
+  const geDeclarations = patched.slice(attackStart, firstGeUse).match(/const ge=atk\.genericEffect\|\|\{\};/g) || [];
+  assert.equal(geDeclarations.length, 1,
+    'the attack method must declare its generic-effect object exactly once before use');
+
   const methodStart = patched.indexOf('      getAttackAvailability(side, inst, attack, options = {}) {');
   const methodEnd = patched.indexOf('      loadBattleDeckGameplay(cardIds, session = this.sessionId) {', methodStart);
   assert.ok(methodStart >= 0 && methodEnd > methodStart, 'the shared availability method exists');
