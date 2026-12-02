@@ -9,6 +9,23 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "B1-036": {
+    nameJa: "メガバシャーモex",
+    hp: 210,
+    nationalDexNumber: 257,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "メガバーニング",
+      cost: { "炎": 2 },
+      damage: "120",
+      effect: "このポケモンから炎エネルギーを1個トラッシュ。相手のバトルポケモンをやけどにする。"
+    }]
+  },
+
   "A1-183": { nameJa: "ミニリュウ", weaknessText: "—" },
   "A1-184": { nameJa: "ハクリュー", weaknessText: "—" },
   "A1-185": { nameJa: "カイリュー", weaknessText: "—" },
@@ -127,6 +144,14 @@ function applyOneCardPatch(card, patch, id, runtime = false) {
       attack.effect = attackPatch.effect;
     }
   }
+  if (Object.prototype.hasOwnProperty.call(patch, "hp")) {
+    if (card.hp != null && Number(card.hp) !== Number(patch.hp)) throw new Error("Refusing to overwrite a conflicting HP value for " + id + ".");
+    card.hp = Number(patch.hp);
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, "nationalDexNumber")) {
+    if (card.nationalDexNumber != null && Number(card.nationalDexNumber) !== Number(patch.nationalDexNumber)) throw new Error("Refusing to overwrite a conflicting National Pokédex number for " + id + ".");
+    card.nationalDexNumber = Number(patch.nationalDexNumber);
+  }
   if (Object.prototype.hasOwnProperty.call(patch, "retreatCost")) {
     if (card.retreatCost != null && card.retreatCost !== patch.retreatCost) {
       throw new Error("Refusing to overwrite a conflicting Retreat Cost for " + id + ".");
@@ -140,6 +165,38 @@ function applyOneCardPatch(card, patch, id, runtime = false) {
     }
     card.retreatEnergyIcons = [...patch.retreatEnergyIcons];
   }
+}
+
+
+const japaneseBattleCardPatches = {"c_mega_blaziken_ex":{"name":"メガバシャーモex","stage":"Stage2","hp":210,"retreat":1,"weakness":"Water","attacks":[{"name":"メガバーニング","cost":["Fire","Fire"],"damage":120,"text":"Discard a [R] Energy from this Pokémon. Your opponent's Active Pokémon is now Burned.","genericEffect":{"discardEnergy":1,"energyType":"Fire","opponentStatuses":["Burned"]}}]}};
+
+export function applyJapaneseBattleCardPatches(cards) {
+  if (!Array.isArray(cards)) throw new TypeError("Expected the card definition array.");
+  for (const [id, patch] of Object.entries(japaneseBattleCardPatches)) {
+    const card = cards.find(candidate => candidate && candidate.id === id);
+    if (!card) throw new Error("Battle card not found for verified override: " + id + ".");
+    if (card.name !== patch.name) throw new Error("Battle card identity mismatch for " + id + ".");
+    const correct = card.stage === patch.stage && Number(card.hp) === patch.hp &&
+      Array.isArray(card.attacks) && card.attacks.length === 1 &&
+      card.attacks[0]?.name === patch.attacks[0].name &&
+      Number(card.attacks[0]?.damage) === patch.attacks[0].damage &&
+      JSON.stringify(card.attacks[0]?.cost || []) === JSON.stringify(patch.attacks[0].cost);
+    const legacy = card.stage === "Basic" && Number(card.hp) === 200 &&
+      Array.isArray(card.attacks) && card.attacks.length === 1 &&
+      card.attacks[0]?.name === "ブレイズキック" &&
+      Number(card.attacks[0]?.damage) === 140;
+    if (!correct && !legacy) throw new Error("Refusing to overwrite an unexpected battle-card definition for " + id + ".");
+    card.stage = patch.stage;
+    card.hp = patch.hp;
+    card.retreat = patch.retreat;
+    card.weakness = patch.weakness;
+    card.attacks = patch.attacks.map(attack => ({
+      ...attack,
+      cost: [...attack.cost],
+      genericEffect: { ...attack.genericEffect, opponentStatuses: [...attack.genericEffect.opponentStatuses] }
+    }));
+  }
+  return cards;
 }
 
 export function applyJapaneseCardDetailFieldPatches(details) {
@@ -225,6 +282,14 @@ export function patchJapaneseCardDetailFields(html) {
             attack.effect = attackPatch.effect;
           }
         }
+        if (Object.prototype.hasOwnProperty.call(patch, 'hp')) {
+          if (card.hp != null && Number(card.hp) !== Number(patch.hp)) throw new Error('Conflicting HP value for ' + id + '.');
+          card.hp = Number(patch.hp);
+        }
+        if (Object.prototype.hasOwnProperty.call(patch, 'nationalDexNumber')) {
+          if (card.nationalDexNumber != null && Number(card.nationalDexNumber) !== Number(patch.nationalDexNumber)) throw new Error('Conflicting National Pokédex number for ' + id + '.');
+          card.nationalDexNumber = Number(patch.nationalDexNumber);
+        }
         if (Object.prototype.hasOwnProperty.call(patch, 'retreatCost')) {
           if (card.retreatCost != null && card.retreatCost !== patch.retreatCost) {
             throw new Error('Conflicting Retreat Cost for ' + id + '.');
@@ -239,6 +304,26 @@ export function patchJapaneseCardDetailFields(html) {
           card.retreatEnergyIcons = [...patch.retreatEnergyIcons];
         }
       }
+    }
+    const japaneseBattleCardPatches = {"c_mega_blaziken_ex":{"name":"メガバシャーモex","stage":"Stage2","hp":210,"retreat":1,"weakness":"Water","attacks":[{"name":"メガバーニング","cost":["Fire","Fire"],"damage":120,"text":"Discard a [R] Energy from this Pokémon. Your opponent's Active Pokémon is now Burned.","genericEffect":{"discardEnergy":1,"energyType":"Fire","opponentStatuses":["Burned"]}}]}};
+    for (const [id, patch] of Object.entries(japaneseBattleCardPatches)) {
+      const card = CARDS.find(candidate => candidate && candidate.id === id);
+      if (!card || card.name !== patch.name) throw new Error('Missing or mismatched battle card for verified override: ' + id + '.');
+      const correct = card.stage === patch.stage && Number(card.hp) === patch.hp &&
+        Array.isArray(card.attacks) && card.attacks.length === 1 &&
+        card.attacks[0]?.name === patch.attacks[0].name &&
+        Number(card.attacks[0]?.damage) === patch.attacks[0].damage &&
+        JSON.stringify(card.attacks[0]?.cost || []) === JSON.stringify(patch.attacks[0].cost);
+      const legacy = card.stage === 'Basic' && Number(card.hp) === 200 &&
+        Array.isArray(card.attacks) && card.attacks.length === 1 &&
+        card.attacks[0]?.name === 'ブレイズキック' &&
+        Number(card.attacks[0]?.damage) === 140;
+      if (!correct && !legacy) throw new Error('Unexpected battle card definition for verified override: ' + id + '.');
+      card.stage = patch.stage; card.hp = patch.hp; card.retreat = patch.retreat; card.weakness = patch.weakness;
+      card.attacks = patch.attacks.map(attack => ({
+        ...attack, cost: [...attack.cost],
+        genericEffect: { ...attack.genericEffect, opponentStatuses: [...attack.genericEffect.opponentStatuses] }
+      }));
     }
     const japaneseCardDetail =`;
   return replaceExactlyOnce(html, CARD_LOOKUP_ANCHOR, replacement, "Japanese card detail lookup");
