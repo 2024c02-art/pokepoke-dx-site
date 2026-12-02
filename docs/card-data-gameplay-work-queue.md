@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,353**
-- Pokémon with one or more detail-field gaps to review: **2,205**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,357**
+- Pokémon with one or more detail-field gaps to review: **2,201**
 - Pokémon records missing attack entries: **212**
-- Attack entries missing Energy-cost data: **2,020** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,014**
+- Attack entries missing Energy-cost data: **2,016** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,010**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **114** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,189**
+- Pokémon records missing Retreat Cost data: **2,185**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **123**
@@ -1944,3 +1944,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex #149 identity assertions for both IDs to the shared A3B Dragon no-Weakness regression fixture; retained the already complete HP, Dragon type, Stage 2, Retreat Cost, and ギガインパクト data.
 - Added A3B-082 and A3B-090 to global Japanese detail coverage regression. Audit delta: **1,351 complete / 2,207 incomplete → 1,353 complete / 2,205 incomplete** Pokémon records; null Weakness fields **116 → 114**. Other current audit gaps remain: Retreat **2,189**, attack Energy costs **2,020**, attack effect fields **2,014**, missing attack lists **212**, Ability gaps **295**, Trainer effect complete **123 / 324**.
 - Sources: Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3b-082 and https://www.pokemontcgpocket.app/ja/card/A3b-090; both card pages show no Weakness. National Pokédex #149: https://zukan.pokemon.co.jp/detail/0149. The card data pages are community-maintained; the National Pokédex page is official.
+
+
+## Verified Japanese detail batch — A4-005 to A4-008（2026-12-02）
+
+- Completed four Grass-type Japanese print records: A4-005 モジャンボ, A4-006 ストライク, A4-007 カイロス, and A4-008 チコリータ.
+- Added National Pokédex numbers 465, 123, 127, and 152; corrected all four Weaknesses to Fire (+20); and supplied Retreat Costs 4, 1, 2, and 1 with matching Colorless Energy icons.
+- Completed くさむすび (Grass ×2 + Colorless ×1, 10+; add 40 damage for each Energy in the opponent's Active Pokémon's Retreat Cost), きりさく (Colorless ×1, 20), ハサミギロチン (Grass ×2 + Colorless ×1, 70), and はっぱカッター (Grass ×1, 20). The latter three have no additional printed effect text.
+- Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy costs, damage, and exact Japanese effect text/empty effect fields.
+- Audit delta: **1,353 complete / 2,205 incomplete → 1,357 complete / 2,201 incomplete**; missing Retreat Costs **2,189 → 2,185**; attack Energy-cost gaps **2,020 → 2,016**; missing explicit attack effect fields **2,014 → 2,010**. Null Weakness fields remain **114** because all four raw records contained the +20 modifier; missing attack-list records remain **212**; total attack entries remain **3,452**; Ability gaps remain **295**; Trainer effect text remains **123 / 324 complete** with 201 gaps; missing damage notation remains **0**.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A4-005, /A4-006, /A4-007, and /A4-008; full-field card-face references https://tcgpocket.centropkmn.com/ja_JP/a4/005-tangrowth, /006-scyther, /007-pinsir, and /008-chikorita; cross-checks https://game8.jp/pokemon-tcg-pocket/708372, https://gamevika.com/ja/ptcgp/card/a4-005-tangrowth, https://gamevika.com/ja/ptcgp/card/a4-007-pinsir, and https://gamevika.com/ja/ptcgp/card/a4-008-chikorita; National Pokédex numbers verified from the matching card reference pages (465, 123, 127, and 152). Card databases are community-maintained.

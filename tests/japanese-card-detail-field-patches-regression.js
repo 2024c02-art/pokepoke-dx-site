@@ -2240,6 +2240,67 @@ const assert=require('node:assert/strict');
     );
   }
 
+  const tangrowth=details['A4-005'];
+  assert.equal(tangrowth.nameJa,'モジャンボ','A4-005 print identity');
+  assert.equal(tangrowth.hp,130,'A4-005 HP');
+  assert.equal(tangrowth.typeJa,'草','A4-005 Grass type');
+  assert.equal(tangrowth.stageJa,'1進化','A4-005 Stage 1');
+  assert.equal(tangrowth.nationalDexNumber,465,'A4-005 Pokédex number');
+  assert.equal(tangrowth.weaknessText,'炎','A4-005 Fire Weakness');
+  assert.equal(tangrowth.weaknessValue,'+20','A4-005 Weakness modifier');
+  assert.equal(tangrowth.retreatCost,4,'A4-005 Retreat Cost');
+  assert.deepEqual(tangrowth.retreatEnergyIcons,['無','無','無','無'],'A4-005 Retreat icons');
+  assert.deepEqual(
+    [tangrowth.attacks[0].name,tangrowth.attacks[0].damage,tangrowth.attacks[0].cost,tangrowth.attacks[0].effect],
+    ['くさむすび','10+',{'草':2,'無':1},'相手のバトルポケモンのにげるためのエネルギーの数×40ダメージ追加。'],
+    'A4-005 exact Japanese attack fields'
+  );
+  const scyther=details['A4-006'];
+  assert.equal(scyther.nameJa,'ストライク','A4-006 print identity');
+  assert.equal(scyther.hp,70,'A4-006 HP');
+  assert.equal(scyther.typeJa,'草','A4-006 Grass type');
+  assert.equal(scyther.stageJa,'たね','A4-006 Basic stage');
+  assert.equal(scyther.nationalDexNumber,123,'A4-006 Pokédex number');
+  assert.equal(scyther.weaknessText,'炎','A4-006 Fire Weakness');
+  assert.equal(scyther.weaknessValue,'+20','A4-006 Weakness modifier');
+  assert.equal(scyther.retreatCost,1,'A4-006 Retreat Cost');
+  assert.deepEqual(scyther.retreatEnergyIcons,['無'],'A4-006 Retreat icon');
+  assert.deepEqual(
+    [scyther.attacks[0].name,scyther.attacks[0].damage,scyther.attacks[0].cost,scyther.attacks[0].effect],
+    ['きりさく','20',{'無':1},''],
+    'A4-006 exact Japanese attack fields'
+  );
+  const pinsir=details['A4-007'];
+  assert.equal(pinsir.nameJa,'カイロス','A4-007 print identity');
+  assert.equal(pinsir.hp,90,'A4-007 HP');
+  assert.equal(pinsir.typeJa,'草','A4-007 Grass type');
+  assert.equal(pinsir.stageJa,'たね','A4-007 Basic stage');
+  assert.equal(pinsir.nationalDexNumber,127,'A4-007 Pokédex number');
+  assert.equal(pinsir.weaknessText,'炎','A4-007 Fire Weakness');
+  assert.equal(pinsir.weaknessValue,'+20','A4-007 Weakness modifier');
+  assert.equal(pinsir.retreatCost,2,'A4-007 Retreat Cost');
+  assert.deepEqual(pinsir.retreatEnergyIcons,['無','無'],'A4-007 Retreat icons');
+  assert.deepEqual(
+    [pinsir.attacks[0].name,pinsir.attacks[0].damage,pinsir.attacks[0].cost,pinsir.attacks[0].effect],
+    ['ハサミギロチン','70',{'草':2,'無':1},''],
+    'A4-007 exact Japanese attack fields'
+  );
+  const chikorita=details['A4-008'];
+  assert.equal(chikorita.nameJa,'チコリータ','A4-008 print identity');
+  assert.equal(chikorita.hp,60,'A4-008 HP');
+  assert.equal(chikorita.typeJa,'草','A4-008 Grass type');
+  assert.equal(chikorita.stageJa,'たね','A4-008 Basic stage');
+  assert.equal(chikorita.nationalDexNumber,152,'A4-008 Pokédex number');
+  assert.equal(chikorita.weaknessText,'炎','A4-008 Fire Weakness');
+  assert.equal(chikorita.weaknessValue,'+20','A4-008 Weakness modifier');
+  assert.equal(chikorita.retreatCost,1,'A4-008 Retreat Cost');
+  assert.deepEqual(chikorita.retreatEnergyIcons,['無'],'A4-008 Retreat icon');
+  assert.deepEqual(
+    [chikorita.attacks[0].name,chikorita.attacks[0].damage,chikorita.attacks[0].cost,chikorita.attacks[0].effect],
+    ['はっぱカッター','20',{'草':1},''],
+    'A4-008 exact Japanese attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
