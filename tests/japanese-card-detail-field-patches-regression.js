@@ -1770,7 +1770,7 @@ const assert=require('node:assert/strict');
   }
 
 
-  const a3GuardianExBatch2 = {  const a3GuardianExBatch2 = {
+  const a3GuardianExBatch2 = {
     'A3-184': {name:'ヨワシex',hp:170,type:'水',stage:'たね',dex:746,weakness:'雷',retreat:3,attack:['ぎょぐんストーム','30+',{'水':3},'自分のベンチの「ヨワシ」と「ヨワシex」の数×40ダメージ追加。']},
     'A3-185': {name:'アローラライチュウex',hp:140,type:'雷',stage:'1進化',dex:26,weakness:'闘',retreat:1,attack:['サイコキネシス','60+',{'無':3},'相手のバトルポケモンのエネルギーの数×30ダメージ追加。']},
     'A3-186': {name:'ルナアーラex',hp:180,type:'超',stage:'2進化',dex:792,weakness:'悪',retreat:1,attack:['ルナブラスト','100',{'超':1,'無':2},'']},
