@@ -76,6 +76,84 @@ const japaneseCardDetailFieldPatches = {
       effect: "自分のベンチポケモンがダメージを受けているなら、50ダメージ追加。"
     }]
   },
+  "A3-180": {
+    nameJa: "ジュナイパーex",
+    nationalDexNumber: 724,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [{ name: "きずをうちぬく", damage: "80" }],
+    attackList: [
+      {
+        name: "きずをうちぬく",
+        cost: { "無": 2 },
+        damage: "",
+        effect: "ダメージを受けている相手のポケモン1匹に100ダメージ。"
+      },
+      {
+        name: "はっぱカッター",
+        cost: { "草": 2 },
+        damage: "80",
+        effect: ""
+      }
+    ]
+  },
+  "A3-181": {
+    nameJa: "ダダリンex",
+    nationalDexNumber: 781,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "アンカーショット",
+      cost: { "草": 2, "無": 1 },
+      damage: "80",
+      effect: "次の相手の番、このワザを受けたポケモンはにげるができない。"
+    }]
+  },
+  "A3-182": {
+    nameJa: "ガオガエンex",
+    nationalDexNumber: 727,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [
+      {
+        name: "ほのおのキバ",
+        cost: { "炎": 1 },
+        damage: "30",
+        effect: "相手のバトルポケモンをやけどにする。"
+      },
+      {
+        name: "スカースマッシュ",
+        cost: { "炎": 2, "無": 1 },
+        damage: "80+",
+        effect: "このポケモンがダメージを受けているなら、60ダメージ追加。"
+      }
+    ]
+  },
+  "A3-183": {
+    nameJa: "ケケンカニex",
+    nationalDexNumber: 740,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "がつがつボンバー",
+      cost: { "水": 1 },
+      damage: "40",
+      effect: "次の自分の番、このポケモンの「がつがつボンバー」のダメージを+40する。"
+    }]
+  },
+
   "A3-179": {
     nameJa: "ネッコアラ",
     nationalDexNumber: 775,
