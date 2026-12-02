@@ -19,8 +19,8 @@ assert.equal(summary.missingJapaneseDetails, 0);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
 assert.equal(summary.trainerPrintRecords,324);
-assert.equal(summary.trainerEffectTextCompleteRecords,115);
-assert.equal(summary.trainerEffectTextGapRecords,209);
+assert.equal(summary.trainerEffectTextCompleteRecords,119);
+assert.equal(summary.trainerEffectTextGapRecords,205);
 const incompletePokemonById = new Map(report.incompletePokemonDetails.map(record => [record.id, record]));
 assert.equal(incompletePokemonById.has('A1A-001'), false,
   'Exeggcute has a non-damaging Energy-acceleration attack; missing damage is intentional');
