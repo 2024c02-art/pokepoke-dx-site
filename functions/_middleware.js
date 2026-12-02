@@ -22,6 +22,7 @@ import { patchPassionateVoice } from './passionate-voice.mjs';
 import { patchPassimianOffroadPass } from './passimian-offroad-pass.mjs';
 import { patchPackOpenCancellation } from './pack-open-cancellation.mjs';
 import { patchCardVerificationPlayability } from './card-verification-playability.mjs';
+import { patchBattleAttackAvailability } from './battle-attack-availability.mjs';
 
 const PATCHED_HTML_CACHE_TTL_SECONDS = 600;
 const PATCHED_HTML_CACHE_PATH = '/__pages_runtime_html_cache__/';
@@ -102,7 +103,8 @@ export async function onRequest(context) {
     ['pack card-data loader', patchPackDataProxyRuntime],
     ['pack catalogue runtime', patchPackCatalogueRuntime],
     ['pack opening request cancellation', patchPackOpenCancellation],
-    ['card verification/playability separation', patchCardVerificationPlayability]
+    ['card verification/playability separation', patchCardVerificationPlayability],
+    ['battle attack availability', patchBattleAttackAvailability]
   ];
 
   // A failure in one independent patch must not skip later runtime patches.
