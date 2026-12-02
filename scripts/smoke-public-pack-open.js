@@ -72,7 +72,7 @@ const TIMEOUT = 45000;
     }));
     page.on('response', response => {
       if (response.request().resourceType() === 'document') {
-        documentResponses.push({ url: response.url(), status: response.status() });
+        documentResponses.push({ url: response.url(), status: response.status(), patchCache: response.headers()['x-pages-html-patch-cache'] || null });
       }
     });
 
@@ -154,7 +154,8 @@ const TIMEOUT = 45000;
       ],
       hourglassesSpent: before.hourglass - afterPalkia.hourglass,
       ownedCardsAdded: afterPalkia.owned - before.owned,
-      dataResponses
+      dataResponses,
+      documentResponses
     }));
   } catch (error) {
     await page.screenshot({ path: '/tmp/multi-pack-open-failure.png', fullPage: true }).catch(() => {});

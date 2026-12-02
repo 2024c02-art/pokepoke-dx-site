@@ -222,7 +222,7 @@ async function checkPublicAppShell() {
     'CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true,false)',
     'https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/main/data/v5/'
   ];
-  const expectedOpenError = 'カードデータサーバーから取得できず、開封できませんでした。時間をおいて再度お試しください';
+  const expectedOpenError = 'カードデータを読み込めず、開封できませんでした';
   let lastError = null;
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
