@@ -240,4 +240,39 @@ assert.equal(context.o.bench.length, 0, 'the promoted CPU Bench must leave the B
 assert.equal(context.pendingSelfKO, false,
   'CPU promotion is automatic and must not pause for the human promotion selector');
 
+
+ // 11. An Ability Knock Out of the last opposing Active must end the match and count an ex worth two points.
+ const victimEx={name:'Victim ex',pointValue:2,isEx:true,type:'Water',weakness:'Fire'};
+ const exCardMap={...cardMap,victimEx};
+ const resolveAbilityWithEx=new Function(
+   'CARD_MAP','getCardDisplayName','ui','sound','battleVfx','TYPE_META',
+   'return ({'+method('resolveGenericAbility')+'}).resolveGenericAbility;'
+ )(
+   exCardMap,
+   card=>card?.name||'Pokémon',
+   {toast(){}},
+   {energy(){}},
+   {triggerBurst(){}},
+   {Fire:{code:'炎',c1:'#f97316'}}
+ );
+ context=makeContext(pokemon('abilityActive'),[],pokemon('victimEx',30),[]);
+ context.p.points=1;
+ assert.equal(resolveAbilityWithEx.call(context,'player','active',0),true);
+ assert.equal(context.o.active,null,'the final opposing Active must be removed after an Ability Knock Out');
+ assert.equal(context.o.discard.includes('victimEx'),true);
+ assert.equal(context.p.points,3,'Knocking Out an ex with an Ability must award two points and cap at three');
+ assert.equal(context.over,true,'an Ability Knock Out of the last opposing Pokémon must end the match');
+ assert.equal(context.winner,'player','the Ability user must win when its Knock Out removes the last opposing Pokémon');
+ assert.equal(context.promotionOpened,undefined,'no promotion selector is needed when the opponent has no Bench');
+
+ // 12. The same last-Active Knock Out path must resolve correctly for a CPU Ability.
+ context=makeContext(pokemon('victim',30),[],pokemon('abilityActive'),[]);
+ assert.equal(resolveAbility.call(context,'opp','active',0),true);
+ assert.equal(context.p.active,null,'a CPU Ability Knock Out must remove the last player Active');
+ assert.equal(context.p.discard.includes('victim'),true);
+ assert.equal(context.o.points,1,'the CPU Ability user must receive the Knock Out point');
+ assert.equal(context.over,true,'a CPU Ability Knock Out of the last player Pokémon must end the match');
+ assert.equal(context.winner,'opp','the CPU must win when its Ability removes the last player Pokémon');
+ assert.equal(context.promotionOpened,undefined,'the player cannot promote when no Bench remains');
+
 console.log('All Ability damage and self-Knock Out runtime regression checks passed.');
