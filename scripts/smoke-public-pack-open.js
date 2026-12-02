@@ -281,8 +281,16 @@ const TIMEOUT = 45000;
       }
       const attackSource = simulator.attack.toString();
       const geUseAt = attackSource.indexOf('ge.discardOpponentActiveToolsBeforeDamage');
-      const geTokens = [...attackSource.matchAll(/\\bge\\b/g)].map(match => match.index);
-      const geDeclarations = [...attackSource.matchAll(/\\b(?:const|let|var)\\s+ge\\s*=/g)].map(match => match.index);
+      const geTokens = [];
+      for(let at=attackSource.indexOf('ge');at>=0;at=attackSource.indexOf('ge',at+2)){
+        const before=at===0?'':attackSource[at-1],after=attackSource[at+2]||'';
+        if(!/[A-Za-z0-9_$]/.test(before)&&!/[A-Za-z0-9_$]/.test(after))geTokens.push(at);
+      }
+      const geDeclarations = [];
+      for(const token of ['const ge=','let ge=','var ge=']){
+        for(let at=attackSource.indexOf(token);at>=0;at=attackSource.indexOf(token,at+token.length))geDeclarations.push(at+token.indexOf('ge'));
+      }
+      geDeclarations.sort((a,b)=>a-b);
       const runtimePatchProbe = {
         htmlMarker: document.documentElement.outerHTML.includes('battle attack state unification patch v2'),
         attackMethodHasGeDeclaration: attackSource.includes('const ge=atk.genericEffect||{};'),
