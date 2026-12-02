@@ -104,7 +104,7 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   assert.equal(report.summary.completePokemonDetailRecords, 1152);
   assert.equal(report.summary.incompletePokemonDetailRecords, 2406);
   assert.equal(report.summary.abilityEntriesMissingFields, 295);
-  assert.equal(report.summary.pokemonMissingWeaknessRecords, 127);
+  assert.equal(report.summary.pokemonMissingWeaknessRecords, 125);
   assert.equal(report.summary.pokemonMissingRetreatRecords, 2384);
   assert.equal(report.summary.pokemonMissingAttackRecords, 228);
   assert.equal(report.summary.attackEntries, 3434);
