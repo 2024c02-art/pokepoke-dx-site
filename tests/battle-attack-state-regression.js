@@ -11,7 +11,7 @@ const assert = require('node:assert/strict');
 
   assert.notEqual(patched, source, 'attack state patch must apply');
   assert.equal(patchBattleAttackState(patched), patched, 'attack state patch must be idempotent');
-  assert.match(patched, /battle attack state unification patch v1/);
+  assert.match(patched, /battle attack state unification patch v2/);
   assert.match(patched, /this\.getAttackAvailability\(side, availabilityInst, availabilityAttack/);
   assert.match(patched, /this\.getAttackAvailability\('player', inst, a\)\.ok/,
     'the active attack indicator must use the shared availability rule');
