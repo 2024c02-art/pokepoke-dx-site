@@ -1844,7 +1844,22 @@ const assert=require('node:assert/strict');
     assert.deepEqual(card.attacks.map(attack=>[attack.name,attack.damage,attack.cost,attack.effect]),record.attacks,id+' exact Japanese attack fields');
   }
 
-  const megaBlaziken=details['B1-036'];
+  const verifiedA3GuardianSupporters={
+    'A3-192':['カキ','サポート','このカードを使ったら、自分の番は終わる。自分の「アローラガラガラ」または「バクガメス」を1匹選ぶ。自分のエネルギーゾーンから炎エネルギーを2個出し、そのポケモンにつける。'],
+    'A3-193':['グズマ','サポート','相手のポケモン全員から「ポケモンのどうぐ」をすべてトラッシュ。'],
+    'A3-194':['スイレン','サポート','このカードは、自分の場に「オニシズクモ」がいるときにしか使えない。相手のベンチポケモンを1匹選び、バトルポケモンと入れ替える。'],
+    'A3-195':['マーマネ','サポート','この番、自分の「アローラゴローニャ」「クワガノン」「トゲデマル」が使うワザの、相手のバトルポケモンへのダメージを+30する。']
+  };
+  for(const [id,[name,subtype,effect]] of Object.entries(verifiedA3GuardianSupporters)){
+    const card=details[id];
+    assert.ok(card,id+' Trainer print exists');
+    assert.equal(card.nameJa,name,id+' Trainer name');
+    assert.equal(card.trainerTypeJa,subtype,id+' Trainer subtype');
+    assert.equal(card.cardEffectAvailable,true,id+' Trainer effect availability');
+    assert.equal(card.cardEffectText,effect,id+' exact Japanese Supporter effect');
+  }
+
+  const megaBlaziken=details['B1-036'];  const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
   assert.equal(megaBlaziken.weaknessText,'水','Mega Blaziken ex Water Weakness');
