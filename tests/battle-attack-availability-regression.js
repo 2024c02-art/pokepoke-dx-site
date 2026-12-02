@@ -77,6 +77,7 @@ const assert = require('node:assert/strict');
     actionLocked: false,
     phase: 'play',
     currentSide: 'player',
+    pendingBattleCardLoads: new Map(),
     p: { active: selected, bench: [] },
     render() { lazyRenderCount++; },
     inspectFieldPokemon(side, zone, index) {
