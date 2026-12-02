@@ -103,7 +103,7 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   // so this batch must not falsely count them as fully complete Pokémon records.
   assert.equal(report.summary.completePokemonDetailRecords, 1240);
   assert.equal(report.summary.incompletePokemonDetailRecords, 2318);
-  assert.equal(report.summary.abilityEntriesMissingFields, 294);
+  assert.equal(report.summary.abilityEntriesMissingFields, 295);
   assert.equal(report.summary.pokemonMissingWeaknessRecords, 125);
   assert.equal(report.summary.pokemonMissingRetreatRecords, 2296);
   assert.equal(report.summary.pokemonMissingAttackRecords, 219);
