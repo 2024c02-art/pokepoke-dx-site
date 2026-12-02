@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,232**
-- Pokémon with one or more detail-field gaps to review: **2,326**
-- Pokémon records missing attack entries: **220**
-- Attack entries missing Energy-cost data: **2,131** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,125**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,236**
+- Pokémon with one or more detail-field gaps to review: **2,322**
+- Pokémon records missing attack entries: **219**
+- Attack entries missing Energy-cost data: **2,128** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,121**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-104 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,304**
+- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,300**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1526,3 +1526,14 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack costs/damage/effect text, and the full Japanese Ability text.
 - Audit delta: **1,228 complete / 2,330 incomplete → 1,232 complete / 2,326 incomplete**; missing Retreat Costs **2,308 → 2,304**; attack Energy-cost gaps **2,135 → 2,131**; missing explicit attack effect fields **2,129 → 2,125**. Attack-list count, total attack count, Ability gaps, missing Weakness count, and missing damage notation remain unchanged.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-101 through /A3-104; Japanese Fighting-type index https://wikiwiki.jp/poke-poke/カード一覧/闘タイプ (rows for A3-101 to A3-104); additional card cross-checks https://gamevika.com/ja/ptcgp/card/a3-101-lycanroc, https://gamevika.com/ja/ptcgp/card/a3-102-mudbray, https://game8.jp/pokemon-tcg-pocket/686007; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0745, /0749, /0750, and /0766. Card indexes and card databases are community-maintained; National Pokédex references are official.
+
+
+## Verified Japanese detail batch — A3-105 to A3-108（2026-12-02）
+
+- Completed four print records: A3-105 メテノ, A3-106 アローラコラッタ, A3-107 アローララッタ, and A3-108 アローラニャース.
+- Added National Pokédex numbers 774, 19, 20, and 52; corrected the Weakness type to Grass (+20) for all four; and supplied Retreat Costs 1, 1, 3, and 1 with exact Colorless Energy icons.
+- Restored A3-105's missing ほしおとし attack as an effect-only attack (Fighting ×2): deal 40 damage to one opposing Pokémon. Its printed numeric damage remains blank because the attack selects a target directly rather than dealing damage to the Active Pokémon.
+- Completed A3-106 かみつく (Darkness ×1, 20 damage), A3-107 くいあさる (Darkness ×2, 50 damage; randomly discard one Item from the opponent's hand), and A3-108 ひっかく (Darkness ×1, 20 damage).
+- Added all four IDs to global Japanese detail coverage and field-level regression checks for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack count, Energy cost, damage, and exact Japanese effects.
+- Audit delta: **1,232 complete / 2,326 incomplete → 1,236 complete / 2,322 incomplete**; missing attack-list records **220 → 219**; total attack entries **3,442 → 3,443**; missing Retreat Costs **2,304 → 2,300**; attack Energy-cost gaps **2,131 → 2,128**; missing explicit attack effect fields **2,125 → 2,121**. Missing Weakness fields, Ability gaps, and missing damage notation remain unchanged.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-105 through /A3-108; Fighting-type A3-105 card detail https://gamevika.com/ja/ptcgp/card/a3-105-minior and card index https://wikiwiki.jp/poke-poke/メテノ; individual card references https://gamevika.com/ja/ptcgp/card/a3-106-alolan-rattata, https://gamevika.com/ja/ptcgp/card/a3-107-alolan-raticate, https://pokemontcgpocket.app/ja/card/A3-107, and https://pokemontcgpocket.app/ja/card/A3-108; official National Pokédex pages https://zukan.pokemon.co.jp/detail/0774, https://zukan.pokemon.co.jp/detail/0019-1, https://zukan.pokemon.co.jp/detail/0020-1, and https://zukan.pokemon.co.jp/detail/0052-1. Card pages and indexes are community-maintained; National Pokédex references are official.
