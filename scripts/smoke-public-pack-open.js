@@ -12,6 +12,7 @@ const TIMEOUT = 45000;
   const page = await context.newPage();
   const dataResponses = [];
   const pageErrors = [];
+  const browserConsoleErrors = [];
 
   page.on('response', response => {
     const url = response.url();
@@ -276,6 +277,13 @@ const TIMEOUT = 45000;
       if (typeof simulator.getAttackAvailability !== 'function') {
         throw new Error('The deployed page is missing the shared attack-availability method.');
       }
+      const attackSource = simulator.attack.toString();
+      const geUseAt = attackSource.indexOf('ge.discardOpponentActiveToolsBeforeDamage');
+      const runtimePatchProbe = {
+        htmlMarker: document.documentElement.outerHTML.includes('battle attack state unification patch v2'),
+        attackMethodHasGeDeclaration: attackSource.includes('const ge=atk.genericEffect||{};'),
+        geUseSnippet: geUseAt >= 0 ? attackSource.slice(Math.max(0,geUseAt-650),geUseAt+950) : attackSource.slice(0,1200)
+      };
       const availability = simulator.getAttackAvailability('player', simulator.p.active, attack);
       if (!availability.ok) throw new Error('The prepared attack is not available: ' + availability.reason);
       simulator.render();
@@ -298,6 +306,7 @@ const TIMEOUT = 45000;
         attackDamage: Number(attack.damage),
         attackCost: [...attack.cost],
         availability,
+        runtimePatchProbe,
         defenderId: defender.id,
         defenderName: defender.jpName || defender.name,
         defenderHpBefore: simulator.o.active.hp
@@ -364,7 +373,8 @@ const TIMEOUT = 45000;
       htmlLength: document.documentElement?.outerHTML?.length || 0
     })).catch(() => null);
     console.error('[pack browser smoke] State: ' + JSON.stringify({
-      details, dataResponses, pageErrors,
+      details, dataResponses, pageErrors, browserConsoleErrors,
+      runtimePatchProbe: (() => { try { return document.documentElement.outerHTML.includes('battle attack state unification patch v2'); } catch(error) { return String(error); } })(),
       runtimeAttackSource: (() => {
         try {
           const source = eval('battle').attack.toString();
