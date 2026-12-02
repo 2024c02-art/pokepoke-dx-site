@@ -9,6 +9,66 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-089": {
+    nameJa: "カラカラ",
+    nationalDexNumber: 104,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "たたく",
+      cost: { "無": 2 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A3-090": {
+    nameJa: "マクノシタ",
+    nationalDexNumber: 296,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "はりて",
+      cost: { "闘": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-091": {
+    nameJa: "ハリテヤマ",
+    nationalDexNumber: 297,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "おしだし",
+      cost: { "闘": 1, "無": 1 },
+      damage: "50",
+      effect: "相手のバトルポケモンをベンチポケモンと入れ替える。[バトル場に出すポケモンは相手が選ぶ。]"
+    }]
+  },
+  "A3-092": {
+    nameJa: "ソルロック",
+    nationalDexNumber: 338,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ソーラービーム",
+      cost: { "闘": 2 },
+      damage: "60",
+      effect: ""
+    }]
+  },
   "A3-085": {
     nameJa: "コスモッグ",
     nationalDexNumber: 789,
