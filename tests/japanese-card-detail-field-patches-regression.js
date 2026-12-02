@@ -72,16 +72,49 @@ const assert=require('node:assert/strict');
     ['メガバーニング','120',{'炎':2},'このポケモンから炎エネルギーを1個トラッシュ。相手のバトルポケモンをやけどにする。'],
     'Mega Blaziken ex exact Japanese attack fields'
   );
-  const {applyJapaneseBattleCardPatches,japaneseBattleCardPatches}=await import('../functions/japanese-card-detail-field-patches.mjs');
-  const seed=[{id:'c_mega_blaziken_ex',name:'メガバシャーモex',stage:'Basic',hp:200,retreat:1,weakness:'Water',attacks:[{name:'ブレイズキック',cost:['Fire','Fire'],damage:140,text:''}]}];
+  const charizardY=details['B1a-014'];
+  assert.equal(charizardY.hp,220,'Mega Charizard Y ex HP');
+  assert.equal(charizardY.nationalDexNumber,6,'Mega Charizard Y ex Pokédex number');
+  assert.equal(charizardY.weaknessText,'水','Mega Charizard Y ex Water Weakness');
+  assert.equal(charizardY.retreatCost,2,'Mega Charizard Y ex Retreat Cost');
+  assert.deepEqual(charizardY.attacks[0].cost,{'炎':3,'無':1},'Mega Charizard Y ex Energy cost');
+  assert.deepEqual([charizardY.attacks[0].name,charizardY.attacks[0].damage,charizardY.attacks[0].effect],
+    ['グレンダイブ','250','このポケモンにも50ダメージ。'],'Mega Charizard Y ex attack data');
+
+  const gyarados=details['B1-052'];
+  assert.equal(gyarados.hp,210,'Mega Gyarados ex HP');
+  assert.equal(gyarados.nationalDexNumber,130,'Mega Gyarados ex Pokédex number');
+  assert.equal(gyarados.weaknessText,'雷','Mega Gyarados ex Lightning Weakness');
+  assert.equal(gyarados.retreatCost,3,'Mega Gyarados ex Retreat Cost');
+  assert.deepEqual(gyarados.attacks[0].cost,{'水':3,'無':1},'Mega Gyarados ex Energy cost');
+  assert.deepEqual([gyarados.attacks[0].name,gyarados.attacks[0].damage,gyarados.attacks[0].effect],
+    ['メガブラスター','140','相手の山札を上から3枚トラッシュ。'],'Mega Gyarados ex attack data');
+
+    const {applyJapaneseBattleCardPatches,japaneseBattleCardPatches}=await import('../functions/japanese-card-detail-field-patches.mjs');
+  const seed=[
+    {id:'c_mega_blaziken_ex',name:'メガバシャーモex',stage:'Basic',hp:200,retreat:1,weakness:'Water',attacks:[{name:'ブレイズキック',cost:['Fire','Fire'],damage:140,text:''}]},
+    {id:'c_mega_charizard_y',name:'メガリザードンYex',stage:'Stage2',hp:220,retreat:1,weakness:'Water',attacks:[{name:'クリムゾンダイブ',cost:['Fire','Fire','Colorless'],damage:210,text:'このポケモンにも30ダメージ。'}]},
+    {id:'c_mega_gyarados_ex',name:'メガギャラドスex',stage:'Basic',hp:210,retreat:3,weakness:'Lightning',attacks:[{name:'メガハイドロテール',cost:['Water','Water','Water','Colorless'],damage:180,text:''}]}
+  ];
   applyJapaneseBattleCardPatches(seed);
-  assert.equal(seed[0].stage,'Stage2','battle stage corrected');
-  assert.equal(seed[0].hp,210,'battle HP corrected');
-  assert.equal(seed[0].attacks[0].name,'メガバーニング','battle attack name corrected');
-  assert.deepEqual(seed[0].attacks[0].cost,['Fire','Fire'],'battle attack cost');
-  assert.equal(seed[0].attacks[0].damage,120,'battle damage corrected');
-  assert.deepEqual(seed[0].attacks[0].genericEffect,{discardEnergy:1,energyType:'Fire',opponentStatuses:['Burned']},'battle energy discard and Burn effect');
+  assert.deepEqual(
+    [seed[0].stage,seed[0].hp,seed[0].attacks[0].name,seed[0].attacks[0].cost,seed[0].attacks[0].damage,seed[0].attacks[0].genericEffect],
+    ['Stage2',210,'メガバーニング',['Fire','Fire'],120,{discardEnergy:1,energyType:'Fire',opponentStatuses:['Burned']}],
+    'Mega Blaziken ex battle data'
+  );
+  assert.deepEqual(
+    [seed[1].stage,seed[1].hp,seed[1].retreat,seed[1].attacks[0].name,seed[1].attacks[0].cost,seed[1].attacks[0].damage,seed[1].attacks[0].genericEffect],
+    ['Stage2',220,2,'グレンダイブ',['Fire','Fire','Fire','Colorless'],250,{selfDamage:50}],
+    'Mega Charizard Y ex battle data'
+  );
+  assert.deepEqual(
+    [seed[2].stage,seed[2].hp,seed[2].retreat,seed[2].attacks[0].name,seed[2].attacks[0].cost,seed[2].attacks[0].damage,seed[2].attacks[0].genericEffect],
+    ['Stage1',210,3,'メガブラスター',['Water','Water','Water','Colorless'],140,{discardTopOpponentDeck:3}],
+    'Mega Gyarados ex battle data'
+  );
   assert.equal(japaneseBattleCardPatches['c_mega_blaziken_ex'].attacks[0].damage,120);
+  assert.equal(japaneseBattleCardPatches['c_mega_charizard_y'].attacks[0].damage,250);
+  assert.equal(japaneseBattleCardPatches['c_mega_gyarados_ex'].attacks[0].damage,140);
   const wrongBattleIdentity=[{id:'c_mega_blaziken_ex',name:'別のカード',stage:'Basic',hp:200,attacks:[]}];
   assert.throws(()=>applyJapaneseBattleCardPatches(wrongBattleIdentity),/identity mismatch/);
 
