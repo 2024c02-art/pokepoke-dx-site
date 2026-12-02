@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,200**
-- Pokémon with one or more detail-field gaps to review: **2,358**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,204**
+- Pokémon with one or more detail-field gaps to review: **2,354**
 - Pokémon records missing attack entries: **224**
-- Attack entries missing Energy-cost data: **2,159** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,153**
+- Attack entries missing Energy-cost data: **2,155** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,149**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-048 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,336**
+- Pokémon records missing Retreat Cost data: **2,332**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1440,3 +1440,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level regression checks, including a specific effect-only attack check for A3-071.
 - Audit delta: **1,196 complete / 2,362 incomplete → 1,200 complete / 2,358 incomplete**; missing attack-list records **225 → 224**; missing Retreat Costs **2,340 → 2,336**; missing attack Energy-cost entries **2,162 → 2,159**; missing attack effect-text entries **2,156 → 2,153**. Total attack entries increase **3,437 → 3,438** because A3-071's missing non-damaging attack was restored. Missing damage notation remains **0** because effect-only attacks are handled.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-069, /A3-070, /A3-071, and /A3-072; full-field Psychic-card-list cross-check https://wikiwiki.jp/poke-poke/カード一覧/超タイプ; card-specific checks https://wikiwiki.jp/poke-poke/バリヤード, https://wikiwiki.jp/poke-poke/ヤミラミ, and https://wikiwiki.jp/poke-poke/バネブー; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0122, /0302, /0325, and /0326. Card databases/Wiki are community-maintained; the National Pokédex references are official.
+
+
+## Verified Japanese detail batch — A3-073 to A3-076（2026-12-02）
+
+- Completed four Japanese Pokémon print records: A3-073 ルナトーン, A3-074 カゲボウズ, A3-075 ジュペッタ, and A3-076 オドリドリ (ふらふらスタイル).
+- Added Dark Weakness (+20) for all four, Retreat Costs (2, 1, 1, and 1), National Pokédex numbers (337, 353, 354, and 741), and the matching printed attack Energy costs.
+- Preserved ムーンプレス (Psychic ×1 + Colorless ×1, 50); おにび (Psychic ×1, 20); ナイトバインド (Psychic ×1, 30) with its next-turn Energy-zone attachment lock; and げんわくダンス (Psychic ×2, 40) with Confusion on the opponent's Active Pokémon.
+- Added all four IDs to the global Japanese detail coverage regression and full field-level tests for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack names, damage, Energy costs, and exact Japanese effects.
+- Audit delta: **1,200 complete / 2,358 incomplete → 1,204 complete / 2,354 incomplete**; missing Retreat Costs **2,336 → 2,332**; missing attack Energy-cost entries **2,159 → 2,155**; missing attack effect-text entries **2,153 → 2,149**. Missing attack-list records remain **224**, and total attack entries remain **3,438**.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-073 through /A3-076; full-field Psychic-card index https://wikiwiki.jp/poke-poke/カード一覧/超タイプ; per-card cross-checks https://wikiwiki.jp/poke-poke/ジュペッタ, https://wikiwiki.jp/poke-poke/カゲボウズ, and https://gamepedia.jp/pokemon-tcgp/card/6222. Official National Pokédex entries https://zukan.pokemon.co.jp/detail/0337, /0353, /0354, and /0741. Card databases/Wiki are community-maintained; National Pokédex numbers are official.

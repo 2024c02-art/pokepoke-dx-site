@@ -9,6 +9,57 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-073": {
+    nameJa: "ルナトーン",
+    nationalDexNumber: 337,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{ name: "ムーンプレス", cost: { "超": 1, "無": 1 }, damage: "50", effect: "" }]
+  },
+  "A3-074": {
+    nameJa: "カゲボウズ",
+    nationalDexNumber: 353,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "おにび", cost: { "超": 1 }, damage: "20", effect: "" }]
+  },
+  "A3-075": {
+    nameJa: "ジュペッタ",
+    nationalDexNumber: 354,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ナイトバインド",
+      cost: { "超": 1 },
+      damage: "30",
+      effect: "次の相手の番、相手はエネルギーゾーンからエネルギーを出して、バトルポケモンにつけられない。"
+    }]
+  },
+  "A3-076": {
+    nameJa: "オドリドリ",
+    nationalDexNumber: 741,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "げんわくダンス",
+      cost: { "超": 2 },
+      damage: "40",
+      effect: "相手のバトルポケモンをこんらんにする。"
+    }]
+  },
+
   "A3-069": {
     nameJa: "バリヤード",
     nationalDexNumber: 122,
