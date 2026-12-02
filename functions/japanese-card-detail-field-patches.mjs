@@ -106,6 +106,23 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3B-051": {
+    nameJa: "ミニリュウ",
+    weaknessText: "—"
+  },
+  "A3B-052": {
+    nameJa: "ハクリュー",
+    weaknessText: "—"
+  },
+  "A3B-053": {
+    nameJa: "カイリューex",
+    weaknessText: "—"
+  },
+  "A3B-054": {
+    nameJa: "ジジーロン",
+    weaknessText: "—"
+  },
+
   "A3-236": {
     nameJa: "ガラガラex",
     nationalDexNumber: 105,
