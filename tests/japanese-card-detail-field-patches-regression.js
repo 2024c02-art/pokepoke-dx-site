@@ -130,6 +130,31 @@ const assert=require('node:assert/strict');
     );
   }
 
+  const nextWaterFireBatch = {
+    'A3-037': {name:'バクガメス',hp:120,type:'炎',stage:'たね',dex:776,weakness:'水',retreat:4,attacks:[['ほのおのうず','90',{'炎':2,'無':1},'このポケモンから炎エネルギーを1個トラッシュ。']]},
+    'A3-038': {name:'アローラサンド',hp:60,type:'水',stage:'たね',dex:27,weakness:'鋼',retreat:1,attacks:[['ひっかく','20',{'水':1},'']]},
+    'A3-039': {name:'アローラサンドパン',hp:100,type:'水',stage:'1進化',dex:28,weakness:'鋼',retreat:1,attacks:[['トゲのよろい','20',{'水':1},'次の相手の番、このポケモンがワザのダメージを受けたとき、ワザを使ったポケモンに40ダメージ。']]},
+    'A3-040': {name:'アローラロコン',hp:60,type:'水',stage:'たね',dex:37,weakness:'鋼',retreat:1,attacks:[['れいきをよぶ','',{'水':1},'自分のエネルギーゾーンから水エネルギーを1個出し、このポケモンにつける。']]}
+  };
+  for (const [id,record] of Object.entries(nextWaterFireBatch)) {
+    const card=details[id];
+    assert.equal(card.nameJa,record.name,id+' print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,record.attacks.length,id+' attack count');
+    assert.deepEqual(
+      card.attacks.map(attack=>[attack.name,attack.damage,attack.cost,attack.effect]),
+      record.attacks,
+      id+' exact Japanese attack fields and Energy costs'
+    );
+  }
+
   assert.deepEqual(details['A3-021'].abilities,[{
     name:'にげごし',
     effect:'最初の自分の番、このポケモンのにげるためのエネルギーを、すべてなくす。'
@@ -508,5 +533,5 @@ const assert=require('node:assert/strict');
   assert.ok(patched.includes('メガバーニング'));
   assert.equal(patchJapaneseCardDetailFields(patched),patched,'middleware patch idempotent');
   assert.equal(patched.split('const japaneseCardDetailFieldPatches =').length-1,1);
-  console.log('Verified Japanese A3-017 through A3-036, Mega Pinsir ex, and Mega Ampharos ex, and Mega Absol ex, and Mega Venusaur ex, and Mega Blastoise ex detail patches passed.');
+  console.log('Verified Japanese A3-017 through A3-040, Mega Pinsir ex, and Mega Ampharos ex, and Mega Absol ex, and Mega Venusaur ex, and Mega Blastoise ex detail patches passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

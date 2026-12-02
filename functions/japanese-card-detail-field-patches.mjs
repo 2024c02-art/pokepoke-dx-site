@@ -566,6 +566,72 @@ const japaneseCardDetailFieldPatches = {
   "A3-016": { nameJa: "ネマシュ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ふむ", damage: "10", cost: { "無": 1 }, effect: "" }] },
 
   // A3-017 through A3-024: verified against the Japanese Grass card index.
+  "A3-037": {
+    nameJa: "バクガメス",
+    hp: 120,
+    nationalDexNumber: 776,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 4,
+    retreatEnergyIcons: ["無", "無", "無", "無"],
+    attacks: [{
+      name: "ほのおのうず",
+      cost: { "炎": 2, "無": 1 },
+      damage: "90",
+      effect: "このポケモンから炎エネルギーを1個トラッシュ。"
+    }]
+  },
+  "A3-038": {
+    nameJa: "アローラサンド",
+    hp: 60,
+    nationalDexNumber: 27,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ひっかく",
+      cost: { "水": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-039": {
+    nameJa: "アローラサンドパン",
+    hp: 100,
+    nationalDexNumber: 28,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "トゲのよろい",
+      cost: { "水": 1 },
+      damage: "20",
+      effect: "次の相手の番、このポケモンがワザのダメージを受けたとき、ワザを使ったポケモンに40ダメージ。"
+    }]
+  },
+  "A3-040": {
+    nameJa: "アローラロコン",
+    hp: 60,
+    nationalDexNumber: 37,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "れいきをよぶ",
+      damage: "",
+      cost: { "水": 1 },
+      effect: "自分のエネルギーゾーンから水エネルギーを1個出し、このポケモンにつける。"
+    }]
+  },
+
   "A3-033": {
     nameJa: "ガオガエンex",
     hp: 180,
