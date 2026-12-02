@@ -106,6 +106,68 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3-220": {
+    nameJa: "ゴース",
+    nationalDexNumber: 92,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "おどろかす",
+      cost: { "無": 1 },
+      damage: "",
+      effect: "コインを1回投げオモテなら、相手の手札をランダムに1枚、オモテを見て、相手の山札にもどす。"
+    }]
+  },
+  "A3-221": {
+    nameJa: "ゴースト",
+    nationalDexNumber: 93,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "おにび",
+      cost: { "超": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A3-222": {
+    nameJa: "ゲンガー",
+    nationalDexNumber: 94,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "いやがらせ",
+      cost: { "超": 1 },
+      damage: "50",
+      effect: "次の相手の番、相手は手札からサポートを出して使えない。"
+    }]
+  },
+  "A3-223": {
+    nameJa: "ワンリキー",
+    nationalDexNumber: 66,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "げんこつ",
+      cost: { "闘": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+
   "A3-216": {
     nameJa: "カメール",
     nationalDexNumber: 8,
