@@ -80,32 +80,32 @@ export function patchBattleAttackAvailability(html) {
   patched = replaceExactlyOnce(
     patched,
     "      pendingGustChoice: null, pendingRemoteChoice: null, remoteChoiceTimer: null,",
-    "      pendingGustChoice: null, pendingRemoteChoice: null, remoteChoiceTimer: null,\\n      pendingBattleCardLoads: new Map(),",
+    "      pendingGustChoice: null, pendingRemoteChoice: null, remoteChoiceTimer: null,\n      pendingBattleCardLoads: new Map(),",
     'battle gameplay loading state'
   );
   patched = replaceExactlyOnce(
     patched,
-    "        this.sessionId++;\\n        this.localBoardRevision = 0;",
-    "        this.sessionId++;\\n        this.pendingBattleCardLoads.clear();\\n        this.localBoardRevision = 0;",
+    "        this.sessionId++;\n        this.localBoardRevision = 0;",
+    "        this.sessionId++;\n        this.pendingBattleCardLoads.clear();\n        this.localBoardRevision = 0;",
     'battle session loading reset'
   );
   patched = replaceExactlyOnce(
     patched,
     "        this.isFirstTurnPlayer = (this.isOnlineP2P && cfg.isFirstPlayer === false) ? false : true;",
-    "        this.isFirstTurnPlayer = (this.isOnlineP2P && cfg.isFirstPlayer === false) ? false : true;\\n        this.loadBattleDeckGameplay(pd.cards, this.sessionId);",
+    "        this.isFirstTurnPlayer = (this.isOnlineP2P && cfg.isFirstPlayer === false) ? false : true;\n        this.loadBattleDeckGameplay(pd.cards, this.sessionId);",
     'active deck gameplay preload'
   );
   patched = replaceExactlyOnce(
     patched,
-    "\\n      startBattle(cfg) {",
-    "\\n" + BATTLE_METHODS + "      startBattle(cfg) {",
+    "\n      startBattle(cfg) {",
+    "\n" + BATTLE_METHODS + "      startBattle(cfg) {",
     'battle gameplay loading methods'
   );
   patched = replaceExactlyOnce(
     patched,
-    "        const s = side === 'player' ? this.p : this.o;\\n        const inst = z === 'active' ? s.active : s.bench[i];",
-    "        if (this.ensureBattleCardGameplayLoaded(side, z, i)) return;\\n        const s = side === 'player' ? this.p : this.o;\\n        const inst = z === 'active' ? s.active : s.bench[i];",
+    "        const s = side === 'player' ? this.p : this.o;\n        const inst = z === 'active' ? s.active : s.bench[i];",
+    "        if (this.ensureBattleCardGameplayLoaded(side, z, i)) return;\n        const s = side === 'player' ? this.p : this.o;\n        const inst = z === 'active' ? s.active : s.bench[i];",
     'card inspection gameplay loading gate'
   );
-  return patched.replace("const battle = {", "const battle = {\\n      " + MARKER);
+  return patched.replace("const battle = {", "const battle = {\n      " + MARKER);
 }
