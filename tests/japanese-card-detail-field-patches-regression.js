@@ -73,6 +73,19 @@ const assert=require('node:assert/strict');
     ['クリティカルシザー','80+',{'草':2,'無':1},'コインを1回投げオモテなら、70ダメージ追加。'],
     'Mega Pinsir ex exact Japanese attack fields'
   );
+  const megaAmpharos=details['B1-085'];
+  assert.equal(megaAmpharos.nameJa,'メガデンリュウex','Mega Ampharos ex print identity');
+  assert.equal(megaAmpharos.hp,210,'Mega Ampharos ex HP');
+  assert.equal(megaAmpharos.nationalDexNumber,181,'Mega Ampharos ex Pokédex number');
+  assert.equal(megaAmpharos.weaknessText,'闘','Mega Ampharos ex Fighting Weakness');
+  assert.equal(megaAmpharos.weaknessValue,'+20','Mega Ampharos ex Weakness modifier');
+  assert.equal(megaAmpharos.retreatCost,2,'Mega Ampharos ex Retreat Cost');
+  assert.deepEqual(megaAmpharos.retreatEnergyIcons,['無','無'],'Mega Ampharos ex Retreat icons');
+  assert.deepEqual(
+    [megaAmpharos.attacks[0].name,megaAmpharos.attacks[0].damage,megaAmpharos.attacks[0].cost,megaAmpharos.attacks[0].effect],
+    ['ライトニングランサー','100',{'雷':2,'無':1},'相手のベンチポケモンがランダムに3回選ばれ、選ばれたポケモン全員にも、選ばれた回数×20ダメージ。'],
+    'Mega Ampharos ex exact Japanese attack fields'
+  );
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
@@ -138,5 +151,5 @@ const assert=require('node:assert/strict');
   assert.ok(patched.includes('メガバーニング'));
   assert.equal(patchJapaneseCardDetailFields(patched),patched,'middleware patch idempotent');
   assert.equal(patched.split('const japaneseCardDetailFieldPatches =').length-1,1);
-  console.log('Verified Japanese A3-017 through A3-024 and Mega Pinsir ex detail patches passed.');
+  console.log('Verified Japanese A3-017 through A3-024, Mega Pinsir ex, and Mega Ampharos ex detail patches passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

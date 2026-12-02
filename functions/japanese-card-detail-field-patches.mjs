@@ -9,6 +9,23 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "B1-085": {
+    nameJa: "メガデンリュウex",
+    hp: 210,
+    nationalDexNumber: 181,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ライトニングランサー",
+      cost: { "雷": 2, "無": 1 },
+      damage: "100",
+      effect: "相手のベンチポケモンがランダムに3回選ばれ、選ばれたポケモン全員にも、選ばれた回数×20ダメージ。"
+    }]
+  },
+
   "B1-002": {
     nameJa: "メガカイロスex",
     hp: 170,
