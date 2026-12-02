@@ -1734,7 +1734,41 @@ const assert=require('node:assert/strict');
     );
   }
 
-  const a3GuardianExBatch = {
+  const a3GuardianExBatch2 = {
+    'A3-184': {name:'ヨワシex',hp:170,type:'水',stage:'たね',dex:746,weakness:'雷',retreat:3,attack:['ぎょぐんストーム','30+',{'水':3},'自分のベンチの「ヨワシ」と「ヨワシex」の数×40ダメージ追加。']},
+    'A3-185': {name:'アローラライチュウex',hp:140,type:'雷',stage:'1進化',dex:26,weakness:'闘',retreat:1,attack:['サイコキネシス','60+',{'無':3},'相手のバトルポケモンのエネルギーの数×30ダメージ追加。']},
+    'A3-186': {name:'ルナアーラex',hp:180,type:'超',stage:'2進化',dex:792,weakness:'悪',retreat:1,attack:['ルナブラスト','100',{'超':1,'無':2},'']},
+    'A3-187': {name:'ナゲツケサルex',hp:130,type:'闘',stage:'たね',dex:766,weakness:'超',retreat:2,attack:['ちきゅうなげ','60',{'闘':1,'無':1},'']}
+  };
+  for (const [id,record] of Object.entries(a3GuardianExBatch2)) {
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields'
+    );
+  }
+  assert.deepEqual(japaneseAbilityPatches['A3-186'],[{
+    name:'サイココネクト',
+    effect:'自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。'
+  }],'A3-186 exact Japanese Ability registry');
+  assert.deepEqual(japaneseAbilityPatches['A3-187'],[{
+    name:'オフロードパス',
+    effect:'このポケモンが、バトル場で相手のポケモンからワザのダメージを受けてきぜつしたとき、このポケモンから闘エネルギーをすべて、ベンチポケモン1匹につけ替える。'
+  }],'A3-187 exact Japanese Ability registry');
+
+
+  const a3GuardianExBatch = {  const a3GuardianExBatch = {
     'A3-180': {
       name:'ジュナイパーex',hp:170,type:'草',stage:'2進化',dex:724,weakness:'炎',retreat:1,
       attacks:[
