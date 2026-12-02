@@ -1016,6 +1016,67 @@ const assert=require('node:assert/strict');
     'A3-116 exact attack fields'
   );
 
+  const alolanDiglett=details['A3-117'];
+  assert.equal(alolanDiglett.nameJa,'アローラディグダ','A3-117 print identity');
+  assert.equal(alolanDiglett.hp,50,'A3-117 HP');
+  assert.equal(alolanDiglett.typeJa,'鋼','A3-117 Steel type');
+  assert.equal(alolanDiglett.stageJa,'たね','A3-117 Basic stage');
+  assert.equal(alolanDiglett.nationalDexNumber,50,'A3-117 Pokédex number');
+  assert.equal(alolanDiglett.weaknessText,'炎','A3-117 Fire Weakness');
+  assert.equal(alolanDiglett.weaknessValue,'+20','A3-117 Weakness modifier');
+  assert.equal(alolanDiglett.retreatCost,1,'A3-117 Retreat Cost');
+  assert.deepEqual(alolanDiglett.retreatEnergyIcons,['無'],'A3-117 Retreat icon');
+  assert.deepEqual(
+    [alolanDiglett.attacks[0].name,alolanDiglett.attacks[0].damage,alolanDiglett.attacks[0].cost,alolanDiglett.attacks[0].effect],
+    ['ずつき','20',{'鋼':1},''],
+    'A3-117 exact attack fields'
+  );
+  const alolanDugtrio=details['A3-118'];
+  assert.equal(alolanDugtrio.nameJa,'アローラダグトリオ','A3-118 print identity');
+  assert.equal(alolanDugtrio.hp,90,'A3-118 HP');
+  assert.equal(alolanDugtrio.typeJa,'鋼','A3-118 Steel type');
+  assert.equal(alolanDugtrio.stageJa,'1進化','A3-118 Stage 1');
+  assert.equal(alolanDugtrio.nationalDexNumber,51,'A3-118 Pokédex number');
+  assert.equal(alolanDugtrio.weaknessText,'炎','A3-118 Fire Weakness');
+  assert.equal(alolanDugtrio.weaknessValue,'+20','A3-118 Weakness modifier');
+  assert.equal(alolanDugtrio.retreatCost,1,'A3-118 Retreat Cost');
+  assert.deepEqual(alolanDugtrio.retreatEnergyIcons,['無'],'A3-118 Retreat icon');
+  assert.deepEqual(
+    [alolanDugtrio.attacks[0].name,alolanDugtrio.attacks[0].damage,alolanDugtrio.attacks[0].cost,alolanDugtrio.attacks[0].effect],
+    ['アイアンヘッド','70x',{'鋼':2},'ウラが出るまでコインを投げ、オモテの数×70ダメージ。'],
+    'A3-118 exact attack fields'
+  );
+  const excadrill=details['A3-119'];
+  assert.equal(excadrill.nameJa,'ドリュウズ','A3-119 print identity');
+  assert.equal(excadrill.hp,110,'A3-119 HP');
+  assert.equal(excadrill.typeJa,'鋼','A3-119 Steel type');
+  assert.equal(excadrill.stageJa,'1進化','A3-119 Stage 1');
+  assert.equal(excadrill.nationalDexNumber,530,'A3-119 Pokédex number');
+  assert.equal(excadrill.weaknessText,'炎','A3-119 Fire Weakness');
+  assert.equal(excadrill.weaknessValue,'+20','A3-119 Weakness modifier');
+  assert.equal(excadrill.retreatCost,3,'A3-119 Retreat Cost');
+  assert.deepEqual(excadrill.retreatEnergyIcons,['無','無','無'],'A3-119 Retreat icons');
+  assert.deepEqual(
+    [excadrill.attacks[0].name,excadrill.attacks[0].damage,excadrill.attacks[0].cost,excadrill.attacks[0].effect],
+    ['きりさく','50',{'鋼':1},''],
+    'A3-119 exact attack fields'
+  );
+  const escavalier=details['A3-120'];
+  assert.equal(escavalier.nameJa,'シュバルゴ','A3-120 print identity');
+  assert.equal(escavalier.hp,110,'A3-120 HP');
+  assert.equal(escavalier.typeJa,'鋼','A3-120 Steel type');
+  assert.equal(escavalier.stageJa,'1進化','A3-120 Stage 1');
+  assert.equal(escavalier.nationalDexNumber,589,'A3-120 Pokédex number');
+  assert.equal(escavalier.weaknessText,'炎','A3-120 Fire Weakness');
+  assert.equal(escavalier.weaknessValue,'+20','A3-120 Weakness modifier');
+  assert.equal(escavalier.retreatCost,3,'A3-120 Retreat Cost');
+  assert.deepEqual(escavalier.retreatEnergyIcons,['無','無','無'],'A3-120 Retreat icons');
+  assert.deepEqual(
+    [escavalier.attacks[0].name,escavalier.attacks[0].damage,escavalier.attacks[0].cost,escavalier.attacks[0].effect],
+    ['ロングスピア','30',{'鋼':1},'相手のベンチポケモン1匹にも20ダメージ。'],
+    'A3-120 exact attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

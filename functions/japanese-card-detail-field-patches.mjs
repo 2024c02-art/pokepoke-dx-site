@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-117": {
+    nameJa: "アローラディグダ",
+    nationalDexNumber: 50,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ずつき",
+      cost: { "鋼": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-118": {
+    nameJa: "アローラダグトリオ",
+    nationalDexNumber: 51,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "アイアンヘッド",
+      cost: { "鋼": 2 },
+      damage: "70x",
+      effect: "ウラが出るまでコインを投げ、オモテの数×70ダメージ。"
+    }]
+  },
+  "A3-119": {
+    nameJa: "ドリュウズ",
+    nationalDexNumber: 530,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "きりさく",
+      cost: { "鋼": 1 },
+      damage: "50",
+      effect: ""
+    }]
+  },
+  "A3-120": {
+    nameJa: "シュバルゴ",
+    nationalDexNumber: 589,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ロングスピア",
+      cost: { "鋼": 1 },
+      damage: "30",
+      effect: "相手のベンチポケモン1匹にも20ダメージ。"
+    }]
+  },
+
   "A3-113": {
     nameJa: "ヤブクロン",
     nationalDexNumber: 568,

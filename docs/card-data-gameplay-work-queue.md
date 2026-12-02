@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,244**
-- Pokémon with one or more detail-field gaps to review: **2,314**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,248**
+- Pokémon with one or more detail-field gaps to review: **2,310**
 - Pokémon records missing attack entries: **219**
-- Attack entries missing Energy-cost data: **2,120** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,114**
+- Attack entries missing Energy-cost data: **2,116** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,110**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,292**
+- Pokémon records missing Retreat Cost data: **2,288**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1557,3 +1557,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level tests for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy costs, damage notation, and exact Japanese effects.
 - Audit delta: **1,240 complete / 2,318 incomplete → 1,244 complete / 2,314 incomplete**; missing Retreat Costs **2,296 → 2,292**; attack Energy-cost gaps **2,124 → 2,120**; missing explicit attack effect fields **2,118 → 2,114**. Null Weakness fields remain **125** because all four records contained a +20 modifier; Ability gaps remain **295**; missing attack-list records remain **219**; total attack entries remain **3,443**; missing damage notation remains **0**.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-113 through /A3-116; individual card-face and field cross-checks https://tcgpocket.centropkmn.com/ja_JP/a3/113-trubbish, https://gamevika.com/ja/ptcgp/card/a3-114-garbodor, https://gamepedia.jp/pokemon-tcgp/card/6261, https://gamepedia.jp/pokemon-tcgp/card/6262, and https://gamevika.com/ja/ptcgp/card/a3-116-toxapex; official National Pokédex pages https://zukan.pokemon.co.jp/detail/0568, /0569, /0747, and /0748. Card pages/indexes are community-maintained; National Pokédex pages are official.
+
+
+## Verified Japanese detail batch — A3-117 to A3-120（2026-12-02）
+
+- Completed four Steel-type Japanese Pokémon print records: A3-117 アローラディグダ, A3-118 アローラダグトリオ, A3-119 ドリュウズ, and A3-120 シュバルゴ.
+- Added National Pokédex numbers 50, 51, 530, and 589; corrected each Weakness to Fire (+20); and supplied Retreat Costs 1, 1, 3, and 3 with exact Colorless Energy icons.
+- Completed ずつき (Steel ×1, 20), アイアンヘッド (Steel ×2, 70×; flip coins until tails and deal 70 damage per heads), きりさく (Steel ×1, 50), and ロングスピア (Steel ×1, 30; also deals 20 damage to one opposing Benched Pokémon).
+- Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy costs, damage notation, and exact Japanese effects.
+- Audit delta: **1,244 complete / 2,314 incomplete → 1,248 complete / 2,310 incomplete**; missing Retreat Costs **2,292 → 2,288**; attack Energy-cost gaps **2,120 → 2,116**; missing explicit attack effect fields **2,114 → 2,110**. Null Weakness fields remain **125** because all four source rows contained a +20 modifier; Ability gaps remain **295**; missing attack-list records remain **219**; total attack entries remain **3,443**; missing damage notation remains **0**.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-117 through /A3-120; card-face and field cross-checks https://wikiwiki.jp/poke-poke/カード一覧/鋼タイプ, https://wikiwiki.jp/poke-poke/アローラダグトリオ, https://wikiwiki.jp/poke-poke/シュバルゴ, and https://game8.jp/pokemon-tcg-pocket/686085; individual image references for A3-117 through A3-120 were visually checked. Official National Pokédex entries https://zukan.pokemon.co.jp/detail/0050-1, /0051-1, /0530, and /0589. Card pages/indexes are community-maintained; National Pokédex pages are official.
