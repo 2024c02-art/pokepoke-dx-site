@@ -187,6 +187,23 @@ const assert=require('node:assert/strict');
     ['アダマントローリング','120',{'鋼':2,'無':2},'次の相手の番、このポケモンが受けるワザのダメージを-20し、弱点もすべてなくす。'],
     'Mega Steelix ex exact Japanese attack fields'
   );
+  for (const [id,variantLabel] of [['B1-254','Mega Blaziken rare art'],['B1-284','Mega Blaziken immersive art']]) {
+    const blaziken=details[id];
+    assert.equal(blaziken.nameJa,'メガバシャーモex',id+' print identity');
+    assert.equal(blaziken.hp,210,id+' HP');
+    assert.equal(blaziken.typeJa,'炎',id+' Fire type');
+    assert.equal(blaziken.stageJa,'2進化',id+' Stage 2');
+    assert.equal(blaziken.nationalDexNumber,257,id+' Pokédex number');
+    assert.equal(blaziken.weaknessText,'水',id+' Water Weakness');
+    assert.equal(blaziken.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(blaziken.retreatCost,1,id+' Retreat Cost');
+    assert.deepEqual(blaziken.retreatEnergyIcons,['無'],id+' Retreat icon');
+    assert.deepEqual(
+      [blaziken.attacks[0].name,blaziken.attacks[0].damage,blaziken.attacks[0].cost,blaziken.attacks[0].effect],
+      ['メガバーニング','120',{'炎':2},'このポケモンから炎エネルギーを1個トラッシュ。相手のバトルポケモンをやけどにする。'],
+      id+' exact Japanese attack fields'
+    );
+  }
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
