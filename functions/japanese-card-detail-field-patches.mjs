@@ -76,6 +76,67 @@ const japaneseCardDetailFieldPatches = {
       effect: "自分のベンチポケモンがダメージを受けているなら、50ダメージ追加。"
     }]
   },
+  "A3-184": {
+    nameJa: "ヨワシex",
+    nationalDexNumber: 746,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ぎょぐんストーム",
+      cost: { "水": 3 },
+      damage: "30+",
+      effect: "自分のベンチの「ヨワシ」と「ヨワシex」の数×40ダメージ追加。"
+    }]
+  },
+  "A3-185": {
+    nameJa: "アローラライチュウex",
+    nationalDexNumber: 26,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "サイコキネシス",
+      cost: { "無": 3 },
+      damage: "60+",
+      effect: "相手のバトルポケモンのエネルギーの数×30ダメージ追加。"
+    }]
+  },
+  "A3-186": {
+    nameJa: "ルナアーラex",
+    nationalDexNumber: 792,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ルナブラスト",
+      cost: { "超": 1, "無": 2 },
+      damage: "100",
+      effect: ""
+    }]
+  },
+  "A3-187": {
+    nameJa: "ナゲツケサルex",
+    nationalDexNumber: 766,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ちきゅうなげ",
+      cost: { "闘": 1, "無": 1 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+
   "A3-180": {
     nameJa: "ジュナイパーex",
     nationalDexNumber: 724,
