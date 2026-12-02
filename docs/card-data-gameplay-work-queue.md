@@ -1916,3 +1916,14 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added print-specific regression assertions for Japanese identity, National Pokédex number (147, 148, 149, 780), Dragon type, explicit no-Weakness marker, and absence of a Weakness modifier. Added all four print IDs to the global coverage regression.
 - Audit delta: complete Pokémon detail records 1,343 → 1,347; incomplete records 2,215 → 2,211; missing Weakness fields 120 → 116. Retreat gaps, attack list gaps, attack Energy costs, attack effect fields, and Ability gaps are unchanged.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3b-051 through /A3b-054; Japanese Dragon card cross-checks https://wikiwiki.jp/poke-poke/空と海の導き, https://pocketdb.net/ja/cards/10/PK_10_008430_00, and https://game8.jp/pokemon-tcg-pocket/700671. All four official print pages show no Weakness; species numbers are 147, 148, 149, and 780.
+
+
+
+## Verified Japanese detail batch — A4-001 / A4-002 / A4-003 / A4-004（2026-12-02）
+
+- Completed four Japanese Pokémon prints from 空と海の導き: A4-001 ナゾノクサ, A4-002 クサイハナ, A4-003 キレイハナ, and A4-004 モンジャラ.
+- Added National Pokédex numbers 43, 44, 182, and 114; corrected all four Weaknesses to Fire (+20); supplied Retreat Costs 1, 1, 1, and 2.
+- Completed どくのこな (Grass ×1, 10; Poison the opponent's Active Pokémon), リーフステップ (Grass ×2, 40), はなびらのまい (Grass ×2, 60×; flip three coins, deal 60 per heads, then make this Pokémon Confused), and ねむりごな (Grass ×1 + Colorless ×1, 20; make the opponent's Active Pokémon Asleep).
+- Added all four A4 print IDs to global coverage and per-print regression checks for identity, HP, type, stage, National Pokédex number, Weakness, Retreat, attack costs, damage, and effects.
+- Audit delta: complete Pokémon detail records **1,347 → 1,351**; incomplete records **2,211 → 2,207**; missing Retreat Costs **2,193 → 2,189**; attack Energy-cost gaps **2,024 → 2,020**; missing explicit attack effect fields **2,018 → 2,014**. Null Weakness fields remain **116** because the raw records already contained non-null +20 modifiers; total attack entries remain **3,452**; missing attack-list records remain **212**; Ability field gaps remain **295**; Trainer effect details remain **123 / 324 complete**.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A4-001, /A4-002, /A4-003, and /A4-004; A4-001 attack/retreat cross-check https://gamevika.com/ja/ptcgp/card/a4-001-oddish and https://tcgpocket.centropkmn.com/ja_JP/a4/001-oddish; A4-002 Energy/Retreat https://gamevika.com/ja/ptcgp/card/a4-002-gloom; A4-003 coin effect/energy https://gamevika.com/ja/ptcgp/card/a4-003-bellossom and https://tcgpocket.centropkmn.com/ja_JP/a4/003-bellossom; A4-004 Energy/Retreat https://gamevika.com/ja/ptcgp/card/a4-004-tangela. National Pokédex species numbers: Oddish 43, Gloom 44, Bellossom 182, and Tangela 114.
