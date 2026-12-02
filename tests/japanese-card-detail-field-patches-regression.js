@@ -2301,6 +2301,67 @@ const assert=require('node:assert/strict');
     'A4-008 exact Japanese attack fields'
   );
 
+  const bayleef=details['A4-009'];
+  assert.equal(bayleef.nameJa,'ベイリーフ','A4-009 print identity');
+  assert.equal(bayleef.hp,90,'A4-009 HP');
+  assert.equal(bayleef.typeJa,'草','A4-009 Grass type');
+  assert.equal(bayleef.stageJa,'1進化','A4-009 Stage 1');
+  assert.equal(bayleef.nationalDexNumber,153,'A4-009 Pokédex number');
+  assert.equal(bayleef.weaknessText,'炎','A4-009 Fire Weakness');
+  assert.equal(bayleef.weaknessValue,'+20','A4-009 Weakness modifier');
+  assert.equal(bayleef.retreatCost,2,'A4-009 Retreat Cost');
+  assert.deepEqual(bayleef.retreatEnergyIcons,['無','無'],'A4-009 Retreat icons');
+  assert.deepEqual(
+    [bayleef.attacks[0].name,bayleef.attacks[0].damage,bayleef.attacks[0].cost,bayleef.attacks[0].effect],
+    ['つるのムチ','40',{'草':1,'無':1},''],
+    'A4-009 exact Japanese attack fields'
+  );
+  const meganium=details['A4-010'];
+  assert.equal(meganium.nameJa,'メガニウム','A4-010 print identity');
+  assert.equal(meganium.hp,150,'A4-010 HP');
+  assert.equal(meganium.typeJa,'草','A4-010 Grass type');
+  assert.equal(meganium.stageJa,'2進化','A4-010 Stage 2');
+  assert.equal(meganium.nationalDexNumber,154,'A4-010 Pokédex number');
+  assert.equal(meganium.weaknessText,'炎','A4-010 Fire Weakness');
+  assert.equal(meganium.weaknessValue,'+20','A4-010 Weakness modifier');
+  assert.equal(meganium.retreatCost,3,'A4-010 Retreat Cost');
+  assert.deepEqual(meganium.retreatEnergyIcons,['無','無','無'],'A4-010 Retreat icons');
+  assert.deepEqual(
+    [meganium.attacks[0].name,meganium.attacks[0].damage,meganium.attacks[0].cost,meganium.attacks[0].effect],
+    ['ブルームシャイン','80',{'草':2,'無':1},'自分のポケモン全員のHPを20回復。'],
+    'A4-010 exact Japanese healing attack fields'
+  );
+  const ledyba=details['A4-011'];
+  assert.equal(ledyba.nameJa,'レディバ','A4-011 print identity');
+  assert.equal(ledyba.hp,60,'A4-011 HP');
+  assert.equal(ledyba.typeJa,'草','A4-011 Grass type');
+  assert.equal(ledyba.stageJa,'たね','A4-011 Basic stage');
+  assert.equal(ledyba.nationalDexNumber,165,'A4-011 Pokédex number');
+  assert.equal(ledyba.weaknessText,'炎','A4-011 Fire Weakness');
+  assert.equal(ledyba.weaknessValue,'+20','A4-011 Weakness modifier');
+  assert.equal(ledyba.retreatCost,1,'A4-011 Retreat Cost');
+  assert.deepEqual(ledyba.retreatEnergyIcons,['無'],'A4-011 Retreat icon');
+  assert.deepEqual(
+    [ledyba.attacks[0].name,ledyba.attacks[0].damage,ledyba.attacks[0].cost,ledyba.attacks[0].effect],
+    ['むしくい','20',{'草':1},''],
+    'A4-011 exact Japanese attack fields'
+  );
+  const ledian=details['A4-012'];
+  assert.equal(ledian.nameJa,'レディアン','A4-012 print identity');
+  assert.equal(ledian.hp,80,'A4-012 HP');
+  assert.equal(ledian.typeJa,'草','A4-012 Grass type');
+  assert.equal(ledian.stageJa,'1進化','A4-012 Stage 1');
+  assert.equal(ledian.nationalDexNumber,166,'A4-012 Pokédex number');
+  assert.equal(ledian.weaknessText,'炎','A4-012 Fire Weakness');
+  assert.equal(ledian.weaknessValue,'+20','A4-012 Weakness modifier');
+  assert.equal(ledian.retreatCost,1,'A4-012 Retreat Cost');
+  assert.deepEqual(ledian.retreatEnergyIcons,['無'],'A4-012 Retreat icon');
+  assert.deepEqual(
+    [ledian.attacks[0].name,ledian.attacks[0].damage,ledian.attacks[0].cost,ledian.attacks[0].effect],
+    ['パンチ','50',{'草':1},''],
+    'A4-012 exact Japanese attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

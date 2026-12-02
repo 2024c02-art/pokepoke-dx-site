@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,357**
-- Pokémon with one or more detail-field gaps to review: **2,201**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,361**
+- Pokémon with one or more detail-field gaps to review: **2,197**
 - Pokémon records missing attack entries: **212**
-- Attack entries missing Energy-cost data: **2,016** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,010**
+- Attack entries missing Energy-cost data: **2,012** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,006**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **114** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,185**
+- Pokémon records missing Retreat Cost data: **2,181**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **123**
@@ -1954,3 +1954,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy costs, damage, and exact Japanese effect text/empty effect fields.
 - Audit delta: **1,353 complete / 2,205 incomplete → 1,357 complete / 2,201 incomplete**; missing Retreat Costs **2,189 → 2,185**; attack Energy-cost gaps **2,020 → 2,016**; missing explicit attack effect fields **2,014 → 2,010**. Null Weakness fields remain **114** because all four raw records contained the +20 modifier; missing attack-list records remain **212**; total attack entries remain **3,452**; Ability gaps remain **295**; Trainer effect text remains **123 / 324 complete** with 201 gaps; missing damage notation remains **0**.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A4-005, /A4-006, /A4-007, and /A4-008; full-field card-face references https://tcgpocket.centropkmn.com/ja_JP/a4/005-tangrowth, /006-scyther, /007-pinsir, and /008-chikorita; cross-checks https://game8.jp/pokemon-tcg-pocket/708372, https://gamevika.com/ja/ptcgp/card/a4-005-tangrowth, https://gamevika.com/ja/ptcgp/card/a4-007-pinsir, and https://gamevika.com/ja/ptcgp/card/a4-008-chikorita; National Pokédex numbers verified from the matching card reference pages (465, 123, 127, and 152). Card databases are community-maintained.
+
+
+## Verified Japanese detail batch — A4-009 to A4-012（2026-12-02）
+
+- Completed four Grass-type Japanese print records: A4-009 ベイリーフ, A4-010 メガニウム, A4-011 レディバ, and A4-012 レディアン.
+- Added National Pokédex numbers 153, 154, 165, and 166; corrected all four Weaknesses to Fire (+20); and supplied Retreat Costs 2, 3, 1, and 1 with matching Colorless Energy icons.
+- Completed つるのムチ (Grass ×1 + Colorless ×1, 40), ブルームシャイン (Grass ×2 + Colorless ×1, 80; heal 20 damage from each of your Pokémon), むしくい (Grass ×1, 20), and パンチ (Grass ×1, 50). The three attacks other than ブルームシャイン have no additional printed effect text.
+- Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy costs, damage, and exact Japanese effect text/empty effect fields.
+- Audit delta: **1,357 complete / 2,201 incomplete → 1,361 complete / 2,197 incomplete**; missing Retreat Costs **2,185 → 2,181**; attack Energy-cost gaps **2,016 → 2,012**; missing explicit attack effect fields **2,010 → 2,006**. Null Weakness fields remain **114** because all four raw records contained the +20 modifier; missing attack-list records remain **212**; total attack entries remain **3,452**; Ability gaps remain **295**; Trainer effect text remains **123 / 324 complete** with 201 gaps; missing damage notation remains **0**.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A4-009, /A4-010, /A4-011, and /A4-012; full-field card-face references https://tcgpocket.centropkmn.com/ja_JP/a4/009-bayleef, /010-meganium, /011-ledyba, and /012-ledian; cross-checks https://gamevika.com/ja/ptcgp/card/a4-009-bayleef, https://gamevika.com/ja/ptcgp/card/a4-010-meganium, https://gamevika.com/ja/ptcgp/card/a4-011-ledyba, and https://gamevika.com/ja/ptcgp/card/a4-012-ledian. National Pokédex numbers 153, 154, 165, and 166 are shown on the corresponding card database pages. Card databases are community-maintained.
