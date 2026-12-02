@@ -1575,66 +1575,66 @@ const assert=require('node:assert/strict');
     'A3-172 restored effect-only attack fields'
   );
 
-  const mudsdale=details['A3-173'];
-  assert.equal(mudsdale.nameJa,'バンバドロ','A3-173 print identity');
-  assert.equal(mudsdale.hp,140,'A3-173 HP');
-  assert.equal(mudsdale.typeJa,'闘','A3-173 Fighting type');
-  assert.equal(mudsdale.stageJa,'1進化','A3-173 Stage 1');
-  assert.equal(mudsdale.nationalDexNumber,750,'A3-173 Pokédex number');
-  assert.equal(mudsdale.weaknessText,'草','A3-173 Grass Weakness');
-  assert.equal(mudsdale.weaknessValue,'+20','A3-173 Weakness modifier');
-  assert.equal(mudsdale.retreatCost,4,'A3-173 Retreat Cost');
-  assert.deepEqual(mudsdale.retreatEnergyIcons,['無','無','無','無'],'A3-173 Retreat icons');
+  const mudsdale173=details['A3-173'];
+  assert.equal(mudsdale173.nameJa,'バンバドロ','A3-173 print identity');
+  assert.equal(mudsdale173.hp,140,'A3-173 HP');
+  assert.equal(mudsdale173.typeJa,'闘','A3-173 Fighting type');
+  assert.equal(mudsdale173.stageJa,'1進化','A3-173 Stage 1');
+  assert.equal(mudsdale173.nationalDexNumber,750,'A3-173 Pokédex number');
+  assert.equal(mudsdale173.weaknessText,'草','A3-173 Grass Weakness');
+  assert.equal(mudsdale173.weaknessValue,'+20','A3-173 Weakness modifier');
+  assert.equal(mudsdale173.retreatCost,4,'A3-173 Retreat Cost');
+  assert.deepEqual(mudsdale173.retreatEnergyIcons,['無','無','無','無'],'A3-173 Retreat icons');
   assert.deepEqual(
-    [mudsdale.attacks[0].name,mudsdale.attacks[0].damage,mudsdale.attacks[0].cost,mudsdale.attacks[0].effect],
+    [mudsdale173.attacks[0].name,mudsdale173.attacks[0].damage,mudsdale173.attacks[0].cost,mudsdale173.attacks[0].effect],
     ['10まんばりき','140',{'闘':3,'無':1},'このポケモンにも40ダメージ。'],
     'A3-173 exact attack fields'
   );
-  const magearna=details['A3-175'];
-  assert.equal(magearna.nameJa,'マギアナ','A3-175 print identity');
-  assert.equal(magearna.hp,90,'A3-175 HP');
-  assert.equal(magearna.typeJa,'鋼','A3-175 Steel type');
-  assert.equal(magearna.stageJa,'たね','A3-175 Basic stage');
-  assert.equal(magearna.nationalDexNumber,801,'A3-175 Pokédex number');
-  assert.equal(magearna.weaknessText,'炎','A3-175 Fire Weakness');
-  assert.equal(magearna.weaknessValue,'+20','A3-175 Weakness modifier');
-  assert.equal(magearna.retreatCost,1,'A3-175 Retreat Cost');
-  assert.deepEqual(magearna.retreatEnergyIcons,['無'],'A3-175 Retreat icon');
+  const magearna175=details['A3-175'];
+  assert.equal(magearna175.nameJa,'マギアナ','A3-175 print identity');
+  assert.equal(magearna175.hp,90,'A3-175 HP');
+  assert.equal(magearna175.typeJa,'鋼','A3-175 Steel type');
+  assert.equal(magearna175.stageJa,'たね','A3-175 Basic stage');
+  assert.equal(magearna175.nationalDexNumber,801,'A3-175 Pokédex number');
+  assert.equal(magearna175.weaknessText,'炎','A3-175 Fire Weakness');
+  assert.equal(magearna175.weaknessValue,'+20','A3-175 Weakness modifier');
+  assert.equal(magearna175.retreatCost,1,'A3-175 Retreat Cost');
+  assert.deepEqual(magearna175.retreatEnergyIcons,['無'],'A3-175 Retreat icon');
   assert.deepEqual(
-    [magearna.attacks[0].name,magearna.attacks[0].damage,magearna.attacks[0].cost,magearna.attacks[0].effect],
+    [magearna175.attacks[0].name,magearna175.attacks[0].damage,magearna175.attacks[0].cost,magearna175.attacks[0].effect],
     ['シルバーカノン','40+',{'鋼':2},'相手のバトルポケモンが特性を持っているなら、40ダメージ追加。'],
     'A3-175 exact attack fields'
   );
-  const drampa=details['A3-176'];
-  assert.equal(drampa.nameJa,'ジジーロン','A3-176 print identity');
-  assert.equal(drampa.hp,100,'A3-176 HP');
-  assert.equal(drampa.typeJa,'ドラゴン','A3-176 Dragon type');
-  assert.equal(drampa.stageJa,'たね','A3-176 Basic stage');
-  assert.equal(drampa.nationalDexNumber,780,'A3-176 Pokédex number');
-  assert.equal(drampa.weaknessText,'—','A3-176 no Weakness');
-  assert.equal(drampa.retreatCost,2,'A3-176 Retreat Cost');
-  assert.deepEqual(drampa.retreatEnergyIcons,['無','無'],'A3-176 Retreat icons');
+  const drampa176=details['A3-176'];
+  assert.equal(drampa176.nameJa,'ジジーロン','A3-176 print identity');
+  assert.equal(drampa176.hp,100,'A3-176 HP');
+  assert.equal(drampa176.typeJa,'ドラゴン','A3-176 Dragon type');
+  assert.equal(drampa176.stageJa,'たね','A3-176 Basic stage');
+  assert.equal(drampa176.nationalDexNumber,780,'A3-176 Pokédex number');
+  assert.equal(drampa176.weaknessText,'—','A3-176 no Weakness');
+  assert.equal(drampa176.retreatCost,2,'A3-176 Retreat Cost');
+  assert.deepEqual(drampa176.retreatEnergyIcons,['無','無'],'A3-176 Retreat icons');
   assert.deepEqual(
-    [drampa.attacks[0].name,drampa.attacks[0].damage,drampa.attacks[0].cost,drampa.attacks[0].effect],
+    [drampa176.attacks[0].name,drampa176.attacks[0].damage,drampa176.attacks[0].cost,drampa176.attacks[0].effect],
     ['ぎゃくじょう','20+',{'無':2},'自分のベンチポケモンがダメージを受けているなら、50ダメージ追加。'],
     'A3-176 exact attack fields'
   );
-  const komala=details['A3-179'];
-  assert.equal(komala.nameJa,'ネッコアラ','A3-179 print identity');
-  assert.equal(komala.hp,90,'A3-179 HP');
-  assert.equal(komala.typeJa,'無色','A3-179 Colorless type');
-  assert.equal(komala.stageJa,'たね','A3-179 Basic stage');
-  assert.equal(komala.nationalDexNumber,775,'A3-179 Pokédex number');
-  assert.equal(komala.weaknessText,'闘','A3-179 Fighting Weakness');
-  assert.equal(komala.weaknessValue,'+20','A3-179 Weakness modifier');
-  assert.equal(komala.retreatCost,2,'A3-179 Retreat Cost');
-  assert.deepEqual(komala.retreatEnergyIcons,['無','無'],'A3-179 Retreat icons');
-  assert.deepEqual(komala.abilities,[{
+  const komala179=details['A3-179'];
+  assert.equal(komala179.nameJa,'ネッコアラ','A3-179 print identity');
+  assert.equal(komala179.hp,90,'A3-179 HP');
+  assert.equal(komala179.typeJa,'無色','A3-179 Colorless type');
+  assert.equal(komala179.stageJa,'たね','A3-179 Basic stage');
+  assert.equal(komala179.nationalDexNumber,775,'A3-179 Pokédex number');
+  assert.equal(komala179.weaknessText,'闘','A3-179 Fighting Weakness');
+  assert.equal(komala179.weaknessValue,'+20','A3-179 Weakness modifier');
+  assert.equal(komala179.retreatCost,2,'A3-179 Retreat Cost');
+  assert.deepEqual(komala179.retreatEnergyIcons,['無','無'],'A3-179 Retreat icons');
+  assert.deepEqual(komala179.abilities,[{
     name:'ぜったいねむり',
     effect:'このポケモンがバトル場にいるかぎり、自分のエネルギーゾーンからこのポケモンにエネルギーをつけるたび、このポケモンをねむりにする。'
   }],'A3-179 exact Ability text');
   assert.deepEqual(
-    [komala.attacks[0].name,komala.attacks[0].damage,komala.attacks[0].cost,komala.attacks[0].effect],
+    [komala179.attacks[0].name,komala179.attacks[0].damage,komala179.attacks[0].cost,komala179.attacks[0].effect],
     ['ころがりタックル','70',{'無':2},''],
     'A3-179 exact attack fields'
   );
