@@ -1199,6 +1199,67 @@ const assert=require('node:assert/strict');
     'A3-128 exact attack fields'
   );
 
+  const skitty=details['A3-129'];
+  assert.equal(skitty.nameJa,'エネコ','A3-129 print identity');
+  assert.equal(skitty.hp,60,'A3-129 HP');
+  assert.equal(skitty.typeJa,'無色','A3-129 Colorless type');
+  assert.equal(skitty.stageJa,'たね','A3-129 Basic stage');
+  assert.equal(skitty.nationalDexNumber,300,'A3-129 Pokédex number');
+  assert.equal(skitty.weaknessText,'闘','A3-129 Fighting Weakness');
+  assert.equal(skitty.weaknessValue,'+20','A3-129 Weakness modifier');
+  assert.equal(skitty.retreatCost,1,'A3-129 Retreat Cost');
+  assert.deepEqual(skitty.retreatEnergyIcons,['無'],'A3-129 Retreat icon');
+  assert.deepEqual(
+    [skitty.attacks[0].name,skitty.attacks[0].damage,skitty.attacks[0].cost,skitty.attacks[0].effect],
+    ['たいあたり','20',{'無':1},''],
+    'A3-129 exact attack fields'
+  );
+  const delcatty=details['A3-130'];
+  assert.equal(delcatty.nameJa,'エネコロロ','A3-130 print identity');
+  assert.equal(delcatty.hp,90,'A3-130 HP');
+  assert.equal(delcatty.typeJa,'無色','A3-130 Colorless type');
+  assert.equal(delcatty.stageJa,'1進化','A3-130 Stage 1');
+  assert.equal(delcatty.nationalDexNumber,301,'A3-130 Pokédex number');
+  assert.equal(delcatty.weaknessText,'闘','A3-130 Fighting Weakness');
+  assert.equal(delcatty.weaknessValue,'+20','A3-130 Weakness modifier');
+  assert.equal(delcatty.retreatCost,1,'A3-130 Retreat Cost');
+  assert.deepEqual(delcatty.retreatEnergyIcons,['無'],'A3-130 Retreat icon');
+  assert.deepEqual(
+    [delcatty.attacks[0].name,delcatty.attacks[0].damage,delcatty.attacks[0].cost,delcatty.attacks[0].effect],
+    ['エネアシスト','30',{'無':1},'自分のエネルギーゾーンから無色エネルギーを1個出し、ベンチポケモンにつける。'],
+    'A3-130 exact Energy acceleration attack fields'
+  );
+  const fletchling=details['A3-131'];
+  assert.equal(fletchling.nameJa,'ヤヤコマ','A3-131 print identity');
+  assert.equal(fletchling.hp,50,'A3-131 HP');
+  assert.equal(fletchling.typeJa,'無色','A3-131 Colorless type');
+  assert.equal(fletchling.stageJa,'たね','A3-131 Basic stage');
+  assert.equal(fletchling.nationalDexNumber,661,'A3-131 Pokédex number');
+  assert.equal(fletchling.weaknessText,'雷','A3-131 Lightning Weakness');
+  assert.equal(fletchling.weaknessValue,'+20','A3-131 Weakness modifier');
+  assert.equal(fletchling.retreatCost,1,'A3-131 Retreat Cost');
+  assert.deepEqual(fletchling.retreatEnergyIcons,['無'],'A3-131 Retreat icon');
+  assert.deepEqual(
+    [fletchling.attacks[0].name,fletchling.attacks[0].damage,fletchling.attacks[0].cost,fletchling.attacks[0].effect],
+    ['はばたく','20',{'無':1},''],
+    'A3-131 exact attack fields'
+  );
+  const hawlucha=details['A3-132'];
+  assert.equal(hawlucha.nameJa,'ルチャブル','A3-132 print identity');
+  assert.equal(hawlucha.hp,80,'A3-132 HP');
+  assert.equal(hawlucha.typeJa,'無色','A3-132 Colorless type');
+  assert.equal(hawlucha.stageJa,'たね','A3-132 Basic stage');
+  assert.equal(hawlucha.nationalDexNumber,701,'A3-132 Pokédex number');
+  assert.equal(hawlucha.weaknessText,'雷','A3-132 Lightning Weakness');
+  assert.equal(hawlucha.weaknessValue,'+20','A3-132 Weakness modifier');
+  assert.equal(hawlucha.retreatCost,1,'A3-132 Retreat Cost');
+  assert.deepEqual(hawlucha.retreatEnergyIcons,['無'],'A3-132 Retreat icon');
+  assert.deepEqual(
+    [hawlucha.attacks[0].name,hawlucha.attacks[0].damage,hawlucha.attacks[0].cost,hawlucha.attacks[0].effect],
+    ['せいぎのプレス','20+',{'無':1},'相手のバトルポケモンが悪ポケモンなら、30ダメージ追加。'],
+    'A3-132 exact attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

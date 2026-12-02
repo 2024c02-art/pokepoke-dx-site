@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-129": {
+    nameJa: "エネコ",
+    nationalDexNumber: 300,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "たいあたり",
+      cost: { "無": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-130": {
+    nameJa: "エネコロロ",
+    nationalDexNumber: 301,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "エネアシスト",
+      cost: { "無": 1 },
+      damage: "30",
+      effect: "自分のエネルギーゾーンから無色エネルギーを1個出し、ベンチポケモンにつける。"
+    }]
+  },
+  "A3-131": {
+    nameJa: "ヤヤコマ",
+    nationalDexNumber: 661,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "はばたく",
+      cost: { "無": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-132": {
+    nameJa: "ルチャブル",
+    nationalDexNumber: 701,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "せいぎのプレス",
+      cost: { "無": 1 },
+      damage: "20+",
+      effect: "相手のバトルポケモンが悪ポケモンなら、30ダメージ追加。"
+    }]
+  },
+
   "A3-125": {
     nameJa: "ジャラコ",
     nationalDexNumber: 782,
