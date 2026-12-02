@@ -48,13 +48,13 @@ export function patchBattleAttackState(html) {
   patched = replaceExactlyOnce(
     patched,
     "        if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){",
-    "        const ge=atk.genericEffect||{};\\n        if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){",
+    "        const ge=atk.genericEffect||{};\n        if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){",
     "initialize generic attack effects before their first use"
   );
   patched = replaceExactlyOnce(
     patched,
-    "        if (atk.fx === 'heal20') s.active.hp = Math.min(s.active.maxHp, s.active.hp + 20);\\n        const ge=atk.genericEffect||{};\\n        if(Array.isArray(ge.randomizeNextGeneratedEnergyForOpponent)",
-    "        if (atk.fx === 'heal20') s.active.hp = Math.min(s.active.maxHp, s.active.hp + 20);\\n        if(Array.isArray(ge.randomizeNextGeneratedEnergyForOpponent)",
+    "        if (atk.fx === 'heal20') s.active.hp = Math.min(s.active.maxHp, s.active.hp + 20);\n        const ge=atk.genericEffect||{};\n        if(Array.isArray(ge.randomizeNextGeneratedEnergyForOpponent)",
+    "        if (atk.fx === 'heal20') s.active.hp = Math.min(s.active.maxHp, s.active.hp + 20);\n        if(Array.isArray(ge.randomizeNextGeneratedEnergyForOpponent)",
     "remove late duplicate generic attack effect declaration"
   );
   patched = replaceExactlyOnce(
