@@ -106,6 +106,75 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3-200": {
+    nameJa: "ガオガエンex",
+    nationalDexNumber: 727,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [
+      {
+        name: "ほのおのキバ",
+        cost: { "炎": 1 },
+        damage: "30",
+        effect: "相手のバトルポケモンをやけどにする。"
+      },
+      {
+        name: "スカースマッシュ",
+        cost: { "炎": 2, "無": 1 },
+        damage: "80+",
+        effect: "このポケモンがダメージを受けているなら、60ダメージ追加。"
+      }
+    ]
+  },
+  "A3-201": {
+    nameJa: "ケケンカニex",
+    nationalDexNumber: 740,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "がつがつボンバー",
+      cost: { "水": 1 },
+      damage: "40",
+      effect: "次の自分の番、このポケモンの「がつがつボンバー」のダメージを+40する。"
+    }]
+  },
+  "A3-202": {
+    nameJa: "ヨワシex",
+    nationalDexNumber: 746,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ぎょぐんストーム",
+      cost: { "水": 3 },
+      damage: "30+",
+      effect: "自分のベンチの「ヨワシ」と「ヨワシex」の数×40ダメージ追加。"
+    }]
+  },
+  "A3-203": {
+    nameJa: "アローラライチュウex",
+    nationalDexNumber: 26,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "サイコキネシス",
+      cost: { "無": 3 },
+      damage: "60+",
+      effect: "相手のバトルポケモンのエネルギーの数×30ダメージ追加。"
+    }]
+  },
+
   "A3-196": {
     nameJa: "マオ",
     trainerTypeJa: "サポート",
