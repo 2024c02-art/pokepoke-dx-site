@@ -2197,6 +2197,22 @@ const assert=require('node:assert/strict');
     assert.deepEqual(card.attacks.map(attack=>[attack.name,attack.damage,attack.cost,attack.effect]),record.attacks,id+' exact Japanese attack fields');
   }
 
+  const a3bDragonNoWeakness = {
+    'A3B-051': {name:'ミニリュウ',dex:147},
+    'A3B-052': {name:'ハクリュー',dex:148},
+    'A3B-053': {name:'カイリューex',dex:149},
+    'A3B-054': {name:'ジジーロン',dex:780}
+  };
+  for(const [id,record] of Object.entries(a3bDragonNoWeakness)){
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.typeJa,'ドラゴン',id+' Dragon type');
+    assert.equal(card.weaknessText,'—',id+' explicitly has no Weakness');
+    assert.equal(card.weaknessValue,null,id+' no Weakness modifier is printed');
+  }
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
