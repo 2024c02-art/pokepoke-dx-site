@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,204**
-- Pokémon with one or more detail-field gaps to review: **2,354**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,208**
+- Pokémon with one or more detail-field gaps to review: **2,350**
 - Pokémon records missing attack entries: **224**
-- Attack entries missing Energy-cost data: **2,155** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,149**
+- Attack entries missing Energy-cost data: **2,151** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,145**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-048 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,332**
+- Pokémon records missing Retreat Cost data: **2,328**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1450,3 +1450,14 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to the global Japanese detail coverage regression and full field-level tests for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack names, damage, Energy costs, and exact Japanese effects.
 - Audit delta: **1,200 complete / 2,358 incomplete → 1,204 complete / 2,354 incomplete**; missing Retreat Costs **2,336 → 2,332**; missing attack Energy-cost entries **2,159 → 2,155**; missing attack effect-text entries **2,153 → 2,149**. Missing attack-list records remain **224**, and total attack entries remain **3,438**.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-073 through /A3-076; full-field Psychic-card index https://wikiwiki.jp/poke-poke/カード一覧/超タイプ; per-card cross-checks https://wikiwiki.jp/poke-poke/ジュペッタ, https://wikiwiki.jp/poke-poke/カゲボウズ, and https://gamepedia.jp/pokemon-tcgp/card/6222. Official National Pokédex entries https://zukan.pokemon.co.jp/detail/0337, /0353, /0354, and /0741. Card databases/Wiki are community-maintained; National Pokédex numbers are official.
+
+
+## Verified Japanese detail batch — A3-077 to A3-080（2026-12-02）
+
+- Completed four Japanese Pokémon print records: A3-077 オドリドリ (まいまいスタイル), A3-078 アブリー, A3-079 アブリボン, and A3-080 キュワワー.
+- Added Weakness and Retreat Cost from the matching card prints: Dark +20 / Retreat 1 for A3-077; Steel +20 / Retreat 0 for A3-078 and A3-079; Steel +20 / Retreat 1 for A3-080. Added National Pokédex numbers (741, 742, 743, and 764).
+- Preserved うらみのまい (Psychic ×1, 20+) and its +60 effect when one of your Pokémon was Knocked Out by attack damage during the opponent's previous turn; はばたく (Colorless ×1, 10); ようせいのかぜ (Colorless ×1, 40); and かいてんアタック (Psychic ×1 + Colorless ×1, 30).
+- A3-080's フラワーガード Ability was already present in the dedicated Japanese Ability patch data and remains unchanged; the new print-field patch only completes the attack and print fields.
+- Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness, Retreat including the two zero-retreat records, attack names, damage, Energy cost, and exact effect text.
+- Audit delta: **1,204 complete / 2,354 incomplete → 1,208 complete / 2,350 incomplete**; missing Retreat Costs **2,332 → 2,328**; missing attack Energy-cost entries **2,155 → 2,151**; missing attack effect-text entries **2,149 → 2,145**. Missing attack-list records remain **224**; total attack entries remain **3,438**.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-077 through /A3-080; card-face/Weakness/Retreat/Energy-cost cross-check https://wikiwiki.jp/poke-poke/カード一覧/超タイプ and https://game8.jp/pokemon-tcg-pocket/686062, https://game8.jp/pokemon-tcg-pocket/686109, https://game8.jp/pokemon-tcg-pocket/686001; independent A3-077 card cross-check https://gamevika.com/ja/ptcgp/card/a3-077-oricorio; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0741, /0742, /0743, and /0764. Card databases/Wiki are community-maintained; National Pokédex entries are official.

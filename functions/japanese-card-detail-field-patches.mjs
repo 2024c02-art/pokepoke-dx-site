@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-077": {
+    nameJa: "オドリドリ",
+    nationalDexNumber: 741,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "うらみのまい",
+      cost: { "超": 1 },
+      damage: "20+",
+      effect: "前の相手の番、ワザのダメージで、自分のポケモンがきぜつしていたなら、60ダメージ追加。"
+    }]
+  },
+  "A3-078": {
+    nameJa: "アブリー",
+    nationalDexNumber: 742,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    attacks: [{
+      name: "はばたく",
+      cost: { "無": 1 },
+      damage: "10",
+      effect: ""
+    }]
+  },
+  "A3-079": {
+    nameJa: "アブリボン",
+    nationalDexNumber: 743,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    attacks: [{
+      name: "ようせいのかぜ",
+      cost: { "無": 1 },
+      damage: "40",
+      effect: ""
+    }]
+  },
+  "A3-080": {
+    nameJa: "キュワワー",
+    nationalDexNumber: 764,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "かいてんアタック",
+      cost: { "超": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+
   "A3-073": {
     nameJa: "ルナトーン",
     nationalDexNumber: 337,
