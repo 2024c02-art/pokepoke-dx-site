@@ -2557,6 +2557,67 @@ const assert=require('node:assert/strict');
     'A4-024 exact Japanese attack fields'
   );
 
+  const vulpix=details['A4-025'];
+  assert.equal(vulpix.nameJa,'ロコン','A4-025 print identity');
+  assert.equal(vulpix.hp,60,'A4-025 HP');
+  assert.equal(vulpix.typeJa,'炎','A4-025 Fire type');
+  assert.equal(vulpix.stageJa,'たね','A4-025 Basic stage');
+  assert.equal(vulpix.nationalDexNumber,37,'A4-025 Pokédex number');
+  assert.equal(vulpix.weaknessText,'水','A4-025 Water Weakness');
+  assert.equal(vulpix.weaknessValue,'+20','A4-025 Weakness modifier');
+  assert.equal(vulpix.retreatCost,1,'A4-025 Retreat Cost');
+  assert.deepEqual(vulpix.retreatEnergyIcons,['無'],'A4-025 Retreat icon');
+  assert.deepEqual(
+    [vulpix.attacks[0].name,vulpix.attacks[0].damage,vulpix.attacks[0].cost,vulpix.attacks[0].effect],
+    ['ひだね','30',{'炎':1,'無':1},''],
+    'A4-025 exact Japanese attack fields'
+  );
+  const ninetales=details['A4-026'];
+  assert.equal(ninetales.nameJa,'キュウコン','A4-026 print identity');
+  assert.equal(ninetales.hp,100,'A4-026 HP');
+  assert.equal(ninetales.typeJa,'炎','A4-026 Fire type');
+  assert.equal(ninetales.stageJa,'1進化','A4-026 Stage 1');
+  assert.equal(ninetales.nationalDexNumber,38,'A4-026 Pokédex number');
+  assert.equal(ninetales.weaknessText,'水','A4-026 Water Weakness');
+  assert.equal(ninetales.weaknessValue,'+20','A4-026 Weakness modifier');
+  assert.equal(ninetales.retreatCost,1,'A4-026 Retreat Cost');
+  assert.deepEqual(ninetales.retreatEnergyIcons,['無'],'A4-026 Retreat icon');
+  assert.deepEqual(
+    [ninetales.attacks[0].name,ninetales.attacks[0].damage,ninetales.attacks[0].cost,ninetales.attacks[0].effect],
+    ['しゃくねつのいぶき','120',{'炎':2,'無':1},'次の自分の番、このポケモンはワザが使えない。'],
+    'A4-026 exact Japanese attack lock fields'
+  );
+  const cyndaquil=details['A4-027'];
+  assert.equal(cyndaquil.nameJa,'ヒノアラシ','A4-027 print identity');
+  assert.equal(cyndaquil.hp,60,'A4-027 HP');
+  assert.equal(cyndaquil.typeJa,'炎','A4-027 Fire type');
+  assert.equal(cyndaquil.stageJa,'たね','A4-027 Basic stage');
+  assert.equal(cyndaquil.nationalDexNumber,155,'A4-027 Pokédex number');
+  assert.equal(cyndaquil.weaknessText,'水','A4-027 Water Weakness');
+  assert.equal(cyndaquil.weaknessValue,'+20','A4-027 Weakness modifier');
+  assert.equal(cyndaquil.retreatCost,1,'A4-027 Retreat Cost');
+  assert.deepEqual(cyndaquil.retreatEnergyIcons,['無'],'A4-027 Retreat icon');
+  assert.deepEqual(
+    [cyndaquil.attacks[0].name,cyndaquil.attacks[0].damage,cyndaquil.attacks[0].cost,cyndaquil.attacks[0].effect],
+    ['ほのお','20',{'炎':1},''],
+    'A4-027 exact Japanese attack fields'
+  );
+  const quilava=details['A4-028'];
+  assert.equal(quilava.nameJa,'マグマラシ','A4-028 print identity');
+  assert.equal(quilava.hp,80,'A4-028 HP');
+  assert.equal(quilava.typeJa,'炎','A4-028 Fire type');
+  assert.equal(quilava.stageJa,'1進化','A4-028 Stage 1');
+  assert.equal(quilava.nationalDexNumber,156,'A4-028 Pokédex number');
+  assert.equal(quilava.weaknessText,'水','A4-028 Water Weakness');
+  assert.equal(quilava.weaknessValue,'+20','A4-028 Weakness modifier');
+  assert.equal(quilava.retreatCost,1,'A4-028 Retreat Cost');
+  assert.deepEqual(quilava.retreatEnergyIcons,['無'],'A4-028 Retreat icon');
+  assert.deepEqual(
+    [quilava.attacks[0].name,quilava.attacks[0].damage,quilava.attacks[0].cost,quilava.attacks[0].effect],
+    ['かえん','30',{'炎':1},''],
+    'A4-028 exact Japanese attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
