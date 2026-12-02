@@ -11,13 +11,13 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
 - Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,124**
-- Pokémon with one or more detail-field gaps to review: **2,434**
+- Pokémon with one or more detail-field gaps to review: **2,433**
 - Pokémon records missing attack entries: **228**
-- Attack entries missing Energy-cost data: **2,232** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,226**
+- Attack entries missing Energy-cost data: **2,231** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,225**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **128** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
-- Pokémon records missing Retreat Cost data: **2,412**
+- Pokémon records missing Retreat Cost data: **2,411**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1173,3 +1173,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex number 181 and regression assertions for card identity, HP, Weakness/modifier, Retreat icons, Energy cost, damage and effect text. Added B1-085 to the global detail completeness regression.
 - Audit delta from the previous verified main baseline: **1,123 complete / 2,435 incomplete → 1,124 complete / 2,434 incomplete** Pokémon records; missing Retreat Costs **2,413 → 2,412**; missing attack Energy costs **2,233 → 2,232**; missing attack effect-text fields **2,227 → 2,226**.
 - Sources: Japanese card-face image and B1-085 page https://www.pokemontcgpocket.app/ja/card/B1-085 (community-maintained reference page; card-face image checked); independent cross-check https://tcgpocket.centropkmn.com/ja_JP/b1/085-mega-ampharos-ex.
+
+
+## Verified Japanese detail correction — B1-151 メガアブソルex（2026-12-02）
+
+- Completed the print-specific Japanese detail fields from the card-face image: Grass Weakness (+20), Retreat Cost 1, and Darkness ×2 attack cost.
+- Preserved ダークネスクロー at 80 damage and its exact effect: reveal the opponent's hand, choose one Supporter card, and discard it. Existing HP 170, Darkness type, and Basic stage were retained after comparison.
+- Added National Pokédex number 359 and regression assertions for card identity, HP, Weakness/modifier, Retreat icon, Energy cost, damage, and Japanese effect text. Added B1-151 to the global detail completeness regression.
+- Audit delta from the previous verified main baseline: **1,124 complete / 2,434 incomplete → 1,125 complete / 2,433 incomplete** Pokémon records; missing Retreat Costs **2,412 → 2,411**; missing attack Energy costs **2,232 → 2,231**; missing attack effect-text fields **2,226 → 2,225**.
+- Sources: Japanese card-face image and B1-151 page https://www.pokemontcgpocket.app/ja/card/B1-151 (community-maintained reference page; card-face image checked); independent cross-check https://tcgpocket.centropkmn.com/ja_JP/b1/151-mega-absol-ex.

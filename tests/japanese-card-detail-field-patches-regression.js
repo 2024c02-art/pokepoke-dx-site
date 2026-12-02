@@ -73,6 +73,19 @@ const assert=require('node:assert/strict');
     ['クリティカルシザー','80+',{'草':2,'無':1},'コインを1回投げオモテなら、70ダメージ追加。'],
     'Mega Pinsir ex exact Japanese attack fields'
   );
+  const megaAbsol=details['B1-151'];
+  assert.equal(megaAbsol.nameJa,'メガアブソルex','Mega Absol ex print identity');
+  assert.equal(megaAbsol.hp,170,'Mega Absol ex HP');
+  assert.equal(megaAbsol.nationalDexNumber,359,'Mega Absol ex Pokédex number');
+  assert.equal(megaAbsol.weaknessText,'草','Mega Absol ex Grass Weakness');
+  assert.equal(megaAbsol.weaknessValue,'+20','Mega Absol ex Weakness modifier');
+  assert.equal(megaAbsol.retreatCost,1,'Mega Absol ex Retreat Cost');
+  assert.deepEqual(megaAbsol.retreatEnergyIcons,['無'],'Mega Absol ex Retreat icon');
+  assert.deepEqual(
+    [megaAbsol.attacks[0].name,megaAbsol.attacks[0].damage,megaAbsol.attacks[0].cost,megaAbsol.attacks[0].effect],
+    ['ダークネスクロー','80',{'悪':2},'相手の手札のオモテをすべて見て、その中からサポートを1枚選び、トラッシュ。'],
+    'Mega Absol ex exact Japanese attack fields'
+  );
   const megaAmpharos=details['B1-085'];
   assert.equal(megaAmpharos.nameJa,'メガデンリュウex','Mega Ampharos ex print identity');
   assert.equal(megaAmpharos.hp,210,'Mega Ampharos ex HP');
@@ -151,5 +164,5 @@ const assert=require('node:assert/strict');
   assert.ok(patched.includes('メガバーニング'));
   assert.equal(patchJapaneseCardDetailFields(patched),patched,'middleware patch idempotent');
   assert.equal(patched.split('const japaneseCardDetailFieldPatches =').length-1,1);
-  console.log('Verified Japanese A3-017 through A3-024, Mega Pinsir ex, and Mega Ampharos ex detail patches passed.');
+  console.log('Verified Japanese A3-017 through A3-024, Mega Pinsir ex, and Mega Ampharos ex, and Mega Absol ex detail patches passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

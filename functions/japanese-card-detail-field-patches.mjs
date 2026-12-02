@@ -9,6 +9,23 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "B1-151": {
+    nameJa: "メガアブソルex",
+    hp: 170,
+    nationalDexNumber: 359,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ダークネスクロー",
+      cost: { "悪": 2 },
+      damage: "80",
+      effect: "相手の手札のオモテをすべて見て、その中からサポートを1枚選び、トラッシュ。"
+    }]
+  },
+
   "B1-085": {
     nameJa: "メガデンリュウex",
     hp: 210,
