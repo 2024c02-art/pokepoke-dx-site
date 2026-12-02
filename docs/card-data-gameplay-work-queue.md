@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,152**
-- Pokémon with one or more detail-field gaps to review: **2,406**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,156**
+- Pokémon with one or more detail-field gaps to review: **2,402**
 - Pokémon records missing attack entries: **228**
-- Attack entries missing Energy-cost data: **2,204** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,198**
+- Attack entries missing Energy-cost data: **2,200** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,194**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **125** (after completing the previously null Weakness fields on B1a-080 and B1a-086; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
-- Pokémon records missing Retreat Cost data: **2,384**
+- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-028 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,380**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1315,3 +1315,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex number 208 for both print IDs and full regression assertions for identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icons, Energy cost, damage, and exact Japanese effect text.
 - Added B1a-080 and B1a-086 to the global detail completeness regression. Audit delta: **1,150 complete / 2,408 incomplete → 1,152 complete / 2,406 incomplete** Pokémon records; missing Retreat Costs **2,386 → 2,384**; missing attack Energy costs **2,206 → 2,204**; missing attack effect-text fields **2,200 → 2,198**. Null Weakness records decreased **127 → 125** because the raw records for both prints had null Weakness fields; the patches complete Fire Weakness (+20) on each.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/B1a-080 and https://www.pokemontcgpocket.app/ja/card/B1a-086; card-face and full-field cross-checks https://tcgpocket.centropkmn.com/ja_JP/b1a/080-mega-steelix-ex, https://game8.jp/pokemon-tcg-pocket/750463, and https://gamewith.jp/pokemon-tcg-pocket/536258. These are community-maintained references, not official Pokémon publications.
+
+
+## Verified Japanese detail batch — A3-025 to A3-028 (2026-12-02)
+
+- Completed four Japanese card print records from their individual Japanese card pages and card-face/icon references: A3-025 ガーディ, A3-026 ウインディ, A3-027 アローラガラガラ, and A3-028 ヒノヤコマ.
+- Completed their Weakness types and modifiers (Water +20 for A3-025 through A3-027; Lightning +20 for A3-028), Retreat Costs (2, 3, 2, and 1), and exact attack Energy costs (Fire + Colorless; Fire ×2 + Colorless; Fire ×2 + Colorless; Fire ×1).
+- Preserved existing printed attack names and damage. Added explicit empty effect-text fields to the attacks without additional effects and retained A3-027's coin-flip damage and Burn effect in Japanese.
+- Added National Pokédex numbers 58, 59, 105 (Alolan form), and 662, cross-checked against the official Pokédex, and added full regression assertions for name, HP, type, stage, Pokédex number, Weakness, Retreat, Energy cost, damage, and Japanese effect.
+- Added all four print IDs to the global Japanese detail completeness regression. Audit delta: **1,152 complete / 2,406 incomplete → 1,156 complete / 2,402 incomplete**; missing Retreat Costs **2,384 → 2,380**; missing attack Energy costs **2,204 → 2,200**; missing attack effect-text fields **2,198 → 2,194**. Null-only Weakness count remains **125** because these original records stored a value-only +20 rather than a null field.
+- Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-025, https://www.pokemontcgpocket.app/ja/card/A3-026, https://www.pokemontcgpocket.app/ja/card/A3-027, and https://www.pokemontcgpocket.app/ja/card/A3-028; Flame-type icon/cost cross-check https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ; official National Pokédex pages https://zukan.pokemon.co.jp/detail/0058, https://zukan.pokemon.co.jp/detail/0059, https://zukan.pokemon.co.jp/detail/0105, and https://zukan.pokemon.co.jp/detail/0662. Card database/Wiki references are community-maintained; the Pokédex number references are official.

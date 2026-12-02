@@ -566,6 +566,71 @@ const japaneseCardDetailFieldPatches = {
   "A3-016": { nameJa: "ネマシュ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ふむ", damage: "10", cost: { "無": 1 }, effect: "" }] },
 
   // A3-017 through A3-024: verified against the Japanese Grass card index.
+  "A3-025": {
+    nameJa: "ガーディ",
+    hp: 70,
+    nationalDexNumber: 58,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "かえん",
+      cost: { "炎": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A3-026": {
+    nameJa: "ウインディ",
+    hp: 130,
+    nationalDexNumber: 59,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ほのおのたてがみ",
+      cost: { "炎": 2, "無": 1 },
+      damage: "80",
+      effect: ""
+    }]
+  },
+  "A3-027": {
+    nameJa: "アローラガラガラ",
+    hp: 110,
+    nationalDexNumber: 105,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "もえるホネブーメラン",
+      cost: { "炎": 2, "無": 1 },
+      damage: "70x",
+      effect: "コインを2回投げ、オモテの数×70ダメージ。オモテが1回以上なら、相手のバトルポケモンをやけどにする。"
+    }]
+  },
+  "A3-028": {
+    nameJa: "ヒノヤコマ",
+    hp: 80,
+    nationalDexNumber: 662,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ひをはく",
+      cost: { "炎": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+
   "A3-017": { nameJa: "マシェード", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"], attacks: [{ name: "またたくひかり", damage: "50", cost: { "草": 1, "無": 1 }, effect: "コインを1回投げオモテなら、次の相手の番、このワザを受けたポケモンはワザが使えない。" }] },
   "A3-018": { nameJa: "アマカジ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ふむ", damage: "20", cost: { "草": 1 }, effect: "" }] },
   "A3-019": { nameJa: "アママイコ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ダブルスピン", damage: "30x", cost: { "草": 1 }, effect: "コインを2回投げ、オモテの数×30ダメージ。" }] },
