@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-065": {
+    nameJa: "クワガノン",
+    nationalDexNumber: 738,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "でんじしょうがい",
+      cost: { "雷": 2 },
+      damage: "70",
+      effect: "次の相手の番、相手は手札からグッズを出して使えない。"
+    }]
+  },
+  "A3-066": {
+    nameJa: "オドリドリ",
+    nationalDexNumber: 741,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "パチパチ",
+      cost: { "雷": 1, "無": 1 },
+      damage: "50",
+      effect: ""
+    }]
+  },
+  "A3-067": {
+    nameJa: "トゲデマル",
+    nationalDexNumber: 777,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "エレキスマッシュ",
+      cost: { "雷": 1 },
+      damage: "20+",
+      effect: "コインを1回投げオモテなら、30ダメージ追加。"
+    }]
+  },
+  "A3-068": {
+    nameJa: "カプ・コケコ",
+    nationalDexNumber: 785,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ボルトチェンジ",
+      cost: { "雷": 3 },
+      damage: "70",
+      effect: "このポケモンをベンチの雷ポケモンと入れ替える。"
+    }]
+  },
+
   "A3-061": {
     nameJa: "アローラゴローニャ",
     nationalDexNumber: 76,

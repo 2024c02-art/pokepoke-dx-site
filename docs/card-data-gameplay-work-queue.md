@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,192**
-- Pokémon with one or more detail-field gaps to review: **2,366**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,196**
+- Pokémon with one or more detail-field gaps to review: **2,362**
 - Pokémon records missing attack entries: **225**
-- Attack entries missing Energy-cost data: **2,166** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,160**
+- Attack entries missing Energy-cost data: **2,162** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,156**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-048 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,344**
+- Pokémon records missing Retreat Cost data: **2,340**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1419,3 +1419,14 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to the global detail completeness regression and full field-level checks for identity, HP, type, stage, National Pokédex number, Weakness, Retreat, attack names, damage, Energy costs, and Japanese effects.
 - Audit delta: **1,188 complete / 2,370 incomplete → 1,192 complete / 2,366 incomplete**; missing Retreat Costs **2,348 → 2,344**; missing attack Energy-cost entries **2,170 → 2,166**; missing attack effect-text entries **2,164 → 2,160**. The missing attack-list count remains **225**, and total attack entries remain **3,437**.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-061 through /A3-064; Lightning-card list and per-print attack/Weakness/Retreat-cost cross-check https://wikiwiki.jp/poke-poke/カード一覧/雷タイプ; independent checks https://gamevika.com/ja/ptcgp/card/a3-061-alolan-golem and https://gamevika.com/ja/ptcgp/card/a3-064-charjabug; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0076-1, https://zukan.pokemon.co.jp/detail/0694, https://zukan.pokemon.co.jp/detail/0695, and https://zukan.pokemon.co.jp/detail/0737. Card databases/Wiki are community-maintained; Pokédex references are official.
+
+
+## Verified Japanese detail batch — A3-065 to A3-068（2026-12-02）
+
+- Completed four Japanese Pokémon print records: A3-065 クワガノン, A3-066 オドリドリ (ぱちぱちスタイル), A3-067 トゲデマル, and A3-068 カプ・コケコ.
+- Added Fighting Weakness (+20) for all four, Retreat Cost 1 for each, National Pokédex numbers (738, 741, 777, and 785), and the exact printed attack Energy costs.
+- Preserved でんじしょうがい (Lightning ×2, 70) and its next-turn Item lock; パチパチ (Lightning ×1 + Colorless ×1, 50); エレキスマッシュ (Lightning ×1, 20+ with +30 on coin heads); and ボルトチェンジ (Lightning ×3, 70) with its switch to a Benched Lightning Pokémon.
+- A3-066's しんぴのまもり Ability was already present in the separate Japanese Ability patch list and regression tests; it was retained without duplicating it in the print-field patch.
+- Added all four IDs to global Japanese detail coverage and field-level regression checks for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack names, damage, Energy costs, and exact Japanese effects.
+- Audit delta: **1,192 complete / 2,366 incomplete → 1,196 complete / 2,362 incomplete**; missing Retreat Costs **2,344 → 2,340**; missing attack Energy-cost entries **2,166 → 2,162**; missing attack effect-text entries **2,160 → 2,156**. Missing attack-list records remain **225**; total attack entries remain **3,437**.
+- Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-065 through /A3-068; the Lightning-card index https://wikiwiki.jp/poke-poke/カード一覧/雷タイプ for all Energy icons, Weakness, Retreat and attack text (A3-065 to A3-068); card-specific cross-checks https://tcgpocket.centropkmn.com/ja_JP/a3/065-vikavolt, https://tcgpocket.centropkmn.com/ja_JP/a3/066-oricorio, https://tcgpocket.centropkmn.com/ja_JP/a3/067-togedemaru, and https://wikiwiki.jp/poke-poke/カプ・コケコ. Official National Pokédex entries: https://zukan.pokemon.co.jp/detail/0738, /0741, /0777, and /0785. Card pages/Wiki are community-maintained; Pokédex numbers are from the official Pokémon Zukan.
