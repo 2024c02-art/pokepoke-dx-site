@@ -10,18 +10,18 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,281**
-- Pokémon with one or more detail-field gaps to review: **2,277**
-- Pokémon records missing attack entries: **218**
-- Attack entries missing Energy-cost data: **2,084** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,078**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,353**
+- Pokémon with one or more detail-field gaps to review: **2,205**
+- Pokémon records missing attack entries: **212**
+- Attack entries missing Energy-cost data: **2,020** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,014**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **120** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,255**
+- Pokémon records missing Weakness data: **114** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,189**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
-- Trainer print records with non-empty effect text: **113**
-- Trainer print records with effect-text gaps: **211**
+- Trainer print records with non-empty effect text: **123**
+- Trainer print records with effect-text gaps: **201**
 
 These are **field-completeness review candidates**, not proof that every null/empty field is incorrect on the printed card. In particular, a blank field must be checked against the matching Japanese print before filling it; never infer Retreat Cost, Weakness, Energy cost, or effect text. The audit artifact lists the exact print IDs and missing fields. The four embedded records outside the current catalogue are not counted as catalogue coverage.
 
@@ -1936,3 +1936,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added tests/card-japanese-detail-a3b-070-073-regression.js for the four alternate Eevee Grove Pokémon print records, including Glaceon's effect-only attack (no fixed damage printed).
 - Added a generic battle-effect regression for the Glaceon wording “This attack does 50 damage to 1 of your opponent's Pokémon.” The existing shared opponent-Pokémon target selector and damage resolver already handle this effect, so no duplicate battle handler was introduced.
 - These are regression-test additions and source cross-checks; they do not by themselves establish that the external Pages deployment or live browser smoke test has passed.
+
+
+## Verified Japanese detail correction — A3B-082 / A3B-090 カイリューex（2026-12-02）
+
+- Explicitly recorded that both alternate-art Dragonite ex prints have no Weakness ("—"), matching their individual Japanese print pages.
+- Added National Pokédex #149 identity assertions for both IDs to the shared A3B Dragon no-Weakness regression fixture; retained the already complete HP, Dragon type, Stage 2, Retreat Cost, and ギガインパクト data.
+- Added A3B-082 and A3B-090 to global Japanese detail coverage regression. Audit delta: **1,351 complete / 2,207 incomplete → 1,353 complete / 2,205 incomplete** Pokémon records; null Weakness fields **116 → 114**. Other current audit gaps remain: Retreat **2,189**, attack Energy costs **2,020**, attack effect fields **2,014**, missing attack lists **212**, Ability gaps **295**, Trainer effect complete **123 / 324**.
+- Sources: Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3b-082 and https://www.pokemontcgpocket.app/ja/card/A3b-090; both card pages show no Weakness. National Pokédex #149: https://zukan.pokemon.co.jp/detail/0149. The card data pages are community-maintained; the National Pokédex page is official.

@@ -2201,7 +2201,9 @@ const assert=require('node:assert/strict');
     'A3B-051': {name:'ミニリュウ',dex:147},
     'A3B-052': {name:'ハクリュー',dex:148},
     'A3B-053': {name:'カイリューex',dex:149},
-    'A3B-054': {name:'ジジーロン',dex:780}
+    'A3B-054': {name:'ジジーロン',dex:780},
+    'A3B-082': {name:'カイリューex',dex:149},
+    'A3B-090': {name:'カイリューex',dex:149}
   };
   for(const [id,record] of Object.entries(a3bDragonNoWeakness)){
     const card=details[id];

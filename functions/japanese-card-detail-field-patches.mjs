@@ -9,6 +9,14 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3B-082": {
+    nameJa: "カイリューex",
+    weaknessText: "—"
+  },
+  "A3B-090": {
+    nameJa: "カイリューex",
+    weaknessText: "—"
+  },
   "A3-152": {
     nameJa: "スイレン",
     trainerTypeJa: "サポート",
