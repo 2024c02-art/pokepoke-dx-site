@@ -1482,6 +1482,71 @@ const assert=require('node:assert/strict');
     'A3-166 exact attack fields'
   );
 
+  const cutiefly=details['A3-167'];
+  assert.equal(cutiefly.nameJa,'アブリー','A3-167 print identity');
+  assert.equal(cutiefly.hp,30,'A3-167 HP');
+  assert.equal(cutiefly.typeJa,'超','A3-167 Psychic type');
+  assert.equal(cutiefly.stageJa,'たね','A3-167 Basic stage');
+  assert.equal(cutiefly.nationalDexNumber,742,'A3-167 Pokédex number');
+  assert.equal(cutiefly.weaknessText,'鋼','A3-167 Steel Weakness');
+  assert.equal(cutiefly.weaknessValue,'+20','A3-167 Weakness modifier');
+  assert.equal(cutiefly.retreatCost,0,'A3-167 Retreat Cost');
+  assert.deepEqual(cutiefly.retreatEnergyIcons,[],'A3-167 zero Retreat icons');
+  assert.deepEqual(
+    [cutiefly.attacks[0].name,cutiefly.attacks[0].damage,cutiefly.attacks[0].cost,cutiefly.attacks[0].effect],
+    ['はばたく','10',{'無':1},''],
+    'A3-167 exact attack fields'
+  );
+  const comfey=details['A3-168'];
+  assert.equal(comfey.nameJa,'キュワワー','A3-168 print identity');
+  assert.equal(comfey.hp,70,'A3-168 HP');
+  assert.equal(comfey.typeJa,'超','A3-168 Psychic type');
+  assert.equal(comfey.stageJa,'たね','A3-168 Basic stage');
+  assert.equal(comfey.nationalDexNumber,764,'A3-168 Pokédex number');
+  assert.equal(comfey.weaknessText,'鋼','A3-168 Steel Weakness');
+  assert.equal(comfey.weaknessValue,'+20','A3-168 Weakness modifier');
+  assert.equal(comfey.retreatCost,1,'A3-168 Retreat Cost');
+  assert.deepEqual(comfey.retreatEnergyIcons,['無'],'A3-168 Retreat icon');
+  assert.deepEqual(comfey.abilities,[{
+    name:'フラワーガード',
+    effect:'このポケモンがいるかぎり、超エネルギーがついている自分のポケモン全員は、特殊状態にならず、受けている特殊状態は、すべて回復。'
+  }],'A3-168 exact Ability text');
+  assert.deepEqual(
+    [comfey.attacks[0].name,comfey.attacks[0].damage,comfey.attacks[0].cost,comfey.attacks[0].effect],
+    ['かいてんアタック','30',{'超':1,'無':1},''],
+    'A3-168 exact attack fields'
+  );
+  const sandygast=details['A3-169'];
+  assert.equal(sandygast.nameJa,'スナバァ','A3-169 print identity');
+  assert.equal(sandygast.hp,80,'A3-169 HP');
+  assert.equal(sandygast.typeJa,'超','A3-169 Psychic type');
+  assert.equal(sandygast.stageJa,'たね','A3-169 Basic stage');
+  assert.equal(sandygast.nationalDexNumber,769,'A3-169 Pokédex number');
+  assert.equal(sandygast.weaknessText,'悪','A3-169 Darkness Weakness');
+  assert.equal(sandygast.weaknessValue,'+20','A3-169 Weakness modifier');
+  assert.equal(sandygast.retreatCost,2,'A3-169 Retreat Cost');
+  assert.deepEqual(sandygast.retreatEnergyIcons,['無','無'],'A3-169 Retreat icons');
+  assert.deepEqual(
+    [sandygast.attacks[0].name,sandygast.attacks[0].damage,sandygast.attacks[0].cost,sandygast.attacks[0].effect],
+    ['しんどう','30',{'超':1,'無':1},''],
+    'A3-169 exact attack fields'
+  );
+  const rockruff=details['A3-172'];
+  assert.equal(rockruff.nameJa,'イワンコ','A3-172 print identity');
+  assert.equal(rockruff.hp,60,'A3-172 HP');
+  assert.equal(rockruff.typeJa,'闘','A3-172 Fighting type');
+  assert.equal(rockruff.stageJa,'たね','A3-172 Basic stage');
+  assert.equal(rockruff.nationalDexNumber,744,'A3-172 Pokédex number');
+  assert.equal(rockruff.weaknessText,'草','A3-172 Grass Weakness');
+  assert.equal(rockruff.weaknessValue,'+20','A3-172 Weakness modifier');
+  assert.equal(rockruff.retreatCost,1,'A3-172 Retreat Cost');
+  assert.deepEqual(rockruff.retreatEnergyIcons,['無'],'A3-172 Retreat icon');
+  assert.deepEqual(
+    [rockruff.attacks.length,rockruff.attacks[0].name,rockruff.attacks[0].damage,rockruff.attacks[0].cost,rockruff.attacks[0].effect],
+    [1,'しんかのきざし','',{'闘':1},'「イワンコ」から進化するカードを、自分の山札からランダムに1枚、手札に加える。'],
+    'A3-172 restored effect-only attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

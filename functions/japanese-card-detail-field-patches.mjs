@@ -9,6 +9,73 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-167": {
+    nameJa: "アブリー",
+    nationalDexNumber: 742,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    attacks: [{
+      name: "はばたく",
+      cost: { "無": 1 },
+      damage: "10",
+      effect: ""
+    }]
+  },
+  "A3-168": {
+    nameJa: "キュワワー",
+    nationalDexNumber: 764,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    abilityList: [{
+      name: "フラワーガード",
+      effect: "このポケモンがいるかぎり、超エネルギーがついている自分のポケモン全員は、特殊状態にならず、受けている特殊状態は、すべて回復。"
+    }],
+    replaceAbilityListFrom: ["フラワーガード"],
+    attacks: [{
+      name: "かいてんアタック",
+      cost: { "超": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A3-169": {
+    nameJa: "スナバァ",
+    nationalDexNumber: 769,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "しんどう",
+      cost: { "超": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A3-172": {
+    nameJa: "イワンコ",
+    nationalDexNumber: 744,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "しんかのきざし",
+      cost: { "闘": 1 },
+      damage: "",
+      effect: "「イワンコ」から進化するカードを、自分の山札からランダムに1枚、手札に加える。"
+    }]
+  },
+
   "A3-142": {
     nameJa: "おおきいマラサダ",
     trainerTypeJa: "グッズ",
