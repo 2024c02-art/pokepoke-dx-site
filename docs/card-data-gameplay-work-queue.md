@@ -1,8 +1,8 @@
 # Card Data and Gameplay Coverage Work Queue
 
-Generated from the GitHub Actions audits on 2026-12-01 (main).
+Generated from the GitHub Actions audits on 2026-12-02 (main).
 
-## Latest field-completeness and effect audit — 2026-12-01
+## Latest field-completeness and effect audit — 2026-12-02
 
 This snapshot supersedes older progress counts below where they conflict. It distinguishes card-print registration from the actual presence of complete Japanese card fields.
 
@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,119**
-- Pokémon with one or more detail-field gaps to review: **2,439**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,123**
+- Pokémon with one or more detail-field gaps to review: **2,435**
 - Pokémon records missing attack entries: **228**
-- Attack entries missing Energy-cost data: **2,237** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,231**
+- Attack entries missing Energy-cost data: **2,233** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,227**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **128** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
-- Pokémon records missing Retreat Cost data: **2,417**
+- Pokémon records missing Retreat Cost data: **2,413**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1155,3 +1155,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added runtime regressions proving the final raw GitHub fallback can recover from three preceding failures and that the loader reports an error only after all four requests fail.
 - The full `index.html` runtime patch was applied in an in-memory simulation; idempotency, the raw fallback recovery path, and the exhausted-sources error path passed.
 - This is additional transport resilience, not proof that the current public Pages deployment can open packs. The live Mewtwo-pack opening remains unverified from this environment.
+
+
+## Verified Japanese detail correction — B1-002 メガカイロスex（2026-12-02）
+
+- Completed the missing print-level fields from the Japanese card-face image: Fire Weakness (+20), Retreat Cost 2, and the exact attack cost (Grass ×2 + Colorless ×1).
+- Preserved the printed attack exactly: クリティカルシザー, 80+ damage; flip one coin and add 70 damage on heads. Existing HP 170, Grass type, and Basic stage were retained after comparison.
+- Recorded National Pokédex number 127 and added regression checks for identity, HP, weakness/modifier, retreat icons, Energy cost, damage, and Japanese effect text. Added B1-002 to the global completeness regression.
+- Audit delta from the previous verified main baseline: **1,122 complete / 2,436 incomplete → 1,123 complete / 2,435 incomplete** Pokémon records; missing Retreat Costs **2,414 → 2,413**; missing attack Energy costs **2,234 → 2,233**; missing attack effect-text fields **2,228 → 2,227**.
+- Sources: Japanese card-face image and B1-002 detail page https://www.pokemontcgpocket.app/ja/card/B1-002 (community-maintained reference page; card-face image directly checked); independent cross-check https://pokemonlore.com/ja/tcg-pocket/b1-002.

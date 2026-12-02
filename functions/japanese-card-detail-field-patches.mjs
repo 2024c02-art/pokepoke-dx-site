@@ -9,6 +9,23 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "B1-002": {
+    nameJa: "メガカイロスex",
+    hp: 170,
+    nationalDexNumber: 127,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "クリティカルシザー",
+      cost: { "草": 2, "無": 1 },
+      damage: "80+",
+      effect: "コインを1回投げオモテなら、70ダメージ追加。"
+    }]
+  },
+
   "B1-036": {
     nameJa: "メガバシャーモex",
     hp: 210,

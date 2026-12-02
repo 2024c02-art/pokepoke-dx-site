@@ -60,6 +60,19 @@ const assert=require('node:assert/strict');
   badRetreat['A3-017'].retreatCost=4;
   assert.throws(()=>applyJapaneseCardDetailFieldPatches(badRetreat),/conflicting Retreat Cost/);
 
+  const megaPinsir=details['B1-002'];
+  assert.equal(megaPinsir.nameJa,'メガカイロスex','Mega Pinsir ex print identity');
+  assert.equal(megaPinsir.hp,170,'Mega Pinsir ex HP');
+  assert.equal(megaPinsir.nationalDexNumber,127,'Mega Pinsir ex Pokédex number');
+  assert.equal(megaPinsir.weaknessText,'炎','Mega Pinsir ex Fire Weakness');
+  assert.equal(megaPinsir.weaknessValue,'+20','Mega Pinsir ex Weakness modifier');
+  assert.equal(megaPinsir.retreatCost,2,'Mega Pinsir ex Retreat Cost');
+  assert.deepEqual(megaPinsir.retreatEnergyIcons,['無','無'],'Mega Pinsir ex Retreat icons');
+  assert.deepEqual(
+    [megaPinsir.attacks[0].name,megaPinsir.attacks[0].damage,megaPinsir.attacks[0].cost,megaPinsir.attacks[0].effect],
+    ['クリティカルシザー','80+',{'草':2,'無':1},'コインを1回投げオモテなら、70ダメージ追加。'],
+    'Mega Pinsir ex exact Japanese attack fields'
+  );
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
@@ -125,5 +138,5 @@ const assert=require('node:assert/strict');
   assert.ok(patched.includes('メガバーニング'));
   assert.equal(patchJapaneseCardDetailFields(patched),patched,'middleware patch idempotent');
   assert.equal(patched.split('const japaneseCardDetailFieldPatches =').length-1,1);
-  console.log('Verified Japanese A3-017 through A3-024 detail patches passed.');
+  console.log('Verified Japanese A3-017 through A3-024 and Mega Pinsir ex detail patches passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
