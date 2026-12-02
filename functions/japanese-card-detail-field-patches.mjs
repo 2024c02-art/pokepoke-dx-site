@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A4-033": {
+    nameJa: "エンテイ",
+    nationalDexNumber: 244,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ストロングフレア",
+      cost: { "炎": 1, "無": 3 },
+      damage: "110",
+      effect: "コインを1回投げウラなら、このポケモンからエネルギーをランダムに2個トラッシュ。"
+    }]
+  },
+  "A4-034": {
+    nameJa: "ホウオウex",
+    nationalDexNumber: 250,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "フェニックスターボ",
+      cost: { "無": 3 },
+      damage: "80",
+      effect: "自分のエネルギーゾーンから炎と水と雷エネルギーを1個ずつ出し、ベンチのたねポケモンに好きなようにつける。"
+    }]
+  },
+  "A4-035": {
+    nameJa: "ダルマッカ",
+    nationalDexNumber: 554,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "はねまわる",
+      cost: { "炎": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A4-036": {
+    nameJa: "ヒヒダルマ",
+    nationalDexNumber: 555,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ヒートブラスト",
+      cost: { "炎": 1, "無": 2 },
+      damage: "70",
+      effect: ""
+    }]
+  },
+
   "A4-029": {
     nameJa: "バクフーン",
     nationalDexNumber: 157,

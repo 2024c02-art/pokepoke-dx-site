@@ -2678,6 +2678,67 @@ const assert=require('node:assert/strict');
     'A4-032 exact zero-cost Energy-acceleration attack'
   );
 
+  const entei=details['A4-033'];
+  assert.equal(entei.nameJa,'エンテイ','A4-033 print identity');
+  assert.equal(entei.hp,110,'A4-033 HP');
+  assert.equal(entei.typeJa,'炎','A4-033 Fire type');
+  assert.equal(entei.stageJa,'たね','A4-033 Basic stage');
+  assert.equal(entei.nationalDexNumber,244,'A4-033 Pokédex number');
+  assert.equal(entei.weaknessText,'水','A4-033 Water Weakness');
+  assert.equal(entei.weaknessValue,'+20','A4-033 Weakness modifier');
+  assert.equal(entei.retreatCost,2,'A4-033 Retreat Cost');
+  assert.deepEqual(entei.retreatEnergyIcons,['無','無'],'A4-033 Retreat icons');
+  assert.deepEqual(
+    [entei.attacks[0].name,entei.attacks[0].damage,entei.attacks[0].cost,entei.attacks[0].effect],
+    ['ストロングフレア','110',{'炎':1,'無':3},'コインを1回投げウラなら、このポケモンからエネルギーをランダムに2個トラッシュ。'],
+    'A4-033 exact Japanese attack fields'
+  );
+  const hoOh=details['A4-034'];
+  assert.equal(hoOh.nameJa,'ホウオウex','A4-034 print identity');
+  assert.equal(hoOh.hp,150,'A4-034 HP');
+  assert.equal(hoOh.typeJa,'炎','A4-034 Fire type');
+  assert.equal(hoOh.stageJa,'たね','A4-034 Basic stage');
+  assert.equal(hoOh.nationalDexNumber,250,'A4-034 Pokédex number');
+  assert.equal(hoOh.weaknessText,'雷','A4-034 Lightning Weakness');
+  assert.equal(hoOh.weaknessValue,'+20','A4-034 Weakness modifier');
+  assert.equal(hoOh.retreatCost,2,'A4-034 Retreat Cost');
+  assert.deepEqual(hoOh.retreatEnergyIcons,['無','無'],'A4-034 Retreat icons');
+  assert.deepEqual(
+    [hoOh.attacks[0].name,hoOh.attacks[0].damage,hoOh.attacks[0].cost,hoOh.attacks[0].effect],
+    ['フェニックスターボ','80',{'無':3},'自分のエネルギーゾーンから炎と水と雷エネルギーを1個ずつ出し、ベンチのたねポケモンに好きなようにつける。'],
+    'A4-034 exact Japanese Energy Zone acceleration attack'
+  );
+  const darumaka=details['A4-035'];
+  assert.equal(darumaka.nameJa,'ダルマッカ','A4-035 print identity');
+  assert.equal(darumaka.hp,70,'A4-035 HP');
+  assert.equal(darumaka.typeJa,'炎','A4-035 Fire type');
+  assert.equal(darumaka.stageJa,'たね','A4-035 Basic stage');
+  assert.equal(darumaka.nationalDexNumber,554,'A4-035 Pokédex number');
+  assert.equal(darumaka.weaknessText,'水','A4-035 Water Weakness');
+  assert.equal(darumaka.weaknessValue,'+20','A4-035 Weakness modifier');
+  assert.equal(darumaka.retreatCost,1,'A4-035 Retreat Cost');
+  assert.deepEqual(darumaka.retreatEnergyIcons,['無'],'A4-035 Retreat icon');
+  assert.deepEqual(
+    [darumaka.attacks[0].name,darumaka.attacks[0].damage,darumaka.attacks[0].cost,darumaka.attacks[0].effect],
+    ['はねまわる','30',{'炎':1,'無':1},''],
+    'A4-035 exact Japanese attack fields'
+  );
+  const darmanitan=details['A4-036'];
+  assert.equal(darmanitan.nameJa,'ヒヒダルマ','A4-036 print identity');
+  assert.equal(darmanitan.hp,120,'A4-036 HP');
+  assert.equal(darmanitan.typeJa,'炎','A4-036 Fire type');
+  assert.equal(darmanitan.stageJa,'1進化','A4-036 Stage 1');
+  assert.equal(darmanitan.nationalDexNumber,555,'A4-036 Pokédex number');
+  assert.equal(darmanitan.weaknessText,'水','A4-036 Water Weakness');
+  assert.equal(darmanitan.weaknessValue,'+20','A4-036 Weakness modifier');
+  assert.equal(darmanitan.retreatCost,2,'A4-036 Retreat Cost');
+  assert.deepEqual(darmanitan.retreatEnergyIcons,['無','無'],'A4-036 Retreat icons');
+  assert.deepEqual(
+    [darmanitan.attacks[0].name,darmanitan.attacks[0].damage,darmanitan.attacks[0].cost,darmanitan.attacks[0].effect],
+    ['ヒートブラスト','70',{'炎':1,'無':2},''],
+    'A4-036 exact Japanese attack fields'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
