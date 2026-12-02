@@ -106,6 +106,49 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3-208": {
+    nameJa: "グズマ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "相手のポケモン全員から「ポケモンのどうぐ」をすべてトラッシュ。"
+  },
+  "A3-209": {
+    nameJa: "リーリエ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "自分の2進化ポケモン1匹のHPを60回復。"
+  },
+  "A3-210": {
+    nameJa: "フシギダネ",
+    nationalDexNumber: 1,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "つるのムチ",
+      cost: { "草": 1, "無": 1 },
+      damage: "40",
+      effect: ""
+    }]
+  },
+  "A3-211": {
+    nameJa: "フシギソウ",
+    nationalDexNumber: 2,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "はっぱカッター",
+      cost: { "草": 1, "無": 2 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+
   "A3-204": {
     nameJa: "ルナアーラex",
     nationalDexNumber: 792,
