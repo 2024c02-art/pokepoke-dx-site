@@ -147,6 +147,37 @@ const TIMEOUT = 45000;
       'the browser must successfully fetch the public A2 collection shard: ' + JSON.stringify(dataResponses));
     assert.deepEqual(pageErrors, [], 'the public app must not throw browser runtime errors: ' + pageErrors.join(' | '));
 
+    // Verify that two selected Energy types survive deck lookup and render in every real UI surface.
+    const dualEnergyUI = await page.evaluate(() => {
+      const manager = eval('accountMgr');
+      const slot = Number(manager.data.activeDeckSlot) || 0;
+      if (!manager.data.decks?.[slot]?.cards?.length) throw new Error('No active deck is available for the dual-Energy browser check');
+      manager.data.decks[slot].energies = ['Water', 'Lightning'];
+      manager.saveCurrent();
+      manager.refreshUI();
+      const homeCandidates = document.querySelectorAll('#home-deck-energies svg').length;
+      const lobbyCandidates = document.querySelectorAll('#lobby-active-deck-energies svg').length;
+      const simulator = eval('battle');
+      simulator.startBattle({ mode: 'cpu' });
+      return {
+        savedEnergyTypes: [...manager.getActiveDeck().energies],
+        homeCandidates,
+        lobbyCandidates,
+        battleEnergyTypes: [...simulator.p.energyTypes],
+        battleCandidates: document.querySelectorAll('#battle-energy-type-pool svg').length,
+        nextGeneratedEnergy: simulator.p.nextEnergy
+      };
+    });
+    assert.deepEqual(dualEnergyUI.savedEnergyTypes, ['Water', 'Lightning'],
+      'the saved active deck must retain both selected Energy types');
+    assert.equal(dualEnergyUI.homeCandidates, 2, 'the Home screen must show both Energy candidates');
+    assert.equal(dualEnergyUI.lobbyCandidates, 2, 'the online lobby must show both Energy candidates');
+    assert.deepEqual(dualEnergyUI.battleEnergyTypes, ['Water', 'Lightning'],
+      'battle initialization must receive both Energy types');
+    assert.equal(dualEnergyUI.battleCandidates, 2, 'the battle Energy Zone must show both candidate icons');
+    assert.ok(['Water', 'Lightning'].includes(dualEnergyUI.nextGeneratedEnergy),
+      'the next generated Energy must be randomly selected from the two saved types');
+
     console.log('[pack browser smoke] REAL OPEN SUCCESS: ' + JSON.stringify({
       packs: [
         { id: 'a1_mewtwo', rendered: mewtwo.resultCards, pointsEarned: afterMewtwo.a1Points - before.a1Points },
@@ -154,6 +185,7 @@ const TIMEOUT = 45000;
       ],
       hourglassesSpent: before.hourglass - afterPalkia.hourglass,
       ownedCardsAdded: afterPalkia.owned - before.owned,
+      dualEnergyUI,
       dataResponses,
       documentResponses
     }));
