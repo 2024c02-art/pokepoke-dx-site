@@ -80,7 +80,8 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
     'A4-015': ['ワタッコ', 'コットンフライト', 'このポケモンがいるかぎり、自分のバトルポケモンのにげるためのエネルギーを、すべてなくす。'],
     'A4-021': ['ツボツボex', 'かたいこうら', 'このポケモンが受けるワザのダメージを-20する。'],
     'A4-023': ['チェリンボ', 'はりきりフルーツ', 'このポケモンに「ポケモンのどうぐ」がついているなら、このポケモンがワザを使うためのエネルギーを、草エネルギー1個ぶん少なくする。'],
-    'A4-029': ['バクフーン', 'バーニングブレス', '自分の番に1回使える。相手のバトルポケモンをやけどにする。']
+    'A4-029': ['バクフーン', 'バーニングブレス', '自分の番に1回使える。相手のバトルポケモンをやけどにする。'],
+    'A4-040': ['ニョロトノ', 'とのさまエール', 'このポケモンがベンチにいるかぎり、自分の「ニョロゾ」から進化するポケモンが使うワザの、相手のバトルポケモンへのダメージを+40する。']
   };
 
   for (const [id, [nameJa, abilityName, effect]] of Object.entries(expected)) {
@@ -101,15 +102,15 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   }
   // Some A3 cards still have unrelated gaps (for example Retreat Cost or attack fields),
   // so this batch must not falsely count them as fully complete Pokémon records.
-  assert.equal(report.summary.completePokemonDetailRecords, 1385);
-  assert.equal(report.summary.incompletePokemonDetailRecords, 2173);
-  assert.equal(report.summary.abilityEntriesMissingFields, 295);
+  assert.equal(report.summary.completePokemonDetailRecords, 1389);
+  assert.equal(report.summary.incompletePokemonDetailRecords, 2169);
+  assert.equal(report.summary.abilityEntriesMissingFields, 294);
   assert.equal(report.summary.pokemonMissingWeaknessRecords, 113);
-  assert.equal(report.summary.pokemonMissingRetreatRecords, 2157);
+  assert.equal(report.summary.pokemonMissingRetreatRecords, 2153);
   assert.equal(report.summary.pokemonMissingAttackRecords, 210);
-  assert.equal(report.summary.attackEntries, 3454);
-  assert.equal(report.summary.attackEntriesMissingEnergyCost, 1990);
-  assert.equal(report.summary.attackEntriesMissingEffectTextField, 1984);
+  assert.equal(report.summary.attackEntries, 3458);
+  assert.equal(report.summary.attackEntriesMissingEnergyCost, 1986);
+  assert.equal(report.summary.attackEntriesMissingEffectTextField, 1980);
   assert.equal(report.summary.attackEntriesMissingDamage, 0);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);

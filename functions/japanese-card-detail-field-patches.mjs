@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A4-037": {
+    nameJa: "クイタラン",
+    nationalDexNumber: 631,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "あぶりやき",
+      cost: { "炎": 2 },
+      damage: "30+",
+      effect: "相手のバトルポケモンがやけどなら、60ダメージ追加。"
+    }]
+  },
+  "A4-038": {
+    nameJa: "ニョロモ",
+    nationalDexNumber: 60,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "みずでっぽう",
+      cost: { "水": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A4-039": {
+    nameJa: "ニョロゾ",
+    nationalDexNumber: 61,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "スプラッシュ",
+      cost: { "水": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A4-040": {
+    nameJa: "ニョロトノ",
+    nationalDexNumber: 186,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ハイパーボイス",
+      cost: { "水": 1, "無": 1 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+
   "A4-033": {
     nameJa: "エンテイ",
     nationalDexNumber: 244,

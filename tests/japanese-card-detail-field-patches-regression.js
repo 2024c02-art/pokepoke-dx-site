@@ -2739,6 +2739,55 @@ const assert=require('node:assert/strict');
     'A4-036 exact Japanese attack fields'
   );
 
+  const heatmor=details['A4-037'];
+  assert.equal(heatmor.nameJa,'クイタラン','A4-037 print identity');
+  assert.equal(heatmor.hp,90,'A4-037 HP');
+  assert.equal(heatmor.typeJa,'炎','A4-037 Fire type');
+  assert.equal(heatmor.stageJa,'たね','A4-037 Basic stage');
+  assert.equal(heatmor.nationalDexNumber,631,'A4-037 Pokédex number');
+  assert.equal(heatmor.weaknessText,'水','A4-037 Water Weakness');
+  assert.equal(heatmor.weaknessValue,'+20','A4-037 Weakness modifier');
+  assert.equal(heatmor.retreatCost,2,'A4-037 Retreat Cost');
+  assert.deepEqual(heatmor.retreatEnergyIcons,['無','無'],'A4-037 Retreat icons');
+  assert.deepEqual([heatmor.attacks[0].name,heatmor.attacks[0].damage,heatmor.attacks[0].cost,heatmor.attacks[0].effect],
+    ['あぶりやき','30+',{'炎':2},'相手のバトルポケモンがやけどなら、60ダメージ追加。'],'A4-037 attack fields');
+  const poliwag=details['A4-038'];
+  assert.equal(poliwag.nameJa,'ニョロモ','A4-038 print identity');
+  assert.equal(poliwag.hp,60,'A4-038 HP');
+  assert.equal(poliwag.typeJa,'水','A4-038 Water type');
+  assert.equal(poliwag.stageJa,'たね','A4-038 Basic stage');
+  assert.equal(poliwag.nationalDexNumber,60,'A4-038 Pokédex number');
+  assert.equal(poliwag.weaknessText,'雷','A4-038 Lightning Weakness');
+  assert.equal(poliwag.weaknessValue,'+20','A4-038 Weakness modifier');
+  assert.equal(poliwag.retreatCost,1,'A4-038 Retreat Cost');
+  assert.deepEqual(poliwag.retreatEnergyIcons,['無'],'A4-038 Retreat icon');
+  assert.deepEqual([poliwag.attacks[0].name,poliwag.attacks[0].damage,poliwag.attacks[0].cost,poliwag.attacks[0].effect],
+    ['みずでっぽう','20',{'水':1},''],'A4-038 attack fields');
+  const poliwhirl=details['A4-039'];
+  assert.equal(poliwhirl.nameJa,'ニョロゾ','A4-039 print identity');
+  assert.equal(poliwhirl.hp,90,'A4-039 HP');
+  assert.equal(poliwhirl.typeJa,'水','A4-039 Water type');
+  assert.equal(poliwhirl.stageJa,'1進化','A4-039 Stage 1');
+  assert.equal(poliwhirl.nationalDexNumber,61,'A4-039 Pokédex number');
+  assert.equal(poliwhirl.weaknessText,'雷','A4-039 Lightning Weakness');
+  assert.equal(poliwhirl.weaknessValue,'+20','A4-039 Weakness modifier');
+  assert.equal(poliwhirl.retreatCost,1,'A4-039 Retreat Cost');
+  assert.deepEqual(poliwhirl.retreatEnergyIcons,['無'],'A4-039 Retreat icon');
+  assert.deepEqual([poliwhirl.attacks[0].name,poliwhirl.attacks[0].damage,poliwhirl.attacks[0].cost,poliwhirl.attacks[0].effect],
+    ['スプラッシュ','30',{'水':1},''],'A4-039 attack fields');
+  const politoed=details['A4-040'];
+  assert.equal(politoed.nameJa,'ニョロトノ','A4-040 print identity');
+  assert.equal(politoed.hp,140,'A4-040 HP');
+  assert.equal(politoed.typeJa,'水','A4-040 Water type');
+  assert.equal(politoed.stageJa,'2進化','A4-040 Stage 2');
+  assert.equal(politoed.nationalDexNumber,186,'A4-040 Pokédex number');
+  assert.equal(politoed.weaknessText,'雷','A4-040 Lightning Weakness');
+  assert.equal(politoed.weaknessValue,'+20','A4-040 Weakness modifier');
+  assert.equal(politoed.retreatCost,1,'A4-040 Retreat Cost');
+  assert.deepEqual(politoed.retreatEnergyIcons,['無'],'A4-040 Retreat icon');
+  assert.deepEqual([politoed.attacks[0].name,politoed.attacks[0].damage,politoed.attacks[0].cost,politoed.attacks[0].effect],
+    ['ハイパーボイス','60',{'水':1,'無':1},''],'A4-040 attack fields');
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
