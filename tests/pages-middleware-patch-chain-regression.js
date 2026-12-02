@@ -22,6 +22,7 @@ const assert=require('node:assert/strict');
     ['Moltres ex Inferno Dance',(await import('../functions/moltres-inferno-dance.mjs')).patchMoltresInfernoDance],
     ['next-turn team attack bonus',(await import('../functions/next-turn-team-attack-bonus.mjs')).patchNextTurnTeamAttackBonus],
     ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime],
+    ['pack catalogue runtime',(await import('../functions/pack-catalogue-runtime.mjs')).patchPackCatalogueRuntime],
     ['pack opening cancellation',(await import('../functions/pack-open-cancellation.mjs')).patchPackOpenCancellation],
     ['card verification/playability separation',(await import('../functions/card-verification-playability.mjs')).patchCardVerificationPlayability]
   ];

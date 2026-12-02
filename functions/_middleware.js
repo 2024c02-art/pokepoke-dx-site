@@ -15,6 +15,7 @@ import { patchEnergyBlender } from './energy-blender.mjs';
 import { patchMoltresInfernoDance } from './moltres-inferno-dance.mjs';
 import { patchNextTurnTeamAttackBonus } from './next-turn-team-attack-bonus.mjs';
 import { patchPackDataProxyRuntime } from './pack-data-proxy-runtime.mjs';
+import { patchPackCatalogueRuntime } from './pack-catalogue-runtime.mjs';
 import { patchCelesteelaUltraThrusters } from './celesteela-ultra-thrusters.mjs';
 import { patchActiveDarknessRetreatReduction } from './bombirdier-retreat-reduction.mjs';
 import { patchPassionateVoice } from './passionate-voice.mjs';
@@ -99,6 +100,7 @@ export async function onRequest(context) {
     ['Skeledirge Passionate Voice', patchPassionateVoice],
     ['Passimian Off-Road Pass', patchPassimianOffroadPass],
     ['pack card-data loader', patchPackDataProxyRuntime],
+    ['pack catalogue runtime', patchPackCatalogueRuntime],
     ['pack opening request cancellation', patchPackOpenCancellation],
     ['card verification/playability separation', patchCardVerificationPlayability]
   ];

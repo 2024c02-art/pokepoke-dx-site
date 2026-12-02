@@ -15,7 +15,7 @@ const TIMEOUT = 45000;
 
   page.on('response', response => {
     const url = response.url();
-    if (/\/api\/card-data\/(?:a1|a2)\/collection/.test(url)) {
+    if (/\/api\/card-data\/(?:a1|a2)\/(?:collection|gameplay)/.test(url)) {
       dataResponses.push({
         status: response.status(),
         source: response.headers()['x-card-data-source'] || null,
@@ -117,6 +117,13 @@ const TIMEOUT = 45000;
     // Verify the in-pack catalogue before opening: the public collection list must render cards.
     const mewtwoTile = page.locator('#pack-grid .pack-3d').filter({ hasText: '最強の遺伝子 ミュウツー' }).first();
     await mewtwoTile.getByRole('button', { name: /収録カードを見る/ }).click({ timeout: TIMEOUT });
+    // The catalogue modal must show a visible loading state immediately.
+    await page.waitForFunction(() => {
+      const modal = document.getElementById('modal-pack-cards');
+      const grid = document.getElementById('game-pack-cards-grid');
+      return !!modal && !modal.classList.contains('hidden') &&
+        !!grid && grid.querySelectorAll(':scope > div').length > 0;
+    }, null, { timeout: 10000 });
     await page.waitForFunction(() => {
       const modal = document.getElementById('modal-pack-cards');
       const grid = document.getElementById('game-pack-cards-grid');
@@ -233,6 +240,9 @@ const TIMEOUT = 45000;
         id, hidden: document.getElementById(id)?.classList.contains('hidden')
       })),
       summary: document.getElementById('pack-result-summary')?.textContent || '',
+      catalogueModalHidden: document.getElementById('modal-pack-cards')?.classList.contains('hidden') ?? null,
+      catalogueCount: document.getElementById('pack-cards-count')?.textContent || '',
+      catalogueGridText: document.getElementById('game-pack-cards-grid')?.innerText?.slice(0,500) || '',
       toast: document.getElementById('modal-result')?.textContent || '',
       title: document.title,
       bodyText: (document.body?.innerText || '').slice(0, 700),
