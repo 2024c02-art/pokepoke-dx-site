@@ -125,6 +125,21 @@ const assert=require('node:assert/strict');
     ['ライトニングランサー','100',{'雷':2,'無':1},'相手のベンチポケモンがランダムに3回選ばれ、選ばれたポケモン全員にも、選ばれた回数×20ダメージ。'],
     'Mega Ampharos ex exact Japanese attack fields'
   );
+  const megaAltaria=details['B1-102'];
+  assert.equal(megaAltaria.nameJa,'メガチルタリスex','Mega Altaria ex print identity');
+  assert.equal(megaAltaria.hp,190,'Mega Altaria ex HP');
+  assert.equal(megaAltaria.typeJa,'超','Mega Altaria ex Psychic type');
+  assert.equal(megaAltaria.stageJa,'1進化','Mega Altaria ex evolution stage');
+  assert.equal(megaAltaria.nationalDexNumber,334,'Mega Altaria ex Pokédex number');
+  assert.equal(megaAltaria.weaknessText,'鋼','Mega Altaria ex Steel Weakness');
+  assert.equal(megaAltaria.weaknessValue,'+20','Mega Altaria ex Weakness modifier');
+  assert.equal(megaAltaria.retreatCost,1,'Mega Altaria ex Retreat Cost');
+  assert.deepEqual(megaAltaria.retreatEnergyIcons,['無'],'Mega Altaria ex Retreat icon');
+  assert.deepEqual(
+    [megaAltaria.attacks[0].name,megaAltaria.attacks[0].damage,megaAltaria.attacks[0].cost,megaAltaria.attacks[0].effect],
+    ['メガハーモニー','40+',{'超':2},'自分のベンチポケモンの数×30ダメージ追加。'],
+    'Mega Altaria ex exact Japanese attack fields'
+  );
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

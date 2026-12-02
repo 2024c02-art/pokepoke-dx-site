@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,124**
-- Pokémon with one or more detail-field gaps to review: **2,431**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,128**
+- Pokémon with one or more detail-field gaps to review: **2,430**
 - Pokémon records missing attack entries: **228**
-- Attack entries missing Energy-cost data: **2,229** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,223**
+- Attack entries missing Energy-cost data: **2,228** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,222**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **128** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
-- Pokémon records missing Retreat Cost data: **2,409**
+- Pokémon records missing Retreat Cost data: **2,408**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1200,3 +1200,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex number 9 and regression assertions for card identity, HP, Weakness/modifier, Retreat icons, Energy cost, damage, and Japanese effect text. Added B1a-020 to the global detail completeness regression.
 - Audit delta from the previous verified main baseline: **1,126 complete / 2,432 incomplete → 1,127 complete / 2,431 incomplete** Pokémon records; missing Retreat Costs **2,410 → 2,409**; missing attack Energy costs **2,230 → 2,229**; missing attack effect-text fields **2,224 → 2,223**.
 - Sources: Japanese card-face image and B1a-020 page https://www.pokemontcgpocket.app/ja/card/B1a-020 (community-maintained reference page; card-face image checked); independent cross-check https://tcgpocket.centropkmn.com/ja_JP/b1a/020-mega-blastoise-ex.
+
+
+## Verified Japanese detail correction — B1-102 メガチルタリスex（2026-12-02）
+
+- Completed the remaining print-level fields for B1-102 from the Japanese card-face image: Steel Weakness (+20), Retreat Cost 1, and Psychic ×2 attack Energy cost.
+- Preserved the printed メガハーモニー attack at 40+ damage with the exact effect text: add 30 damage for each of your Benched Pokémon. Existing HP 190, Psychic type, and Stage 1 classification were retained after comparison.
+- Added National Pokédex number 334, verified against the Pokémon Card Game Trainers Website, and added field-level regression assertions for card identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icons, Energy cost, damage, and Japanese effect text.
+- Added B1-102 to the global detail completeness regression. Audit delta: **1,127 complete / 2,431 incomplete → 1,128 complete / 2,430 incomplete** Pokémon records; missing Retreat Costs **2,409 → 2,408**; missing attack Energy costs **2,229 → 2,228**; missing attack effect-text fields **2,223 → 2,222**.
+- Sources: Japanese card detail/image https://www.pokemontcgpocket.app/ja/card/B1-102; independent card-face cross-check https://game8.jp/pokemon-tcg-pocket/711010 and https://gamevika.com/ja/ptcgp/card/b1-102-mega-altaria-ex; National Pokédex number confirmed by https://www.pokemon-card.com/card-search/details.php/card/42365. The Mega Altaria print-detail databases are community-maintained references, not official Pokémon publications.
