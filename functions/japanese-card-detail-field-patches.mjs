@@ -106,6 +106,67 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3-204": {
+    nameJa: "ルナアーラex",
+    nationalDexNumber: 792,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ルナブラスト",
+      cost: { "超": 1, "無": 2 },
+      damage: "100",
+      effect: ""
+    }]
+  },
+  "A3-205": {
+    nameJa: "ナゲツケサルex",
+    nationalDexNumber: 766,
+    weaknessText: "超",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ちきゅうなげ",
+      cost: { "闘": 1, "無": 1 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+  "A3-206": {
+    nameJa: "アローラベトベトンex",
+    nationalDexNumber: 89,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ケミカルパニック",
+      cost: { "悪": 2, "無": 1 },
+      damage: "80",
+      effect: "どく・やけど・ねむり・マヒ・こんらんの中からランダムに1つが選ばれ、相手のバトルポケモンをその特殊状態にする。すでに受けている特殊状態は、選ばれない。"
+    }]
+  },
+  "A3-207": {
+    nameJa: "ソルガレオex",
+    nationalDexNumber: 791,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ソルブレイク",
+      cost: { "鋼": 2 },
+      damage: "120",
+      effect: "このポケモンにも10ダメージ。"
+    }]
+  },
+
   "A3-200": {
     nameJa: "ガオガエンex",
     nationalDexNumber: 727,
