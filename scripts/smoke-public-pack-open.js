@@ -217,6 +217,93 @@ const TIMEOUT = 45000;
     assert.ok(['Water', 'Lightning'].includes(dualEnergyUI.nextGeneratedEnergy),
       'the next generated Energy must be randomly selected from the two saved types');
 
+    // Exercise the real active-field attack button and verify real HP reduction.
+    const battleAttack = await page.evaluate(async () => {
+      const simulator = eval('battle');
+      const manager = eval('accountMgr');
+      const deck = manager.getActiveDeck();
+      await simulator.loadBattleDeckGameplay(deck.cards, simulator.sessionId);
+      const attacker = deck.cards.map(id => CARD_MAP[id]).find(card =>
+        card?.category === 'Pokemon' &&
+        card.stage === 'Basic' &&
+        Array.isArray(card.attacks) &&
+        card.attacks[0] &&
+        Number(card.attacks[0].damage) > 0 &&
+        Array.isArray(card.attacks[0].cost) &&
+        card.attacks[0].cost.length > 0 &&
+        !card.attacks[0].unsupportedEffect &&
+        !card.attacks[0].genericEffect &&
+        !card.attacks[0].fx &&
+        !String(card.attacks[0].text || '').trim()
+      );
+      if (!attacker) throw new Error('Active deck has no Basic Pokémon with a plain damage attack for the browser check.');
+      const attack = attacker.attacks[0];
+      const defender = deck.cards.map(id => CARD_MAP[id]).find(card =>
+        card?.category === 'Pokemon' && card.id !== attacker.id
+      );
+      if (!defender) throw new Error('Active deck has no second Pokémon available for the browser check.');
+
+      simulator.p.active = simulator.createInst(attacker.id, 0);
+      simulator.p.active.energies = [...attack.cost];
+      simulator.p.active.status = null;
+      simulator.p.bench = [];
+      simulator.o.active = simulator.createInst(defender.id, 0);
+      simulator.o.active.hp = 999;
+      simulator.o.active.maxHp = 999;
+      simulator.o.active.status = null;
+      simulator.o.bench = [];
+      simulator.phase = 'play';
+      simulator.turn = 2;
+      simulator.currentSide = 'player';
+      simulator.isFirstTurnPlayer = true;
+      simulator.actionLocked = false;
+      simulator.pendingSelfKO = false;
+      simulator.over = false;
+      simulator.promotionModalOpen = false;
+      simulator.pendingBattleCardLoads?.clear();
+      simulator.render();
+      simulator.inspectFieldPokemon('player', 'active', 0);
+      return {
+        attackerId: attacker.id,
+        attackerName: attacker.jpName || attacker.name,
+        attackName: attack.name,
+        attackDamage: Number(attack.damage),
+        attackCost: [...attack.cost],
+        defenderId: defender.id,
+        defenderName: defender.jpName || defender.name,
+        defenderHpBefore: simulator.o.active.hp
+      };
+    });
+    await page.waitForFunction(() => {
+      const modal = document.getElementById('modal-card-detail');
+      return !!modal && !modal.classList.contains('hidden') &&
+        !!document.querySelector('#modal-card-actions button[onclick*="battle.attack"]');
+    }, null, { timeout: TIMEOUT });
+    const liveAttackButton = page.locator('#modal-card-actions button[onclick*="battle.attack"]').first();
+    const liveAttackButtonState = await liveAttackButton.evaluate(button => ({
+      text: (button.textContent || '').trim(),
+      disabled: !!button.disabled,
+      title: button.title || ''
+    }));
+    assert.equal(liveAttackButtonState.disabled, false,
+      'a properly prepared active Pokémon must have an enabled attack button: ' + JSON.stringify({
+        battleAttack, liveAttackButtonState
+      }));
+    await liveAttackButton.click({ timeout: TIMEOUT });
+    await page.waitForFunction(
+      beforeHp => Number(eval('battle').o.active?.hp || 999) < beforeHp,
+      battleAttack.defenderHpBefore,
+      { timeout: TIMEOUT }
+    );
+    const battleAttackResult = await page.evaluate(() => ({
+      defenderHpAfter: eval('battle').o.active.hp,
+      currentSide: eval('battle').currentSide,
+      recentLog: (eval('battle').logs || []).slice(0, 3)
+    }));
+    assert.ok(battleAttackResult.defenderHpAfter < battleAttack.defenderHpBefore,
+      'clicking the real attack button must reduce the opposing Active Pokémon HP: ' +
+      JSON.stringify({ battleAttack, battleAttackResult }));
+
     console.log('[pack browser smoke] REAL OPEN SUCCESS: ' + JSON.stringify({
       packs: [
         { id: 'a1_mewtwo', rendered: mewtwo.resultCards, pointsEarned: afterMewtwo.a1Points - before.a1Points },
@@ -225,6 +312,7 @@ const TIMEOUT = 45000;
       hourglassesSpent: before.hourglass - afterPalkia.hourglass,
       ownedCardsAdded: afterPalkia.owned - before.owned,
       dualEnergyUI,
+      battleAttack: { ...battleAttack, ...battleAttackResult, attackButton: liveAttackButtonState },
       dataResponses,
       documentResponses
     }));
