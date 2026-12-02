@@ -106,6 +106,67 @@ const japaneseCardDetailFieldPatches = {
       effect: "このポケモンにも10ダメージ。"
     }]
   },
+  "A3-236": {
+    nameJa: "ガラガラex",
+    nationalDexNumber: 105,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ホネブーメラン",
+      cost: { "闘": 2 },
+      damage: "80x",
+      effect: "コインを2回投げ、オモテの数×80ダメージ。"
+    }]
+  },
+  "A3-237": {
+    nameJa: "プクリンex",
+    nationalDexNumber: 40,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "スリーピーソング",
+      cost: { "無": 3 },
+      damage: "80",
+      effect: "相手のバトルポケモンをねむりにする。"
+    }]
+  },
+  "A3-238": {
+    nameJa: "ルナアーラex",
+    nationalDexNumber: 792,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ルナブラスト",
+      cost: { "超": 1, "無": 2 },
+      damage: "100",
+      effect: ""
+    }]
+  },
+  "A3-239": {
+    nameJa: "ソルガレオex",
+    nationalDexNumber: 791,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ソルブレイク",
+      cost: { "鋼": 2 },
+      damage: "120",
+      effect: "このポケモンにも10ダメージ。"
+    }]
+  },
+
   "A3-232": {
     nameJa: "カメックスex",
     nationalDexNumber: 9,
