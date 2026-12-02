@@ -272,6 +272,23 @@ const assert=require('node:assert/strict');
       id+' exact Japanese attack fields'
     );
   }
+  for (const id of ['B1a-076','B1a-083']) {
+    const venusaur=details[id];
+    assert.equal(venusaur.nameJa,'メガフシギバナex',id+' print identity');
+    assert.equal(venusaur.hp,240,id+' HP');
+    assert.equal(venusaur.typeJa,'草',id+' Grass type');
+    assert.equal(venusaur.stageJa,'2進化',id+' Stage 2');
+    assert.equal(venusaur.nationalDexNumber,3,id+' Pokédex number');
+    assert.equal(venusaur.weaknessText,'炎',id+' Fire Weakness');
+    assert.equal(venusaur.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(venusaur.retreatCost,4,id+' Retreat Cost');
+    assert.deepEqual(venusaur.retreatEnergyIcons,['無','無','無','無'],id+' Retreat icons');
+    assert.deepEqual(
+      [venusaur.attacks[0].name,venusaur.attacks[0].damage,venusaur.attacks[0].cost,venusaur.attacks[0].effect],
+      ['クライシスブルーム','120',{'草':2,'無':2},'相手のバトルポケモンをどくとねむりにする。'],
+      id+' exact Japanese attack fields'
+    );
+  }
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

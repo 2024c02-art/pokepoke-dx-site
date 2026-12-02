@@ -9,6 +9,36 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "B1a-076": {
+    nameJa: "メガフシギバナex",
+    nationalDexNumber: 3,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 4,
+    retreatEnergyIcons: ["無", "無", "無", "無"],
+    attacks: [{
+      name: "クライシスブルーム",
+      cost: { "草": 2, "無": 2 },
+      damage: "120",
+      effect: "相手のバトルポケモンをどくとねむりにする。"
+    }]
+  },
+  "B1a-083": {
+    nameJa: "メガフシギバナex",
+    nationalDexNumber: 3,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 4,
+    retreatEnergyIcons: ["無", "無", "無", "無"],
+    attacks: [{
+      name: "クライシスブルーム",
+      cost: { "草": 2, "無": 2 },
+      damage: "120",
+      effect: "相手のバトルポケモンをどくとねむりにする。"
+    }]
+  },
   "B1-262": {
     nameJa: "メガアブソルex",
     nationalDexNumber: 359,
