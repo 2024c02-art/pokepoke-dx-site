@@ -76,6 +76,49 @@ const japaneseCardDetailFieldPatches = {
       effect: "自分のベンチポケモンがダメージを受けているなら、50ダメージ追加。"
     }]
   },
+  "A3-188": {
+    nameJa: "アローラベトベトンex",
+    nationalDexNumber: 89,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ケミカルパニック",
+      cost: { "悪": 2, "無": 1 },
+      damage: "80",
+      effect: "どく・やけど・ねむり・マヒ・こんらんの中からランダムに1つが選ばれ、相手のバトルポケモンをその特殊状態にする。すでに受けている特殊状態は、選ばれない。"
+    }]
+  },
+  "A3-189": {
+    nameJa: "ソルガレオex",
+    nationalDexNumber: 791,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ソルブレイク",
+      cost: { "鋼": 2 },
+      damage: "120",
+      effect: "このポケモンにも10ダメージ。"
+    }]
+  },
+  "A3-190": {
+    nameJa: "アセロラ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "ダメージを受けている自分の「シロデスナ」または「ミミッキュ」を1匹選び、選んだポケモンが受けているダメージを40、相手のバトルポケモンに移し替える。"
+  },
+  "A3-191": {
+    nameJa: "イリマ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "ダメージを受けている自分の無色ポケモンを1匹選び、手札にもどす。"
+  },
+
   "A3-184": {
     nameJa: "ヨワシex",
     nationalDexNumber: 746,
