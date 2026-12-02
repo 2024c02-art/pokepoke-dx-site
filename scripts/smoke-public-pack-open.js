@@ -281,9 +281,16 @@ const TIMEOUT = 45000;
       }
       const attackSource = simulator.attack.toString();
       const geUseAt = attackSource.indexOf('ge.discardOpponentActiveToolsBeforeDamage');
+      const geTokens = [...attackSource.matchAll(/\\bge\\b/g)].map(match => match.index);
+      const geDeclarations = [...attackSource.matchAll(/\\b(?:const|let|var)\\s+ge\\s*=/g)].map(match => match.index);
       const runtimePatchProbe = {
         htmlMarker: document.documentElement.outerHTML.includes('battle attack state unification patch v2'),
         attackMethodHasGeDeclaration: attackSource.includes('const ge=atk.genericEffect||{};'),
+        geUseAt,
+        geDeclarations,
+        geTokens,
+        tokensBeforeFirstDeclaration: geTokens.filter(index => !geDeclarations.length || index < geDeclarations[0]).map(index =>
+          attackSource.slice(Math.max(0,index-100),Math.min(attackSource.length,index+160))),
         geUseSnippet: geUseAt >= 0 ? attackSource.slice(Math.max(0,geUseAt-650),geUseAt+950) : attackSource.slice(0,1200)
       };
       const availability = simulator.getAttackAvailability('player', simulator.p.active, attack);
