@@ -1859,6 +1859,47 @@ const assert=require('node:assert/strict');
     assert.equal(card.cardEffectText,effect,id+' exact Japanese Supporter effect');
   }
 
+  const a3GuardianFinishBatch = {
+    'A3-198': {
+      name:'ジュナイパーex',hp:170,type:'草',stage:'2進化',dex:724,weakness:'炎',retreat:1,
+      attacks:[
+        ['きずをうちぬく','',{'無':2},'ダメージを受けている相手のポケモン1匹に100ダメージ。'],
+        ['はっぱカッター','80',{'草':2},'']
+      ]
+    },
+    'A3-199': {
+      name:'ダダリンex',hp:140,type:'草',stage:'たね',dex:781,weakness:'炎',retreat:2,
+      attacks:[['アンカーショット','80',{'草':2,'無':1},'次の相手の番、このワザを受けたポケモンはにげるができない。']]
+    }
+  };
+  for (const [id,record] of Object.entries(a3GuardianFinishBatch)) {
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,record.attacks.length,id+' attack count');
+    assert.deepEqual(card.attacks.map(attack=>[attack.name,attack.damage,attack.cost,attack.effect]),record.attacks,id+' exact Japanese attack fields');
+  }
+  const verifiedA3SupportersFinish={
+    'A3-196':['マオ','サポート','自分の「マシェード」または「アマージョ」1匹のHPをすべて回復。その後、そのポケモンからエネルギーをすべてトラッシュ。'],
+    'A3-197':['リーリエ','サポート','自分の2進化ポケモン1匹のHPを60回復。']
+  };
+  for(const [id,[name,subtype,effect]] of Object.entries(verifiedA3SupportersFinish)){
+    const card=details[id];
+    assert.ok(card,id+' Trainer print exists');
+    assert.equal(card.nameJa,name,id+' Trainer name');
+    assert.equal(card.trainerTypeJa,subtype,id+' Trainer subtype');
+    assert.equal(card.cardEffectAvailable,true,id+' Trainer effect availability');
+    assert.equal(card.cardEffectText,effect,id+' exact Japanese Supporter effect');
+  }
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
