@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,130**
-- Pokémon with one or more detail-field gaps to review: **2,428**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,132**
+- Pokémon with one or more detail-field gaps to review: **2,426**
 - Pokémon records missing attack entries: **228**
-- Attack entries missing Energy-cost data: **2,226** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,220**
+- Attack entries missing Energy-cost data: **2,224** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,218**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **127** (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
-- Pokémon records missing Retreat Cost data: **2,406**
+- Pokémon records missing Retreat Cost data: **2,404**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
@@ -1227,3 +1227,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex number 208, confirmed by the Pokémon Card Game Trainers Website, and added full field-level regression assertions for identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icons, Energy cost, damage, and Japanese effect text.
 - Added B1a-052 to the global detail completeness regression. Audit delta: **1,129 complete / 2,429 incomplete → 1,130 complete / 2,428 incomplete** Pokémon records; missing Weakness fields **128 → 127**; missing Retreat Costs **2,407 → 2,406**; missing attack Energy costs **2,227 → 2,226**; missing attack effect-text fields **2,221 → 2,220**.
 - Sources: Japanese card detail/image https://www.pokemontcgpocket.app/ja/card/B1a-052; card image and field cross-check https://shop.anime-matsuri.com/en/blogs/ニュース/ポケポケ-波動ビート-カードリスト and https://game8.jp/pokemon-tcg-pocket/750463; matching print/detail cross-check https://tcgpocket.centropkmn.com/ja_JP/b1a/080-mega-steelix-ex; National Pokédex number confirmed by https://www.pokemon-card.com/card-search/details.php/card/35198/. Mega Steelix detail sources are community-maintained references, not official Pokémon publications.
+
+
+## Verified Japanese detail corrections — B1-251 / B1-272 メガカイロスex (2026-12-02)
+
+- Completed both alternate-art print records from their individual Japanese print pages and card-face references. Each matches the already verified B1-002 print: HP170, Grass type, Basic stage, Fire Weakness (+20), Retreat Cost 2, and クリティカルシザー at 80+ damage (Grass ×2 + Colorless ×1; add 70 on a coin-flip heads).
+- Added National Pokédex number 127 for both print IDs and full regression assertions for identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icons, Energy cost, damage, and exact Japanese effect text.
+- Added B1-251 and B1-272 to the global detail completeness regression. Audit delta: **1,130 complete / 2,428 incomplete → 1,132 complete / 2,426 incomplete** Pokémon records; missing Retreat Costs **2,406 → 2,404**; missing attack Energy costs **2,226 → 2,224**; missing attack effect-text fields **2,220 → 2,218**. Null Weakness records remain **127** because both previous records contained the modifier without the Weakness type, rather than a null field.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/B1-251 and https://www.pokemontcgpocket.app/ja/card/B1-272; card-face image https://gamepedia.jp/pokemon-tcgp/card/12194; independent print-level cross-checks https://pokemonlore.com/ja/tcg-pocket/b1-251, https://pokemonlore.com/ja/tcg-pocket/b1-272, and https://tcgpocket.centropkmn.com/ja_JP/b1/272-mega-pinsir-ex. These card databases are community-maintained references, not official Pokémon publications.

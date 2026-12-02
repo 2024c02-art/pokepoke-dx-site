@@ -124,6 +124,38 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+
+  "B1-251": {
+    nameJa: "メガカイロスex",
+    nationalDexNumber: 127,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "クリティカルシザー",
+      cost: { "草": 2, "無": 1 },
+      damage: "80+",
+      effect: "コインを1回投げオモテなら、70ダメージ追加。"
+    }]
+  },
+  "B1-272": {
+    nameJa: "メガカイロスex",
+    nationalDexNumber: 127,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "クリティカルシザー",
+      cost: { "草": 2, "無": 1 },
+      damage: "80+",
+      effect: "コインを1回投げオモテなら、70ダメージ追加。"
+    }]
+  },
+
   "B1-002": {
     nameJa: "メガカイロスex",
     hp: 170,

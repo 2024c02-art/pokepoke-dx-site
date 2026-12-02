@@ -73,6 +73,23 @@ const assert=require('node:assert/strict');
     ['クリティカルシザー','80+',{'草':2,'無':1},'コインを1回投げオモテなら、70ダメージ追加。'],
     'Mega Pinsir ex exact Japanese attack fields'
   );
+  for (const [id,variantLabel] of [['B1-251','Mega Pinsir full-art'],['B1-272','Mega Pinsir special-art']]) {
+    const pinsir=details[id];
+    assert.equal(pinsir.nameJa,'メガカイロスex',id+' print identity');
+    assert.equal(pinsir.hp,170,id+' HP');
+    assert.equal(pinsir.typeJa,'草',id+' Grass type');
+    assert.equal(pinsir.stageJa,'たね',id+' Basic stage');
+    assert.equal(pinsir.nationalDexNumber,127,id+' Pokédex number');
+    assert.equal(pinsir.weaknessText,'炎',id+' Fire Weakness');
+    assert.equal(pinsir.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(pinsir.retreatCost,2,id+' Retreat Cost');
+    assert.deepEqual(pinsir.retreatEnergyIcons,['無','無'],id+' Retreat icons');
+    assert.deepEqual(
+      [pinsir.attacks[0].name,pinsir.attacks[0].damage,pinsir.attacks[0].cost,pinsir.attacks[0].effect],
+      ['クリティカルシザー','80+',{'草':2,'無':1},'コインを1回投げオモテなら、70ダメージ追加。'],
+      id+' exact Japanese attack fields'
+    );
+  }
   const megaBlastoise=details['B1a-020'];
   assert.equal(megaBlastoise.nameJa,'メガカメックスex','Mega Blastoise ex print identity');
   assert.equal(megaBlastoise.hp,230,'Mega Blastoise ex HP');
