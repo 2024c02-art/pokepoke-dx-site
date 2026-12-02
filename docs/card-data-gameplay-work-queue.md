@@ -16,7 +16,7 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Attack entries missing Energy-cost data: **2,204** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
 - Attack entries missing an explicit effect-text field: **2,198**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **125** (after the B1a-080 and B1a-086 alternate-art Weakness fields were completed; remaining null Weakness fields are still separately audited) (the remaining null Weakness fields; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
+- Pokémon records missing Weakness data: **125** (after completing the previously null Weakness fields on B1a-080 and B1a-086; malformed value-only `+20` entries on Darkrai and A3-001 to A3-008 are separately corrected)
 - Pokémon records missing Retreat Cost data: **2,384**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
@@ -1313,5 +1313,5 @@ Suggested implementation sequence: reusable target/selection resolver → random
 
 - Completed both alternate-art print records from their individual Japanese pages and matching card-face data. Each matches the previously verified B1a-052 print: HP220, Steel type, Stage 1, Fire Weakness (+20), Retreat Cost 4, and アダマントローリング at 120 damage (Steel ×2 + Colorless ×2; on the opponent's next turn, reduce attack damage done to this Pokémon by 20 and remove all Weakness effects).
 - Added National Pokédex number 208 for both print IDs and full regression assertions for identity, HP, type, stage, Pokédex number, Weakness/modifier, Retreat icons, Energy cost, damage, and exact Japanese effect text.
-- Added B1a-080 and B1a-086 to the global detail completeness regression. Audit delta: **1,150 complete / 2,408 incomplete → 1,152 complete / 2,406 incomplete** Pokémon records; missing Retreat Costs **2,386 → 2,384**; missing attack Energy costs **2,206 → 2,204**; missing attack effect-text fields **2,200 → 2,198**. Null Weakness records remain **127** because the raw records contained the modifier but not the Weakness type.
+- Added B1a-080 and B1a-086 to the global detail completeness regression. Audit delta: **1,150 complete / 2,408 incomplete → 1,152 complete / 2,406 incomplete** Pokémon records; missing Retreat Costs **2,386 → 2,384**; missing attack Energy costs **2,206 → 2,204**; missing attack effect-text fields **2,200 → 2,198**. Null Weakness records decreased **127 → 125** because the raw records for both prints had null Weakness fields; the patches complete Fire Weakness (+20) on each.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/B1a-080 and https://www.pokemontcgpocket.app/ja/card/B1a-086; card-face and full-field cross-checks https://tcgpocket.centropkmn.com/ja_JP/b1a/080-mega-steelix-ex, https://game8.jp/pokemon-tcg-pocket/750463, and https://gamewith.jp/pokemon-tcg-pocket/536258. These are community-maintained references, not official Pokémon publications.
