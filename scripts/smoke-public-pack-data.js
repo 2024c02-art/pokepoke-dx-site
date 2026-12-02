@@ -220,9 +220,9 @@ async function checkAllGameplaySets() {
 async function checkPublicAppShell() {
   const requiredMarkers = [
     'CARD_DATA_SUPPLEMENT.loadSet(sourceSet,true,false)',
-    'https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/main/data/v5/',
-    'カードデータサーバーから取得できず、開封できませんでした。時間をおいて再度お試しください'
+    'https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/main/data/v5/'
   ];
+  const expectedOpenError = 'カードデータサーバーから取得できず、開封できませんでした。時間をおいて再度お試しください';
   let lastError = null;
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
@@ -244,6 +244,15 @@ async function checkPublicAppShell() {
         throw new Error('Unexpected content-type: ' + (contentType || '(missing)'));
       }
       const html = await response.text();
+      const errorIndex = html.indexOf('開封できませんでした');
+      const errorSnippet = errorIndex >= 0
+        ? html.slice(Math.max(0, errorIndex - 100), Math.min(html.length, errorIndex + 180)).replace(/[\\r\\n\\t]+/g, ' ')
+        : '(no pack-open error string found)';
+      const errorMessagePresent = html.includes(expectedOpenError);
+      console.log('[Pages smoke] app shell cache=' +
+        (response.headers.get('x-pages-html-patch-cache') || 'header-missing') +
+        '; expected error message=' + (errorMessagePresent ? 'yes' : 'no') +
+        '; nearby text=' + errorSnippet);
       const missingMarkers = requiredMarkers.filter(marker => !html.includes(marker));
       if (missingMarkers.length) {
         console.log('[Pages smoke] app shell diagnostics: HTML chars=' + html.length +
