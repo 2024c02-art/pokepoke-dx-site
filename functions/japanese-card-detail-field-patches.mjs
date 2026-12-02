@@ -26,6 +26,39 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  "B1a-014": {
+    nameJa: "メガリザードンYex",
+    hp: 220,
+    nationalDexNumber: 6,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "グレンダイブ",
+      cost: { "炎": 3, "無": 1 },
+      damage: "250",
+      effect: "このポケモンにも50ダメージ。"
+    }]
+  },
+  "B1-052": {
+    nameJa: "メガギャラドスex",
+    hp: 210,
+    nationalDexNumber: 130,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "メガブラスター",
+      cost: { "水": 3, "無": 1 },
+      damage: "140",
+      effect: "相手の山札を上から3枚トラッシュ。"
+    }]
+  },
+
   "A1-183": { nameJa: "ミニリュウ", weaknessText: "—" },
   "A1-184": { nameJa: "ハクリュー", weaknessText: "—" },
   "A1-185": { nameJa: "カイリュー", weaknessText: "—" },
@@ -168,7 +201,7 @@ function applyOneCardPatch(card, patch, id, runtime = false) {
 }
 
 
-const japaneseBattleCardPatches = {"c_mega_blaziken_ex":{"name":"メガバシャーモex","stage":"Stage2","hp":210,"retreat":1,"weakness":"Water","attacks":[{"name":"メガバーニング","cost":["Fire","Fire"],"damage":120,"text":"Discard a [R] Energy from this Pokémon. Your opponent's Active Pokémon is now Burned.","genericEffect":{"discardEnergy":1,"energyType":"Fire","opponentStatuses":["Burned"]}}]}};
+const japaneseBattleCardPatches = {"c_mega_blaziken_ex":{"name":"メガバシャーモex","stage":"Stage2","hp":210,"retreat":1,"weakness":"Water","legacy":{"stage":"Basic","hp":200,"attackName":"ブレイズキック","damage":140},"attacks":[{"name":"メガバーニング","cost":["Fire","Fire"],"damage":120,"text":"Discard a [R] Energy from this Pokémon. Your opponent's Active Pokémon is now Burned.","genericEffect":{"discardEnergy":1,"energyType":"Fire","opponentStatuses":["Burned"]}}]},"c_mega_charizard_y":{"name":"メガリザードンYex","stage":"Stage2","hp":220,"retreat":2,"weakness":"Water","legacy":{"stage":"Stage2","hp":220,"attackName":"クリムゾンダイブ","damage":210},"attacks":[{"name":"グレンダイブ","cost":["Fire","Fire","Fire","Colorless"],"damage":250,"text":"This Pokémon also does 50 damage to itself.","genericEffect":{"selfDamage":50}}]},"c_mega_gyarados_ex":{"name":"メガギャラドスex","stage":"Stage1","hp":210,"retreat":3,"weakness":"Lightning","legacy":{"stage":"Basic","hp":210,"attackName":"メガハイドロテール","damage":180},"attacks":[{"name":"メガブラスター","cost":["Water","Water","Water","Colorless"],"damage":140,"text":"Discard the top 3 cards of your opponent's deck.","genericEffect":{"discardTopOpponentDeck":3}}]}};
 
 export function applyJapaneseBattleCardPatches(cards) {
   if (!Array.isArray(cards)) throw new TypeError("Expected the card definition array.");
@@ -181,10 +214,10 @@ export function applyJapaneseBattleCardPatches(cards) {
       card.attacks[0]?.name === patch.attacks[0].name &&
       Number(card.attacks[0]?.damage) === patch.attacks[0].damage &&
       JSON.stringify(card.attacks[0]?.cost || []) === JSON.stringify(patch.attacks[0].cost);
-    const legacy = card.stage === "Basic" && Number(card.hp) === 200 &&
-      Array.isArray(card.attacks) && card.attacks.length === 1 &&
-      card.attacks[0]?.name === "ブレイズキック" &&
-      Number(card.attacks[0]?.damage) === 140;
+    const legacy = patch.legacy && card.stage === patch.legacy.stage &&
+      Number(card.hp) === patch.legacy.hp && Array.isArray(card.attacks) &&
+      card.attacks.length === 1 && card.attacks[0]?.name === patch.legacy.attackName &&
+      Number(card.attacks[0]?.damage) === patch.legacy.damage;
     if (!correct && !legacy) throw new Error("Refusing to overwrite an unexpected battle-card definition for " + id + ".");
     card.stage = patch.stage;
     card.hp = patch.hp;
@@ -193,7 +226,11 @@ export function applyJapaneseBattleCardPatches(cards) {
     card.attacks = patch.attacks.map(attack => ({
       ...attack,
       cost: [...attack.cost],
-      genericEffect: { ...attack.genericEffect, opponentStatuses: [...attack.genericEffect.opponentStatuses] }
+      genericEffect: attack.genericEffect ? {
+        ...attack.genericEffect,
+        ...(Array.isArray(attack.genericEffect.opponentStatuses)
+          ? { opponentStatuses: [...attack.genericEffect.opponentStatuses] } : {})
+      } : undefined
     }));
   }
   return cards;
@@ -305,7 +342,7 @@ export function patchJapaneseCardDetailFields(html) {
         }
       }
     }
-    const japaneseBattleCardPatches = {"c_mega_blaziken_ex":{"name":"メガバシャーモex","stage":"Stage2","hp":210,"retreat":1,"weakness":"Water","attacks":[{"name":"メガバーニング","cost":["Fire","Fire"],"damage":120,"text":"Discard a [R] Energy from this Pokémon. Your opponent's Active Pokémon is now Burned.","genericEffect":{"discardEnergy":1,"energyType":"Fire","opponentStatuses":["Burned"]}}]}};
+    const japaneseBattleCardPatches = {"c_mega_blaziken_ex":{"name":"メガバシャーモex","stage":"Stage2","hp":210,"retreat":1,"weakness":"Water","legacy":{"stage":"Basic","hp":200,"attackName":"ブレイズキック","damage":140},"attacks":[{"name":"メガバーニング","cost":["Fire","Fire"],"damage":120,"text":"Discard a [R] Energy from this Pokémon. Your opponent's Active Pokémon is now Burned.","genericEffect":{"discardEnergy":1,"energyType":"Fire","opponentStatuses":["Burned"]}}]},"c_mega_charizard_y":{"name":"メガリザードンYex","stage":"Stage2","hp":220,"retreat":2,"weakness":"Water","legacy":{"stage":"Stage2","hp":220,"attackName":"クリムゾンダイブ","damage":210},"attacks":[{"name":"グレンダイブ","cost":["Fire","Fire","Fire","Colorless"],"damage":250,"text":"This Pokémon also does 50 damage to itself.","genericEffect":{"selfDamage":50}}]},"c_mega_gyarados_ex":{"name":"メガギャラドスex","stage":"Stage1","hp":210,"retreat":3,"weakness":"Lightning","legacy":{"stage":"Basic","hp":210,"attackName":"メガハイドロテール","damage":180},"attacks":[{"name":"メガブラスター","cost":["Water","Water","Water","Colorless"],"damage":140,"text":"Discard the top 3 cards of your opponent's deck.","genericEffect":{"discardTopOpponentDeck":3}}]}};
     for (const [id, patch] of Object.entries(japaneseBattleCardPatches)) {
       const card = CARDS.find(candidate => candidate && candidate.id === id);
       if (!card || card.name !== patch.name) throw new Error('Missing or mismatched battle card for verified override: ' + id + '.');
@@ -314,15 +351,19 @@ export function patchJapaneseCardDetailFields(html) {
         card.attacks[0]?.name === patch.attacks[0].name &&
         Number(card.attacks[0]?.damage) === patch.attacks[0].damage &&
         JSON.stringify(card.attacks[0]?.cost || []) === JSON.stringify(patch.attacks[0].cost);
-      const legacy = card.stage === 'Basic' && Number(card.hp) === 200 &&
-        Array.isArray(card.attacks) && card.attacks.length === 1 &&
-        card.attacks[0]?.name === 'ブレイズキック' &&
-        Number(card.attacks[0]?.damage) === 140;
+      const legacy = patch.legacy && card.stage === patch.legacy.stage &&
+        Number(card.hp) === patch.legacy.hp && Array.isArray(card.attacks) &&
+        card.attacks.length === 1 && card.attacks[0]?.name === patch.legacy.attackName &&
+        Number(card.attacks[0]?.damage) === patch.legacy.damage;
       if (!correct && !legacy) throw new Error('Unexpected battle card definition for verified override: ' + id + '.');
       card.stage = patch.stage; card.hp = patch.hp; card.retreat = patch.retreat; card.weakness = patch.weakness;
       card.attacks = patch.attacks.map(attack => ({
         ...attack, cost: [...attack.cost],
-        genericEffect: { ...attack.genericEffect, opponentStatuses: [...attack.genericEffect.opponentStatuses] }
+        genericEffect: attack.genericEffect ? {
+        ...attack.genericEffect,
+        ...(Array.isArray(attack.genericEffect.opponentStatuses)
+          ? { opponentStatuses: [...attack.genericEffect.opponentStatuses] } : {})
+      } : undefined
       }));
     }
     const japaneseCardDetail =`;
