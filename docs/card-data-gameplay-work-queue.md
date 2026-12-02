@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,377**
-- Pokémon with one or more detail-field gaps to review: **2,181**
-- Pokémon records missing attack entries: **212**
-- Attack entries missing Energy-cost data: **1,996** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **1,990**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,381**
+- Pokémon with one or more detail-field gaps to review: **2,177**
+- Pokémon records missing attack entries: **210**
+- Attack entries missing Energy-cost data: **1,992** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **1,986**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **114** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,165**
+- Pokémon records missing Weakness data: **113** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,161**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **123**
@@ -2006,3 +2006,15 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack Energy costs, damage, and exact Japanese effect/blank fields. A4-026's self-attack lock text is explicitly asserted.
 - Audit delta: **1,373 complete / 2,185 incomplete → 1,377 complete / 2,181 incomplete**; missing Retreat Costs **2,169 → 2,165**; attack Energy-cost gaps **2,000 → 1,996**; missing explicit attack effect fields **1,994 → 1,990**. Null Weakness fields remain **114**; missing attack-list records remain **212**; total attack entries remain **3,452**; Ability gaps remain **295**; Trainer effect text remains **123 / 324 complete** with 201 gaps; missing damage notation remains **0**.
 - Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A4-025, /A4-026, /A4-027, and /A4-028; full-field card-face references https://tcgpocket.centropkmn.com/ja_JP/a4/025-vulpix, /026-ninetales, /027-cyndaquil, and /028-quilava; cross-checks https://gamevika.com/ja/ptcgp/card/a4-025-vulpix and https://gamevika.com/ja/ptcgp/card/a4-028-quilava. National Pokédex numbers 37, 38, 155, and 156 are shown on the matching A4 card references. Card databases are community-maintained.
+
+
+## Verified Japanese detail batch — A4-029 to A4-032（2026-12-02）
+
+- Completed four Fire-type Japanese print records: A4-029 バクフーン, A4-030 マグマッグ, A4-031 マグカルゴ, and A4-032 ブビィ.
+- Added National Pokédex numbers 157, 218, 219, and 240. Corrected A4-029 through A4-031 to Water Weakness (+20); explicitly recorded A4-032 as having no Weakness. Supplied Retreat Costs 2, 2, 3, and 0, with the matching Colorless Energy icons.
+- Completed マグマパンチ (Fire ×2, 60), ふむ (Fire ×1 + Colorless ×1, 30), ぶちまけファイヤー (Fire ×1 + Colorless ×1; effect-only attack with three random selections at 50 damage per selection), and ぽかぽかトス (zero Energy cost; attach a Fire Energy from the Energy Zone to a Benched Basic Pokémon).
+- Verified the existing A4-029 バーニングブレス Japanese Ability patch and kept it single-registered. A4-031's repeated random-target attack already uses the shared battle-effect handler; this batch adds exact print-field assertions rather than a duplicate handler.
+- Updated the completeness audit so an explicitly present empty Energy-cost object represents a verified zero-Energy attack, rather than being treated as missing data. Added a focused fixture regression for this case.
+- Added all four print IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness (including the explicit no-Weakness case), Retreat, exact Energy costs, damage/effect-only attacks, and Japanese effect text.
+- Audit delta: **1,377 complete / 2,181 incomplete → 1,381 complete / 2,177 incomplete**; missing Retreat Costs **2,165 → 2,161**; missing attack Energy costs **1,996 → 1,992**; missing explicit attack effect fields **1,990 → 1,986**; missing Weakness fields **114 → 113**; Pokémon records missing attack lists **212 → 210**; attack entries **3,452 → 3,454**. Ability entries missing fields remain **295**; Trainer effect text remains **123 / 324 complete** with 201 gaps; missing damage notation remains **0**.
+- Sources: Japanese print pages https://www.pokemontcgpocket.app/ja/card/A4-029, /A4-030, /A4-031, and /A4-032; full-field card references https://tcgpocket.centropkmn.com/ja_JP/a4/029-typhlosion, /030-slugma, /031-magcargo, and /032-magby; cross-checks https://gamevika.com/ja/ptcgp/card/a4-029-typhlosion, https://pokemonlore.com/ja/tcg-pocket/a4-030, https://gamevika.com/ja/ptcgp/card/a4-031-magcargo, and https://pokemonlore.com/ja/tcg-pocket/a4-032. National Pokédex numbers 157, 218, 219, and 240 were cross-checked with the official Pokémon Zukan pages https://zukan.pokemon.co.jp/detail/0157, /0218, /0219, and /0240. Card databases are community-maintained; Pokémon Zukan is the official species-number reference.

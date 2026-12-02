@@ -9,6 +9,67 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A4-029": {
+    nameJa: "バクフーン",
+    nationalDexNumber: 157,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "マグマパンチ",
+      cost: { "炎": 2 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+  "A4-030": {
+    nameJa: "マグマッグ",
+    nationalDexNumber: 218,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ふむ",
+      cost: { "炎": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A4-031": {
+    nameJa: "マグカルゴ",
+    nationalDexNumber: 219,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "ぶちまけファイヤー",
+      cost: { "炎": 1, "無": 1 },
+      damage: "",
+      effect: "このポケモン以外の、おたがいのポケモンがランダムに3回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。"
+    }]
+  },
+  "A4-032": {
+    nameJa: "ブビィ",
+    nationalDexNumber: 240,
+    weaknessText: "—",
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "ぽかぽかトス",
+      cost: {},
+      damage: "",
+      effect: "自分のエネルギーゾーンから炎エネルギーを1個出し、ベンチのたねポケモンにつける。"
+    }]
+  },
+
   "A4-025": {
     nameJa: "ロコン",
     nationalDexNumber: 37,

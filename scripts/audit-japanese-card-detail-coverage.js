@@ -185,7 +185,8 @@ function audit(html, fieldPatches = {}) {
   const trainerDetails = catalogDetails.filter(record => !!record.trainerTypeJa);
   const attackEntries = pokemonDetails.flatMap(record => Array.isArray(record.attacks) ? record.attacks : []);
   const abilityEntries = pokemonDetails.flatMap(record => Array.isArray(record.abilities) ? record.abilities : []);
-  const hasEnergyCost = attack => !!attack.cost && typeof attack.cost === 'object' && Object.keys(attack.cost).length > 0;
+  const hasEnergyCost = attack => Object.prototype.hasOwnProperty.call(attack, 'cost') &&
+    !!attack.cost && typeof attack.cost === 'object' && !Array.isArray(attack.cost);
   const hasNonDamageEffect = attack => typeof attack.effect === 'string' && !!attack.effect.trim();
   const attackHasCompleteFields = attack =>
     !!attack.name && (attack.damage != null || hasNonDamageEffect(attack)) && hasEnergyCost(attack) &&

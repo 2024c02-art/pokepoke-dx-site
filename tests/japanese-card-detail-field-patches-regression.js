@@ -2618,6 +2618,66 @@ const assert=require('node:assert/strict');
     'A4-028 exact Japanese attack fields'
   );
 
+  const typhlosion=details['A4-029'];
+  assert.equal(typhlosion.nameJa,'バクフーン','A4-029 print identity');
+  assert.equal(typhlosion.hp,140,'A4-029 HP');
+  assert.equal(typhlosion.typeJa,'炎','A4-029 Fire type');
+  assert.equal(typhlosion.stageJa,'2進化','A4-029 Stage 2');
+  assert.equal(typhlosion.nationalDexNumber,157,'A4-029 Pokédex number');
+  assert.equal(typhlosion.weaknessText,'水','A4-029 Water Weakness');
+  assert.equal(typhlosion.weaknessValue,'+20','A4-029 Weakness modifier');
+  assert.equal(typhlosion.retreatCost,2,'A4-029 Retreat Cost');
+  assert.deepEqual(typhlosion.retreatEnergyIcons,['無','無'],'A4-029 Retreat icons');
+  assert.deepEqual(
+    [typhlosion.attacks[0].name,typhlosion.attacks[0].damage,typhlosion.attacks[0].cost,typhlosion.attacks[0].effect],
+    ['マグマパンチ','60',{'炎':2},''],
+    'A4-029 exact Japanese attack fields'
+  );
+  const slugma=details['A4-030'];
+  assert.equal(slugma.nameJa,'マグマッグ','A4-030 print identity');
+  assert.equal(slugma.hp,70,'A4-030 HP');
+  assert.equal(slugma.typeJa,'炎','A4-030 Fire type');
+  assert.equal(slugma.stageJa,'たね','A4-030 Basic stage');
+  assert.equal(slugma.nationalDexNumber,218,'A4-030 Pokédex number');
+  assert.equal(slugma.weaknessText,'水','A4-030 Water Weakness');
+  assert.equal(slugma.weaknessValue,'+20','A4-030 Weakness modifier');
+  assert.equal(slugma.retreatCost,2,'A4-030 Retreat Cost');
+  assert.deepEqual(slugma.retreatEnergyIcons,['無','無'],'A4-030 Retreat icons');
+  assert.deepEqual(
+    [slugma.attacks[0].name,slugma.attacks[0].damage,slugma.attacks[0].cost,slugma.attacks[0].effect],
+    ['ふむ','30',{'炎':1,'無':1},''],
+    'A4-030 exact Japanese attack fields'
+  );
+  const magcargo=details['A4-031'];
+  assert.equal(magcargo.nameJa,'マグカルゴ','A4-031 print identity');
+  assert.equal(magcargo.hp,120,'A4-031 HP');
+  assert.equal(magcargo.typeJa,'炎','A4-031 Fire type');
+  assert.equal(magcargo.stageJa,'1進化','A4-031 Stage 1');
+  assert.equal(magcargo.nationalDexNumber,219,'A4-031 Pokédex number');
+  assert.equal(magcargo.weaknessText,'水','A4-031 Water Weakness');
+  assert.equal(magcargo.weaknessValue,'+20','A4-031 Weakness modifier');
+  assert.equal(magcargo.retreatCost,3,'A4-031 Retreat Cost');
+  assert.deepEqual(magcargo.retreatEnergyIcons,['無','無','無'],'A4-031 Retreat icons');
+  assert.deepEqual(
+    [magcargo.attacks[0].name,magcargo.attacks[0].damage,magcargo.attacks[0].cost,magcargo.attacks[0].effect],
+    ['ぶちまけファイヤー','',{'炎':1,'無':1},'このポケモン以外の、おたがいのポケモンがランダムに3回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。'],
+    'A4-031 exact effect-only attack fields'
+  );
+  const magby=details['A4-032'];
+  assert.equal(magby.nameJa,'ブビィ','A4-032 print identity');
+  assert.equal(magby.hp,30,'A4-032 HP');
+  assert.equal(magby.typeJa,'炎','A4-032 Fire type');
+  assert.equal(magby.stageJa,'たね','A4-032 Basic stage');
+  assert.equal(magby.nationalDexNumber,240,'A4-032 Pokédex number');
+  assert.equal(magby.weaknessText,'—','A4-032 has no Weakness');
+  assert.equal(magby.retreatCost,0,'A4-032 zero Retreat Cost');
+  assert.deepEqual(magby.retreatEnergyIcons,[],'A4-032 no Retreat Energy icons');
+  assert.deepEqual(
+    [magby.attacks[0].name,magby.attacks[0].damage,magby.attacks[0].cost,magby.attacks[0].effect],
+    ['ぽかぽかトス','',{},'自分のエネルギーゾーンから炎エネルギーを1個出し、ベンチのたねポケモンにつける。'],
+    'A4-032 exact zero-cost Energy-acceleration attack'
+  );
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
