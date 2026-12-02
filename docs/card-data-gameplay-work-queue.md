@@ -20,8 +20,8 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Pokémon records missing Retreat Cost data: **2,259**
 - Ability entries missing one or more required fields: **295**
 - Trainer print records: **324**
-- Trainer print records with non-empty effect text: **105**
-- Trainer print records with effect-text gaps: **219**
+- Trainer print records with non-empty effect text: **109**
+- Trainer print records with effect-text gaps: **215**
 
 These are **field-completeness review candidates**, not proof that every null/empty field is incorrect on the printed card. In particular, a blank field must be checked against the matching Japanese print before filling it; never infer Retreat Cost, Weakness, Energy cost, or effect text. The audit artifact lists the exact print IDs and missing fields. The four embedded records outside the current catalogue are not counted as catalogue coverage.
 
@@ -1669,3 +1669,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added field-level regressions for both print IDs, names, subtype, effect-availability flags, and exact Japanese effect text. Updated Trainer effect-text audit expectations.
 - Trainer effect audit delta: complete effect-text records **103 → 105 / 324**; effect-text gaps **221 → 219 / 324**. No Pokémon field-completeness counts changed. No Trainer gameplay handler, deck eligibility, or collection-only flag was changed; this batch restores printed card detail text only.
 - Sources: Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-146 and https://www.pokemontcgpocket.app/ja/card/A3-147; Japanese Trainer index https://wikiwiki.jp/poke-poke/カード一覧/トレーナーズ; card detail cross-check https://wikiwiki.jp/poke-poke/リーフマント and https://www.pokemontcgpocket.app/ja/card/A3-146. These card databases/Wiki pages are community-maintained; printed card text was checked per print ID.
+
+
+## Verified Japanese Supporter detail batch — A3-148 to A3-151（2026-12-02）
+
+- Completed four Trainer Supporter print records: A3-148 アセロラ, A3-149 イリマ, A3-150 カキ, and A3-151 グズマ. All retain the printed subtype サポート.
+- Added the full Japanese effect text: move 40 damage from one of your damaged シロデスナ or ミミッキュ to the opponent's Active Pokémon; return one of your damaged Colorless Pokémon to your hand; end your turn and attach two Fire Energy from the Energy Zone to one of your アローラガラガラ or バクガメス; and discard all Pokémon Tools from all of the opponent's Pokémon.
+- Added field-level regressions for each Trainer ID, name, subtype, effect-availability flag, and exact Japanese effect text. Updated the Trainer print-effect audit baseline.
+- Trainer effect audit delta: complete effect-text records **105 → 109 / 324**; effect-text gaps **219 → 215 / 324**. No Pokémon completeness or gameplay handler/deck eligibility values changed; this is printed detail text only.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-148 through /A3-151; effect cross-checks https://wikiwiki.jp/poke-poke/アセロラ, https://www.pokemontcgpocket.app/ja/card/A3-149, https://www.pokemontcgpocket.app/ja/card/A3-150, and https://www.pokemontcgpocket.app/ja/card/A3-151. These card pages/Wiki sources are community-maintained references; text was checked against each Japanese print ID.

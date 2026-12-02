@@ -9,6 +9,30 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-148": {
+    nameJa: "アセロラ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "ダメージを受けている自分の「シロデスナ」または「ミミッキュ」を1匹選び、選んだポケモンが受けているダメージを40、相手のバトルポケモンに移し替える。"
+  },
+  "A3-149": {
+    nameJa: "イリマ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "ダメージを受けている自分の無色ポケモンを1匹選び、手札にもどす。"
+  },
+  "A3-150": {
+    nameJa: "カキ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードを使ったら、自分の番は終わる。自分の「アローラガラガラ」または「バクガメス」を1匹選ぶ。自分のエネルギーゾーンから炎エネルギーを2個出し、そのポケモンにつける。"
+  },
+  "A3-151": {
+    nameJa: "グズマ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "相手のポケモン全員から「ポケモンのどうぐ」をすべてトラッシュ。"
+  },
   "A3-146": {
     nameJa: "どくバリ",
     trainerTypeJa: "ポケモンのどうぐ",
