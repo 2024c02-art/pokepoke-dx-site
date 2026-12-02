@@ -220,13 +220,13 @@ const assert=require('node:assert/strict');
   badRetreat['A3-017'].retreatCost=4;
   assert.throws(()=>applyJapaneseCardDetailFieldPatches(badRetreat),/conflicting Retreat Cost/);
 
-  const nextWaterBatch = {
+  const a3WaterCards049To052 = {
     'A3-049': {name:'ケケンカニex',hp:160,type:'水',stage:'1進化',dex:740,weakness:'鋼',retreat:3,attack:['がつがつボンバー','40',{'水':1},'次の自分の番、このポケモンの「がつがつボンバー」のダメージを+40する。']},
     'A3-050': {name:'ヨワシ',hp:30,type:'水',stage:'たね',dex:746,weakness:'雷',retreat:1,attack:['なかまをよぶ','',{'水':1},'自分の山札から「ヨワシ」または「ヨワシex」をランダムに1枚、ベンチに出す。']},
     'A3-051': {name:'ヨワシex',hp:170,type:'水',stage:'たね',dex:746,weakness:'雷',retreat:3,attack:['ぎょぐんストーム','30+',{'水':3},'自分のベンチの「ヨワシ」と「ヨワシex」の数×40ダメージ追加。']},
     'A3-052': {name:'シズクモ',hp:60,type:'水',stage:'たね',dex:751,weakness:'雷',retreat:1,attack:['ひっかける','30',{'水':1,'無':1},'']}
   };
-  for (const [id,record] of Object.entries(nextWaterBatch)) {
+  for (const [id,record] of Object.entries(a3WaterCards049To052)) {
     const card=details[id];
     assert.equal(card.nameJa,record.name,id+' print identity');
     assert.equal(card.hp,record.hp,id+' HP');
