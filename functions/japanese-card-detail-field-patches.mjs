@@ -566,6 +566,79 @@ const japaneseCardDetailFieldPatches = {
   "A3-016": { nameJa: "ネマシュ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"], attacks: [{ name: "ふむ", damage: "10", cost: { "無": 1 }, effect: "" }] },
 
   // A3-017 through A3-024: verified against the Japanese Grass card index.
+  "A3-033": {
+    nameJa: "ガオガエンex",
+    hp: 180,
+    nationalDexNumber: 727,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [
+      {
+        name: "ほのおのキバ",
+        cost: { "炎": 1 },
+        damage: "30",
+        effect: "相手のバトルポケモンをやけどにする。"
+      },
+      {
+        name: "スカースマッシュ",
+        cost: { "炎": 2, "無": 1 },
+        damage: "80+",
+        effect: "このポケモンがダメージを受けているなら、60ダメージ追加。"
+      }
+    ]
+  },
+  "A3-034": {
+    nameJa: "オドリドリ",
+    hp: 70,
+    nationalDexNumber: 741,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "メラメラ",
+      cost: { "炎": 2 },
+      damage: "40",
+      effect: "おたがいのバトルポケモンからエネルギーをランダムに1個ずつトラッシュ。"
+    }]
+  },
+  "A3-035": {
+    nameJa: "ヤトウモリ",
+    hp: 50,
+    nationalDexNumber: 757,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "かじる",
+      cost: { "無": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A3-036": {
+    nameJa: "エンニュート",
+    hp: 90,
+    nationalDexNumber: 758,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ヒートポイズン",
+      cost: { "炎": 2 },
+      damage: "30",
+      effect: "相手のバトルポケモンをどくとやけどにする。"
+    }]
+  },
+
   "A3-029": {
     nameJa: "ファイアロー",
     hp: 120,

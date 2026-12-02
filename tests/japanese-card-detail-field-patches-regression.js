@@ -90,6 +90,46 @@ const assert=require('node:assert/strict');
     );
   }
 
+  const nextFireBatch3 = {
+    'A3-033': {
+      name:'ガオガエンex',hp:180,type:'炎',stage:'2進化',dex:727,weakness:'水',retreat:2,
+      attacks:[
+        ['ほのおのキバ','30',{'炎':1},'相手のバトルポケモンをやけどにする。'],
+        ['スカースマッシュ','80+',{'炎':2,'無':1},'このポケモンがダメージを受けているなら、60ダメージ追加。']
+      ]
+    },
+    'A3-034': {
+      name:'オドリドリ',hp:70,type:'炎',stage:'たね',dex:741,weakness:'水',retreat:1,
+      attacks:[['メラメラ','40',{'炎':2},'おたがいのバトルポケモンからエネルギーをランダムに1個ずつトラッシュ。']]
+    },
+    'A3-035': {
+      name:'ヤトウモリ',hp:50,type:'炎',stage:'たね',dex:757,weakness:'水',retreat:1,
+      attacks:[['かじる','20',{'無':1},'']]
+    },
+    'A3-036': {
+      name:'エンニュート',hp:90,type:'炎',stage:'1進化',dex:758,weakness:'水',retreat:1,
+      attacks:[['ヒートポイズン','30',{'炎':2},'相手のバトルポケモンをどくとやけどにする。']]
+    }
+  };
+  for (const [id,record] of Object.entries(nextFireBatch3)) {
+    const card=details[id];
+    assert.equal(card.nameJa,record.name,id+' print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,record.attacks.length,id+' attack count');
+    assert.deepEqual(
+      card.attacks.map(attack=>[attack.name,attack.damage,attack.cost,attack.effect]),
+      record.attacks,
+      id+' exact Japanese attack fields and Energy costs'
+    );
+  }
+
   assert.deepEqual(details['A3-021'].abilities,[{
     name:'にげごし',
     effect:'最初の自分の番、このポケモンのにげるためのエネルギーを、すべてなくす。'
@@ -468,5 +508,5 @@ const assert=require('node:assert/strict');
   assert.ok(patched.includes('メガバーニング'));
   assert.equal(patchJapaneseCardDetailFields(patched),patched,'middleware patch idempotent');
   assert.equal(patched.split('const japaneseCardDetailFieldPatches =').length-1,1);
-  console.log('Verified Japanese A3-017 through A3-032, Mega Pinsir ex, and Mega Ampharos ex, and Mega Absol ex, and Mega Venusaur ex, and Mega Blastoise ex detail patches passed.');
+  console.log('Verified Japanese A3-017 through A3-036, Mega Pinsir ex, and Mega Ampharos ex, and Mega Absol ex, and Mega Venusaur ex, and Mega Blastoise ex detail patches passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
