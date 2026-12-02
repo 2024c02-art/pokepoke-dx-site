@@ -97,6 +97,67 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  "A3-156": {
+    nameJa: "アローラナッシー",
+    nationalDexNumber: 103,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 4,
+    retreatEnergyIcons: ["無", "無", "無", "無"],
+    attacks: [{
+      name: "トロピカルハンマー",
+      cost: { "草": 1, "無": 2 },
+      damage: "150",
+      effect: "コインを1回投げウラなら、このワザは失敗。"
+    }]
+  },
+  "A3-157": {
+    nameJa: "ネマシュ",
+    nationalDexNumber: 755,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ふむ",
+      cost: { "無": 1 },
+      damage: "10",
+      effect: ""
+    }]
+  },
+  "A3-160": {
+    nameJa: "アローラガラガラ",
+    nationalDexNumber: 105,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "もえるホネブーメラン",
+      cost: { "炎": 2, "無": 1 },
+      damage: "70x",
+      effect: "コインを2回投げ、オモテの数×70ダメージ。オモテが1回以上なら、相手のバトルポケモンをやけどにする。"
+    }]
+  },
+  "A3-161": {
+    nameJa: "バクガメス",
+    nationalDexNumber: 776,
+    weaknessText: "水",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 4,
+    retreatEnergyIcons: ["無", "無", "無", "無"],
+    attacks: [{
+      name: "ほのおのうず",
+      cost: { "炎": 2, "無": 1 },
+      damage: "90",
+      effect: "このポケモンから炎エネルギーを1個トラッシュ。"
+    }]
+  },
+
   "A3-148": {
     nameJa: "アセロラ",
     trainerTypeJa: "サポート",
