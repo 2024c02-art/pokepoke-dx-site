@@ -9,6 +9,74 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 }
 
 const japaneseCardDetailFieldPatches = {
+  "A3-085": {
+    nameJa: "コスモッグ",
+    nationalDexNumber: 789,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "テレポート",
+      damage: "",
+      cost: { "無": 1 },
+      effect: "このポケモンをベンチポケモンと入れ替える。"
+    }]
+  },
+  "A3-086": {
+    nameJa: "コスモウム",
+    nationalDexNumber: 790,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "かたまる",
+      damage: "",
+      cost: { "無": 2 },
+      effect: "次の相手の番、このポケモンが受けるワザのダメージを-50する。"
+    }]
+  },
+  "A3-087": {
+    nameJa: "ルナアーラex",
+    nationalDexNumber: 792,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAbilityListFrom: ["サイココネクト"],
+    abilityList: [{
+      name: "サイココネクト",
+      effect: "自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。"
+    }],
+    attacks: [{
+      name: "ルナブラスト",
+      cost: { "超": 1, "無": 2 },
+      damage: "100",
+      effect: ""
+    }]
+  },
+  "A3-088": {
+    nameJa: "ネクロズマ",
+    nationalDexNumber: 800,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "プリズムレーザー",
+      cost: { "超": 2, "無": 2 },
+      damage: "120",
+      effect: "次の自分の番、このポケモンはワザが使えない。"
+    }]
+  },
+
   "A3-081": {
     nameJa: "スナバァ",
     nationalDexNumber: 769,

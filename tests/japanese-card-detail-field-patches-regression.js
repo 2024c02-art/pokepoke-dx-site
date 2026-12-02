@@ -70,6 +70,36 @@ const assert=require('node:assert/strict');
   }
   assert.equal(details['A3-084'].attacks[0].damage,'',
     'Tapu Lele Energy Arrow is an effect-only attack with no printed numeric damage');
+  const a3CosmogBatch = {
+    'A3-085': {name:'コスモッグ',hp:60,type:'超',stage:'たね',dex:789,weakness:'悪',retreat:1,attack:['テレポート','',{'無':1},'このポケモンをベンチポケモンと入れ替える。']},
+    'A3-086': {name:'コスモウム',hp:100,type:'超',stage:'1進化',dex:790,weakness:'悪',retreat:3,attack:['かたまる','',{'無':2},'次の相手の番、このポケモンが受けるワザのダメージを-50する。']},
+    'A3-087': {name:'ルナアーラex',hp:180,type:'超',stage:'2進化',dex:792,weakness:'悪',retreat:1,attack:['ルナブラスト','100',{'超':1,'無':2},'']},
+    'A3-088': {name:'ネクロズマ',hp:120,type:'超',stage:'たね',dex:800,weakness:'悪',retreat:2,attack:['プリズムレーザー','120',{'超':2,'無':2},'次の自分の番、このポケモンはワザが使えない。']}
+  };
+  for (const [id,record] of Object.entries(a3CosmogBatch)) {
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields'
+    );
+  }
+  assert.deepEqual(details['A3-087'].abilities,[{
+    name:'サイココネクト',
+    effect:'自分の番に1回使える。自分のベンチの超ポケモン1匹から超エネルギーをすべて、バトルポケモンにつけ替える。'
+  }],'A3-087 exact Japanese Ability data');
+  assert.equal(details['A3-085'].attacks[0].damage,'','A3-085 Teleport is effect-only');
+  assert.equal(details['A3-086'].attacks[0].damage,'','A3-086 Harden is effect-only');
   const nextFireBatch = {
     'A3-025': {name:'ガーディ',hp:70,type:'炎',stage:'たね',dex:58,weakness:'水',retreat:2,attack:['かえん','30',{'炎':1,'無':1},'']},
     'A3-026': {name:'ウインディ',hp:130,type:'炎',stage:'1進化',dex:59,weakness:'水',retreat:3,attack:['ほのおのたてがみ','80',{'炎':2,'無':1},'']},

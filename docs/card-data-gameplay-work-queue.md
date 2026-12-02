@@ -10,15 +10,15 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,212**
-- Pokémon with one or more detail-field gaps to review: **2,346**
-- Pokémon records missing attack entries: **223**
-- Attack entries missing Energy-cost data: **2,148** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **2,142**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,216**
+- Pokémon with one or more detail-field gaps to review: **2,342**
+- Pokémon records missing attack entries: **221**
+- Attack entries missing Energy-cost data: **2,146** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **2,140**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-084 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,324**
-- Ability entries missing one or more required fields: **295**
+- Pokémon records missing Weakness data: **125** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-088 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,320**
+- Ability entries missing one or more required fields: **294**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **99**
 - Trainer print records with effect-text gaps: **225**
@@ -1472,3 +1472,15 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four print IDs to global Japanese detail coverage and per-field tests for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, exact attack count, Energy costs, damage notation, and Japanese effect text.
 - Audit delta: 1,208 complete / 2,350 incomplete → 1,212 complete / 2,346 incomplete; missing attack-list records 224 → 223; missing Retreat Costs 2,328 → 2,324; attack Energy-cost gaps 2,151 → 2,148; missing explicit attack effect fields 2,145 → 2,142. Missing Weakness fields remain 125 because these four records contained the +20 modifier but lacked only the type symbol. Total attack entries increase 3,438 → 3,439 because A3-084's missing attack was restored; missing damage notation remains 0 because the effect-only attack is recognized as intentional.
 - Sources: individual Japanese card pages https://www.pokemontcgpocket.app/ja/card/A3-081 through /A3-084; the Japanese Psychic-card index https://wikiwiki.jp/poke-poke/カード一覧/超タイプ and A3 set listing https://wikiwiki.jp/poke-poke/双天の守護者; card-specific cross-checks https://gamevika.com/ja/ptcgp/card/a3-084-tapu-lele and https://pokemongo-raku.com/post115656; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0769, /0770, /0778, and /0786. Card indexes and card databases are community-maintained; National Pokédex number references are official.
+
+
+## Verified Japanese detail batch — A3-085 to A3-088（2026-12-02）
+
+- Completed four Psychic-type Pokémon print records: A3-085 コスモッグ, A3-086 コスモウム, A3-087 ルナアーラex, and A3-088 ネクロズマ.
+- Added National Pokédex numbers 789, 790, 792, and 800; corrected all four Weakness types to Darkness (+20); and supplied Retreat Costs 1, 3, 1, and 2 with exact Colorless Energy icons.
+- Restored the missing A3-085 テレポート attack (Colorless ×1, effect-only: switch this Pokémon with one of your Benched Pokémon) and A3-086 かたまる attack (Colorless ×2, effect-only: reduce attack damage to this Pokémon by 50 during the opponent's next turn).
+- Completed A3-087 ルナアーラex's Ability サイココネクト with the exact once-per-turn transfer of all Psychic Energy from one of your Benched Psychic Pokémon to your Active Pokémon. Completed ルナブラスト at 100 damage with Psychic ×1 + Colorless ×2.
+- Completed A3-088 プリズムレーザー at 120 damage with Psychic ×2 + Colorless ×2 and its next-turn self attack lock.
+- Added all four IDs to global Japanese detail coverage and field-level regressions for identity, HP, type, stage, National Pokédex number, Weakness/modifier, Retreat, attack lists, costs, damage/effect text, and the full Japanese Ability text.
+- Audit delta: **1,212 complete / 2,346 incomplete → 1,216 complete / 2,342 incomplete**; missing attack-list records **223 → 221**; total attack entries **3,439 → 3,441**; missing Retreat Costs **2,324 → 2,320**; attack Energy-cost gaps **2,148 → 2,146**; missing attack effect fields **2,142 → 2,140**; Ability entries missing fields **295 → 294**. Missing Weakness fields remain **125** (these raw entries had only the modifier without the type). Missing numeric-damage notation remains **0** because the two no-damage attacks are stored with explicit Japanese effects.
+- Sources: individual Japanese print pages https://www.pokemontcgpocket.app/ja/card/A3-085 through /A3-088; Japanese Psychic card index https://wikiwiki.jp/poke-poke/カード一覧/超タイプ and set index https://wikiwiki.jp/poke-poke/双天の守護者; ルナアーラex cross-checks https://tcgpocket.centropkmn.com/ja_JP/a3/087-lunala-ex and https://appmedia.jp/pokepocke/78855290; official National Pokédex entries https://zukan.pokemon.co.jp/detail/0789, /0790, /0792, and /0800. Card indexes and card databases are community-maintained; National Pokédex pages are official.
