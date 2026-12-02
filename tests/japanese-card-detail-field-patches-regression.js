@@ -1734,7 +1734,43 @@ const assert=require('node:assert/strict');
     );
   }
 
-  const a3GuardianExBatch2 = {
+  const a3GuardianExBatch3 = {
+    'A3-188': {name:'アローラベトベトンex',hp:160,type:'悪',stage:'1進化',dex:89,weakness:'闘',retreat:3,attack:['ケミカルパニック','80',{'悪':2,'無':1},'どく・やけど・ねむり・マヒ・こんらんの中からランダムに1つが選ばれ、相手のバトルポケモンをその特殊状態にする。すでに受けている特殊状態は、選ばれない。']},
+    'A3-189': {name:'ソルガレオex',hp:180,type:'鋼',stage:'2進化',dex:791,weakness:'炎',retreat:2,attack:['ソルブレイク','120',{'鋼':2},'このポケモンにも10ダメージ。']}
+  };
+  for (const [id,record] of Object.entries(a3GuardianExBatch3)) {
+    const card=details[id];
+    assert.ok(card,id+' embedded print record');
+    assert.equal(card.nameJa,record.name,id+' Japanese print identity');
+    assert.equal(card.hp,record.hp,id+' HP');
+    assert.equal(card.typeJa,record.type,id+' type');
+    assert.equal(card.stageJa,record.stage,id+' evolution stage');
+    assert.equal(card.nationalDexNumber,record.dex,id+' National Pokédex number');
+    assert.equal(card.weaknessText,record.weakness,id+' Weakness type');
+    assert.equal(card.weaknessValue,'+20',id+' Weakness modifier');
+    assert.equal(card.retreatCost,record.retreat,id+' Retreat Cost');
+    assert.deepEqual(card.retreatEnergyIcons,Array.from({length:record.retreat},()=> '無'),id+' Retreat icons');
+    assert.equal(card.attacks.length,1,id+' attack count');
+    assert.deepEqual(
+      [card.attacks[0].name,card.attacks[0].damage,card.attacks[0].cost,card.attacks[0].effect],
+      record.attack,id+' exact Japanese attack fields'
+    );
+  }
+  const verifiedA3Supporters={
+    'A3-190':['アセロラ','サポート','ダメージを受けている自分の「シロデスナ」または「ミミッキュ」を1匹選び、選んだポケモンが受けているダメージを40、相手のバトルポケモンに移し替える。'],
+    'A3-191':['イリマ','サポート','ダメージを受けている自分の無色ポケモンを1匹選び、手札にもどす。']
+  };
+  for(const [id,[name,subtype,effect]] of Object.entries(verifiedA3Supporters)){
+    const card=details[id];
+    assert.ok(card,id+' Trainer print exists');
+    assert.equal(card.nameJa,name,id+' Trainer name');
+    assert.equal(card.trainerTypeJa,subtype,id+' Trainer subtype');
+    assert.equal(card.cardEffectAvailable,true,id+' Trainer effect availability');
+    assert.equal(card.cardEffectText,effect,id+' exact Japanese Supporter effect');
+  }
+
+
+  const a3GuardianExBatch2 = {  const a3GuardianExBatch2 = {
     'A3-184': {name:'ヨワシex',hp:170,type:'水',stage:'たね',dex:746,weakness:'雷',retreat:3,attack:['ぎょぐんストーム','30+',{'水':3},'自分のベンチの「ヨワシ」と「ヨワシex」の数×40ダメージ追加。']},
     'A3-185': {name:'アローラライチュウex',hp:140,type:'雷',stage:'1進化',dex:26,weakness:'闘',retreat:1,attack:['サイコキネシス','60+',{'無':3},'相手のバトルポケモンのエネルギーの数×30ダメージ追加。']},
     'A3-186': {name:'ルナアーラex',hp:180,type:'超',stage:'2進化',dex:792,weakness:'悪',retreat:1,attack:['ルナブラスト','100',{'超':1,'無':2},'']},
