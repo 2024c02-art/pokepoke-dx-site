@@ -56,9 +56,12 @@ function damageContext(bench){
     o:{active:defender,bench:[],discard:[],points:0},
     turn:4,
     hasPokemonNamed:()=>false,
+    getPokemonAbility(inst){return inst?CARD_MAP[inst.cardId]?.ability||null:null;},
+    getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
     energyEffectType:value=>value,
     isAttackProtected:()=>false,
-    attackDamageAfterDefenses:(_inst,amount)=>amount
+    attackDamageAfterDefenses:(_inst,amount)=>amount,
+    attackDamageWithActiveWeakness(inst,amount,type,isEx){return {final:this.attackDamageAfterDefenses(inst,amount,type,isEx),isWeak:false};}
   };
 }
 const attack={name:'Test attack',damage:40,cost:[],genericEffect:null};
@@ -77,7 +80,9 @@ function defenseContext(bench){
     o:{active:attackingInst,bench:[]},
     turn:4,
     isAttackProtected:()=>false,
-    hasPokemonNamed:()=>false
+    hasPokemonNamed:()=>false,
+    getPokemonAbility(inst){return inst?CARD_MAP[inst.cardId]?.ability||null:null;},
+    getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;}
   };
 }
 assert.equal(damageAfterDefenses.call(defenseContext([anotherDefendingFalinks]),defendingFalinks,50,'Fire',false),30,
