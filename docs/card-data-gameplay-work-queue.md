@@ -1,8 +1,8 @@
 # Card Data and Gameplay Coverage Work Queue
 
-Generated from the GitHub Actions audits on 2026-12-02 (main).
+Generated from the GitHub Actions audits on 2026-12-03 (main).
 
-## Latest field-completeness and effect audit — 2026-12-02
+## Latest field-completeness and effect audit — 2026-12-03
 
 This snapshot supersedes older progress counts below where they conflict. It distinguishes card-print registration from the actual presence of complete Japanese card fields.
 
@@ -10,14 +10,14 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,393**
-- Pokémon with one or more detail-field gaps to review: **2,165**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,397**
+- Pokémon with one or more detail-field gaps to review: **2,161**
 - Pokémon records missing attack entries: **210**
-- Attack entries missing Energy-cost data: **1,982** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **1,976**
+- Attack entries missing Energy-cost data: **1,978** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **1,972**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **113** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,149**
+- Pokémon records missing Retreat Cost data: **2,145**
 - Ability entries missing one or more required fields: **294**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **123**
@@ -2049,3 +2049,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and exact-field regressions for identity, HP, type, evolution stage, National Pokédex number, Weakness/modifier, Retreat Cost/icons, attack Energy costs, damage, and exact Japanese attack effects. No Ability patch was needed for these four prints.
 - Audit delta: **1,389 complete / 2,169 incomplete → 1,393 complete / 2,165 incomplete**; missing Retreat Costs **2,153 → 2,149**; missing attack Energy costs **1,986 → 1,982**; missing explicit attack effect fields **1,980 → 1,976**. Null Weakness count remains **113** because these raw records already contained a non-null +20 modifier without the elemental Weakness type; missing attack-list records remain **210**; attack entries remain **3,454**; Ability entries missing fields remain **294**; missing damage notation remains **0**; Trainer effect text remains **123 / 324 complete** with 201 gaps.
 - Sources: Japanese card pages https://www.pokemontcgpocket.app/ja/card/A4-041 through /A4-044; full card-face records https://tcgpocket.centropkmn.com/ja_JP/a4/041-horsea, /042-seadra, /043-kingdra-ex, and /044-magikarp. National Pokédex numbers 116, 117, 230, and 129 were cross-checked against official Pokémon Zukan pages https://zukan.pokemon.co.jp/detail/0116, /0117, /0230, and /0129. Card databases are community-maintained; Pokémon Zukan is the official species-number reference.
+
+
+## Verified Japanese detail batch — A4-045 to A4-048（2026-12-03）
+
+- Completed four Japanese Pokémon print records: A4-045 ギャラドス, A4-046 ワニノコ, A4-047 アリゲイツ, and A4-048 オーダイル.
+- Added National Pokédex numbers 130, 158, 159, and 160. Corrected all four Weakness fields to 雷 +20; supplied Retreat Costs 3, 1, 2, and 3 with matching 無色 Energy icons.
+- Completed あばれスイング (Water ×2, 20+; discard any number of your Benched Water Pokémon and add 40 damage for each), スプラッシュ (Water ×1, 20), かみつく (Water ×1 + Colorless ×1, 40), and はかいのうず (Water ×2 + Colorless ×1, 90; discard a random Energy from the opponent's Active Pokémon).
+- Added all four IDs to global Japanese detail coverage and exact-field regressions for identity, HP, type, evolution stage, National Pokédex number, Weakness/modifier, Retreat Cost/icons, attack Energy costs, damage, and exact Japanese attack effects. No Ability patch was needed for these four prints.
+- Audit delta: **1,393 complete / 2,165 incomplete → 1,397 complete / 2,161 incomplete**; missing Retreat Costs **2,149 → 2,145**; missing attack Energy costs **1,982 → 1,978**; missing explicit attack effect fields **1,976 → 1,972**. Null Weakness count remains **113** because these raw records already contained a non-null +20 modifier without the elemental Weakness type; missing attack-list records remain **210**; attack entries remain **3,454**; Ability entries missing fields remain **294**; missing damage notation remains **0**; Trainer effect text remains **123 / 324 complete** with 201 gaps.
+- Sources: Japanese print card-face references https://tcgpocket.centropkmn.com/ja_JP/a4/045-gyarados, /046-totodile, /047-croconaw, and /048-feraligatr; matching Japanese card pages https://www.pokemontcgpocket.app/ja/card/A4-045 through /A4-048. National Pokédex numbers were cross-checked against official Pokémon Zukan pages https://zukan.pokemon.co.jp/detail/0130, /0158, /0159, and /0160. Card databases are community-maintained; Pokémon Zukan is the official species-number reference.
