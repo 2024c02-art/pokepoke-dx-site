@@ -33,7 +33,10 @@ function preview(targetId){
   const opponent={active:defender,bench:[],hand:[],discard:[],points:0};
   const context={
     p:player,o:opponent,turn:3,
+    getPokemonAbility(){return null;},
+    getPokemonAbilityEffect(){return null;},
     attackDamageAfterDefenses(_target,damage){return Math.max(0,damage);},
+    attackDamageWithActiveWeakness(inst,damage,type,isEx){return {final:this.attackDamageAfterDefenses(inst,damage,type,isEx),isWeak:false};},
     isAttackProtected(){return false;}
   };
   const attack={name:'Test',damage:30,cost:[],genericEffect:parsed};
