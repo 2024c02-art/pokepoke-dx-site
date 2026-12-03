@@ -56,9 +56,11 @@ function damageContext(hand, opponentBench) {
     },
     turn: 3,
     hasPokemonNamed() { return false; },
+    getPokemonAbilityEffect(inst) { return inst ? CARD_MAP[inst.cardId]?.ability?.genericEffect || null : null; },
     energyEffectType(value) { return value; },
     isAttackProtected() { return false; },
-    attackDamageAfterDefenses(_target, amount) { return amount; }
+    attackDamageAfterDefenses(_target, amount) { return amount; },
+    attackDamageWithActiveWeakness(inst, amount, type, isEx) { return { final: this.attackDamageAfterDefenses(inst, amount, type, isEx), isWeak: false }; }
   };
 }
 
