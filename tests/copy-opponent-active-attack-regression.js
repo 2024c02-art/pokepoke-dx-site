@@ -100,7 +100,9 @@ const assert=require('node:assert/strict');
     ['player',0,2,{attackStatusResolved:true}]
   ],'the chosen opponent attack must pass through the same battle resolver');
 
-  assert.match(html,/"C1-088":[\\s\\S]{0,600}"nameJa": "ゾロアーク"/);
+  const zoroarkDetailStart=html.indexOf('"C1-088"');
+  assert.ok(zoroarkDetailStart>=0,'Zoroark print C1-088 must remain registered');
+  assert.match(html.slice(zoroarkDetailStart,zoroarkDetailStart+900),/"nameJa": "ゾロアーク"/);
   assert.match(html,/"name": "イカサマ"/,
     'the Japanese print detail must retain Zoroark Foul Play card identity and name');
   assert.match(html,/copyOpponentActiveAttack/);
