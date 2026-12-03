@@ -40,6 +40,7 @@ function context(active,bench){
     o:{active:null,bench:[]},
     turn:3,
     isOwnFirstTurn:()=>false,
+    getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
     hasPokemonNamed(nameSide,name,excludeInst=null){
       return hasPokemonNamed.call(this,nameSide,name,excludeInst);
     }
