@@ -46,6 +46,7 @@ function method(source,name,signature){
     p:{active:victim,bench:[backup],discard:[],points:0,name:'Player'},
     o:{active:source,bench:[],discard:[],points:0,name:'Opponent'},
     turn:4,over:false,isOnlineP2P:false,resolvingKnockoutBatch:false,
+    getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
     log(){},showDmg(){},clearSpecialConditions(){},drawCards(){},nightmareAura(){},
     render(){this.rendered=true;},
     openPromotionSelector(){this.promotionOpened=true;},
