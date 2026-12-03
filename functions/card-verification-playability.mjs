@@ -111,6 +111,11 @@ export function patchCardVerificationPlayability(html) {
           "missing Japanese Ability text must not be treated as a gameplay contradiction"
         ],
         [
+          "      if(japaneseDetail&&jp.cardEffectAvailable!==true) coverage.push('日本語効果文は参照データに未登録の項目あり');",
+          "      if(japaneseDetail&&enDetail.category==='Pokemon'&&(sourceAbility||normalText(sourceText))&&jp.cardEffectAvailable!==true) coverage.push('日本語効果文は参照データに未登録の項目あり');",
+          "do not flag Pokémon with no separate Ability or card-level effect text"
+        ],
+        [
           "      card.dataVerificationIssues=[...new Set([...missing,...conflicts])];\n      card.dataVerified=card.dataVerificationIssues.length===0;\n      card.dataVerificationCoverage=[...new Set(coverage)];",
           "      card.dataVerificationMissingFields=[...new Set(missing)];\n      card.dataVerificationConflicts=[...new Set(conflicts)];\n      card.dataVerificationIssues=[...new Set([...card.dataVerificationMissingFields,...card.dataVerificationConflicts])];\n      card.dataVerificationCoverage=[...new Set(coverage)];\n      " + PATCH_MARKER + "\n      card.dataVerificationStatus=!japaneseDetail?'not-verified':conflicts.length?'mismatch':(missing.length||coverage.length)?'incomplete':'verified';\n      card.dataVerified=card.dataVerificationStatus==='verified';",
           "separate missing fields, true conflicts, and overall verification status"
