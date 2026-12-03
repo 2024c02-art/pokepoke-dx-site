@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const {patchTeamRocketBonus}=require('../functions/team-rocket-bonus.mjs');
 const {patchWeaknessPreview}=require('../functions/weakness-preview.mjs');
 
-const html=patchTeamRocketBonus(patchWeaknessPreview(fs.readFileSync('index.html','utf8')));
+const html=patchTeamRocketBonus(patchWeaknessPreview(fs.readFileSync('index.source.html','utf8')));
 
 function method(source,name,signature){
   const start=source.indexOf(signature||('\n      '+name+'('));
@@ -50,6 +50,8 @@ function context(attackingSide,ownEnergyTypes,opponentEnergyTypes){
     o:attackingSide==='player'?opposing:own,
     turn:4,
     hasPokemonNamed(){return false;},
+    getPokemonAbility(){return null;},
+    getPokemonAbilityEffect(){return null;},
     energyEffectType(value){return value;},
     isAttackProtected(){return false;},
     attackDamageAfterDefenses(_inst,amount){return amount;},
