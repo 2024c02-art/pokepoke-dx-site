@@ -12,9 +12,10 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Pokémon print records in catalogue: **3,558**
 - Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,405**
 - Pokémon with one or more detail-field gaps to review: **2,153**
-- Pokémon records missing attack entries: **210**
-- Attack entries missing Energy-cost data: **1,970** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **1,964**
+- Pokémon records missing attack entries: **209**
+- Attack entries missing Energy-cost data: **1,971** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **1,965**
+- Attack entries: **3,455**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **113** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
 - Pokémon records missing Retreat Cost data: **2,137**
@@ -2078,6 +2079,6 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added National Pokédex numbers 211, 222, 223, and 224; corrected all four Weakness fields to 雷 +20; supplied Retreat Costs 2, 1, 1, and 2 with matching 無色 Energy icons.
 - Completed どくばり (Water ×1, 20; Poison the opponent's Active Pokémon), ともだちをさがす (Colorless ×1; take a random Pokémon from the deck into the hand, with no printed numeric damage), みずでっぽう (Water ×1, 20), and オクタンほう (Water ×2, 50; the affected Active Pokémon's next attack attempt requires an opponent coin flip, tails fails, and the effect does not stack and lasts until that Pokémon leaves the Active Spot).
 - Added all four IDs to global Japanese detail coverage and exact-field regression checks for identity, HP, type, evolution stage, National Pokédex number, Weakness/modifier, Retreat Cost/icons, exact attack Energy costs, damage/effect-only notation, and printed Japanese effects.
-- Audit delta: **1,401 complete / 2,157 incomplete → 1,405 complete / 2,153 incomplete**; missing Retreat Costs **2,141 → 2,137**; missing attack Energy costs **1,974 → 1,970**; missing explicit attack effect fields **1,968 → 1,964**. Null Weakness fields remain **113**; missing attack-list records remain **210**; Ability entries missing fields remain **293**; missing damage notation remains **0**; Trainer effect text remains **123 / 324 complete** with 201 gaps.
+- Audit delta: **1,401 complete / 2,157 incomplete → 1,405 complete / 2,153 incomplete**; missing Retreat Costs **2,141 → 2,137**; missing attack-list records **210 → 209**; attack entries **3,454 → 3,455**; missing attack Energy costs **1,974 → 1,971**; missing explicit attack effect fields **1,968 → 1,965**. Null Weakness fields remain **113**; Ability entries missing fields remain **293**; missing damage notation remains **0**; Trainer effect text remains **123 / 324 complete** with 201 gaps.
 - Gameplay review: A4-053 Poison Sting and A4-054 Find a Friend already map to existing generic attack handlers. A4-056's multi-turn, until-leaves-Active coin-failure effect is not currently parsed by the generic attack-effect parser; it remains a separate battle-runtime follow-up and is not claimed as implemented by this data-only batch.
 - Sources: Japanese print card-face pages https://tcgpocket.centropkmn.com/ja_JP/a4/053-qwilfish, /054-corsola, /055-remoraid, and /056-octillery; matching Japanese print records https://www.pokemontcgpocket.app/ja/card/A4-053 through /A4-056. National Pokédex numbers were cross-checked against Pokémon Zukan pages https://zukan.pokemon.co.jp/detail/0211, /0222, /0223, and /0224. Card databases are community-maintained; Pokémon Zukan is the official species-number reference.
