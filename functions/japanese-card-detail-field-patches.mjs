@@ -192,6 +192,67 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  "A4-053": {
+    nameJa: "ハリーセン",
+    nationalDexNumber: 211,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "どくばり",
+      cost: { "水": 1 },
+      damage: "20",
+      effect: "相手のバトルポケモンをどくにする。"
+    }]
+  },
+  "A4-054": {
+    nameJa: "サニーゴ",
+    nationalDexNumber: 222,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ともだちをさがす",
+      cost: { "無": 1 },
+      damage: "",
+      effect: "自分の山札からポケモンをランダムに1枚、手札に加える。"
+    }]
+  },
+  "A4-055": {
+    nameJa: "テッポウオ",
+    nationalDexNumber: 223,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "みずでっぽう",
+      cost: { "水": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A4-056": {
+    nameJa: "オクタン",
+    nationalDexNumber: 224,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "オクタンほう",
+      cost: { "水": 2 },
+      damage: "50",
+      effect: "このワザを受けたポケモンがワザを使うとき、相手はコインを1回投げる。ウラならそのワザは失敗。この効果は、このワザを受けたポケモンがバトル場をはなれるまで続き、重ならない。"
+    }]
+  },
+
   "A4-041": {
     nameJa: "タッツー",
     nationalDexNumber: 116,
