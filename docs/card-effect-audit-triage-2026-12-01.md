@@ -98,7 +98,7 @@ The print IDs below share the same effect text. Grouping prevents duplicate impl
 |---:|---|---|---|
 | 4 | Ability | b3-004, b4b-009, b4b-243, pb-079 | Evolved Pokémon can use attacks from previous Evolutions |
 | 4 | Ability | b3-025, b4b-044, b4b-267, pb-049 | Victory Star: re-flip coin results for a Fire Pokémon's attack |
-| 3 | Ability | b2-097, b4b-138, b4b-325 | Basic Pokémon in play have no Abilities |
+| 3 | Ability | b2-097, b4b-138, b4b-325 | Basic Pokémon in play have no Abilities (implemented 2026-12-03) |
 | 3 | Ability | b1-018, b4b-019, b4b-250 | Each own Grass Pokémon gets +20 HP |
 | 3 | Ability | b1-120, b4b-113, b4b-311 | Bench Ability discards Tools from opponent Active, then itself |
 | 3 | Attack | a1a-032, a4b-159, c1-088 | Copy an attack from opponent Active (implemented 2026-12-03) |
@@ -140,3 +140,13 @@ A parser match alone does not close a candidate. Confirm the live effect resolve
 - Added `functions/copy-opponent-active-attack.mjs` and `tests/copy-opponent-active-attack-regression.js`; registered the patch in Cloudflare Pages middleware and the effect audit.
 - The audit after this batch scanned all 26/26 gameplay shards and 3,377 cards: **175 attack candidates + 54 Ability candidates = 229**, across **227 unique print IDs** (previously 178 + 54 = 232, 230 IDs).
 - Full regression suite, Japanese card-detail audit, and effect audit passed in [GitHub Actions run 47033079633](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47033079633). The Cloudflare Pages browser smoke test for this commit is tracked separately in [run 47033171985](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47033171985).
+
+
+## Alolan Muk — Power of Alchemy — 2026-12-03
+
+- Implemented the passive effect for Alolan Muk prints B2-097, B4b-138, and B4b-325.
+- The runtime uses one centralized Ability lookup. While Alolan Muk is in play, it returns no Ability for any Basic Pokémon on either board, including passive and triggered Abilities. Evolution Pokémon, including Alolan Muk itself, keep their Abilities.
+- The suppression is derived from both live boards rather than a temporary flag on each Basic Pokémon, so removing the last Alolan Muk immediately restores those Abilities. The shared lookup is used by special-condition defenses, Checkup, energy and retreat modifiers, attack/damage calculations, KO reactions, manual Ability activation, CPU decisions, and field UI.
+- Added `functions/basic-pokemon-ability-suppression.mjs` and `tests/basic-pokemon-ability-suppression-regression.js`; wired the patch after prior runtime handlers in Cloudflare middleware and the effect audit.
+- Full regression, Japanese detail coverage audit, and effect audit succeeded in [GitHub Actions run 47034180570](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47034180570).
+- Effect-audit delta: **229 → 226** candidates; attack candidates remain **175**; Ability candidates **54 → 51**; unique candidate IDs **227 → 224** (26/26 shards, 3,377 cards scanned).
