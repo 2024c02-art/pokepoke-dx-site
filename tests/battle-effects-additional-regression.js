@@ -44,7 +44,8 @@ assert.equal(falinksEffect?.passiveDamageReduction,20);
 const CARD_MAP={
   attacker:{type:'Fighting',isEx:false,ability:{genericEffect:falinksEffect}},
   falinks:{type:'Fighting',isEx:false,sourceNameEN:'Falinks',ability:{genericEffect:falinksEffect}},
-  target:{type:'Colorless',isEx:false,weakness:'None',retreat:1}
+  target:{type:'Colorless',isEx:false,weakness:'None',retreat:1},
+  restrictor:{type:'Fire',ability:{genericEffect:{opponentActiveAttackCostIncrease:1,opponentActiveAttackCostType:'Water'}}}
 };
 const calcDamage=new Function('CARD_MAP',`return ({${method('calcDamagePreview')}}).calcDamagePreview;`)(CARD_MAP);
 const attackingInst={cardId:'attacker',hp:100,maxHp:100,energies:[]};
@@ -90,10 +91,7 @@ assert.equal(damageAfterDefenses.call(defenseContext([anotherDefendingFalinks]),
 assert.equal(damageAfterDefenses.call(defenseContext([]),defendingFalinks,50,'Fire',false),50,
   'damage reduction must not apply when no other Falinks is in play');
 
-const canPay=new Function('CARD_MAP',`return ({${method('canPay')}}).canPay;`)({
-  attacker:{ability:null},
-  restrictor:{ability:{genericEffect:{opponentActiveAttackCostIncrease:1,opponentActiveAttackCostType:'Water'}}}
-});
+const canPay=new Function('CARD_MAP',`return ({${method('canPay')}}).canPay;`)(CARD_MAP);
 const payer={cardId:'attacker',energies:['Fire'],attackCostIncrease:1,attackCostIncreaseType:'Water',attackCostIncreaseUntilTurn:4};
 const temporaryCostContext={
   turn:4,p:{active:payer,bench:[]},o:{active:null,bench:[]},
