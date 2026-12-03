@@ -202,6 +202,18 @@ const assert=require('node:assert/strict');
   assert.doesNotMatch(loader,/playablePeer\.dataVerificationIssues/);
   assert.doesNotMatch(loader,/!!playablePeer\.dataVerified/);
 
+  // Opening a collection-only Pokémon first loads its gameplay shard instead of
+  // immediately presenting the collection-only state as a permanent unsupported effect.
+  const modalStart=html.indexOf("      openCardModal(card, actionsHtml = '', dmgPreviewList = null, fieldStatusHtml = '') {");
+  const modalEnd=html.indexOf("\n      closeCardModal()",modalStart);
+  assert.ok(modalStart>=0&&modalEnd>modalStart,'patched card detail modal must exist');
+  const modalMethod=html.slice(modalStart,modalEnd);
+  assert.match(modalMethod,/CARD_DATA_SUPPLEMENT\.loadSet\(setCode,false,true\)/,
+    'card detail must load the selected print gameplay data before showing an unsupported status');
+  assert.match(modalMethod,/card\._gameplayLookupPending/,
+    'repeated card clicks must not start duplicate gameplay loads for one print');
+  assert.match(modalMethod,/ui\.openCardModal\(refreshedCard,actionsHtml,dmgPreviewList,fieldStatusHtml\)/,
+    'the selected card detail must reopen with the refreshed gameplay data');
   // Modal status is three-state; untouched cards must not receive a false "unverified" warning.
   assert.match(html,/card\.dataVerificationStatus === 'not-verified'/);
   assert.doesNotMatch(html,/card\.dataVerified === true \?[\s\S]{0,120}カード情報は未照合です/);

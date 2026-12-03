@@ -192,6 +192,16 @@ export function patchCardVerificationPlayability(html) {
       ]
     },
     {
+      startMarker: "      openCardModal(card, actionsHtml = '', dmgPreviewList = null, fieldStatusHtml = '') {",
+      endMarker: "\n      closeCardModal()",
+      label: "selected card detail gameplay loading",
+      replacements: [[
+        "      openCardModal(card, actionsHtml = '', dmgPreviewList = null, fieldStatusHtml = '') {\n        const ownedCnt",
+        "      openCardModal(card, actionsHtml = '', dmgPreviewList = null, fieldStatusHtml = '') {\n        if(card?.collectionOnly&&card.category==='Pokemon'){\n          const setCode=String(card.setCode||card.sourceSet||'').toLowerCase();\n          if(setCode&&!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode)){\n            if(!card._gameplayLookupPending){\n              card._gameplayLookupPending=true;\n              const requestedCardId=String(card.id);\n              ui.toast('対戦データを確認しています…');\n              CARD_DATA_SUPPLEMENT.loadSet(setCode,false,true).then(()=>{\n                delete card._gameplayLookupPending;\n                const refreshedCard=CARD_MAP[requestedCardId]||card;\n                ui.openCardModal(refreshedCard,actionsHtml,dmgPreviewList,fieldStatusHtml);\n              }).catch(error=>{\n                delete card._gameplayLookupPending;\n                console.warn('[Pokepoke DX] card detail gameplay lookup failed:',setCode,error);\n                ui.toast('カードの対戦データを取得できませんでした。時間をおいてもう一度お試しください');\n              });\n            }\n            return;\n          }\n        }\n        const ownedCnt",
+        "load the selected Pokémon set before displaying the modal's unsupported-effect state"
+      ]]
+    },
+    {
       startMarker: "      addCard(id) {",
       endMarker: "\n      removeCard(id)",
       label: "deck builder selected-card gameplay loading",
