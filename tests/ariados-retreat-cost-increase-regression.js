@@ -42,7 +42,8 @@ function context(pActive,pBench,oActive,oBench){
   return {
     p:{active:pActive,bench:pBench,retreatDiscount:0},
     o:{active:oActive,bench:oBench,retreatDiscount:0},
-    turn:4,isOwnFirstTurn(){return false;},hasPokemonNamed(){return false;}
+    turn:4,isOwnFirstTurn(){return false;},hasPokemonNamed(){return false;},
+    getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;}
   };
 }
 
