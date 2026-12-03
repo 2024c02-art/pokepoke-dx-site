@@ -66,7 +66,13 @@ const psychicDiscardEffect=parse.call(ctx,"This attack does 20 more damage for e
 assert.equal(psychicDiscardEffect.discardedPokemonType,'Psychic','discarded Pokemon type');
 
 const calcStart=html.indexOf('calcDamagePreview(attInst, atk, defInst, side) {');
-const calcEnd=html.indexOf('\n      },',calcStart);
+const calcEnd=html.indexOf('\n      resolveMoltresAbility',calcStart);
+console.log('[damage calculator bounds]', {
+  calcStart, calcEnd,
+  exactSignatureCount: html.split('calcDamagePreview(attInst, atk, defInst, side) {').length - 1,
+  moltresMarkerBefore: html.indexOf('\n      resolveMoltresAbility'),
+  firstCalcName: html.indexOf('calcDamagePreview(')
+});
 assert.ok(calcStart>=0&&calcEnd>calcStart,'damage calculator exists');
 const calcSource=html.slice(calcStart,calcEnd);
 const calc=new Function('CARD_MAP',`return ({${calcSource}}).calcDamagePreview;`)({
