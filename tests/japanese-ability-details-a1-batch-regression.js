@@ -34,6 +34,7 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
 
   const expected = {
     'A4-050': ['マリルリ', 'あついしぼう', 'このポケモンが、炎または水ポケモンから受けるワザのダメージを-30する。'],
+    'A4-061': ['シザリガー', 'あらぶるハサミ', '自分の番に、このカードを手札から出して進化させたとき、1回使える。相手のバトルポケモンからエネルギーをランダムに1個トラッシュ。'],
     'A1-007': ['バタフリー', 'パウダーヒール', '自分の番に1回使える。自分のポケモン全員のHPを20回復。'],
     'A1-020': ['ウツボット', 'かおりのわな', 'このポケモンがバトル場にいるなら、自分の番に1回使える。相手のベンチのたねポケモンを1匹選び、バトルポケモンと入れ替える。'],
     'A1-089': ['ゲッコウガ', 'みずしゅりけん', '自分の番に1回使える。相手のポケモン1匹に20ダメージ。'],
@@ -103,15 +104,15 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   }
   // Some A3 cards still have unrelated gaps (for example Retreat Cost or attack fields),
   // so this batch must not falsely count them as fully complete Pokémon records.
-  assert.equal(report.summary.completePokemonDetailRecords, 1409);
-  assert.equal(report.summary.incompletePokemonDetailRecords, 2149);
-  assert.equal(report.summary.abilityEntriesMissingFields, 293);
+  assert.equal(report.summary.completePokemonDetailRecords, 1413);
+  assert.equal(report.summary.incompletePokemonDetailRecords, 2145);
+  assert.equal(report.summary.abilityEntriesMissingFields, 292);
   assert.equal(report.summary.pokemonMissingWeaknessRecords, 113);
-  assert.equal(report.summary.pokemonMissingRetreatRecords, 2133);
+  assert.equal(report.summary.pokemonMissingRetreatRecords, 2129);
   assert.equal(report.summary.pokemonMissingAttackRecords, 209);
   assert.equal(report.summary.attackEntries, 3455);
-  assert.equal(report.summary.attackEntriesMissingEnergyCost, 1967);
-  assert.equal(report.summary.attackEntriesMissingEffectTextField, 1961);
+  assert.equal(report.summary.attackEntriesMissingEnergyCost, 1963);
+  assert.equal(report.summary.attackEntriesMissingEffectTextField, 1957);
   assert.equal(report.summary.attackEntriesMissingDamage, 0);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);

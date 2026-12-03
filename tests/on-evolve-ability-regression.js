@@ -48,6 +48,7 @@ const CARD_MAP={
   sylveon:{name:'Sylveon ex',category:'Pokemon',ability:{name:'Happy Ribbon',genericEffect:{trigger:'onEvolve',action:'drawCardsOnEvolve',amount:2}}},
   milotic:{name:'Milotic',category:'Pokemon',ability:{name:'Healing Aqua',genericEffect:{trigger:'onEvolve',action:'healOwnOneOnEvolve',amount:60,targetPokemonType:'Water'}}},
   inteleon:{name:'Inteleon',category:'Pokemon',ability:{name:'Power Shot',genericEffect:{trigger:'onEvolve',action:'damageOpponentActiveOnEvolve',amount:30}}},
+  crawdaunt:{name:'Crawdaunt',category:'Pokemon',ability:{name:'Unruly Claw',genericEffect:{trigger:'onEvolve',action:'discardRandomOpponentActiveEnergyOnEvolve'}}},
   delcatty:{name:'Delcatty',category:'Pokemon',ability:{name:'Search Supporter',genericEffect:{trigger:'onEvolve',action:'recoverSupporterFromDiscardOnEvolve'}}},
   polteageist:{name:'Polteageist',category:'Pokemon',ability:{name:'Tea Time',genericEffect:{trigger:'onEvolve',action:'shuffleOpponentHandDrawPointsOnEvolve'}}},
   perrserker:{name:'Galarian Perrserker',category:'Pokemon',ability:{name:'Tool Recovery',genericEffect:{trigger:'onEvolve',action:'recoverRandomToolsOnEvolve',amount:2}}},
@@ -108,6 +109,14 @@ ctx.p.deck=['itemA','itemB','filler'];
 assert.equal(resolve.call(ctx,'player','active',0,true),true);
 assert.deepEqual(ctx.p.hand,['itemA','itemB']);
 assert.equal(ctx.p.deck.length,1);
+assert.equal(ctx.p.active.abilityUsed,true);
+
+// Crawdaunt: discard exactly one random Energy from the opponent's Active Pokémon.
+ctx=context(pokemon('crawdaunt'),[],pokemon('opponent',100,['Fire','Water']));
+Math.random=()=>0;
+try{assert.equal(resolve.call(ctx,'player','active',0,true),true);}
+finally{Math.random=oldRandom;}
+assert.deepEqual(ctx.o.active.energies,['Water']);
 assert.equal(ctx.p.active.abilityUsed,true);
 
 // Milotic: choose a damaged Water Pokémon and heal exactly the printed amount.

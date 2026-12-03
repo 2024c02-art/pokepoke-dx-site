@@ -3056,6 +3056,58 @@ const assert=require('node:assert/strict');
   assert.deepEqual([a4Corphish.attacks[0].name,a4Corphish.attacks[0].damage,a4Corphish.attacks[0].cost,a4Corphish.attacks[0].effect],
     ['はさむ','30',{'水':1,'無':1},''],'A4-060 exact Japanese attack fields');
 
+  const a4Crawdaunt=details['A4-061'];
+  assert.equal(a4Crawdaunt.nameJa,'シザリガー');
+  assert.equal(a4Crawdaunt.hp,100);
+  assert.equal(a4Crawdaunt.typeJa,'水');
+  assert.equal(a4Crawdaunt.stageJa,'1進化');
+  assert.equal(a4Crawdaunt.nationalDexNumber,342);
+  assert.equal(a4Crawdaunt.weaknessText,'雷');
+  assert.equal(a4Crawdaunt.weaknessValue,'+20');
+  assert.equal(a4Crawdaunt.retreatCost,2);
+  assert.deepEqual(a4Crawdaunt.retreatEnergyIcons,['無','無']);
+  assert.deepEqual([a4Crawdaunt.attacks[0].name,a4Crawdaunt.attacks[0].damage,a4Crawdaunt.attacks[0].cost,a4Crawdaunt.attacks[0].effect],
+    ['クラブハンマー','70',{'水':2,'無':1},'']);
+
+  const a4Ducklett=details['A4-062'];
+  assert.equal(a4Ducklett.nameJa,'コアルヒー');
+  assert.equal(a4Ducklett.hp,60);
+  assert.equal(a4Ducklett.typeJa,'水');
+  assert.equal(a4Ducklett.stageJa,'たね');
+  assert.equal(a4Ducklett.nationalDexNumber,580);
+  assert.equal(a4Ducklett.weaknessText,'雷');
+  assert.equal(a4Ducklett.weaknessValue,'+20');
+  assert.equal(a4Ducklett.retreatCost,1);
+  assert.deepEqual(a4Ducklett.retreatEnergyIcons,['無']);
+  assert.deepEqual([a4Ducklett.attacks[0].name,a4Ducklett.attacks[0].damage,a4Ducklett.attacks[0].cost,a4Ducklett.attacks[0].effect],
+    ['みずかけ','10',{'無':1},'']);
+
+  const a4Swanna=details['A4-063'];
+  assert.equal(a4Swanna.nameJa,'スワンナ');
+  assert.equal(a4Swanna.hp,80);
+  assert.equal(a4Swanna.typeJa,'水');
+  assert.equal(a4Swanna.stageJa,'1進化');
+  assert.equal(a4Swanna.nationalDexNumber,581);
+  assert.equal(a4Swanna.weaknessText,'雷');
+  assert.equal(a4Swanna.weaknessValue,'+20');
+  assert.equal(a4Swanna.retreatCost,0);
+  assert.deepEqual(a4Swanna.retreatEnergyIcons,[]);
+  assert.deepEqual([a4Swanna.attacks[0].name,a4Swanna.attacks[0].damage,a4Swanna.attacks[0].cost,a4Swanna.attacks[0].effect],
+    ['フェザーサイクロン','60',{'無':2},'このポケモンからエネルギーをすべて、ベンチポケモン1匹につけ替える。']);
+
+  const a4Chinchou=details['A4-064'];
+  assert.equal(a4Chinchou.nameJa,'チョンチー');
+  assert.equal(a4Chinchou.hp,70);
+  assert.equal(a4Chinchou.typeJa,'雷');
+  assert.equal(a4Chinchou.stageJa,'たね');
+  assert.equal(a4Chinchou.nationalDexNumber,170);
+  assert.equal(a4Chinchou.weaknessText,'闘');
+  assert.equal(a4Chinchou.weaknessValue,'+20');
+  assert.equal(a4Chinchou.retreatCost,1);
+  assert.deepEqual(a4Chinchou.retreatEnergyIcons,['無']);
+  assert.deepEqual([a4Chinchou.attacks[0].name,a4Chinchou.attacks[0].damage,a4Chinchou.attacks[0].cost,a4Chinchou.attacks[0].effect],
+    ['ピッカリだま','10',{'雷':1},'']);
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

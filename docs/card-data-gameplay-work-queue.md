@@ -10,16 +10,16 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,409**
-- Pokémon with one or more detail-field gaps to review: **2,149**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,413**
+- Pokémon with one or more detail-field gaps to review: **2,145**
 - Pokémon records missing attack entries: **209**
-- Attack entries missing Energy-cost data: **1,967** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **1,961**
+- Attack entries missing Energy-cost data: **1,963** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **1,957**
 - Attack entries: **3,455**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **113** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,133**
-- Ability entries missing one or more required fields: **293**
+- Pokémon records missing Retreat Cost data: **2,129**
+- Ability entries missing one or more required fields: **292**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **123**
 - Trainer print records with effect-text gaps: **201**
@@ -2103,3 +2103,15 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and exact-field regression checks for identity, HP, type, stage, National Pokédex number, exact Weakness/modifier, Retreat Cost/icons, Energy costs, damage, and Japanese attack effects.
 - Audit delta: **1,405 complete / 2,153 incomplete → 1,409 complete / 2,149 incomplete**; missing Retreat Costs **2,137 → 2,133**; missing attack Energy costs **1,971 → 1,967**; missing explicit attack effect fields **1,965 → 1,961**. Null Weakness fields remain **113**; Pokémon missing attack lists **209**; attack entries remain **3,455**; Ability entries missing fields remain **293**; missing damage notation remains **0**; Trainer effect text remains **123 / 324 complete** with 201 gaps.
 - Sources: Japanese card records https://www.pokemontcgpocket.app/ja/card/A4-057 through /A4-060; full print card-face references https://tcgpocket.centropkmn.com/ja_JP/a4/057-delibird, /058-mantine, /059-suicune, and /060-corphish. National Pokédex numbers 225, 226, and 341 were cross-checked against official Pokémon Zukan pages https://zukan.pokemon.co.jp/detail/0225, /0226, and /0341; Suicune #245 was cross-checked with https://zukan.pokemon.co.jp/detail/0245. Card databases are community-maintained; Pokémon Zukan is the official species-number reference.
+
+
+## Verified Japanese detail batch — A4-061 to A4-064（2026-12-03）
+
+- Completed A4-061 シザリガー, A4-062 コアルヒー, A4-063 スワンナ, and A4-064 チョンチー with exact Japanese HP, type, Stage, Pokédex number, Weakness, Retreat Cost, Energy cost, damage, and attack text.
+- A4-061: Water / HP100 / Stage 1 / #342 / Lightning +20 / Retreat 2 / クラブハンマー Water ×2 + Colorless ×1, 70. Added the existing あらぶるハサミ Ability: once-per-turn on evolving from hand, optionally discard one random Energy from the opponent's Active Pokémon. ESM registry and JSON audit mirror were updated together, with parser/runtime regression coverage.
+- A4-062: Water / HP60 / Basic / #580 / Lightning +20 / Retreat 1 / みずかけ Colorless ×1, 10.
+- A4-063: Water / HP80 / Stage 1 / #581 / Lightning +20 / Retreat 0 / フェザーサイクロン Colorless ×2, 60; move all Energy from this Pokémon to one Benched Pokémon. Added an explicit regression for the untyped all-Energy wording using the existing generic move-energy handler.
+- A4-064: Lightning / HP70 / Basic / #170 / Fighting +20 / Retreat 1 / ピッカリだま Lightning ×1, 10.
+- Added all four IDs to global Japanese detail coverage and exact field-level regressions, including Swanna's zero Retreat Cost and Chinchou's Fighting Weakness (not Lightning).
+- Audit delta: **1,409 complete / 2,149 incomplete → 1,413 complete / 2,145 incomplete**; missing Retreat Costs **2,133 → 2,129**; attack Energy-cost gaps **1,967 → 1,963**; attack effect-field gaps **1,961 → 1,957**; Ability entries missing fields **293 → 292**. Null Weakness fields remain **113**; Pokémon with no attack list remain **209**; attack entries remain **3,455**; missing damage notation remains **0**; Trainer effect text remains **123 / 324 complete** with 201 gaps.
+- Sources: Japanese print cards https://www.pokemontcgpocket.app/ja/card/A4-061 through /A4-064 and card-face records https://tcgpocket.centropkmn.com/ja_JP/a4/061-crawdaunt, /062-ducklett, /063-swanna, and /064-chinchou. Pokémon Zukan species numbers: #342, #580, #581, and #170 respectively. The card pages are community-maintained card databases; National Pokédex numbers were cross-checked against the official Pokémon Zukan.

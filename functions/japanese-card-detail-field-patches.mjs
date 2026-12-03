@@ -315,6 +315,52 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  "A4-061": {
+    nameJa: "シザリガー",
+    nationalDexNumber: 342,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{ name: "クラブハンマー", cost: { "水": 2, "無": 1 }, damage: "70", effect: "" }]
+  },
+  "A4-062": {
+    nameJa: "コアルヒー",
+    nationalDexNumber: 580,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "みずかけ", cost: { "無": 1 }, damage: "10", effect: "" }]
+  },
+  "A4-063": {
+    nameJa: "スワンナ",
+    nationalDexNumber: 581,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    attacks: [{
+      name: "フェザーサイクロン",
+      cost: { "無": 2 },
+      damage: "60",
+      effect: "このポケモンからエネルギーをすべて、ベンチポケモン1匹につけ替える。"
+    }]
+  },
+  "A4-064": {
+    nameJa: "チョンチー",
+    nationalDexNumber: 170,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "ピッカリだま", cost: { "雷": 1 }, damage: "10", effect: "" }]
+  },
+
   "A4-041": {
     nameJa: "タッツー",
     nationalDexNumber: 116,
