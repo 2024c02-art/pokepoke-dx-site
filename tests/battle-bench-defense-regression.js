@@ -55,7 +55,8 @@ function damageContext(attacker,boosters,defender){
     hasPokemonNamed(){return false;},
     getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
     energyEffectType(value){return typeMap[String(value||'').toUpperCase()]||null;},
-    attackDamageAfterDefenses(inst,amount,type,isEx){return defense.call(this,inst,amount,type,isEx);}
+    attackDamageAfterDefenses(inst,amount,type,isEx){return defense.call(this,inst,amount,type,isEx);},
+    attackDamageWithActiveWeakness(inst,amount,type,isEx){return {final:this.attackDamageAfterDefenses(inst,amount,type,isEx),isWeak:false};}
   };
 }
 
