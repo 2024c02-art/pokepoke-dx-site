@@ -79,7 +79,7 @@ const assert=require('node:assert/strict');
     extractMethod('parseCost'),
     extractMethod('parseGenericEffect'),
     extractMethod('attacksFrom')
-  ].join('\n')+'});')();
+  ].join(',\n')+'});')();
   const parserContext={
     energyMap:{G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'},
     energyEffectType(code){const key=String(code||'').trim().toUpperCase();return this.energyMap[key]||({GRASS:'Grass',FIRE:'Fire',WATER:'Water',LIGHTNING:'Lightning',PSYCHIC:'Psychic',FIGHTING:'Fighting',DARKNESS:'Darkness',METAL:'Metal',COLORLESS:'Colorless',DRAGON:'Dragon'})[key]||null;}
@@ -100,7 +100,8 @@ const assert=require('node:assert/strict');
   assert.equal(parsedDragoniteAttacks[0].costComplete,true,
     'A1-185 Water/Lightning/Colorless/Colorless cost must be fully parsed');
   assert.deepEqual(parsedDragoniteAttacks[0].genericEffect,{
-    randomOpponentPokemonDamage:50,randomOpponentPokemonDamageCount:4
+    randomOpponentPokemonDamage:50,randomOpponentPokemonDamageCount:4,
+    randomOpponentPokemonDamageBenchOnly:false
   });
   assert.equal(parsedDragoniteAttacks[0].unsupportedEffect,false,
     'A1-185 Draco Meteor random-hit effect must be supported');
