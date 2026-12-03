@@ -29,15 +29,19 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **226**
-  - Attack-text candidates: **175**
+- Remaining unparsed effect candidates: **222**
+  - Attack-text candidates: **171**
   - Ability-text candidates: **51**
-- Unique candidate card IDs: **224**; unique effect-text families remain subject to per-card implementation checks.
-- Full audit: [Regression and effect audit run 47034180570](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47034180570) — **success**; 26/26 shards loaded and all 3,377 gameplay cards scanned.
-- The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), opponent Active Pokémon Tool discard (Purrloin A3B-045), Octillery A4-056 Octazooka persistent Active attack-failure effect, the Celebi Time Recall previous-evolution attack reuse path, Victini's once-per-turn Victory Star coin reroll, and the opponent-Active attack-copy effect shared by Mew ex (A1A-032/A4b-159) and Zoroark (C1-088), and Alolan Muk's Power of Alchemy suppression effect (B2-097/B4b-138/B4b-325) are no longer in the candidate list after their runtime parser/handler connections were added.
+- Unique candidate card IDs: **220**; unique effect-text families remain subject to per-card implementation checks.
+- Full audit: [Regression and effect audit run 47036745387](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47036745387) — **success**; 26/26 shards loaded and all 3,377 gameplay cards scanned.
+- The Mimikyu/Clefairy coin-flip attack-copy effect (A3b-035, B4-064, PA-113) and Dragonite B2b-053 Dragon Wave's two-type Energy discard are no longer candidates after their parser/runtime connections were added. Prior completed families—including Magcargo A4-031, Celebi Time Recall, Victini Victory Star, Mew/Zoroark attack copying, and Alolan Muk Power of Alchemy—remain resolved.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
 ### Completed this batch
+- Added coin-flip opponent-Active attack copying for Mimikyu A3b-035 / PA-113 and Clefairy B4-064. Heads opens the shared opponent attack picker and reuses the existing attack resolver; tails skips the copy path. Recursive copy effects remain excluded. Added heads/tails, parser, effect-only attack, target filtering, and production resolver regressions.
+- Added two-type Energy discard parsing for Dragonite B2b-053 Dragon Wave (Discard a [W] and a [L] Energy from this Pokémon). It reuses the existing typed Energy discard runtime to discard one Water and one Lightning Energy, preserving other attached Energy. Added parser, supplemental attack support, and exact Energy-selection regressions.
+- Added `functions/two-type-energy-discard.mjs` and `tests/two-type-energy-discard-regression.js`; connected the parser patch to Cloudflare Pages middleware and the effect-support audit. Full regression, Japanese-detail audit, and effect audit passed in [run 47036745387](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47036745387).
+- Effect audit delta across the two batches: **226 → 222** candidates; attacks **175 → 171**; Abilities remain **51**; unique candidate IDs **224 → 220**. Upper-bound gameplay eligibility increased **2,845 → 2,849 / 3,072** before print-specific Japanese conflicts.
 - Implemented Alolan Muk's Power of Alchemy for B2-097, B4b-138, and B4b-325. A shared live Ability lookup now suppresses Basic Pokémon Abilities on both boards whenever a non-Basic suppressor is in play; Evolution Pokémon keep their Abilities, and Basic Abilities become available again immediately when the last Muk leaves play. This applies across passive checks, Checkup, attack/damage, Ability activation, CPU, and the field UI.
 - Added `functions/basic-pokemon-ability-suppression.mjs` and `tests/basic-pokemon-ability-suppression-regression.js`; wired the suppression patch into Cloudflare Pages middleware and the effect audit. Full regression and both audit steps passed in [run 47034180570](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47034180570).
 - Added shared support for the exact opponent-Active attack-copy text used by Mew ex Genome Hacking and Zoroark Foul Play. The chosen attack is passed into the existing battle attack resolver, so its attack cost/effect handling is reused; recursive copies are excluded. Covered Mew ex prints A1A-032/A4b-159 and Zoroark C1-088.
