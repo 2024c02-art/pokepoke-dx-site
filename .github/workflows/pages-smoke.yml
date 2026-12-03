@@ -31,3 +31,10 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Open a Mewtwo pack in the real browser
         run: node scripts/smoke-public-pack-open.js
+      - name: Upload deployed page screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-pages-visual-smoke
+          path: /tmp/pokepoke-home*.png
+          if-no-files-found: warn
