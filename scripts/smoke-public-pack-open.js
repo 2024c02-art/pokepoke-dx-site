@@ -112,56 +112,62 @@ const TIMEOUT = 45000;
     const before = await readAccount();
     assert.equal(before.hourglass, 200, 'the isolated browser account must have enough test hourglasses');
 
-    // Open Dragonite from the collection catalogue before its gameplay shard has loaded.
-    // The modal must wait for the A1 gameplay record instead of showing a false unsupported warning.
-    const dragoniteFirstView = await page.evaluate(() => {
-      const supplement = eval('CARD_DATA_SUPPLEMENT');
-      const card = eval('CARDS').find(item => item?.catalogKey === 'A1-185');
-      if (!card) throw new Error('Dragonite must exist in the A1 collection catalogue before gameplay is loaded');
-      const before = { collectionOnly: card.collectionOnly, gameplayLoaded: supplement.gameplayLoaded.has('a1') };
-      eval('ui').openCardModal(card);
-      return {
-        ...before,
-        modalVisible: !document.getElementById('modal-card-detail').classList.contains('hidden'),
-        loadingNotice: (document.getElementById('toast-container')?.textContent || '').includes('対戦データを確認しています')
-      };
-    });
-    assert.equal(dragoniteFirstView.collectionOnly, true,
-      'the first Dragonite view must begin as a collection-only print before its gameplay shard loads');
-    assert.equal(dragoniteFirstView.gameplayLoaded, false,
-      'the Dragonite first-view regression must begin before A1 gameplay loads');
-    assert.equal(dragoniteFirstView.modalVisible, false,
-      'the card detail modal must wait rather than display an inaccurate unsupported-effect warning');
-    assert.equal(dragoniteFirstView.loadingNotice, true,
-      'the Dragonite first-view action must show a gameplay-loading notice');
-    await page.waitForFunction(() => {
-      const supplement = eval('CARD_DATA_SUPPLEMENT');
-      const card = eval('CARDS').find(item => item?.catalogKey === 'A1-185');
-      const modal = document.getElementById('modal-card-detail');
-      const body = document.getElementById('modal-card-body');
-      return supplement.gameplayLoaded.has('a1') && card?.collectionOnly === false &&
-        !!modal && !modal.classList.contains('hidden') &&
-        (body?.textContent || '').includes('りゅうせいぐん') &&
-        !(body?.textContent || '').includes('このカードは対戦シミュレーターの効果処理が未対応');
-    }, null, { timeout: TIMEOUT });
-    const dragoniteFirstViewAfterLoad = await page.evaluate(() => {
-      const card = eval('CARDS').find(item => item?.catalogKey === 'A1-185');
-      const body = document.getElementById('modal-card-body');
-      return { collectionOnly: card?.collectionOnly, attack: card?.attacks?.[0]?.jpName || card?.attacks?.[0]?.name,
-        attackEffect: body?.textContent?.includes('ランダムに4回') || false,
-        unsupportedWarning: body?.textContent?.includes('このカードは対戦シミュレーターの効果処理が未対応') || false };
-    });
-    assert.equal(dragoniteFirstViewAfterLoad.collectionOnly, false,
-      'the first Dragonite modal must resolve to a deck-eligible card after A1 gameplay loads');
-    assert.equal(dragoniteFirstViewAfterLoad.attack, 'りゅうせいぐん',
-      'the selected Dragonite modal must refresh with the Japanese attack name');
-    assert.equal(dragoniteFirstViewAfterLoad.attackEffect, true,
-      'the selected Dragonite modal must show its four-hit random damage effect');
-    assert.equal(dragoniteFirstViewAfterLoad.unsupportedWarning, false,
-      'the Dragonite modal must not retain a stale unsupported-effect warning after gameplay loads');
-    await page.locator('#modal-card-actions').getByRole('button', { name: '閉じる' }).click({ timeout: TIMEOUT });
-    await page.waitForFunction(() => document.getElementById('modal-card-detail')?.classList.contains('hidden'),
-      null, { timeout: TIMEOUT });
+    // Use a separate page so the deck-add smoke test below retains its own cold A1 state.
+    // Load only the collection catalogue, then open Dragonite before loading its gameplay shard.
+    const dragoniteColdContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const dragoniteColdPage = await dragoniteColdContext.newPage();
+    try {
+      const coldShell = await dragoniteColdPage.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      assert.equal(coldShell?.status(), 200, 'the isolated Dragonite cold-start page must receive the public app shell');
+      await dragoniteColdPage.waitForFunction(() => {
+        try { return !!eval('app') && !!eval('CARD_DATA_SUPPLEMENT') && !!eval('ui'); }
+        catch { return false; }
+      }, null, { timeout: TIMEOUT });
+      const dragoniteCollectionSetup = await dragoniteColdPage.evaluate(async () => {
+        const supplement = eval('CARD_DATA_SUPPLEMENT');
+        await supplement.loadSet('a1', true, false);
+        const card = eval('CARDS').find(item => item?.catalogKey === 'A1-185');
+        return { exists: !!card, collectionOnly: card?.collectionOnly ?? null, gameplayLoaded: supplement.gameplayLoaded.has('a1') };
+      });
+      assert.equal(dragoniteCollectionSetup.exists, true, 'A1 collection data must contain the normal Dragonite print');
+      assert.equal(dragoniteCollectionSetup.collectionOnly, true, 'the collection-only Dragonite must not yet have gameplay data');
+      assert.equal(dragoniteCollectionSetup.gameplayLoaded, false, 'loading collection data alone must not load A1 gameplay');
+
+      const dragoniteFirstView = await dragoniteColdPage.evaluate(() => {
+        const supplement = eval('CARD_DATA_SUPPLEMENT');
+        const card = eval('CARDS').find(item => item?.catalogKey === 'A1-185');
+        const before = { collectionOnly: card?.collectionOnly ?? null, gameplayLoaded: supplement.gameplayLoaded.has('a1') };
+        eval('ui').openCardModal(card);
+        return { ...before, modalVisible: !document.getElementById('modal-card-detail').classList.contains('hidden'),
+          loadingNotice: (document.getElementById('toast-container')?.textContent || '').includes('対戦データを確認しています') };
+      });
+      assert.equal(dragoniteFirstView.collectionOnly, true, 'Dragonite first view must begin as a collection-only print');
+      assert.equal(dragoniteFirstView.gameplayLoaded, false, 'Dragonite first view must begin before A1 gameplay loads');
+      assert.equal(dragoniteFirstView.modalVisible, false, 'the modal must wait rather than show a false unsupported warning');
+      assert.equal(dragoniteFirstView.loadingNotice, true, 'the first view must show the gameplay-loading notice');
+      await dragoniteColdPage.waitForFunction(() => {
+        const supplement = eval('CARD_DATA_SUPPLEMENT');
+        const card = eval('CARDS').find(item => item?.catalogKey === 'A1-185');
+        const modal = document.getElementById('modal-card-detail');
+        const body = document.getElementById('modal-card-body');
+        return supplement.gameplayLoaded.has('a1') && card?.collectionOnly === false && !!modal && !modal.classList.contains('hidden') &&
+          (body?.textContent || '').includes('りゅうせいぐん') &&
+          !(body?.textContent || '').includes('このカードは対戦シミュレーターの効果処理が未対応');
+      }, null, { timeout: TIMEOUT });
+      const dragoniteFirstViewAfterLoad = await dragoniteColdPage.evaluate(() => {
+        const card = eval('CARDS').find(item => item?.catalogKey === 'A1-185');
+        const body = document.getElementById('modal-card-body');
+        return { collectionOnly: card?.collectionOnly, attack: card?.attacks?.[0]?.jpName || card?.attacks?.[0]?.name,
+          attackEffect: body?.textContent?.includes('ランダムに4回') || false,
+          unsupportedWarning: body?.textContent?.includes('このカードは対戦シミュレーターの効果処理が未対応') || false };
+      });
+      assert.equal(dragoniteFirstViewAfterLoad.collectionOnly, false, 'Dragonite must become deck-eligible after gameplay loads');
+      assert.equal(dragoniteFirstViewAfterLoad.attack, 'りゅうせいぐん', 'Dragonite detail must refresh with its Japanese attack');
+      assert.equal(dragoniteFirstViewAfterLoad.attackEffect, true, 'Dragonite detail must show the four-hit random damage effect');
+      assert.equal(dragoniteFirstViewAfterLoad.unsupportedWarning, false, 'Dragonite must not retain a stale unsupported warning');
+    } finally {
+      await dragoniteColdContext.close();
+    }
 
     // Reproduce an immediate deck-add click before the selected card's gameplay shard is loaded.
     const dragoniteLazyRegistration = await page.evaluate(async () => {
