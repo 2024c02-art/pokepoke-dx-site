@@ -18,10 +18,17 @@ const assert=require('node:assert/strict');
   const parserSource=html.slice(parserStart+7,parserEnd+8);
   const parseGenericEffect=new Function('return ({'+parserSource+'}).parseGenericEffect;')();
   const energyMap={W:'Water',L:'Lightning',C:'Colorless'};
-  const parserContext={
-    energyMap,
-    energyEffectType(value){return energyMap[String(value||'').toUpperCase()]||null;}
-  };
+  const supplementStart=html.indexOf('const CARD_DATA_SUPPLEMENT = {');
+  const helperStart=html.indexOf('      energyEffectType(code) {',supplementStart);
+  const helperEnd=html.indexOf('\\n      parseCost(',helperStart);
+  assert.ok(supplementStart>=0&&helperStart>supplementStart&&helperEnd>helperStart,
+    'supplemental card parser must own the Energy type normalizer used by parseGenericEffect');
+  const energyEffectType=new Function('return ({'+html.slice(helperStart,helperEnd).trim()+'}).energyEffectType;')();
+  assert.equal(energyEffectType.call({energyMap},'W'),'Water',
+    'the supplemental Energy type normalizer must map Energy codes');
+  assert.equal(energyEffectType.call({energyMap},'Lightning'),'Lightning',
+    'the supplemental Energy type normalizer must map English Energy names');
+  const parserContext={energyMap,energyEffectType};
   const effectText='Discard a [W] and a [L] Energy from this Pokémon.';
   const parsed=parseGenericEffect.call(parserContext,effectText);
   assert.deepEqual(parsed,{discardEnergyTypes:['Water','Lightning']},
@@ -35,7 +42,7 @@ const assert=require('node:assert/strict');
   const attackData=attacksFrom.call({
     parseGenericEffect,
     parseCost(code){return String(code||'').split('').map(symbol=>energyMap[symbol]).filter(Boolean);},
-    energyEffectType(value){return energyMap[String(value||'').toUpperCase()]||null;},
+    energyEffectType,
     energyMap
   },{
     attacks:{1:{name:'Dragon Wave',cost:'WLC',damage:null,effect:effectText}}
