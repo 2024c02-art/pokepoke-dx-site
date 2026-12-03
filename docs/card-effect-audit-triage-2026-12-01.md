@@ -157,3 +157,11 @@ A parser match alone does not close a candidate. Confirm the live effect resolve
 - Dragonite B2b-053 Dragon Wave now parses the exact two-type discard of one Water and one Lightning Energy. The effect reuses the existing typed discard runtime, leaving unrelated attached Energy intact.
 - Both implementations are wired into the Cloudflare Pages middleware and effect-support audit. Full regression and both audits passed in [CI run 47036745387](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47036745387).
 - Latest audit: **222** candidates (**171** attacks, **51** Abilities), across **220** unique candidate card IDs; upper-bound gameplay eligibility is **2,849 / 3,072** before print-specific Japanese conflicts.
+
+## Coin-gated Energy Zone attachment — 2026-12-03
+
+- Implemented Hearthflame Mask Ogerpon's exact coin effect for B2-027, B4b-051, and B4b-272: on heads, attach two Fire Energy from the acting side's Energy Zone to one selected Benched Pokémon; on tails, attach none.
+- Reuses the shared Bench target picker and Energy Zone attachment executor. The target is selected before the coin is rolled; Energy availability is still checked by the common handler.
+- Added `functions/coin-energy-attachment.mjs` and `tests/coin-energy-attachment-regression.js`; wired the patch into Cloudflare Pages middleware and the effect audit.
+- Full regression and both audits passed in [CI run 47037219143](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47037219143).
+- Latest audit: **219** candidates (**168** attacks, **51** Abilities), across **217** unique candidate card IDs; upper-bound gameplay eligibility is **2,852 / 3,072** before print-specific Japanese conflicts.
