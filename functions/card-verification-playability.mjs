@@ -173,11 +173,18 @@ export function patchCardVerificationPlayability(html) {
       startMarker: loadSetStart,
       endMarker: "\n      async loadAllGameplay()",
       label: "supplemental set loader",
-      replacements: [[
-        "                card.dataVerificationIssues=[...new Set([...(card.dataVerificationIssues||[]),...(playablePeer.dataVerificationIssues||[])])];\n                card.dataVerified=!!card.dataVerified&&!!playablePeer.dataVerified&&card.dataVerificationIssues.length===0;",
-        "                // Verification belongs to this exact print; do not inherit a peer print's missing fields or status.\n                card.dataVerified=card.dataVerificationStatus==='verified';",
-        "keep reprint verification scoped to its own print ID"
-      ]]
+      replacements: [
+        [
+          "                card.dataVerificationIssues=[...new Set([...(card.dataVerificationIssues||[]),...(playablePeer.dataVerificationIssues||[])])];\n                card.dataVerified=!!card.dataVerified&&!!playablePeer.dataVerified&&card.dataVerificationIssues.length===0;",
+          "                // Verification belongs to this exact print; do not inherit a peer print's missing fields or status.\n                card.dataVerified=card.dataVerificationStatus==='verified';",
+          "keep reprint verification scoped to its own print ID"
+        ],
+        [
+          "const rawWeakness=String(g.weakness||'').trim(); const normalizedWeakness=!rawWeakness||rawWeakness.toLowerCase()==='none'?'None':(this.typeMap[rawWeakness]||rawWeakness); const gameplayFieldsComplete=category==='Pokemon'&&!!this.typeMap[g.subtype]&&!!stageMap[g.stage]&&Number(g.health)>0&&!!rawWeakness&&g.retreat!=null&&g.retreat!=='';",
+          "const rawWeakness=String(g.weakness||'').trim(); const japanesePrintDetail=JAPANESE_CARD_DETAILS[record.key]||null; const verifiedNoWeakness=!!(japanesePrintDetail?.identityVerified===true&&Object.prototype.hasOwnProperty.call(japanesePrintDetail,'weaknessText')&&(japanesePrintDetail.weaknessText===null||String(japanesePrintDetail.weaknessText).trim()==='—')); const normalizedWeakness=!rawWeakness||rawWeakness.toLowerCase()==='none'?'None':(this.typeMap[rawWeakness]||rawWeakness); const gameplayFieldsComplete=category==='Pokemon'&&!!this.typeMap[g.subtype]&&!!stageMap[g.stage]&&Number(g.health)>0&&(!!rawWeakness||verifiedNoWeakness)&&g.retreat!=null&&g.retreat!=='';",
+          "allow only exact-print verified no-Weakness Pokémon through gameplay completeness"
+        ]
+      ]
     },
     {
       startMarker: "      async loadAllGameplay(){",
