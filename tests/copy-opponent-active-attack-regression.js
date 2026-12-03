@@ -23,6 +23,11 @@ const assert=require('node:assert/strict');
   assert.deepEqual(parsed,{copyOpponentActiveAttack:true},
     'the exact Genome Hacking/Foul Play text must be recognized');
 
+  const mimikyuText="Flip a coin. If heads, choose 1 of your opponent's Active Pokémon's attacks and use it as this attack.";
+  const mimikyuParsed=parseGenericEffect.call({energyMap:{},energyEffectType:()=>null},mimikyuText);
+  assert.deepEqual(mimikyuParsed,{copyOpponentActiveAttack:true,copyOpponentActiveAttackIfHeads:true},
+    'Mimikyu must copy an opponent Active attack only after heads');
+
   const attacksStart=html.indexOf('\n      attacksFrom(game) {');
   const attacksEnd=html.indexOf('\n      async fetchShard(',attacksStart);
   assert.ok(attacksStart>=0&&attacksEnd>attacksStart,'supplemental attack parser exists');
@@ -35,12 +40,18 @@ const assert=require('node:assert/strict');
     parseCost,
     energyMap
   },{
-    attacks:{1:{name:'Foul Play',cost:'CC',damage:null,effect:"Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."}}
+    attacks:{
+      1:{name:'Foul Play',cost:'CC',damage:null,effect:"Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."},
+      2:{name:'Copy on Heads',cost:'CC',damage:null,effect:mimikyuText}
+    }
   });
-  assert.equal(attackData.length,1);
+  assert.equal(attackData.length,2);
   assert.deepEqual(attackData[0].genericEffect,{copyOpponentActiveAttack:true});
   assert.equal(attackData[0].unsupportedEffect,false,
     'effect-only copied attacks must not be classified as unsupported');
+  assert.deepEqual(attackData[1].genericEffect,{copyOpponentActiveAttack:true,copyOpponentActiveAttackIfHeads:true});
+  assert.equal(attackData[1].unsupportedEffect,false,
+    'Mimikyu effect-only copied attacks must not be classified as unsupported');
 
   const helperStart=html.indexOf('      getCopyableOpponentActiveAttacks(inst) {');
   const helperEnd=html.indexOf('\n      resolveGenomeHack(',helperStart);
@@ -58,6 +69,19 @@ const assert=require('node:assert/strict');
   };
   const getCopyable=new Function('CARD_MAP','return ({'+helperSource+'}).getCopyableOpponentActiveAttacks;')(CARD_MAP);
   const copyable=getCopyable.call({}, {cardId:'opponent'});
+  const flipCopyAttackCoin=new Function('getCardDisplayName','return ({'+helperSource+'}).flipCopyAttackCoin;')(card=>card.name);
+  const oldRandom=Math.random;
+  try {
+    const coinLogs=[];
+    Math.random=()=>0.1;
+    assert.equal(flipCopyAttackCoin.call({log:message=>coinLogs.push(message)},{name:'ミミッキュ'}),true,
+      'heads must enable opponent attack copying');
+    Math.random=()=>0.9;
+    assert.equal(flipCopyAttackCoin.call({log:message=>coinLogs.push(message)},{name:'ミミッキュ'}),false,
+      'tails must disable opponent attack copying');
+    assert.match(coinLogs[0],/オモテ/);
+    assert.match(coinLogs[1],/ウラ/);
+  } finally { Math.random=oldRandom; }
   assert.deepEqual(copyable.map(entry=>[entry.i,entry.copy.name]),[
     [0,'通常ワザ'],[3,'追加効果ワザ']
   ],'copy attacks must exclude both Genome Hacking and nested Foul Play/Genome copies');
@@ -68,6 +92,10 @@ const assert=require('node:assert/strict');
   const attackSource=html.slice(attackStart,attackEnd);
   assert.match(attackSource,/const copiesOpponentActiveAttack = isGenomeHack \|\| declaredAtk\.genericEffect\?\.copyOpponentActiveAttack === true;/);
   assert.match(attackSource,/if \(copiesOpponentActiveAttack && copiedAttackIdx === null\)/);
+  assert.match(attackSource,/copyOpponentActiveAttackIfHeads === true && copiedAttackIdx === null/);
+  assert.match(attackSource,/!this\.flipCopyAttackCoin\(attC\)/);
+  assert.match(attackSource,/if \(copiesOpponentActiveAttack && copiedAttackIdx !== -2\)/,
+    'tails must skip the copy resolver');
   assert.match(attackSource,/this\.getCopyableOpponentActiveAttacks\(opp\.active\)/);
   assert.match(attackSource,/if \(copiesOpponentActiveAttack\) \{/);
   assert.match(attackSource,/atk\.genericEffect\?\.copyOpponentActiveAttack\) return;/,
