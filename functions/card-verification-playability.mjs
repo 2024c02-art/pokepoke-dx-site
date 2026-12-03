@@ -148,7 +148,7 @@ export function patchCardVerificationPlayability(html) {
       ]]
     },
     {
-      startMarker: "function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,subtype2) {,
+      startMarker: "function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,subtype2) {",
       endMarker: "\n    // Reuse an already-implemented Trainer effect",
       label: "supplemental Pokémon playability",
       replacements: [
