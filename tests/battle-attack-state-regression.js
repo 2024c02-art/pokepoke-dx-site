@@ -12,7 +12,7 @@ const assert = require('node:assert/strict');
   const { patchEnergyBlender } = await import('../functions/energy-blender.mjs');
   const { patchBattleAttackAvailability } = await import('../functions/battle-attack-availability.mjs');
   const { patchBattleAttackState } = await import('../functions/battle-attack-state.mjs');
-  const source = fs.readFileSync('index.html', 'utf8');
+  const source = fs.readFileSync('index.source.html', 'utf8');
   const beforeDefending = patchTargetedAttackHeal(
     patchRandomActiveEvolution(
       patchTeamRocketBonus(patchWeaknessPreview(source))
