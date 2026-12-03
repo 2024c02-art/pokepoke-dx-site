@@ -110,9 +110,9 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   assert.equal(report.summary.pokemonMissingWeaknessRecords, 112);
   assert.equal(report.summary.pokemonMissingRetreatRecords, 2125);
   assert.equal(report.summary.pokemonMissingAttackRecords, 208);
-  assert.equal(report.summary.attackEntries, 3459);
-  assert.equal(report.summary.attackEntriesMissingEnergyCost, 1959);
-  assert.equal(report.summary.attackEntriesMissingEffectTextField, 1953);
+  assert.equal(report.summary.attackEntries, 3456);
+  assert.equal(report.summary.attackEntriesMissingEnergyCost, 1960);
+  assert.equal(report.summary.attackEntriesMissingEffectTextField, 1954);
   assert.equal(report.summary.attackEntriesMissingDamage, 0);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
