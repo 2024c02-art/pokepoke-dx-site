@@ -60,6 +60,8 @@ function context(playerBoard, opponentBoard) {
     turn: 4,
     isOnlineP2P: false,
     resolvingKnockoutBatch: false,
+    getPokemonAbility(inst) { return inst ? CARD_MAP[inst.cardId]?.ability || null : null; },
+    getPokemonAbilityEffect(inst) { return inst ? CARD_MAP[inst.cardId]?.ability?.genericEffect || null : null; },
     log(message) { logs.push(message); },
     render() {},
     openPromotionSelector() {},
