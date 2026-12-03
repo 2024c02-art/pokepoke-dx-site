@@ -68,6 +68,8 @@ const assert=require('node:assert/strict');
   function context(p,o,isOnlineP2P){
     return Object.assign({},battleMethods,{
       p,o,isOnlineP2P,over:false,turn:3,sessionId:'p2p-session',
+      getPokemonAbility(inst){return inst?CARD_MAP[inst.cardId]?.ability||null:null;},
+      getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
       localBoardRevision:0,remoteBoardRevision:0,
       pendingSelfKO:false,actionLocked:false,resolvingKnockoutBatch:false,
       pendingRemoteChoice:null,pendingOffroadPassChoice:null,pendingPromotionNext:null,
