@@ -70,6 +70,67 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  "A4-045": {
+    nameJa: "ギャラドス",
+    nationalDexNumber: 130,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "あばれスイング",
+      cost: { "水": 2 },
+      damage: "20+",
+      effect: "自分のベンチの水ポケモンを好きなだけトラッシュし、トラッシュしたベンチポケモンの数×40ダメージ追加。"
+    }]
+  },
+  "A4-046": {
+    nameJa: "ワニノコ",
+    nationalDexNumber: 158,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "スプラッシュ",
+      cost: { "水": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A4-047": {
+    nameJa: "アリゲイツ",
+    nationalDexNumber: 159,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "かみつく",
+      cost: { "水": 1, "無": 1 },
+      damage: "40",
+      effect: ""
+    }]
+  },
+  "A4-048": {
+    nameJa: "オーダイル",
+    nationalDexNumber: 160,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "はかいのうず",
+      cost: { "水": 2, "無": 1 },
+      damage: "90",
+      effect: "相手のバトルポケモンからエネルギーをランダムに1個トラッシュ。"
+    }]
+  },
+
   "A4-041": {
     nameJa: "タッツー",
     nationalDexNumber: 116,
