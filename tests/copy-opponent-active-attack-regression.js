@@ -97,7 +97,7 @@ const assert=require('node:assert/strict');
   assert.match(attackSource,/if \(copiesOpponentActiveAttack && copiedAttackIdx !== -2\)/,
     'tails must skip the copy resolver');
   assert.match(attackSource,/this\.getCopyableOpponentActiveAttacks\(opp\.active\)/);
-  assert.match(attackSource,/if \(copiesOpponentActiveAttack\) \{/);
+  assert.match(attackSource,/if \(copiesOpponentActiveAttack && copiedAttackIdx !== -2\) \{/);
   assert.match(attackSource,/atk\.genericEffect\?\.copyOpponentActiveAttack\) return;/,
     'runtime must reject a nested copy attack even if the selected index becomes stale');
   assert.match(attackSource,/ui\.openSelectModal\(isGenomeHack\?'ゲノムハック：相手のワザを選択':prompt, html, true\)/,
