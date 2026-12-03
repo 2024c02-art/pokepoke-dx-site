@@ -40,6 +40,8 @@ function context(pActive,pBench,oActive,oBench){
     promotionModalOpen:false,actionLocked:false,pendingRemotePassTurn:false,
     p:{active:pActive,bench:pBench,discard:[],points:0,name:'Player'},
     o:{active:oActive,bench:oBench,discard:[],points:0,name:'CPU'},
+    getPokemonAbility(inst){return inst?cardMap[inst.cardId]?.ability||null:null;},
+    getPokemonAbilityEffect(inst){return inst?cardMap[inst.cardId]?.ability?.genericEffect||null:null;},
     log(){},render(){this.renderCount=(this.renderCount||0)+1;},
     showDmg(){},openPromotionSelector(){this.promotionOpened=true;},
     endMatch(winner,reason){this.over=true;this.winner=winner;this.reason=reason;},
