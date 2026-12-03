@@ -13,7 +13,7 @@ export function patchCopyOpponentActiveAttack(html) {
   if (html.includes(MARKER)) return html;
   let patched = html;
 
-  const parserAnchor = "        return null;\n      },\n      attacksFrom(game) {";
+  const parserAnchor = "        return null;\n      },\n      parseGenericAbility(text) {";
   const parserRule =
     "        if(/^Choose 1 of your opponent's Active (?:Pokémon|Pokemon)'s attacks and use it as this attack$/i.test(t))return {copyOpponentActiveAttack:true};\n" +
     "        " + MARKER + "\n";
