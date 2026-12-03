@@ -13,8 +13,8 @@ const assert=require('node:assert/strict');
   assert.ok(html.includes(MARKER),'attack-copy patch marker must be present');
   assert.equal(patchCopyOpponentActiveAttack(html),html,'attack-copy patch must be idempotent');
 
-  const parserStart=html.indexOf('\\n      parseGenericEffect(');
-  const parserEnd=html.indexOf('\\n      },',parserStart);
+  const parserStart=html.indexOf('\n      parseGenericEffect(');
+  const parserEnd=html.indexOf('\n      },',parserStart);
   assert.ok(parserStart>=0&&parserEnd>parserStart,'generic attack-effect parser exists');
   const parserSource=html.slice(parserStart+7,parserEnd+8);
   const parseGenericEffect=new Function('return ({'+parserSource+'}).parseGenericEffect;')();
@@ -23,8 +23,8 @@ const assert=require('node:assert/strict');
   assert.deepEqual(parsed,{copyOpponentActiveAttack:true},
     'the exact Genome Hacking/Foul Play text must be recognized');
 
-  const attacksStart=html.indexOf('\\n      attacksFrom(game) {');
-  const attacksEnd=html.indexOf('\\n      async fetchShard(',attacksStart);
+  const attacksStart=html.indexOf('\n      attacksFrom(game) {');
+  const attacksEnd=html.indexOf('\n      async fetchShard(',attacksStart);
   assert.ok(attacksStart>=0&&attacksEnd>attacksStart,'supplemental attack parser exists');
   const attacksSource=html.slice(attacksStart+7,attacksEnd);
   const attacksFrom=new Function('return ({'+attacksSource+'}).attacksFrom;')();
@@ -43,7 +43,7 @@ const assert=require('node:assert/strict');
     'effect-only copied attacks must not be classified as unsupported');
 
   const helperStart=html.indexOf('      getCopyableOpponentActiveAttacks(inst) {');
-  const helperEnd=html.indexOf('\\n      resolveGenomeHack(',helperStart);
+  const helperEnd=html.indexOf('\n      resolveGenomeHack(',helperStart);
   assert.ok(helperStart>=0&&helperEnd>helperStart,'shared opponent attack list helper exists');
   const helperSource=html.slice(helperStart,helperEnd);
   const CARD_MAP={
@@ -82,7 +82,7 @@ const assert=require('node:assert/strict');
   assert.match(attackSource,/if \(!isGenomeHack && String\(atk\.name\|\|''\)\.toLowerCase\(\)==='sweets relay'\)/);
 
   const resolveStart=html.indexOf('      resolveGenomeHack(side, atkIdx, copiedAttackIdx) {');
-  const resolveEnd=html.indexOf('\\n      discardSpecificEnergyTypes(',resolveStart);
+  const resolveEnd=html.indexOf('\n      discardSpecificEnergyTypes(',resolveStart);
   assert.ok(resolveStart>=0&&resolveEnd>resolveStart,'shared copied-attack selection callback exists');
   const resolveSource=html.slice(resolveStart,resolveEnd);
   const resolve=new Function('return ({'+resolveSource+'}).resolveGenomeHack;')();
