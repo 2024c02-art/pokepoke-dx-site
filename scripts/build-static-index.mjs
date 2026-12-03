@@ -78,17 +78,23 @@ const htmlPatches = [
   ['coin-gated Energy Zone attachment', patchCoinEnergyAttachment]
 ];
 
-export function buildPatchedHTML(source) {
+export function buildPatchedHTML(source, { onPatchError = null } = {}) {
   if (typeof source !== 'string' || !source.length) {
     throw new TypeError('The original HTML source must be a non-empty string.');
   }
   let html = source;
   for (const [name, applyPatch] of htmlPatches) {
-    const nextHtml = applyPatch(html);
-    if (typeof nextHtml !== 'string') {
-      throw new TypeError(name + ' patch did not return HTML text.');
+    try {
+      const nextHtml = applyPatch(html);
+      if (typeof nextHtml !== 'string') {
+        throw new TypeError(name + ' patch did not return HTML text.');
+      }
+      html = nextHtml;
+    } catch (error) {
+      // Match the production middleware's long-standing isolation behavior:
+      // one incompatible optional patch must not prevent later patches applying.
+      if (typeof onPatchError === 'function') onPatchError(name, error);
     }
-    html = nextHtml;
   }
   return html;
 }
@@ -97,7 +103,13 @@ export function buildStaticIndex({ write = false } = {}) {
   const sourcePath = path.join(repoRoot, 'index.source.html');
   const outputPath = path.join(repoRoot, 'index.html');
   const source = fs.readFileSync(sourcePath, 'utf8');
-  const html = buildPatchedHTML(source);
+  const patchErrors = [];
+  const html = buildPatchedHTML(source, {
+    onPatchError: (name, error) => patchErrors.push({ name, message: String(error?.message || error) })
+  });
+  for (const failure of patchErrors) {
+    console.warn('[static-pages-build] ' + failure.name + ' patch skipped: ' + failure.message);
+  }
   if (write) fs.writeFileSync(outputPath, html, 'utf8');
   return html;
 }
