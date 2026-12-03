@@ -57,8 +57,64 @@ const assert=require('node:assert/strict');
     'a different Japanese attack effect must prevent reprint inheritance');
   assert.equal(fingerprint({...alternate,identityVerified:false}),'',
     'unverified Japanese identity must never establish a reprint match');
-  assert.equal(fingerprint({...alternate,weaknessText:undefined}),'',
+  const missingWeakness = JSON.parse(JSON.stringify(alternate));
+  delete missingWeakness.weaknessText;
+  assert.equal(fingerprint(missingWeakness),'',
     'an absent Weakness field must never establish a reprint match');
+
+  // Exercise the actual patched parser and playability gate with the upstream
+  // Genetic Apex A1-185 gameplay record, rather than a hand-built parsed attack.
+  const supplementStart=html.indexOf('const CARD_DATA_SUPPLEMENT = {');
+  const supplementEnd=html.indexOf('\n    };',supplementStart);
+  assert.ok(supplementStart>=0&&supplementEnd>supplementStart,
+    'supplemental gameplay object must exist');
+  const supplementSource=html.slice(supplementStart,supplementEnd);
+  const extractMethod=name=>{
+    const start=supplementSource.indexOf('\n      '+name+'(');
+    const end=supplementSource.indexOf('\n      },',start);
+    assert.ok(start>=0&&end>start,'supplemental '+name+' method exists');
+    return supplementSource.slice(start+7,end+8);
+  };
+  const parserMethods=new Function('return ({'+[
+    extractMethod('parseCost'),
+    extractMethod('parseGenericEffect'),
+    extractMethod('attacksFrom')
+  ].join('\n')+'});')();
+  const parserContext={
+    energyMap:{G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'},
+    energyEffectType(code){const key=String(code||'').trim().toUpperCase();return this.energyMap[key]||({GRASS:'Grass',FIRE:'Fire',WATER:'Water',LIGHTNING:'Lightning',PSYCHIC:'Psychic',FIGHTING:'Fighting',DARKNESS:'Darkness',METAL:'Metal',COLORLESS:'Colorless',DRAGON:'Dragon'})[key]||null;}
+  };
+  parserContext.parseCost=parserMethods.parseCost;
+  parserContext.parseGenericEffect=parserMethods.parseGenericEffect;
+  const sourceDragonite={
+    id:'a1-185',name:'Dragonite',type:'Pokémon',subtype:'Dragon',stage:'Stage 2',
+    evolves_from:'Dragonair',health:160,retreat:3,weakness:'none',
+    ability:{exists:false,name:null,effect:null},
+    attacks:{1:{cost:'WLCC',name:'Draco Meteor',damage:null,
+      effect:"1 of your opponent's Pokémon is chosen at random 4 times. For each time a Pokémon was chosen, do 50 damage to it."}},
+    points:1,ex:false,mega:false,deckBuilderNr:185
+  };
+  const parsedDragoniteAttacks=parserMethods.attacksFrom.call(parserContext,sourceDragonite);
+  assert.equal(parsedDragoniteAttacks.length,1);
+  assert.deepEqual(parsedDragoniteAttacks[0].cost,['Water','Lightning','Colorless','Colorless']);
+  assert.equal(parsedDragoniteAttacks[0].costComplete,true,
+    'A1-185 Water/Lightning/Colorless/Colorless cost must be fully parsed');
+  assert.deepEqual(parsedDragoniteAttacks[0].genericEffect,{
+    randomOpponentPokemonDamage:50,randomOpponentPokemonDamageCount:4
+  });
+  assert.equal(parsedDragoniteAttacks[0].unsupportedEffect,false,
+    'A1-185 Draco Meteor random-hit effect must be supported');
+  const dragoniteGameplay={
+    name:'Dragonite',type:'Pokemon',category:'Pokemon',stage:'Stage2',
+    evolvesFrom:'Dragonair',hp:160,weakness:'None',retreat:3,
+    attacks:parsedDragoniteAttacks,ability:null,text:'',deckBuilderNr:185,
+    points:1,ex:false,mega:false,gameplayFieldsComplete:true,
+    source:'PocketDecks Pokémon TCG Pocket Cards v5'
+  };
+  const primaryCard={dataVerificationConflicts:[]};
+  assert.equal(canUnlock(primaryCard,'Pokemon',dragoniteGameplay,
+    parsedDragoniteAttacks,null,'',null),true,
+    'verified A1-185 Japanese print must pass the actual patched battle-playability gate');
 
   const peer={
     id:'catalog_A1_185',catalogKey:'A1-185',category:'Pokemon',collectionOnly:false,
@@ -68,14 +124,7 @@ const assert=require('node:assert/strict');
     dataSourceLabel:'community gameplay data',
     dataVerificationMissingFields:[],dataVerificationConflicts:[],dataVerificationIssues:[],
     dataVerificationCoverage:['Japanese effect text incomplete'],
-    attacks:[{
-      name:'Draco Meteor',jpName:'りゅうせいぐん',
-      cost:['Water','Lightning','Colorless','Colorless'],costComplete:true,
-      damage:0,damageLabel:'',
-      text:"1 of your opponent's Pokémon is chosen at random 4 times. For each time a Pokémon was chosen, do 50 damage to it.",
-      genericEffect:{randomOpponentPokemonDamage:50,randomOpponentPokemonDamageCount:4,randomOpponentPokemonDamageBenchOnly:false},
-      unsupportedEffect:false
-    }],
+    attacks:parsedDragoniteAttacks.map(attack=>({...attack,jpName:'りゅうせいぐん'})),
     ability:null,text:'',jpDetail:first,detailStatus:'available'
   };
   const card={
