@@ -54,13 +54,13 @@ const {patchCardVerificationPlayability}=require('../functions/card-verification
     'a supported card must not receive the unsupported warning while its shard is loading');
 
   // Owned cards remain visible in the real builder while their gameplay shard is pending.
-  const renderStart=patched.indexOf("      render() {\\n        const collectionPanel = document.getElementById('collection-progress-panel');");
-  const renderEnd=patched.indexOf("\\n    };\\n\\n    /* ==================== 11. 豪華Canvas VFXエンジン ==================== */",renderStart);
+  const renderStart=patched.indexOf("      render() {\n        const collectionPanel = document.getElementById('collection-progress-panel');");
+  const renderEnd=patched.indexOf("\n    };\n\n    /* ==================== 11. 豪華Canvas VFXエンジン ==================== */",renderStart);
   assert.ok(renderStart>=0&&renderEnd>renderStart,
     'deckBuilder.render must include the pending-gameplay visibility rule');
   const renderSource=patched.slice(renderStart,renderEnd);
-  assert.match(renderSource,/gameplayPending=!!setCode&&!CARD_DATA_SUPPLEMENT\\.gameplayLoaded\\.has\\(setCode\\)/);
-  assert.match(renderSource,/availableInBuild=!c\\.collectionOnly\\|\\|\\(owned&&gameplayPending\\)/);
+  assert.match(renderSource,/gameplayPending=!!setCode&&!CARD_DATA_SUPPLEMENT\.gameplayLoaded\.has\\(setCode\\)/);
+  assert.match(renderSource,/availableInBuild=!c\.collectionOnly\\|\\|\\(owned&&gameplayPending\\)/);
 
 
   // A card that remains unsupported after its set has loaded must still be blocked.
