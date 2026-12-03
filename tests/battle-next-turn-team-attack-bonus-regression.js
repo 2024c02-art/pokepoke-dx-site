@@ -70,7 +70,10 @@ function extractMethod(source,signature,nextSignature){
     p:ownSide,o:opponentSide,turn:3,
     energyEffectType(){return null;},
     hasPokemonNamed(){return false;},
+    getPokemonAbility(){return null;},
+    getPokemonAbilityEffect(){return null;},
     attackDamageAfterDefenses(inst,damage){return Math.max(0,damage);},
+    attackDamageWithActiveWeakness(inst,damage,type,isEx){return {final:this.attackDamageAfterDefenses(inst,damage,type,isEx),isWeak:false};},
     isAttackProtected(){return false;}
   };
   const attack={name:'Tackle',damage:10,cost:[],genericEffect:null};
