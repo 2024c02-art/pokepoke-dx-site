@@ -84,7 +84,10 @@ function calcContext(defender) {
     p: { active: damageAttacker, bench: [], dmgBonus: 0, discard: [], points: 0 },
     o: { active: defender, bench: [], discard: [], points: 0 },
     turn: 1, hasPokemonNamed: () => false, energyEffectType: value => value,
-    attackDamageAfterDefenses: (_inst, amount) => amount, isAttackProtected: () => false
+    getPokemonAbilityEffect: () => null,
+    attackDamageAfterDefenses: (_inst, amount) => amount,
+    attackDamageWithActiveWeakness(inst, amount, type, isEx) { return { final: this.attackDamageAfterDefenses(inst, amount, type, isEx), isWeak: false }; },
+    isAttackProtected: () => false
   };
 }
 const basicDamage = calcDamage.call(calcContext({cardId:'basic',hp:100,maxHp:100,energies:[]}), damageAttacker,
