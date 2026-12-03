@@ -29,11 +29,11 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **243**
+- Remaining unparsed effect candidates: **239**
   - Attack-text candidates: **178**
-  - Ability-text candidates: **65**
-- Unique candidate card IDs: **241**; unique effect-text families remain subject to per-card implementation checks.
-- The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), opponent Active Pokémon Tool discard (Purrloin A3B-045), and Octillery A4-056 Octazooka persistent Active attack-failure effect are no longer in the candidate list after their runtime parser/handler connections were added.
+  - Ability-text candidates: **61**
+- Unique candidate card IDs: **237**; unique effect-text families remain subject to per-card implementation checks.
+- The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), opponent Active Pokémon Tool discard (Purrloin A3B-045), Octillery A4-056 Octazooka persistent Active attack-failure effect, and the Celebi Time Recall previous-evolution attack reuse path are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
 ### Completed this batch
