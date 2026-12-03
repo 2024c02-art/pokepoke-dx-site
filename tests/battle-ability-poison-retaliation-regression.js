@@ -31,6 +31,7 @@ function context(){
     turn:3,
     p:{active:pokemon('attacker'),bench:[]},
     o:{active:pokemon('defender'),bench:[]},
+    getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
     log(message){this.lastLog=message;}
   };
 }
