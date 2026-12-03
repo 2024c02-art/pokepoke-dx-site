@@ -61,10 +61,10 @@ export function patchCopyOpponentActiveAttack(html) {
     "            ui.openSelectModal(isGenomeHack?'ゲノムハック：相手のワザを選択':prompt, html, true);",
     "show the correct copied-attack name for Zoroark");
   patched = replaceExactlyOnce(patched,
-    "        if (copiesOpponentActiveAttack && copiedAttackIdx !== -2) {\n" +
+    "        if (isGenomeHack) {\n" +
     "          atk = (CARD_MAP[opp.active.cardId].attacks || [])[copiedAttackIdx];\n" +
     "          if (!atk || atk.fx === 'genome') return;",
-    "        if (copiesOpponentActiveAttack) {\n" +
+    "        if (copiesOpponentActiveAttack && copiedAttackIdx !== -2) {\n" +
     "          atk = (CARD_MAP[opp.active.cardId].attacks || [])[copiedAttackIdx];\n" +
     "          if (!atk || atk.fx === 'genome' || atk.genericEffect?.copyOpponentActiveAttack) return;",
     "execute the chosen copied attack for both Genome Hacking and Foul Play");
