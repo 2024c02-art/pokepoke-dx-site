@@ -241,6 +241,7 @@ const retreatContext={
   turn:3,
   p:{active:metangInstance,bench:[],retreatDiscount:0},
   o:{active:null,bench:[]},
+  getPokemonAbilityEffect(inst){return inst?retreatCards[inst.cardId]?.ability?.genericEffect||null:null;},
   hasPokemonNamed(...args){return hasPokemonNamed.call(this,...args);},
   isOwnFirstTurn(){return false;}
 };
