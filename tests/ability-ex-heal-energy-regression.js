@@ -46,6 +46,7 @@ function context(target){
     p:{active:target,bench:[source],hand:[],discard:[],deck:[],energyTypes:['Grass'],points:0},
     o:{active:pokemon('nonExTarget',100),bench:[],hand:[],discard:[],deck:[],points:0},
     hasPokemonNamed(){return false;},
+    getPokemonAbility(inst){return inst?CARD_MAP[inst.cardId]?.ability||null:null;},
     log(message){(this.logs||(this.logs=[])).push(message);},
     render(){},
     syncToPeer(){},
