@@ -56,6 +56,8 @@ function makeContext(side,active,deck,options={}){
     o:side==='player'?other:board,
     shuffleCalls:0,
     evolveCalls:[],
+    getPokemonAbility(inst){return inst?cardMap[inst.cardId]?.ability||null:null;},
+    getPokemonAbilityEffect(inst){return inst?cardMap[inst.cardId]?.ability?.genericEffect||null:null;},
     canEvolveInstanceNow(){return options.canEvolve!==false;},
     shuffle(cards){this.shuffleCalls++;return [...cards];},
     evolveCard(currentSide,handIndex,zone,index,allowRareCandy,deferRenderAndSync){
