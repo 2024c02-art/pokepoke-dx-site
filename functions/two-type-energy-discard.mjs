@@ -12,8 +12,8 @@ export function patchTwoTypeEnergyDiscard(html) {
   if(typeof html!=="string")throw new TypeError("Expected HTML source text.");
   if(html.includes(MARKER))return html;
 
-const ENERGY_MAP_ANCHOR = "      energyMap: {G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'},\\n      parseCost(code) { return String(code || '').split('').map(c => this.energyMap[c]).filter(Boolean); },";
-const ENERGY_MAP_REPLACEMENT = "      energyMap: {G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'},\\n      energyEffectType(code) { const key=String(code||'').trim().toUpperCase(); return this.energyMap[key]||({GRASS:'Grass',FIRE:'Fire',WATER:'Water',LIGHTNING:'Lightning',PSYCHIC:'Psychic',FIGHTING:'Fighting',DARKNESS:'Darkness',METAL:'Metal',COLORLESS:'Colorless',DRAGON:'Dragon'})[key]||null; },\\n      parseCost(code) { return String(code || '').split('').map(c => this.energyMap[c]).filter(Boolean); },";
+const ENERGY_MAP_ANCHOR = "      energyMap: {G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'},\n      parseCost(code) { return String(code || '').split('').map(c => this.energyMap[c]).filter(Boolean); },";
+const ENERGY_MAP_REPLACEMENT = "      energyMap: {G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'},\n      energyEffectType(code) { const key=String(code||'').trim().toUpperCase(); return this.energyMap[key]||({GRASS:'Grass',FIRE:'Fire',WATER:'Water',LIGHTNING:'Lightning',PSYCHIC:'Psychic',FIGHTING:'Fighting',DARKNESS:'Darkness',METAL:'Metal',COLORLESS:'Colorless',DRAGON:'Dragon'})[key]||null; },\n      parseCost(code) { return String(code || '').split('').map(c => this.energyMap[c]).filter(Boolean); },";
 
   const anchor="        const typedEnergyDiscardMatch=t.match(/^Discard a \\[([A-Za-z]+)\\], \\[([A-Za-z]+)\\], and \\[([A-Za-z]+)\\] Energy from this (?:Pokémon|Pokemon)$/i);";
   const rule=[
