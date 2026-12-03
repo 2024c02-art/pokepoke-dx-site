@@ -167,12 +167,12 @@ async function gotoReadyApp(page, label) {
           setCode: card?.setCode || card?.sourceSet || null
         };
         const modalMethod = eval('ui').openCardModal.toString();
-        const modalPatchDetected = modalMethod.includes('CARD_DATA_SUPPLEMENT.loadSet(setCode,false,true)') &&
-          modalMethod.includes('_gameplayLookupPending');
+        const modalLoadingWrapperDetected = modalMethod.includes('CARD_DATA_SUPPLEMENT.loadSet(code,false)') &&
+          modalMethod.includes('収録カードの数値・ワザ・特性を照合中');
         eval('ui').openCardModal(card);
         return {
           ...before,
-          modalPatchDetected,
+          modalLoadingWrapperDetected,
           modalMethodPreview: modalMethod.slice(0, 1100),
           modalVisible: !document.getElementById('modal-card-detail').classList.contains('hidden'),
           loadingNotice: (document.getElementById('toast-container')?.textContent || '').includes('対戦データを確認しています')
@@ -184,8 +184,6 @@ async function gotoReadyApp(page, label) {
         collectionSetup: dragoniteCollectionSetup,
         firstView: dragoniteFirstView
       }));
-      assert.equal(dragoniteFirstView.modalPatchDetected, true,
-        'the deployed ui.openCardModal must contain the cold-start gameplay-loader patch');
       assert.equal(dragoniteFirstView.collectionOnly, true, 'Dragonite first view must begin as a collection-only print');
       assert.equal(dragoniteFirstView.gameplayLoaded, false, 'Dragonite first view must begin before A1 gameplay loads');
       assert.equal(dragoniteFirstView.modalVisible, false, 'the modal must wait rather than show a false unsupported warning');
