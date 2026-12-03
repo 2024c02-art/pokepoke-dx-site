@@ -16,6 +16,7 @@ export function patchCopyOpponentActiveAttack(html) {
   const parserAnchor = "        return null;\n      },\n      parseGenericAbility(text) {";
   const parserRule =
     "        if(/^Choose 1 of your opponent's Active (?:Pokémon|Pokemon)'s attacks and use it as this attack$/i.test(t))return {copyOpponentActiveAttack:true};\n" +
+    "        if(/^Flip a coin\\. If heads, choose 1 of your opponent's Active (?:Pokémon|Pokemon)'s attacks and use it as this attack$/i.test(t))return {copyOpponentActiveAttack:true,copyOpponentActiveAttackIfHeads:true};\n" +
     "        " + MARKER + "\n";
   patched = replaceExactlyOnce(patched, parserAnchor, parserRule + parserAnchor,
     "copy opponent Active attack effect parser");
@@ -33,6 +34,11 @@ export function patchCopyOpponentActiveAttack(html) {
     "          entry.copy&&String(entry.copy.name||'').trim()&&entry.copy.fx!=='genome'&&",
     "          !entry.copy.genericEffect?.copyOpponentActiveAttack);",
     "      },",
+    "      flipCopyAttackCoin(attackerCard) {",
+    "        const heads=Math.random()<0.5;",
+    "        this.log(`${getCardDisplayName(attackerCard)}のワザ効果：コイントスは${heads?'オモテ':'ウラ'}。`);",
+    "        return heads;",
+    "      },",
     ""
   ].join("\n");
   patched = replaceExactlyOnce(patched, "      resolveGenomeHack(side, atkIdx, copiedAttackIdx) {",
@@ -41,6 +47,7 @@ export function patchCopyOpponentActiveAttack(html) {
 
   patched = replaceExactlyOnce(patched,
     "if (isGenomeHack && copiedAttackIdx === null) {",
+    "if (copiesOpponentActiveAttack && declaredAtk.genericEffect?.copyOpponentActiveAttackIfHeads === true && copiedAttackIdx === null && !this.flipCopyAttackCoin(attC)) copiedAttackIdx = -2;\n" +
     "if (copiesOpponentActiveAttack && copiedAttackIdx === null) {",
     "generic attack-copy selection entry");
   patched = replaceExactlyOnce(patched,
@@ -54,7 +61,7 @@ export function patchCopyOpponentActiveAttack(html) {
     "            ui.openSelectModal(isGenomeHack?'ゲノムハック：相手のワザを選択':prompt, html, true);",
     "show the correct copied-attack name for Zoroark");
   patched = replaceExactlyOnce(patched,
-    "        if (isGenomeHack) {\n" +
+    "        if (copiesOpponentActiveAttack && copiedAttackIdx !== -2) {\n" +
     "          atk = (CARD_MAP[opp.active.cardId].attacks || [])[copiedAttackIdx];\n" +
     "          if (!atk || atk.fx === 'genome') return;",
     "        if (copiesOpponentActiveAttack) {\n" +
