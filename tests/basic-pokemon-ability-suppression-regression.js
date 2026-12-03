@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
   const {patchCardVerificationPlayability}=await import('../functions/card-verification-playability.mjs');
   const {patchCopyOpponentActiveAttack}=await import('../functions/copy-opponent-active-attack.mjs');
   const {patchBasicPokemonAbilitySuppression,MARKER}=await import('../functions/basic-pokemon-ability-suppression.mjs');
-  const source=fs.readFileSync('index.html','utf8');
+  const source=fs.readFileSync('index.source.html','utf8');
   const html=patchBasicPokemonAbilitySuppression(
     patchCopyOpponentActiveAttack(patchCardVerificationPlayability(source))
   );
