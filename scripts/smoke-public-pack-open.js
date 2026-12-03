@@ -5,6 +5,30 @@ const { chromium } = require('playwright');
 
 const BASE_URL = process.env.PAGES_BASE_URL || 'https://pokepoke-dx-site.pages.dev';
 const TIMEOUT = 45000;
+const EXPECTED_DEPLOY_COMMIT = String(process.env.PAGES_EXPECTED_COMMIT || '').trim();
+
+async function gotoReadyApp(page, label) {
+  const deadline = Date.now() + 240000;
+  let last = null;
+  while (Date.now() < deadline) {
+    const response = await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    const headers = response?.headers() || {};
+    last = {
+      status: response?.status() ?? null,
+      runtimeCommit: headers['x-pages-runtime-commit'] || null,
+      patchCache: headers['x-pages-html-patch-cache'] || null
+    };
+    if (response?.status() === 200 && last.runtimeCommit &&
+        (!EXPECTED_DEPLOY_COMMIT || last.runtimeCommit === EXPECTED_DEPLOY_COMMIT)) {
+      console.log('[deployment gate] ' + label + ': ' + JSON.stringify(last));
+      return response;
+    }
+    console.log('[deployment gate] ' + label + ' waiting for expected deployment: ' + JSON.stringify(last));
+    await page.waitForTimeout(5000);
+  }
+  throw new Error('Cloudflare Pages did not serve the expected patched commit within four minutes: ' +
+    JSON.stringify({ expected: EXPECTED_DEPLOY_COMMIT || '(any patched deployment)', last }));
+}
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -79,7 +103,7 @@ const TIMEOUT = 45000;
       }
     });
 
-    const documentResponse = await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    const documentResponse = await gotoReadyApp(page, 'main pack smoke');
     console.log('[pack browser smoke] Main document HTTP status: ' +
       (documentResponse?.status() ?? 'no response'));
     const initialPage = await page.evaluate(() => ({
@@ -117,7 +141,7 @@ const TIMEOUT = 45000;
     const dragoniteColdContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     const dragoniteColdPage = await dragoniteColdContext.newPage();
     try {
-      const coldShell = await dragoniteColdPage.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      const coldShell = await gotoReadyApp(dragoniteColdPage, 'Dragonite detail cold start');
       assert.equal(coldShell?.status(), 200, 'the isolated Dragonite cold-start page must receive the public app shell');
       await dragoniteColdPage.waitForFunction(() => {
         try { return !!eval('app') && !!eval('CARD_DATA_SUPPLEMENT') && !!eval('ui'); }
@@ -160,6 +184,8 @@ const TIMEOUT = 45000;
         collectionSetup: dragoniteCollectionSetup,
         firstView: dragoniteFirstView
       }));
+      assert.equal(dragoniteFirstView.modalPatchDetected, true,
+        'the deployed ui.openCardModal must contain the cold-start gameplay-loader patch');
       assert.equal(dragoniteFirstView.collectionOnly, true, 'Dragonite first view must begin as a collection-only print');
       assert.equal(dragoniteFirstView.gameplayLoaded, false, 'Dragonite first view must begin before A1 gameplay loads');
       assert.equal(dragoniteFirstView.modalVisible, false, 'the modal must wait rather than show a false unsupported warning');
@@ -192,7 +218,7 @@ const TIMEOUT = 45000;
     const dragoniteDeckContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     const dragoniteDeckPage = await dragoniteDeckContext.newPage();
     try {
-      const deckShell = await dragoniteDeckPage.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      const deckShell = await gotoReadyApp(dragoniteDeckPage, 'Dragonite deck-builder cold start');
       assert.equal(deckShell?.status(), 200, 'the Dragonite deck-builder test must receive the public app shell');
       await dragoniteDeckPage.waitForFunction(() => {
         try { return !!eval('app') && !!eval('CARD_DATA_SUPPLEMENT') && !!eval('accountMgr'); }
