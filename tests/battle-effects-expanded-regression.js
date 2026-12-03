@@ -83,8 +83,10 @@ const engine={
   o:{points:0,active:{energies:[]},bench:[]},
   turn:3,
   energyEffectType:code=>ctx.energyMap[String(code||'').toUpperCase()]||null,
+  getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
   isAttackProtected:()=>false,
-  attackDamageAfterDefenses:(_inst,amount)=>Math.max(0,amount)
+  attackDamageAfterDefenses:(_inst,amount)=>Math.max(0,amount),
+  attackDamageWithActiveWeakness(inst,amount,type,isEx){return {final:this.attackDamageAfterDefenses(inst,amount,type,isEx),isWeak:false};}
 };
 const attacker={cardId:'attacker',hp:100,maxHp:100,energies:[],attackDamagePenalty:0,attackDamagePenaltyUntilTurn:0};
 const baseAttack={name:'Base',damage:50,cost:[],genericEffect:null};
