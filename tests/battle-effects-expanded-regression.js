@@ -336,6 +336,7 @@ function evolutionContext(active,bench,hand){
   const side={active,bench,hand,energyTypes:['Fire']};
   return {
     p:side,o:{active:null,bench:[]},turn:3,isOnlineP2P:false,
+    getPokemonAbilityEffect(inst){return inst?evolutionCardMap[inst.cardId]?.ability?.genericEffect||null:null;},
     canEvolveInstanceNow(_side,inst){return Number(inst.turnPlayed)<this.turn;},
     nightmareAuraCalls:[],logs:[],
     nightmareAura(_side,target,energy){this.nightmareAuraCalls.push({target,energy});return false;},
