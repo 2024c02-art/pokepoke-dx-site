@@ -24,7 +24,8 @@ const assert=require('node:assert/strict');
     ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime],
     ['pack catalogue runtime',(await import('../functions/pack-catalogue-runtime.mjs')).patchPackCatalogueRuntime],
     ['pack opening cancellation',(await import('../functions/pack-open-cancellation.mjs')).patchPackOpenCancellation],
-    ['card verification/playability separation',(await import('../functions/card-verification-playability.mjs')).patchCardVerificationPlayability]
+    ['card verification/playability separation',(await import('../functions/card-verification-playability.mjs')).patchCardVerificationPlayability],
+    ['Octillery persistent Active attack-failure effect',(await import('../functions/octillery-attack-failure.mjs')).patchOctilleryAttackFailure]
   ];
 
   let html=fs.readFileSync('index.html','utf8');
@@ -48,6 +49,9 @@ const assert=require('node:assert/strict');
 
   assert.match(html,/verified Japanese card detail field patch v1/,
     'the Pages patch chain must apply verified explicit no-Weakness corrections');
+
+  assert.match(html,/Octillery persistent Active attack-failure patch v1/,
+    'the Pages runtime patch chain must preserve Octillery\'s Active-only attack-failure duration');
 
   assert.match(html,/card verification and playability separation v1/,
     'the production Pages patch chain must separate print verification from gameplay eligibility');

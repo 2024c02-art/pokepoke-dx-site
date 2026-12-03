@@ -30,7 +30,8 @@ const assert = require('node:assert/strict');
     import('../functions/card-verification-playability.mjs'),
     import('../functions/pack-catalogue-runtime.mjs'),
     import('../functions/battle-attack-availability.mjs'),
-    import('../functions/battle-attack-state.mjs')
+    import('../functions/battle-attack-state.mjs'),
+    import('../functions/octillery-attack-failure.mjs')
   ]);
 
   const patches = [
@@ -59,7 +60,8 @@ const assert = require('node:assert/strict');
     ['pack opening request cancellation', modules[21].patchPackOpenCancellation],
     ['card verification/playability separation', modules[22].patchCardVerificationPlayability],
     ['battle attack availability', modules[24].patchBattleAttackAvailability],
-    ['battle attack state unification', modules[25].patchBattleAttackState]
+    ['battle attack state unification', modules[25].patchBattleAttackState],
+    ['Octillery persistent Active attack-failure effect', modules[26].patchOctilleryAttackFailure]
   ];
 
   let html = fs.readFileSync('index.html', 'utf8');
@@ -96,6 +98,8 @@ const assert = require('node:assert/strict');
 
   assert.ok(html.includes('battle attack availability lazy gameplay patch v1'),
     'the production patch chain must include battle deck gameplay preloading');
+  assert.ok(html.includes('Octillery persistent Active attack-failure patch v1'),
+    'the production patch chain must include Octillery\'s persistent Active attack-failure effect');
   assert.ok(html.includes('battle attack state unification patch v2'),
     'the production patch chain must include unified attack availability');
   assert.ok(html.includes('getAttackAvailability(side, availabilityInst, availabilityAttack'),

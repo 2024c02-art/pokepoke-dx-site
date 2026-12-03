@@ -24,6 +24,7 @@ import { patchPackOpenCancellation } from './pack-open-cancellation.mjs';
 import { patchCardVerificationPlayability } from './card-verification-playability.mjs';
 import { patchBattleAttackAvailability } from './battle-attack-availability.mjs';
 import { patchBattleAttackState } from './battle-attack-state.mjs';
+import { patchOctilleryAttackFailure } from './octillery-attack-failure.mjs';
 
 const PATCHED_HTML_CACHE_TTL_SECONDS = 600;
 const PATCHED_HTML_CACHE_PATH = '/__pages_runtime_html_cache__/';
@@ -106,7 +107,8 @@ export async function onRequest(context) {
     ['pack opening request cancellation', patchPackOpenCancellation],
     ['card verification/playability separation', patchCardVerificationPlayability],
     ['battle attack availability', patchBattleAttackAvailability],
-    ['battle attack state unification', patchBattleAttackState]
+    ['battle attack state unification', patchBattleAttackState],
+    ['Octillery persistent Active attack-failure effect', patchOctilleryAttackFailure]
   ];
 
   // A failure in one independent patch must not skip later runtime patches.
