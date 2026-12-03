@@ -56,6 +56,7 @@ function damageContext(hand, opponentBench) {
     },
     turn: 3,
     hasPokemonNamed() { return false; },
+    getPokemonAbility(inst) { return inst ? CARD_MAP[inst.cardId]?.ability || null : null; },
     getPokemonAbilityEffect(inst) { return inst ? CARD_MAP[inst.cardId]?.ability?.genericEffect || null : null; },
     energyEffectType(value) { return value; },
     isAttackProtected() { return false; },
