@@ -148,56 +148,7 @@ export function patchCardVerificationPlayability(html) {
       ]]
     },
     {
-      startMarker: "function getJapanesePrintGameplayFingerprint(detail) {
-  if(!detail||detail.identityVerified!==true||!Array.isArray(detail.attacks)||!detail.attacks.length||
-    !Array.isArray(detail.abilities)||!Object.prototype.hasOwnProperty.call(detail,'weaknessText')||
-    !(Number(detail.hp)>0)||!String(detail.nameJa||'').trim()||!String(detail.typeJa||'').trim()||
-    !String(detail.stageJa||'').trim()||detail.retreatCost==null||!Number.isFinite(Number(detail.retreatCost)))return '';
-  const clean=value=>String(value??'').normalize('NFKC').replace(/[\s\u3000]+/g,' ').trim();
-  const attacks=detail.attacks.map(attack=>{
-    if(!attack||!String(attack.name||'').trim()||attack.damage==null||
-      !attack.cost||typeof attack.cost!=='object'||Array.isArray(attack.cost)||!Object.keys(attack.cost).length)return null;
-    return {
-      name:clean(attack.name),damage:clean(attack.damage),effect:clean(attack.effect||''),
-      cost:Object.entries(attack.cost).map(([type,count])=>[clean(type),Number(count)||0]).sort((a,b)=>a[0].localeCompare(b[0]))
-    };
-  });
-  if(attacks.some(attack=>!attack))return '';
-  const abilities=detail.abilities.map(ability=>({
-    name:clean(ability?.name||''),effect:clean(ability?.effect||ability?.text||'')
-  }));
-  if(abilities.some(ability=>!ability.name||!ability.effect))return '';
-  return JSON.stringify({
-    name:clean(detail.nameJa),hp:Number(detail.hp),type:clean(detail.typeJa),stage:clean(detail.stageJa),
-    weakness:detail.weaknessText==null?null:clean(detail.weaknessText),retreat:Number(detail.retreatCost),
-    attacks,abilities,cardEffectAvailable:detail.cardEffectAvailable===true,
-    cardEffectText:clean(detail.cardEffectText||'')
-  });
-}
-
-function inheritPlayablePokemonReprint(card,playablePeer) {
-  if(!card||!playablePeer||card===playablePeer||card.category!=='Pokemon'||
-    playablePeer.category!=='Pokemon'||playablePeer.collectionOnly!==false||
-    !getJapanesePrintGameplayFingerprint(card.jpDetail)||
-    getJapanesePrintGameplayFingerprint(card.jpDetail)!==getJapanesePrintGameplayFingerprint(playablePeer.jpDetail)||
-    playablePeer.deckBuilderNr==null||!Array.isArray(playablePeer.attacks)||!playablePeer.attacks.length||
-    playablePeer.attacks.some(attack=>!attack||attack.unsupportedEffect||attack.costComplete!==true))return false;
-  for(const field of ['category','stage','evolvesFrom','type','hp','weakness','retreat','isEx','pointValue','mega','deckBuilderNr','dataVerificationStatus','dataVerified','japaneseEffectDataVerified','dataSourceLabel']){
-    card[field]=playablePeer[field];
-  }
-  card.attacks=playablePeer.attacks.map(attack=>({...attack,cost:Array.isArray(attack.cost)?[...attack.cost]:[]}));
-  card.ability=playablePeer.ability?{...playablePeer.ability}:null;
-  card.text=playablePeer.text||'';
-  card.collectionOnly=false;
-  card.detailStatus=playablePeer.detailStatus||'available';
-  for(const field of ['dataVerificationMissingFields','dataVerificationConflicts','dataVerificationIssues','dataVerificationCoverage']){
-    card[field]=Array.isArray(playablePeer[field])?[...playablePeer[field]]:[];
-  }
-  card.gameplayReusedFromPrint=playablePeer.catalogKey||playablePeer.id||'';
-  return true;
-}
-
-function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,subtype2) {",
+      startMarker: "function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,subtype2) {,
       endMarker: "\n    // Reuse an already-implemented Trainer effect",
       label: "supplemental Pokémon playability",
       replacements: [
@@ -251,6 +202,11 @@ function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,tex
       ]]
     }
   ]);
+  const reprintHelpers="function getJapanesePrintGameplayFingerprint(detail) {\n  if(!detail||detail.identityVerified!==true||!Array.isArray(detail.attacks)||!detail.attacks.length||\n    !Array.isArray(detail.abilities)||!Object.prototype.hasOwnProperty.call(detail,'weaknessText')||\n    !(Number(detail.hp)>0)||!String(detail.nameJa||'').trim()||!String(detail.typeJa||'').trim()||\n    !String(detail.stageJa||'').trim()||detail.retreatCost==null||!Number.isFinite(Number(detail.retreatCost)))return '';\n  const clean=value=>String(value??'').normalize('NFKC').replace(/[\\s\\u3000]+/g,' ').trim();\n  const attacks=detail.attacks.map(attack=>{\n    if(!attack||!String(attack.name||'').trim()||attack.damage==null||\n      !attack.cost||typeof attack.cost!=='object'||Array.isArray(attack.cost)||!Object.keys(attack.cost).length)return null;\n    return {\n      name:clean(attack.name),damage:clean(attack.damage),effect:clean(attack.effect||''),\n      cost:Object.entries(attack.cost).map(([type,count])=>[clean(type),Number(count)||0]).sort((a,b)=>a[0].localeCompare(b[0]))\n    };\n  });\n  if(attacks.some(attack=>!attack))return '';\n  const abilities=detail.abilities.map(ability=>({\n    name:clean(ability?.name||''),effect:clean(ability?.effect||ability?.text||'')\n  }));\n  if(abilities.some(ability=>!ability.name||!ability.effect))return '';\n  return JSON.stringify({\n    name:clean(detail.nameJa),hp:Number(detail.hp),type:clean(detail.typeJa),stage:clean(detail.stageJa),\n    weakness:detail.weaknessText==null?null:clean(detail.weaknessText),retreat:Number(detail.retreatCost),\n    attacks,abilities,cardEffectAvailable:detail.cardEffectAvailable===true,\n    cardEffectText:clean(detail.cardEffectText||'')\n  });\n}\n\nfunction inheritPlayablePokemonReprint(card,playablePeer) {\n  if(!card||!playablePeer||card===playablePeer||card.category!=='Pokemon'||\n    playablePeer.category!=='Pokemon'||playablePeer.collectionOnly!==false||\n    !getJapanesePrintGameplayFingerprint(card.jpDetail)||\n    getJapanesePrintGameplayFingerprint(card.jpDetail)!==getJapanesePrintGameplayFingerprint(playablePeer.jpDetail)||\n    playablePeer.deckBuilderNr==null||!Array.isArray(playablePeer.attacks)||!playablePeer.attacks.length||\n    playablePeer.attacks.some(attack=>!attack||attack.unsupportedEffect||attack.costComplete!==true))return false;\n  for(const field of ['category','stage','evolvesFrom','type','hp','weakness','retreat','isEx','pointValue','mega','deckBuilderNr','dataVerificationStatus','dataVerified','japaneseEffectDataVerified','dataSourceLabel']){\n    card[field]=playablePeer[field];\n  }\n  card.attacks=playablePeer.attacks.map(attack=>({...attack,cost:Array.isArray(attack.cost)?[...attack.cost]:[]}));\n  card.ability=playablePeer.ability?{...playablePeer.ability}:null;\n  card.text=playablePeer.text||'';\n  card.collectionOnly=false;\n  card.detailStatus=playablePeer.detailStatus||'available';\n  for(const field of ['dataVerificationMissingFields','dataVerificationConflicts','dataVerificationIssues','dataVerificationCoverage']){\n    card[field]=Array.isArray(playablePeer[field])?[...playablePeer[field]]:[];\n  }\n  card.gameplayReusedFromPrint=playablePeer.catalogKey||playablePeer.id||'';\n  return true;\n}\n\n";
+  patched=replaceExactlyOnce(patched,
+    "function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,subtype2) {",
+    reprintHelpers+"function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,subtype2) {",
+    "verified Japanese alternate-print gameplay helpers");
   const originalGameplayLoadNotice = "CARD_DATA_SUPPLEMENT.loadAllGameplay().then(()=>{this._supplementLoading=false;this.render();ui.toast('固定ダメージ・対応済み簡易効果の追加ポケモンをデッキに使えるようにしました');}).catch(()=>{this._supplementLoading=false;ui.toast('追加データ取得に失敗。既存カードは引き続き使用できます');});";
   const updatedGameplayLoadNotice = "CARD_DATA_SUPPLEMENT.loadAllGameplay().then(result=>{this._supplementLoading=false;this.render();if(result?.failures?.length){ui.toast('追加カードの対戦データを一部読み込めませんでした（'+result.failures.length+'セット）。他のセットは次回再試行します');}else{ui.toast('固定ダメージ・対応済み簡易効果の追加ポケモンをデッキに使えるようにしました');}}).catch(()=>{this._supplementLoading=false;ui.toast('追加データ取得に失敗。既存カードは引き続き使用できます');});";
   patched = replaceExactlyOnce(patched, originalGameplayLoadNotice, updatedGameplayLoadNotice,
