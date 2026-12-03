@@ -101,6 +101,20 @@ const assert=require('node:assert/strict');
 
   const cases=[
     {
+      id:'A1-185',name:'Dragonite',nameJa:'カイリュー',stage:'Stage 2',stageJa:'2進化',hp:160,retreat:3,
+      attackName:'Draco Meteor',attackNameJa:'りゅうせいぐん',cost:'WLCC',
+      japaneseCost:{'水':1,'雷':1,'無':2},damage:null,
+      effect:"1 of your opponent's Pokémon is chosen at random 4 times. For each time a Pokémon was chosen, do 50 damage to it.",
+      japaneseEffect:'相手のポケモンがランダムに4回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。'
+    },
+    {
+      id:'A1-244',name:'Dragonite',nameJa:'カイリュー',stage:'Stage 2',stageJa:'2進化',hp:160,retreat:3,
+      attackName:'Draco Meteor',attackNameJa:'りゅうせいぐん',cost:'WLCC',
+      japaneseCost:{'水':1,'雷':1,'無':2},damage:null,
+      effect:"1 of your opponent's Pokémon is chosen at random 4 times. For each time a Pokémon was chosen, do 50 damage to it.",
+      japaneseEffect:'相手のポケモンがランダムに4回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。'
+    },
+    {
       id:'A3B-051',name:'Dratini',nameJa:'ミニリュウ',stage:'Basic',stageJa:'たね',hp:60,retreat:1,
       attackName:'Beat',attackNameJa:'たたく',cost:'C',japaneseCost:{'無':1},damage:20,effect:null,japaneseEffect:''
     },
@@ -148,6 +162,10 @@ const assert=require('node:assert/strict');
       item.id+' must be deck-playable once its sourced attack data is loaded');
   }
 
+  assert.deepEqual(parserContext.parseGenericEffect.call(parserContext,
+    "1 of your opponent's Pokémon is chosen at random 4 times. For each time a Pokémon was chosen, do 50 damage to it."),
+    {randomOpponentPokemonDamage:50,randomOpponentPokemonDamageCount:4,randomOpponentPokemonDamageBenchOnly:false},
+    'normal Dragonite Draco Meteor must parse as four random 50-damage hits');
   assert.deepEqual(parserContext.parseGenericEffect.call(parserContext,"During your next turn, this Pokémon can't attack."),
     {selfCannotAttackNextTurn:true},
     'Dragonite ex Giga Impact must use the implemented next-turn attack lock');
