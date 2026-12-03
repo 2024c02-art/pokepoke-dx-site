@@ -18,7 +18,7 @@ const assert=require('node:assert/strict');
   const inheritStart=fingerprintEnd+1;
   const inheritEnd=html.indexOf(newline+'function canUnlockSupplementalPokemon',inheritStart);
   assert.ok(inheritEnd>inheritStart,'playable reprint inheritance helper must be installed');
-  const inherit=new Function(html.slice(inheritStart,inheritEnd)+';return inheritPlayablePokemonReprint;')();
+  const inherit=new Function('getJapanesePrintGameplayFingerprint',html.slice(inheritStart,inheritEnd)+';return inheritPlayablePokemonReprint;')(fingerprint);
 
   const extractRecord=id=>{
     const marker='"'+id+'": {';
