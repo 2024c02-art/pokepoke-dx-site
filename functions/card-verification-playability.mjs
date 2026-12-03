@@ -153,7 +153,7 @@ export function patchCardVerificationPlayability(html) {
     !Array.isArray(detail.abilities)||!Object.prototype.hasOwnProperty.call(detail,'weaknessText')||
     !(Number(detail.hp)>0)||!String(detail.nameJa||'').trim()||!String(detail.typeJa||'').trim()||
     !String(detail.stageJa||'').trim()||detail.retreatCost==null||!Number.isFinite(Number(detail.retreatCost)))return '';
-  const clean=value=>String(value??'').normalize('NFKC').replace(/[\\s\\u3000]+/g,' ').trim();
+  const clean=value=>String(value??'').normalize('NFKC').replace(/[\s\u3000]+/g,' ').trim();
   const attacks=detail.attacks.map(attack=>{
     if(!attack||!String(attack.name||'').trim()||attack.damage==null||
       !attack.cost||typeof attack.cost!=='object'||Array.isArray(attack.cost)||!Object.keys(attack.cost).length)return null;
@@ -232,13 +232,13 @@ function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,tex
           "const rawWeakness=String(g.weakness||'').trim(); const normalizedWeakness=!rawWeakness||rawWeakness.toLowerCase()==='none'?'None':(this.typeMap[rawWeakness]||rawWeakness); const gameplayFieldsComplete=category==='Pokemon'&&!!this.typeMap[g.subtype]&&!!stageMap[g.stage]&&Number(g.health)>0&&!!rawWeakness&&g.retreat!=null&&g.retreat!=='';",
           "const rawWeakness=String(g.weakness||'').trim(); const japanesePrintDetail=JAPANESE_CARD_DETAILS[record.key]||null; const verifiedNoWeakness=!!(japanesePrintDetail?.identityVerified===true&&Object.prototype.hasOwnProperty.call(japanesePrintDetail,'weaknessText')&&(japanesePrintDetail.weaknessText===null||String(japanesePrintDetail.weaknessText).trim()==='—')); const normalizedWeakness=!rawWeakness||rawWeakness.toLowerCase()==='none'?'None':(this.typeMap[rawWeakness]||rawWeakness); const gameplayFieldsComplete=category==='Pokemon'&&!!this.typeMap[g.subtype]&&!!stageMap[g.stage]&&Number(g.health)>0&&(!!rawWeakness||verifiedNoWeakness)&&g.retreat!=null&&g.retreat!=='';",
           "allow only exact-print verified no-Weakness Pokémon through gameplay completeness"
-        ]
-,
+        ],
         [
           "            if(!g) continue;",
-          "            if(!g){\\n              const printDetail=JAPANESE_CARD_DETAILS[record.key]||card?.jpDetail||null;\\n              const printFingerprint=getJapanesePrintGameplayFingerprint(printDetail);\\n              const playablePeer=printFingerprint?CARDS.find(candidate=>candidate!==card&&candidate.category==='Pokemon'&&candidate.collectionOnly===false&&candidate.deckBuilderNr!=null&&getJapanesePrintGameplayFingerprint(candidate.jpDetail)===printFingerprint):null;\\n              if(playablePeer&&card) inheritPlayablePokemonReprint(card,playablePeer);\\n              continue;\\n            }",
+          "            if(!g){\n              const printDetail=JAPANESE_CARD_DETAILS[record.key]||card?.jpDetail||null;\n              const printFingerprint=getJapanesePrintGameplayFingerprint(printDetail);\n              const playablePeer=printFingerprint?CARDS.find(candidate=>candidate!==card&&candidate.category==='Pokemon'&&candidate.collectionOnly===false&&candidate.deckBuilderNr!=null&&getJapanesePrintGameplayFingerprint(candidate.jpDetail)===printFingerprint):null;\n              if(playablePeer&&card) inheritPlayablePokemonReprint(card,playablePeer);\n              continue;\n            }",
           "reuse fully matching verified Japanese print data when a gameplay shard omits an alternate print"
-        ]      ]
+        ]
+      ]
     },
     {
       startMarker: "      async loadAllGameplay(){",
