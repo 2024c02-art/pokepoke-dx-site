@@ -70,7 +70,7 @@ assert.match(html,/this\.preventFirstAttackDamage\(b,damage,false\)/);
 assert.match(html,/this\.preventFirstAttackDamage\(target\.inst,damageResult\.final,false\)/);
 
 // The attack resolver uses the protected amount for HP, healing, reactions, and VFX.
-assert.match(html,/const damageToApply=this\.preventFirstAttackDamage\(opp\.active,dmg,opponentActiveProtected\);/);
+assert.match(html,/const damageToApply=this\.preventFirstAttackDamage\(opp\.active,dmg,opponentActiveProtected\|\|!!ge\.ignoreOpponentActiveEffects\);/);
 assert.match(html,/if\(damageToApply>0\)\{\s*opp\.active\.hp -= damageToApply;/);
 assert.match(html,/ge\.selfHealEqualDamageDone&&damageToApply>0/);
 assert.match(html,/const totalCounterDamage=abilityCounterDamage\+timedCounterDamage/,
