@@ -79,7 +79,8 @@ const assert=require('node:assert/strict');
 
   // The existing Mew special case remains intact while a generic Foul Play uses the same resolver.
   assert.match(attackSource,/const isGenomeHack = declaredAtk\.fx === 'genome';/);
-  assert.match(attackSource,/if \(!isGenomeHack && String\(atk\.name\|\|''\)\.toLowerCase\(\)==='sweets relay'\)/);
+  assert.ok(attackSource.includes("if(!isGenomeHack && String(atk.name||'').toLowerCase()==='sweets relay')"),
+    'Mew-only Sweets Relay bookkeeping must remain distinct from generic attack copying');
 
   const resolveStart=html.indexOf('      resolveGenomeHack(side, atkIdx, copiedAttackIdx) {');
   const resolveEnd=html.indexOf('\n      discardSpecificEnergyTypes(',resolveStart);
