@@ -85,6 +85,7 @@ function makeContext(pActive, pBench, oActive, oBench) {
     endMatch(winner) { this.over = true; this.winner = winner; },
     checkKO(...args) { return checkKO.call(this, ...args); },
     nightmareAura() { return false; },
+    getPokemonAbility(inst) { return inst ? cardMap[inst.cardId]?.ability || null : null; },
     syncToPeer() {}
   };
 }
