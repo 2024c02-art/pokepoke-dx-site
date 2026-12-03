@@ -224,8 +224,8 @@ export function patchCardVerificationPlayability(html) {
       ]
     },
     {
-      startMarker: "      render() {\\n        const collectionPanel = document.getElementById('collection-progress-panel');",
-      endMarker: "\\n    };\\n\\n    /* ==================== 11. 豪華Canvas VFXエンジン ==================== */",
+      startMarker: "      render() {\n        const collectionPanel = document.getElementById('collection-progress-panel');",
+      endMarker: "\n    };\n\n    /* ==================== 11. 豪華Canvas VFXエンジン ==================== */",
       label: "owned collection-only Pokémon awaiting gameplay data",
       replacements: [[
         "const filtered = CARDS.filter(c => (this.viewMode === 'dex' || !c.collectionOnly) && (this.filter === 'ALL' || c.category === this.filter) && (!q || \`\${getCardDisplayName(c)} \${c.jpName||''}\`.toLowerCase().includes(q)));",
