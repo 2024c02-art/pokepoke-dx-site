@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const {patchIgnoreActiveDefendingEffects}=require('../functions/ignore-active-defending-effects.mjs');
 const {patchWeaknessPreview}=require('../functions/weakness-preview.mjs');
 
-const source=fs.readFileSync('index.html','utf8');
+const source=fs.readFileSync('index.source.html','utf8');
 const patched=patchIgnoreActiveDefendingEffects(patchWeaknessPreview(source));
 
 function method(source,name,signature){
