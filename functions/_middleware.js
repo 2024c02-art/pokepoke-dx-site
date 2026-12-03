@@ -69,9 +69,9 @@ export async function onRequest(context) {
   let htmlCache = null;
   let htmlCacheKey = null;
   let cacheStatus = 'BYPASS';
+  const deploymentSha = String(context.env?.CF_PAGES_COMMIT_SHA || 'local');
   try {
     htmlCache = caches.default;
-    const deploymentSha = String(context.env?.CF_PAGES_COMMIT_SHA || 'local');
     htmlCacheKey = createPatchedHTMLCacheKey(context.request.url, deploymentSha);
     const cached = await htmlCache.match(htmlCacheKey);
     if (cached) return responseFromPatchedHTMLCache(cached);
@@ -146,6 +146,7 @@ export async function onRequest(context) {
   if (patched) {
     headers.set('cache-control', 'no-store');
     headers.set('x-pages-html-patch-cache', cacheStatus);
+    headers.set('x-pages-runtime-commit', deploymentSha);
     if (htmlCache && htmlCacheKey) {
       try {
         const cacheHeaders = new Headers(headers);
