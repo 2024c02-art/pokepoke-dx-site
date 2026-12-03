@@ -44,8 +44,11 @@ const damageContext={
   p:{active,bench:[bench],hand:['puppyHand'],discard:[],points:0,dmgBonus:0},
   o:{active:defender,bench:[],discard:[],points:0},
   hasPokemonNamed(){return false;},
+  getPokemonAbility(){return null;},
+  getPokemonAbilityEffect(){return null;},
   energyEffectType(value){return value;},
   attackDamageAfterDefenses(_target,damage){return damage;},
+  attackDamageWithActiveWeakness(inst,damage,type,isEx){return {final:this.attackDamageAfterDefenses(inst,damage,type,isEx),isWeak:false};},
   isAttackProtected(){return false;}
 };
 const damage=calcDamage.call(damageContext,active,{
