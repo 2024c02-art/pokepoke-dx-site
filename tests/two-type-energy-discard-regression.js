@@ -35,6 +35,7 @@ const assert=require('node:assert/strict');
   const attackData=attacksFrom.call({
     parseGenericEffect,
     parseCost(code){return String(code||'').split('').map(symbol=>energyMap[symbol]).filter(Boolean);},
+    energyEffectType(value){return energyMap[String(value||'').toUpperCase()]||null;},
     energyMap
   },{
     attacks:{1:{name:'Dragon Wave',cost:'WLC',damage:null,effect:effectText}}
