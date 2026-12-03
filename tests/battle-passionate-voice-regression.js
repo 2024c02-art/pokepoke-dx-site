@@ -15,7 +15,7 @@ function extractMethod(source,name,signature){
   const {patchPassionateVoice}=await import('../functions/passionate-voice.mjs');
   const {patchWeaknessPreview}=await import('../functions/weakness-preview.mjs');
   const {patchIgnoreActiveDefendingEffects}=await import('../functions/ignore-active-defending-effects.mjs');
-  const raw=fs.readFileSync('index.html','utf8');
+  const raw=fs.readFileSync('index.source.html','utf8');
   const html=patchPassionateVoice(patchIgnoreActiveDefendingEffects(patchWeaknessPreview(raw)));
   assert.equal(patchPassionateVoice(html),html,'Passionate Voice middleware patch must be idempotent');
 
@@ -138,6 +138,10 @@ function extractMethod(source,name,signature){
   const damageContext={
     p:{active:fireInst,bench:[],hand:[],discard:[],points:0,dmgBonus:0,fireAttackDamageBonus:50},
     o:{active:defender,bench:[],hand:[],discard:[],points:0,dmgBonus:0},
+    getPokemonAbility(){return null;},
+    getPokemonAbilityEffect(){return null;},
+    hasPokemonNamed(){return false;},
+    energyEffectType(value){return value;},
     attackDamageAfterDefenses(_target,damage){return damage;},
     attackDamageWithActiveWeakness(target,damage,type,_isEx,ignoreWeakness){
       const weakness=CARD_MAP[target.cardId]?.weakness;
@@ -191,7 +195,7 @@ function extractMethod(source,name,signature){
   assert.equal(applyRemoteReceiverBoard.call(remoteReceiver,remotePayload),true);
   assert.equal(remoteReceiver.p.fireAttackDamageBonus,50);
 
-  for(const path of ['functions/_middleware.js','scripts/audit-card-effect-support.js']){
+  for(const path of ['scripts/build-static-index.mjs','scripts/audit-card-effect-support.js']){
     const content=fs.readFileSync(path,'utf8');
     assert.match(content,/passionate-voice\.mjs/,'runtime and effect-audit chains must include the shared patch');
   }
