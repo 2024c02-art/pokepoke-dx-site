@@ -101,7 +101,7 @@ The print IDs below share the same effect text. Grouping prevents duplicate impl
 | 3 | Ability | b2-097, b4b-138, b4b-325 | Basic Pokémon in play have no Abilities |
 | 3 | Ability | b1-018, b4b-019, b4b-250 | Each own Grass Pokémon gets +20 HP |
 | 3 | Ability | b1-120, b4b-113, b4b-311 | Bench Ability discards Tools from opponent Active, then itself |
-| 3 | Attack | a1a-032, a4b-159, c1-088 | Copy an attack from opponent Active |
+| 3 | Attack | a1a-032, a4b-159, c1-088 | Copy an attack from opponent Active (implemented 2026-12-03) |
 | 3 | Attack | b2a-003, b4b-023, pb-063 | Choose a board spot and deal 70 damage there after opponent's next turn |
 | 3 | Attack | b2-138, c1-056, pb-030 | +40 damage if a Stadium is in play |
 | 3 | Attack | b3-013, b4b-013, b4b-246 | Defending Pokémon loses Abilities until leaving Active |
@@ -131,3 +131,12 @@ A parser match alone does not close a candidate. Confirm the live effect resolve
 - Verified effect-audit delta: **266 → 261** total parser candidates; attack candidates remain **195**; Ability candidates **71 → 66**; unique candidate IDs **264 → 259**. All 26/26 gameplay shards loaded; 3,377 cards audited.
 - Latest Japanese detail audit: 3,882 catalogue prints, 3,886 embedded detail records, **0 missing print-level records**, and 0 duplicate normalized IDs. Field completeness is a separate measure: **1,010/3,558 Pokémon prints complete**, **2,548 incomplete**; Trainer effect text is complete for 99/324 prints, with 225 remaining to verify or fill.
 - Full regression suite, embedded Japanese detail audit, and card-effect audit all passed in [CI run 46569745160](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/46569745160). Public manual opening of the Mewtwo pack was not performed in this batch; its data-loading behavior is covered by automated tests.
+
+## Opponent Active attack copying — 2026-12-03
+
+- Added one shared parser/runtime path for the exact effect text used by Mew ex's Genome Hacking and Zoroark's Foul Play (Japanese: イカサマ).
+- Covered Mew ex prints A1A-032 and A4b-159 plus Zoroark C1-088. The player selects one attack from the opposing Active Pokémon; CPU selection reuses its existing damage preview path.
+- Selected attacks execute through the existing attack resolver, retaining their Energy costs and supported secondary effects. Both Mew Genome Hacking and Foul Play are excluded from copy candidates to prevent recursive copy chains.
+- Added `functions/copy-opponent-active-attack.mjs` and `tests/copy-opponent-active-attack-regression.js`; registered the patch in Cloudflare Pages middleware and the effect audit.
+- The audit after this batch scanned all 26/26 gameplay shards and 3,377 cards: **175 attack candidates + 54 Ability candidates = 229**, across **227 unique print IDs** (previously 178 + 54 = 232, 230 IDs).
+- Full regression suite, Japanese card-detail audit, and effect audit passed in [GitHub Actions run 47033079633](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47033079633). The Cloudflare Pages browser smoke test for this commit is tracked separately in [run 47033171985](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47033171985).

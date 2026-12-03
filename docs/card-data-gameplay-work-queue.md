@@ -29,14 +29,17 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **232**
-  - Attack-text candidates: **178**
+- Remaining unparsed effect candidates: **229**
+  - Attack-text candidates: **175**
   - Ability-text candidates: **54**
-- Unique candidate card IDs: **230**; unique effect-text families remain subject to per-card implementation checks.
-- The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), opponent Active Pokémon Tool discard (Purrloin A3B-045), Octillery A4-056 Octazooka persistent Active attack-failure effect, the Celebi Time Recall previous-evolution attack reuse path, and Victini's once-per-turn Victory Star coin reroll are no longer in the candidate list after their runtime parser/handler connections were added.
+- Unique candidate card IDs: **227**; unique effect-text families remain subject to per-card implementation checks.
+- Full audit: [Regression and effect audit run 47033079633](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47033079633) — **success**; 26/26 shards loaded and all 3,377 gameplay cards scanned.
+- The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), opponent Active Pokémon Tool discard (Purrloin A3B-045), Octillery A4-056 Octazooka persistent Active attack-failure effect, the Celebi Time Recall previous-evolution attack reuse path, Victini's once-per-turn Victory Star coin reroll, and the opponent-Active attack-copy effect shared by Mew ex (A1A-032/A4b-159) and Zoroark (C1-088) are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
 ### Completed this batch
+- Added shared support for the exact opponent-Active attack-copy text used by Mew ex Genome Hacking and Zoroark Foul Play. The chosen attack is passed into the existing battle attack resolver, so its attack cost/effect handling is reused; recursive copies are excluded. Covered Mew ex prints A1A-032/A4b-159 and Zoroark C1-088.
+- Added `functions/copy-opponent-active-attack.mjs` and `tests/copy-opponent-active-attack-regression.js`, and connected the patch to both Cloudflare Pages middleware and the effect-support audit. Regression, Japanese-detail audit, and effect audit passed in [run 47033079633](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47033079633).
 - Separated exact-print verification status from battle eligibility: missing Japanese localization no longer automatically blocks a Pokémon whose gameplay data and effect handlers are complete; real field conflicts and unsupported effects remain blocking.
 - Implemented the exact-print card verification/playability separation and confirmed that Japanese localization gaps no longer block a gameplay-complete Pokémon when effects are supported; true conflicts, incomplete gameplay fields, and unsupported attack/Ability handlers still block deck registration.
 - Fixed Moltres ex (A1-047 and reprint A4b-067) Inferno Dance: flip three coins, then attach one Fire Energy for each heads to any Benched Fire Pokémon. Player chooses each attachment target; CPU uses a legal Fire Bench target. Added dedicated player/CPU, zero-to-three heads, multi-target, invalid-target, and Active/Bench source regressions.
