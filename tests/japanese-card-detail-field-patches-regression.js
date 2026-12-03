@@ -2842,57 +2842,57 @@ const assert=require('node:assert/strict');
     ['はねてかわす','10',{'水':1},'コインを1回投げオモテなら、次の相手の番、このポケモンはワザのダメージや効果を受けない。'],
     'A4-044 exact Japanese attack fields');
 
-  const gyarados=details['A4-045'];
-  assert.equal(gyarados.nameJa,'ギャラドス','A4-045 print identity');
-  assert.equal(gyarados.hp,130,'A4-045 HP');
-  assert.equal(gyarados.typeJa,'水','A4-045 Water type');
-  assert.equal(gyarados.stageJa,'1進化','A4-045 Stage 1');
-  assert.equal(gyarados.nationalDexNumber,130,'A4-045 Pokédex number');
-  assert.equal(gyarados.weaknessText,'雷','A4-045 Lightning Weakness');
-  assert.equal(gyarados.weaknessValue,'+20','A4-045 Weakness modifier');
-  assert.equal(gyarados.retreatCost,3,'A4-045 Retreat Cost');
-  assert.deepEqual(gyarados.retreatEnergyIcons,['無','無','無'],'A4-045 Retreat icons');
-  assert.deepEqual([gyarados.attacks[0].name,gyarados.attacks[0].damage,gyarados.attacks[0].cost,gyarados.attacks[0].effect],
+  const a4Gyarados=details['A4-045'];
+  assert.equal(a4Gyarados.nameJa,'ギャラドス','A4-045 print identity');
+  assert.equal(a4Gyarados.hp,130,'A4-045 HP');
+  assert.equal(a4Gyarados.typeJa,'水','A4-045 Water type');
+  assert.equal(a4Gyarados.stageJa,'1進化','A4-045 Stage 1');
+  assert.equal(a4Gyarados.nationalDexNumber,130,'A4-045 Pokédex number');
+  assert.equal(a4Gyarados.weaknessText,'雷','A4-045 Lightning Weakness');
+  assert.equal(a4Gyarados.weaknessValue,'+20','A4-045 Weakness modifier');
+  assert.equal(a4Gyarados.retreatCost,3,'A4-045 Retreat Cost');
+  assert.deepEqual(a4Gyarados.retreatEnergyIcons,['無','無','無'],'A4-045 Retreat icons');
+  assert.deepEqual([a4Gyarados.attacks[0].name,a4Gyarados.attacks[0].damage,a4Gyarados.attacks[0].cost,a4Gyarados.attacks[0].effect],
     ['あばれスイング','20+',{'水':2},'自分のベンチの水ポケモンを好きなだけトラッシュし、トラッシュしたベンチポケモンの数×40ダメージ追加。'],
     'A4-045 exact Japanese attack and bench-discard effect');
 
-  const totodile=details['A4-046'];
-  assert.equal(totodile.nameJa,'ワニノコ','A4-046 print identity');
-  assert.equal(totodile.hp,60,'A4-046 HP');
-  assert.equal(totodile.typeJa,'水','A4-046 Water type');
-  assert.equal(totodile.stageJa,'たね','A4-046 Basic stage');
-  assert.equal(totodile.nationalDexNumber,158,'A4-046 Pokédex number');
-  assert.equal(totodile.weaknessText,'雷','A4-046 Lightning Weakness');
-  assert.equal(totodile.weaknessValue,'+20','A4-046 Weakness modifier');
-  assert.equal(totodile.retreatCost,1,'A4-046 Retreat Cost');
-  assert.deepEqual(totodile.retreatEnergyIcons,['無'],'A4-046 Retreat icon');
-  assert.deepEqual([totodile.attacks[0].name,totodile.attacks[0].damage,totodile.attacks[0].cost,totodile.attacks[0].effect],
+  const a4Totodile=details['A4-046'];
+  assert.equal(a4Totodile.nameJa,'ワニノコ','A4-046 print identity');
+  assert.equal(a4Totodile.hp,60,'A4-046 HP');
+  assert.equal(a4Totodile.typeJa,'水','A4-046 Water type');
+  assert.equal(a4Totodile.stageJa,'たね','A4-046 Basic stage');
+  assert.equal(a4Totodile.nationalDexNumber,158,'A4-046 Pokédex number');
+  assert.equal(a4Totodile.weaknessText,'雷','A4-046 Lightning Weakness');
+  assert.equal(a4Totodile.weaknessValue,'+20','A4-046 Weakness modifier');
+  assert.equal(a4Totodile.retreatCost,1,'A4-046 Retreat Cost');
+  assert.deepEqual(a4Totodile.retreatEnergyIcons,['無'],'A4-046 Retreat icon');
+  assert.deepEqual([a4Totodile.attacks[0].name,a4Totodile.attacks[0].damage,a4Totodile.attacks[0].cost,a4Totodile.attacks[0].effect],
     ['スプラッシュ','20',{'水':1},''],'A4-046 exact Japanese attack fields');
 
-  const croconaw=details['A4-047'];
-  assert.equal(croconaw.nameJa,'アリゲイツ','A4-047 print identity');
-  assert.equal(croconaw.hp,90,'A4-047 HP');
-  assert.equal(croconaw.typeJa,'水','A4-047 Water type');
-  assert.equal(croconaw.stageJa,'1進化','A4-047 Stage 1');
-  assert.equal(croconaw.nationalDexNumber,159,'A4-047 Pokédex number');
-  assert.equal(croconaw.weaknessText,'雷','A4-047 Lightning Weakness');
-  assert.equal(croconaw.weaknessValue,'+20','A4-047 Weakness modifier');
-  assert.equal(croconaw.retreatCost,2,'A4-047 Retreat Cost');
-  assert.deepEqual(croconaw.retreatEnergyIcons,['無','無'],'A4-047 Retreat icons');
-  assert.deepEqual([croconaw.attacks[0].name,croconaw.attacks[0].damage,croconaw.attacks[0].cost,croconaw.attacks[0].effect],
+  const a4Croconaw=details['A4-047'];
+  assert.equal(a4Croconaw.nameJa,'アリゲイツ','A4-047 print identity');
+  assert.equal(a4Croconaw.hp,90,'A4-047 HP');
+  assert.equal(a4Croconaw.typeJa,'水','A4-047 Water type');
+  assert.equal(a4Croconaw.stageJa,'1進化','A4-047 Stage 1');
+  assert.equal(a4Croconaw.nationalDexNumber,159,'A4-047 Pokédex number');
+  assert.equal(a4Croconaw.weaknessText,'雷','A4-047 Lightning Weakness');
+  assert.equal(a4Croconaw.weaknessValue,'+20','A4-047 Weakness modifier');
+  assert.equal(a4Croconaw.retreatCost,2,'A4-047 Retreat Cost');
+  assert.deepEqual(a4Croconaw.retreatEnergyIcons,['無','無'],'A4-047 Retreat icons');
+  assert.deepEqual([a4Croconaw.attacks[0].name,a4Croconaw.attacks[0].damage,a4Croconaw.attacks[0].cost,a4Croconaw.attacks[0].effect],
     ['かみつく','40',{'水':1,'無':1},''],'A4-047 exact Japanese attack fields');
 
-  const feraligatr=details['A4-048'];
-  assert.equal(feraligatr.nameJa,'オーダイル','A4-048 print identity');
-  assert.equal(feraligatr.hp,150,'A4-048 HP');
-  assert.equal(feraligatr.typeJa,'水','A4-048 Water type');
-  assert.equal(feraligatr.stageJa,'2進化','A4-048 Stage 2');
-  assert.equal(feraligatr.nationalDexNumber,160,'A4-048 Pokédex number');
-  assert.equal(feraligatr.weaknessText,'雷','A4-048 Lightning Weakness');
-  assert.equal(feraligatr.weaknessValue,'+20','A4-048 Weakness modifier');
-  assert.equal(feraligatr.retreatCost,3,'A4-048 Retreat Cost');
-  assert.deepEqual(feraligatr.retreatEnergyIcons,['無','無','無'],'A4-048 Retreat icons');
-  assert.deepEqual([feraligatr.attacks[0].name,feraligatr.attacks[0].damage,feraligatr.attacks[0].cost,feraligatr.attacks[0].effect],
+  const a4Feraligatr=details['A4-048'];
+  assert.equal(a4Feraligatr.nameJa,'オーダイル','A4-048 print identity');
+  assert.equal(a4Feraligatr.hp,150,'A4-048 HP');
+  assert.equal(a4Feraligatr.typeJa,'水','A4-048 Water type');
+  assert.equal(a4Feraligatr.stageJa,'2進化','A4-048 Stage 2');
+  assert.equal(a4Feraligatr.nationalDexNumber,160,'A4-048 Pokédex number');
+  assert.equal(a4Feraligatr.weaknessText,'雷','A4-048 Lightning Weakness');
+  assert.equal(a4Feraligatr.weaknessValue,'+20','A4-048 Weakness modifier');
+  assert.equal(a4Feraligatr.retreatCost,3,'A4-048 Retreat Cost');
+  assert.deepEqual(a4Feraligatr.retreatEnergyIcons,['無','無','無'],'A4-048 Retreat icons');
+  assert.deepEqual([a4Feraligatr.attacks[0].name,a4Feraligatr.attacks[0].damage,a4Feraligatr.attacks[0].cost,a4Feraligatr.attacks[0].effect],
     ['はかいのうず','90',{'水':2,'無':1},'相手のバトルポケモンからエネルギーをランダムに1個トラッシュ。'],
     'A4-048 exact Japanese attack and random Energy discard effect');
 
