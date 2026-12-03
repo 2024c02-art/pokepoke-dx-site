@@ -41,6 +41,48 @@ const assert=require('node:assert/strict');
   const apply=(card,en=baseEn,jp=baseJp,attacks=[makeAttack()],ability=null,text='')=>
     applyMethod.apply({parseGenericAbility:()=>({supportedTestAbility:true})},[card,en,jp,attacks,ability,text]);
 
+  // Verify all source-backed Dragonite attack texts against the actual parser.
+  const parserStart=html.indexOf('      parseGenericEffect(text) {');
+  const parserEnd=html.indexOf('\n      parseGenericAbility(',parserStart);
+  assert.ok(parserStart>=0&&parserEnd>parserStart,'generic attack effect parser must exist');
+  const parserMethodSource=html.slice(parserStart,parserEnd).trim();
+  const parseGenericEffect=new Function('return ({'+parserMethodSource+'}).parseGenericEffect;')();
+  const energyTypeMap={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'};
+  const parseDragoniteEffect=effect=>parseGenericEffect.call({
+    energyEffectType:code=>energyTypeMap[String(code||'').trim().toUpperCase()]||null
+  },effect);
+  const dragoniteEffectCases=[
+    {prints:['A1-185','A1-244'],name:'Draco Meteor',effect:"1 of your opponent's Pokémon is chosen at random 4 times. For each time a Pokémon was chosen, do 50 damage to it.",expected:{randomOpponentPokemonDamage:50,randomOpponentPokemonDamageCount:4,randomOpponentPokemonDamageBenchOnly:false},cost:['Water','Lightning','Colorless','Colorless'],damageLabel:'50'},
+    {prints:['A3b-053','A4b-271'],name:'Giga Impact',effect:"During your next turn, this Pokémon can't attack.",expected:{selfCannotAttackNextTurn:true},cost:['Water','Lightning','Colorless'],damageLabel:'180'},
+    {prints:['B2b-053'],name:'Dragon Wave',effect:'Discard a [W] and a [L] Energy from this Pokémon.',expected:{discardEnergyTypes:['Water','Lightning']},cost:['Water','Lightning','Colorless'],damageLabel:'150'},
+    {prints:['B4-118'],name:'Hyper Beam',effect:"Discard a random Energy from your opponent's Active Pokémon.",expected:{discardOpponentRandomEnergy:1},cost:['Water','Lightning','Colorless'],damageLabel:'110'},
+    {prints:['C1-100','C1-162','C1-180','C1-211','P-C-013'],name:'Draconic Meteor',effect:"1 of your opponent's Pokémon is chosen at random. Do 250 damage to it.",expected:{randomOpponentPokemonDamage:250,randomOpponentPokemonDamageCount:1},cost:['Water','Lightning','Colorless','Colorless','Colorless'],damageLabel:''}
+  ];
+  for(const entry of dragoniteEffectCases){
+    const genericEffect=parseDragoniteEffect(entry.effect);
+    assert.deepEqual(genericEffect,entry.expected,entry.prints.join('/')+' must parse its sourced Dragonite effect');
+    for(const printId of entry.prints){
+      const attack=makeAttack({name:entry.name,cost:entry.cost,costComplete:true,damageLabel:entry.damageLabel,genericEffect,unsupportedEffect:false});
+      assert.equal(canUnlock({dataVerificationConflicts:[]},'Pokemon',baseEn,[attack],null,'',null),true,
+        printId+' must be deck-eligible when its sourced effect is implemented');
+    }
+  }
+
+  // Confirm the existing runtime handler removes both specified Energy types.
+  const discardStart=html.indexOf('      discardSpecificEnergyTypes(inst, energyTypes, sourceName) {');
+  const discardEnd=html.indexOf('\n      attack(side',discardStart);
+  assert.ok(discardStart>=0&&discardEnd>discardStart,'typed Energy discard runtime handler must exist');
+  const discardMethodSource=html.slice(discardStart,discardEnd).trim();
+  const discardSpecificEnergyTypes=new Function('TYPE_META','return ({'+discardMethodSource+'}).discardSpecificEnergyTypes;')({
+    Water:{code:'水'},Lightning:{code:'雷'},Fire:{code:'炎'}
+  });
+  const mockEnergyBearer={energies:['Water','Lightning','Fire']};
+  const discardLog=[];
+  assert.deepEqual(discardSpecificEnergyTypes.call({log:message=>discardLog.push(message)},
+    mockEnergyBearer,parseDragoniteEffect('Discard a [W] and a [L] Energy from this Pokémon.').discardEnergyTypes,'カイリュー'),
+    ['Water','Lightning']);
+  assert.deepEqual(mockEnergyBearer.energies,['Fire']);
+
   // Complete print-level match is verified and playable.
   let card={};
   apply(card);
