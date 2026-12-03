@@ -45,12 +45,13 @@ assert.equal(selfEffect?.attachEnergyTarget, 'self',
 
 // Verify the final execution branch rejects an out-of-stage target even if a
 // stale/invalid selection reaches the resolver.
-const attack = method('attack', '\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
-const branchStart = attack.indexOf('if(ge.attachEnergyFromZone>0){');
-assert.ok(branchStart >= 0, 'attack execution must support Energy Zone attachment');
-const branchEnd = attack.indexOf('\n        if(ge.moveEnergyToBench', branchStart);
+const attackSignature = '\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {';
+const attackStart = html.lastIndexOf(attackSignature);
+const branchStart = html.indexOf('if(ge.attachEnergyFromZone>0){', attackStart);
+assert.ok(attackStart >= 0 && branchStart > attackStart, 'attack execution must support Energy Zone attachment');
+const branchEnd = html.indexOf('\n        if(!opponentActiveProtected', branchStart);
 assert.ok(branchEnd > branchStart, 'could not isolate Energy attachment execution');
-const branch = attack.slice(branchStart, branchEnd);
+const branch = html.slice(branchStart, branchEnd);
 
 const CARD_MAP = {
   basicGrass: { name: 'Basic Grass', type: 'Grass', stage: 'Basic' },
