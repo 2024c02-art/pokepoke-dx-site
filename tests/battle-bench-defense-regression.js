@@ -53,6 +53,7 @@ function damageContext(attacker,boosters,defender){
     p,o,turn:3,
     isAttackProtected(){return false;},
     hasPokemonNamed(){return false;},
+    getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
     energyEffectType(value){return typeMap[String(value||'').toUpperCase()]||null;},
     attackDamageAfterDefenses(inst,amount,type,isEx){return defense.call(this,inst,amount,type,isEx);}
   };
