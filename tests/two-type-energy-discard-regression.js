@@ -20,7 +20,7 @@ const assert=require('node:assert/strict');
   const energyMap={W:'Water',L:'Lightning',C:'Colorless'};
   const supplementStart=html.indexOf('const CARD_DATA_SUPPLEMENT = {');
   const helperStart=html.indexOf('      energyEffectType(code) {',supplementStart);
-  const helperEnd=html.indexOf('\\n      parseCost(',helperStart);
+  const helperEnd=html.indexOf('\n      parseCost(',helperStart);
   assert.ok(supplementStart>=0&&helperStart>supplementStart&&helperEnd>helperStart,
     'supplemental card parser must own the Energy type normalizer used by parseGenericEffect');
   const energyEffectType=new Function('return ({'+html.slice(helperStart,helperEnd).trim()+'}).energyEffectType;')();
