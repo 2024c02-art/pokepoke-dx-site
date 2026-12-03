@@ -36,7 +36,7 @@ const assert=require('node:assert/strict');
     'verified no-Weakness prints must satisfy the gameplay completeness gate');
   const weaknessGate=patched.match(/const verifiedNoWeakness=!!\(([^;]+)\); const normalizedWeakness=/);
   assert.ok(weaknessGate,'exact-print no-Weakness verification expression must be installed');
-  const isVerifiedNoWeakness=new Function('japanesePrintDetail','return !!('+weaknessGate[1]+');');
+  const isVerifiedNoWeakness=new Function('japanesePrintDetail','return !!('+weaknessGate[1].slice(0,-1)+');');
   const extractRecord=(source,id)=>{
     const marker='"'+id+'": {';
     const start=source.indexOf(marker);
@@ -47,7 +47,7 @@ const assert=require('node:assert/strict');
       const ch=source[i];
       if(inString){
         if(escaped) escaped=false;
-        else if(ch==='\\\\') escaped=true;
+        else if(ch==='\\') escaped=true;
         else if(ch==='"') inString=false;
         continue;
       }
