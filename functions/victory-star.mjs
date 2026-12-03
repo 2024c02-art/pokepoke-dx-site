@@ -69,8 +69,8 @@ export function patchVictoryStarReroll(html) {
     "        this.resolvingAttackSide = null; this.pendingRareCandy = false; this.pendingGenomeAttack = null; this.pendingVictoryStarAttack=null;",
     "clear stale pending Victory Star choice on new battle");
   patched = replaceExactlyOnce(patched,
-    "        if(Number(s.active.attackFailureOnTailsUntilTurn||0)>=this.turn){",
-    "        if(!choice?.attackFailureResolved&&Number(s.active.attackFailureOnTailsUntilTurn||0)>=this.turn){",
+    "        const attackFailureUntil=Number(s.active.attackFailureOnTailsUntilTurn||0);\n        if(attackFailureUntil>=this.turn){",
+    "        const attackFailureUntil=Number(s.active.attackFailureOnTailsUntilTurn||0);\n        if(!choice?.attackFailureResolved&&attackFailureUntil>=this.turn){",
     "avoid repeating attack-failure coin when resuming an attack");
   patched = replaceExactlyOnce(patched,
     "        }\n        const attC = CARD_MAP[s.active.cardId];",

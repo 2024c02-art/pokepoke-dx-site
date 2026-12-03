@@ -4,10 +4,11 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 
 (async()=>{
+  const {patchOctilleryAttackFailure}=await import('../functions/octillery-attack-failure.mjs');
   const {patchTimeRecallAttacks}=await import('../functions/time-recall.mjs');
   const {patchVictoryStarReroll,MARKER}=await import('../functions/victory-star.mjs');
   const source=fs.readFileSync('index.html','utf8');
-  const html=patchVictoryStarReroll(patchTimeRecallAttacks(source));
+  const html=patchVictoryStarReroll(patchTimeRecallAttacks(patchOctilleryAttackFailure(source)));
 
   assert.notEqual(html,source,'Victory Star patch must apply');
   assert.ok(html.includes(MARKER),'patched HTML must contain an idempotence marker');
@@ -59,6 +60,8 @@ const assert=require('node:assert/strict');
   assert.equal(cpu.call(methods,{coinBonusDamage:20},1,2),false,
     'CPU should not spend the Ability on a neutral partial coin result');
 
+  assert.match(html,/const attackFailureUntil=Number\(s\.active\.attackFailureOnTailsUntilTurn\|\|0\);[\s\S]*if\(!choice\?\.attackFailureResolved&&attackFailureUntil>=this\.turn\)/,
+    'Victory Star retry guard must match the production Octillery attack-failure patch');
   assert.match(html,/attackFailureResolved:true/,
     'a resumed attack must not repeat a pre-existing attack-failure coin flip');
   assert.match(html,/discardHandCardCostResolved:true/,
@@ -77,9 +80,16 @@ const assert=require('node:assert/strict');
   const middleware=fs.readFileSync('functions/_middleware.js','utf8');
   assert.match(middleware,/import \{ patchVictoryStarReroll \} from '\.\/victory-star\.mjs';/);
   assert.match(middleware,/\['Victory Star coin reroll', patchVictoryStarReroll\]/);
+  const octilleryOrder=middleware.indexOf("['Octillery persistent Active attack-failure effect'");
+  const timeRecallOrder=middleware.indexOf("['Time Recall previous-evolution attacks'");
+  const victoryStarOrder=middleware.indexOf("['Victory Star coin reroll'");
+  assert.ok(octilleryOrder>=0&&octilleryOrder<timeRecallOrder&&timeRecallOrder<victoryStarOrder,
+    'Cloudflare must apply the Victory Star patch after Octillery and Time Recall');
   const audit=fs.readFileSync('scripts/audit-card-effect-support.js','utf8');
   assert.match(audit,/import\('\.\.\/functions\/victory-star\.mjs'\)/);
   assert.match(audit,/patchVictoryStarReroll/);
+  assert.ok(audit.indexOf('octilleryPatch.patchOctilleryAttackFailure')<audit.indexOf('timeRecallPatch.patchTimeRecallAttacks')&&audit.indexOf('timeRecallPatch.patchTimeRecallAttacks')<audit.indexOf('victoryStarPatch.patchVictoryStarReroll'),
+    'the effect audit must use the same runtime patch order as Cloudflare');
 
   console.log('Victory Star parser, once-per-turn use, coin reroll replay, cost protection, and runtime wiring regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
