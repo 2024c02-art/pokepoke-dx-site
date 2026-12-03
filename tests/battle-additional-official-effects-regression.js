@@ -92,6 +92,7 @@ function damageContext(bench, opponentBench = []){
     hasPokemonNamed:()=>false,
     getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
     energyEffectType:value=>value,
+    attackDamageWithActiveWeakness(inst,amount,attackType,isEx){return {final:this.attackDamageAfterDefenses(inst,amount,attackType,isEx),isWeak:false};},
     isAttackProtected:()=>false,
     attackDamageAfterDefenses:(_inst,amount)=>amount
   };
