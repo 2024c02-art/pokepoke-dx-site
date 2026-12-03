@@ -25,7 +25,7 @@ const assert = require('node:assert/strict');
   assert.match(deployed, /card verification and playability separation v1/);
   assert.match(deployed, /Moltres ex Inferno Dance runtime patch v1/);
   assert.match(deployed, /Energy Blender shared transfer v1/);
-  assert.match(deployed, /two-type Energy discard/);
+  assert.match(deployed, /Two-type Energy discard parser patch v1/);
 
   console.log('Pages serves the prebuilt app shell without invoking HTML patch Workers.');
 })().catch(error => {
