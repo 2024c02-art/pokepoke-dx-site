@@ -100,6 +100,8 @@ const TIMEOUT = 45000;
       try { return !!eval('app') && !!eval('packSystem') && !!eval('accountMgr'); }
       catch { return false; }
     }, null, { timeout: TIMEOUT });
+    await page.screenshot({ path: '/tmp/pokepoke-home.png', fullPage: true });
+    await page.screenshot({ path: '/tmp/pokepoke-home-viewport.png' });
 
     await page.evaluate(() => {
       const manager = eval('accountMgr');
