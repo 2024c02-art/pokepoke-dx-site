@@ -113,9 +113,10 @@ assert.equal(ctx.p.active.abilityUsed,true);
 
 // Crawdaunt: discard exactly one random Energy from the opponent's Active Pokémon.
 ctx=context(pokemon('crawdaunt'),[],pokemon('opponent',100,['Fire','Water']));
+const crawdauntOldRandom=Math.random;
 Math.random=()=>0;
 try{assert.equal(resolve.call(ctx,'player','active',0,true),true);}
-finally{Math.random=oldRandom;}
+finally{Math.random=crawdauntOldRandom;}
 assert.deepEqual(ctx.o.active.energies,['Water']);
 assert.equal(ctx.p.active.abilityUsed,true);
 
