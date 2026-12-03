@@ -20,6 +20,11 @@ const assert=require('node:assert/strict');
   assert.ok(inheritEnd>inheritStart,'playable reprint inheritance helper must be installed');
   const inherit=new Function('getJapanesePrintGameplayFingerprint',html.slice(inheritStart,inheritEnd)+';return inheritPlayablePokemonReprint;')(fingerprint);
 
+  const gateStart=html.indexOf('function canUnlockSupplementalPokemon(');
+  const gateEnd=html.indexOf(newline+'    // Reuse an already-implemented Trainer effect',gateStart);
+  assert.ok(gateStart>=0&&gateEnd>gateStart,'patched battle-playability gate must be installed');
+  const canUnlock=new Function(html.slice(gateStart,gateEnd)+';return canUnlockSupplementalPokemon;')();
+
   const extractRecord=id=>{
     const marker='"'+id+'": {';
     const start=html.indexOf(marker);
