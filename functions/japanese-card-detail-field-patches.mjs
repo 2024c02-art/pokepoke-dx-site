@@ -254,6 +254,67 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  "A4-057": {
+    nameJa: "デリバード",
+    nationalDexNumber: 225,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ずっこけドロー",
+      cost: { "水": 1 },
+      damage: "10",
+      effect: "自分の山札を1枚引く。"
+    }]
+  },
+  "A4-058": {
+    nameJa: "マンタイン",
+    nationalDexNumber: 226,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ダイビング",
+      cost: { "水": 3, "無": 1 },
+      damage: "80",
+      effect: "コインを1回投げオモテなら、次の相手の番、このポケモンはワザのダメージや効果を受けない。"
+    }]
+  },
+  "A4-059": {
+    nameJa: "スイクン",
+    nationalDexNumber: 245,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "キュアストリーム",
+      cost: { "水": 1, "無": 2 },
+      damage: "70",
+      effect: "次の相手の番、このワザを受けたポケモンが使うワザのダメージを-20する。"
+    }]
+  },
+  "A4-060": {
+    nameJa: "ヘイガニ",
+    nationalDexNumber: 341,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "はさむ",
+      cost: { "水": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+
   "A4-041": {
     nameJa: "タッツー",
     nationalDexNumber: 116,

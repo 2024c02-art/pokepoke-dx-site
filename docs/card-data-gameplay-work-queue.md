@@ -10,15 +10,15 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,405**
-- Pokémon with one or more detail-field gaps to review: **2,153**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,409**
+- Pokémon with one or more detail-field gaps to review: **2,149**
 - Pokémon records missing attack entries: **209**
-- Attack entries missing Energy-cost data: **1,971** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **1,965**
+- Attack entries missing Energy-cost data: **1,967** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **1,961**
 - Attack entries: **3,455**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
 - Pokémon records missing Weakness data: **113** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,137**
+- Pokémon records missing Retreat Cost data: **2,133**
 - Ability entries missing one or more required fields: **293**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **123**
@@ -2092,3 +2092,14 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added `functions/octillery-attack-failure.mjs`, registered it in the Cloudflare Pages middleware and effect-support audit, and added `tests/octillery-attack-failure-regression.js`.
 - Effect audit delta: unparsed attack candidates **179 → 178**; Ability candidates remain **65**; total candidates **244 → 243**; unique candidate IDs **242 → 241**.
 - Validation: [regression and both audit artifacts](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47020987769) and [Cloudflare Pages browser smoke](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47021084995) — **success**.
+
+
+## Verified Japanese detail batch — A4-057 to A4-060（2026-12-03）
+
+- Completed four Water-type Japanese print records: A4-057 デリバード, A4-058 マンタイン, A4-059 スイクン, and A4-060 ヘイガニ. Existing HP, type, and Basic-stage values were retained after matching the A4 print.
+- Added National Pokédex numbers 225, 226, 245, and 341. Delibird's Weakness is Steel (+20), not Lightning; Mantine, Suicune, and Corphish have Lightning (+20). Supplied Retreat Costs 1, 2, 1, and 1 with matching Colorless icons.
+- Completed ずっこけドロー (Water ×1, 10; draw one card), ダイビング (Water ×3 + Colorless ×1, 80; on heads, prevent attack damage and effects to Mantine during the opponent's next turn), キュアストリーム (Water ×1 + Colorless ×2, 70; reduce damage from attacks used by the affected Defending Pokémon by 20 during the opponent's next turn), and はさむ (Water ×1 + Colorless ×1, 30).
+- All non-empty printed effects match existing generic attack handlers: card draw, coin-gated next-turn attack protection, and next-turn Defending attack damage reduction. No duplicate battle handler was introduced.
+- Added all four IDs to global Japanese detail coverage and exact-field regression checks for identity, HP, type, stage, National Pokédex number, exact Weakness/modifier, Retreat Cost/icons, Energy costs, damage, and Japanese attack effects.
+- Audit delta: **1,405 complete / 2,153 incomplete → 1,409 complete / 2,149 incomplete**; missing Retreat Costs **2,137 → 2,133**; missing attack Energy costs **1,971 → 1,967**; missing explicit attack effect fields **1,965 → 1,961**. Null Weakness fields remain **113**; Pokémon missing attack lists **209**; attack entries remain **3,455**; Ability entries missing fields remain **293**; missing damage notation remains **0**; Trainer effect text remains **123 / 324 complete** with 201 gaps.
+- Sources: Japanese card records https://www.pokemontcgpocket.app/ja/card/A4-057 through /A4-060; full print card-face references https://tcgpocket.centropkmn.com/ja_JP/a4/057-delibird, /058-mantine, /059-suicune, and /060-corphish. National Pokédex numbers 225, 226, and 341 were cross-checked against official Pokémon Zukan pages https://zukan.pokemon.co.jp/detail/0225, /0226, and /0341; Suicune #245 was cross-checked with https://zukan.pokemon.co.jp/detail/0245. Card databases are community-maintained; Pokémon Zukan is the official species-number reference.

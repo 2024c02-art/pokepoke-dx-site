@@ -3002,6 +3002,60 @@ const assert=require('node:assert/strict');
     ['オクタンほう','50',{'水':2},'このワザを受けたポケモンがワザを使うとき、相手はコインを1回投げる。ウラならそのワザは失敗。この効果は、このワザを受けたポケモンがバトル場をはなれるまで続き、重ならない。'],
     'A4-056 exact Japanese attack and Active-leave coin-failure text');
 
+  const a4Delibird=details['A4-057'];
+  assert.equal(a4Delibird.nameJa,'デリバード','A4-057 print identity');
+  assert.equal(a4Delibird.hp,70,'A4-057 HP');
+  assert.equal(a4Delibird.typeJa,'水','A4-057 Water type');
+  assert.equal(a4Delibird.stageJa,'たね','A4-057 Basic stage');
+  assert.equal(a4Delibird.nationalDexNumber,225,'A4-057 Pokédex number');
+  assert.equal(a4Delibird.weaknessText,'鋼','A4-057 Steel Weakness');
+  assert.equal(a4Delibird.weaknessValue,'+20','A4-057 Weakness modifier');
+  assert.equal(a4Delibird.retreatCost,1,'A4-057 Retreat Cost');
+  assert.deepEqual(a4Delibird.retreatEnergyIcons,['無'],'A4-057 Retreat icon');
+  assert.deepEqual([a4Delibird.attacks[0].name,a4Delibird.attacks[0].damage,a4Delibird.attacks[0].cost,a4Delibird.attacks[0].effect],
+    ['ずっこけドロー','10',{'水':1},'自分の山札を1枚引く。'],'A4-057 exact Japanese attack fields');
+
+  const a4Mantine=details['A4-058'];
+  assert.equal(a4Mantine.nameJa,'マンタイン','A4-058 print identity');
+  assert.equal(a4Mantine.hp,100,'A4-058 HP');
+  assert.equal(a4Mantine.typeJa,'水','A4-058 Water type');
+  assert.equal(a4Mantine.stageJa,'たね','A4-058 Basic stage');
+  assert.equal(a4Mantine.nationalDexNumber,226,'A4-058 Pokédex number');
+  assert.equal(a4Mantine.weaknessText,'雷','A4-058 Lightning Weakness');
+  assert.equal(a4Mantine.weaknessValue,'+20','A4-058 Weakness modifier');
+  assert.equal(a4Mantine.retreatCost,2,'A4-058 Retreat Cost');
+  assert.deepEqual(a4Mantine.retreatEnergyIcons,['無','無'],'A4-058 Retreat icons');
+  assert.deepEqual([a4Mantine.attacks[0].name,a4Mantine.attacks[0].damage,a4Mantine.attacks[0].cost,a4Mantine.attacks[0].effect],
+    ['ダイビング','80',{'水':3,'無':1},'コインを1回投げオモテなら、次の相手の番、このポケモンはワザのダメージや効果を受けない。'],
+    'A4-058 exact Japanese attack and prevention effect');
+
+  const a4Suicune=details['A4-059'];
+  assert.equal(a4Suicune.nameJa,'スイクン','A4-059 print identity');
+  assert.equal(a4Suicune.hp,100,'A4-059 HP');
+  assert.equal(a4Suicune.typeJa,'水','A4-059 Water type');
+  assert.equal(a4Suicune.stageJa,'たね','A4-059 Basic stage');
+  assert.equal(a4Suicune.nationalDexNumber,245,'A4-059 Pokédex number');
+  assert.equal(a4Suicune.weaknessText,'雷','A4-059 Lightning Weakness');
+  assert.equal(a4Suicune.weaknessValue,'+20','A4-059 Weakness modifier');
+  assert.equal(a4Suicune.retreatCost,1,'A4-059 Retreat Cost');
+  assert.deepEqual(a4Suicune.retreatEnergyIcons,['無'],'A4-059 Retreat icon');
+  assert.deepEqual([a4Suicune.attacks[0].name,a4Suicune.attacks[0].damage,a4Suicune.attacks[0].cost,a4Suicune.attacks[0].effect],
+    ['キュアストリーム','70',{'水':1,'無':2},'次の相手の番、このワザを受けたポケモンが使うワザのダメージを-20する。'],
+    'A4-059 exact Japanese attack and damage reduction effect');
+
+  const a4Corphish=details['A4-060'];
+  assert.equal(a4Corphish.nameJa,'ヘイガニ','A4-060 print identity');
+  assert.equal(a4Corphish.hp,60,'A4-060 HP');
+  assert.equal(a4Corphish.typeJa,'水','A4-060 Water type');
+  assert.equal(a4Corphish.stageJa,'たね','A4-060 Basic stage');
+  assert.equal(a4Corphish.nationalDexNumber,341,'A4-060 Pokédex number');
+  assert.equal(a4Corphish.weaknessText,'雷','A4-060 Lightning Weakness');
+  assert.equal(a4Corphish.weaknessValue,'+20','A4-060 Weakness modifier');
+  assert.equal(a4Corphish.retreatCost,1,'A4-060 Retreat Cost');
+  assert.deepEqual(a4Corphish.retreatEnergyIcons,['無'],'A4-060 Retreat icon');
+  assert.deepEqual([a4Corphish.attacks[0].name,a4Corphish.attacks[0].damage,a4Corphish.attacks[0].cost,a4Corphish.attacks[0].effect],
+    ['はさむ','30',{'水':1,'無':1},''],'A4-060 exact Japanese attack fields');
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
