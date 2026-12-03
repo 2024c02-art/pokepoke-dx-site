@@ -270,6 +270,7 @@ const rapidActive={cardId:'rapidEvolution',turnPlayed:1};
 const ordinaryActive={cardId:'ordinary',turnPlayed:1};
 const timingContext={
   turn:1,p:{active:rapidActive,bench:[]},o:{active:null,bench:[]},
+  getPokemonAbilityEffect(inst){return inst?timingCards[inst.cardId]?.ability?.genericEffect||null:null;},
   isOwnFirstTurn(){return true;},
   canEvolveNow(){return false;}
 };
