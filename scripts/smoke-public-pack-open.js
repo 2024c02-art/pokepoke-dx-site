@@ -136,11 +136,30 @@ const TIMEOUT = 45000;
       const dragoniteFirstView = await dragoniteColdPage.evaluate(() => {
         const supplement = eval('CARD_DATA_SUPPLEMENT');
         const card = eval('CARDS').find(item => item?.catalogKey === 'A1-185');
-        const before = { collectionOnly: card?.collectionOnly ?? null, gameplayLoaded: supplement.gameplayLoaded.has('a1') };
+        const before = {
+          collectionOnly: card?.collectionOnly ?? null,
+          gameplayLoaded: supplement.gameplayLoaded.has('a1'),
+          category: card?.category ?? null,
+          setCode: card?.setCode || card?.sourceSet || null
+        };
+        const modalMethod = eval('ui').openCardModal.toString();
+        const modalPatchDetected = modalMethod.includes('CARD_DATA_SUPPLEMENT.loadSet(setCode,false,true)') &&
+          modalMethod.includes('_gameplayLookupPending');
         eval('ui').openCardModal(card);
-        return { ...before, modalVisible: !document.getElementById('modal-card-detail').classList.contains('hidden'),
-          loadingNotice: (document.getElementById('toast-container')?.textContent || '').includes('対戦データを確認しています') };
+        return {
+          ...before,
+          modalPatchDetected,
+          modalMethodPreview: modalMethod.slice(0, 1100),
+          modalVisible: !document.getElementById('modal-card-detail').classList.contains('hidden'),
+          loadingNotice: (document.getElementById('toast-container')?.textContent || '').includes('対戦データを確認しています')
+        };
       });
+      console.log('[Dragonite cold-start modal probe] ' + JSON.stringify({
+        responseStatus: coldShell?.status(),
+        patchCache: coldShell?.headers()?.['x-pages-html-patch-cache'] || null,
+        collectionSetup: dragoniteCollectionSetup,
+        firstView: dragoniteFirstView
+      }));
       assert.equal(dragoniteFirstView.collectionOnly, true, 'Dragonite first view must begin as a collection-only print');
       assert.equal(dragoniteFirstView.gameplayLoaded, false, 'Dragonite first view must begin before A1 gameplay loads');
       assert.equal(dragoniteFirstView.modalVisible, false, 'the modal must wait rather than show a false unsupported warning');
