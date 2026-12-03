@@ -37,6 +37,8 @@ function makeContext(){
     over:false,turn:3,isOnlineP2P:false,resolvingAttackSide:null,resolvingKnockoutBatch:false,
     p:{active:pokemon('attacker'),bench:[],discard:[],points:0,name:'Player'},
     o:{active:pokemon('dusknoir',0),bench:[pokemon('backup')],discard:[],points:0,name:'CPU'},
+    getPokemonAbility(inst){return inst?CARD_MAP[inst.cardId]?.ability||null:null;},
+    getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
     log(){},render(){},openPromotionSelector(){},showDmg(){},
     endMatch(winner,reason){this.over=true;this.winner=winner;this.reason=reason;}
   };
