@@ -96,6 +96,7 @@ export function patchCardVerificationPlayability(html) {
       label: "Japanese card verification",
       replacements: [
         [
+          "if(/相手のポケモン1匹/.test(jpText)&&/\\b1 of your opponent['’]s Pokémon\\b/i.test(enText)){const jpTargetIndex=jpNumbers.indexOf('1');if(jpTargetIndex>=0)jpNumbers.splice(jpTargetIndex,1);const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/相手のポケモンがランダムに\\d+回選ばれ/.test(jpText)&&/\\b1 of your opponent['’]s Pokémon is chosen at random \\d+ times?\\b/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/ランダムに1個トラッシュ/.test(jpText)&&/\\bdiscard a random Energy\\b/i.test(enText))enNumbers.unshift('1');",
           "if(hasJapaneseAttackList||canCheckJapaneseEffects){",
           "if(hasJapaneseAttackList){",
           "Japanese attack-list completeness must be checked only when a Japanese attack list exists"
