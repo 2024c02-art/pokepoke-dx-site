@@ -202,12 +202,22 @@ async function gotoReadyApp(page, label) {
         const body = document.getElementById('modal-card-body');
         return { collectionOnly: card?.collectionOnly, attack: card?.attacks?.[0]?.jpName || card?.attacks?.[0]?.name,
           attackEffect: body?.textContent?.includes('ランダムに4回') || false,
-          unsupportedWarning: body?.textContent?.includes('このカードは対戦シミュレーターの効果処理が未対応') || false };
+          unsupportedWarning: body?.textContent?.includes('このカードは対戦シミュレーターの効果処理が未対応') || false,
+          incompleteWarning: body?.textContent?.includes('カード詳細に未補完の項目があります') || false,
+          verificationStatus: card?.dataVerificationStatus || null,
+          verificationIssues: card?.dataVerificationIssues || [],
+          verificationMissingFields: card?.dataVerificationMissingFields || [],
+          verificationCoverage: card?.dataVerificationCoverage || [] };
       });
       assert.equal(dragoniteFirstViewAfterLoad.collectionOnly, false, 'Dragonite must become deck-eligible after gameplay loads');
       assert.equal(dragoniteFirstViewAfterLoad.attack, 'りゅうせいぐん', 'Dragonite detail must refresh with its Japanese attack');
       assert.equal(dragoniteFirstViewAfterLoad.attackEffect, true, 'Dragonite detail must show the four-hit random damage effect');
       assert.equal(dragoniteFirstViewAfterLoad.unsupportedWarning, false, 'Dragonite must not retain a stale unsupported warning');
+      assert.equal(dragoniteFirstViewAfterLoad.incompleteWarning, false, 'Dragonite must not show an incomplete-card-detail warning');
+      assert.equal(dragoniteFirstViewAfterLoad.verificationStatus, 'verified', 'Dragonite card detail must be fully verified');
+      assert.deepEqual(dragoniteFirstViewAfterLoad.verificationIssues, [], 'Dragonite must have no unresolved verification issues');
+      assert.deepEqual(dragoniteFirstViewAfterLoad.verificationMissingFields, [], 'Dragonite must have no missing verification fields');
+      assert.deepEqual(dragoniteFirstViewAfterLoad.verificationCoverage, [], 'Dragonite must have no Japanese source-coverage gaps');
     } finally {
       await dragoniteColdContext.close();
     }
