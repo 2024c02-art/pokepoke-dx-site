@@ -6,7 +6,8 @@ const assert = require('node:assert/strict');
 const html = fs.readFileSync('index.html', 'utf8');
 
 function method(name, signature) {
-  const start = html.indexOf(signature || ('\n      ' + name + '('));
+  const marker = signature || ('\n      ' + name + '(');
+  const start = name === 'attack' && signature ? html.lastIndexOf(marker) : html.indexOf(marker);
   assert.ok(start >= 0, 'missing method: ' + name);
   const end = html.indexOf('\n      },', start);
   assert.ok(end > start, 'could not find method end: ' + name);
