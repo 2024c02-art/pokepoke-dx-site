@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 
 (async()=>{
   const {patchRevealOpponentHand}=await import('../functions/reveal-opponent-hand.mjs');
-  const html=fs.readFileSync('index.html','utf8');
+  const html=fs.readFileSync('index.source.html','utf8');
   const patched=patchRevealOpponentHand(html);
 
   function method(source,name,signature){
