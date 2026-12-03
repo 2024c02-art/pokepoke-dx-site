@@ -42,7 +42,9 @@ function ctx(attacker,bench){
     hasPokemonNamed:()=>false,
     energyEffectType:value=>value,
     isAttackProtected:()=>false,
-    attackDamageAfterDefenses:(_inst,amount)=>amount
+    getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
+    attackDamageAfterDefenses:(_inst,amount)=>amount,
+    attackDamageWithActiveWeakness(inst,amount,type,isEx){return {final:this.attackDamageAfterDefenses(inst,amount,type,isEx),isWeak:false};}
   };
 }
 assert.equal(calculate.call(ctx(instance('poliwrath'),[instance('politoed')]),instance('poliwrath'),attack,defender,'player').final,70,
