@@ -47,7 +47,7 @@ assert.equal(selfEffect?.attachEnergyTarget, 'self',
 // stale/invalid selection reaches the resolver.
 const branchStart = html.indexOf('if(ge.attachEnergyFromZone>0');
 assert.ok(branchStart >= 0, 'attack execution must support Energy Zone attachment');
-const branchEnd = html.indexOf('\n        if(!opponentActiveProtected', branchStart);
+const branchEnd = html.indexOf('\n        if(ge.moveEnergyToBench', branchStart);
 assert.ok(branchEnd > branchStart, 'could not isolate Energy attachment execution');
 const branch = html.slice(branchStart, branchEnd);
 
