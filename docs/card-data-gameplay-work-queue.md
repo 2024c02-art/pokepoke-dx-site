@@ -2115,3 +2115,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added all four IDs to global Japanese detail coverage and exact field-level regressions, including Swanna's zero Retreat Cost and Chinchou's Fighting Weakness (not Lightning).
 - Audit delta: **1,409 complete / 2,149 incomplete → 1,413 complete / 2,145 incomplete**; missing Retreat Costs **2,133 → 2,129**; attack Energy-cost gaps **1,967 → 1,963**; attack effect-field gaps **1,961 → 1,957**; Ability entries missing fields **293 → 292**. Null Weakness fields remain **113**; Pokémon with no attack list remain **209**; attack entries remain **3,455**; missing damage notation remains **0**; Trainer effect text remains **123 / 324 complete** with 201 gaps.
 - Sources: Japanese print cards https://www.pokemontcgpocket.app/ja/card/A4-061 through /A4-064 and card-face records https://tcgpocket.centropkmn.com/ja_JP/a4/061-crawdaunt, /062-ducklett, /063-swanna, and /064-chinchou. Pokémon Zukan species numbers: #342, #580, #581, and #170 respectively. The card pages are community-maintained card databases; National Pokédex numbers were cross-checked against the official Pokémon Zukan.
+
+## Time Recall — previous-evolution attacks (2026-12-03)
+
+- Implemented the shared Time Recall Ability for Celebi prints `b3-004`, `b4b-009`, `b4b-243`, and `pb-079`.
+- While a friendly Celebi with Time Recall is in play (Active or Bench), an evolved friendly Pokémon may select attacks from the exact previous-evolution card IDs recorded beneath that instance. The evolved Pokémon still pays the attack's printed Energy cost using its own attached Energy.
+- Player selection, CPU attack evaluation, attack execution, and battle-log naming use the same previous-evolution source. The execution path revalidates both the friendly Time Recall Ability and the stored evolution source before resolving an attack.
+- Previous attacks with incomplete Energy costs, unsupported effect text, or collection-only source records are not exposed; this prevents the new Ability from bypassing existing effect-safety gates. Their own effect handlers can be added in later batches.
+- Added `functions/time-recall.mjs` and `tests/time-recall-regression.js`; connected the patch to Cloudflare Pages middleware and the effect-support audit chain. Full CI verification follows this implementation commit.

@@ -298,7 +298,7 @@ async function main() {
   // The public app applies these exact patches at the Cloudflare middleware.
   // Audit the deployed parser, not the unpatched source HTML, to avoid
   // re-counting effects that are already enabled at runtime.
-  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch, bombirdierPatch, passionateVoicePatch, offroadPatch, moltresPatch, teamAttackBonusPatch, cardVerificationPatch, octilleryPatch] = await Promise.all([
+  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch, bombirdierPatch, passionateVoicePatch, offroadPatch, moltresPatch, teamAttackBonusPatch, cardVerificationPatch, octilleryPatch, timeRecallPatch] = await Promise.all([
     import('../functions/weakness-preview.mjs'),
     import('../functions/team-rocket-bonus.mjs'),
     import('../functions/random-active-evolution.mjs'),
@@ -317,9 +317,10 @@ async function main() {
     import('../functions/moltres-inferno-dance.mjs'),
     import('../functions/next-turn-team-attack-bonus.mjs'),
     import('../functions/card-verification-playability.mjs'),
-    import('../functions/octillery-attack-failure.mjs')
+    import('../functions/octillery-attack-failure.mjs'),
+    import('../functions/time-recall.mjs')
   ]);
-  const html = octilleryPatch.patchOctilleryAttackFailure(cardVerificationPatch.patchCardVerificationPlayability(
+  const htmlWithExistingPatches = octilleryPatch.patchOctilleryAttackFailure(cardVerificationPatch.patchCardVerificationPlayability(
     teamAttackBonusPatch.patchNextTurnTeamAttackBonus(moltresPatch.patchMoltresInfernoDance(offroadPatch.patchPassimianOffroadPass(passionateVoicePatch.patchPassionateVoice(bombirdierPatch.patchActiveDarknessRetreatReduction(celesteelaPatch.patchCelesteelaUltraThrusters(energyBlenderPatch.patchEnergyBlender(
       discardToolsPatch.patchDiscardOpponentTools(
       revealHandPatch.patchRevealOpponentHand(
@@ -341,6 +342,7 @@ async function main() {
       )
       )
     )))))))));
+  const html = timeRecallPatch.patchTimeRecallAttacks(htmlWithExistingPatches);
   const parsers = loadParsers(html);
   const canUnlock = loadPlayabilityGate(html);
   const codes = getSetCodes(html);
