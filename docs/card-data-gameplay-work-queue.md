@@ -29,11 +29,11 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **239**
+- Remaining unparsed effect candidates: **235**
   - Attack-text candidates: **178**
-  - Ability-text candidates: **61**
-- Unique candidate card IDs: **237**; unique effect-text families remain subject to per-card implementation checks.
-- The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), opponent Active Pokémon Tool discard (Purrloin A3B-045), Octillery A4-056 Octazooka persistent Active attack-failure effect, and the Celebi Time Recall previous-evolution attack reuse path are no longer in the candidate list after their runtime parser/handler connections were added.
+  - Ability-text candidates: **57**
+- Unique candidate card IDs: **233**; unique effect-text families remain subject to per-card implementation checks.
+- The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), opponent Active Pokémon Tool discard (Purrloin A3B-045), Octillery A4-056 Octazooka persistent Active attack-failure effect, the Celebi Time Recall previous-evolution attack reuse path, and Victini's once-per-turn Victory Star coin reroll are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
 ### Completed this batch
@@ -2143,3 +2143,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - The once-per-turn restriction is shared across every friendly Victory Star copy: using one marks all friendly copies as used. Existing `abilityUsed` state is serialized in P2P board snapshots and refreshed at the start of the owner’s next turn.
 - Attack resumption reuses the final coin result and carries forward completed pre-coin checks, so existing attack-disruption coins and hand-discard attack costs are not repeated. The Victory Star patch is deliberately applied after the persistent Octillery attack-failure patch, and its regression uses the same production middleware/audit order. CPU uses the Ability only when the first result misses a high-value coin condition or triggers a tails penalty.
 - Added `functions/victory-star.mjs` and `tests/victory-star-regression.js`; wired the runtime patch into Cloudflare middleware and the effect-support audit.
+
+## Klefki — Dismantling Keys (2026-12-03)
+
+- Implemented the shared Bench Ability for Klefki prints `B1-120`, `B1-330`, `B4b-113`, and `B4b-311`.
+- While Klefki is on the Bench, the Ability is available only when the opponent's Active Pokémon has a Pokémon Tool attached. Using it discards that Tool, then discards Klefki itself; an attached Tool on Klefki also goes to its owner's discard pile. Attached Energy leaves play with Klefki.
+- This is a discard effect, not a Knock Out: it awards no points and does not run the Knock Out pipeline. The same resolver handles player and CPU turns and synchronizes the P2P board state.
+- Added `functions/klefki-dismantling-keys.mjs` and `tests/klefki-dismantling-keys-regression.js`; connected the runtime patch after Victory Star in Cloudflare middleware and the effect-support audit.
+- Japanese effect text and print identities were cross-checked against the B1-120, B1-330, B4b-113, and B4b-311 Japanese card pages.
