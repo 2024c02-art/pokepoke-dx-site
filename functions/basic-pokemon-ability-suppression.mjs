@@ -41,6 +41,7 @@ export function patchBasicPokemonAbilitySuppression(html) {
   battle=battle.replace(/card\?\.ability/g,"this.getPokemonAbility(inst)");
   battle=battle.replace(/evoC\.ability/g,"this.getPokemonAbility(t)");
   battle=battle.replace(/c\.ability/g,"this.getPokemonAbility(inst)");
+  battle=battle.replace(/this\.getPokemonAbility\(([^)]+)\)\?\.genericEffect/g,"this.getPokemonAbilityEffect($1)");
 
   const helper=[
     "      getPokemonAbility(inst) {",
