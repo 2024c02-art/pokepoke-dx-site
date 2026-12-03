@@ -3108,6 +3108,57 @@ const assert=require('node:assert/strict');
   assert.deepEqual([a4Chinchou.attacks[0].name,a4Chinchou.attacks[0].damage,a4Chinchou.attacks[0].cost,a4Chinchou.attacks[0].effect],
     ['ピッカリだま','10',{'雷':1},'']);
 
+  const a4Lanturn=details['A4-065'];
+  assert.equal(a4Lanturn.nameJa,'ランターンex');
+  assert.equal(a4Lanturn.hp,150);
+  assert.equal(a4Lanturn.typeJa,'雷');
+  assert.equal(a4Lanturn.stageJa,'1進化');
+  assert.equal(a4Lanturn.nationalDexNumber,171);
+  assert.equal(a4Lanturn.weaknessText,'闘');
+  assert.equal(a4Lanturn.weaknessValue,'+20');
+  assert.equal(a4Lanturn.retreatCost,2);
+  assert.deepEqual(a4Lanturn.retreatEnergyIcons,['無','無']);
+  assert.deepEqual([a4Lanturn.attacks[0].name,a4Lanturn.attacks[0].damage,a4Lanturn.attacks[0].cost,a4Lanturn.attacks[0].effect],
+    ['シグナルフラッシュ','80',{'雷':1,'無':2},'コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。ウラなら、相手のバトルポケモンをこんらんにする。']);
+
+  const a4Pichu=details['A4-066'];
+  assert.equal(a4Pichu.nameJa,'ピチュー');
+  assert.equal(a4Pichu.hp,30);
+  assert.equal(a4Pichu.typeJa,'雷');
+  assert.equal(a4Pichu.stageJa,'たね');
+  assert.equal(a4Pichu.nationalDexNumber,172);
+  assert.equal(a4Pichu.weaknessText,'—');
+  assert.equal(a4Pichu.retreatCost,0);
+  assert.deepEqual(a4Pichu.retreatEnergyIcons,[]);
+  assert.deepEqual([a4Pichu.attacks[0].name,a4Pichu.attacks[0].damage,a4Pichu.attacks[0].cost,a4Pichu.attacks[0].effect],
+    ['ぱちぱちトス','',{},'自分のエネルギーゾーンから雷エネルギーを1個出し、ベンチのたねポケモンにつける。']);
+
+  const a4Mareep=details['A4-067'];
+  assert.equal(a4Mareep.nameJa,'メリープ');
+  assert.equal(a4Mareep.hp,60);
+  assert.equal(a4Mareep.typeJa,'雷');
+  assert.equal(a4Mareep.stageJa,'たね');
+  assert.equal(a4Mareep.nationalDexNumber,179);
+  assert.equal(a4Mareep.weaknessText,'闘');
+  assert.equal(a4Mareep.weaknessValue,'+20');
+  assert.equal(a4Mareep.retreatCost,1);
+  assert.deepEqual(a4Mareep.retreatEnergyIcons,['無']);
+  assert.deepEqual([a4Mareep.attacks[0].name,a4Mareep.attacks[0].damage,a4Mareep.attacks[0].cost,a4Mareep.attacks[0].effect],
+    ['バチバチ','20',{'雷':1},'']);
+
+  const a4Flaaffy=details['A4-068'];
+  assert.equal(a4Flaaffy.nameJa,'モココ');
+  assert.equal(a4Flaaffy.hp,90);
+  assert.equal(a4Flaaffy.typeJa,'雷');
+  assert.equal(a4Flaaffy.stageJa,'1進化');
+  assert.equal(a4Flaaffy.nationalDexNumber,180);
+  assert.equal(a4Flaaffy.weaknessText,'闘');
+  assert.equal(a4Flaaffy.weaknessValue,'+20');
+  assert.equal(a4Flaaffy.retreatCost,2);
+  assert.deepEqual(a4Flaaffy.retreatEnergyIcons,['無','無']);
+  assert.deepEqual([a4Flaaffy.attacks[0].name,a4Flaaffy.attacks[0].damage,a4Flaaffy.attacks[0].cost,a4Flaaffy.attacks[0].effect],
+    ['エレキック','50',{'雷':2},'']);
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

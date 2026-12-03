@@ -54,6 +54,8 @@ const attackCases = [
   ["Take a [Water] Energy from your Energy Zone and attach it to 1 of your Benched [Water] Pokémon.", 'attachEnergyTarget', 'bench'],
   ["Take a [Fire] Energy from your Energy Zone and attach it to this Pokémon.", 'attachEnergyTarget', 'self'],
   ["Move all [Psychic] Energy from this Pokémon to 1 of your Benched Pokémon.", 'moveEnergyToBench', -1],
+  ["Take a [Lightning] Energy from your Energy Zone and attach it to 1 of your Benched Basic Pokémon.", 'attachEnergyType', 'Lightning'],
+  ["Take a [Lightning] Energy from your Energy Zone and attach it to 1 of your Benched Basic Pokémon.", 'attachEnergyPokemonStage', 'Basic'],
   ["Move all Energy from this Pokémon to 1 of your Benched Pokémon.", 'moveEnergyToBench', -1],
   ["This attack also does 20 damage to 1 of your Benched Pokémon.", 'selfBenchDamageTarget', 20],
   ["Discard a [Fire] Energy from this Pokémon.", 'discardEnergy', 1],

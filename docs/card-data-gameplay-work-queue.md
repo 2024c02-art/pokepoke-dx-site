@@ -10,15 +10,15 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Catalogue prints: **3,882**
 - Matching embedded Japanese detail records: **3,882** (**0 print IDs missing**)
 - Pokémon print records in catalogue: **3,558**
-- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,413**
-- Pokémon with one or more detail-field gaps to review: **2,145**
-- Pokémon records missing attack entries: **209**
-- Attack entries missing Energy-cost data: **1,963** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
-- Attack entries missing an explicit effect-text field: **1,957**
-- Attack entries: **3,455**
+- Pokémon with all required Japanese detail fields present after applying verified runtime field patches and effect-only attack rules: **1,417**
+- Pokémon with one or more detail-field gaps to review: **2,141**
+- Pokémon records missing attack entries: **208**
+- Attack entries missing Energy-cost data: **1,959** (after the A3-001 to A3-008 attack costs were added alongside the four Darkrai prints)
+- Attack entries missing an explicit effect-text field: **1,953**
+- Attack entries: **3,459**
 - Attack entries missing damage notation: **0** (effect-only attacks are not incorrectly flagged)
-- Pokémon records missing Weakness data: **113** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
-- Pokémon records missing Retreat Cost data: **2,129**
+- Pokémon records missing Weakness data: **112** (null Weakness fields only; value-only `+20` entries on Darkrai and A3-001 to A3-108 have print-specific corrections)
+- Pokémon records missing Retreat Cost data: **2,125**
 - Ability entries missing one or more required fields: **292**
 - Trainer print records: **324**
 - Trainer print records with non-empty effect text: **123**
@@ -2123,3 +2123,15 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Player selection, CPU attack evaluation, attack execution, and battle-log naming use the same previous-evolution source. The execution path revalidates both the friendly Time Recall Ability and the stored evolution source before resolving an attack.
 - Previous attacks with incomplete Energy costs, unsupported effect text, or collection-only source records are not exposed; this prevents the new Ability from bypassing existing effect-safety gates. Their own effect handlers can be added in later batches.
 - Added `functions/time-recall.mjs` and `tests/time-recall-regression.js`; connected the patch to Cloudflare Pages middleware and the effect-support audit chain. Full CI verification follows this implementation commit.
+
+
+## Verified Japanese detail batch — A4-065 to A4-068（2026-12-03）
+
+- Completed A4-065 ランターンex, A4-066 ピチュー, A4-067 メリープ, and A4-068 モココ with exact Japanese card fields.
+- A4-065: Lightning / HP150 / Stage 1 / #171 / Fighting +20 / Retreat 2 / シグナルフラッシュ Lightning ×1 + Colorless ×2, 80; on heads Paralyze the opposing Active, on tails Confuse it.
+- A4-066: Lightning / HP30 / Basic / #172 / no Weakness / Retreat 0 / ぱちぱちトス has no Energy cost and no numeric damage; take one Lightning Energy from the Energy Zone and attach it to one Benched Basic Pokémon. The missing attack-list entry was added explicitly without inventing damage.
+- A4-067: Lightning / HP60 / Basic / #179 / Fighting +20 / Retreat 1 / バチバチ Lightning ×1, 20.
+- A4-068: Lightning / HP90 / Stage 1 / #180 / Fighting +20 / Retreat 2 / エレキック Lightning ×2, 50.
+- Added all four IDs to global Japanese detail coverage and field-level regressions. The existing generic attack parser already handles Lanturn's heads/tails Special Conditions and Pichu's bench Basic Energy attachment; added parser regression for the Basic-only bench target. No duplicate battle handler was introduced.
+- Audit delta: **1,413 complete / 2,145 incomplete → 1,417 complete / 2,141 incomplete**; Pokémon without attack lists **209 → 208**; attack entries **3,455 → 3,459**; missing Weakness fields **113 → 112** (Pichu's printed no-Weakness is now explicit); missing Retreat Costs **2,129 → 2,125**; attack Energy-cost gaps **1,963 → 1,959**; attack effect-field gaps **1,957 → 1,953**. Ability entries missing fields remain **292**; missing damage notation remains **0**; Trainer effect text remains **123 / 324 complete** with 201 gaps.
+- Sources: Japanese A4 print pages https://www.pokemontcgpocket.app/ja/card/A4-065 through /A4-068; card-face references https://tcgpocket.centropkmn.com/ja_JP/a4/065-lanturn-ex, /066-pichu, /067-mareep, and /068-flaaffy. National Pokédex numbers 171, 172, 179, and 180 were cross-checked against official Pokémon Zukan pages https://zukan.pokemon.co.jp/detail/0171, /0172, /0179, and /0180. Card database pages are community-maintained; Pokémon Zukan is the official species-number reference.

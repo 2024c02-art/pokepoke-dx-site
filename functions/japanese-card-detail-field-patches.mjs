@@ -361,6 +361,56 @@ const japaneseCardDetailFieldPatches = {
     attacks: [{ name: "ピッカリだま", cost: { "雷": 1 }, damage: "10", effect: "" }]
   },
 
+  "A4-065": {
+    nameJa: "ランターンex",
+    nationalDexNumber: 171,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "シグナルフラッシュ",
+      cost: { "雷": 1, "無": 2 },
+      damage: "80",
+      effect: "コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。ウラなら、相手のバトルポケモンをこんらんにする。"
+    }]
+  },
+  "A4-066": {
+    nameJa: "ピチュー",
+    nationalDexNumber: 172,
+    weaknessText: "—",
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "ぱちぱちトス",
+      cost: {},
+      damage: "",
+      effect: "自分のエネルギーゾーンから雷エネルギーを1個出し、ベンチのたねポケモンにつける。"
+    }]
+  },
+  "A4-067": {
+    nameJa: "メリープ",
+    nationalDexNumber: 179,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "バチバチ", cost: { "雷": 1 }, damage: "20", effect: "" }]
+  },
+  "A4-068": {
+    nameJa: "モココ",
+    nationalDexNumber: 180,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{ name: "エレキック", cost: { "雷": 2 }, damage: "50", effect: "" }]
+  },
+
   "A4-041": {
     nameJa: "タッツー",
     nationalDexNumber: 116,
