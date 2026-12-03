@@ -68,7 +68,7 @@ const assert=require('node:assert/strict');
     'a resumed attack must not discard a second card from hand');
   assert.match(html,/victoryStarCoinResult/,
     'resuming after the choice must reuse the final coin result');
-  assert.match(html,/for\(let coin=0;coin<coinRolls;coin\)if\(Math\.random\(\)<0\.5\)rerolledHeads\+\+/,
+  assert.match(html,/coin<coinRolls;coin\+\+\)if\(Math\.random\(\)<0\.5\)rerolledHeads\+\+/,
     'the player and CPU reflip exactly the original number of coins');
   assert.match(html,/attC\.type==='Fire'/,
     'Victory Star only applies to an attack by a Fire Pokémon');
