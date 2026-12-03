@@ -30,6 +30,45 @@ const assert=require('node:assert/strict');
   assert.doesNotMatch(patched,/"A3b-051": \{/,'mixed-case set keys must not create a second Dratini catalogue record');
   assert.doesNotMatch(patched,/"A3b-052": \{/,'mixed-case set keys must not create a second Dragonair catalogue record');
 
+  // A blank source Weakness is valid only when this exact Japanese print is verified
+  // and explicitly records no Weakness; an unverified blank must remain incomplete.
+  assert.match(patched,/\(\!\!rawWeakness\|\|verifiedNoWeakness\)/,
+    'verified no-Weakness prints must satisfy the gameplay completeness gate');
+  const weaknessGate=patched.match(/const verifiedNoWeakness=!!\(([^;]+)\); const normalizedWeakness=/);
+  assert.ok(weaknessGate,'exact-print no-Weakness verification expression must be installed');
+  const isVerifiedNoWeakness=new Function('japanesePrintDetail','return !!('+weaknessGate[1]+');');
+  const extractRecord=(source,id)=>{
+    const marker='"'+id+'": {';
+    const start=source.indexOf(marker);
+    assert.ok(start>=0,id+' Japanese detail must be embedded');
+    const objectStart=start+marker.indexOf('{');
+    let depth=0,inString=false,escaped=false;
+    for(let i=objectStart;i<source.length;i++){
+      const ch=source[i];
+      if(inString){
+        if(escaped) escaped=false;
+        else if(ch==='\\\\') escaped=true;
+        else if(ch==='"') inString=false;
+        continue;
+      }
+      if(ch==='"'){inString=true;continue;}
+      if(ch==='{') depth++;
+      else if(ch==='}'&&--depth===0) return JSON.parse(source.slice(objectStart,i+1));
+    }
+    throw new Error('Unclosed Japanese detail record '+id);
+  };
+  for(const id of ['A1-185','A1-244']){
+    const detail=extractRecord(patched,id);
+    assert.equal(detail.nameJa,'カイリュー',id+' must identify the exact Dragonite print');
+    assert.equal(detail.identityVerified,true,id+' must be verified against the exact Japanese print');
+    assert.equal(detail.weaknessText,null,id+' must explicitly have no printed Weakness');
+    assert.equal(isVerifiedNoWeakness(detail),true,id+' must accept its verified no-Weakness field');
+  }
+  assert.equal(isVerifiedNoWeakness({identityVerified:false,weaknessText:null}),false,
+    'an unverified blank Weakness must not be treated as confirmed no-Weakness');
+  assert.equal(isVerifiedNoWeakness({identityVerified:true}),false,
+    'a missing Weakness field must not be treated as explicit no-Weakness');
+
   const hasJapaneseText=value=>/[\u3040-\u30ff\u3400-\u9fff]/.test(String(value||''));
   const applyStart=patched.indexOf('function applySupplementalCardData(');
   const applyEnd=patched.indexOf('\n    // Only unlock supplemental Pokémon',applyStart);
