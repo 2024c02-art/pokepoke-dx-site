@@ -37,6 +37,8 @@ const board={active:null,bench:[
 ]};
 const damageContext={
   o:board,p:{},log(){},
+  getPokemonAbility(inst){return inst?cardMap[inst.cardId]?.ability||null:null;},
+  getPokemonAbilityEffect(inst){return inst?cardMap[inst.cardId]?.ability?.genericEffect||null:null;},
   attackDamageAfterDefenses(_inst,amount){return amount;},
   preventFirstAttackDamage(_inst,amount){return amount;}
 };
@@ -55,6 +57,8 @@ const koContext={
   over:false,resolvingAttackSide:'player',turn:4,pendingSelfKO:false,isOnlineP2P:false,
   p:{active:{cardId:'attacker',hp:20,maxHp:100,under:[]},bench:[{cardId:'backup',hp:50,maxHp:50,under:[]}],discard:[],points:0,name:'Player'},
   o:{active:{cardId:'retaliator',hp:0,maxHp:100,under:[]},bench:[{cardId:'backup',hp:50,maxHp:50,under:[]}],discard:[],points:0,name:'CPU'},
+  getPokemonAbility(inst){return inst?cardMap[inst.cardId]?.ability||null:null;},
+  getPokemonAbilityEffect(inst){return inst?cardMap[inst.cardId]?.ability?.genericEffect||null:null;},
   log(){},render(){},openPromotionSelector(){},endMatch(){this.over=true;},
   checkKO(defSide,z,i,isBench=false){return checkKO.call(this,defSide,z,i,isBench);}
 };
@@ -83,6 +87,8 @@ const multiKOContext={
   resolvingAttackSide:null,resolvingKnockoutBatch:true,
   pendingSelfKO:false,pendingPromotionNext:null,pendingCpuPromotionAfterPlayer:false,
   promotionModalOpen:false,actionLocked:false,pendingRemotePassTurn:false,
+  getPokemonAbility(inst){return inst?cardMap[inst.cardId]?.ability||null:null;},
+  getPokemonAbilityEffect(inst){return inst?cardMap[inst.cardId]?.ability?.genericEffect||null:null;},
   attackDamageAfterDefenses(_inst,amount){return amount;},
   preventFirstAttackDamage(_inst,amount){return amount;},
   p:{active:attacker,bench:[],discard:[],points:0,name:'Player'},
