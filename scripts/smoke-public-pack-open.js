@@ -112,6 +112,48 @@ const TIMEOUT = 45000;
     const before = await readAccount();
     assert.equal(before.hourglass, 200, 'the isolated browser account must have enough test hourglasses');
 
+    // Reproduce an immediate deck-add click before the selected card's gameplay shard is loaded.
+    const dragoniteLazyRegistration = await page.evaluate(async () => {
+      const supplement = eval('CARD_DATA_SUPPLEMENT');
+      const builder = eval('deckBuilder');
+      const manager = eval('accountMgr');
+      const cards = eval('CARDS');
+      const originalDeck = [...(builder.tempDeck || [])];
+      const originalEnergy = [...(builder.tempEnergies || ['Fire'])];
+      const a1LoadedBeforeClick = supplement.gameplayLoaded.has('a1');
+      const results = [];
+      try {
+        builder.tempDeck = [];
+        for (const printId of ['A1-185', 'A1-244']) {
+          const card = cards.find(item => item?.catalogKey === printId);
+          if (!card) throw new Error('Dragonite print is missing before gameplay loading: ' + printId);
+          const hadOwnedEntry = Object.prototype.hasOwnProperty.call(manager.data.collection, card.id);
+          const previousOwned = manager.data.collection[card.id];
+          manager.data.collection[card.id] = Math.max(1, Number(previousOwned) || 0);
+          await builder.addCard(card.id);
+          results.push({
+            printId,
+            collectionOnly: card.collectionOnly,
+            added: builder.tempDeck.includes(card.id),
+            gameplayLoaded: supplement.gameplayLoaded.has('a1')
+          });
+          if (hadOwnedEntry) manager.data.collection[card.id] = previousOwned;
+          else delete manager.data.collection[card.id];
+        }
+      } finally {
+        builder.tempDeck = originalDeck;
+        builder.tempEnergies = originalEnergy;
+        builder.render();
+      }
+      return {a1LoadedBeforeClick,results};
+    });
+    assert.equal(dragoniteLazyRegistration.a1LoadedBeforeClick, false,
+      'the lazy-registration test must begin before A1 gameplay has been loaded');
+    assert.ok(dragoniteLazyRegistration.results.length === 2 &&
+      dragoniteLazyRegistration.results.every(card => card.collectionOnly === false && card.added && card.gameplayLoaded),
+      'an immediate deck-add click must wait for gameplay data and accept both supported Dragonite prints: ' +
+      JSON.stringify(dragoniteLazyRegistration));
+
     // Navigate through the same home-screen button a user would press.
     await page.getByRole('button', { name: /拡張パック開封/ }).first().click({ timeout: TIMEOUT });
     await page.waitForFunction(() => {
