@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   regression:
@@ -19,6 +19,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Build static Pages HTML
+        run: node scripts/build-static-index.mjs
       - name: Run regression tests
         run: |
           set -euo pipefail
@@ -44,6 +46,18 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: card-effect-support-audit
+          name: card-effect-audit-report
           path: ${{ runner.temp }}/card-effect-support-audit.json
           if-no-files-found: warn
+      - name: Commit generated static Pages HTML
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- index.html; then
+            echo "Static Pages HTML is already up to date."
+          else
+            git add index.html
+            git commit -m "Build static Pages HTML"
+            git push
+          fi
