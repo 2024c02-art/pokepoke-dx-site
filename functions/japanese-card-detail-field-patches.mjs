@@ -131,6 +131,67 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  "A4-049": {
+    nameJa: "マリル",
+    nationalDexNumber: 183,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "たいあたり",
+      cost: { "無": 1 },
+      damage: "10",
+      effect: ""
+    }]
+  },
+  "A4-050": {
+    nameJa: "マリルリ",
+    nationalDexNumber: 184,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "しっぽでたたく",
+      cost: { "水": 1, "無": 2 },
+      damage: "60",
+      effect: ""
+    }]
+  },
+  "A4-051": {
+    nameJa: "ウパー",
+    nationalDexNumber: 194,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "みずかけ",
+      cost: { "水": 1, "無": 1 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A4-052": {
+    nameJa: "ヌオー",
+    nationalDexNumber: 195,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "なみのり",
+      cost: { "水": 2, "無": 1 },
+      damage: "80",
+      effect: ""
+    }]
+  },
+
   "A4-041": {
     nameJa: "タッツー",
     nationalDexNumber: 116,

@@ -2896,6 +2896,58 @@ const assert=require('node:assert/strict');
     ['はかいのうず','90',{'水':2,'無':1},'相手のバトルポケモンからエネルギーをランダムに1個トラッシュ。'],
     'A4-048 exact Japanese attack and random Energy discard effect');
 
+  const a4Marill=details['A4-049'];
+  assert.equal(a4Marill.nameJa,'マリル','A4-049 print identity');
+  assert.equal(a4Marill.hp,60,'A4-049 HP');
+  assert.equal(a4Marill.typeJa,'水','A4-049 Water type');
+  assert.equal(a4Marill.stageJa,'たね','A4-049 Basic stage');
+  assert.equal(a4Marill.nationalDexNumber,183,'A4-049 Pokédex number');
+  assert.equal(a4Marill.weaknessText,'雷','A4-049 Lightning Weakness');
+  assert.equal(a4Marill.weaknessValue,'+20','A4-049 Weakness modifier');
+  assert.equal(a4Marill.retreatCost,1,'A4-049 Retreat Cost');
+  assert.deepEqual(a4Marill.retreatEnergyIcons,['無'],'A4-049 Retreat icon');
+  assert.deepEqual([a4Marill.attacks[0].name,a4Marill.attacks[0].damage,a4Marill.attacks[0].cost,a4Marill.attacks[0].effect],
+    ['たいあたり','10',{'無':1},''],'A4-049 exact Japanese attack fields');
+
+  const a4Azumarill=details['A4-050'];
+  assert.equal(a4Azumarill.nameJa,'マリルリ','A4-050 print identity');
+  assert.equal(a4Azumarill.hp,110,'A4-050 HP');
+  assert.equal(a4Azumarill.typeJa,'水','A4-050 Water type');
+  assert.equal(a4Azumarill.stageJa,'1進化','A4-050 Stage 1');
+  assert.equal(a4Azumarill.nationalDexNumber,184,'A4-050 Pokédex number');
+  assert.equal(a4Azumarill.weaknessText,'雷','A4-050 Lightning Weakness');
+  assert.equal(a4Azumarill.weaknessValue,'+20','A4-050 Weakness modifier');
+  assert.equal(a4Azumarill.retreatCost,2,'A4-050 Retreat Cost');
+  assert.deepEqual(a4Azumarill.retreatEnergyIcons,['無','無'],'A4-050 Retreat icons');
+  assert.deepEqual([a4Azumarill.attacks[0].name,a4Azumarill.attacks[0].damage,a4Azumarill.attacks[0].cost,a4Azumarill.attacks[0].effect],
+    ['しっぽでたたく','60',{'水':1,'無':2},''],'A4-050 exact Japanese attack fields');
+
+  const a4Wooper=details['A4-051'];
+  assert.equal(a4Wooper.nameJa,'ウパー','A4-051 print identity');
+  assert.equal(a4Wooper.hp,70,'A4-051 HP');
+  assert.equal(a4Wooper.typeJa,'水','A4-051 Water type');
+  assert.equal(a4Wooper.stageJa,'たね','A4-051 Basic stage');
+  assert.equal(a4Wooper.nationalDexNumber,194,'A4-051 Pokédex number');
+  assert.equal(a4Wooper.weaknessText,'雷','A4-051 Lightning Weakness');
+  assert.equal(a4Wooper.weaknessValue,'+20','A4-051 Weakness modifier');
+  assert.equal(a4Wooper.retreatCost,1,'A4-051 Retreat Cost');
+  assert.deepEqual(a4Wooper.retreatEnergyIcons,['無'],'A4-051 Retreat icon');
+  assert.deepEqual([a4Wooper.attacks[0].name,a4Wooper.attacks[0].damage,a4Wooper.attacks[0].cost,a4Wooper.attacks[0].effect],
+    ['みずかけ','30',{'水':1,'無':1},''],'A4-051 exact Japanese attack fields');
+
+  const a4Quagsire=details['A4-052'];
+  assert.equal(a4Quagsire.nameJa,'ヌオー','A4-052 print identity');
+  assert.equal(a4Quagsire.hp,130,'A4-052 HP');
+  assert.equal(a4Quagsire.typeJa,'水','A4-052 Water type');
+  assert.equal(a4Quagsire.stageJa,'1進化','A4-052 Stage 1');
+  assert.equal(a4Quagsire.nationalDexNumber,195,'A4-052 Pokédex number');
+  assert.equal(a4Quagsire.weaknessText,'雷','A4-052 Lightning Weakness');
+  assert.equal(a4Quagsire.weaknessValue,'+20','A4-052 Weakness modifier');
+  assert.equal(a4Quagsire.retreatCost,3,'A4-052 Retreat Cost');
+  assert.deepEqual(a4Quagsire.retreatEnergyIcons,['無','無','無'],'A4-052 Retreat icons');
+  assert.deepEqual([a4Quagsire.attacks[0].name,a4Quagsire.attacks[0].damage,a4Quagsire.attacks[0].cost,a4Quagsire.attacks[0].effect],
+    ['なみのり','80',{'水':2,'無':1},''],'A4-052 exact Japanese attack fields');
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');

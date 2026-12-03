@@ -26,6 +26,11 @@ assert.equal(teamBoost?.passive,true);
 assert.deepEqual(teamBoost?.passiveAttackDamageBonusTypes,['Psychic','Metal']);
 assert.equal(teamBoost?.passiveAttackDamageBonus,30);
 
+const thickFat=parse.call(parserContext,'This Pokémon takes −30 damage from attacks from [R] or [W] Pokémon.');
+assert.equal(thickFat?.passive,true);
+assert.equal(thickFat?.passiveDamageReduction,30);
+assert.deepEqual(thickFat?.passiveDamageReductionTypes,['Fire','Water']);
+
 const CARD_MAP={
   shield:{name:'Bench Shield',category:'Pokemon',ability:{genericEffect:benchShield}},
   boost:{name:'Team Booster',category:'Pokemon',ability:{genericEffect:teamBoost}},
@@ -33,6 +38,9 @@ const CARD_MAP={
   attackerMetal:{name:'Metal Attacker',category:'Pokemon',type:'Metal',weakness:'None',retreat:1},
   attackerFire:{name:'Fire Attacker',category:'Pokemon',type:'Fire',weakness:'None',retreat:1},
   defender:{name:'Defender',category:'Pokemon',type:'Water',weakness:'None',retreat:1},
+  azumarill:{name:'Azumarill',category:'Pokemon',type:'Water',ability:{genericEffect:thickFat}},
+  attackerWater:{name:'Water Attacker',category:'Pokemon',type:'Water'},
+  attackerLightning:{name:'Lightning Attacker',category:'Pokemon',type:'Lightning'},
 };
 const defense=new Function('CARD_MAP','return ({'+method('attackDamageAfterDefenses')+'}).attackDamageAfterDefenses;')(CARD_MAP);
 const calc=new Function('CARD_MAP','return ({'+method('calcDamagePreview')+'}).calcDamagePreview;')(CARD_MAP);
@@ -71,5 +79,18 @@ function preview(attackerId){
 assert.equal(preview('attackerPsychic'),70,'Psychic attackers receive the team bonus');
 assert.equal(preview('attackerMetal'),70,'Metal attackers receive the team bonus');
 assert.equal(preview('attackerFire'),40,'unlisted types must not receive the team bonus');
+
+// Azumarill's A4-050 Thick Fat reduces incoming attacks from Fire and Water
+// Pokémon only; attacks from other types retain their full damage.
+const thickFatTarget=pokemon('azumarill');
+function thickFatDamage(attackerId){
+  const attacker=pokemon(attackerId);
+  const board=damageContext(attacker,[],thickFatTarget);
+  return defense.call(board,thickFatTarget,50,CARD_MAP[attackerId].type,false);
+}
+assert.equal(thickFatDamage('attackerFire'),20,'Thick Fat reduces Fire attack damage by 30');
+assert.equal(thickFatDamage('attackerWater'),20,'Thick Fat reduces Water attack damage by 30');
+assert.equal(thickFatDamage('attackerLightning'),50,'Thick Fat does not reduce Lightning attack damage');
+assert.equal(thickFatDamage('attackerPsychic'),50,'Thick Fat does not reduce Psychic attack damage');
 
 console.log('All Bench defense and multi-type team damage regressions passed.');
