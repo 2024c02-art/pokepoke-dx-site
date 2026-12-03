@@ -28,6 +28,7 @@ import { patchOctilleryAttackFailure } from './octillery-attack-failure.mjs';
 import { patchTimeRecallAttacks } from './time-recall.mjs';
 import { patchVictoryStarReroll } from './victory-star.mjs';
 import { patchKlefkiDismantlingKeys } from './klefki-dismantling-keys.mjs';
+import { patchCopyOpponentActiveAttack } from './copy-opponent-active-attack.mjs';
 
 const PATCHED_HTML_CACHE_TTL_SECONDS = 600;
 const PATCHED_HTML_CACHE_PATH = '/__pages_runtime_html_cache__/';
@@ -114,7 +115,8 @@ export async function onRequest(context) {
     ['Octillery persistent Active attack-failure effect', patchOctilleryAttackFailure],
     ['Time Recall previous-evolution attacks', patchTimeRecallAttacks],
     ['Victory Star coin reroll', patchVictoryStarReroll],
-    ['Klefki Dismantling Keys', patchKlefkiDismantlingKeys]
+    ['Klefki Dismantling Keys', patchKlefkiDismantlingKeys],
+    ['Genome Hacking / Foul Play attack copy', patchCopyOpponentActiveAttack]
   ];
 
   // A failure in one independent patch must not skip later runtime patches.
