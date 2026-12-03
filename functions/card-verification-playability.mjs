@@ -96,7 +96,11 @@ export function patchCardVerificationPlayability(html) {
       label: "Japanese card verification",
       replacements: [
         [
-          "if(/相手のポケモン1匹/.test(jpText)&&/\\b1 of your opponent['’]s Pokémon\\b/i.test(enText)){const jpTargetIndex=jpNumbers.indexOf('1');if(jpTargetIndex>=0)jpNumbers.splice(jpTargetIndex,1);const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/相手のポケモンがランダムに\\d+回選ばれ/.test(jpText)&&/\\b1 of your opponent['’]s Pokémon is chosen at random \\d+ times?\\b/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/ランダムに1個トラッシュ/.test(jpText)&&/\\bdiscard a random Energy\\b/i.test(enText))enNumbers.unshift('1');",
+          "if(/相手のポケモン1匹/.test(jpText)&&/\\b1 of your opponent['’]s Pokémon\\b/i.test(enText)){const jpTargetIndex=jpNumbers.indexOf('1');if(jpTargetIndex>=0)jpNumbers.splice(jpTargetIndex,1);const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/ランダムに1個トラッシュ/.test(jpText)&&/\\bdiscard a random Energy\\b/i.test(enText))enNumbers.unshift('1'); if(/エネルギーを1個/.test(jpText)&&/\\b(?:a|an)\\s+\\[[A-Za-z]+\\]\\s*Energy\\b/i.test(enText))enNumbers.unshift('1'); if(/コインを1回(?:投げ|なげ)/.test(jpText)&&/\\bflip a coin\\b/i.test(enText)){const coinIndex=jpNumbers.indexOf('1');if(coinIndex>=0)jpNumbers.splice(coinIndex,1);}",
+          "if(/相手のポケモン1匹/.test(jpText)&&/\\b1 of your opponent['’]s Pokémon\\b/i.test(enText)){const jpTargetIndex=jpNumbers.indexOf('1');if(jpTargetIndex>=0)jpNumbers.splice(jpTargetIndex,1);const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/相手のポケモンがランダムに\\d+回選ばれ/.test(jpText)&&/\\b1 of your opponent['’]s Pokémon is chosen at random \\d+ times?\\b/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/ランダムに1個トラッシュ/.test(jpText)&&/\\bdiscard a random Energy\\b/i.test(enText))enNumbers.unshift('1'); if(/エネルギーを1個/.test(jpText)&&/\\b(?:a|an)\\s+\\[[A-Za-z]+\\]\\s*Energy\\b/i.test(enText))enNumbers.unshift('1'); if(/コインを1回(?:投げ|なげ)/.test(jpText)&&/\\bflip a coin\\b/i.test(enText)){const coinIndex=jpNumbers.indexOf('1');if(coinIndex>=0)jpNumbers.splice(coinIndex,1);}",
+          "normalize random-hit attack target count separately from hit count"
+        ],
+        [
           "if(hasJapaneseAttackList||canCheckJapaneseEffects){",
           "if(hasJapaneseAttackList){",
           "Japanese attack-list completeness must be checked only when a Japanese attack list exists"
@@ -126,6 +130,16 @@ export function patchCardVerificationPlayability(html) {
         "          return { name:String(a.name), cost:this.parseCost(a.cost), damage:Number(match?.[0] || 0), damageLabel, text, genericEffect, unsupportedEffect };",
         "          const rawCost=String(a.cost??'');\n          const costComplete=rawCost==='0'||(rawCost.length>0&&[...rawCost].every(symbol=>!!this.energyMap[symbol]));\n          return { name:String(a.name), cost:this.parseCost(a.cost), costComplete, damage:Number(match?.[0] || 0), damageLabel, text, genericEffect, unsupportedEffect };",
         "retain whether every attack Energy-cost symbol was parsed"
+      ]]
+    },
+    {
+      startMarker: "      parseGenericEffect(text) {",
+      endMarker: "      parseGenericAbility(",
+      label: "generic attack Energy-discard parser",
+      replacements: [[
+        "        const typedEnergyDiscardMatch=t.match(/^Discard a \\[([A-Za-z]+)\\], \\[([A-Za-z]+)\\], and \\[([A-Za-z]+)\\] Energy from this (?:Pokémon|Pokemon)$/i);",
+        "        const typedEnergyDiscardPairMatch=t.match(/^Discard (?:a|1) \\[([A-Za-z]+)\\] and (?:a|1) \\[([A-Za-z]+)\\] Energy from this (?:Pokémon|Pokemon)$/i);\n        if(typedEnergyDiscardPairMatch){\n          const discardEnergyTypes=typedEnergyDiscardPairMatch.slice(1).map(type=>this.energyEffectType(type));\n          if(discardEnergyTypes.every(Boolean))return {discardEnergyTypes};\n        }\n        const typedEnergyDiscardMatch=t.match(/^Discard a \\[([A-Za-z]+)\\], \\[([A-Za-z]+)\\], and \\[([A-Za-z]+)\\] Energy from this (?:Pokémon|Pokemon)$/i);",
+        "support two specified Energy types discarded by Dragonite's Dragon Wave"
       ]]
     },
     {
