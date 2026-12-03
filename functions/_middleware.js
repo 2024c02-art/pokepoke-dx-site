@@ -16,6 +16,7 @@ import { patchMoltresInfernoDance } from './moltres-inferno-dance.mjs';
 import { patchNextTurnTeamAttackBonus } from './next-turn-team-attack-bonus.mjs';
 import { patchPackDataProxyRuntime } from './pack-data-proxy-runtime.mjs';
 import { patchPackCatalogueRuntime } from './pack-catalogue-runtime.mjs';
+import { patchCardCatalogueSetKeyNormalization } from './card-catalogue-set-key-normalization.mjs';
 import { patchCelesteelaUltraThrusters } from './celesteela-ultra-thrusters.mjs';
 import { patchActiveDarknessRetreatReduction } from './bombirdier-retreat-reduction.mjs';
 import { patchPassionateVoice } from './passionate-voice.mjs';
@@ -111,6 +112,7 @@ export async function onRequest(context) {
     ['Passimian Off-Road Pass', patchPassimianOffroadPass],
     ['pack card-data loader', patchPackDataProxyRuntime],
     ['pack catalogue runtime', patchPackCatalogueRuntime],
+    ['card catalogue set-key normalization', patchCardCatalogueSetKeyNormalization],
     ['pack opening request cancellation', patchPackOpenCancellation],
     ['card verification/playability separation', patchCardVerificationPlayability],
     ['battle attack availability', patchBattleAttackAvailability],
