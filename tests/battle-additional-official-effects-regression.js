@@ -90,6 +90,7 @@ function damageContext(bench, opponentBench = []){
     o:{active:defender,bench:opponentBench,discard:[]},
     turn:4,
     hasPokemonNamed:()=>false,
+    getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
     energyEffectType:value=>value,
     isAttackProtected:()=>false,
     attackDamageAfterDefenses:(_inst,amount)=>amount
@@ -143,6 +144,7 @@ function defenseContext(turn){
     turn,
     isAttackProtected:()=>false,
     hasPokemonNamed:()=>false,
+    getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
     energyEffectType:value=>value
   };
 }
