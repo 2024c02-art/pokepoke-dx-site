@@ -372,6 +372,7 @@ const attackDamageAfterDefenses=new Function('CARD_MAP',
 const shieldTarget={cardId:'coinShield',attackDamageReductionUntilTurn:0};
 const shieldContext={
   turn:3,p:{active:null,bench:[shieldTarget]},o:{active:null,bench:[]},
+  getPokemonAbilityEffect(inst){return inst?shieldCards[inst.cardId]?.ability?.genericEffect||null:null;},
   isAttackProtected(){return false;},hasPokemonNamed(){return false;}
 };
 const originalRandom=Math.random;
