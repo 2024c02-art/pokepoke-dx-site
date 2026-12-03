@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 
 (async () => {
   const { patchBattleAttackAvailability } = await import('../functions/battle-attack-availability.mjs');
-  const source = fs.readFileSync('index.html', 'utf8');
+  const source = fs.readFileSync('index.source.html', 'utf8');
   const patched = patchBattleAttackAvailability(source);
 
   assert.notEqual(patched, source, 'the battle availability patch must apply');
@@ -104,11 +104,13 @@ const assert = require('node:assert/strict');
             inspectMethod.indexOf('const s = side ==='),
     'attack action HTML must be built only after the card-data loading gate');
 
-  const middleware = fs.readFileSync('functions/_middleware.js', 'utf8');
-  assert.match(middleware, /import \{ patchBattleAttackAvailability \} from '\.\/battle-attack-availability\.mjs';/,
-    'Cloudflare Pages middleware must import the battle fix');
-  assert.match(middleware, /\['battle attack availability', patchBattleAttackAvailability\]/,
-    'Cloudflare Pages middleware must apply the battle fix');
+  const buildScript = fs.readFileSync('scripts/build-static-index.mjs', 'utf8');
+  assert.match(buildScript, /import \{ patchBattleAttackAvailability \} from '\.\.\/functions\/battle-attack-availability\.mjs';/,
+    'the static HTML build must import the battle fix');
+  assert.match(buildScript, /\['battle attack availability', patchBattleAttackAvailability\]/,
+    'the static HTML build must apply the battle fix');
+  assert.match(fs.readFileSync('functions/_middleware.js', 'utf8'), /return context\.next\(\)/,
+    'the request middleware must pass through without runtime patching');
 
   console.log('Battle attack availability / lazy gameplay loading regressions passed.');
 })().catch(error => {
