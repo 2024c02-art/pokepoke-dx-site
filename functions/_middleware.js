@@ -31,6 +31,7 @@ import { patchKlefkiDismantlingKeys } from './klefki-dismantling-keys.mjs';
 import { patchCopyOpponentActiveAttack } from './copy-opponent-active-attack.mjs';
 import { patchBasicPokemonAbilitySuppression } from './basic-pokemon-ability-suppression.mjs';
 import { patchTwoTypeEnergyDiscard } from './two-type-energy-discard.mjs';
+import { patchCoinEnergyAttachment } from './coin-energy-attachment.mjs';
 
 const PATCHED_HTML_CACHE_TTL_SECONDS = 600;
 const PATCHED_HTML_CACHE_PATH = '/__pages_runtime_html_cache__/';
@@ -120,7 +121,8 @@ export async function onRequest(context) {
     ['Klefki Dismantling Keys', patchKlefkiDismantlingKeys],
     ['Genome Hacking / Foul Play attack copy', patchCopyOpponentActiveAttack],
     ['Alolan Muk Basic Pokémon Ability suppression', patchBasicPokemonAbilitySuppression],
-    ['two-type Energy discard', patchTwoTypeEnergyDiscard]
+    ['two-type Energy discard', patchTwoTypeEnergyDiscard],
+    ['coin-gated Energy Zone attachment', patchCoinEnergyAttachment]
   ];
 
   // A failure in one independent patch must not skip later runtime patches.
