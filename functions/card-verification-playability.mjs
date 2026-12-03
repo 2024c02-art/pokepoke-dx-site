@@ -120,7 +120,12 @@ export function patchCardVerificationPlayability(html) {
           "card.japaneseEffectDataVerified=canCheckJapaneseEffects&&conflicts.length===0&&missing.length===0&&coverage.length===0;",
           "only report Japanese effects verified when no Japanese coverage gaps remain"
         ]
-      ]
+      ],
+        [
+          "if(a?.damage!=null&&source?.damageLabel!=null&&normalizedDamage(a.damage)!==normalizedDamage(source.damageLabel)) conflicts.push('ワザダメージ'+(i+1));",
+          "if(a?.damage!=null&&String(source?.damageLabel??'').trim()!==''&&normalizedDamage(a.damage)!==normalizedDamage(source.damageLabel)) conflicts.push('ワザダメージ'+(i+1));",
+          "do not compare a missing fixed-damage field for attacks whose damage is in the effect text"
+        ]
     },
     {
       startMarker: "      attacksFrom(game) {",

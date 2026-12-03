@@ -139,7 +139,8 @@ const assert=require('node:assert/strict');
   };
   const dragoniteAttack={
     name:'Draco Meteor',cost:['Water','Colorless','Colorless','Lightning'],costComplete:true,
-    damage:50,damageLabel:'50',text:dragoniteEnglishEffect,
+    // The source dataset encodes this attack's damage in its effect text, leaving the fixed-damage field empty.
+    damage:0,damageLabel:'',text:dragoniteEnglishEffect,
     genericEffect:{randomOpponentPokemonDamage:50,randomOpponentPokemonDamageCount:4},
     unsupportedEffect:false
   };
@@ -151,6 +152,12 @@ const assert=require('node:assert/strict');
     assert.equal(canUnlock(card,'Pokemon',dragoniteEn,[dragoniteAttack],null,'',null),true,
       printId+' must remain playable when its four-hit random attack is fully supported');
   }
+
+  // A populated fixed-damage field must still be checked against the Japanese print.
+  card={};
+  apply(card,baseEn,baseJp,[makeAttack({damage:20,damageLabel:'20'})]);
+  assert.ok(card.dataVerificationConflicts.includes('ワザダメージ1'));
+  assert.equal(canUnlock(card,'Pokemon',baseEn,[makeAttack({damage:20,damageLabel:'20'})],null,'',null),false);
 
   // A real print-data conflict still prevents unlocking.
   card={};
