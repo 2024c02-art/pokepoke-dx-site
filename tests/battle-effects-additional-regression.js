@@ -95,7 +95,10 @@ const canPay=new Function('CARD_MAP',`return ({${method('canPay')}}).canPay;`)({
   restrictor:{ability:{genericEffect:{opponentActiveAttackCostIncrease:1,opponentActiveAttackCostType:'Water'}}}
 });
 const payer={cardId:'attacker',energies:['Fire'],attackCostIncrease:1,attackCostIncreaseType:'Water',attackCostIncreaseUntilTurn:4};
-const temporaryCostContext={turn:4,p:{active:payer,bench:[]},o:{active:null,bench:[]}};
+const temporaryCostContext={
+  turn:4,p:{active:payer,bench:[]},o:{active:null,bench:[]},
+  getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;}
+};
 assert.equal(canPay.call(temporaryCostContext,payer,['Fire']),false,
   'a Water surcharge must not be paid with a Fire Energy');
 assert.equal(canPay.call(temporaryCostContext,{...payer,energies:['Fire','Water']},['Fire']),true,
@@ -104,7 +107,10 @@ assert.equal(canPay.call({...temporaryCostContext,turn:5},payer,['Fire']),true,
   'temporary attack surcharge should expire after the opponent turn');
 
 const passivePayer={cardId:'attacker',energies:['Fire']};
-const passiveContext={turn:4,p:{active:passivePayer,bench:[]},o:{active:{cardId:'restrictor'},bench:[]}};
+const passiveContext={
+  turn:4,p:{active:passivePayer,bench:[]},o:{active:{cardId:'restrictor'},bench:[]},
+  getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;}
+};
 assert.equal(canPay.call(passiveContext,passivePayer,['Fire']),false,
   'a passive type-specific opponent surcharge should apply');
 assert.equal(canPay.call(passiveContext,{...passivePayer,energies:['Fire','Water']},['Fire']),true,
