@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const {patchWeaknessPreview}=require('../functions/weakness-preview.mjs');
 const {patchTeamRocketBonus}=require('../functions/team-rocket-bonus.mjs');
 
-const source=fs.readFileSync('index.html','utf8');
+const source=fs.readFileSync('index.source.html','utf8');
 const html=patchTeamRocketBonus(patchWeaknessPreview(source));
 
 function method(source,name,signature){
