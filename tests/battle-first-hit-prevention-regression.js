@@ -26,7 +26,10 @@ const prevent=new Function('CARD_MAP','getCardDisplayName',
   'return ({'+method('preventFirstAttackDamage')+'}).preventFirstAttackDamage;'
 )(CARD_MAP,card=>card?.name||'Pokémon');
 const logs=[];
-const context={log(message){logs.push(message);}};
+const context={
+  getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
+  log(message){logs.push(message);}
+};
 const target=()=>({cardId:'mimic',hp:120,firstAttackDamagePrevented:false});
 let inst=target();
 assert.equal(prevent.call(context,inst,80,false),0,'first attack damage must be prevented');
