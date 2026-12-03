@@ -34,7 +34,7 @@ import { patchBasicPokemonAbilitySuppression } from './basic-pokemon-ability-sup
 import { patchTwoTypeEnergyDiscard } from './two-type-energy-discard.mjs';
 import { patchCoinEnergyAttachment } from './coin-energy-attachment.mjs';
 
-const PATCHED_HTML_CACHE_TTL_SECONDS = 600;
+const PATCHED_HTML_CACHE_TTL_SECONDS = 31536000;
 const PATCHED_HTML_CACHE_PATH = '/__pages_runtime_html_cache__/';
 
 function createPatchedHTMLCacheKey(requestURL, deploymentSha) {

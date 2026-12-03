@@ -86,8 +86,8 @@ const assert=require('node:assert/strict');
     'the production middleware must reuse the patched HTML through the Pages Cache API');
   assert.match(middleware,/CF_PAGES_COMMIT_SHA/,
     'the patched HTML cache key must change with every Pages deployment commit');
-  assert.match(middleware,/PATCHED_HTML_CACHE_TTL_SECONDS = 600/,
-    'the patched HTML cache must have a finite ten-minute lifetime');
+  assert.match(middleware,/PATCHED_HTML_CACHE_TTL_SECONDS = 31536000/,
+    'the immutable deployment-SHA cache must survive long enough to avoid recurring expensive HTML patch runs');
   assert.match(middleware,/context\.waitUntil\(htmlCache\.put\(htmlCacheKey, cacheResponse\)/,
     'cache writes must not delay the visitor response');
   assert.match(middleware,/x-pages-html-patch-cache/,
