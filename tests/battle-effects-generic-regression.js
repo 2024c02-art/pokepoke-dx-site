@@ -206,6 +206,8 @@ const abilityEngine = {
   },
   o: { active: null, bench: [], deck: [], hand: [], discard: [] },
   turn: 4, isOnlineP2P: false, over: false,
+  getPokemonAbility(inst) { return inst ? genericAbilityCardMap[inst.cardId]?.ability || null : null; },
+  getPokemonAbilityEffect(inst) { return inst ? genericAbilityCardMap[inst.cardId]?.ability?.genericEffect || null : null; },
   log() {}, render() {}, syncToPeer() {},
   drawCards(side, count) {
     const board = side === 'player' ? this.p : this.o;
@@ -229,6 +231,8 @@ const resolveAttachTrigger = new Function('CARD_MAP', 'getCardDisplayName', `ret
   genericAbilityCardMap, card => card?.name || 'Pokémon'
 );
 const triggerEngine = {
+  getPokemonAbility(inst) { return inst ? genericAbilityCardMap[inst.cardId]?.ability || null : null; },
+  getPokemonAbilityEffect(inst) { return inst ? genericAbilityCardMap[inst.cardId]?.ability?.genericEffect || null : null; },
   p: { active: { cardId: 'sleepTrigger', hp: 100, maxHp: 100 } },
   o: { active: { hp: 100 } },
   applySpecialCondition(inst, status) { inst.status = status; },
@@ -265,6 +269,7 @@ const applyDefenses = new Function('CARD_MAP', `return ({${defenseSource}}).atta
 const fireGuard = { cardId: 'fireGuard' };
 const defenseContext = {
   turn: 3, p: { active: fireGuard }, o: { active: null },
+  getPokemonAbilityEffect(inst) { return inst ? cardMap[inst.cardId]?.ability?.genericEffect || null : null; },
   isAttackProtected: () => false
 };
 assert.equal(applyDefenses.call(defenseContext, fireGuard, 50, 'Fire'), 30);
@@ -282,6 +287,7 @@ const runAura = new Function('CARD_MAP', 'getCardDisplayName', `return ({${auraM
 let auraChecks = 0;
 const auraContext = {
   p: { active: { hp: 100 } }, o: { active: { hp: 100 } },
+  getPokemonAbilityEffect(inst) { return inst ? reactiveCardMap[inst.cardId]?.ability?.genericEffect || null : null; },
   showDmg() {}, log() {}, checkKO() { auraChecks++; return false; }
 };
 assert.equal(runAura.call(auraContext, 'player', { cardId: 'aura' }, 'Darkness'), false);
@@ -291,7 +297,10 @@ assert.equal(auraChecks, 1, 'Energy attachment trigger KO check');
 const specialConditionMethod = method('applySpecialCondition');
 const applyCondition = new Function('CARD_MAP', `return ({${specialConditionMethod}}).applySpecialCondition;`)(reactiveCardMap);
 const immunePokemon = { cardId: 'guard', status: null, statusEffects: [] };
-assert.equal(applyCondition.call({ log() {} }, immunePokemon, 'Poisoned'), false);
+assert.equal(applyCondition.call({
+  log() {},
+  getPokemonAbilityEffect(inst) { return inst ? reactiveCardMap[inst.cardId]?.ability?.genericEffect || null : null; }
+}, immunePokemon, 'Poisoned'), false);
 assert.deepEqual(immunePokemon.statusEffects, [], 'immune Pokémon must remain free of Special Conditions');
 
 const energyCardMap = {
@@ -304,17 +313,32 @@ const energyCardMap = {
 const canPayMethod = method('canPay');
 const canPay = new Function('CARD_MAP', `return ({${canPayMethod}}).canPay;`)(energyCardMap);
 const grassActive = { cardId: 'grassActive', energies: ['Grass'] };
-const doubledPool = { p: { active: grassActive, bench: [{ cardId: 'grassTotem' }] }, o: { active: null, bench: [] }, turn: 3 };
+const doubledPool = {
+  p: { active: grassActive, bench: [{ cardId: 'grassTotem' }] }, o: { active: null, bench: [] }, turn: 3,
+  getPokemonAbilityEffect(inst) { return inst ? energyCardMap[inst.cardId]?.ability?.genericEffect || null : null; }
+};
 assert.equal(canPay.call(doubledPool, grassActive, ['Grass', 'Grass']), true, 'one Grass Energy should provide two Grass Energy with Jungle Totem');
-assert.equal(canPay.call({ p: { active: grassActive, bench: [] }, o: { active: null, bench: [] }, turn: 3 }, grassActive, ['Grass', 'Grass']), false, 'Grass Energy multiplier must not work without its Ability');
+assert.equal(canPay.call({
+  p: { active: grassActive, bench: [] }, o: { active: null, bench: [] }, turn: 3,
+  getPokemonAbilityEffect(inst) { return inst ? energyCardMap[inst.cardId]?.ability?.genericEffect || null : null; }
+}, grassActive, ['Grass', 'Grass']), false, 'Grass Energy multiplier must not work without its Ability');
 
 const retreatMethod = method('getEffectiveRetreatCost');
 const getRetreatCost = new Function('CARD_MAP', `return ({${retreatMethod}}).getEffectiveRetreatCost;`)(energyCardMap);
-const retreatContext = { p: { active: grassActive, bench: [{ cardId: 'retreatReducer' }], retreatDiscount: 0 }, o: {}, turn: 3, isOwnFirstTurn: () => false };
+const retreatContext = {
+  p: { active: grassActive, bench: [{ cardId: 'retreatReducer' }], retreatDiscount: 0 }, o: {}, turn: 3, isOwnFirstTurn: () => false,
+  getPokemonAbilityEffect(inst) { return inst ? energyCardMap[inst.cardId]?.ability?.genericEffect || null : null; }
+};
 assert.equal(getRetreatCost.call(retreatContext, 'player', grassActive), 1, 'Benched passive should reduce Active Basic retreat cost');
 assert.equal(getRetreatCost.call(retreatContext, 'player', { cardId: 'energyRetreat', energies: ['Water'] }), 0, 'attached-energy retreat Ability should make retreat free');
-assert.equal(getRetreatCost.call({p:{active:grassActive,bench:[{cardId:'activeRetreatAura'}],retreatDiscount:0},o:{},turn:3}, 'player', grassActive), 0, 'a Benched passive Ability should remove the Active Pokémon retreat cost');
-assert.equal(getRetreatCost.call({p:{active:grassActive,bench:[],retreatDiscount:0},o:{},turn:3}, 'player', grassActive), 2, 'the team Active retreat effect must not remain after its Ability holder leaves play');
+assert.equal(getRetreatCost.call({
+  p:{active:grassActive,bench:[{cardId:'activeRetreatAura'}],retreatDiscount:0},o:{},turn:3,
+  getPokemonAbilityEffect(inst) { return inst ? energyCardMap[inst.cardId]?.ability?.genericEffect || null : null; }
+}, 'player', grassActive), 0, 'a Benched passive Ability should remove the Active Pokémon retreat cost');
+assert.equal(getRetreatCost.call({
+  p:{active:grassActive,bench:[],retreatDiscount:0},o:{},turn:3,
+  getPokemonAbilityEffect(inst) { return inst ? energyCardMap[inst.cardId]?.ability?.genericEffect || null : null; }
+}, 'player', grassActive), 2, 'the team Active retreat effect must not remain after its Ability holder leaves play');
 
 const koMap = {
   attacker: { pointValue: 1 },
@@ -327,6 +351,8 @@ const koContext = {
   over: false, resolvingAttackSide: 'player', turn: 3, pendingSelfKO: false, isOnlineP2P: false,
   p: { active: { cardId: 'attacker', hp: 20, maxHp: 100, under: [] }, bench: [{ cardId: 'backup', hp: 60, maxHp: 60, under: [] }], discard: [], points: 0, name: 'Player' },
   o: { active: { cardId: 'retaliator', hp: 0, maxHp: 100, under: [] }, bench: [{ cardId: 'backup', hp: 60, maxHp: 60, under: [] }], discard: [], points: 0, name: 'Opponent' },
+  getPokemonAbility(inst) { return inst ? koMap[inst.cardId]?.ability || null : null; },
+  getPokemonAbilityEffect(inst) { return inst ? koMap[inst.cardId]?.ability?.genericEffect || null : null; },
   log() {}, render() {}, openPromotionSelector() {}, endMatch() { this.over = true; },
   checkKO(defSide, z, index, isBench) { return resolveKO.call(this, defSide, z, index, isBench); }
 };
