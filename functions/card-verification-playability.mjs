@@ -192,6 +192,28 @@ export function patchCardVerificationPlayability(html) {
       ]
     },
     {
+      startMarker: "      addCard(id) {",
+      endMarker: "\n      removeCard(id)",
+      label: "deck builder selected-card gameplay loading",
+      replacements: [
+        [
+          "      addCard(id) {",
+          "      async addCard(id) {",
+          "wait for selected-card gameplay loading"
+        ],
+        [
+          "        const c = CARD_MAP[id];",
+          "        let c = CARD_MAP[id];",
+          "refresh selected card after its gameplay shard resolves"
+        ],
+        [
+          "        if (c.collectionOnly) { ui.toast('このカードは対戦用データ未登録のためデッキに入れられません'); return; }",
+          "        if(c.collectionOnly){\n          const setCode=String(c.setCode||c.sourceSet||'').toLowerCase();\n          if(setCode&&!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode)){\n            ui.toast('カードの対戦データを確認しています…');\n            try{await CARD_DATA_SUPPLEMENT.loadSet(setCode,false);c=CARD_MAP[id]||c;}\n            catch(error){console.warn('[Pokepoke DX] selected card gameplay lookup failed:',setCode,error);ui.toast('カードの対戦データを取得できませんでした。再読み込み後にもう一度お試しください');return;}\n          }\n        }\n        if(c.collectionOnly){ui.toast('このカードは対戦用データ未登録のためデッキに入れられません');return;}",
+          "load the exact card set before treating a still-loading card as unsupported"
+        ]
+      ]
+    },
+    {
       startMarker: "      async loadAllGameplay(){",
       endMarker: "\n      async loadAllCollection()",
       label: "supplemental gameplay batch loader",
