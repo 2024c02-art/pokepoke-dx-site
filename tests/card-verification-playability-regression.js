@@ -81,6 +81,35 @@ const assert=require('node:assert/strict');
     'the Japanese no-Weakness dash must agree with the gameplay source None value');
   assert.equal(card.dataVerificationStatus,'verified');
 
+  // A1 Dragonite's Japanese random-hit wording omits the singular target count
+  // that the English source explicitly states. That "1" is a target count, not
+  // an extra damage/coin count, and must not block an otherwise supported print.
+  const dragoniteEn={
+    name:'Dragonite',category:'Pokemon',type:'Dragon',stage:'Stage2',evolvesFrom:'Dragonair',
+    hp:160,weakness:'None',retreat:3,gameplayFieldsComplete:true
+  };
+  const dragoniteEffect='相手のポケモンがランダムに4回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。';
+  const dragoniteEnglishEffect="1 of your opponent's Pokémon is chosen at random 4 times. For each time a Pokémon was chosen, do 50 damage to it.";
+  const dragoniteJp={
+    nameJa:'カイリュー',hp:160,typeJa:'竜',stageJa:'2進化',weaknessText:null,retreatCost:3,
+    abilities:[],cardEffectAvailable:false,
+    attacks:[{name:'りゅうせいぐん',damage:'50',effect:dragoniteEffect,cost:{水:1,無:2,雷:1}}]
+  };
+  const dragoniteAttack={
+    name:'Draco Meteor',cost:['Water','Colorless','Colorless','Lightning'],costComplete:true,
+    damage:50,damageLabel:'50',text:dragoniteEnglishEffect,
+    genericEffect:{randomOpponentPokemonDamage:50,randomOpponentPokemonDamageCount:4},
+    unsupportedEffect:false
+  };
+  for(const printId of ['A1-185','A1-244']){
+    card={printId};
+    apply(card,dragoniteEn,dragoniteJp,[dragoniteAttack]);
+    assert.deepEqual(card.dataVerificationConflicts,[],
+      printId+' must not treat the English singular target count as an extra Japanese effect number');
+    assert.equal(canUnlock(card,'Pokemon',dragoniteEn,[dragoniteAttack],null,'',null),true,
+      printId+' must remain playable when its four-hit random attack is fully supported');
+  }
+
   // A real print-data conflict still prevents unlocking.
   card={};
   apply(card,baseEn,{...baseJp,hp:80});
