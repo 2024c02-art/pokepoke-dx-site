@@ -149,6 +149,10 @@ const assert=require('node:assert/strict');
     apply(card,dragoniteEn,dragoniteJp,[dragoniteAttack]);
     assert.deepEqual(card.dataVerificationConflicts,[],
       printId+' must not treat the English singular target count as an extra Japanese effect number');
+    assert.equal(card.dataVerificationStatus,'verified',
+      printId+' must not be marked incomplete because it has no separate Ability or card-level effect text');
+    assert.ok(!card.dataVerificationCoverage.some(item=>item.includes('日本語効果文は参照データに未登録')),
+      printId+' must not show a missing-effect warning when its Japanese attack effect is fully recorded and it has no Ability');
     assert.equal(canUnlock(card,'Pokemon',dragoniteEn,[dragoniteAttack],null,'',null),true,
       printId+' must remain playable when its four-hit random attack is fully supported');
   }
