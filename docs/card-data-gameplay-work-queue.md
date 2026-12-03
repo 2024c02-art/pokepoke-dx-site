@@ -29,11 +29,11 @@ These are **field-completeness review candidates**, not proof that every null/em
 ### Gameplay effect parser audit
 - Gameplay shards loaded: **26 / 26**
 - Cards scanned: **3,377**
-- Remaining unparsed effect candidates: **259**
-  - Attack-text candidates: **193**
-  - Ability-text candidates: **66**
-- Unique candidate card IDs: **257**; unique effect-text families remain subject to per-card implementation checks.
-- The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), and opponent Active Pokémon Tool discard (Purrloin A3B-045) are no longer in the candidate list after their runtime parser/handler connections were added.
+- Remaining unparsed effect candidates: **243**
+  - Attack-text candidates: **178**
+  - Ability-text candidates: **65**
+- Unique candidate card IDs: **241**; unique effect-text families remain subject to per-card implementation checks.
+- The Magcargo A4-031 repeated-random-target effect, pure opponent-hand reveal (Mew A1A-031 / Noctowl A2A-065), opponent Active Pokémon Tool discard (Purrloin A3B-045), and Octillery A4-056 Octazooka persistent Active attack-failure effect are no longer in the candidate list after their runtime parser/handler connections were added.
 - Candidate status remains provisional: the next step is to compare each record with generic handlers, card-specific handlers, and the actual battle execution path before calling an effect unsupported.
 
 ### Completed this batch
@@ -2080,5 +2080,15 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Completed どくばり (Water ×1, 20; Poison the opponent's Active Pokémon), ともだちをさがす (Colorless ×1; take a random Pokémon from the deck into the hand, with no printed numeric damage), みずでっぽう (Water ×1, 20), and オクタンほう (Water ×2, 50; the affected Active Pokémon's next attack attempt requires an opponent coin flip, tails fails, and the effect does not stack and lasts until that Pokémon leaves the Active Spot).
 - Added all four IDs to global Japanese detail coverage and exact-field regression checks for identity, HP, type, evolution stage, National Pokédex number, Weakness/modifier, Retreat Cost/icons, exact attack Energy costs, damage/effect-only notation, and printed Japanese effects.
 - Audit delta: **1,401 complete / 2,157 incomplete → 1,405 complete / 2,153 incomplete**; missing Retreat Costs **2,141 → 2,137**; missing attack-list records **210 → 209**; attack entries **3,454 → 3,455**; missing attack Energy costs **1,974 → 1,971**; missing explicit attack effect fields **1,968 → 1,965**. Null Weakness fields remain **113**; Ability entries missing fields remain **293**; missing damage notation remains **0**; Trainer effect text remains **123 / 324 complete** with 201 gaps.
-- Gameplay review: A4-053 Poison Sting and A4-054 Find a Friend already map to existing generic attack handlers. A4-056's multi-turn, until-leaves-Active coin-failure effect is not currently parsed by the generic attack-effect parser; it remains a separate battle-runtime follow-up and is not claimed as implemented by this data-only batch.
+- Gameplay review: A4-053 Poison Sting and A4-054 Find a Friend map to existing generic attack handlers. A4-056 Octazooka is now parsed as `defendingAttackFailureWhileActive`; the runtime requires an opponent coin flip on every attack attempt while the affected Pokémon stays Active, preserves the effect on both heads and tails, and clears it on retreat, forced switch, Ability switch, or self-switch. The existing serialized `attackFailureOnTailsUntilTurn` field carries this state into online board snapshots. Regression coverage verifies parser output, persistent lifetime, non-stacking behavior, and all Active-exit cleanup routes.
 - Sources: Japanese print card-face pages https://tcgpocket.centropkmn.com/ja_JP/a4/053-qwilfish, /054-corsola, /055-remoraid, and /056-octillery; matching Japanese print records https://www.pokemontcgpocket.app/ja/card/A4-053 through /A4-056. National Pokédex numbers were cross-checked against Pokémon Zukan pages https://zukan.pokemon.co.jp/detail/0211, /0222, /0223, and /0224. Card databases are community-maintained; Pokémon Zukan is the official species-number reference.
+
+
+## Octillery A4-056 battle effect follow-up — 2026-12-03
+
+- Implemented and regression-tested the persistent Active attack-failure effect for オクタンほう. The attack effect is applied only to the same surviving Defending Active Pokémon after damage resolution.
+- The affected Pokémon's every attack attempt triggers an opponent coin flip: heads allows the attack to continue and keeps the effect; tails ends that attack and the effect remains. It does not stack and is cleared as soon as the affected Pokémon leaves the Active Spot.
+- Reused the already synchronized attack-failure state field, with a persistent sentinel value of 100000; no new online payload field was required. Explicitly clear the marker on Retreat, Sabrina/forced Active switch, Ability gust/switch routes, and attacks that switch their own user.
+- Added `functions/octillery-attack-failure.mjs`, registered it in the Cloudflare Pages middleware and effect-support audit, and added `tests/octillery-attack-failure-regression.js`.
+- Effect audit delta: unparsed attack candidates **179 → 178**; Ability candidates remain **65**; total candidates **244 → 243**; unique candidate IDs **242 → 241**.
+- Validation: [regression and both audit artifacts](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47020987769) and [Cloudflare Pages browser smoke](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47021084995) — **success**.
