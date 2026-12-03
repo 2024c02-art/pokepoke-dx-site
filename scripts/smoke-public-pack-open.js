@@ -214,6 +214,42 @@ const TIMEOUT = 45000;
       card.genericEffect?.randomOpponentPokemonDamageCount === 4),
       'both normal Dragonite prints must have a fully parsed Draco Meteor effect and Energy cost: ' +
       JSON.stringify(dragonitePlayability));
+
+    // Exercise the real deck-builder insertion guard for each verified owned print.
+    const dragoniteRegistration = await page.evaluate(() => {
+      const builder = eval('deckBuilder');
+      const manager = eval('accountMgr');
+      const cards = eval('CARDS');
+      const originalDeck = [...(builder.tempDeck || [])];
+      const results = [];
+      try {
+        for (const printId of ['A1-185', 'A1-244']) {
+          const card = cards.find(item => item?.catalogKey === printId);
+          if (!card) throw new Error('Dragonite print is missing from the catalogue: ' + printId);
+          const hadOwnedEntry = Object.prototype.hasOwnProperty.call(manager.data.collection, card.id);
+          const previousOwned = manager.data.collection[card.id];
+          manager.data.collection[card.id] = Math.max(1, Number(previousOwned) || 0);
+          builder.tempDeck = [];
+          builder.addCard(card.id);
+          results.push({
+            printId,
+            cardId: card.id,
+            collectionOnly: card.collectionOnly,
+            added: builder.tempDeck.includes(card.id)
+          });
+          if (hadOwnedEntry) manager.data.collection[card.id] = previousOwned;
+          else delete manager.data.collection[card.id];
+        }
+      } finally {
+        builder.tempDeck = originalDeck;
+        builder.render();
+      }
+      return results;
+    });
+    assert.equal(dragoniteRegistration.length, 2, 'both normal Dragonite deck insertions must be exercised');
+    assert.ok(dragoniteRegistration.every(card => card.collectionOnly === false && card.added),
+      'the actual deck-builder addCard path must accept both owned Dragonite prints: ' +
+      JSON.stringify(dragoniteRegistration));
     assert.equal(palkia.resultCards, 5, 'Palkia pack must render exactly five card results');
     assert.equal(palkia.renderedCardText, 5, 'all Palkia result cards must show visible information');
     assert.equal(afterPalkia.hourglass, before.hourglass - 24, 'both packs must spend 24 hourglasses');
@@ -265,8 +301,10 @@ const TIMEOUT = 45000;
       const simulator = eval('battle');
       const manager = eval('accountMgr');
       const deck = manager.getActiveDeck();
-      await simulator.loadBattleDeckGameplay(deck.cards, simulator.sessionId);
-      const attacker = deck.cards.map(id => CARD_MAP[id]).find(card =>
+      // Use a deterministic sourced card pair from the loaded catalogue rather than assuming
+      // the user's active deck contains a plain-damage Basic Pokémon.
+      const catalogueCards = eval('CARDS');
+      const attacker = catalogueCards.find(card =>
         card?.category === 'Pokemon' &&
         card.stage === 'Basic' &&
         Array.isArray(card.attacks) &&
@@ -279,12 +317,13 @@ const TIMEOUT = 45000;
         !card.attacks[0].fx &&
         !String(card.attacks[0].text || '').trim()
       );
-      if (!attacker) throw new Error('Active deck has no Basic Pokémon with a plain damage attack for the browser check.');
+      if (!attacker) throw new Error('The loaded catalogue has no Basic Pokémon with a plain damage attack.');
       const attack = attacker.attacks[0];
-      const defender = deck.cards.map(id => CARD_MAP[id]).find(card =>
+      const defender = catalogueCards.find(card =>
         card?.category === 'Pokemon' && card.id !== attacker.id
       );
-      if (!defender) throw new Error('Active deck has no second Pokémon available for the browser check.');
+      if (!defender) throw new Error('The loaded catalogue has no second Pokémon for the browser check.');
+      await simulator.loadBattleDeckGameplay([...new Set([...deck.cards, attacker.id, defender.id])], simulator.sessionId);
 
       // Invalidate delayed CPU work from the preceding simulator setup and keep this as a local-only turn.
       simulator.sessionId++;
@@ -406,6 +445,7 @@ const TIMEOUT = 45000;
       hourglassesSpent: before.hourglass - afterPalkia.hourglass,
       ownedCardsAdded: afterPalkia.owned - before.owned,
       dragonitePlayability,
+      dragoniteRegistration,
       dualEnergyUI,
       battleAttack: { ...battleAttack, ...battleAttackResult, attackButton: liveAttackButtonState },
       dataResponses,
