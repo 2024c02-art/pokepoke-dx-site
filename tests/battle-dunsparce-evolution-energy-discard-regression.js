@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const {patchDunsparceEvolutionEnergyDiscard}=require('../functions/dunsparce-evolution-energy-discard.mjs');
 
-const source=fs.readFileSync('index.html','utf8');
+const source=fs.readFileSync('index.source.html','utf8');
 const patched=patchDunsparceEvolutionEnergyDiscard(source);
 
 function method(source,name,signature){
