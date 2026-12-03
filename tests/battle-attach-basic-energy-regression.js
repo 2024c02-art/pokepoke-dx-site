@@ -45,7 +45,7 @@ assert.equal(selfEffect?.attachEnergyTarget, 'self',
 
 // Verify the final execution branch rejects an out-of-stage target even if a
 // stale/invalid selection reaches the resolver.
-const branchStart = html.indexOf('if(ge.attachEnergyFromZone>0){');
+const branchStart = html.indexOf('if(ge.attachEnergyFromZone>0');
 assert.ok(branchStart >= 0, 'attack execution must support Energy Zone attachment');
 const branchEnd = html.indexOf('\n        if(!opponentActiveProtected', branchStart);
 assert.ok(branchEnd > branchStart, 'could not isolate Energy attachment execution');
@@ -64,11 +64,12 @@ function applyTo(target) {
   const logs = [];
   const context = {
     nightmareAura() {},
+    shouldApplyCoinEnergyAttachment() { return true; },
     log(message) { logs.push(message); }
   };
   const execute = new Function(
     'ge', 'side', 's', 'opp', 'choice', 'CARD_MAP', 'TYPE_META', 'getCardDisplayName',
-    'return function(){' + branch + '};'
+    'return function(){const coinHeads=1;' + branch + '};'
   )(
     basicEffect, 'player', s, { active: null, bench: [] }, { bench: 0 },
     CARD_MAP, { Fire: { code: '炎' } }, card => card?.name || 'Pokémon'
