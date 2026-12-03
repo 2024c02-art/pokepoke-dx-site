@@ -287,6 +287,7 @@ const runAura = new Function('CARD_MAP', 'getCardDisplayName', `return ({${auraM
 let auraChecks = 0;
 const auraContext = {
   p: { active: { hp: 100 } }, o: { active: { hp: 100 } },
+  getPokemonAbility(inst) { return inst ? reactiveCardMap[inst.cardId]?.ability || null : null; },
   getPokemonAbilityEffect(inst) { return inst ? reactiveCardMap[inst.cardId]?.ability?.genericEffect || null : null; },
   showDmg() {}, log() {}, checkKO() { auraChecks++; return false; }
 };
