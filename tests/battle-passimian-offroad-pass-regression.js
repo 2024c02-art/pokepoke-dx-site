@@ -56,6 +56,8 @@ const assert=require('node:assert/strict');
   function battleContext(p,o){
     return Object.assign({},battleMethods,{
       p,o,over:false,turn:3,sessionId:'test-session',isOnlineP2P:false,
+      getPokemonAbility(inst){return inst?CARD_MAP[inst.cardId]?.ability||null:null;},
+      getPokemonAbilityEffect(inst){return inst?CARD_MAP[inst.cardId]?.ability?.genericEffect||null:null;},
       pendingSelfKO:false,actionLocked:false,resolvingKnockoutBatch:false,
       log(message){(this.logs||(this.logs=[])).push(message);},
       render(){this.renderCount=(this.renderCount||0)+1;},
