@@ -150,3 +150,10 @@ A parser match alone does not close a candidate. Confirm the live effect resolve
 - Added `functions/basic-pokemon-ability-suppression.mjs` and `tests/basic-pokemon-ability-suppression-regression.js`; wired the patch after prior runtime handlers in Cloudflare middleware and the effect audit.
 - Full regression, Japanese detail coverage audit, and effect audit succeeded in [GitHub Actions run 47034180570](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47034180570).
 - Effect-audit delta: **229 → 226** candidates; attack candidates remain **175**; Ability candidates **54 → 51**; unique candidate IDs **227 → 224** (26/26 shards, 3,377 cards scanned).
+
+## Additional shared-effect implementations — 2026-12-03
+
+- Mimikyu prints A3b-035 and PA-113, plus Clefairy B4-064, now parse the exact coin-flip effect that copies one attack from the opponent's Active Pokémon. Heads uses the shared attack selector/resolver; tails skips attack copying. Tests cover both coin results and effect-only attacks.
+- Dragonite B2b-053 Dragon Wave now parses the exact two-type discard of one Water and one Lightning Energy. The effect reuses the existing typed discard runtime, leaving unrelated attached Energy intact.
+- Both implementations are wired into the Cloudflare Pages middleware and effect-support audit. Full regression and both audits passed in [CI run 47036745387](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47036745387).
+- Latest audit: **222** candidates (**171** attacks, **51** Abilities), across **220** unique candidate card IDs; upper-bound gameplay eligibility is **2,849 / 3,072** before print-specific Japanese conflicts.
