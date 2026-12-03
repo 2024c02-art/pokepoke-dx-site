@@ -176,6 +176,44 @@ const TIMEOUT = 45000;
 
     const palkia = await openOnePack('時空の激闘 パルキア');
     const afterPalkia = await readAccount();
+
+    // Regression-check both normal Dragonite prints against the deployed, patched A1 gameplay loader.
+    const dragonitePlayability = await page.evaluate(async () => {
+      const supplement = eval('CARD_DATA_SUPPLEMENT');
+      await supplement.loadSet('a1', false, true);
+      const cards = eval('CARDS');
+      return ['A1-185', 'A1-244'].map(printId => {
+        const card = cards.find(item => item?.catalogKey === printId) || null;
+        const attack = card?.attacks?.[0] || null;
+        return {
+          printId,
+          cardId: card?.id || null,
+          name: card?.jpName || card?.name || null,
+          collectionOnly: card?.collectionOnly ?? null,
+          stage: card?.stage || null,
+          hp: card?.hp ?? null,
+          dataVerificationStatus: card?.dataVerificationStatus || null,
+          dataVerificationConflicts: card?.dataVerificationConflicts || [],
+          dataVerificationMissingFields: card?.dataVerificationMissingFields || [],
+          attackName: attack?.jpName || attack?.name || null,
+          attackCost: attack?.cost || [],
+          costComplete: attack?.costComplete ?? null,
+          unsupportedEffect: attack?.unsupportedEffect ?? null,
+          genericEffect: attack?.genericEffect || null,
+          attackText: attack?.text || null,
+          gameplayLoaded: supplement.gameplayLoaded.has('a1')
+        };
+      });
+    });
+    assert.equal(dragonitePlayability.length, 2, 'both normal Dragonite prints must be checked');
+    assert.ok(dragonitePlayability.every(card => card.collectionOnly === false),
+      'both normal Dragonite prints must be eligible for deck registration after A1 gameplay loads: ' +
+      JSON.stringify(dragonitePlayability));
+    assert.ok(dragonitePlayability.every(card => card.costComplete === true && !card.unsupportedEffect &&
+      card.genericEffect?.randomOpponentPokemonDamage === 50 &&
+      card.genericEffect?.randomOpponentPokemonDamageCount === 4),
+      'both normal Dragonite prints must have a fully parsed Draco Meteor effect and Energy cost: ' +
+      JSON.stringify(dragonitePlayability));
     assert.equal(palkia.resultCards, 5, 'Palkia pack must render exactly five card results');
     assert.equal(palkia.renderedCardText, 5, 'all Palkia result cards must show visible information');
     assert.equal(afterPalkia.hourglass, before.hourglass - 24, 'both packs must spend 24 hourglasses');
@@ -367,6 +405,7 @@ const TIMEOUT = 45000;
       ],
       hourglassesSpent: before.hourglass - afterPalkia.hourglass,
       ownedCardsAdded: afterPalkia.owned - before.owned,
+      dragonitePlayability,
       dualEnergyUI,
       battleAttack: { ...battleAttack, ...battleAttackResult, attackButton: liveAttackButtonState },
       dataResponses,
