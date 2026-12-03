@@ -24,7 +24,8 @@ const assert=require('node:assert/strict');
     'the exact Genome Hacking/Foul Play text must be recognized');
 
   const mimikyuText="Flip a coin. If heads, choose 1 of your opponent's Active Pokémon's attacks and use it as this attack.";
-  const mimikyuParsed=parseGenericEffect.call({energyMap:{},energyEffectType:()=>null},mimikyuText);
+  const parserContext={energyMap:{},energyEffectType:()=>null,parseGenericEffect};
+  const mimikyuParsed=parseGenericEffect.call(parserContext,mimikyuText);
   assert.deepEqual(mimikyuParsed,{copyOpponentActiveAttack:true,copyOpponentActiveAttackIfHeads:true},
     'Mimikyu must copy an opponent Active attack only after heads');
 
