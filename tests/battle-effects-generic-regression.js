@@ -364,7 +364,7 @@ assert.equal(koContext.o.points, 1, 'knockout counter damage should also knock o
 
 
 assert.match(html, /this\.resolveGenericAbility\(side,z,i\)/, 'generic Abilities are not routed to the resolver');
-assert.match(html, /if\(ge\.attachEnergyFromZone>0\)/, 'Energy Zone attack effect is not applied');
+assert.match(html, /if\(ge\.attachEnergyFromZone>0&&this\.shouldApplyCoinEnergyAttachment\(ge,coinHeads\)\)/, 'coin-gated Energy Zone attack effect is not applied');
 assert.match(html, /if\(ge\.moveEnergyToBench&&choice/, 'attack Energy movement is not applied');
 assert.match(html, /ge\.defendingCannotAttackNextTurnIfHeads&&coinHeads>0/, 'heads-only attack lock is not applied');
 assert.match(html, /if\(ge\.action==='gustOpponent'&&chosen/, 'gust Ability is not resolved');
