@@ -169,6 +169,90 @@ const TIMEOUT = 45000;
       await dragoniteColdContext.close();
     }
 
+    // Exercise the real deck-builder screen with an owned Dragonite and a deliberately pending A1 gameplay shard.
+    const dragoniteDeckContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const dragoniteDeckPage = await dragoniteDeckContext.newPage();
+    try {
+      const deckShell = await dragoniteDeckPage.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      assert.equal(deckShell?.status(), 200, 'the Dragonite deck-builder test must receive the public app shell');
+      await dragoniteDeckPage.waitForFunction(() => {
+        try { return !!eval('app') && !!eval('CARD_DATA_SUPPLEMENT') && !!eval('accountMgr'); }
+        catch { return false; }
+      }, null, { timeout: TIMEOUT });
+
+      const coldDeckSetup = await dragoniteDeckPage.evaluate(async () => {
+        const supplement = eval('CARD_DATA_SUPPLEMENT');
+        await supplement.loadSet('a1', true, false);
+        const card = eval('CARDS').find(item => item?.catalogKey === 'A1-185');
+        if (!card) throw new Error('The A1 collection catalogue must contain Dragonite before gameplay loading.');
+        const manager = eval('accountMgr');
+        manager.data.collection = manager.data.collection || {};
+        manager.data.collection[card.id] = Math.max(1, Number(manager.data.collection[card.id]) || 0);
+        manager.saveCurrent();
+        // Keep the page in the same cold-start state a user can encounter while the other shards load.
+        supplement.loadAllGameplay = () => new Promise(() => {});
+        return {
+          cardId: card.id,
+          collectionOnly: card.collectionOnly,
+          gameplayLoaded: supplement.gameplayLoaded.has('a1'),
+          owned: manager.data.collection[card.id]
+        };
+      });
+      assert.equal(coldDeckSetup.collectionOnly, true, 'Dragonite must begin as a collection-only catalogue entry');
+      assert.equal(coldDeckSetup.gameplayLoaded, false, 'the A1 gameplay shard must still be pending when the builder opens');
+      assert.ok(coldDeckSetup.owned > 0, 'the isolated browser account must own the tested Dragonite print');
+
+      await dragoniteDeckPage.getByRole('button', { name: '20枚デッキ編成' }).click({ timeout: TIMEOUT });
+      await dragoniteDeckPage.locator('#deck-search').fill('カイリュー');
+      await dragoniteDeckPage.evaluate(() => {
+        const builder = eval('deckBuilder');
+        builder.tempDeck = [];
+        builder.render();
+      });
+
+      const addButton = dragoniteDeckPage.locator('#pool-grid button[onclick*="deckBuilder.addCard"]');
+      await addButton.waitFor({ state: 'visible', timeout: TIMEOUT });
+      const dragoniteListState = await dragoniteDeckPage.evaluate(cardId => {
+        const card = eval('CARDS').find(item => item?.id === cardId);
+        return {
+          visibleText: document.getElementById('pool-grid')?.innerText || '',
+          buttonCount: document.querySelectorAll('#pool-grid button[onclick*="deckBuilder.addCard"]').length,
+          collectionOnly: card?.collectionOnly ?? null,
+          gameplayLoaded: eval('CARD_DATA_SUPPLEMENT').gameplayLoaded.has('a1')
+        };
+      }, coldDeckSetup.cardId);
+      assert.match(dragoniteListState.visibleText, /カイリュー/,
+        'the owned Dragonite must be visible in the real builder list while A1 gameplay is pending');
+      assert.equal(dragoniteListState.buttonCount, 1,
+        'the visible Dragonite must have its normal deck-add control');
+      assert.equal(dragoniteListState.collectionOnly, true,
+        'the UI must not prematurely claim that the card is playable before gameplay is loaded');
+      assert.equal(dragoniteListState.gameplayLoaded, false,
+        'the visibility check must run before the gameplay shard resolves');
+
+      await addButton.click({ timeout: TIMEOUT });
+      await dragoniteDeckPage.waitForFunction(cardId => {
+        const builder = eval('deckBuilder');
+        const card = eval('CARD_MAP')[cardId];
+        return builder.tempDeck.includes(cardId) &&
+          card?.collectionOnly === false &&
+          eval('CARD_DATA_SUPPLEMENT').gameplayLoaded.has('a1');
+      }, coldDeckSetup.cardId, { timeout: TIMEOUT });
+      const dragoniteRealUIResult = await dragoniteDeckPage.evaluate(cardId => ({
+        inDeck: eval('deckBuilder').tempDeck.includes(cardId),
+        collectionOnly: eval('CARD_MAP')[cardId]?.collectionOnly ?? null,
+        gameplayLoaded: eval('CARD_DATA_SUPPLEMENT').gameplayLoaded.has('a1'),
+        deckCount: eval('deckBuilder').tempDeck.length
+      }), coldDeckSetup.cardId);
+      assert.equal(dragoniteRealUIResult.inDeck, true,
+        'clicking the real Dragonite plus button must add it after the A1 gameplay shard loads');
+      assert.equal(dragoniteRealUIResult.collectionOnly, false,
+        'the real deck-builder path must reclassify the sourced, supported Dragonite');
+      console.log('[Dragonite deck UI smoke] SUCCESS: ' + JSON.stringify({ coldDeckSetup, dragoniteListState, dragoniteRealUIResult }));
+    } finally {
+      await dragoniteDeckContext.close();
+    }
+
     // Reproduce an immediate deck-add click before the selected card's gameplay shard is loaded.
     const dragoniteLazyRegistration = await page.evaluate(async () => {
       const supplement = eval('CARD_DATA_SUPPLEMENT');
