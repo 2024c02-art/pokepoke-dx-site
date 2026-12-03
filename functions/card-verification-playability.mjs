@@ -218,10 +218,20 @@ export function patchCardVerificationPlayability(html) {
         ],
         [
           "        if (c.collectionOnly) { ui.toast('このカードは対戦用データ未登録のためデッキに入れられません'); return; }",
-          "        if(c.collectionOnly){\n          const setCode=String(c.setCode||c.sourceSet||'').toLowerCase();\n          if(setCode&&!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode)){\n            ui.toast('カードの対戦データを確認しています…');\n            try{await CARD_DATA_SUPPLEMENT.loadSet(setCode,false);c=CARD_MAP[id]||c;}\n            catch(error){console.warn('[Pokepoke DX] selected card gameplay lookup failed:',setCode,error);ui.toast('カードの対戦データを取得できませんでした。再読み込み後にもう一度お試しください');return;}\n          }\n        }\n        if(c.collectionOnly){ui.toast('このカードは対戦用データ未登録のためデッキに入れられません');return;}",
+          "        if(c.collectionOnly){\n          const setCode=String(c.setCode||c.sourceSet||'').toLowerCase();\n          if(setCode&&!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode)){\n            ui.toast('カードの対戦データを確認しています…');\n            try{await CARD_DATA_SUPPLEMENT.loadSet(setCode,false);c=CARD_MAP[id]||c;}\n            catch(error){console.warn('[Pokepoke DX] selected card gameplay lookup failed:',setCode,error);ui.toast('カードの対戦データを取得できませんでした。再読み込み後にもう一度お試しください');return;}\n          }\n        }\n        if(c.collectionOnly){ui.toast('このカードは対戦用データ未登録のためデッキに入れられません');this.render();return;}",
           "load the exact card set before treating a still-loading card as unsupported"
         ]
       ]
+    },
+    {
+      startMarker: "      render() {\\n        const collectionPanel = document.getElementById('collection-progress-panel');",
+      endMarker: "\\n    };\\n\\n    /* ==================== 11. 豪華Canvas VFXエンジン ==================== */",
+      label: "owned collection-only Pokémon awaiting gameplay data",
+      replacements: [[
+        "const filtered = CARDS.filter(c => (this.viewMode === 'dex' || !c.collectionOnly) && (this.filter === 'ALL' || c.category === this.filter) && (!q || \`\${getCardDisplayName(c)} \${c.jpName||''}\`.toLowerCase().includes(q)));",
+        "const filtered = CARDS.filter(c => { const setCode=String(c.setCode||c.sourceSet||'').toLowerCase(); const owned=Number(accountMgr.data?.collection?.[c.id]||0)>0; const gameplayPending=!!setCode&&!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode); const availableInBuild=!c.collectionOnly||(owned&&gameplayPending); return (this.viewMode === 'dex' || availableInBuild) && (this.filter === 'ALL' || c.category === this.filter) && (!q || \`\${getCardDisplayName(c)} \${c.jpName||''}\`.toLowerCase().includes(q)); });",
+        "show an owned collection-only Pokémon while its gameplay shard is still pending"
+      ]]
     },
     {
       startMarker: "      async loadAllGameplay(){",
