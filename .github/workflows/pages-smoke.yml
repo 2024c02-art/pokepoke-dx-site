@@ -30,6 +30,8 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Open a Mewtwo pack in the real browser
+        env:
+          PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
         run: node scripts/smoke-public-pack-open.js
       - name: Upload deployed page screenshots
         if: always()
