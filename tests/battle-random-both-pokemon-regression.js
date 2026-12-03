@@ -56,6 +56,8 @@ const assert=require('node:assert/strict');
     const events={damage:[],logs:[]};
     const ctx={
       p,o,turn:4,events,
+      getPokemonAbility(){return null;},
+      getPokemonAbilityEffect(){return null;},
       isAttackProtected(){return false;},
       hasPokemonNamed(){return false;},
       attackDamageAfterDefenses(...args){return damageAfterDefenses.call(this,...args);},
