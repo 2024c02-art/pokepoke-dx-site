@@ -2896,7 +2896,7 @@ const assert=require('node:assert/strict');
     ['はかいのうず','90',{'水':2,'無':1},'相手のバトルポケモンからエネルギーをランダムに1個トラッシュ。'],
     'A4-048 exact Japanese attack and random Energy discard effect');
 
-  const megaBlaziken=details['B1-036'];  const megaBlaziken=details['B1-036'];
+  const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
   assert.equal(megaBlaziken.weaknessText,'水','Mega Blaziken ex Water Weakness');
