@@ -1,5 +1,33 @@
 {
   "schemaVersion": 1,
   "policy": "Add an entry only after a human has checked the exact Japanese print, production runtime path, and cited regression assertions. A test-file name or ID text match alone never qualifies.",
-  "entries": []
+  "entries": [
+    {
+      "printId": "A4-031",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:ぶちまけファイヤー",
+        "targeting:自分と相手の全ポケモンから攻撃元以外をランダム選択",
+        "damage:同一対象への複数ヒット加算",
+        "weakness:相手のバトル場だけ弱点+20",
+        "knockout:きぜつ済み対象を後続抽選から除外",
+        "runtime:プレイヤー側・CPU側の処理"
+      ],
+      "testFiles": [
+        "tests/card-verification-playability-regression.js",
+        "tests/battle-random-both-pokemon-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/031/high.webp",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/031-magcargo",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A4-031 audited with complete fields, cost, supported effect, and no parser candidate",
+        "ciRun": "47275953816",
+        "ciCommit": "fc4e469e084f56fc4754609696cbf1d47546b5ff"
+      }
+    }
+  ]
 }
