@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="42861c6a6748b6fd86ddb7a476a169de9a3cab66">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="973a985137f1b13e5c22dbda85f9030091aaa175">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -1609,8 +1609,8 @@
       };
       const normalizeStage = value => {
         const raw = String(value || '');
-        return (typeof raw.normalize === 'function' ? raw.normalize('NFKC') : raw)
-          .replace(/[\s\u3000]+/g, '').trim();
+        const normalized = typeof raw.normalize === 'function' ? raw.normalize('NFKC') : raw;
+        return normalized.replaceAll(' ', '').replaceAll('　', '').trim();
       };
       return stageMap[normalizeStage(card.stage)] ||
         stageMap[normalizeStage(card.jpDetail?.stageJa)] || null;
