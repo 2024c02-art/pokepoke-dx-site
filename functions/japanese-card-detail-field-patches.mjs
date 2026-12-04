@@ -4336,7 +4336,27 @@ const japaneseCardDetailFieldPatches = {
 
   "A1-183": { nameJa: "ミニリュウ", weaknessText: "—" },
   "A1-184": { nameJa: "ハクリュー", weaknessText: "—" },
-  "A1-185": { nameJa: "カイリュー", weaknessText: "—" },
+  "A1-185": {
+    nameJa: "カイリュー",
+    nationalDexNumber: 149,
+    weaknessText: "—",
+    replaceWeaknessText: [null],
+    retreatCost: 3,
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無"],
+    replaceAttackListFrom: [{
+      name: "りゅうせいぐん",
+      damage: "50",
+      effect: "相手のポケモンがランダムに4回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。",
+      cost: { "水": 1, "無": 2, "雷": 1 }
+    }],
+    attackList: [{
+      name: "りゅうせいぐん",
+      damage: "",
+      effect: "相手のポケモンがランダムに4回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。",
+      cost: { "水": 1, "無": 2, "雷": 1 }
+    }]
+  },
   "A1-244": { nameJa: "カイリュー", weaknessText: "—" },
 
   "A1A-032": { nameJa: "ミュウex", weaknessText: "悪", weaknessValue: "+20" },
@@ -4921,7 +4941,9 @@ function applyOneCardPatch(card, patch, id, runtime = false) {
   }
   if (Object.prototype.hasOwnProperty.call(patch, "retreatEnergyIcons")) {
     const current = Array.isArray(card.retreatEnergyIcons) ? card.retreatEnergyIcons : [];
-    if (current.length && JSON.stringify(current) !== JSON.stringify(patch.retreatEnergyIcons)) {
+    const canReplace = (patch.replaceRetreatEnergyIconsFrom || [])
+      .some(previous => JSON.stringify(previous) === JSON.stringify(current));
+    if (current.length && JSON.stringify(current) !== JSON.stringify(patch.retreatEnergyIcons) && !canReplace) {
       throw new Error("Refusing to overwrite conflicting Retreat Energy icons for " + id + ".");
     }
     card.retreatEnergyIcons = [...patch.retreatEnergyIcons];
@@ -5099,7 +5121,9 @@ export function patchJapaneseCardDetailFields(html) {
         }
         if (Object.prototype.hasOwnProperty.call(patch, 'retreatEnergyIcons')) {
           const current = Array.isArray(card.retreatEnergyIcons) ? card.retreatEnergyIcons : [];
-          if (current.length && JSON.stringify(current) !== JSON.stringify(patch.retreatEnergyIcons)) {
+          const canReplace = (patch.replaceRetreatEnergyIconsFrom || [])
+            .some(previous => JSON.stringify(previous) === JSON.stringify(current));
+          if (current.length && JSON.stringify(current) !== JSON.stringify(patch.retreatEnergyIcons) && !canReplace) {
             throw new Error('Conflicting Retreat Energy icons for ' + id + '.');
           }
           card.retreatEnergyIcons = [...patch.retreatEnergyIcons];
