@@ -179,6 +179,36 @@
         "pagesSmokeRun": "47288548513",
         "pagesCommit": "feabab27144ffadbbe703587a29437055a46df7f"
       }
+    },
+    {
+      "printId": "A1-185",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:りゅうせいぐん",
+        "attack-cost:水1 + 雷1 + 無色2",
+        "damage:effect-only attack with no base damage label or extra 50",
+        "targeting:opponent Active and Bench can be selected at random four times",
+        "damage:repeated 50-damage hits accumulate on a previously selected Pokémon",
+        "weakness:Active-only +20 Weakness; Bench targets receive no Weakness",
+        "knockout:remove a Knocked Out Active target from later selections and continue on the remaining Bench",
+        "cpu:the same production attack resolver and reverse Active HUD work for CPU attacks"
+      ],
+      "testFiles": [
+        "tests/dragonite-regression.js",
+        "tests/japanese-card-detail-field-patches-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/185/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-185",
+        "independentJapaneseReference": "https://www.serebii.net/tcgpocket/geneticapex/185.shtml",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 A1-185; parsed WLCC and effect-only random 4 × 50 damage; current gameplay audit reports eligible=true and parserCandidates=[]",
+        "ciRun": "47336073669",
+        "ciCommit": "4d427e22419f20d35dd76735456eecd86e92ec76"
+      }
     }
   ]
 }
