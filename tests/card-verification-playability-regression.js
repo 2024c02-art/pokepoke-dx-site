@@ -222,6 +222,12 @@ const assert=require('node:assert/strict');
   ];
   for(const entry of thickFatPrints){
     const detail={...japaneseDetails[entry.id]};
+    const exactPrintFieldPatch=japaneseCardDetailFieldPatches[entry.id];
+    if(Array.isArray(exactPrintFieldPatch?.attackList)){
+      detail.attacks=exactPrintFieldPatch.attackList.map(attack=>({
+        ...attack,cost:attack.cost?{...attack.cost}:attack.cost
+      }));
+    }
     assert.ok(detail.identityVerified,entry.id+' exact print identity must be verified');
     assert.equal(detail.nameJa,entry.nameJa,entry.id+' Japanese card name');
     assert.equal(detail.nationalDexNumber,entry.dex,entry.id+' National Pokédex number');
