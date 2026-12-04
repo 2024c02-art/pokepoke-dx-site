@@ -96,42 +96,42 @@ const assert=require('node:assert/strict');
     'the Pages patch chain must apply selected Energy transfers during attack resolution');
 
   const middleware=fs.readFileSync('functions/_middleware.js','utf8');
-  assert.match(middleware,/return context\\.next\\(\\)/,
+  assert.ok(middleware.includes('return context.next();'),
     'the Pages middleware must pass through without rewriting the multi-megabyte app shell');
-  assert.doesNotMatch(middleware,/response\\.text\\(\\)|caches\\.default|htmlPatches/,
+  assert.ok(!middleware.includes('response.text()') && !middleware.includes('caches.default') && !middleware.includes('htmlPatches'),
     'the Pages middleware must not buffer or transform the full app shell at request time');
 
   const registry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
-  assert.match(registry,/patchBattleAttackAvailability/,
+  assert.ok(registry.includes('patchBattleAttackAvailability'),
     'the static patch registry must retain the battle runtime fix');
-  assert.match(registry,/patchPackDataProxyRuntime/,
+  assert.ok(registry.includes('patchPackDataProxyRuntime'),
     'the static patch registry must retain the pack data loader');
-  assert.match(registry,/patchTimeRecallAttacks/,
+  assert.ok(registry.includes('patchTimeRecallAttacks'),
     'the static patch registry must retain the Time Recall patch module');
-  assert.equal((registry.match(/^    \\['/gm)||[]).length,39,
+  assert.equal(registry.split(/\\r?\\n/).filter(line=>line.trimStart().startsWith("['")).length,39,
     'the static patch registry must retain all 39 existing runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
-  assert.match(generator,/HTML_RUNTIME_PATCHES/,
+  assert.ok(generator.includes('HTML_RUNTIME_PATCHES'),
     'the Pages build must apply the same ordered runtime patch registry');
-  assert.match(generator,/index-static\\.html/,
+  assert.ok(generator.includes('index-static.html'),
     'the Pages build must write a separate deployable static app shell');
 
   const sourceHtml=fs.readFileSync('index.html','utf8');
-  assert.doesNotMatch(sourceHtml,/<meta name="pages-runtime-patches"/,
+  assert.ok(!sourceHtml.includes('<meta name="pages-runtime-patches"'),
     'the editable app source must remain unpatched for reliable regression tests');
   const deployedHtml=fs.readFileSync('index-static.html','utf8');
-  assert.match(deployedHtml,/<meta name="pages-runtime-patches" content="static-v1"/,
+  assert.ok(deployedHtml.includes('<meta name="pages-runtime-patches" content="static-v1"'),
     'the generated deployable app shell must carry its static runtime marker');
 
   const routeConfig=JSON.parse(fs.readFileSync('_routes.json','utf8'));
   assert.deepEqual(routeConfig.include,['/api/card-data/*'],
     'only card-data API requests should execute the Pages Worker');
 
-  const redirects=fs.readFileSync('_redirects','utf8');
-  assert.match(redirects,/^\\/ \\/index-static\\.html 200$/m,
+  const redirects=fs.readFileSync('_redirects','utf8').split(/\\r?\\n/);
+  assert.ok(redirects.includes('/ /index-static.html 200'),
     'the site root must rewrite to the static app shell');
-  assert.match(redirects,/^\\/index\\.html \\/index-static\\.html 200$/m,
+  assert.ok(redirects.includes('/index.html /index-static.html 200'),
     'direct index.html requests must rewrite to the static app shell');
   console.log('Static Pages app-shell delivery and ordered runtime patch regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
