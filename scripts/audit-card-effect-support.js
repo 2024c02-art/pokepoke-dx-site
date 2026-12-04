@@ -363,6 +363,7 @@ async function main() {
     generatedAt: new Date().toISOString(),
     sets: [],
     candidates: [],
+    playabilityCards: [],
     playability: emptyPlayabilitySummary()
   };
 
@@ -375,6 +376,13 @@ async function main() {
           code,
           cardCount: cards.length,
           candidates: cards.flatMap(card => auditCard(card, parsers)),
+          playabilityCards: cards.map(card => {
+            const audit = auditPlayability(card, parsers, canUnlock);
+            return audit ? {
+              ...audit,
+              parserCandidates: auditCard(card, parsers)
+            } : null;
+          }).filter(Boolean),
           playability: summarizePlayability(cards, parsers, canUnlock)
         };
       } catch (error) {
@@ -384,6 +392,7 @@ async function main() {
     for (const result of results) {
       report.sets.push({ code: result.code, cardCount: result.cardCount, error: result.error || null });
       report.candidates.push.apply(report.candidates, result.candidates);
+      report.playabilityCards.push.apply(report.playabilityCards, result.playabilityCards || []);
       mergePlayabilitySummary(report.playability, result.playability || emptyPlayabilitySummary());
       console.log(result.code + ': ' + result.cardCount + ' cards, ' + result.candidates.length +
         ' parser candidates' + (result.error ? ' (' + result.error + ')' : ''));
