@@ -62,7 +62,7 @@ const assert=require('node:assert/strict');
     for(const printId of entry.prints){
       const trainerCard={printId};
       const trainerEn={...baseEn,name:entry.name,category:'Trainer',type:'Trainer',gameplayFieldsComplete:false};
-      const trainerJp={...baseJp,nameJa:entry.name,trainerTypeJa:'サポート',cardEffectAvailable:true,
+      const trainerJp={...baseJp,nameJa:entry.name,typeJa:null,stageJa:null,trainerTypeJa:'サポート',cardEffectAvailable:true,
         cardEffectText:entry.jp,attacks:[],abilities:[]};
       apply(trainerCard,trainerEn,trainerJp,[],null,entry.en);
       assert.equal(trainerCard.dataVerificationStatus,'verified',
