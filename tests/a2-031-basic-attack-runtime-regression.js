@@ -9,7 +9,7 @@ const assert=require('node:assert/strict');
   const html=patchAttackEffectInitializationOrder(
     patchWeaknessPreview(fs.readFileSync('index.html','utf8'))
   );
-  assert.match(html,/generic attack effect initialization order patch v1/);
+  assert.match(html,/generic attack effect initialization order patch v2/);
 
   function method(name){
     const start=html.indexOf('\n      '+name+'(');
