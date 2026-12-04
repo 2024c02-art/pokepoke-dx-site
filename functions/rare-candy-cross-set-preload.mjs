@@ -9,6 +9,17 @@ const OLD_BLOCK = `            const cardsOnField = [s.active, ...s.bench].filte
               .filter(code => code && CARD_DATA_SUPPLEMENT.sourceCodes.includes(code) &&
                 !CARD_DATA_SUPPLEMENT.gameplayLoaded.has(code)))];`;
 const NEW_BLOCK = `            const setCodes = getRareCandyPreloadSetCodes(s, CARD_MAP, CARD_DATA_SUPPLEMENT);`;
+const OLD_OPTIONS_METHOD = "      getRareCandyOptions(side) {\n        const board = side === 'player' ? this.p : this.o;\n        const field = [{ z: 'active', i: 0, inst: board.active }, ...board.bench.map((inst, i) => ({ z: 'bench', i, inst }))]\n          .filter(t => t.inst && CARD_MAP[t.inst.cardId]?.stage === 'Basic' && this.canEvolveInstanceNow(side,t.inst));\n        const stage2 = [...new Set(board.hand.filter(id => CARD_MAP[id]?.category === 'Pokemon' && CARD_MAP[id].stage === 'Stage2'))];\n        const unique = new Map();\n        for (const evoId of stage2) {\n          const evo = CARD_MAP[evoId];\n          for (const base of field) {\n            const baseCard = CARD_MAP[base.inst.cardId];\n            const hasMatchingStage1 = isKnownRareCandyLine(evo, baseCard) ||\n              CARDS.some(c => c.category === 'Pokemon' && c.stage === 'Stage1' &&\n                isEvolutionFrom(c, baseCard) && isEvolutionFrom(evo, c));\n            if (!hasMatchingStage1) continue;\n            const key = `${evoId}|${base.z}|${base.i}`;\n            if (!unique.has(key)) unique.set(key, { evoCardId: evoId, z: base.z, i: base.i, baseId: base.inst.cardId });\n          }\n        }\n        return [...unique.values()];\n      },";
+const NEW_OPTIONS_METHOD = "      getRareCandyOptions(side) {\n        const board = side === 'player' ? this.p : this.o;\n        const field = [{ z: 'active', i: 0, inst: board.active }, ...board.bench.map((inst, i) => ({ z: 'bench', i, inst }))]\n          .filter(t => {\n            const baseCard = t.inst && CARD_MAP[t.inst.cardId];\n            return !!baseCard && baseCard.category === 'Pokemon' &&\n              getRareCandyStage(baseCard) === 'Basic' && this.canEvolveInstanceNow(side, t.inst);\n          });\n        const stage2 = [...new Set(board.hand.filter(id => {\n          const card = CARD_MAP[id];\n          return !!card && card.category === 'Pokemon' && getRareCandyStage(card) === 'Stage2';\n        }))];\n        const unique = new Map();\n        for (const evoId of stage2) {\n          const evo = CARD_MAP[evoId];\n          for (const base of field) {\n            const baseCard = CARD_MAP[base.inst.cardId];\n            const hasMatchingStage1 = isKnownRareCandyLine(evo, baseCard) ||\n              CARDS.some(c => c.category === 'Pokemon' && getRareCandyStage(c) === 'Stage1' &&\n                isEvolutionFrom(c, baseCard) && isEvolutionFrom(evo, c));\n            if (!hasMatchingStage1) continue;\n            const key = [evoId, base.z, base.i].join('|');\n            if (!unique.has(key)) unique.set(key, { evoCardId: evoId, z: base.z, i: base.i, baseId: base.inst.cardId });\n          }\n        }\n        return [...unique.values()];\n      },";
+const OLD_EVOLVE_GUARD = "if (!evoC || !t || evoC.category !== 'Pokemon' || evoC.stage === 'Basic') return false;";
+const NEW_EVOLVE_GUARD = "if (!evoC || !t || evoC.category !== 'Pokemon' || getRareCandyStage(evoC) === 'Basic') return false;";
+const OLD_RARE_CANDY_LINE = "const rareCandyLine = allowRareCandy && baseC.stage === 'Basic' && evoC.stage === 'Stage2' &&";
+const NEW_RARE_CANDY_LINE = "const rareCandyLine = allowRareCandy && getRareCandyStage(baseC) === 'Basic' && getRareCandyStage(evoC) === 'Stage2' &&";
+const OLD_PRELOAD_AWAIT = "                await Promise.all(setCodes.map(code => CARD_DATA_SUPPLEMENT.loadSet(code, false)));";
+const NEW_PRELOAD_AWAIT = "                const preloadResults = await Promise.allSettled(\n                  setCodes.map(code => CARD_DATA_SUPPLEMENT.loadSet(code, false))\n                );\n                this._rareCandyPreloadFailures = preloadResults\n                  .map((result, index) => result.status === 'rejected' ? setCodes[index] : null)\n                  .filter(Boolean);";
+const OLD_EMPTY_OPTIONS = "          if (!opts.length) {\n            if (side === 'player') ui.toast('ふしぎなアメを使える進化先がありません');\n            return;\n          }";
+const NEW_EMPTY_OPTIONS = "          if (!opts.length) {\n            if (side === 'player') {\n              const handStage2 = s.hand.map(cardId => CARD_MAP[cardId])\n                .filter(card => card?.category === 'Pokemon' && getRareCandyStage(card) === 'Stage2');\n              const basicOnField = [{inst:s.active}, ...s.bench.map(inst => ({inst}))]\n                .map(entry => entry.inst)\n                .filter(inst => inst && CARD_MAP[inst.cardId]?.category === 'Pokemon' &&\n                  getRareCandyStage(CARD_MAP[inst.cardId]) === 'Basic');\n              const eligibleBasic = basicOnField.filter(inst => this.canEvolveInstanceNow(side, inst));\n              const failedSets = Array.isArray(this._rareCandyPreloadFailures)\n                ? this._rareCandyPreloadFailures : [];\n              if (failedSets.length) {\n                ui.toast('進化先データを読み込めませんでした（' + failedSets.join('・') + '）。カードを選び直して再度お試しください');\n              } else if (!handStage2.length) {\n                ui.toast('ふしぎなアメを使うには、カイリューなどの2進化ポケモンを手札に入れてください');\n              } else if (!basicOnField.length) {\n                ui.toast('ふしぎなアメで進化できる、たねポケモンが場にいません');\n              } else if (!eligibleBasic.length) {\n                ui.toast('最初の自分の番、またはミニリュウを場に出した番は進化できません。次の自分の番に使ってください');\n              } else {\n                ui.toast('手札の2進化ポケモンと場のたねポケモンの進化ラインが一致しません');\n              }\n            }\n            return false;\n          }";
+
 
 const OLD_RARE_CANDY_FUNCTION = `    function isRareCandyCard(cardOrId) {
       const card = typeof cardOrId === 'string' ? CARD_MAP[cardOrId] : cardOrId;
@@ -83,5 +94,20 @@ export function patchRareCandyCrossSetPreload(html) {
   const withHelper = source.slice(0, helperAt) + HELPER + source.slice(helperAt);
   const patchedAt = withHelper.indexOf(OLD_BLOCK);
   if (patchedAt < 0) throw new Error("Rare Candy preload block changed during patching.");
-  return withHelper.slice(0, patchedAt) + NEW_BLOCK + withHelper.slice(patchedAt + OLD_BLOCK.length);
+  let patched = withHelper.slice(0, patchedAt) + NEW_BLOCK + withHelper.slice(patchedAt + OLD_BLOCK.length);
+
+  const replaceExactlyOnce = (input, before, after, label) => {
+    const at = input.indexOf(before);
+    if (at < 0 || input.indexOf(before, at + before.length) >= 0) {
+      throw new Error("Expected exactly one " + label + " anchor.");
+    }
+    return input.slice(0, at) + after + input.slice(at + before.length);
+  };
+
+  patched = replaceExactlyOnce(patched, OLD_OPTIONS_METHOD, NEW_OPTIONS_METHOD, "Rare Candy options method");
+  patched = replaceExactlyOnce(patched, OLD_EVOLVE_GUARD, NEW_EVOLVE_GUARD, "evolution Pokémon/stage guard");
+  patched = replaceExactlyOnce(patched, OLD_RARE_CANDY_LINE, NEW_RARE_CANDY_LINE, "Rare Candy direct Stage 2 rule");
+  patched = replaceExactlyOnce(patched, OLD_PRELOAD_AWAIT, NEW_PRELOAD_AWAIT, "Rare Candy independent shard preload");
+  patched = replaceExactlyOnce(patched, OLD_EMPTY_OPTIONS, NEW_EMPTY_OPTIONS, "Rare Candy unavailable reason");
+  return patched;
 }
