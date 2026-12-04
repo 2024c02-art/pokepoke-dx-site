@@ -107,11 +107,12 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
     if (missingDetails.has(id)) {
       cardKind = 'missing-japanese-print-detail';
       fieldGaps = ['Japanese print detail record'];
-    } else if (pokemonIds.has(id)) {
+    } else if (pokemonIds.has(id) || gameplayById.has(id)) {
       cardKind = 'pokemon';
       const incomplete = incompletePokemon.get(id);
-      fieldGaps = incomplete ? incomplete.missingFields.slice() : [];
       fieldReady = completePokemonIds.has(id) && !incomplete;
+      fieldGaps = incomplete ? incomplete.missingFields.slice() :
+        fieldReady ? [] : ['Japanese Pokémon detail completeness not established'];
     } else if (trainerIds.has(id)) {
       cardKind = 'trainer';
       const gap = trainerGaps.get(id);
