@@ -44,6 +44,8 @@ const assert=require('node:assert/strict');
   // Exact Japanese print registration must cover both the regular and two-star prints.
   const trainerPrintAliases={
     'A2b-069':'t_iono','A2b-088':'t_iono',
+    'B2a-089':'t_iono','B2a-106':'t_iono',
+    'A4b-340':'t_iono','A4b-341':'t_iono',
     'A2a-072':'t_kai','A2a-087':'t_kai',
     'A3-149':'t_ilima','A3-191':'t_ilima'
   };
@@ -55,6 +57,7 @@ const assert=require('node:assert/strict');
   // Inflected English shuffle wording (Iono) must compare to the exact Japanese effect.
   const verifiedTrainerEffects=[
     {prints:['A2b-069','A2b-088'],name:'ナンジャモ',jp:'おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれ戻した枚数ぶん、山札を引く。',en:'Each player shuffles the cards in their hand into their deck, then draws that many cards.'},
+    {prints:['B2a-089','B2a-106','A4b-340','A4b-341'],name:'ナンジャモ',jp:'おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。',en:'Each player shuffles the cards in their hand into their deck, then draws that many cards.'},
     {prints:['A2a-072','A2a-087'],name:'カイ',jp:'水エネルギーがついている自分のポケモン全員のHPを40回復する。',en:'Heal 40 damage from each of your Pokémon that has any Water Energy attached.'},
     {prints:['A3-149','A3-191'],name:'イリマ',jp:'ダメージを受けている自分の無色ポケモンを1匹選び、手札にもどす。',en:'Put 1 of your Colorless Pokémon that has damage on it into your hand.'}
   ];
