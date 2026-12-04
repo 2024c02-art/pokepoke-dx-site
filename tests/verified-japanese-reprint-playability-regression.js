@@ -17,11 +17,11 @@ const assert=require('node:assert/strict');
     const ch=source[i];
     if(detailQuote){
       if(detailEscaped)detailEscaped=false;
-      else if(ch==='\\\\')detailEscaped=true;
+      else if(ch==='\\')detailEscaped=true;
       else if(ch===detailQuote)detailQuote='';
       continue;
     }
-    if(ch==='\\"'||ch===\"'\"){detailQuote=ch;continue;}
+    if(ch==='"'||ch==="'"){detailQuote=ch;continue;}
     if(ch==='{')detailDepth++;
     else if(ch==='}'&&--detailDepth===0){detailObjectEnd=i;break;}
   }
