@@ -115,6 +115,22 @@ assert.equal(opponentBoard.deck.length,0);
 assert.equal(ionoBoard.supporterUsed,true);
 assert.deepEqual(ionoBoard.discard,['iono']);
 
+// Online: the sender asks the other client to shuffle its own private hand and redraw the same count.
+const receiveRemoteEffect=extractMethod(html,'      receiveRemoteEffect(msg) {','\\n      receiveRemoteState(','receiveRemoteEffect');
+const remoteOwnBoard={hand:['remote-a','remote-b'],deck:['remote-deck-a'],discard:[],active:null,bench:[]};
+let remoteAck=false,remoteRevision=0;
+const remoteEffectBattle={
+  isOnlineP2P:true,over:false,p:remoteOwnBoard,shuffle:cards=>cards,localBoardRevision:0,
+  drawCards(side,count){const b=this.p;for(let i=0;i<count&&b.deck.length&&b.hand.length<10;i++)b.hand.push(b.deck.shift());},
+  log(){},render(){},sendBoardAck(){remoteAck=true;}
+};
+receiveRemoteEffect.call(remoteEffectBattle,{effect:'iono'});
+assert.deepEqual(remoteOwnBoard.hand,['remote-deck-a','remote-a'],
+  'the receiving player must redraw the number of cards they returned');
+assert.equal(remoteOwnBoard.deck.length,0);
+assert.equal(remoteEffectBattle.localBoardRevision,1);
+assert.equal(remoteAck,true,'the Iono hand redraw must be acknowledged to the sender');
+
 const attachTool=extractMethod(html,'      playPokemonTool(side,hIdx,z,i) {','\n      async execTrainer(','playPokemonTool');
 const capeBoard=makeBoard(['cape'],{cardId:'snorlax',hp:150,maxHp:150,energies:[],tool:null},[],[]);
 const capeBattle={p:capeBoard,o:{},over:false,actionLocked:false,phase:'play',currentSide:'player',
