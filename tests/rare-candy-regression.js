@@ -46,7 +46,7 @@ const assert = require('node:assert/strict');
   const CARDS = [dratini, dragonite, candy, unrelatedBasic];
   const helpers = new Function('CARD_MAP',
     runtimeHtml.slice(start, end) +
-    '; return { getCardEvolutionNameAliases, isEvolutionFrom, isKnownRareCandyLine, isRareCandyCard, getRareCandyPreloadSetCodes };'
+    '; return { getCardEvolutionNameAliases, isEvolutionFrom, isKnownRareCandyLine, isRareCandyCard, getRareCandyStage, getRareCandyPreloadSetCodes };'
   )(CARD_MAP);
 
   assert.equal(helpers.isKnownRareCandyLine(
@@ -65,7 +65,7 @@ const assert = require('node:assert/strict');
 
   const supplement = {
     sourceCodes: ['a1', 'a3', 'b2b'],
-    gameplayLoaded: new Set(['a3', 'b2b']),
+    gameplayLoaded: new Set(['a3']),
     calls: [],
     async loadSet(code) {
       this.calls.push(code);
@@ -89,6 +89,13 @@ const assert = require('node:assert/strict');
   };
   assert.deepEqual(helpers.getRareCandyPreloadSetCodes(board, CARD_MAP, supplement), ['a1'],
     'the unclassified Dragonite in hand must schedule its source gameplay shard');
+
+  const timingStart = runtimeHtml.indexOf('      isFirstTurnFor(side) {');
+  const timingEnd = runtimeHtml.indexOf('      canUseSupporter(side) {', timingStart);
+  assert.ok(timingStart >= 0 && timingEnd > timingStart, 'the real turn/evolution timing methods must exist');
+  const timingMethods = new Function('RULES',
+    'return ({' + runtimeHtml.slice(timingStart, timingEnd) + '\\n});'
+  )({ NO_EVOLVE_ON_OWN_FIRST_TURN: true });
 
   const optionsStart = runtimeHtml.indexOf('      getRareCandyOptions(side) {');
   const optionsEnd = runtimeHtml.indexOf('      resolveRareCandy(side, evoCardId', optionsStart);
@@ -121,16 +128,16 @@ const assert = require('node:assert/strict');
     'return ({' + runtimeHtml.slice(optionsStart, optionsEnd) + '\n}).getRareCandyOptions;'
   )(CARD_MAP, CARDS, helpers.isKnownRareCandyLine, helpers.isEvolutionFrom);
   const execTrainer = new Function(
-    'CARD_MAP', 'CARD_DATA_SUPPLEMENT', 'isRareCandyCard', 'getRareCandyPreloadSetCodes',
+    'CARD_MAP', 'CARD_DATA_SUPPLEMENT', 'isRareCandyCard', 'getRareCandyPreloadSetCodes', 'getRareCandyStage',
     'ui', 'getCardDisplayName', 'escapeHtml',
     'return ({' + runtimeHtml.slice(trainerStart, trainerEnd) + '\n}).execTrainer;'
-  )(CARD_MAP, supplement, helpers.isRareCandyCard, helpers.getRareCandyPreloadSetCodes,
+  )(CARD_MAP, supplement, helpers.isRareCandyCard, helpers.getRareCandyPreloadSetCodes, helpers.getRareCandyStage,
     ui, getCardDisplayName, escapeHtml);
   const evolveCard = new Function(
-    'CARD_MAP', 'CARDS', 'isEvolutionFrom', 'isKnownRareCandyLine',
+    'CARD_MAP', 'CARDS', 'isEvolutionFrom', 'isKnownRareCandyLine', 'getRareCandyStage',
     'sound', 'battleVfx', 'getCardDisplayName',
     'return ({' + runtimeHtml.slice(evolveStart, evolveEnd) + '\n}).evolveCard;'
-  )(CARD_MAP, CARDS, helpers.isEvolutionFrom, helpers.isKnownRareCandyLine,
+  )(CARD_MAP, CARDS, helpers.isEvolutionFrom, helpers.isKnownRareCandyLine, helpers.getRareCandyStage,
     { rarePull() {} }, { triggerBurst() {} }, getCardDisplayName);
   const resolveRareCandy = new Function(
     'CARD_MAP', 'ui',
@@ -141,9 +148,10 @@ const assert = require('node:assert/strict');
     p: board,
     o: { active: null, bench: [], hand: [], discard: [] },
     over: false, actionLocked: false, pendingRareCandy: false,
-    currentSide: 'player', phase: 'play', turn: 3, sessionId: 41,
+    currentSide: 'player', phase: 'play', turn: 3, isFirstTurnPlayer: true, sessionId: 41,
     isOnlineP2P: false,
-    canEvolveInstanceNow() { return true; },
+    getPokemonAbilityEffect() { return {}; },
+    ...timingMethods,
     getRareCandyOptions: getOptions,
     evolveCard,
     resolveRareCandy,
