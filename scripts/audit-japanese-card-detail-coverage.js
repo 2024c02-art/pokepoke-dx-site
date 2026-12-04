@@ -278,8 +278,21 @@ function audit(html, fieldPatches = {}) {
     scope: 'Print-level record presence and field-level detail completeness are reported separately; external gameplay/collection data is audited separately.'
   };
 
+  const incompletePokemonIds = new Set(incompletePokemonDetails.map(record => record.id));
+  const trainerEffectGapIds = new Set(trainerEffectTextGaps.map(record => record.id));
   return {
     summary,
+    cataloguePrintIds: [...catalogIds].sort(),
+    pokemonPrintIds: pokemonDetails.map(record => String(record.id || '').toUpperCase()).sort(),
+    completePokemonDetailIds: pokemonDetails
+      .map(record => String(record.id || '').toUpperCase())
+      .filter(id => !incompletePokemonIds.has(id))
+      .sort(),
+    trainerPrintIds: trainerDetails.map(record => String(record.id || '').toUpperCase()).sort(),
+    completeTrainerEffectTextIds: trainerDetails
+      .map(record => String(record.id || '').toUpperCase())
+      .filter(id => !trainerEffectGapIds.has(id))
+      .sort(),
     missingJapaneseDetails,
     incompletePokemonDetails,
     trainerEffectTextGaps,
