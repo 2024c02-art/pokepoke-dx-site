@@ -298,7 +298,7 @@ async function main() {
   // The public app applies these exact patches at the Cloudflare middleware.
   // Audit the deployed parser, not the unpatched source HTML, to avoid
   // re-counting effects that are already enabled at runtime.
-  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch, bombirdierPatch, passionateVoicePatch, offroadPatch, moltresPatch, teamAttackBonusPatch, cardVerificationPatch, octilleryPatch, timeRecallPatch, victoryStarPatch, klefkiPatch, copyAttackPatch, basicAbilitySuppressionPatch, twoTypeEnergyDiscardPatch, coinEnergyAttachmentPatch] = await Promise.all([
+  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, randomOpponentDamagePatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch, bombirdierPatch, passionateVoicePatch, offroadPatch, moltresPatch, teamAttackBonusPatch, cardVerificationPatch, octilleryPatch, timeRecallPatch, victoryStarPatch, klefkiPatch, copyAttackPatch, basicAbilitySuppressionPatch, twoTypeEnergyDiscardPatch, coinEnergyAttachmentPatch] = await Promise.all([
     import('../functions/weakness-preview.mjs'),
     import('../functions/team-rocket-bonus.mjs'),
     import('../functions/random-active-evolution.mjs'),
@@ -307,6 +307,7 @@ async function main() {
     import('../functions/random-energy-attachment.mjs'),
     import('../functions/dunsparce-evolution-energy-discard.mjs'),
     import('../functions/random-both-pokemon.mjs'),
+    import('../functions/random-opponent-pokemon-damage.mjs'),
     import('../functions/reveal-opponent-hand.mjs'),
     import('../functions/discard-opponent-tools.mjs'),
     import('../functions/energy-blender.mjs'),
@@ -355,9 +356,10 @@ async function main() {
   const htmlWithAbilitySuppression = basicAbilitySuppressionPatch.patchBasicPokemonAbilitySuppression(htmlWithAttackCopy);
   const htmlWithTypedDiscard = twoTypeEnergyDiscardPatch.patchTwoTypeEnergyDiscard(htmlWithAbilitySuppression);
   const html = coinEnergyAttachmentPatch.patchCoinEnergyAttachment(htmlWithTypedDiscard);
-  const parsers = loadParsers(html);
-  const canUnlock = loadPlayabilityGate(html);
-  const codes = getSetCodes(html);
+  const htmlWithOpponentRandomDamage = randomOpponentDamagePatch.patchRandomOpponentPokemonDamage(html);
+  const parsers = loadParsers(htmlWithOpponentRandomDamage);
+  const canUnlock = loadPlayabilityGate(htmlWithOpponentRandomDamage);
+  const codes = getSetCodes(htmlWithOpponentRandomDamage);
   const report = {
     source: BASE,
     generatedAt: new Date().toISOString(),
