@@ -2223,6 +2223,30 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "相手のポケモン全員から「ポケモンのどうぐ」をすべてトラッシュ。"
   },
+  "B2a-089": {
+    nameJa: "ナンジャモ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。"
+  },
+  "B2a-106": {
+    nameJa: "ナンジャモ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。"
+  },
+  "A4b-340": {
+    nameJa: "ナンジャモ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。"
+  },
+  "A4b-341": {
+    nameJa: "ナンジャモ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。"
+  },
   "A3-146": {
     nameJa: "どくバリ",
     trainerTypeJa: "ポケモンのどうぐ",
