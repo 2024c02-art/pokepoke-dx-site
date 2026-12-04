@@ -54,6 +54,37 @@
         "ciRun": "47276419228",
         "ciCommit": "cfc5a81e6ec874fcb3005b7916a52bc578ea3a5b"
       }
+    },
+    {
+      "printId": "A4-050",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "ability:あついしぼう",
+        "parser:被ダメージ-30と対象タイプ炎・水を解析",
+        "damage:炎ポケモンから受けるワザのダメージを30軽減",
+        "damage:水ポケモンから受けるワザのダメージを30軽減",
+        "scope:バトル場・ベンチのどちらでも適用",
+        "scope:雷・超など炎水以外のタイプには適用しない",
+        "damage-floor:軽減後ダメージは0未満にならない"
+      ],
+      "testFiles": [
+        "tests/card-verification-playability-regression.js",
+        "tests/battle-bench-defense-regression.js",
+        "tests/japanese-ability-details-a1-batch-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://tfi.gamepedia.jp/image/w%3D1200%2Ch%3D630%2Cfit%3Dpad%2Cf%3Dwebp/images.gamepedia.jp/pokemon/pokeca/cards/png/%E3%83%9E%E3%83%AA%E3%83%AB%E3%83%AA%28%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D%29_1.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-050",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/050-azumarill",
+        "secondReference": "https://game8.jp/pokemon-tcg-pocket/708392",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A4-050 audited with complete HP/type/stage/Weakness/Retreat/attack/Ability fields, exact typed passive reduction, and no parser candidate",
+        "ciRun": "47284624569",
+        "ciCommit": "fe5d05fab35f1e609aa35a8388f4bb92d7e95cc2"
+      }
     }
   ]
 }
