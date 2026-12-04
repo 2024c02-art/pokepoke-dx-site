@@ -108,7 +108,7 @@ const assert=require('node:assert/strict');
     'the static patch registry must retain the pack data loader');
   assert.ok(registry.includes('patchTimeRecallAttacks'),
     'the static patch registry must retain the Time Recall patch module');
-  assert.equal(registry.split(/\\r?\\n/).filter(line=>line.trimStart().startsWith("['")).length,39,
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,39,
     'the static patch registry must retain all 39 existing runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
