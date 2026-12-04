@@ -80,3 +80,16 @@ Every progress report should show:
 4. The audit commit and CI run used.
 
 Do not estimate missing values or promote an audit candidate to a confirmed defect without checking its exact Japanese print and runtime path.
+## Per-print review evidence manifest
+
+The reviewed evidence is stored in `docs/card-battle-regression-coverage.json`. Add one entry per exact print ID only after review. Each entry must contain:
+
+- `printId`: exact catalogue print ID.
+- `reviewed: true` and `reviewedAt`: reviewer attestation and review date.
+- `exactPrintVerified: true`: every printed field and effect was checked against that exact Japanese print; all required-detail audit fields must also be complete.
+- `gameplayImplemented: true`: the production runtime supports every required effect; the gameplay audit must also mark the print upper-bound eligible and no generic parser candidates may remain for it.
+- `battleRegressionCovered: true`: all listed effects are exercised by the cited regression tests.
+- `coveredEffects`: one or more explicit effect identifiers, such as `attack:りゅうせいぐん` or `ability:ナイトメア`.
+- `testFiles`: existing test paths that include the exact print ID. The complete test suite must pass in the same workflow run.
+
+A test file that merely contains a print ID is shown as a discovery hint only. It is not counted as coverage until the reviewed manifest entry and all audit prerequisites agree. Do not add entries speculatively.
