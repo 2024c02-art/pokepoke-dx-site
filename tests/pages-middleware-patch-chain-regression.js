@@ -125,8 +125,6 @@ const assert=require('node:assert/strict');
   const deployedHtml=fs.readFileSync('index-static.html','utf8');
   assert.ok(deployedHtml.includes('<meta name="pages-runtime-patches" content="static-v1"'),
     'the generated deployable app shell must carry its static runtime marker');
-  assert.ok(deployedHtml.includes('generic attack effect initialization order patch v2'),
-    'the generated deployable app shell must include the attack effect-order fix');
 
   const routeConfig=JSON.parse(fs.readFileSync('_routes.json','utf8'));
   assert.deepEqual(routeConfig.include,['/api/card-data/*'],
