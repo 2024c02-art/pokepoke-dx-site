@@ -408,7 +408,8 @@ async function gotoReadyApp(page, label) {
               hasGenericEffect:!!attack.genericEffect
             })),
             abilitySupported:!card.ability || !!card.ability.genericEffect,
-            rareCandy:!!item.rareCandy && isRareCandyCard(card)
+            rareCandyExpected:!!item.rareCandy,
+            rareCandyRecognized:!!item.rareCandy && isRareCandyCard(card)
           };
         });
         try {
@@ -418,7 +419,7 @@ async function gotoReadyApp(page, label) {
             if (item.effect && item.effectId !== item.effect) {
               throw new Error(item.name + ' is missing its runtime effect alias: ' + JSON.stringify(item));
             }
-            if (item.rareCandy && !item.rareCandy) throw new Error('Rare Candy handler is not recognized');
+            if (item.rareCandyExpected && !item.rareCandyRecognized) throw new Error('Rare Candy handler is not recognized');
             if (item.category === 'Pokemon') {
               const card = cards.find(entry => entry.id === item.id);
               if (!card.attacks?.length || card.attacks.some(attack =>
