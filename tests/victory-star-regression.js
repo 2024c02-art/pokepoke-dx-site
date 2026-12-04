@@ -78,11 +78,11 @@ const assert=require('node:assert/strict');
     'all used Victory Star copies refresh at the beginning of their owner’s next turn');
 
   const patchRegistry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
-  assert.match(middleware,/import \{ patchVictoryStarReroll \} from '\.\/victory-star\.mjs';/);
-  assert.match(middleware,/\['Victory Star coin reroll', patchVictoryStarReroll\]/);
-  const octilleryOrder=middleware.indexOf("['Octillery persistent Active attack-failure effect'");
-  const timeRecallOrder=middleware.indexOf("['Time Recall previous-evolution attacks'");
-  const victoryStarOrder=middleware.indexOf("['Victory Star coin reroll'");
+  assert.match(patchRegistry,/import \{ patchVictoryStarReroll \} from '\.\/victory-star\.mjs';/);
+  assert.match(patchRegistry,/\['Victory Star coin reroll', patchVictoryStarReroll\]/);
+  const octilleryOrder=patchRegistry.indexOf("['Octillery persistent Active attack-failure effect'");
+  const timeRecallOrder=patchRegistry.indexOf("['Time Recall previous-evolution attacks'");
+  const victoryStarOrder=patchRegistry.indexOf("['Victory Star coin reroll'");
   assert.ok(octilleryOrder>=0&&octilleryOrder<timeRecallOrder&&timeRecallOrder<victoryStarOrder,
     'Cloudflare must apply the Victory Star patch after Octillery and Time Recall');
   const audit=fs.readFileSync('scripts/audit-card-effect-support.js','utf8');
