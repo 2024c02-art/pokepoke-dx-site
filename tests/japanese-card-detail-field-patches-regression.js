@@ -58,6 +58,44 @@ const assert=require('node:assert/strict');
   assert.throws(()=>applyJapaneseCardDetailFieldPatches(unexpectedDragoniteAttack),/conflicting attack list/,
     'A1-185 must reject an unknown prior attack record');
 
+  // A1-244 Dragonite alternate art is a separate print ID with the same verified
+  // effect-only attack data. Correct only that print's known legacy record.
+  const dragoniteAlternatePrint=raw['A1-244'];
+  const dragoniteAlternatePatch=japaneseCardDetailFieldPatches['A1-244'];
+  assert.ok(dragoniteAlternatePrint&&dragoniteAlternatePrint.identityVerified,'A1-244 exact print identity');
+  assert.deepEqual(dragoniteAlternatePrint.attacks,[{
+    name:'りゅうせいぐん',
+    damage:'50',
+    effect:'相手のポケモンがランダムに4回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。',
+    cost:{'水':1,'無':2,'雷':1}
+  }],'A1-244 must guard its own incorrect legacy attack data independently of A1-185');
+  assert.deepEqual(dragoniteAlternatePatch.replaceAttackListFrom,dragoniteAlternatePrint.attacks,
+    'A1-244 attack correction must match only its exact prior print record');
+  assert.deepEqual(details['A1-244'].attacks,[{
+    name:'りゅうせいぐん',
+    damage:'',
+    effect:'相手のポケモンがランダムに4回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。',
+    cost:{'水':1,'無':2,'雷':1}
+  }],'A1-244 must have no printed numeric base damage');
+  assert.equal(details['A1-244'].nameJa,'カイリュー');
+  assert.equal(details['A1-244'].nationalDexNumber,149);
+  assert.equal(details['A1-244'].hp,160);
+  assert.equal(details['A1-244'].typeJa,'竜');
+  assert.equal(details['A1-244'].stageJa,'2進化');
+  assert.equal(details['A1-244'].weaknessText,'—');
+  assert.equal(details['A1-244'].retreatCost,3);
+  assert.deepEqual(details['A1-244'].retreatEnergyIcons,['無','無','無']);
+  assert.deepEqual(dragoniteAlternatePatch.replaceRetreatEnergyIconsFrom,[['無']],
+    'A1-244 Retreat icon correction must be guarded against its known one-icon source record');
+  const unexpectedDragoniteAlternate=JSON.parse(JSON.stringify(raw));
+  unexpectedDragoniteAlternate['A1-244'].retreatEnergyIcons=['無','無'];
+  assert.throws(()=>applyJapaneseCardDetailFieldPatches(unexpectedDragoniteAlternate),/conflicting Retreat Energy icons/,
+    'A1-244 must reject an unreviewed previous Retreat icon definition');
+  const unexpectedDragoniteAlternateAttack=JSON.parse(JSON.stringify(raw));
+  unexpectedDragoniteAlternateAttack['A1-244'].attacks[0].damage='40';
+  assert.throws(()=>applyJapaneseCardDetailFieldPatches(unexpectedDragoniteAlternateAttack),/conflicting attack list/,
+    'A1-244 must reject an unreviewed previous attack definition');
+
   // A2-033's printed Frosty Flattening cost is Water x2 + Colorless x2.
   // The embedded Japanese record had Water x3 + Colorless x1; replace only that
   // exact known legacy value, and reject any unrelated/unknown prior definition.
