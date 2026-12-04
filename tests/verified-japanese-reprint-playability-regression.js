@@ -11,10 +11,22 @@ const assert=require('node:assert/strict');
   }=await import('../functions/japanese-card-detail-field-patches.mjs');
   const source=fs.readFileSync('index.html','utf8');
   const html=patchCardVerificationPlayability(patchJapaneseCardDetailFields(source));
-  const detailStart=source.indexOf('const JAPANESE_CARD_DETAILS = ');
-  const detailEnd=source.indexOf(';\\n    const japaneseCardDetail',detailStart);
-  assert.ok(detailStart>=0&&detailEnd>detailStart,'raw Japanese card detail JSON exists');
-  const verifiedJapaneseDetails=JSON.parse(source.slice(source.indexOf('{',detailStart),detailEnd));
+  const detailObjectStart=source.indexOf('{',detailStart);
+  let detailDepth=0,detailQuote='',detailEscaped=false,detailObjectEnd=-1;
+  for(let i=detailObjectStart;i<source.length;i++){
+    const ch=source[i];
+    if(detailQuote){
+      if(detailEscaped)detailEscaped=false;
+      else if(ch==='\\\\')detailEscaped=true;
+      else if(ch===detailQuote)detailQuote='';
+      continue;
+    }
+    if(ch==='\\"'||ch===\"'\"){detailQuote=ch;continue;}
+    if(ch==='{')detailDepth++;
+    else if(ch==='}'&&--detailDepth===0){detailObjectEnd=i;break;}
+  }
+  assert.ok(detailStart>=0&&detailObjectEnd>detailObjectStart,'raw Japanese card detail JSON exists');
+  const verifiedJapaneseDetails=JSON.parse(source.slice(detailObjectStart,detailObjectEnd+1));
   applyJapaneseCardDetailFieldPatches(verifiedJapaneseDetails);
 
   const fingerprintStart=html.indexOf('function getJapanesePrintGameplayFingerprint(');
