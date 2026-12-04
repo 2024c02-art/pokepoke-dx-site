@@ -16,12 +16,13 @@ const assert = require('node:assert/strict');
   assert.doesNotMatch(patched, /const stage2InHand = s\.hand\.map\(cardId => CARD_MAP\[cardId\]\)/,
     'the preload must not depend on Stage 2 being identified before loading');
 
-  const helperStart = patched.indexOf('function getRareCandyPreloadSetCodes');
+  const helperStart = patched.indexOf('function getRareCandyStage');
   const helperEnd = patched.indexOf('function normalizeEnergyTypes', helperStart);
   assert.ok(helperStart >= 0 && helperEnd > helperStart, 'the preload helper must be present');
-  const getSetCodes = new Function(
-    patched.slice(helperStart, helperEnd) + '; return getRareCandyPreloadSetCodes;'
+  const helpers = new Function(
+    patched.slice(helperStart, helperEnd) + '; return { getRareCandyStage, getRareCandyPreloadSetCodes };'
   )();
+  const getSetCodes = helpers.getRareCandyPreloadSetCodes;
 
   const cardMap = {
     dratini: {
@@ -51,11 +52,11 @@ const assert = require('node:assert/strict');
     gameplayLoaded: new Set()
   };
 
-  assert.deepEqual(getSetCodes(board, cardMap, supplement), ['b2b', 'a1'],
-    'an unclassified Stage 2 hand card must still cause its source set and the Basic Pokémon set to load');
+  assert.deepEqual(getSetCodes(board, cardMap, supplement), ['a1'],
+    'only the unclassified Stage 2 hand card source set must be loaded; the on-field Basic is already identified from Japanese detail');
   supplement.gameplayLoaded.add('b2b');
   assert.deepEqual(getSetCodes(board, cardMap, supplement), ['a1'],
-    'already-loaded sets must not be fetched again');
+    'an unrelated on-field Basic Pokémon set must not affect Rare Candy preload selection');
   assert.deepEqual(getSetCodes({ active: null, bench: [], hand: ['rareCandy', 'trainer'] }, cardMap, supplement), [],
     'Trainer sets alone must not trigger unrelated gameplay downloads');
 
