@@ -27,6 +27,7 @@ import { patchRareCandyCrossSetPreload } from '../functions/rare-candy-cross-set
 import { patchGiratinaExCardData } from '../functions/giratina-ex-card-data.mjs';
 import { patchCardVerificationPlayability } from '../functions/card-verification-playability.mjs';
 import { patchIlimaKaiIonoTrainers } from '../functions/ilima-kai-iono-trainers.mjs';
+// Keep attack effect and defending-protection snapshots initialized before their first runtime reads.
 import { patchAttackEffectInitializationOrder } from '../functions/attack-effect-initialization-order.mjs';
 import { patchBattleAttackAvailability } from '../functions/battle-attack-availability.mjs';
 import { patchBattleAttackState } from '../functions/battle-attack-state.mjs';
