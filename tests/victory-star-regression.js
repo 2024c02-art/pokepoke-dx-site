@@ -78,7 +78,7 @@ const assert=require('node:assert/strict');
     'all used Victory Star copies refresh at the beginning of their owner’s next turn');
 
   const patchRegistry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
-  assert.match(patchRegistry,/import \{ patchVictoryStarReroll \} from '\.\/victory-star\.mjs';/);
+  assert.ok(patchRegistry.includes("import { patchVictoryStarReroll } from '../functions/victory-star.mjs';"));
   assert.match(patchRegistry,/\['Victory Star coin reroll', patchVictoryStarReroll\]/);
   const octilleryOrder=patchRegistry.indexOf("['Octillery persistent Active attack-failure effect'");
   const timeRecallOrder=patchRegistry.indexOf("['Time Recall previous-evolution attacks'");
