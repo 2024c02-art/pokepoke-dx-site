@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="10f9adbc3f71dd2c8a0f9bef888d269bbd1a4781">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="42861c6a6748b6fd86ddb7a476a169de9a3cab66">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -1607,8 +1607,13 @@
         'Stage 1': 'Stage1', 'Stage 2': 'Stage2',
         'たね': 'Basic', '1進化': 'Stage1', '2進化': 'Stage2'
       };
-      return stageMap[String(card.stage || '')] ||
-        stageMap[String(card.jpDetail?.stageJa || '')] || null;
+      const normalizeStage = value => {
+        const raw = String(value || '');
+        return (typeof raw.normalize === 'function' ? raw.normalize('NFKC') : raw)
+          .replace(/[\s\u3000]+/g, '').trim();
+      };
+      return stageMap[normalizeStage(card.stage)] ||
+        stageMap[normalizeStage(card.jpDetail?.stageJa)] || null;
     }
 
     function getRareCandyPreloadSetCodes(board, cardMap, supplement) {
