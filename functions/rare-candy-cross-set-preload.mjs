@@ -57,8 +57,13 @@ const HELPER = `    ${PATCH_MARKER}
         'Stage 1': 'Stage1', 'Stage 2': 'Stage2',
         'たね': 'Basic', '1進化': 'Stage1', '2進化': 'Stage2'
       };
-      return stageMap[String(card.stage || '')] ||
-        stageMap[String(card.jpDetail?.stageJa || '')] || null;
+      const normalizeStage = value => {
+        const raw = String(value || '');
+        return (typeof raw.normalize === 'function' ? raw.normalize('NFKC') : raw)
+          .replace(/[\\s\\u3000]+/g, '').trim();
+      };
+      return stageMap[normalizeStage(card.stage)] ||
+        stageMap[normalizeStage(card.jpDetail?.stageJa)] || null;
     }
 
     function getRareCandyPreloadSetCodes(board, cardMap, supplement) {

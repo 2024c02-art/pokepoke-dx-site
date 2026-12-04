@@ -53,6 +53,9 @@ async function gotoReadyApp(page) {
       const cards = eval('CARDS');
       const cardMap = eval('CARD_MAP');
       const supplement = eval('CARD_DATA_SUPPLEMENT');
+      // Load Japanese print catalogues first, but keep gameplay cold until the Item is used.
+      await supplement.loadSet('a1', true, false);
+      await supplement.loadSet('a3', true, false);
       const game = eval('battle');
       const dratini = cards.find(card => card?.catalogKey === 'A1-183');
       const dragonite = cards.find(card => card?.catalogKey === 'A1-185');
