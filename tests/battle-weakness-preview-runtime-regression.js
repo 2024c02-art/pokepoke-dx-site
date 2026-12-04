@@ -26,16 +26,17 @@ function method(source, signature) {
   assert.equal(patchedHtml.includes(ORIGINAL_WEAKNESS_BLOCK), false);
 
   const middleware = fs.readFileSync('functions/_middleware.js', 'utf8');
-  assert.match(middleware, /import \{ patchWeaknessPreview \} from '\.\/weakness-preview\.mjs'/);
-  assert.match(middleware, /url\.pathname !== '\/' && url\.pathname !== '\/index\.html'/);
-  assert.match(middleware, /\['weakness preview', patchWeaknessPreview\]/,
-    'the Pages middleware must register the tested patch for the served game page');
-  assert.match(middleware, /for \(const \[name, applyPatch\] of htmlPatches\)/,
-    'the Pages middleware must apply registered patches independently');
+  assert.ok(middleware.includes('return context.next();'),
+    'the Pages middleware must pass through without changing the game HTML');
+
+  const patchRegistry = fs.readFileSync('scripts/pages-runtime-patches.mjs', 'utf8');
+  assert.ok(patchRegistry.includes("import { patchWeaknessPreview } from '../functions/weakness-preview.mjs';"));
+  assert.ok(patchRegistry.includes("['weakness preview', patchWeaknessPreview]"),
+    'the static Pages registry must apply the tested Weakness patch to the served game page');
 
   const routes = JSON.parse(fs.readFileSync('_routes.json', 'utf8'));
-  assert.deepEqual(routes, { version: 1, include: ['/', '/index.html', '/api/card-data/*'], exclude: [] },
-    'only HTML entry routes should invoke Pages Functions; card images and static assets stay static');
+  assert.deepEqual(routes, { version: 1, include: ['/api/card-data/*'], exclude: [] },
+    'only card-data API routes should invoke Pages Functions; the HTML shell must remain static');
 
   const cardMap = {
     fireAttacker: { name: 'Fire Attacker', type: 'Fire', isEx: false },
