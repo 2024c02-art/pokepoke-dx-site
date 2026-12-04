@@ -75,6 +75,11 @@ const assert=require('node:assert/strict');
       category:'Pokemon',type:'Dragon',stage:'Stage2',isEx:false,hp:160,weakness:'None',
       attacks:[dragoniteAttack]
     },
+    'A1-244':{
+      name:'Dragonite',jpName:'カイリュー',sourceNameEN:'Dragonite',
+      category:'Pokemon',type:'Dragon',stage:'Stage2',isEx:false,hp:160,weakness:'None',
+      attacks:[dragoniteAttack]
+    },
     weakTarget:{
       name:'Weak Target',jpName:'弱点のポケモン',
       category:'Pokemon',type:'Colorless',stage:'Basic',isEx:false,weakness:'Dragon',
@@ -118,8 +123,8 @@ const assert=require('node:assert/strict');
   function makeBoardPokemon(cardId,hp,energies=[]){
     return {cardId,hp,maxHp:hp,energies:[...energies],status:null,statusEffects:[],under:[],tool:null};
   }
-  function makeBattle(attackerSide,{activeHp=400,benchHp=null,activeCard='weakTarget',benchCard='neutralTarget'}={}){
-    const attacker=makeBoardPokemon('A1-185',160,['Water','Lightning','Colorless','Colorless']);
+  function makeBattle(attackerSide,{activeHp=400,benchHp=null,activeCard='weakTarget',benchCard='neutralTarget',attackerPrint='A1-185'}={}){
+    const attacker=makeBoardPokemon(attackerPrint,160,['Water','Lightning','Colorless','Colorless']);
     const defendingActive=makeBoardPokemon(activeCard,activeHp);
     const defendingBench=benchHp==null?null:makeBoardPokemon(benchCard,benchHp);
     const attackerBoard={active:attacker,bench:[],hand:[],deck:[],discard:[],points:0,dmgBonus:0,energyTypes:['Water','Lightning','Colorless'],lastKOByOpponentAttack:null};
@@ -209,5 +214,25 @@ const assert=require('node:assert/strict');
       'CPU random hits must use the reverse player Active HUD');
   }
 
-  console.log('Dragonite A1-185 exact parser, Energy cost, effect-only damage, Active Weakness, Bench targeting, Knock Out redistribution, and CPU runtime regressions passed.');
+  // The A1-244 alternate-art print must execute the same printed effect under its own exact print ID.
+  {
+    const battle=makeBattle('player',{activeHp:400,attackerPrint:'A1-244'});
+    const originalRandom=Math.random;
+    damageEvents.length=0;logs.length=0;
+    try{
+      Math.random=()=>0;
+      assert.equal(battle.p.active.cardId,'A1-244');
+      assert.equal(battle.canPay(battle.p.active,dragoniteAttack.cost),true,
+        'A1-244 must pay the same Water + Lightning + two Colorless printed cost');
+      battle.attack('player',0);
+    }finally{Math.random=originalRandom;}
+    assert.equal(battle.o.active.hp,120,
+      'A1-244 production attack resolution must deal four 50-damage hits plus Active Weakness +20');
+    assert.deepEqual(damageEvents,Array.from({length:4},()=>({zone:'opp-active',amount:70,isWeak:true})),
+      'A1-244 must resolve the four random hits through the production Active Weakness path');
+    assert.equal(logs.filter(line=>line.includes('りゅうせいぐん！')).length,4,
+      'A1-244 must complete all four random hits under its alternate print ID');
+  }
+
+  console.log('Dragonite A1-185 exact parser, Energy cost, effect-only damage, Active Weakness, Bench targeting, Knock Out redistribution, CPU runtime, and A1-244 alternate-print runtime regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
