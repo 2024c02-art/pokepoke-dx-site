@@ -26,6 +26,14 @@ The production battle runtime must correctly support all of the print's gameplay
 - Every Ability and card-level effect is implemented.
 - No required effect may be silently skipped or replaced with an approximation.
 
+A gameplay record may be reused for a separate reprint only when all of these conditions are proven:
+- The exact Japanese print fingerprint is checked independently for each print, including every gameplay-relevant field and effect.
+- The referenced peer print already has a direct, reviewed gameplay implementation and no unresolved parser candidates.
+- A reprint-specific regression exercises the actual production battle resolver using the reprint's own print ID.
+- A separate regression checks the fingerprint match and the runtime reprint-inheritance path. Inheritance chains are not allowed.
+
+This is runtime reuse backed by exact-print and per-print tests, not automatic inheritance based on a shared name or artwork.
+
 Being eligible for deck registration is not by itself proof that this gate passes.
 
 ### 3. Battle regression coverage
@@ -87,7 +95,8 @@ The reviewed evidence is stored in `docs/card-battle-regression-coverage.json`. 
 - `printId`: exact catalogue print ID.
 - `reviewed: true` and `reviewedAt`: reviewer attestation and review date.
 - `exactPrintVerified: true`: every printed field and effect was checked against that exact Japanese print; all required-detail audit fields must also be complete.
-- `gameplayImplemented: true`: the production runtime supports every required effect; the gameplay audit must also mark the print upper-bound eligible and no generic parser candidates may remain for it.
+- `gameplayImplemented: true`: the production runtime supports every required effect; the gameplay audit must also mark the print upper-bound eligible and no generic parser candidates may remain for it. For an exact reprint whose gameplay record is not separately present in the upstream audit, `gameplayInheritedFromPrint` may point to one directly audited peer only when the peer is itself reviewed and a separate fingerprint test plus a reprint-ID production-runtime test both pass.
+- `gameplayInheritedFromPrint` (optional): exact print ID of a directly audited peer. It cannot point to another inherited print; the audit requires matching exact-print fingerprints and a regression that executes the production attack resolver using the inherited print ID.
 - `battleRegressionCovered: true`: all listed effects are exercised by the cited regression tests.
 - `coveredEffects`: one or more explicit effect identifiers, such as `attack:りゅうせいぐん` or `ability:ナイトメア`.
 - `testFiles`: existing test paths that include the exact print ID. The complete test suite must pass in the same workflow run.
