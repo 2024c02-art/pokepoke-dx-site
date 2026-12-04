@@ -66,6 +66,86 @@ function validateManifestEntry(entry, id, testByPath, fieldReady, gameplayReady)
   return { valid: true, reason: null, verifiedTestFiles, coveredEffects: entry.coveredEffects };
 }
 
+
+function hasPrintReference(content, id) {
+  const escapedId = normalizeId(id).replace(/-/g, '\\-');
+  return new RegExp('\\b' + escapedId + '\\b', 'i').test(String(content || ''));
+}
+function hasDirectGameplayEvidence(id, gameplayById, candidatesById) {
+  const gameplay = gameplayById.get(normalizeId(id));
+  const parserCandidates = candidatesById.get(normalizeId(id)) || gameplay?.parserCandidates || [];
+  return !!gameplay && gameplay.eligible === true && parserCandidates.length === 0;
+}
+function resolveGameplayEvidence(entry, id, context) {
+  if (!entry) return { ready: false, source: null, inheritedFrom: null, reason: null };
+  if (!entry.gameplayInheritedFromPrint) {
+    const direct = hasDirectGameplayEvidence(id, context.gameplayById, context.candidatesById);
+    return {
+      ready: direct,
+      source: direct ? 'direct-gameplay-audit' : null,
+      inheritedFrom: null,
+      reason: direct ? null : 'direct-gameplay-audit-not-eligible'
+    };
+  }
+
+  const peerId = normalizeId(entry.gameplayInheritedFromPrint);
+  if (!peerId || peerId === normalizeId(id) || !context.catalogueIds.has(peerId)) {
+    return { ready: false, source: null, inheritedFrom: null, reason: 'invalid-gameplay-inheritance-peer' };
+  }
+  const peerEntry = context.manifestEntries.get(peerId);
+  if (!peerEntry || peerEntry.gameplayInheritedFromPrint) {
+    return { ready: false, source: null, inheritedFrom: peerId, reason: 'inheritance-peer-must-have-direct-evidence' };
+  }
+  const peerFieldReady = context.pokemonIds.has(peerId) &&
+    context.completePokemonIds.has(peerId) &&
+    !context.missingDetails.has(peerId) &&
+    !context.incompletePokemon.has(peerId);
+  const peerGameplayReady = hasDirectGameplayEvidence(
+    peerId, context.gameplayById, context.candidatesById
+  );
+  const peerValidation = validateManifestEntry(
+    peerEntry, peerId, context.testByPath, peerFieldReady, peerGameplayReady
+  );
+  if (!peerValidation.valid) {
+    return {
+      ready: false, source: null, inheritedFrom: peerId,
+      reason: 'inheritance-peer-not-fully-reviewed:' + peerValidation.reason
+    };
+  }
+
+  const childTests = (entry.testFiles || [])
+    .map(file => context.testByPath.get(file))
+    .filter(Boolean);
+  const hasFingerprintRegression = childTests.some(test =>
+    hasPrintReference(test.content, id) &&
+    hasPrintReference(test.content, peerId) &&
+    /\bgetJapanesePrintGameplayFingerprint\b/.test(test.content) &&
+    /\binheritPlayablePokemonReprint\b/.test(test.content)
+  );
+  if (!hasFingerprintRegression) {
+    return {
+      ready: false, source: null, inheritedFrom: peerId,
+      reason: 'missing-exact-reprint-fingerprint-regression'
+    };
+  }
+  const hasPrintSpecificRuntimeRegression = childTests.some(test =>
+    hasPrintReference(test.content, id) &&
+    /\.attack\(\s*['"](?:player|opp)['"]\s*,\s*\d+\s*\)/i.test(test.content)
+  );
+  if (!hasPrintSpecificRuntimeRegression) {
+    return {
+      ready: false, source: null, inheritedFrom: peerId,
+      reason: 'missing-print-specific-runtime-attack-regression'
+    };
+  }
+  return {
+    ready: true,
+    source: 'verified-reprint-inheritance',
+    inheritedFrom: peerId,
+    reason: null
+  };
+}
+
 function buildReport(japanese, effects, testFiles, coverageManifest, commitSha = null) {
   if (!Array.isArray(japanese.cataloguePrintIds) ||
       !Array.isArray(japanese.pokemonPrintIds) ||
@@ -99,6 +179,7 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
   const testByPath = new Map(testFiles.map(test => [test.path, test]));
   const manifestEntries = new Map((coverageManifest.entries || [])
     .map(entry => [normalizeId(entry.printId), entry]));
+  const catalogueIdSet = new Set(catalogueIds);
 
   const cards = catalogueIds.map(id => {
     let cardKind = 'unclassified';
@@ -122,10 +203,22 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
 
     const gameplay = gameplayById.get(id) || null;
     const parserCandidates = candidatesById.get(id) || gameplay?.parserCandidates || [];
-    const gameplayReady = !!gameplay && gameplay.eligible === true && parserCandidates.length === 0;
+    const manifestEntry = manifestEntries.get(id);
+    const gameplayEvidence = resolveGameplayEvidence(manifestEntry, id, {
+      catalogueIds: catalogueIdSet,
+      pokemonIds,
+      completePokemonIds,
+      missingDetails,
+      incompletePokemon,
+      gameplayById,
+      candidatesById,
+      manifestEntries,
+      testByPath
+    });
+    const gameplayReady = gameplayEvidence.ready;
     const refs = testReferences.get(id) || [];
     const manifest = validateManifestEntry(
-      manifestEntries.get(id), id, testByPath, fieldReady, gameplayReady
+      manifestEntry, id, testByPath, fieldReady, gameplayReady
     );
 
     const exactPrintStatus = manifest.valid ? 'pass' :
@@ -137,6 +230,8 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
       if (!gameplay.eligible) gameplayStatus = 'blocked-by-gameplay-audit';
       else if (parserCandidates.length) gameplayStatus = 'parser-candidate-needs-runtime-review';
       else gameplayStatus = 'upper-bound-eligible-needs-runtime-confirmation';
+    } else if (manifestEntry?.gameplayInheritedFromPrint) {
+      gameplayStatus = 'reprint-inheritance-not-confirmed';
     }
     const battleStatus = manifest.valid ? 'pass' :
       refs.length ? 'test-file-reference-only-not-proof' : 'no-explicit-test-file-reference';
@@ -150,8 +245,10 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
       gameplay: {
         status: manifest.valid ? 'pass' : gameplayStatus,
         eligibleUpperBound: gameplay?.eligible === true,
+        implementationSource: manifest.valid ? gameplayEvidence.source : null,
+        inheritedFromPrint: manifest.valid ? gameplayEvidence.inheritedFrom : null,
         parserCandidateCount: parserCandidates.length,
-        blockingReasons: gameplay?.reasons || []
+        blockingReasons: gameplay?.reasons || (gameplayEvidence.reason ? [gameplayEvidence.reason] : [])
       },
       battleRegression: {
         status: manifest.valid ? 'pass' : battleStatus,
@@ -176,6 +273,7 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
       card.exactPrintData.status !== 'pass' &&
       card.exactPrintData.status !== 'fields-complete-but-exact-print-not-reviewed'),
     gameplayUpperBoundEligible: countBy(card => card.gameplay.eligibleUpperBound),
+    gameplayVerifiedByReprintInheritance: countBy(card => card.gameplay.implementationSource === 'verified-reprint-inheritance'),
     gameplayNotConfirmedOrBlocked: countBy(card => card.gameplay.status !== 'pass'),
     cardsWithTestFileIdReferences: countBy(card => card.battleRegression.testFileReferences.length > 0),
     battleRegressionNotExplicitlyReviewed: countBy(card => card.battleRegression.status !== 'pass'),
