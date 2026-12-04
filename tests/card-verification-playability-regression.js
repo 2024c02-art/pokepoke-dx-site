@@ -237,7 +237,7 @@ const assert=require('node:assert/strict');
     }],entry.id+' exact Japanese Thick Fat text');
     assert.deepEqual(detail.attacks,[{
       name:entry.attackJa,
-      damage:String(entry.damage),
+      damage:entry.damage,
       effect:'',
       cost:entry.attackCost.reduce((cost,type)=>{const symbol=type==='Water'?'水':'無';cost[symbol]=(cost[symbol]||0)+1;return cost;},{})
     }],entry.id+' exact Japanese attack name, cost, and damage');
