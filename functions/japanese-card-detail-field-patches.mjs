@@ -4785,6 +4785,23 @@ const japaneseCardDetailFieldPatches = {
   "A3-022": { nameJa: "グソクムシャ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"], attacks: [{ name: "であいがしら", damage: "60+", cost: { "草": 3 }, effect: "この番、このポケモンがベンチからバトル場に出ていたなら、60ダメージ追加。" }] },
   "A3-023": { nameJa: "ダダリンex", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"], attacks: [{ name: "アンカーショット", damage: "80", cost: { "草": 2, "無": 1 }, effect: "次の相手の番、このワザを受けたポケモンはにげるができない。" }] },
   "A3-024": { nameJa: "カプ・ブルル", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"], attacks: [{ name: "めりこみタックル", damage: "100", cost: { "草": 2, "無": 1 }, effect: "コインを1回投げウラなら、このポケモンにも20ダメージ。" }] }
+
+  "A2-033": {
+    nameJa: "マンムー",
+    replaceAttackListFrom: [{
+      name: "フロストダンプ",
+      damage: 120,
+      effect: "",
+      cost: { "水": 3, "無": 1 }
+    }],
+    attackList: [{
+      name: "フロストダンプ",
+      damage: 120,
+      effect: "",
+      cost: { "水": 2, "無": 2 }
+    }]
+  },
+
 };
 
 function applyOneCardPatch(card, patch, id, runtime = false) {
