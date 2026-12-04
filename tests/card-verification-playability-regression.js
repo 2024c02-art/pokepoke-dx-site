@@ -207,6 +207,67 @@ const assert=require('node:assert/strict');
   assert.equal(canUnlock(azumarillCard,'Pokemon',azumarillEn,[azumarillAttack],azumarillAbility,'',null),true,
     'A4-050 must be eligible for the battle deck when its Thick Fat Ability is supported');
 
+  // A2-032 Piloswine and A2-033 Mamoswine use the same typed reduction with different printed values.
+  const thickFatPrints=[
+    {
+      id:'A2-032',nameJa:'イノムー',englishName:'Piloswine',dex:221,hp:110,stage:'1進化',
+      stageEnglish:'Stage1',evolvesFrom:'Swinub',weaknessJa:'鋼',weaknessEnglish:'Metal',retreat:3,
+      attackJa:'ぶちかます',attackEn:'Hammer In',attackCost:['Water','Water','Colorless'],damage:60,reduction:20
+    },
+    {
+      id:'A2-033',nameJa:'マンムー',englishName:'Mamoswine',dex:473,hp:160,stage:'2進化',
+      stageEnglish:'Stage2',evolvesFrom:'Piloswine',weaknessJa:'鋼',weaknessEnglish:'Metal',retreat:4,
+      attackJa:'フロストダンプ',attackEn:'Frosty Flattening',attackCost:['Water','Water','Colorless','Colorless'],damage:120,reduction:30
+    }
+  ];
+  for(const entry of thickFatPrints){
+    const detail={...japaneseDetails[entry.id]};
+    assert.ok(detail.identityVerified,entry.id+' exact print identity must be verified');
+    assert.equal(detail.nameJa,entry.nameJa,entry.id+' Japanese card name');
+    assert.equal(detail.nationalDexNumber,entry.dex,entry.id+' National Pokédex number');
+    assert.equal(detail.hp,entry.hp,entry.id+' HP');
+    assert.equal(detail.typeJa,'水',entry.id+' Water type');
+    assert.equal(detail.stageJa,entry.stage,entry.id+' evolution stage');
+    assert.equal(detail.weaknessText,entry.weaknessJa,entry.id+' Steel Weakness');
+    assert.equal(detail.weaknessValue,'+20',entry.id+' Weakness value');
+    assert.equal(detail.retreatCost,entry.retreat,entry.id+' Retreat Cost');
+    assert.deepEqual(detail.abilities,[{
+      name:'あついしぼう',
+      effect:'このポケモンが、炎または水ポケモンから受けるワザのダメージを-'+entry.reduction+'する。'
+    }],entry.id+' exact Japanese Thick Fat text');
+    assert.deepEqual(detail.attacks,[{
+      name:entry.attackJa,
+      damage:String(entry.damage),
+      effect:'',
+      cost:entry.attackCost.reduce((cost,type)=>{const symbol=type==='Water'?'水':'無';cost[symbol]=(cost[symbol]||0)+1;return cost;},{})
+    }],entry.id+' exact Japanese attack name, cost, and damage');
+
+    const sourceText='This Pokémon takes −'+entry.reduction+' damage from attacks from [R] or [W] Pokémon.';
+    const genericEffect=parseGenericAbility.call({energyMap:azumarillEnergyMap},sourceText);
+    assert.deepEqual(genericEffect,{
+      passive:true,passiveDamageReduction:entry.reduction,passiveDamageReductionTypes:['Fire','Water']
+    },entry.id+' Ability amount and both source types must parse');
+    const sourceAbility={name:'Thick Fat',text:sourceText,genericEffect};
+    const sourceCard={
+      name:entry.englishName,category:'Pokemon',type:'Water',stage:entry.stageEnglish,
+      evolvesFrom:entry.evolvesFrom,hp:entry.hp,weakness:entry.weaknessEnglish,retreat:entry.retreat,
+      ex:false,points:1,gameplayFieldsComplete:true
+    };
+    const sourceAttack=makeAttack({
+      name:entry.attackEn,cost:[...entry.attackCost],costComplete:true,
+      damage:entry.damage,damageLabel:String(entry.damage),text:'',genericEffect:null,unsupportedEffect:false
+    });
+    const card={printId:entry.id};
+    apply(card,sourceCard,detail,[sourceAttack],sourceAbility,'');
+    assert.equal(card.dataVerificationStatus,'verified',
+      entry.id+' must match the complete Japanese printed Ability and attack: '+card.dataVerificationIssues.join('、'));
+    assert.deepEqual(card.dataVerificationMissingFields,[],entry.id+' required fields');
+    assert.deepEqual(card.dataVerificationConflicts,[],entry.id+' must have no exact-print conflicts');
+    assert.deepEqual(card.dataVerificationCoverage,[],entry.id+' must not show an effect-not-stored warning');
+    assert.equal(canUnlock(card,'Pokemon',sourceCard,[sourceAttack],sourceAbility,'',null),true,
+      entry.id+' must be eligible for the battle deck with the supported Thick Fat effect');
+  }
+
   // Verify all source-backed Dragonite attack texts against the actual parser.
   const parserStart=html.indexOf('      parseGenericEffect(text) {');
   const parserEnd=html.indexOf('\n      parseGenericAbility(',parserStart);
