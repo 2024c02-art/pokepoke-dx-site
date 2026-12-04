@@ -365,7 +365,7 @@ async function gotoReadyApp(page, label) {
         const cards = eval('CARDS');
         const builder = eval('deckBuilder');
         const manager = eval('accountMgr');
-        const isRareCandyCard = eval('isRareCandyCard');
+        const rareCandyChecker = eval('isRareCandyCard');
         const recipe = [
           { printId:'A1-211', count:2, name:'カビゴン' },
           { printId:'A1-183', count:2, name:'ミニリュウ' },
@@ -409,7 +409,7 @@ async function gotoReadyApp(page, label) {
             })),
             abilitySupported:!card.ability || !!card.ability.genericEffect,
             rareCandyExpected:!!item.rareCandy,
-            rareCandyRecognized:!!item.rareCandy && isRareCandyCard(card)
+            rareCandyRecognized:!!item.rareCandy && rareCandyChecker(card)
           };
         });
         try {
