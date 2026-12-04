@@ -24,6 +24,8 @@ const assert=require('node:assert/strict');
     ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime],
     ['pack catalogue runtime',(await import('../functions/pack-catalogue-runtime.mjs')).patchPackCatalogueRuntime],
     ['pack opening cancellation',(await import('../functions/pack-open-cancellation.mjs')).patchPackOpenCancellation],
+    ['supplemental card data parser method binding',(await import('../functions/supplemental-card-data-binding.mjs')).patchSupplementalCardDataParserBinding],
+    ['Giratina ex A2b-035 exact card gameplay data',(await import('../functions/giratina-ex-card-data.mjs')).patchGiratinaExCardData],
     ['card verification/playability separation',(await import('../functions/card-verification-playability.mjs')).patchCardVerificationPlayability],
     ['Octillery persistent Active attack-failure effect',(await import('../functions/octillery-attack-failure.mjs')).patchOctilleryAttackFailure]
   ];
@@ -52,6 +54,20 @@ const assert=require('node:assert/strict');
 
   assert.match(html,/Octillery persistent Active attack-failure patch v1/,
     'the Pages runtime patch chain must preserve Octillery\'s Active-only attack-failure duration');
+
+  const cardDataStart=html.indexOf('function applySupplementalCardData(');
+  const cardDataEnd=html.indexOf('\n    // Supplemental card data:',cardDataStart);
+  assert.ok(cardDataStart>=0&&cardDataEnd>cardDataStart,'the supplemental card data merger must remain present');
+  const cardDataMerger=html.slice(cardDataStart,cardDataEnd);
+  assert.match(cardDataMerger,/CARD_DATA_SUPPLEMENT\.parseGenericAbility\(/,
+    'the standalone supplemental-card merger must call the parser through its owning object');
+  assert.doesNotMatch(cardDataMerger,/this\.parseGenericAbility\(/,
+    'the standalone supplemental-card merger must not dereference an unbound this');
+  assert.match(html,/Giratina ex A2b-035 gameplay fallback patch v1/,
+    'the Pages patch chain must use Giratina ex A2b-035 gameplay data');
+  assert.match(html,/Broken-Space Bellow/,'the Giratina fallback must include its exact Ability text');
+  assert.match(html,/genericEffect: \{ selfDamage: 20 \}/,
+    'the Giratina fallback must preserve Chaotic Impact self-damage');
 
   assert.match(html,/card verification and playability separation v1/,
     'the production Pages patch chain must separate print verification from gameplay eligibility');
