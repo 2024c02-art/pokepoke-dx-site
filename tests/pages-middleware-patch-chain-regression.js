@@ -65,7 +65,7 @@ const assert=require('node:assert/strict');
     'the standalone supplemental-card merger must not dereference an unbound this');
   assert.match(html,/Giratina ex A2b-035 gameplay fallback patch v1/,
     'the Pages patch chain must use Giratina ex A2b-035 gameplay data');
-  assert.match(html,/Broken-Space Bellow/,'the Giratina fallback must include its exact Ability text');
+  assert.match(html,/自分のエネルギーゾーンから超エネルギーを1個出し、このポケモンにつける。/,'the Giratina fallback must include its exact Japanese Ability text');
   assert.match(html,/genericEffect: \{ selfDamage: 20 \}/,
     'the Giratina fallback must preserve Chaotic Impact self-damage');
 
