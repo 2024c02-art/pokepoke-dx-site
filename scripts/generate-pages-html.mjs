@@ -1,10 +1,11 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { HTML_RUNTIME_PATCHES } from './pages-runtime-patches.mjs';
 
-const htmlPath = new URL('../index.html', import.meta.url);
+const sourceHtmlPath = new URL('../index.html', import.meta.url);
+const htmlPath = new URL('../index-static.html', import.meta.url);
 const routesPath = new URL('../_routes.json', import.meta.url);
 
-const originalHtml = await readFile(htmlPath, 'utf8');
+const originalHtml = await readFile(sourceHtmlPath, 'utf8');
 let html = originalHtml;
 let applied = 0;
 const failures = [];
@@ -46,9 +47,13 @@ const routeConfig = JSON.stringify({
   exclude: []
 }, null, 2) + '\n';
 
+const redirectsPath = new URL('../_redirects', import.meta.url);
+const redirects = '/ /index-static.html 200\n/index.html /index-static.html 200\n';
+
 await writeFile(htmlPath, html, 'utf8');
 await writeFile(routesPath, routeConfig, 'utf8');
+await writeFile(redirectsPath, redirects, 'utf8');
 
 console.log('[static Pages HTML] generated ' + html.length + ' characters; changed ' +
   applied + '/' + HTML_RUNTIME_PATCHES.length + ' patches; source commit=' +
-  sourceCommit + '; Pages Worker routes restricted to card-data APIs.');
+  sourceCommit + '; Pages Worker routes restricted to card-data APIs; raw index.html retained as the editable source.');

@@ -6,6 +6,8 @@ on:
     paths:
       - 'functions/**'
       - 'index.html'
+      - 'index-static.html'
+      - '_redirects'
       - 'scripts/generate-pages-html.mjs'
       - 'scripts/pages-runtime-patches.mjs'
       - '.github/workflows/pages-static-html.yml'
@@ -39,7 +41,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html _routes.json
+          git add index-static.html _routes.json _redirects
           if git diff --cached --quiet; then
             echo "Static Pages HTML is already up to date."
             exit 0

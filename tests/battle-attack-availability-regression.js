@@ -104,11 +104,11 @@ const assert = require('node:assert/strict');
             inspectMethod.indexOf('const s = side ==='),
     'attack action HTML must be built only after the card-data loading gate');
 
-  const middleware = fs.readFileSync('functions/_middleware.js', 'utf8');
-  assert.match(middleware, /import \{ patchBattleAttackAvailability \} from '\.\/battle-attack-availability\.mjs';/,
-    'Cloudflare Pages middleware must import the battle fix');
-  assert.match(middleware, /\['battle attack availability', patchBattleAttackAvailability\]/,
-    'Cloudflare Pages middleware must apply the battle fix');
+  const patchRegistry = fs.readFileSync('scripts/pages-runtime-patches.mjs', 'utf8');
+  assert.match(patchRegistry, /import \\{ patchBattleAttackAvailability \\} from '\\.\\.\\/functions\\/battle-attack-availability\\.mjs';/,
+    'the static Pages runtime registry must import the battle fix');
+  assert.match(patchRegistry, /\\['battle attack availability', patchBattleAttackAvailability\\]/,
+    'the static Pages runtime registry must include the battle fix');
 
   console.log('Battle attack availability / lazy gameplay loading regressions passed.');
 })().catch(error => {

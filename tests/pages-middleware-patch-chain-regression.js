@@ -96,17 +96,42 @@ const assert=require('node:assert/strict');
     'the Pages patch chain must apply selected Energy transfers during attack resolution');
 
   const middleware=fs.readFileSync('functions/_middleware.js','utf8');
-  assert.match(middleware,/for \(const \[name, applyPatch\] of htmlPatches\)/,
-    'the production middleware must apply patches independently');
-  assert.match(middleware,/caches\.default/,
-    'the production middleware must reuse the patched HTML through the Pages Cache API');
-  assert.match(middleware,/CF_PAGES_COMMIT_SHA/,
-    'the patched HTML cache key must change with every Pages deployment commit');
-  assert.match(middleware,/PATCHED_HTML_CACHE_TTL_SECONDS = 31536000/,
-    'the immutable deployment-SHA cache must survive long enough to avoid recurring expensive HTML patch runs');
-  assert.match(middleware,/context\.waitUntil\(htmlCache\.put\(htmlCacheKey, cacheResponse\)/,
-    'cache writes must not delay the visitor response');
-  assert.match(middleware,/x-pages-html-patch-cache/,
-    'the runtime must expose whether the patched HTML was served from cache');
-  console.log('All ordered Pages middleware patch-chain regressions passed.');
+  assert.match(middleware,/return context\\.next\\(\\)/,
+    'the Pages middleware must pass through without rewriting the multi-megabyte app shell');
+  assert.doesNotMatch(middleware,/response\\.text\\(\\)|caches\\.default|htmlPatches/,
+    'the Pages middleware must not buffer or transform the full app shell at request time');
+
+  const registry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
+  assert.match(registry,/patchBattleAttackAvailability/,
+    'the static patch registry must retain the battle runtime fix');
+  assert.match(registry,/patchPackDataProxyRuntime/,
+    'the static patch registry must retain the pack data loader');
+  assert.match(registry,/patchTimeRecallAttacks/,
+    'the static patch registry must retain the Time Recall patch module');
+  assert.equal((registry.match(/^    \\['/gm)||[]).length,39,
+    'the static patch registry must retain all 39 existing runtime patches');
+
+  const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
+  assert.match(generator,/HTML_RUNTIME_PATCHES/,
+    'the Pages build must apply the same ordered runtime patch registry');
+  assert.match(generator,/index-static\\.html/,
+    'the Pages build must write a separate deployable static app shell');
+
+  const sourceHtml=fs.readFileSync('index.html','utf8');
+  assert.doesNotMatch(sourceHtml,/<meta name="pages-runtime-patches"/,
+    'the editable app source must remain unpatched for reliable regression tests');
+  const deployedHtml=fs.readFileSync('index-static.html','utf8');
+  assert.match(deployedHtml,/<meta name="pages-runtime-patches" content="static-v1"/,
+    'the generated deployable app shell must carry its static runtime marker');
+
+  const routeConfig=JSON.parse(fs.readFileSync('_routes.json','utf8'));
+  assert.deepEqual(routeConfig.include,['/api/card-data/*'],
+    'only card-data API requests should execute the Pages Worker');
+
+  const redirects=fs.readFileSync('_redirects','utf8');
+  assert.match(redirects,/^\\/ \\/index-static\\.html 200$/m,
+    'the site root must rewrite to the static app shell');
+  assert.match(redirects,/^\\/index\\.html \\/index-static\\.html 200$/m,
+    'direct index.html requests must rewrite to the static app shell');
+  console.log('Static Pages app-shell delivery and ordered runtime patch regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
