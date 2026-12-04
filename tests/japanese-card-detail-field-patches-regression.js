@@ -20,6 +20,13 @@ const assert=require('node:assert/strict');
   const details=JSON.parse(JSON.stringify(raw));
   applyJapaneseCardDetailFieldPatches(details);
 
+  // A1-001 Bulbasaur: the Japanese print visibly carries National Pokédex No. 0001.
+  assert.ok(raw['A1-001']&&raw['A1-001'].identityVerified,'A1-001 exact print identity');
+  assert.equal(raw['A1-001'].nameJa,'フシギダネ');
+  assert.equal(japaneseCardDetailFieldPatches['A1-001'].nationalDexNumber,1);
+  assert.equal(details['A1-001'].nationalDexNumber,1,
+    'A1-001 must retain the printed National Pokédex number 0001');
+
   // A1-185 Dragonite: the printed attack is effect-only, not 50 base damage
   // plus four random 50-damage hits. Correct only the known bad embedded record.
   const dragonitePrint=raw['A1-185'];
