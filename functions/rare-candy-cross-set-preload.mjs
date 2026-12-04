@@ -50,28 +50,38 @@ const NEW_RARE_CANDY_FUNCTION = `    function isRareCandyCard(cardOrId) {
     }`;
 
 const HELPER = `    ${PATCH_MARKER}
+    function getRareCandyStage(card) {
+      if (!card) return null;
+      const stageMap = {
+        Basic: 'Basic', Stage1: 'Stage1', Stage2: 'Stage2',
+        'Stage 1': 'Stage1', 'Stage 2': 'Stage2',
+        'たね': 'Basic', '1進化': 'Stage1', '2進化': 'Stage2'
+      };
+      return stageMap[String(card.stage || '')] ||
+        stageMap[String(card.jpDetail?.stageJa || '')] || null;
+    }
+
     function getRareCandyPreloadSetCodes(board, cardMap, supplement) {
       if (!board || !cardMap || !supplement) return [];
-      const cardsOnField = [board.active, ...(Array.isArray(board.bench) ? board.bench : [])]
-        .filter(Boolean)
-        .map(inst => cardMap[inst.cardId])
-        .filter(Boolean);
-      // A hand card can still be a catalogue placeholder before its gameplay shard is loaded.
-      // Do not require category or Stage 2 metadata until after loading its source set.
+      // Only the Stage 2 candidates in hand need gameplay data for this Item.
+      // Loading unrelated field/basic-card shards could make one irrelevant failure cancel Rare Candy.
       const cardsInHand = (Array.isArray(board.hand) ? board.hand : [])
         .map(id => cardMap[id])
-        .filter(card => card && card.category !== 'Trainer');
+        .filter(card => {
+          if (!card || card.category === 'Trainer') return false;
+          const stage = getRareCandyStage(card);
+          return stage === 'Stage2' || (!stage && (card.category === 'Pokemon' || card.category === 'Catalog'));
+        });
       const allowedCodes = Array.isArray(supplement.sourceCodes) ? supplement.sourceCodes : [];
       const loadedCodes = supplement.gameplayLoaded || new Set();
-      return [...new Set([...cardsOnField, ...cardsInHand]
+      return [...new Set(cardsInHand
         .map(card => String(
           card.setCode || card.sourceSet || String(card.catalogKey || '').split('-')[0] || ''
         ).toLowerCase())
         .filter(code => code && allowedCodes.includes(code) && !loadedCodes.has(code)))];
     }
 
-`;
-
+`
 export function patchRareCandyCrossSetPreload(html) {
   if (typeof html !== "string") throw new TypeError("Expected HTML source text.");
   if (html.includes(PATCH_MARKER)) return html;
