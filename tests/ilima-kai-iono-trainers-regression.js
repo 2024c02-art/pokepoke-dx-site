@@ -28,13 +28,14 @@ const getName=card=>card?.name||'カード';
 const quietSound={draw(){},energy(){}};
 const ui={toast(){},openSelectModal(){}};
 
-function extractMethod(source,startMarker,endMarker,name,bindings=[]){
+function extractMethod(source,startMarker,endMarker,name,bindings={}){
   const start=source.indexOf(startMarker);
   const end=source.indexOf(endMarker,start);
   assert.ok(start>=0&&end>start,name+' method must exist');
   const method=source.slice(start,end).trim();
   const args=['CARD_MAP','getCardDisplayName','sound','ui','onlineLobby','isRareCandyCard','escapeHtml','TYPE_META'];
-  const values=[cards,getName,quietSound,ui,{conn:{send(){}}},()=>false,value=>String(value||''),{}];
+  const defaults=[cards,getName,quietSound,ui,{conn:{send(){}}},()=>false,value=>String(value||''),{}];
+  const values=args.map((key,index)=>Object.prototype.hasOwnProperty.call(bindings,key)?bindings[key]:defaults[index]);
   return new Function(...args,'return ({'+method+'}).'+name+';')(...values);
 }
 
@@ -115,6 +116,25 @@ assert.equal(ionoBoard.deck.length,0);
 assert.equal(opponentBoard.deck.length,0);
 assert.equal(ionoBoard.supporterUsed,true);
 assert.deepEqual(ionoBoard.discard,['iono']);
+
+// Online sender: the player's hand is redrawn locally and the opponent is instructed to redraw privately.
+let sentIonoMessage=null;
+const onlineExecTrainer=extractMethod(html,'      async execTrainer(side, hIdx) {','\n      resolveIlima(','execTrainer',{
+  onlineLobby:{conn:{send(message){sentIonoMessage=message;}}}
+});
+const onlineSenderBoard=makeBoard(['iono','sender-a','sender-b'],null,[],['sender-deck-a','sender-deck-b']);
+const onlineSenderBattle={
+  p:onlineSenderBoard,o:{hand:['hidden-1','hidden-2'],deck:[]},over:false,actionLocked:false,turn:2,
+  isOnlineP2P:true,canUseSupporter:()=>true,log(){},render(){},shuffle:cards=>cards,
+  drawCards(side,count){const b=side==='player'?this.p:this.o;for(let i=0;i<count&&b.deck.length&&b.hand.length<10;i++)b.hand.push(b.deck.shift());}
+};
+onlineExecTrainer.call(onlineSenderBattle,'player',0);
+assert.deepEqual(sentIonoMessage,{type:'REMOTE_EFFECT',effect:'iono'},
+  'the Iono sender must instruct the remote player's client to shuffle and redraw their own hand');
+assert.deepEqual(onlineSenderBoard.hand,['sender-deck-a','sender-deck-b'],
+  'the Iono sender should redraw the same number of cards they returned');
+assert.deepEqual(onlineSenderBattle.o.hand,['hidden-1','hidden-2'],
+  'the sender must not inspect or modify the opponent private hand directly');
 
 // Online: the sender asks the other client to shuffle its own private hand and redraw the same count.
 const receiveRemoteEffect=extractMethod(html,'      receiveRemoteEffect(msg) {','\\n      receiveRemoteState(','receiveRemoteEffect');
