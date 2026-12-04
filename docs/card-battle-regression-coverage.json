@@ -85,6 +85,67 @@
         "ciRun": "47284624569",
         "ciCommit": "fe5d05fab35f1e609aa35a8388f4bb92d7e95cc2"
       }
+    },
+    {
+      "printId": "A2-032",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "ability:あついしぼう",
+        "parser:被ダメージ-20と対象タイプ炎・水を解析",
+        "damage:炎ポケモンから受けるワザのダメージを20軽減",
+        "damage:水ポケモンから受けるワザのダメージを20軽減",
+        "scope:バトル場・ベンチのどちらでも適用",
+        "scope:雷・超など炎水以外のタイプには適用しない",
+        "damage-floor:軽減後ダメージは0未満にならない"
+      ],
+      "testFiles": [
+        "tests/card-verification-playability-regression.js",
+        "tests/battle-bench-defense-regression.js",
+        "tests/card-japanese-detail-a2-029-034-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A2/032/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A2-032",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A2-032 audited with HP/type/stage/Weakness/Retreat, Hammer In Water x2 + Colorless x1, and Thick Fat -20",
+        "ciRun": "47285978179",
+        "ciCommit": "931fb595ca175144140859103f665d47c698a931"
+      }
+    },
+    {
+      "printId": "A2-033",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "ability:あついしぼう",
+        "parser:被ダメージ-30と対象タイプ炎・水を解析",
+        "damage:炎ポケモンから受けるワザのダメージを30軽減",
+        "damage:水ポケモンから受けるワザのダメージを30軽減",
+        "scope:バトル場・ベンチのどちらでも適用",
+        "scope:雷・超など炎水以外のタイプには適用しない",
+        "damage-floor:軽減後ダメージは0未満にならない",
+        "print-correction:フロストダンプの正確なコスト水2+無色2"
+      ],
+      "testFiles": [
+        "tests/card-verification-playability-regression.js",
+        "tests/battle-bench-defense-regression.js",
+        "tests/japanese-card-detail-field-patches-regression.js",
+        "tests/card-japanese-detail-a2-029-034-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A2/033/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A2-033",
+        "independentJapaneseReference": "https://gamepedia.jp/pokemon-tcgp/card/3470",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A2-033 Frosty Flattening WWCC matches the Japanese print image after correcting the embedded Japanese cost from Water x3 + Colorless x1 to Water x2 + Colorless x2",
+        "ciRun": "47285978179",
+        "ciCommit": "931fb595ca175144140859103f665d47c698a931"
+      }
     }
   ]
 }
