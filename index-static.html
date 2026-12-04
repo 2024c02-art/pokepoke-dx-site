@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="8be4fd5690e2fd84a7798b2de69fabe3ff87ff6f">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="bcc5e6592d56b1cb714592f7b25690d6767b881a">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -124289,12 +124289,16 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
           s.sweetsRelayUses=Number(s.sweetsRelayUses||0)+1;
           s.sweetsRelayUsedTurn=this.turn;
         }
+
+        /* generic attack effect initialization order patch v2 */
         if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){
           const discardedTool=opp.active.tool;
           opp.discard.push(discardedTool);
           opp.active.tool=null;
           this.log(getCardDisplayName(CARD_MAP[discardedTool])+'を相手のバトルポケモンからトラッシュ！');
         }
+
+        // Snapshot the defending Active's protection state before resolving damage.
         const prev = this.calcDamagePreview(s.active, atk, opp.active, side);
         const dmg = prev.final;
         const opponentActiveProtected=this.isAttackProtected(opp.active);
@@ -124315,7 +124319,6 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         }
         if (atk.fx === 'heal30') s.active.hp = Math.min(s.active.maxHp, s.active.hp + 30);
         if (atk.fx === 'heal20') s.active.hp = Math.min(s.active.maxHp, s.active.hp + 20);
-
         if(Array.isArray(ge.randomizeNextGeneratedEnergyForOpponent)&&ge.randomizeNextGeneratedEnergyForOpponent.length){
           const changed=this.randomizeNextGeneratedEnergy(side==='player'?'opp':'player',ge.randomizeNextGeneratedEnergyForOpponent);
           if(changed)this.log(`相手の次に発生するエネルギーが${TYPE_META[changed]?.code||changed}に変化！`);
@@ -124391,7 +124394,6 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
           chosen.inst.energies.splice(chosen.index,1);
           this.log(`場のポケモンからランダムに${TYPE_META[chosen.type]?.code||chosen.type}エネルギーを1個トラッシュ！`);
         }
-
 
         const normalizeEvolutionSource=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[\\s　]+/g,'');
         const requiredEvolutionSources=Array.isArray(ge.discardOpponentRandomEnergyIfEvolvedFromThisTurn)?ge.discardOpponentRandomEnergyIfEvolvedFromThisTurn:[ge.discardOpponentRandomEnergyIfEvolvedFromThisTurn].filter(Boolean);
