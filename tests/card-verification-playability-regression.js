@@ -41,6 +41,37 @@ const assert=require('node:assert/strict');
   const apply=(card,en=baseEn,jp=baseJp,attacks=[makeAttack()],ability=null,text='')=>
     applyMethod.apply({parseGenericAbility:()=>({supportedTestAbility:true})},[card,en,jp,attacks,ability,text]);
 
+  // Exact Japanese print registration must cover both the regular and two-star prints.
+  const trainerPrintAliases={
+    'A2b-069':'t_iono','A2b-088':'t_iono',
+    'A2a-072':'t_kai','A2a-087':'t_kai',
+    'A3-149':'t_ilima','A3-191':'t_ilima'
+  };
+  for(const [printId,effectId] of Object.entries(trainerPrintAliases)){
+    assert.match(html,new RegExp("['\\\"]"+printId+"['\\\"]\\\\s*:\\\\s*['\\\"]"+effectId+"['\\\"]"),
+      printId+' must resolve to the exact implemented Trainer effect');
+  }
+
+  // Inflected English shuffle wording (Iono) must compare to the exact Japanese effect.
+  const verifiedTrainerEffects=[
+    {prints:['A2b-069','A2b-088'],name:'ナンジャモ',jp:'おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれ戻した枚数ぶん、山札を引く。',en:'Each player shuffles the cards in their hand into their deck, then draws that many cards.'},
+    {prints:['A2a-072','A2a-087'],name:'カイ',jp:'水エネルギーがついている自分のポケモン全員のHPを40回復する。',en:'Heal 40 damage from each of your Pokémon that has any Water Energy attached.'},
+    {prints:['A3-149','A3-191'],name:'イリマ',jp:'ダメージを受けている自分の無色ポケモンを1匹選び、手札にもどす。',en:'Put 1 of your Colorless Pokémon that has damage on it into your hand.'}
+  ];
+  for(const entry of verifiedTrainerEffects){
+    for(const printId of entry.prints){
+      const trainerCard={printId};
+      const trainerEn={...baseEn,name:entry.name,category:'Trainer',type:'Trainer',gameplayFieldsComplete:false};
+      const trainerJp={...baseJp,nameJa:entry.name,trainerTypeJa:'サポート',cardEffectAvailable:true,
+        cardEffectText:entry.jp,attacks:[],abilities:[]};
+      apply(trainerCard,trainerEn,trainerJp,[],null,entry.en);
+      assert.equal(trainerCard.dataVerificationStatus,'verified',
+        printId+' exact Japanese Trainer effect must match its source text: '+trainerCard.dataVerificationIssues.join('、'));
+      assert.deepEqual(trainerCard.dataVerificationConflicts,[],printId+' must have no Trainer effect conflicts');
+      assert.equal(trainerCard.japaneseEffectDataVerified,true,printId+' Japanese Trainer effect must be verified');
+    }
+  }
+
   // Verify all source-backed Dragonite attack texts against the actual parser.
   const parserStart=html.indexOf('      parseGenericEffect(text) {');
   const parserEnd=html.indexOf('\n      parseGenericAbility(',parserStart);
