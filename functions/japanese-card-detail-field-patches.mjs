@@ -4784,7 +4784,7 @@ const japaneseCardDetailFieldPatches = {
   "A3-021": { nameJa: "コソクムシ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 3, retreatEnergyIcons: ["無", "無", "無"], abilityList: [{ name: "にげごし", effect: "最初の自分の番、このポケモンのにげるためのエネルギーを、すべてなくす。" }], replaceAbilityListFrom: ["にげごし"], attacks: [{ name: "かじる", damage: "30", cost: { "草": 1, "無": 2 }, effect: "" }] },
   "A3-022": { nameJa: "グソクムシャ", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"], attacks: [{ name: "であいがしら", damage: "60+", cost: { "草": 3 }, effect: "この番、このポケモンがベンチからバトル場に出ていたなら、60ダメージ追加。" }] },
   "A3-023": { nameJa: "ダダリンex", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"], attacks: [{ name: "アンカーショット", damage: "80", cost: { "草": 2, "無": 1 }, effect: "次の相手の番、このワザを受けたポケモンはにげるができない。" }] },
-  "A3-024": { nameJa: "カプ・ブルル", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"], attacks: [{ name: "めりこみタックル", damage: "100", cost: { "草": 2, "無": 1 }, effect: "コインを1回投げウラなら、このポケモンにも20ダメージ。" }] }
+  "A3-024": { nameJa: "カプ・ブルル", weaknessText: "炎", weaknessValue: "+20", replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"], attacks: [{ name: "めりこみタックル", damage: "100", cost: { "草": 2, "無": 1 }, effect: "コインを1回投げウラなら、このポケモンにも20ダメージ。" }] },
 
   "A2-033": {
     nameJa: "マンムー",
