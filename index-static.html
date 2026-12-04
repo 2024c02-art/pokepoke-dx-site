@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="03e44db5f78d83d1ee8ecec475f75eea6ca18377">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="03fc413109d393a8ca7d8e81ac06575c48741c43">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -119263,7 +119263,7 @@ const PACK_CATALOG_DATA = {
         const jpText=normalText(japanese), enText=normalText(english);
         if(!jpText||!enText) return;
         const jpNumbers=effectNumbers(jpText), enNumbers=effectNumbers(enText);
-        if(/相手のポケモン1匹/.test(jpText)&&/\b1 of your opponent['’]s Pokémon\b/i.test(enText)){const jpTargetIndex=jpNumbers.indexOf('1');if(jpTargetIndex>=0)jpNumbers.splice(jpTargetIndex,1);const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/相手のポケモンがランダムに\d+回選ばれ/.test(jpText)&&/\b1 of your opponent['’]s Pokémon is chosen at random \d+ times?\b/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/ランダムに1個トラッシュ/.test(jpText)&&/\bdiscard a random Energy\b/i.test(enText))enNumbers.unshift('1'); if(/エネルギーを1個/.test(jpText)&&/\b(?:a|an)\s+\[[A-Za-z]+\]\s*Energy\b/i.test(enText))enNumbers.unshift('1'); if(/コインを1回(?:投げ|なげ)/.test(jpText)&&/\bflip a coin\b/i.test(enText)){const coinIndex=jpNumbers.indexOf('1');if(coinIndex>=0)jpNumbers.splice(coinIndex,1);} if(jpNumbers.join(',')!==enNumbers.join(',')) conflicts.push(label+'効果量');
+        if(/相手のポケモン1匹/.test(jpText)&&/\b1 of your opponent['’]s Pokémon\b/i.test(enText)){const jpTargetIndex=jpNumbers.indexOf('1');if(jpTargetIndex>=0)jpNumbers.splice(jpTargetIndex,1);const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/相手のポケモンがランダムに\d+回選ばれ/.test(jpText)&&/\b1 of your opponent['’]s Pokémon is chosen at random \d+ times?\b/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/このポケモン以外の、おたがいのポケモン/.test(jpText)&&/\b1 other Pokémon \(either yours or your opponent['’]s\)/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/ランダムに1個トラッシュ/.test(jpText)&&/\bdiscard a random Energy\b/i.test(enText))enNumbers.unshift('1'); if(/エネルギーを1個/.test(jpText)&&/\b(?:a|an)\s+\[[A-Za-z]+\]\s*Energy\b/i.test(enText))enNumbers.unshift('1'); if(/コインを1回(?:投げ|なげ)/.test(jpText)&&/\bflip a coin\b/i.test(enText)){const coinIndex=jpNumbers.indexOf('1');if(coinIndex>=0)jpNumbers.splice(coinIndex,1);} if(jpNumbers.join(',')!==enNumbers.join(',')) conflicts.push(label+'効果量');
       };
       const effectTargetZone=(value,language)=>{
         const text=normalText(value);
@@ -119283,10 +119283,12 @@ const PACK_CATALOG_DATA = {
           ? text.replace(/\bdamaged\s+by\s+an\s+attack\s+from\s+(?:your\s+)?opponent['’]s\s+(?:(?:Active|Benched)\s+)?(?:Pokémon|Pokemon)\b/ig,'')
           : text.replace(/[「」『』]/g,'').replace(/相手のポケモンからワザのダメージを受けた/g,'');
         if(language==='en'){
-          const own=/\byour\s+(?:(?:Active|Benched)\s+(?:\[[A-Za-z]+\]\s*)?)?(?:Pokémon|Pokemon)\b/i.test(targetText);
-          const opponent=/\b(?:your\s+)?opponent['’]s\s+(?:(?:Active|Benched)\s+(?:\[[A-Za-z]+\]\s*)?)?(?:Pokémon|Pokemon)\b/i.test(targetText);
+          const eitherSide=/\beither\s+yours\s+or\s+your\s+opponent['’]s\b/i.test(targetText);
+          const own=eitherSide||/\byour\s+(?:(?:Active|Benched)\s+(?:\[[A-Za-z]+\]\s*)?)?(?:Pokémon|Pokemon)\b/i.test(targetText);
+          const opponent=eitherSide||/\b(?:your\s+)?opponent['’]s\s+(?:(?:Active|Benched)\s+(?:\[[A-Za-z]+\]\s*)?)?(?:Pokémon|Pokemon)\b/i.test(targetText);
           return own&&opponent?'both':opponent?'opponent':own?'own':null;
         }
+        if(/おたがいのポケモン/.test(targetText))return 'both';
         const own=/自分の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);
         const opponent=/相手の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);
         return own&&opponent?'both':opponent?'opponent':own?'own':null;
