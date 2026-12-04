@@ -22,7 +22,7 @@ const assert=require('node:assert/strict');
     const ch=html[i];
     if(quote){
       if(escaped)escaped=false;
-      else if(ch==='\\\\')escaped=true;
+      else if(ch==='\\')escaped=true;
       else if(ch===quote)quote='';
       continue;
     }
@@ -65,6 +65,7 @@ const assert=require('node:assert/strict');
   const canPay=new Function('CARD_MAP','return ({'+method('canPay')+'}).canPay;')(CARD_MAP);
   const calcDamagePreview=new Function('CARD_MAP','return ({'+method('calcDamagePreview')+'}).calcDamagePreview;')(CARD_MAP);
   const attackDamageAfterDefenses=new Function('CARD_MAP','return ({'+method('attackDamageAfterDefenses')+'}).attackDamageAfterDefenses;')(CARD_MAP);
+  const attackDamageWithActiveWeakness=new Function('CARD_MAP','return ({'+method('attackDamageWithActiveWeakness')+'}).attackDamageWithActiveWeakness;')(CARD_MAP);
   const isAttackProtected=new Function('return ({'+method('isAttackProtected')+'}).isAttackProtected;')();
   const preventFirstAttackDamage=new Function('CARD_MAP','getCardDisplayName',
     'return ({'+method('preventFirstAttackDamage')+'}).preventFirstAttackDamage;'
@@ -104,6 +105,7 @@ const assert=require('node:assert/strict');
     canPay(...args){return canPay.call(this,...args);},
     calcDamagePreview(...args){return calcDamagePreview.call(this,...args);},
     attackDamageAfterDefenses(...args){return attackDamageAfterDefenses.call(this,...args);},
+    attackDamageWithActiveWeakness(...args){return attackDamageWithActiveWeakness.call(this,...args);},
     isAttackProtected(...args){return isAttackProtected.call(this,...args);},
     preventFirstAttackDamage(...args){return preventFirstAttackDamage.call(this,...args);},
     showDmg(zone,amount,isWeak){damageEvents.push({zone,amount,isWeak});},
