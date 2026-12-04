@@ -23,6 +23,19 @@ A print counts as a **complete pass only when all three gates pass**. Reprints a
 - Regression tests and both data/effect audit steps completed successfully.
 - **Strict three-gate complete-pass count: not yet measured.** Existing reports do not yet join exact-print verification, production gameplay support, and per-effect runtime regression coverage by print ID. Do not substitute any of the counts above for it.
 
+## Latest strict three-gate audit — 2026-12-04
+
+- Audited main commit: `893fb1489bd9a1468640400d829a741b7fc781c3`.
+- GitHub Actions: [Regression tests and strict card audit run 47268619284](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47268619284) — **success**.
+- Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
+- Strict complete passes: **0**. This means no print has yet been explicitly reviewed and registered as passing all three gates; it does **not** mean all 3,882 cards are known to be broken.
+- Japanese field-complete candidates awaiting exact-print review: **1,544** (1,417 Pokémon and 127 Trainer prints). Field completeness alone is not source verification.
+- Prints with required Japanese detail gaps: **2,338** (2,141 Pokémon detail records and 197 Trainer effect-text gaps).
+- Gameplay upper-bound eligible within the current 3,882-print catalogue: **2,348**. This is still not a confirmed implementation pass. The source gameplay audit scans 3,072 Pokémon records, including some prints outside the current catalogue, so its wider **2,852 / 3,072** figure must not be substituted for the catalogue intersection.
+- Test files containing a card print ID: **1,308**. This is discovery-only evidence; text matches, shared helper tests, or Japanese-detail tests do not prove a battle effect has been exercised.
+- Reviewed per-print evidence manifest entries: **0**. The manifest is intentionally empty until an exact print, runtime behavior, and all relevant regression assertions have been reviewed.
+- The new combined report is uploaded as the `card-complete-pass-audit` artifact in the linked CI run. The three separate diagnostic counts above remain separate from the strict complete-pass count.
+
 ## Previous field-completeness and effect audit — 2026-12-03
 
 
