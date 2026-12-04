@@ -2162,3 +2162,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Added `functions/klefki-dismantling-keys.mjs` and `tests/klefki-dismantling-keys-regression.js`; connected the runtime patch after Victory Star in Cloudflare middleware and the effect-support audit.
 - Audit delta: **235 → 232** total candidates; attacks remain **178**; Abilities **57 → 54**; unique candidate card IDs **233 → 230**. All 26 gameplay shards loaded and 3,377 cards were scanned in [CI run 47025677150](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47025677150). The Pages browser smoke also passed in [run 47025756599](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47025756599).
 - Japanese effect text and print identities were cross-checked against the B1-120, B1-330, B4b-113, and B4b-311 Japanese card pages.
+
+## Game8 Ilima + Snorlax / Dragonite deck — 2026-12-04
+- Reference build: 12 card names / 20 cards. Key prints verified against gameplay shards: Snorlax A1-211, Dratini A1-183, Dragonite A1-185, Irida/Kai A2a-072, Iono A2b-069, Giratina ex A2b-035, Oricorio (Pom-Pom) A3-066, Ilima A3-149, Rare Candy A3-144, Giant Cape A2-147, Poké Ball PA-005, and Professor's Research PA-007.
+- Added a Cloudflare Pages runtime fallback correction for Giratina ex A2b-035: Psychic type, Darkness weakness, Shining High pack, Broken-Space Bellow's Energy Zone attachment and end-turn rule, and Chaotic Impact's 20 self-damage. This corrects the prior static fallback that incorrectly identified it as Dragon type and omitted both effects.
+- Added a focused regression covering Giratina's printed Ability and attack, Oricorio's ex-only attack damage protection, the three required Energy types (Psychic / Water / Lightning), and the reference deck's 20-card count.
+- Fixed the Ilima / Iono P2P regression test's newline delimiter so the remote-effect method extraction executes; existing Ilima / Kai / Iono and Giant Cape tests now pass.
+- Existing Dragonite and Rare Candy regression checks continue to pass.
+- Full regression and card-effect audit passed on main in [run 47244720499](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47244720499). The effect audit loaded 26/26 gameplay shards and scanned 3,377 cards; remaining effect-parser candidates are provisional and require per-card runtime comparison.
