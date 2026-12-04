@@ -112,8 +112,8 @@ const ionoBattle={
 execTrainer.call(ionoBattle,'player',0);
 assert.deepEqual(ionoBoard.hand,['own-deck-a','own-deck-b'],'Iono should redraw the same number of cards for the player');
 assert.deepEqual(opponentBoard.hand,['opp-deck-a','opp-a'],'Iono should redraw the opponent’s original hand count');
-assert.equal(ionoBoard.deck.length,0);
-assert.equal(opponentBoard.deck.length,0);
+assert.deepEqual(ionoBoard.deck,['own-a','own-b'],'Iono should leave the remaining shuffled cards in the player deck');
+assert.deepEqual(opponentBoard.deck,['opp-b'],'Iono should leave the remaining shuffled cards in the opponent deck');
 assert.equal(ionoBoard.supporterUsed,true);
 assert.deepEqual(ionoBoard.discard,['iono']);
 
@@ -149,7 +149,7 @@ const remoteEffectBattle={
 receiveRemoteEffect.call(remoteEffectBattle,{effect:'iono'});
 assert.deepEqual(remoteOwnBoard.hand,['remote-deck-a','remote-a'],
   'the receiving player must redraw the number of cards they returned');
-assert.equal(remoteOwnBoard.deck.length,0);
+assert.deepEqual(remoteOwnBoard.deck,['remote-b'],'the receiver must keep the unused cards in their shuffled deck');
 assert.equal(remoteEffectBattle.localBoardRevision,1);
 assert.equal(remoteAck,true,'the Iono hand redraw must be acknowledged to the sender');
 
