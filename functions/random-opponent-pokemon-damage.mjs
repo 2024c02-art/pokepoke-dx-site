@@ -3,8 +3,8 @@ const PATCH_MARKER = "/* Dragonite all-opponent-Pokémon random damage parser v1
 const PARSER_ANCHOR =
   "        if((m=t.match(/^1 of your opponent's (?:Pokémon|Pokemon) is chosen at random\\. Do (\\d+) damage to it$/i))) return {randomOpponentPokemonDamage:Number(m[1]),randomOpponentPokemonDamageCount:1};";
 const PARSER_INSERT =
-  "        " + PATCH_MARKER + "\\n" +
-  "        if((m=t.match(/^1 of your opponent's (?:Pokémon|Pokemon) is chosen at random (\\d+) times?\\. For each time a (?:Pokémon|Pokemon) was chosen, do (\\d+) damage to it$/i))) return {randomOpponentPokemonDamage:Number(m[2]),randomOpponentPokemonDamageCount:Number(m[1])};\\n";
+  "        " + PATCH_MARKER + "\n" +
+  "        if((m=t.match(/^1 of your opponent's (?:Pokémon|Pokemon) is chosen at random (\\d+) times?\\. For each time a (?:Pokémon|Pokemon) was chosen, do (\\d+) damage to it$/i))) return {randomOpponentPokemonDamage:Number(m[2]),randomOpponentPokemonDamageCount:Number(m[1])};\n";
 
 export function patchRandomOpponentPokemonDamage(html) {
   if (typeof html !== "string") throw new TypeError("Expected HTML source text.");
