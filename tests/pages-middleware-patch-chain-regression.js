@@ -108,8 +108,10 @@ const assert=require('node:assert/strict');
     'the static patch registry must retain the pack data loader');
   assert.ok(registry.includes('patchTimeRecallAttacks'),
     'the static patch registry must retain the Time Recall patch module');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,39,
-    'the static patch registry must retain all 39 existing runtime patches');
+  assert.ok(registry.includes('patchAttackEffectInitializationOrder'),
+    'the static patch registry must include the generic attack effect initialization fix');
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,40,
+    'the static patch registry must retain all 40 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
   assert.ok(generator.includes('HTML_RUNTIME_PATCHES'),
@@ -123,6 +125,8 @@ const assert=require('node:assert/strict');
   const deployedHtml=fs.readFileSync('index-static.html','utf8');
   assert.ok(deployedHtml.includes('<meta name="pages-runtime-patches" content="static-v1"'),
     'the generated deployable app shell must carry its static runtime marker');
+  assert.ok(deployedHtml.includes('generic attack effect initialization order patch v2'),
+    'the generated deployable app shell must include the attack effect-order fix');
 
   const routeConfig=JSON.parse(fs.readFileSync('_routes.json','utf8'));
   assert.deepEqual(routeConfig.include,['/api/card-data/*'],
