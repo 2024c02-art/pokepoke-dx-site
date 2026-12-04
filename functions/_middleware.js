@@ -22,6 +22,7 @@ import { patchActiveDarknessRetreatReduction } from './bombirdier-retreat-reduct
 import { patchPassionateVoice } from './passionate-voice.mjs';
 import { patchPassimianOffroadPass } from './passimian-offroad-pass.mjs';
 import { patchPackOpenCancellation } from './pack-open-cancellation.mjs';
+import { patchSupplementalCardDataParserBinding } from './supplemental-card-data-binding.mjs';
 import { patchGiratinaExCardData } from './giratina-ex-card-data.mjs';
 import { patchCardVerificationPlayability } from './card-verification-playability.mjs';
 import { patchIlimaKaiIonoTrainers } from './ilima-kai-iono-trainers.mjs';
@@ -116,6 +117,7 @@ export async function onRequest(context) {
     ['pack catalogue runtime', patchPackCatalogueRuntime],
     ['card catalogue set-key normalization', patchCardCatalogueSetKeyNormalization],
     ['pack opening request cancellation', patchPackOpenCancellation],
+    ['supplemental card data parser method binding', patchSupplementalCardDataParserBinding],
     ['Giratina ex A2b-035 exact card gameplay data', patchGiratinaExCardData],
     ['card verification/playability separation', patchCardVerificationPlayability],
     ['Ilima, Kai, Iono and Giant Cape Trainer effects', patchIlimaKaiIonoTrainers],
