@@ -124,9 +124,9 @@ const assert = require('node:assert/strict');
   const getCardDisplayName = card => card?.jpName || card?.name || '';
   const escapeHtml = value => String(value ?? '');
   const getOptions = new Function(
-    'CARD_MAP', 'CARDS', 'isKnownRareCandyLine', 'isEvolutionFrom',
+    'CARD_MAP', 'CARDS', 'isKnownRareCandyLine', 'isEvolutionFrom', 'getRareCandyStage',
     'return ({' + runtimeHtml.slice(optionsStart, optionsEnd) + '\n}).getRareCandyOptions;'
-  )(CARD_MAP, CARDS, helpers.isKnownRareCandyLine, helpers.isEvolutionFrom);
+  )(CARD_MAP, CARDS, helpers.isKnownRareCandyLine, helpers.isEvolutionFrom, helpers.getRareCandyStage);
   const execTrainer = new Function(
     'CARD_MAP', 'CARD_DATA_SUPPLEMENT', 'isRareCandyCard', 'getRareCandyPreloadSetCodes', 'getRareCandyStage',
     'ui', 'getCardDisplayName', 'escapeHtml',
