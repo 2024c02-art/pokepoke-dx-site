@@ -46,7 +46,7 @@ let report = buildReport(japaneseFixture(), effectsFixture(), testFiles, { entri
 assert.equal(report.summary.strictCompletePasses, 0,
   'field completeness, eligibility, and test ID references alone must not produce a strict pass');
 assert.equal(report.cards[0].exactPrintData.status, 'fields-complete-but-exact-print-not-reviewed');
-assert.equal(report.cards[0].battleRegression.status, 'test-file-reference-only-not-proof');
+assert.equal(report.cards[0].battleRegression.status, 'no-explicit-test-file-reference');
 
 report = buildReport(japaneseFixture(), effectsFixture(), testFiles, { entries: [reviewedEntry] });
 assert.equal(report.summary.strictCompletePasses, 1);
