@@ -131,7 +131,7 @@ const onlineSenderBattle={
 };
 onlineExecTrainer.call(onlineSenderBattle,'player',0);
 assert.deepEqual(sentIonoMessage,{type:'REMOTE_EFFECT',effect:'iono'},
-  'the Iono sender must instruct the remote player's client to shuffle and redraw their own hand');
+  "the Iono sender must instruct the remote player's client to shuffle and redraw their own hand");
 assert.deepEqual(onlineSenderBoard.hand,['sender-deck-a','sender-deck-b'],
   'the Iono sender should redraw the same number of cards they returned');
 assert.deepEqual(onlineSenderBattle.o.hand,['hidden-1','hidden-2'],
