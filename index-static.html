@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="973a985137f1b13e5c22dbda85f9030091aaa175">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="03e44db5f78d83d1ee8ecec475f75eea6ca18377">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -122689,7 +122689,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           }
           if (side === 'player') {
             this.pendingRareCandy = true; this.actionLocked = true;
-            const html = opts.map(o => `<div onclick="battle.resolveRareCandy('player',${JSON.stringify(o.evoCardId)},'${o.z}',${o.i},${JSON.stringify(id)});ui.closeSelectModal();" class="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center">${ui.renderMiniCard(o.evoCardId)}<span class="text-xs font-black text-emerald-700 mt-1">${escapeHtml(getCardDisplayName(CARD_MAP[o.baseId]))}から進化</span></div>`).join('');
+            const html = opts.map(o => `<div onclick="battle.resolveRareCandy('player',${escapeHtml(JSON.stringify(o.evoCardId))},'${o.z}',${o.i},${escapeHtml(JSON.stringify(id))});ui.closeSelectModal();" class="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center">${ui.renderMiniCard(o.evoCardId)}<span class="text-xs font-black text-emerald-700 mt-1">${escapeHtml(getCardDisplayName(CARD_MAP[o.baseId]))}から進化</span></div>`).join('');
             this.render();
             ui.openSelectModal('ふしぎなアメ：進化させるポケモンを選択', html, true);
           } else {
