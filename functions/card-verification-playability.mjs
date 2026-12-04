@@ -122,7 +122,7 @@ export function patchCardVerificationPlayability(html) {
         ],
         [
           "      if(japaneseDetail&&jp.cardEffectAvailable!==true) coverage.push('日本語効果文は参照データに未登録の項目あり');",
-          "      if(japaneseDetail&&enDetail.category==='Pokemon'&&(sourceAbility||normalText(sourceText))&&jp.cardEffectAvailable!==true) coverage.push('日本語効果文は参照データに未登録の項目あり');",
+          "      if(japaneseDetail&&enDetail.category==='Pokemon'&&((sourceAbility&&(jpAbilities.length!==1||!normalText(jaAbilityText)))||normalText(sourceText))&&jp.cardEffectAvailable!==true) coverage.push('日本語効果文は参照データに未登録の項目あり');",
           "do not flag Pokémon with no separate Ability or card-level effect text"
         ],
         [
