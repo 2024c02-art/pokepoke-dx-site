@@ -27,6 +27,7 @@ import { patchRareCandyCrossSetPreload } from '../functions/rare-candy-cross-set
 import { patchGiratinaExCardData } from '../functions/giratina-ex-card-data.mjs';
 import { patchCardVerificationPlayability } from '../functions/card-verification-playability.mjs';
 import { patchIlimaKaiIonoTrainers } from '../functions/ilima-kai-iono-trainers.mjs';
+import { patchAttackEffectInitializationOrder } from '../functions/attack-effect-initialization-order.mjs';
 import { patchBattleAttackAvailability } from '../functions/battle-attack-availability.mjs';
 import { patchBattleAttackState } from '../functions/battle-attack-state.mjs';
 import { patchOctilleryAttackFailure } from '../functions/octillery-attack-failure.mjs';
@@ -68,6 +69,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['Giratina ex A2b-035 exact card gameplay data', patchGiratinaExCardData],
     ['card verification/playability separation', patchCardVerificationPlayability],
     ['Ilima, Kai, Iono and Giant Cape Trainer effects', patchIlimaKaiIonoTrainers],
+    ['generic attack effect initialization order', patchAttackEffectInitializationOrder],
     ['battle attack availability', patchBattleAttackAvailability],
     ['battle attack state unification', patchBattleAttackState],
     ['Octillery persistent Active attack-failure effect', patchOctilleryAttackFailure],
