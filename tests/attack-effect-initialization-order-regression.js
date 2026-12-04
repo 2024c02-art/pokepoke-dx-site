@@ -22,6 +22,12 @@ const assert=require('node:assert/strict');
     'generic effect data must be initialized before its first runtime reference');
   assert.equal((attack.match(/const ge=atk\.genericEffect\|\|\{\};/g)||[]).length,1,
     'the attack method must initialize its generic-effect object exactly once');
+  const protectionDeclaration=attack.indexOf('const opponentActiveProtected=this.isAttackProtected(opp.active);');
+  const firstProtectionUse=attack.indexOf('opponentActiveProtected',protectionDeclaration+1);
+  assert.ok(protectionDeclaration>=0&&firstProtectionUse>protectionDeclaration,
+    'the defending Active protection snapshot must be initialized before every read');
+  assert.ok(protectionDeclaration<attack.indexOf('const prev = this.calcDamagePreview'),
+    'the protection snapshot must be taken before the damage resolver begins');
 
   const registry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
   assert.ok(registry.includes("import { patchAttackEffectInitializationOrder } from '../functions/attack-effect-initialization-order.mjs';"),
