@@ -23,6 +23,7 @@ import { patchPassionateVoice } from './passionate-voice.mjs';
 import { patchPassimianOffroadPass } from './passimian-offroad-pass.mjs';
 import { patchPackOpenCancellation } from './pack-open-cancellation.mjs';
 import { patchCardVerificationPlayability } from './card-verification-playability.mjs';
+import { patchIlimaKaiIonoTrainers } from './ilima-kai-iono-trainers.mjs';
 import { patchBattleAttackAvailability } from './battle-attack-availability.mjs';
 import { patchBattleAttackState } from './battle-attack-state.mjs';
 import { patchOctilleryAttackFailure } from './octillery-attack-failure.mjs';
@@ -115,6 +116,7 @@ export async function onRequest(context) {
     ['card catalogue set-key normalization', patchCardCatalogueSetKeyNormalization],
     ['pack opening request cancellation', patchPackOpenCancellation],
     ['card verification/playability separation', patchCardVerificationPlayability],
+    ['Ilima, Kai, Iono and Giant Cape Trainer effects', patchIlimaKaiIonoTrainers],
     ['battle attack availability', patchBattleAttackAvailability],
     ['battle attack state unification', patchBattleAttackState],
     ['Octillery persistent Active attack-failure effect', patchOctilleryAttackFailure],
