@@ -2180,3 +2180,12 @@ Suggested implementation sequence: reusable target/selection resolver → random
   - every card was non-collection-only, ownership/playability issues were zero, and the saved deck contained exactly 20 cards with each requested copy count;
   - Dragonite cold-start add, Water + Lightning dual-Energy selection, Mewtwo/Palkia pack opening and battle attack smoke checks also passed.
 - The current verification panel still records separate comparison warnings for Iono A2b-069 and Rare Candy A3-144 (Trainer effect-kind / effect-quantity comparisons). They are not deck-registration blockers: both runtime handlers were recognized and both cards were included in the saved 20-card deck. Keep these verification-warning cleanups separate from the now-passing playability path.
+## Ilima / Kai / Iono — regular and two-star Trainer print verification (2026-12-04)
+
+- Audited the six exact Trainer print IDs: Iono A2b-069 / A2b-088, Kai A2a-072 / A2a-087, and Ilima A3-149 / A3-191.
+- Confirmed that the existing runtime alias registry maps both prints of each Trainer to the corresponding implemented effect (`t_iono`, `t_kai`, or `t_ilima`). The Japanese print-detail overlay already supplies Ilima's exact printed effect text to both A3-149 and A3-191; Kai and Iono have their Japanese effect text in the embedded print-detail records.
+- Fixed a false verification conflict for Iono: the effect comparator recognized the English base verbs “shuffle” / “put” but missed inflected forms such as “shuffles”. It now recognizes the inflected forms when comparing the Japanese “山札にもどす” effect, without relaxing the Japanese-vs-English effect checks.
+- Added exact-print regression coverage for all six IDs. The tests verify the regular and two-star print aliases and compare the Japanese card effect to the corresponding English source text; all six must finish with `verified` and no effect conflicts.
+- The existing Ilima / Kai / Iono runtime regression continues to cover Ilima's return-to-hand and attached-card handling, Kai's 40-damage healing on Water-Energy-bearing Pokémon, and Iono's same-count hand shuffle/redraw in both local and online play.
+- Validation: full GitHub Actions regression suite passed on `main` in [run 47250889591](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47250889591). The separate Rare Candy A3-144 effect-comparison warning recorded above remains outside this six-print Trainer cleanup.
+
