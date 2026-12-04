@@ -204,7 +204,7 @@ const assert=require('node:assert/strict');
       Math.random=()=>0;
       battle.attack('opp',0);
     }finally{Math.random=originalRandom;}
-    assert.equal(battle.p.active.hp,120,'CPU Draco Meteor must apply four 50 + 20 Weakness hits to the player's Active');
+    assert.equal(battle.p.active.hp,120,"CPU Draco Meteor must apply four 50 + 20 Weakness hits to the player Active");
     assert.deepEqual(damageEvents,Array.from({length:4},()=>({zone:'player-active',amount:70,isWeak:true})),
       'CPU random hits must use the reverse player Active HUD');
   }
