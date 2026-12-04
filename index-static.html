@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="5171a9e699b8be6fa27b3c328bc2b83e95fbd0cc">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="6e9a5eac10ed1f596355cdb721eca7496530b7d2">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -122429,11 +122429,11 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         const t = z === 'active' ? board.active : board.bench[i];
         const opposingBoard=side==='player'?this.o:this.p;
         if(z==='active'&&this.getPokemonAbilityEffect(opposingBoard?.active)?.preventOpponentActiveEvolution)return false;
-        if (!evoC || !t || evoC.category !== 'Pokemon' || evoC.stage === 'Basic') return false;
+        if (!evoC || !t || evoC.category !== 'Pokemon' || getRareCandyStage(evoC) === 'Basic') return false;
         const baseC = CARD_MAP[t.cardId];
         if (!baseC || !this.canEvolveInstanceNow(side,t)) return false;
         const directLine = isEvolutionFrom(evoC, baseC);
-        const rareCandyLine = allowRareCandy && baseC.stage === 'Basic' && evoC.stage === 'Stage2' &&
+        const rareCandyLine = allowRareCandy && getRareCandyStage(baseC) === 'Basic' && getRareCandyStage(evoC) === 'Stage2' &&
           (isKnownRareCandyLine(evoC, baseC) || CARDS.some(c => c.category === 'Pokemon' && c.stage === 'Stage1' &&
             isEvolutionFrom(c, baseC) && isEvolutionFrom(evoC, c)));
         if (!directLine && !rareCandyLine) return false;
@@ -122465,18 +122465,25 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
       getRareCandyOptions(side) {
         const board = side === 'player' ? this.p : this.o;
         const field = [{ z: 'active', i: 0, inst: board.active }, ...board.bench.map((inst, i) => ({ z: 'bench', i, inst }))]
-          .filter(t => t.inst && CARD_MAP[t.inst.cardId]?.stage === 'Basic' && this.canEvolveInstanceNow(side,t.inst));
-        const stage2 = [...new Set(board.hand.filter(id => CARD_MAP[id]?.category === 'Pokemon' && CARD_MAP[id].stage === 'Stage2'))];
+          .filter(t => {
+            const baseCard = t.inst && CARD_MAP[t.inst.cardId];
+            return !!baseCard && baseCard.category === 'Pokemon' &&
+              getRareCandyStage(baseCard) === 'Basic' && this.canEvolveInstanceNow(side, t.inst);
+          });
+        const stage2 = [...new Set(board.hand.filter(id => {
+          const card = CARD_MAP[id];
+          return !!card && card.category === 'Pokemon' && getRareCandyStage(card) === 'Stage2';
+        }))];
         const unique = new Map();
         for (const evoId of stage2) {
           const evo = CARD_MAP[evoId];
           for (const base of field) {
             const baseCard = CARD_MAP[base.inst.cardId];
             const hasMatchingStage1 = isKnownRareCandyLine(evo, baseCard) ||
-              CARDS.some(c => c.category === 'Pokemon' && c.stage === 'Stage1' &&
+              CARDS.some(c => c.category === 'Pokemon' && getRareCandyStage(c) === 'Stage1' &&
                 isEvolutionFrom(c, baseCard) && isEvolutionFrom(evo, c));
             if (!hasMatchingStage1) continue;
-            const key = `${evoId}|${base.z}|${base.i}`;
+            const key = [evoId, base.z, base.i].join('|');
             if (!unique.has(key)) unique.set(key, { evoCardId: evoId, z: base.z, i: base.i, baseId: base.inst.cardId });
           }
         }
@@ -122610,7 +122617,12 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
               this.actionLocked = true;
               this.render();
               try {
-                await Promise.all(setCodes.map(code => CARD_DATA_SUPPLEMENT.loadSet(code, false)));
+                const preloadResults = await Promise.allSettled(
+                  setCodes.map(code => CARD_DATA_SUPPLEMENT.loadSet(code, false))
+                );
+                this._rareCandyPreloadFailures = preloadResults
+                  .map((result, index) => result.status === 'rejected' ? setCodes[index] : null)
+                  .filter(Boolean);
               } catch (error) {
                 if (sessionId === this.sessionId) {
                   this.actionLocked = false;
@@ -122634,8 +122646,29 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           }
           const opts = this.getRareCandyOptions(side);
           if (!opts.length) {
-            if (side === 'player') ui.toast('ふしぎなアメを使える進化先がありません');
-            return;
+            if (side === 'player') {
+              const handStage2 = s.hand.map(cardId => CARD_MAP[cardId])
+                .filter(card => card?.category === 'Pokemon' && getRareCandyStage(card) === 'Stage2');
+              const basicOnField = [{inst:s.active}, ...s.bench.map(inst => ({inst}))]
+                .map(entry => entry.inst)
+                .filter(inst => inst && CARD_MAP[inst.cardId]?.category === 'Pokemon' &&
+                  getRareCandyStage(CARD_MAP[inst.cardId]) === 'Basic');
+              const eligibleBasic = basicOnField.filter(inst => this.canEvolveInstanceNow(side, inst));
+              const failedSets = Array.isArray(this._rareCandyPreloadFailures)
+                ? this._rareCandyPreloadFailures : [];
+              if (failedSets.length) {
+                ui.toast('進化先データを読み込めませんでした（' + failedSets.join('・') + '）。カードを選び直して再度お試しください');
+              } else if (!handStage2.length) {
+                ui.toast('ふしぎなアメを使うには、カイリューなどの2進化ポケモンを手札に入れてください');
+              } else if (!basicOnField.length) {
+                ui.toast('ふしぎなアメで進化できる、たねポケモンが場にいません');
+              } else if (!eligibleBasic.length) {
+                ui.toast('最初の自分の番、またはミニリュウを場に出した番は進化できません。次の自分の番に使ってください');
+              } else {
+                ui.toast('手札の2進化ポケモンと場のたねポケモンの進化ラインが一致しません');
+              }
+            }
+            return false;
           }
           if (side === 'player') {
             this.pendingRareCandy = true; this.actionLocked = true;
