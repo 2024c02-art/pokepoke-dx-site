@@ -87,4 +87,80 @@ report = buildReport(
 assert.equal(report.summary.strictCompletePasses, 0,
   'the cited regression file must exist and reference the exact print ID');
 
+
+const reprintTestFiles = [
+  ...testFiles,
+  {
+    path: 'tests/tst-002-reprint-fingerprint.js',
+    content: "const prints = ['TST-001', 'TST-002']; getJapanesePrintGameplayFingerprint(first); getJapanesePrintGameplayFingerprint(alternate); inheritPlayablePokemonReprint(card, peer);"
+  },
+  {
+    path: 'tests/tst-002-runtime.js',
+    content: "const printId = 'TST-002'; battle.attack('player', 0);"
+  }
+];
+const inheritedEntry = {
+  ...reviewedEntry,
+  printId: 'TST-002',
+  gameplayInheritedFromPrint: 'TST-001',
+  testFiles: [
+    'tests/tst-002-reprint-fingerprint.js',
+    'tests/tst-002-runtime.js'
+  ]
+};
+report = buildReport(
+  japaneseFixture(),
+  effectsFixture({
+    playabilityCards: [
+      { id: 'tst-001', eligible: true, reasons: [], parserCandidates: [] }
+    ],
+    playability: { pokemonPrints: 1 }
+  }),
+  reprintTestFiles,
+  { entries: [reviewedEntry, inheritedEntry] }
+);
+assert.equal(report.summary.strictCompletePasses, 2,
+  'an exact-print reprint can pass when an audited direct peer, fingerprint verification, and its own runtime test all agree');
+assert.deepEqual(report.completePassIds, ['TST-001', 'TST-002']);
+const inheritedCard = report.cards.find(card => card.id === 'TST-002');
+assert.equal(inheritedCard.gameplay.status, 'pass');
+assert.equal(inheritedCard.gameplay.eligibleUpperBound, false,
+  'the inherited print must remain distinct from the upstream gameplay-audit record');
+assert.equal(inheritedCard.gameplay.implementationSource, 'verified-reprint-inheritance');
+assert.equal(inheritedCard.gameplay.inheritedFromPrint, 'TST-001');
+assert.equal(report.summary.gameplayVerifiedByReprintInheritance, 1);
+
+const missingRuntimeTest = buildReport(
+  japaneseFixture(),
+  effectsFixture({
+    playabilityCards: [
+      { id: 'tst-001', eligible: true, reasons: [], parserCandidates: [] }
+    ],
+    playability: { pokemonPrints: 1 }
+  }),
+  reprintTestFiles,
+  { entries: [reviewedEntry, { ...inheritedEntry, testFiles: ['tests/tst-002-reprint-fingerprint.js'] }] }
+);
+assert.equal(missingRuntimeTest.summary.strictCompletePasses, 1,
+  'a matching fingerprint alone must not prove that the inherited print executes in battle');
+assert.equal(missingRuntimeTest.cards.find(card => card.id === 'TST-002').gameplay.status,
+  'reprint-inheritance-not-confirmed');
+
+const chainedPeer = buildReport(
+  japaneseFixture(),
+  effectsFixture({
+    playabilityCards: [
+      { id: 'tst-001', eligible: true, reasons: [], parserCandidates: [] }
+    ],
+    playability: { pokemonPrints: 1 }
+  }),
+  reprintTestFiles,
+  { entries: [
+    { ...reviewedEntry, gameplayInheritedFromPrint: 'TST-002' },
+    inheritedEntry
+  ] }
+);
+assert.equal(chainedPeer.summary.strictCompletePasses, 0,
+  'reprint gameplay inheritance must point to a directly audited peer, never another inherited print');
+
 console.log('All strict card complete-pass audit regression checks passed.');
