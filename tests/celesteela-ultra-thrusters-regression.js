@@ -168,7 +168,8 @@ function extractMethod(source, name, signature) {
   assert.equal(battle.o.active.abilityUsed,true);
   assert.equal(ui.modal,null,'the CPU should resolve its only legal Ultra Beast target without opening a player modal');
 
-  const middleware=fs.readFileSync('functions/_middleware.js','utf8');
-  assert.match(middleware,/patchCelesteelaUltraThrusters/,'Cloudflare must apply the shared effect patch');
+  const patchRegistry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
+  assert.ok(patchRegistry.includes('patchCelesteelaUltraThrusters'),
+    'the static Pages patch registry must apply the shared effect patch');
   console.log('All Celesteela Ultra Thrusters parser, tag-filter, player, and CPU regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
