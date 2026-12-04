@@ -22,6 +22,8 @@ const OLD_EMPTY_OPTIONS = "          if (!opts.length) {\n            if (side =
 const NEW_EMPTY_OPTIONS = "          if (!opts.length) {\n            if (side === 'player') {\n              const handStage2 = s.hand.map(cardId => CARD_MAP[cardId])\n                .filter(card => card?.category === 'Pokemon' && getRareCandyStage(card) === 'Stage2');\n              const basicOnField = [{inst:s.active}, ...s.bench.map(inst => ({inst}))]\n                .map(entry => entry.inst)\n                .filter(inst => inst && CARD_MAP[inst.cardId]?.category === 'Pokemon' &&\n                  getRareCandyStage(CARD_MAP[inst.cardId]) === 'Basic');\n              const eligibleBasic = basicOnField.filter(inst => this.canEvolveInstanceNow(side, inst));\n              const failedSets = Array.isArray(this._rareCandyPreloadFailures)\n                ? this._rareCandyPreloadFailures : [];\n              if (failedSets.length) {\n                ui.toast('進化先データを読み込めませんでした（' + failedSets.join('・') + '）。カードを選び直して再度お試しください');\n              } else if (!handStage2.length) {\n                ui.toast('ふしぎなアメを使うには、カイリューなどの2進化ポケモンを手札に入れてください');\n              } else if (!basicOnField.length) {\n                ui.toast('ふしぎなアメで進化できる、たねポケモンが場にいません');\n              } else if (!eligibleBasic.length) {\n                ui.toast('最初の自分の番、またはミニリュウを場に出した番は進化できません。次の自分の番に使ってください');\n              } else {\n                ui.toast('手札の2進化ポケモンと場のたねポケモンの進化ラインが一致しません');\n              }\n            }\n            return false;\n          }";
 
 
+const OLD_RARE_CANDY_CLICK = "battle.resolveRareCandy('player',${JSON.stringify(o.evoCardId)},'${o.z}',${o.i},${JSON.stringify(id)});ui.closeSelectModal();";
+const NEW_RARE_CANDY_CLICK = "battle.resolveRareCandy('player',${escapeHtml(JSON.stringify(o.evoCardId))},'${o.z}',${o.i},${escapeHtml(JSON.stringify(id))});ui.closeSelectModal();";
 const OLD_RARE_CANDY_FUNCTION = `    function isRareCandyCard(cardOrId) {
       const card = typeof cardOrId === 'string' ? CARD_MAP[cardOrId] : cardOrId;
       if (!card) return false;
@@ -125,5 +127,7 @@ export function patchRareCandyCrossSetPreload(html) {
   patched = replaceExactlyOnce(patched, OLD_RARE_CANDY_LINE, NEW_RARE_CANDY_LINE, "Rare Candy direct Stage 2 rule");
   patched = replaceExactlyOnce(patched, OLD_PRELOAD_AWAIT, NEW_PRELOAD_AWAIT, "Rare Candy independent shard preload");
   patched = replaceExactlyOnce(patched, OLD_EMPTY_OPTIONS, NEW_EMPTY_OPTIONS, "Rare Candy unavailable reason");
+  patched = replaceExactlyOnce(patched, OLD_RARE_CANDY_CLICK, NEW_RARE_CANDY_CLICK,
+    "Rare Candy modal inline click handler");
   return patched;
 }

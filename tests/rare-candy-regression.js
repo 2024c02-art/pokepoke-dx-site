@@ -62,6 +62,8 @@ const assert = require('node:assert/strict');
     'alternate Rare Candy print A4b-379 must be recognized by Japanese detail');
   assert.equal(helpers.isRareCandyCard({ id: 'trainer_other', name: '博士の研究' }), false,
     'unrelated Trainers must not be treated as Rare Candy');
+  assert.match(runtimeHtml, /escapeHtml\\(JSON\\.stringify\\(o\\.evoCardId\\)\\)/,
+    'Rare Candy target IDs must be HTML-escaped before entering the inline click attribute');
   assert.equal(helpers.getRareCandyStage({ stage: null, jpDetail: { stageJa: '２進化' } }), 'Stage2',
     'full-width Japanese evolution labels must normalize to Stage 2');
   assert.equal(helpers.getRareCandyStage({ stage: 'Stage 2' }), 'Stage2',
