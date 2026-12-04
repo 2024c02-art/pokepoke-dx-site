@@ -348,6 +348,125 @@ async function gotoReadyApp(page, label) {
       'an immediate deck-add click must wait for gameplay data and accept both supported Dragonite prints: ' +
       JSON.stringify(dragoniteLazyRegistration));
 
+    // Load every expansion used by the Game8 Ilima deck and add the exact 20-card list in the real builder.
+    const ilimaDeckContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const ilimaDeckPage = await ilimaDeckContext.newPage();
+    try {
+      const deckShell = await gotoReadyApp(ilimaDeckPage, 'Game8 Ilima deck registration');
+      assert.equal(deckShell?.status(), 200, 'the Ilima deck test must receive the public app shell');
+      await ilimaDeckPage.getByRole('button', { name: '20枚デッキ編成' }).click({ timeout: TIMEOUT });
+      await ilimaDeckPage.waitForFunction(() => !!document.getElementById('pool-grid'), null, { timeout: TIMEOUT });
+
+      const ilimaDeckResult = await ilimaDeckPage.evaluate(async () => {
+        const supplement = eval('CARD_DATA_SUPPLEMENT');
+        for (const setCode of ['a1', 'a2', 'a2a', 'a2b', 'a3']) {
+          await supplement.loadSet(setCode, false);
+        }
+        const cards = eval('CARDS');
+        const builder = eval('deckBuilder');
+        const manager = eval('accountMgr');
+        const isRareCandyCard = eval('isRareCandyCard');
+        const recipe = [
+          { printId:'A1-211', count:2, name:'カビゴン' },
+          { printId:'A1-183', count:2, name:'ミニリュウ' },
+          { printId:'A1-185', count:2, name:'カイリュー' },
+          { printId:'A2b-035', count:1, name:'ギラティナex' },
+          { printId:'A3-066', count:1, name:'オドリドリ' },
+          { printId:'A2a-072', count:1, name:'カイ', effect:'t_kai' },
+          { printId:'A2b-069', count:1, name:'ナンジャモ', effect:'t_iono' },
+          { printId:'A3-149', count:2, name:'イリマ', effect:'t_ilima' },
+          { cardId:'t_prof_research', count:2, name:'博士の研究' },
+          { printId:'A2-147', count:2, name:'大きなマント', effect:'t_giant_cape' },
+          { cardId:'t_pokeball', count:2, name:'モンスターボール' },
+          { printId:'A3-144', count:2, name:'ふしぎなアメ', rareCandy:true }
+        ];
+        const originalDeck = [...(builder.tempDeck || [])];
+        const originalEnergy = [...(builder.tempEnergies || ['Fire'])];
+        const originalName = builder.tempName;
+        const oldCollection = new Map();
+        const resolve = item => item.cardId
+          ? cards.find(card => card?.id === item.cardId) || null
+          : cards.find(card => String(card?.catalogKey || '').toUpperCase() === item.printId.toUpperCase()) || null;
+        const items = recipe.map(item => {
+          const card = resolve(item);
+          if (!card) throw new Error('Required Game8 deck card is missing: ' + (item.printId || item.cardId));
+          if (!oldCollection.has(card.id)) {
+            oldCollection.set(card.id, {
+              exists: Object.prototype.hasOwnProperty.call(manager.data.collection, card.id),
+              value: manager.data.collection[card.id]
+            });
+          }
+          return {
+            ...item, id:card.id, category:card.category, subType:card.subType || null,
+            collectionOnly:!!card.collectionOnly, gameplayReusedFromPrint:card.gameplayReusedFromPrint || null,
+            effectId:card.playableEffectCardId || null,
+            dataVerificationStatus:card.dataVerificationStatus || null,
+            conflicts:card.dataVerificationConflicts || [],
+            attacks:(card.attacks || []).map(attack => ({
+              name:attack.jpName || attack.name, costComplete:attack.costComplete === true,
+              unsupported:!!attack.unsupportedEffect, damage:attack.damageLabel || '',
+              hasGenericEffect:!!attack.genericEffect
+            })),
+            abilitySupported:!card.ability || !!card.ability.genericEffect,
+            rareCandy:!!item.rareCandy && isRareCandyCard(card)
+          };
+        });
+        try {
+          builder.tempDeck = [];
+          for (const item of items) {
+            if (item.collectionOnly) throw new Error(item.name + ' is still marked collection-only');
+            if (item.effect && item.effectId !== item.effect) {
+              throw new Error(item.name + ' is missing its runtime effect alias: ' + JSON.stringify(item));
+            }
+            if (item.rareCandy && !item.rareCandy) throw new Error('Rare Candy handler is not recognized');
+            if (item.category === 'Pokemon') {
+              const card = cards.find(entry => entry.id === item.id);
+              if (!card.attacks?.length || card.attacks.some(attack =>
+                !attack || attack.costComplete !== true || attack.unsupportedEffect ||
+                (!String(attack.damageLabel ?? '').trim() && !attack.genericEffect))) {
+                throw new Error(item.name + ' has an unimplemented attack or Energy cost: ' + JSON.stringify(item));
+              }
+              if (!item.abilitySupported) throw new Error(item.name + ' has an unimplemented Ability');
+              if (item.conflicts.length) throw new Error(item.name + ' has conflicting gameplay fields: ' + item.conflicts.join(','));
+            }
+            manager.data.collection[item.id] = item.count;
+            for (let copy=0; copy<item.count; copy++) await builder.addCard(item.id);
+          }
+          const ownershipIssues = builder.getOwnershipIssues(builder.tempDeck);
+          const deck = [...builder.tempDeck];
+          builder.tempName = 'Game8 イリマデッキ smoke';
+          if (deck.length !== 20) throw new Error('Expected 20 cards but added ' + deck.length);
+          if (ownershipIssues.length) throw new Error('Deck builder reports ownership/availability issues: ' + JSON.stringify(ownershipIssues));
+          builder.saveDeck();
+          const saved = manager.data.decks[manager.data.activeDeckSlot || 0];
+          if (saved.cards.length !== 20) throw new Error('Saved deck does not contain 20 cards');
+          return {
+            setsLoaded:['a1','a2','a2a','a2b','a3'].every(code => supplement.gameplayLoaded.has(code)),
+            cards:items, added:deck.length, ownershipIssues, savedDeckCount:saved.cards.length,
+            exactCounts:recipe.map(item => ({name:item.name,count:deck.filter(id=>id===resolve(item).id).length}))
+          };
+        } finally {
+          for (const [id,entry] of oldCollection) {
+            if (entry.exists) manager.data.collection[id]=entry.value;
+            else delete manager.data.collection[id];
+          }
+          builder.tempDeck = originalDeck;
+          builder.tempEnergies = originalEnergy;
+          builder.tempName = originalName;
+          builder.render();
+        }
+      });
+      assert.equal(ilimaDeckResult.setsLoaded, true, 'all Game8 deck expansion gameplay shards must load');
+      assert.equal(ilimaDeckResult.added, 20, 'the exact Game8 Ilima deck must add 20 cards');
+      assert.equal(ilimaDeckResult.savedDeckCount, 20, 'the 20-card Ilima deck must save successfully');
+      assert.deepEqual(ilimaDeckResult.ownershipIssues, [], 'all 20 deck cards must pass the real deck ownership/playability check');
+      assert.ok(ilimaDeckResult.cards.every(card => !card.collectionOnly),
+        'every card in the Game8 Ilima deck must be available to the real deck builder: ' + JSON.stringify(ilimaDeckResult.cards));
+      console.log('[Game8 Ilima deck UI smoke] SUCCESS: ' + JSON.stringify(ilimaDeckResult));
+    } finally {
+      await ilimaDeckContext.close();
+    }
+
     // Navigate through the same home-screen button a user would press.
     await page.getByRole('button', { name: /拡張パック開封/ }).first().click({ timeout: TIMEOUT });
     await page.waitForFunction(() => {
