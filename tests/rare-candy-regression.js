@@ -62,7 +62,7 @@ const assert = require('node:assert/strict');
     'alternate Rare Candy print A4b-379 must be recognized by Japanese detail');
   assert.equal(helpers.isRareCandyCard({ id: 'trainer_other', name: '博士の研究' }), false,
     'unrelated Trainers must not be treated as Rare Candy');
-  assert.match(runtimeHtml, /escapeHtml\\(JSON\\.stringify\\(o\\.evoCardId\\)\\)/,
+  assert.ok(runtimeHtml.includes('escapeHtml(JSON.stringify(o.evoCardId))'),
     'Rare Candy target IDs must be HTML-escaped before entering the inline click attribute');
   assert.equal(helpers.getRareCandyStage({ stage: null, jpDetail: { stageJa: '２進化' } }), 'Stage2',
     'full-width Japanese evolution labels must normalize to Stage 2');
@@ -99,9 +99,9 @@ const assert = require('node:assert/strict');
   const timingStart = runtimeHtml.indexOf('      isFirstTurnFor(side) {');
   const timingEnd = runtimeHtml.indexOf('      canUseSupporter(side) {', timingStart);
   assert.ok(timingStart >= 0 && timingEnd > timingStart, 'the real turn/evolution timing methods must exist');
-  const timingMethods = new Function('RULES',
+  const timingMethods = new Function('RULES', 'CARD_MAP',
     'return ({' + runtimeHtml.slice(timingStart, timingEnd) + '\n});'
-  )({ NO_EVOLVE_ON_OWN_FIRST_TURN: true });
+  )({ NO_EVOLVE_ON_OWN_FIRST_TURN: true }, CARD_MAP);
 
   const optionsStart = runtimeHtml.indexOf('      getRareCandyOptions(side) {');
   const optionsEnd = runtimeHtml.indexOf('      resolveRareCandy(side, evoCardId', optionsStart);
