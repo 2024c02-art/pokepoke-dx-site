@@ -53,7 +53,7 @@ async function gotoReadyApp(page) {
       const cards = eval('CARDS');
       const cardMap = eval('CARD_MAP');
       const supplement = eval('CARD_DATA_SUPPLEMENT');
-      const battle = eval('battle');
+      const game = eval('battle');
       const dratini = cards.find(card => card?.catalogKey === 'A1-183');
       const dragonite = cards.find(card => card?.catalogKey === 'A1-185');
       const candy = cards.find(card => card?.catalogKey === 'A3-144');
@@ -77,45 +77,43 @@ async function gotoReadyApp(page) {
       // suppressed; the Item, preload, eligibility, evolution and discard methods
       // remain the production implementations.
       const original = {
-        p: battle.p, o: battle.o, phase: battle.phase, currentSide: battle.currentSide,
-        turn: battle.turn, isFirstTurnPlayer: battle.isFirstTurnPlayer,
-        sessionId: battle.sessionId, over: battle.over, actionLocked: battle.actionLocked,
-        pendingRareCandy: battle.pendingRareCandy, render: battle.render,
-        log: battle.log, showCutin: battle.showCutin
+        p: game.p, o: game.o, phase: game.phase, currentSide: game.currentSide,
+        turn: game.turn, isFirstTurnPlayer: game.isFirstTurnPlayer,
+        sessionId: game.sessionId, over: game.over, actionLocked: game.actionLocked,
+        pendingRareCandy: game.pendingRareCandy, render: game.render,
+        log: game.log, showCutin: game.showCutin
       };
-      const oldSoundRarePull = eval('sound').rarePull;
-      const oldVfxBurst = eval('battleVfx').triggerBurst;
 
       const dratiniInstance = {
         cardId: dratini.id, hp: Number(dratini.hp), maxHp: Number(dratini.hp),
         turnPlayed: 0, energies: [], under: [], status: null,
         statusEffects: [], statusUntilTurn: 0, temporaryFlags: {}
       };
-      battle.p = {
+      game.p = {
         active: null, bench: [dratiniInstance],
         hand: [dragonite.id, candy.id], discard: [], deck: [],
         energyTypes: ['Water', 'Lightning'], currentEnergy: null, nextEnergy: null,
         supporterUsed: false, trainerBlockedUntilTurn: 0, itemBlockedUntilTurn: 0
       };
-      battle.o = {
+      game.o = {
         active: null, bench: [], hand: [], discard: [], deck: [],
         energyTypes: ['Fire'], currentEnergy: null, nextEnergy: null
       };
-      battle.phase = 'play';
-      battle.currentSide = 'player';
-      battle.turn = 3;
-      battle.isFirstTurnPlayer = true;
-      battle.sessionId = Number(battle.sessionId || 0) + 100;
-      battle.over = false;
-      battle.actionLocked = false;
-      battle.pendingRareCandy = false;
-      battle.render = () => {};
-      battle.log = () => {};
-      battle.showCutin = () => {};
+      game.phase = 'play';
+      game.currentSide = 'player';
+      game.turn = 3;
+      game.isFirstTurnPlayer = true;
+      game.sessionId = Number(game.sessionId || 0) + 100;
+      game.over = false;
+      game.actionLocked = false;
+      game.pendingRareCandy = false;
+      game.render = () => {};
+      game.log = () => {};
+      game.showCutin = () => {};
       eval('sound').rarePull = () => {};
       eval('battleVfx').triggerBurst = () => {};
 
-      const eligibilityBeforeUse = battle.canEvolveInstanceNow('player', dratiniInstance);
+      const eligibilityBeforeUse = game.canEvolveInstanceNow('player', dratiniInstance);
       const stageBeforeLoad = {
         dratini: { category: dratini.category, stage: dratini.stage },
         dragonite: { category: dragonite.category, stage: dragonite.stage, collectionOnly: dragonite.collectionOnly },
@@ -123,7 +121,7 @@ async function gotoReadyApp(page) {
       };
       const loadedBeforeUse = supplement.gameplayLoaded.has('a1');
 
-      await battle.execTrainer('player', 1);
+      await game.execTrainer('player', 1);
 
       const modal = document.getElementById('modal-select');
       return {
@@ -142,9 +140,9 @@ async function gotoReadyApp(page) {
         modalTitle: document.getElementById('modal-select-title')?.textContent || '',
         modalText: document.getElementById('modal-select-grid')?.innerText || '',
         toastText: document.getElementById('toast-container')?.innerText || '',
-        handBeforeConfirm: [...battle.p.hand],
-        pendingRareCandy: battle.pendingRareCandy,
-        actionLocked: battle.actionLocked
+        handBeforeConfirm: [...game.p.hand],
+        pendingRareCandy: game.pendingRareCandy,
+        actionLocked: game.actionLocked
       };
     });
 
@@ -168,15 +166,15 @@ async function gotoReadyApp(page) {
     await page.locator('#modal-select-grid').getByText('ミニリュウから進化').click({ timeout: TIMEOUT });
 
     const finalState = await page.evaluate(() => {
-      const battle = eval('battle');
-      const bench = battle.p.bench[0];
+      const game = eval('battle');
+      const bench = game.p.bench[0];
       return {
         benchCardId: bench?.cardId || null,
         benchUnder: bench?.under || [],
-        hand: [...battle.p.hand],
-        discard: [...battle.p.discard],
-        pendingRareCandy: battle.pendingRareCandy,
-        actionLocked: battle.actionLocked,
+        hand: [...game.p.hand],
+        discard: [...game.p.discard],
+        pendingRareCandy: game.pendingRareCandy,
+        actionLocked: game.actionLocked,
         modalHidden: document.getElementById('modal-select')?.classList.contains('hidden') || false
       };
     });
@@ -195,10 +193,6 @@ async function gotoReadyApp(page) {
       'the real selection modal must close after confirming the evolution');
     assert.deepEqual(pageErrors, [], 'the Rare Candy browser path must not throw page errors');
 
-    await page.evaluate(() => {
-      eval('sound').rarePull = eval('sound').rarePull;
-      eval('battleVfx').triggerBurst = eval('battleVfx').triggerBurst;
-    });
     console.log('Rare Candy public browser integration passed: real A1 data load, legal bench timing, UI target selection, Dragonite evolution and Item discard.');
   } catch (error) {
     console.error('[Rare Candy browser smoke] FAILED', error);
