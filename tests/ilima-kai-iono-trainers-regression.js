@@ -1,0 +1,134 @@
+'use strict';
+
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const {patchIlimaKaiIonoTrainers}=require('../functions/ilima-kai-iono-trainers.mjs');
+const source=fs.readFileSync('index.html','utf8');
+const html=patchIlimaKaiIonoTrainers(source);
+assert.notEqual(html,source,'the Ilima/Kai/Iono/Tool patch must apply');
+assert.equal(patchIlimaKaiIonoTrainers(html),html,'the patch must be idempotent');
+assert.match(html,/effectId==='t_ilima'/,'Ilima must have its own resolution path');
+assert.match(html,/effectId === 't_kai'/,'Kai must have its own resolution path');
+assert.match(html,/effectId==='t_iono'/,'Iono must have its own resolution path');
+assert.match(html,/inst\.energies\.includes\('Water'\)/,'Kai must target Pokémon with attached Water Energy, regardless of Pokémon type');
+assert.match(html,/opponentCount=opp\.hand\.length/,'Iono must count the opponent hand before shuffling');
+assert.match(html,/playableEffectCardId==='t_giant_cape'\?20:0/,'Giant Cape must supply exactly 20 additional HP');
+assert.match(html,/maxHp !== Number\(card\.hp\) \+ toolHpBonus/,'online validation must allow only the attached Giant Cape HP bonus');
+
+const cards={
+  ilima:{id:'ilima',name:'イリマ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_ilima'},
+  kai:{id:'kai',name:'カイ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kai'},
+  iono:{id:'iono',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
+  cape:{id:'cape',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
+  snorlax:{id:'snorlax',name:'カビゴン',category:'Pokemon',type:'Colorless',hp:150},
+  dragonite:{id:'dragonite',name:'カイリュー',category:'Pokemon',type:'Dragon',hp:160},
+  dratini:{id:'dratini',name:'ミニリュウ',category:'Pokemon',type:'Dragon',hp:70}
+};
+const getName=card=>card?.name||'カード';
+const quietSound={draw(){},energy(){}};
+const ui={toast(){},openSelectModal(){}};
+
+function extractMethod(source,startMarker,endMarker,name,bindings=[]){
+  const start=source.indexOf(startMarker);
+  const end=source.indexOf(endMarker,start);
+  assert.ok(start>=0&&end>start,name+' method must exist');
+  const method=source.slice(start,end).trim();
+  const args=['CARD_MAP','getCardDisplayName','sound','ui','onlineLobby','isRareCandyCard','escapeHtml','TYPE_META'];
+  const values=[cards,getName,quietSound,ui,{conn:{send(){}}},()=>false,value=>String(value||''),{}];
+  return new Function(...args,'return ({'+method+'}).'+name+';')(...values);
+}
+
+const ilima=extractMethod(html,'      resolveIlima(','\n      resolveOpponentActiveSwitch(','resolveIlima');
+const board={
+  hand:['ilima','spare'],
+  discard:[],
+  active:{cardId:'snorlax',hp:110,maxHp:150,energies:['Water','Lightning'],tool:'cape',under:['dratini']},
+  bench:[{cardId:'dragonite',hp:120,maxHp:160,energies:[],tool:null,under:[]}],
+  supporterUsed:false
+};
+const logs=[];
+const battle={
+  p:board,o:{},over:false,isOnlineP2P:false,
+  canUseSupporter:()=>true,
+  log:value=>logs.push(value),
+  render(){},
+  syncToPeer(){},
+};
+assert.equal(ilima.call(battle,'player','active',0,0),true,'Ilima should return a damaged Colorless Active Pokémon when a replacement is available');
+assert.deepEqual(board.hand,['spare','snorlax','dratini'],'the Pokémon and its evolution stack should return to hand');
+assert.deepEqual(board.discard,['ilima','cape'],'Ilima and the attached Tool should be discarded; attached Energy leaves play');
+assert.equal(board.active.cardId,'dragonite','the selected Benched Pokémon must replace the returned Active');
+assert.equal(board.bench.length,0);
+assert.equal(board.supporterUsed,true);
+assert.ok(logs.some(line=>line.includes('イリマ')));
+
+const undamagedBoard={
+  hand:['ilima'],discard:[],
+  active:{cardId:'snorlax',hp:150,maxHp:150,energies:[],tool:null,under:[]},
+  bench:[{cardId:'dragonite',hp:120,maxHp:160,energies:[],tool:null,under:[]}],
+  supporterUsed:false
+};
+assert.equal(ilima.call({...battle,p:undamagedBoard},'player','active',0,0),false,
+  'Ilima must not return an undamaged Pokémon');
+assert.deepEqual(undamagedBoard.hand,['ilima'],'an invalid Ilima target must not consume the Supporter');
+
+const activeWithoutReplacement={
+  hand:['ilima'],discard:[],
+  active:{cardId:'snorlax',hp:100,maxHp:150,energies:[],tool:null,under:[]},
+  bench:[],supporterUsed:false
+};
+assert.equal(ilima.call({...battle,p:activeWithoutReplacement},'player','active',0,0),false,
+  'Ilima must not remove the only Active Pokémon');
+
+const execTrainer=extractMethod(html,'      async execTrainer(side, hIdx) {','\n      resolveIlima(','execTrainer');
+function makeBoard(hand,active,bench,deck){
+  return {hand:[...hand],discard:[],active,bench:[...bench],deck:[...deck],supporterUsed:false,energyTypes:['Water']};
+}
+const kaiBoard=makeBoard(['kai','spare'],
+  {cardId:'snorlax',hp:40,maxHp:150,energies:['Water']},
+  [{cardId:'dragonite',hp:70,maxHp:160,energies:['Lightning']},{cardId:'dragonite',hp:50,maxHp:160,energies:[]}],
+  ['draw-a']);
+const kaiBattle={
+  p:kaiBoard,o:{hand:[],deck:[]},over:false,actionLocked:false,turn:2,
+  isOnlineP2P:false,canUseSupporter:()=>true,log(){},render(){},shuffle:cards=>cards,
+  drawCards(side,count){const b=side==='player'?this.p:this.o;for(let i=0;i<count&&b.deck.length&&b.hand.length<10;i++)b.hand.push(b.deck.shift());}
+};
+execTrainer.call(kaiBattle,'player',0);
+assert.equal(kaiBoard.active.hp,80,'Kai should heal a Water-Energy-bearing Active Pokémon by 40');
+assert.equal(kaiBoard.bench[0].hp,110,'Kai should heal Water-Energy-bearing Pokémon on the Bench by 40');
+assert.equal(kaiBoard.bench[1].hp,50,'Kai must not heal Pokémon without Water Energy');
+assert.equal(kaiBoard.supporterUsed,true);
+assert.deepEqual(kaiBoard.discard,['kai']);
+
+const ionoBoard=makeBoard(['iono','own-a','own-b'],null,[],['own-deck-a','own-deck-b']);
+const opponentBoard={hand:['opp-a','opp-b'],deck:['opp-deck-a'],discard:[],active:null,bench:[]};
+const ionoBattle={
+  p:ionoBoard,o:opponentBoard,over:false,actionLocked:false,turn:2,
+  isOnlineP2P:false,canUseSupporter:()=>true,log(){},render(){},shuffle:cards=>cards,
+  drawCards(side,count){const b=side==='player'?this.p:this.o;for(let i=0;i<count&&b.deck.length&&b.hand.length<10;i++)b.hand.push(b.deck.shift());}
+};
+execTrainer.call(ionoBattle,'player',0);
+assert.deepEqual(ionoBoard.hand,['own-deck-a','own-deck-b'],'Iono should redraw the same number of cards for the player');
+assert.deepEqual(opponentBoard.hand,['opp-deck-a','opp-a'],'Iono should redraw the opponent’s original hand count');
+assert.equal(ionoBoard.deck.length,0);
+assert.equal(opponentBoard.deck.length,0);
+assert.equal(ionoBoard.supporterUsed,true);
+assert.deepEqual(ionoBoard.discard,['iono']);
+
+const attachTool=extractMethod(html,'      playPokemonTool(side,hIdx,z,i) {','\n      async execTrainer(','playPokemonTool');
+const capeBoard=makeBoard(['cape'],{cardId:'snorlax',hp:150,maxHp:150,energies:[],tool:null},[],[]);
+const capeBattle={p:capeBoard,o:{},over:false,actionLocked:false,phase:'play',currentSide:'player',
+  isOnlineP2P:false,render(){},log(){}};
+assert.equal(attachTool.call(capeBattle,'player',0,'active',0),true);
+assert.equal(capeBoard.active.maxHp,170,'Giant Cape must raise maximum HP by 20');
+assert.equal(capeBoard.active.hp,170,'Giant Cape must also raise current HP by 20');
+assert.equal(capeBoard.active.tool,'cape');
+
+const normalize=extractMethod(html,'      normalizeRemotePokemon(inst) {','\n      normalizeRemoteBoard(','normalizeRemotePokemon');
+const clean=normalize({cardId:'snorlax',hp:165,maxHp:170,energies:[],tool:'cape',turnPlayed:0,under:[]});
+assert.ok(clean,'a valid Giant Cape board snapshot must pass remote validation');
+assert.equal(clean.maxHp,170);
+assert.equal(normalize({cardId:'snorlax',hp:150,maxHp:170,energies:[],tool:null,turnPlayed:0,under:[]}),null,
+  'the 20 HP bonus must not be accepted without Giant Cape');
+
+console.log('Ilima, Kai, Iono, and Giant Cape regression checks passed.');
