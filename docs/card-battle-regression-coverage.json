@@ -28,6 +28,32 @@
         "ciRun": "47275953816",
         "ciCommit": "fc4e469e084f56fc4754609696cbf1d47546b5ff"
       }
+    },
+    {
+      "printId": "C1-088",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:イカサマ",
+        "targeting:相手のバトルポケモンのワザを選択",
+        "runtime:選択したワザを共通攻撃解決へ引き渡す",
+        "copy-filter:再帰的なワザコピーを選択候補から除外",
+        "cpu:CPUがコピー可能なワザのうち最大ダメージの候補を選択"
+      ],
+      "testFiles": [
+        "tests/card-verification-playability-regression.js",
+        "tests/copy-opponent-active-attack-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/C1/088/high.webp",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/839184",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; C1-088 audited with complete fields, Colorless x2 cost, supported copy effect, and no parser candidate",
+        "ciRun": "47276419228",
+        "ciCommit": "cfc5a81e6ec874fcb3005b7916a52bc578ea3a5b"
+      }
     }
   ]
 }
