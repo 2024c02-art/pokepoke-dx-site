@@ -129,6 +129,11 @@ export function patchCardVerificationPlayability(html) {
           "if(a?.damage!=null&&source?.damageLabel!=null&&normalizedDamage(a.damage)!==normalizedDamage(source.damageLabel)) conflicts.push('ワザダメージ'+(i+1));",
           "if(a?.damage!=null&&String(source?.damageLabel??'').trim()!==''&&normalizedDamage(a.damage)!==normalizedDamage(source.damageLabel)) conflicts.push('ワザダメージ'+(i+1));",
           "do not compare a missing fixed-damage field for attacks whose damage is in the effect text"
+        ],
+        [
+          ": text.replace(/相手のポケモンからワザのダメージを受けた/g,'');",
+          ": text.replace(/[「」『』]/g,'').replace(/相手のポケモンからワザのダメージを受けた/g,'');",
+          "normalize Japanese quote marks around Pokémon names before comparing effect targets"
         ]
       ]
     },
