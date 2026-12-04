@@ -25,15 +25,16 @@ A print counts as a **complete pass only when all three gates pass**. Reprints a
 
 ## Latest strict three-gate audit — 2026-12-04
 
-- Audited main commit: `238dee7c78f014679710a9a0e923e9ef36bc5eec`.
-- GitHub Actions: [Regression tests and strict card audit run 47284875523](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47284875523) — **success**.
+- Audited main commit: `df509770aa2d30ded99c805c13b221880d8946e0`.
+- GitHub Actions: [Regression tests and strict card audit run 47286380493](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47286380493) — **success**.
 - Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
-- Strict complete passes: **3** — A4-031 マグカルゴ, A4-050 マリルリ, and C1-088 ゾロアーク. All three pass exact-print, production gameplay, and card-specific battle-regression gates.
-- Japanese field-complete candidates awaiting exact-print review: **1,541**. This is not a confirmed complete-pass count.
+- Strict complete passes: **5** — A4-031 マグカルゴ, A4-050 マリルリ, A2-032 イノムー, A2-033 マンムー, and C1-088 ゾロアーク. All five pass exact-print, production gameplay, and card-specific battle-regression gates.
+- Japanese field-complete candidates awaiting exact-print review: **1,539**. This is not a confirmed complete-pass count.
 - Prints with required Japanese detail gaps: **2,338**.
 - Gameplay upper-bound eligible within the current 3,882-print catalogue: **2,348**. This is not a strict implementation pass.
 - Test files containing a card print ID: **1,308**. This is discovery-only evidence, not proof of battle coverage.
-- Reviewed per-print evidence manifest entries: **3**.
+- Reviewed per-print evidence manifest entries: **5**.
+- A2-033 ミマンムー's Frosty Flattening printed cost was corrected from the incorrect embedded Water ×3 + Colorless ×1 to the card image's Water ×2 + Colorless ×2. The correction is guarded against the exact legacy value and has its own regression.
 - The strict audit artifact is uploaded as `card-complete-pass-audit` in the linked CI run. Do not substitute diagnostic candidate counts for the strict complete-pass count.
 
 ## Previous field-completeness and effect audit — 2026-12-03
