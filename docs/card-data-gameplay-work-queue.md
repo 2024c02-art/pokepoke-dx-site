@@ -25,16 +25,16 @@ A print counts as a **complete pass only when all three gates pass**. Reprints a
 
 ## Latest strict three-gate audit — 2026-12-04
 
-- Audited main commit: `a5e226722b31d1d6e4fcdd9bda70551fbb1e9270`.
-- GitHub Actions: [Regression tests and strict card audit run 47276574071](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47276574071) — **success**.
+- Audited main commit: `238dee7c78f014679710a9a0e923e9ef36bc5eec`.
+- GitHub Actions: [Regression tests and strict card audit run 47284875523](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47284875523) — **success**.
 - Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
-- Strict complete passes: **2** — A4-031 マグカルゴ and C1-088 ゾロアーク. Both pass all three gates with exact-print evidence and traceable battle regressions.
-- Japanese field-complete candidates awaiting exact-print review: **1,542**. This is a candidate count, not confirmed exact-print verification.
+- Strict complete passes: **3** — A4-031 マグカルゴ, A4-050 マリルリ, and C1-088 ゾロアーク. All three pass exact-print, production gameplay, and card-specific battle-regression gates.
+- Japanese field-complete candidates awaiting exact-print review: **1,541**. This is not a confirmed complete-pass count.
 - Prints with required Japanese detail gaps: **2,338**.
 - Gameplay upper-bound eligible within the current 3,882-print catalogue: **2,348**. This is not a strict implementation pass.
 - Test files containing a card print ID: **1,308**. This is discovery-only evidence, not proof of battle coverage.
-- Reviewed per-print evidence manifest entries: **2**.
-- The strict audit artifact is uploaded as `card-complete-pass-audit` in the linked CI run. Do not substitute any diagnostic candidate count for the strict complete-pass count.
+- Reviewed per-print evidence manifest entries: **3**.
+- The strict audit artifact is uploaded as `card-complete-pass-audit` in the linked CI run. Do not substitute diagnostic candidate counts for the strict complete-pass count.
 
 ## Previous field-completeness and effect audit — 2026-12-03
 
