@@ -190,6 +190,16 @@ export function patchCardVerificationPlayability(html) {
           "allow only exact-print verified no-Weakness Pokémon through gameplay completeness"
         ],
         [
+          "const newRecords=[];",
+          "const trainerEffectIds={'A2a-072':'t_kai','A2a-087':'t_kai','A2b-069':'t_iono','A2b-088':'t_iono','A3-149':'t_ilima','A3-191':'t_ilima','A2-147':'t_giant_cape'};\n          const newRecords=[];",
+          "register source-verified Trainer effects and the Giant Cape Tool for exact Japanese prints"
+        ],
+        [
+          "              }else if(playablePokemon && !unlockedDeckNr.has(gameNumber)){",
+          "              }else if(category==='Trainer'&&card&&trainerEffectIds[record.key]){\n                card.category='Trainer';card.subType=subtype;card.playableEffectCardId=trainerEffectIds[record.key];card.collectionOnly=false;card.detailStatus='available';if(gameNumber)unlockedDeckNr.add(gameNumber);\n              }else if(playablePokemon && !unlockedDeckNr.has(gameNumber)){",
+          "unlock only Trainer prints with explicit matching runtime handlers"
+        ],
+        [
           "            if(!g) continue;",
           "            if(!g){\n              const printDetail=JAPANESE_CARD_DETAILS[record.key]||card?.jpDetail||null;\n              const printFingerprint=getJapanesePrintGameplayFingerprint(printDetail);\n              const playablePeer=printFingerprint?CARDS.find(candidate=>candidate!==card&&candidate.category==='Pokemon'&&candidate.collectionOnly===false&&candidate.deckBuilderNr!=null&&getJapanesePrintGameplayFingerprint(candidate.jpDetail)===printFingerprint):null;\n              if(playablePeer&&card) inheritPlayablePokemonReprint(card,playablePeer);\n              continue;\n            }",
           "reuse fully matching verified Japanese print data when a gameplay shard omits an alternate print"
