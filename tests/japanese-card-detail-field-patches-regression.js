@@ -20,6 +20,22 @@ const assert=require('node:assert/strict');
   const details=JSON.parse(JSON.stringify(raw));
   applyJapaneseCardDetailFieldPatches(details);
 
+  // A2-033's printed Frosty Flattening cost is Water x2 + Colorless x2.
+  // The embedded Japanese record had Water x3 + Colorless x1; replace only that
+  // exact known legacy value, and reject any unrelated/unknown prior definition.
+  assert.deepEqual(raw['A2-033'].attacks,[{
+    name:'フロストダンプ',damage:120,effect:'',cost:{'水':3,'無':1}
+  }],'A2-033 legacy cost is the specific audited value being corrected');
+  assert.deepEqual(japaneseCardDetailFieldPatches['A2-033'].replaceAttackListFrom,raw['A2-033'].attacks,
+    'A2-033 replacement must be guarded by the exact prior Japanese attack record');
+  assert.deepEqual(details['A2-033'].attacks,[{
+    name:'フロストダンプ',damage:120,effect:'',cost:{'水':2,'無':2}
+  }],'A2-033 must use the printed Water x2 + Colorless x2 attack cost');
+  const unexpectedA2Details=JSON.parse(JSON.stringify(raw));
+  unexpectedA2Details['A2-033'].attacks[0].cost={'水':2,'無':1};
+  assert.throws(()=>applyJapaneseCardDetailFieldPatches(unexpectedA2Details),/conflicting attack list/,
+    'A2-033 patch must refuse any unreviewed prior attack-cost mismatch');
+
   const verifiedTrainerTools={
     'A3-146':['どくバリ','ポケモンのどうぐ','このカードをつけているポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、ワザを使ったポケモンをどくにする。'],
     'A3-147':['リーフマント','ポケモンのどうぐ','このカードをつけている草ポケモンの最大HPを+30する。']
