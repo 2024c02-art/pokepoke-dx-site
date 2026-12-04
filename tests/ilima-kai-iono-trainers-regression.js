@@ -86,7 +86,7 @@ function makeBoard(hand,active,bench,deck){
 }
 const kaiBoard=makeBoard(['kai','spare'],
   {cardId:'snorlax',hp:40,maxHp:150,energies:['Water']},
-  [{cardId:'dragonite',hp:70,maxHp:160,energies:['Lightning']},{cardId:'dragonite',hp:50,maxHp:160,energies:[]}],
+  [{cardId:'dragonite',hp:70,maxHp:160,energies:['Water']},{cardId:'dragonite',hp:50,maxHp:160,energies:['Lightning']}],
   ['draw-a']);
 const kaiBattle={
   p:kaiBoard,o:{hand:[],deck:[]},over:false,actionLocked:false,turn:2,
