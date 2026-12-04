@@ -5,9 +5,9 @@ const { buildReport } = require('../scripts/audit-card-complete-pass.js');
 function japaneseFixture(overrides = {}) {
   return {
     summary: { catalogPrints: 2, pokemonPrintRecords: 2 },
-    cataloguePrintIds: ['A1-001', 'A1-002'],
-    pokemonPrintIds: ['A1-001', 'A1-002'],
-    completePokemonDetailIds: ['A1-001', 'A1-002'],
+    cataloguePrintIds: ['TST-001', 'TST-002'],
+    pokemonPrintIds: ['TST-001', 'TST-002'],
+    completePokemonDetailIds: ['TST-001', 'TST-002'],
     trainerPrintIds: [],
     completeTrainerEffectTextIds: [],
     incompletePokemonDetails: [],
@@ -20,26 +20,26 @@ function effectsFixture(overrides = {}) {
   return {
     candidates: [],
     playabilityCards: [
-      { id: 'a1-001', eligible: true, reasons: [], parserCandidates: [] },
-      { id: 'a1-002', eligible: true, reasons: [], parserCandidates: [] }
+      { id: 'tst-001', eligible: true, reasons: [], parserCandidates: [] },
+      { id: 'tst-002', eligible: true, reasons: [], parserCandidates: [] }
     ],
     playability: { pokemonPrints: 2 },
     ...overrides
   };
 }
 const testFiles = [
-  { path: 'tests/a1-001-regression.js', content: "const printId = 'A1-001'; assert.equal(true, true);" },
-  { path: 'tests/a1-002-regression.js', content: "const printId = 'A1-002'; assert.equal(true, true);" }
+  { path: 'tests/tst-001-regression.js', content: "const printId = 'TST-001'; assert.equal(true, true);" },
+  { path: 'tests/tst-002-regression.js', content: "const printId = 'TST-002'; assert.equal(true, true);" }
 ];
 const reviewedEntry = {
-  printId: 'A1-001',
+  printId: 'TST-001',
   reviewed: true,
   reviewedAt: '2026-12-04',
   exactPrintVerified: true,
   gameplayImplemented: true,
   battleRegressionCovered: true,
   coveredEffects: ['attack:Test Attack'],
-  testFiles: ['tests/a1-001-regression.js']
+  testFiles: ['tests/tst-001-regression.js']
 };
 
 let report = buildReport(japaneseFixture(), effectsFixture(), testFiles, { entries: [] });
@@ -50,15 +50,15 @@ assert.equal(report.cards[0].battleRegression.status, 'test-file-reference-only-
 
 report = buildReport(japaneseFixture(), effectsFixture(), testFiles, { entries: [reviewedEntry] });
 assert.equal(report.summary.strictCompletePasses, 1);
-assert.deepEqual(report.completePassIds, ['A1-001']);
+assert.deepEqual(report.completePassIds, ['TST-001']);
 assert.equal(report.cards[0].exactPrintData.status, 'pass');
 assert.equal(report.cards[0].gameplay.status, 'pass');
 assert.equal(report.cards[0].battleRegression.status, 'pass');
 
 report = buildReport(
   japaneseFixture({
-    incompletePokemonDetails: [{ id: 'A1-001', missingFields: ['HP'] }],
-    completePokemonDetailIds: ['A1-002']
+    incompletePokemonDetails: [{ id: 'TST-001', missingFields: ['HP'] }],
+    completePokemonDetailIds: ['TST-002']
   }),
   effectsFixture(), testFiles, { entries: [reviewedEntry] }
 );
@@ -69,10 +69,10 @@ report = buildReport(
   japaneseFixture(),
   effectsFixture({
     playabilityCards: [
-      { id: 'a1-001', eligible: true, reasons: [], parserCandidates: [{ id: 'a1-001', kind: 'attack' }] },
-      { id: 'a1-002', eligible: true, reasons: [], parserCandidates: [] }
+      { id: 'tst-001', eligible: true, reasons: [], parserCandidates: [{ id: 'tst-001', kind: 'attack' }] },
+      { id: 'tst-002', eligible: true, reasons: [], parserCandidates: [] }
     ],
-    candidates: [{ id: 'a1-001', kind: 'attack' }]
+    candidates: [{ id: 'tst-001', kind: 'attack' }]
   }),
   testFiles, { entries: [reviewedEntry] }
 );
@@ -81,7 +81,7 @@ assert.equal(report.summary.strictCompletePasses, 0,
 
 report = buildReport(
   japaneseFixture(), effectsFixture(),
-  [{ path: 'tests/a1-001-regression.js', content: 'assert.equal(true, true);' }],
+  [{ path: 'tests/tst-001-regression.js', content: 'assert.equal(true, true);' }],
   { entries: [reviewedEntry] }
 );
 assert.equal(report.summary.strictCompletePasses, 0,
