@@ -5,8 +5,17 @@ const assert=require('node:assert/strict');
 
 (async()=>{
   const {patchCardVerificationPlayability}=await import('../functions/card-verification-playability.mjs');
+  const {
+    applyJapaneseCardDetailFieldPatches,
+    patchJapaneseCardDetailFields
+  }=await import('../functions/japanese-card-detail-field-patches.mjs');
   const source=fs.readFileSync('index.html','utf8');
-  const html=patchCardVerificationPlayability(source);
+  const html=patchCardVerificationPlayability(patchJapaneseCardDetailFields(source));
+  const detailStart=source.indexOf('const JAPANESE_CARD_DETAILS = ');
+  const detailEnd=source.indexOf(';\\n    const japaneseCardDetail',detailStart);
+  assert.ok(detailStart>=0&&detailEnd>detailStart,'raw Japanese card detail JSON exists');
+  const verifiedJapaneseDetails=JSON.parse(source.slice(source.indexOf('{',detailStart),detailEnd));
+  applyJapaneseCardDetailFieldPatches(verifiedJapaneseDetails);
 
   const fingerprintStart=html.indexOf('function getJapanesePrintGameplayFingerprint(');
   const newline=String.fromCharCode(10);
@@ -26,28 +35,19 @@ const assert=require('node:assert/strict');
   const canUnlock=new Function(html.slice(gateStart,gateEnd)+';return canUnlockSupplementalPokemon;')();
 
   const extractRecord=id=>{
-    const marker='"'+id+'": {';
-    const start=html.indexOf(marker);
-    assert.ok(start>=0,id+' Japanese detail must be embedded');
-    const objectStart=start+marker.indexOf('{');
-    let depth=0,inString=false,escaped=false;
-    for(let i=objectStart;i<html.length;i++){
-      const ch=html[i];
-      if(inString){
-        if(escaped)escaped=false;
-        else if(ch===String.fromCharCode(92))escaped=true;
-        else if(ch==='"')inString=false;
-        continue;
-      }
-      if(ch==='"'){inString=true;continue;}
-      if(ch==='{')depth++;
-      else if(ch==='}'&&--depth===0)return JSON.parse(html.slice(objectStart,i+1));
-    }
-    throw new Error('Unclosed Japanese detail record '+id);
+    const record=verifiedJapaneseDetails[id];
+    assert.ok(record,id+' Japanese detail must be embedded and independently patched');
+    return record;
   };
 
   const first=extractRecord('A1-185');
   const alternate=extractRecord('A1-244');
+  assert.equal(first.attacks[0].damage,'','A1-185 is effect-only after its exact-print correction');
+  assert.equal(alternate.attacks[0].damage,'','A1-244 is effect-only after its exact-print correction');
+  assert.deepEqual(first.retreatEnergyIcons,['無','無','無']);
+  assert.deepEqual(alternate.retreatEnergyIcons,['無','無','無']);
+  assert.equal(first.nationalDexNumber,149);
+  assert.equal(alternate.nationalDexNumber,149);
   assert.equal(first.nameJa,'カイリュー');
   assert.equal(alternate.nameJa,'カイリュー');
   assert.equal(first.identityVerified,true);
@@ -149,6 +149,10 @@ const assert=require('node:assert/strict');
   assert.equal(card.gameplayReusedFromPrint,'A1-185');
   assert.deepEqual(card.dataVerificationCoverage,peer.dataVerificationCoverage,
     'incomplete verification must remain separate from battle playability');
+  assert.equal(canUnlock(card,'Pokemon',dragoniteGameplay,card.attacks,null,'',null),true,
+    'A1-244 must pass the same production playability gate after exact Japanese reprint verification');
+  assert.equal(card.attacks[0].damageLabel,'',
+    'A1-244 reused Draco Meteor must not restore the incorrect base 50 damage');
 
   const mismatchedCard={id:'catalog_A1_244',catalogKey:'A1-244',category:'Pokemon',
     collectionOnly:true,rarity:'AR',jpDetail:different};
