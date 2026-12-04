@@ -38,7 +38,7 @@ const CARD_MAP={
   attackerMetal:{name:'Metal Attacker',category:'Pokemon',type:'Metal',weakness:'None',retreat:1},
   attackerFire:{name:'Fire Attacker',category:'Pokemon',type:'Fire',weakness:'None',retreat:1},
   defender:{name:'Defender',category:'Pokemon',type:'Water',weakness:'None',retreat:1},
-  azumarill:{name:'Azumarill',category:'Pokemon',type:'Water',ability:{genericEffect:thickFat}},
+  'A4-050':{name:'マリルリ',category:'Pokemon',type:'Water',ability:{genericEffect:thickFat}},
   attackerWater:{name:'Water Attacker',category:'Pokemon',type:'Water'},
   attackerLightning:{name:'Lightning Attacker',category:'Pokemon',type:'Lightning'},
 };
@@ -82,7 +82,7 @@ assert.equal(preview('attackerFire'),40,'unlisted types must not receive the tea
 
 // Azumarill's A4-050 Thick Fat reduces incoming attacks from Fire and Water
 // Pokémon only; attacks from other types retain their full damage.
-const thickFatTarget=pokemon('azumarill');
+const thickFatTarget=pokemon('A4-050');
 function thickFatDamage(attackerId){
   const attacker=pokemon(attackerId);
   const board=damageContext(attacker,[],thickFatTarget);
@@ -92,5 +92,14 @@ assert.equal(thickFatDamage('attackerFire'),20,'Thick Fat reduces Fire attack da
 assert.equal(thickFatDamage('attackerWater'),20,'Thick Fat reduces Water attack damage by 30');
 assert.equal(thickFatDamage('attackerLightning'),50,'Thick Fat does not reduce Lightning attack damage');
 assert.equal(thickFatDamage('attackerPsychic'),50,'Thick Fat does not reduce Psychic attack damage');
+
+// Thick Fat also protects the exact print while it is on the Bench, and damage cannot become negative.
+const benchThickFatTarget=pokemon('A4-050');
+const benchBoard=damageContext(pokemon('attackerFire'),[],pokemon('defender'));
+benchBoard.o.bench=[benchThickFatTarget];
+assert.equal(defense.call(benchBoard,benchThickFatTarget,50,'Fire',false),20,
+  'A4-050 Thick Fat also reduces Fire attack damage while Benched');
+assert.equal(defense.call(benchBoard,benchThickFatTarget,20,'Water',false),0,
+  'A4-050 damage reduction must not produce negative damage');
 
 console.log('All Bench defense and multi-type team damage regressions passed.');
