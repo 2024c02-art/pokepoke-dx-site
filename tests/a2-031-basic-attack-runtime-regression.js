@@ -5,7 +5,11 @@ const assert=require('node:assert/strict');
 
 (async()=>{
   const {patchWeaknessPreview}=await import('../functions/weakness-preview.mjs');
-  const html=patchWeaknessPreview(fs.readFileSync('index.html','utf8'));
+  const {patchAttackEffectInitializationOrder}=await import('../functions/attack-effect-initialization-order.mjs');
+  const html=patchAttackEffectInitializationOrder(
+    patchWeaknessPreview(fs.readFileSync('index.html','utf8'))
+  );
+  assert.match(html,/generic attack effect initialization order patch v1/);
 
   function method(name){
     const start=html.indexOf('\n      '+name+'(');
