@@ -209,6 +209,38 @@
         "ciRun": "47336073669",
         "ciCommit": "4d427e22419f20d35dd76735456eecd86e92ec76"
       }
+    },
+    {
+      "printId": "A1-244",
+      "reviewed": true,
+      "reviewedAt": "2026-12-05",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "gameplayInheritedFromPrint": "A1-185",
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "reprint:日本語カード印刷項目をA1-185と独立照合",
+        "reprint-fingerprint:HP・タイプ・進化・弱点・逃げる・ワザ・コスト・効果の一致を確認",
+        "attack:りゅうせいぐん",
+        "attack-cost:水1 + 雷1 + 無色2",
+        "damage:効果のみで基本ダメージなし",
+        "targeting:相手のバトル場とベンチからランダム4回",
+        "weakness:相手バトル場のみ弱点+20",
+        "runtime:別印刷ID A1-244で本番battle.attackを実行"
+      ],
+      "testFiles": [
+        "tests/japanese-card-detail-field-patches-regression.js",
+        "tests/verified-japanese-reprint-playability-regression.js",
+        "tests/dragonite-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/244/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-244",
+        "gameplayPeerPrint": "A1-185",
+        "gameplayReuse": "Exact Japanese print fingerprint equality plus alternate-print production-runtime regression; inheritance allowed only from directly audited A1-185",
+        "ciRun": "47450344625",
+        "ciCommit": "59bf8ee2283560c54901db6f1922bc8acb0b192e"
+      }
     }
   ]
 }
