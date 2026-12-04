@@ -48,7 +48,7 @@ const assert=require('node:assert/strict');
     'A3-149':'t_ilima','A3-191':'t_ilima'
   };
   for(const [printId,effectId] of Object.entries(trainerPrintAliases)){
-    assert.match(html,new RegExp("['\\\"]"+printId+"['\\\"]\\\\s*:\\\\s*['\\\"]"+effectId+"['\\\"]"),
+    assert.match(html,new RegExp("['\\\"]"+printId+"['\\\"]\\s*:\\s*['\\\"]"+effectId+"['\\\"]"),
       printId+' must resolve to the exact implemented Trainer effect');
   }
 
