@@ -1,0 +1,48 @@
+name: Generate static Pages HTML
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'functions/**'
+      - 'index.html'
+      - 'scripts/generate-pages-html.mjs'
+      - 'scripts/pages-runtime-patches.mjs'
+      - '.github/workflows/pages-static-html.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-static-html-main
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate fully patched static app shell
+        env:
+          PAGES_SOURCE_COMMIT: ${{ github.sha }}
+        run: node scripts/generate-pages-html.mjs
+      - name: Commit generated app shell and bypass HTML Worker
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html _routes.json
+          if git diff --cached --quiet; then
+            echo "Static Pages HTML is already up to date."
+            exit 0
+          fi
+          git commit -m "Generate static Pages HTML runtime patches"
+          git push origin HEAD:main

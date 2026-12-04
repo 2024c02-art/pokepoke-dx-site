@@ -12,13 +12,15 @@ async function gotoReadyApp(page, label) {
   let last = null;
   while (Date.now() < deadline) {
     const response = await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    const headers = response?.headers() || {};
+    const runtimeMeta = page.locator('meta[name="pages-runtime-patches"]');
+    const runtimeCommit = await runtimeMeta.getAttribute('data-source-commit').catch(() => null);
+    const patchVersion = await runtimeMeta.getAttribute('content').catch(() => null);
     last = {
       status: response?.status() ?? null,
-      runtimeCommit: headers['x-pages-runtime-commit'] || null,
-      patchCache: headers['x-pages-html-patch-cache'] || null
+      runtimeCommit,
+      patchCache: patchVersion || null
     };
-    if (response?.status() === 200 && last.runtimeCommit &&
+    if (response?.status() === 200 && patchVersion === 'static-v1' &&
         (!EXPECTED_DEPLOY_COMMIT || last.runtimeCommit === EXPECTED_DEPLOY_COMMIT)) {
       console.log('[deployment gate] ' + label + ': ' + JSON.stringify(last));
       return response;
