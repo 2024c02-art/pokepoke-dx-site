@@ -3159,6 +3159,21 @@ const assert=require('node:assert/strict');
   assert.deepEqual([a4Flaaffy.attacks[0].name,a4Flaaffy.attacks[0].damage,a4Flaaffy.attacks[0].cost,a4Flaaffy.attacks[0].effect],
     ['エレキック','50',{'雷':2},'']);
 
+  const verifiedIonoAlternatePrints={
+    'B2a-089':['ナンジャモ','おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。'],
+    'B2a-106':['ナンジャモ','おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。'],
+    'A4b-340':['ナンジャモ','おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。'],
+    'A4b-341':['ナンジャモ','おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。']
+  };
+  for(const [id,[name,effect]] of Object.entries(verifiedIonoAlternatePrints)){
+    const card=details[id];
+    assert.ok(card,id+' Iono alternate print exists');
+    assert.equal(card.nameJa,name,id+' exact Japanese name');
+    assert.equal(card.trainerTypeJa,'サポート',id+' Supporter subtype');
+    assert.equal(card.cardEffectAvailable,true,id+' Japanese effect availability');
+    assert.equal(card.cardEffectText,effect,id+' exact Japanese printed effect');
+  }
+
   const megaBlaziken=details['B1-036'];
   assert.equal(megaBlaziken.hp,210,'Mega Blaziken ex HP');
   assert.equal(megaBlaziken.nationalDexNumber,257,'Mega Blaziken ex Pokédex number');
