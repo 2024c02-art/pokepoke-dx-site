@@ -27,7 +27,7 @@ function patchIlimaKaiIonoTrainers(html) {
 
   patched = patchMethod(patched,
     "      normalizeRemotePokemon(inst) {",
-    "\n      normalizeRemoteSpecialState(",
+    "\n      normalizeRemoteBoard(",
     [
       [
         "        const maxHp = Number(inst.maxHp);\n        const hp = Number(inst.hp);\n        const turnPlayed = Number(inst.turnPlayed);\n        if (!Number.isFinite(maxHp) || maxHp !== Number(card.hp) || !Number.isFinite(hp) || hp < 0 || hp > maxHp || !Number.isInteger(turnPlayed) || turnPlayed < 0 || turnPlayed > 100000) return null;",
