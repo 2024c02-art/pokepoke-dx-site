@@ -4357,7 +4357,27 @@ const japaneseCardDetailFieldPatches = {
       cost: { "水": 1, "無": 2, "雷": 1 }
     }]
   },
-  "A1-244": { nameJa: "カイリュー", weaknessText: "—" },
+  "A1-244": {
+    nameJa: "カイリュー",
+    nationalDexNumber: 149,
+    weaknessText: "—",
+    replaceWeaknessText: [null],
+    retreatCost: 3,
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無"],
+    replaceAttackListFrom: [{
+      name: "りゅうせいぐん",
+      damage: "50",
+      effect: "相手のポケモンがランダムに4回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。",
+      cost: { "水": 1, "無": 2, "雷": 1 }
+    }],
+    attackList: [{
+      name: "りゅうせいぐん",
+      damage: "",
+      effect: "相手のポケモンがランダムに4回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。",
+      cost: { "水": 1, "無": 2, "雷": 1 }
+    }]
+  },
 
   "A1A-032": { nameJa: "ミュウex", weaknessText: "悪", weaknessValue: "+20" },
   "A1A-077": { nameJa: "ミュウex", weaknessText: "悪", weaknessValue: "+20" },
