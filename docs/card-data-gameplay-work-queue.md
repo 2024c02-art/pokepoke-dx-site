@@ -1,6 +1,30 @@
 # Card Data and Gameplay Coverage Work Queue
 
-Generated from the GitHub Actions audits on 2026-12-03 (main).
+Generated from the GitHub Actions audits; latest baseline refreshed on 2026-12-04 (main).
+
+## Strict complete-pass standard — adopted 2026-12-04
+
+The official progress metric is now the three-gate standard in [card-complete-pass-standard.md](card-complete-pass-standard.md):
+
+1. Exact Japanese print-data verification: no missing required fields, no conflicts, and exact print identity confirmed.
+2. Gameplay implementation: every attack, Ability, and card-level effect is supported by the production runtime.
+3. Battle regression coverage: every effect family has traceable runtime regression coverage, and the full suite passes on the audited commit.
+
+A print counts as a **complete pass only when all three gates pass**. Reprints are assessed independently.
+
+### Latest baseline — Regression tests run 47259793519 (2026-12-04)
+
+- Audited main commit: `738dc0f28781ba1317832a49338148434531a14b`.
+- Catalogue: **3,882 prints**; no catalogue print IDs lack an embedded Japanese detail record.
+- Pokémon Japanese field completeness: **1,417 / 3,558 complete**, **2,141** have one or more field gaps.
+- Gameplay: **2,852 / 3,072** passed the upper-bound deck-eligibility audit **before exact Japanese print conflicts are applied**. This is not a complete-pass count.
+- Effect parser: **219 provisional candidates** (**168 attacks, 51 Abilities**); candidates require card-specific runtime review before being classified as unsupported.
+- Trainer Japanese effect text: **127 / 324 complete**, **197** have effect-text gaps.
+- Regression tests and both data/effect audit steps completed successfully.
+- **Strict three-gate complete-pass count: not yet measured.** Existing reports do not yet join exact-print verification, production gameplay support, and per-effect runtime regression coverage by print ID. Do not substitute any of the counts above for it.
+
+## Previous field-completeness and effect audit — 2026-12-03
+
 
 ## Latest field-completeness and effect audit — 2026-12-03
 
@@ -21,8 +45,8 @@ This snapshot supersedes older progress counts below where they conflict. It dis
 - Pokémon records missing Retreat Cost data: **2,125**
 - Ability entries missing one or more required fields: **292**
 - Trainer print records: **324**
-- Trainer print records with non-empty effect text: **123**
-- Trainer print records with effect-text gaps: **201**
+- Trainer print records with non-empty effect text: **127**
+- Trainer print records with effect-text gaps: **197**
 
 These are **field-completeness review candidates**, not proof that every null/empty field is incorrect on the printed card. In particular, a blank field must be checked against the matching Japanese print before filling it; never infer Retreat Cost, Weakness, Energy cost, or effect text. The audit artifact lists the exact print IDs and missing fields. The four embedded records outside the current catalogue are not counted as catalogue coverage.
 
