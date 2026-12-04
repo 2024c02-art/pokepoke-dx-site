@@ -78,7 +78,7 @@ const assert=require('node:assert/strict');
 
   // A4-031 Magcargo: exact Japanese print fields, effect semantics, and gameplay data must agree.
   const detailStart=html.indexOf('const JAPANESE_CARD_DETAILS = ');
-  const detailEnd=html.indexOf(';\\n    const japaneseCardDetail',detailStart);
+  const detailEnd=html.indexOf(';\n    const japaneseCardDetail',detailStart);
   assert.ok(detailStart>=0&&detailEnd>detailStart,'Japanese print detail cache must exist');
   const japaneseDetails=JSON.parse(html.slice(html.indexOf('{',detailStart),detailEnd));
   const magcargoDetail={...japaneseDetails['A4-031']};
