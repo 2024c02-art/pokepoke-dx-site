@@ -47,3 +47,16 @@ jobs:
           name: card-effect-support-audit
           path: ${{ runner.temp }}/card-effect-support-audit.json
           if-no-files-found: warn
+      - name: Audit strict three-gate card completion
+        run: |
+          node scripts/audit-card-complete-pass.js \
+            --japanese "$RUNNER_TEMP/japanese-card-detail-coverage.json" \
+            --effects "$RUNNER_TEMP/card-effect-support-audit.json" \
+            --json "$RUNNER_TEMP/card-complete-pass-audit.json"
+      - name: Upload strict three-gate card completion report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: card-complete-pass-audit
+          path: ${{ runner.temp }}/card-complete-pass-audit.json
+          if-no-files-found: warn
