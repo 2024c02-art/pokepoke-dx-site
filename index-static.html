@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="03fc413109d393a8ca7d8e81ac06575c48741c43">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="147aa765d22ecdc400da03c27a4dca2c7acc8c25">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -119427,7 +119427,7 @@ const PACK_CATALOG_DATA = {
       }else if(enDetail.category==='Trainer'){
         if(!String(sourceText||'').trim()) missing.push('trainer text');
       }else missing.push('category');
-      if(japaneseDetail&&enDetail.category==='Pokemon'&&(sourceAbility||normalText(sourceText))&&jp.cardEffectAvailable!==true) coverage.push('日本語効果文は参照データに未登録の項目あり');
+      if(japaneseDetail&&enDetail.category==='Pokemon'&&((sourceAbility&&(jpAbilities.length!==1||!normalText(jaAbilityText)))||normalText(sourceText))&&jp.cardEffectAvailable!==true) coverage.push('日本語効果文は参照データに未登録の項目あり');
       if(!japaneseDetail) coverage.push('日本語カード詳細は未収録');
       card.dataVerificationMissingFields=[...new Set(missing)];
       card.dataVerificationConflicts=[...new Set(conflicts)];
