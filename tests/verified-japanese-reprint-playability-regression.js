@@ -11,6 +11,7 @@ const assert=require('node:assert/strict');
   }=await import('../functions/japanese-card-detail-field-patches.mjs');
   const source=fs.readFileSync('index.html','utf8');
   const html=patchCardVerificationPlayability(patchJapaneseCardDetailFields(source));
+  const detailStart=source.indexOf('const JAPANESE_CARD_DETAILS = ');
   const detailObjectStart=source.indexOf('{',detailStart);
   let detailDepth=0,detailQuote='',detailEscaped=false,detailObjectEnd=-1;
   for(let i=detailObjectStart;i<source.length;i++){
