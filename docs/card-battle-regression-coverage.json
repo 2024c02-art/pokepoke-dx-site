@@ -165,9 +165,7 @@
       ],
       "testFiles": [
         "tests/a2-031-basic-attack-runtime-regression.js",
-        "tests/attack-effect-initialization-order-regression.js",
-        "tests/card-japanese-detail-a2-029-034-regression.js",
-        "tests/pages-middleware-patch-chain-regression.js"
+        "tests/card-japanese-detail-a2-029-034-regression.js"
       ],
       "evidence": {
         "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A2/031/high.webp",
