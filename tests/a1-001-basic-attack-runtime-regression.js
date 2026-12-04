@@ -50,7 +50,7 @@ const assert=require('node:assert/strict');
   assert.equal(detail.nationalDexNumber,1,'A1-001 printed National Pokédex number must be 0001');
   assert.deepEqual(detail.abilities,[]);
   assert.deepEqual(detail.attacks,[{
-    name:'つるのムチ',damage:40,effect:'',cost:{'草':1,'無':1}
+    name:'つるのムチ',damage:'40',effect:'',cost:{'草':1,'無':1}
   }]);
 
   const CARD_MAP={
