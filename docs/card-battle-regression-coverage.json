@@ -146,6 +146,41 @@
         "ciRun": "47285978179",
         "ciCommit": "931fb595ca175144140859103f665d47c698a931"
       }
+    },
+    {
+      "printId": "A2-031",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:ずつき",
+        "energy-cost:水エネルギー1個＋無色エネルギー1個",
+        "energy-gate:水1個のみでは攻撃不可",
+        "damage:基本40ダメージ",
+        "weakness:相手のバトル場が水弱点なら+20",
+        "runtime:本番battle.attackが最終60ダメージを適用",
+        "energy-retention:通常攻撃では装着エネルギーをトラッシュしない"
+      ],
+      "testFiles": [
+        "tests/a2-031-basic-attack-runtime-regression.js",
+        "tests/attack-effect-initialization-order-regression.js",
+        "tests/card-japanese-detail-a2-029-034-regression.js",
+        "tests/pages-middleware-patch-chain-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A2/031/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A2-031",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/666775",
+        "secondJapaneseReference": "https://gamepedia.jp/pokemon-tcgp/card/3468",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A2-031 audited as Water Basic 60 HP, Metal Weakness, Retreat 2, Headbutt 40 at Water x1 + Colorless x1, no Ability/effect",
+        "ciRun": "47288502916",
+        "ciCommit": "bcc5e6592d56b1cb714592f7b25690d6767b881a",
+        "pagesGenerationRun": "47288502987",
+        "pagesSmokeRun": "47288548513",
+        "pagesCommit": "feabab27144ffadbbe703587a29437055a46df7f"
+      }
     }
   ]
 }
