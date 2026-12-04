@@ -138,7 +138,7 @@ assert.deepEqual(onlineSenderBattle.o.hand,['hidden-1','hidden-2'],
   'the sender must not inspect or modify the opponent private hand directly');
 
 // Online: the sender asks the other client to shuffle its own private hand and redraw the same count.
-const receiveRemoteEffect=extractMethod(html,'      receiveRemoteEffect(msg) {','\\n      receiveRemoteState(','receiveRemoteEffect');
+const receiveRemoteEffect=extractMethod(html,'      receiveRemoteEffect(msg) {','\n      receiveRemoteState(','receiveRemoteEffect');
 const remoteOwnBoard={hand:['remote-a','remote-b'],deck:['remote-deck-a'],discard:[],active:null,bench:[]};
 let remoteAck=false,remoteRevision=0;
 const remoteEffectBattle={
