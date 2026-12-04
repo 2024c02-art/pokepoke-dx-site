@@ -6,6 +6,7 @@ const assert=require('node:assert/strict');
 (async()=>{
   const {patchCardVerificationPlayability}=await import('../functions/card-verification-playability.mjs');
   const {japaneseCardDetailFieldPatches}=await import('../functions/japanese-card-detail-field-patches.mjs');
+  const {japaneseAbilityPatches}=await import('../functions/japanese-ability-patches.mjs');
   const source=fs.readFileSync('index.html','utf8');
   const html=patchCardVerificationPlayability(source);
   assert.notEqual(html,source,'the runtime verification patch must apply');
@@ -149,6 +150,62 @@ const assert=require('node:assert/strict');
   assert.deepEqual(zoroarkCard.dataVerificationCoverage,[]);
   assert.equal(canUnlock(zoroarkCard,'Pokemon',zoroarkEn,[zoroarkAttack],null,'',null),true,
     'C1-088 must remain playable when Foul Play uses the supported opponent-attack-copy resolver');
+
+  // A4-050 Azumarill: exact Japanese Ability detail and English runtime effect must agree.
+  const azumarillDetail={
+    ...japaneseDetails['A4-050'],
+    ...japaneseCardDetailFieldPatches['A4-050'],
+    abilities:japaneseAbilityPatches['A4-050'].map(ability=>({...ability}))
+  };
+  assert.ok(azumarillDetail.identityVerified,'A4-050 identity must be verified against its exact print');
+  assert.equal(azumarillDetail.nameJa,'マリルリ');
+  assert.equal(azumarillDetail.hp,110);
+  assert.equal(azumarillDetail.typeJa,'水');
+  assert.equal(azumarillDetail.stageJa,'1進化');
+  assert.equal(azumarillDetail.nationalDexNumber,184);
+  assert.equal(azumarillDetail.weaknessText,'雷');
+  assert.equal(azumarillDetail.weaknessValue,'+20');
+  assert.equal(azumarillDetail.retreatCost,2);
+  assert.deepEqual(azumarillDetail.attacks,[{
+    name:'しっぽでたたく',cost:{'水':1,'無':2},damage:'60',effect:''
+  }]);
+  assert.deepEqual(azumarillDetail.abilities,[{
+    name:'あついしぼう',
+    effect:'このポケモンが、炎または水ポケモンから受けるワザのダメージを-30する。'
+  }]);
+
+  const abilityParserStart=html.indexOf('      parseGenericAbility(text) {');
+  const abilityParserEnd=html.indexOf('\n      },',abilityParserStart);
+  assert.ok(abilityParserStart>=0&&abilityParserEnd>abilityParserStart,'production generic Ability parser must exist');
+  const abilityParserSource=html.slice(abilityParserStart+6,abilityParserEnd+8);
+  const azumarillEnergyMap={R:'Fire',W:'Water',C:'Colorless'};
+  const parseGenericAbility=new Function('energyMap','return ({'+abilityParserSource+'}).parseGenericAbility;')(azumarillEnergyMap);
+  const azumarillAbilityText='This Pokémon takes −30 damage from attacks from [R] or [W] Pokémon.';
+  const azumarillGenericEffect=parseGenericAbility.call({energyMap:azumarillEnergyMap},azumarillAbilityText);
+  assert.deepEqual(azumarillGenericEffect,{
+    passive:true,passiveDamageReduction:30,passiveDamageReductionTypes:['Fire','Water']
+  },'A4-050 Ability must parse its exact damage amount and both source Pokémon types');
+
+  const azumarillEn={
+    ...baseEn,name:'Azumarill',type:'Water',stage:'Stage1',evolvesFrom:'Marill',
+    hp:110,weakness:'Lightning',retreat:2,gameplayFieldsComplete:true
+  };
+  const azumarillAttack=makeAttack({
+    name:'Tail Smack',cost:['Water','Colorless','Colorless'],costComplete:true,
+    damage:60,damageLabel:'60',text:'',genericEffect:null,unsupportedEffect:false
+  });
+  const azumarillAbility={
+    name:'Thick Fat',text:azumarillAbilityText,genericEffect:azumarillGenericEffect
+  };
+  const azumarillCard={printId:'A4-050'};
+  apply(azumarillCard,azumarillEn,azumarillDetail,[azumarillAttack],azumarillAbility,'');
+  assert.equal(azumarillCard.dataVerificationStatus,'verified',
+    'A4-050 must verify fully when its Japanese Ability text has been patched: '+azumarillCard.dataVerificationIssues.join('、'));
+  assert.deepEqual(azumarillCard.dataVerificationMissingFields,[]);
+  assert.deepEqual(azumarillCard.dataVerificationConflicts,[]);
+  assert.deepEqual(azumarillCard.dataVerificationCoverage,[]);
+  assert.equal(canUnlock(azumarillCard,'Pokemon',azumarillEn,[azumarillAttack],azumarillAbility,'',null),true,
+    'A4-050 must be eligible for the battle deck when its Thick Fat Ability is supported');
 
   // Verify all source-backed Dragonite attack texts against the actual parser.
   const parserStart=html.indexOf('      parseGenericEffect(text) {');
