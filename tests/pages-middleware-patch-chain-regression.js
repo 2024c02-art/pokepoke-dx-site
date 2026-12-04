@@ -13,6 +13,7 @@ const assert=require('node:assert/strict');
     ['random Energy attachment',(await import('../functions/random-energy-attachment.mjs')).patchRandomEnergyAttachment],
     ['Dunsparce evolution discard',(await import('../functions/dunsparce-evolution-energy-discard.mjs')).patchDunsparceEvolutionEnergyDiscard],
     ['random damage to both boards',(await import('../functions/random-both-pokemon.mjs')).patchRandomBothPokemon],
+    ['random opponent Pokémon damage',(await import('../functions/random-opponent-pokemon-damage.mjs')).patchRandomOpponentPokemonDamage],
     ['opponent hand reveal',(await import('../functions/reveal-opponent-hand.mjs')).patchRevealOpponentHand],
     ['opponent Tool discard',(await import('../functions/discard-opponent-tools.mjs')).patchDiscardOpponentTools],
     ['Japanese Ability details',(await import('../functions/japanese-ability-details.mjs')).patchJapaneseAbilityDetails],
@@ -48,6 +49,9 @@ const assert=require('node:assert/strict');
   assert.ok(rawFallback>cdnFallback,'raw GitHub must be the final fallback after jsDelivr, not an earlier primary request');
   assert.match(source,/\{url:pagesUrl,cache:'force-cache'\}[\s\S]*\{url:pagesUrl,cache:'no-store'\}/,
     'the browser must retry the same-origin Pages API before using external mirrors');
+
+  assert.match(html,/Dragonite all-opponent-Pokémon random damage parser v1/,
+    'the Pages patch chain must parse random damage that can target the opponent Active or Bench');
 
   assert.match(html,/verified Japanese card detail field patch v1/,
     'the Pages patch chain must apply verified explicit no-Weakness corrections');
@@ -110,7 +114,7 @@ const assert=require('node:assert/strict');
     'the static patch registry must retain the Time Recall patch module');
   assert.ok(registry.includes('patchAttackEffectInitializationOrder'),
     'the static patch registry must include the generic attack effect initialization fix');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,40,
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,41,
     'the static patch registry must retain all 40 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
