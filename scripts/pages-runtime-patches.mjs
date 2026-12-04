@@ -6,6 +6,7 @@ import { patchIgnoreActiveDefendingEffects } from '../functions/ignore-active-de
 import { patchRandomEnergyAttachment } from '../functions/random-energy-attachment.mjs';
 import { patchDunsparceEvolutionEnergyDiscard } from '../functions/dunsparce-evolution-energy-discard.mjs';
 import { patchRandomBothPokemon } from '../functions/random-both-pokemon.mjs';
+import { patchRandomOpponentPokemonDamage } from '../functions/random-opponent-pokemon-damage.mjs';
 import { patchRevealOpponentHand } from '../functions/reveal-opponent-hand.mjs';
 import { patchDiscardOpponentTools } from '../functions/discard-opponent-tools.mjs';
 import { patchJapaneseAbilityDetails } from '../functions/japanese-ability-details.mjs';
@@ -49,6 +50,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['random Energy attachment', patchRandomEnergyAttachment],
     ['Dunsparce evolution discard', patchDunsparceEvolutionEnergyDiscard],
     ['random damage to both boards', patchRandomBothPokemon],
+    ['random opponent Pokémon damage across both zones', patchRandomOpponentPokemonDamage],
     ['opponent hand reveal', patchRevealOpponentHand],
     ['opponent Tool discard', patchDiscardOpponentTools],
     ['Japanese Ability details', patchJapaneseAbilityDetails],
