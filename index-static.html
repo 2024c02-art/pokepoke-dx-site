@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="5d067cf2bafac65776e0e477878c3612efe3c149">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="fd3784b9a108fcab595a64a033c1267db02a367b">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -119573,7 +119573,7 @@ function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,tex
         if((m=t.match(/^Take (?:a|(\d+)) \[([A-Za-z]+)\] Energy from your Energy Zone and attach it to 1 of your Benched(?: (Basic))?(?: \[([A-Za-z]+)\])? (?:Pokémon|Pokemon)$/i)))return {attachEnergyFromZone:Number(m[1]||1),attachEnergyType:energyTypeFromText(m[2]),attachEnergyTarget:'bench',attachEnergyPokemonStage:m[3]||null,attachEnergyPokemonType:energyTypeFromText(m[4])};
         if((m=t.match(/^Move (all|a|1|\d+)(?: random)?(?: \[([A-Za-z]+)\])? Energy from this (?:Pokémon|Pokemon) to 1 of your Benched (?:Pokémon|Pokemon)$/i)))return {moveEnergyToBench:/^all$/i.test(m[1])?-1:Number(m[1]==='a'?1:m[1]),moveEnergyRandom:/random/i.test(t),moveEnergyType:energyTypeFromText(m[2])};
 
-        if((m=t.match(/^1 of your opponent's (?:Pokémon|Pokemon) is chosen at random\. Do (\d+) damage to it$/i))) return {randomOpponentPokemonDamage:Number(m[1]),randomOpponentPokemonDamageCount:1};
+        /* Dragonite all-opponent-Pokémon random damage parser v1 */\n        if((m=t.match(/^1 of your opponent's (?:Pokémon|Pokemon) is chosen at random (\d+) times?\. For each time a (?:Pokémon|Pokemon) was chosen, do (\d+) damage to it$/i))) return {randomOpponentPokemonDamage:Number(m[2]),randomOpponentPokemonDamageCount:Number(m[1])};\n        if((m=t.match(/^1 of your opponent's (?:Pokémon|Pokemon) is chosen at random\. Do (\d+) damage to it$/i))) return {randomOpponentPokemonDamage:Number(m[1]),randomOpponentPokemonDamageCount:1};
         if((m=t.match(/^1 of your opponent's (?:Benched )?(?:Pokémon|Pokemon) is chosen at random (\d+) times?\. For each time a (?:Pokémon|Pokemon) was chosen, (?:also )?do (\d+) damage to it$/i))) return {randomOpponentPokemonDamage:Number(m[2]),randomOpponentPokemonDamageCount:Number(m[1]),randomOpponentPokemonDamageBenchOnly:/Benched/i.test(t)};
         if((m=t.match(/^This attack (?:also )?does (\d+) damage to 1 of your opponent's (?:Pokémon|Pokemon)(?: that (?:has damage on it|have damage on them))?$/i))) return {opponentPokemonDamage:Number(m[1]),opponentPokemonDamageRequiresDamage:/that (?:has damage on it|have damage on them)/i.test(t)};
         if((m=t.match(/^If your opponent's Active (?:Pokémon|Pokemon) is (Poisoned|Burned|Asleep|Paralyzed|Confused), this attack does (\d+) more damage$/i))) return {bonusIfOpponentStatus:m[1].toLowerCase(),bonusIfOpponentStatusDamage:Number(m[2])};
