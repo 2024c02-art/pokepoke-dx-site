@@ -98,7 +98,7 @@ const assert = require('node:assert/strict');
   const timingEnd = runtimeHtml.indexOf('      canUseSupporter(side) {', timingStart);
   assert.ok(timingStart >= 0 && timingEnd > timingStart, 'the real turn/evolution timing methods must exist');
   const timingMethods = new Function('RULES',
-    'return ({' + runtimeHtml.slice(timingStart, timingEnd) + '\\n});'
+    'return ({' + runtimeHtml.slice(timingStart, timingEnd) + '\n});'
   )({ NO_EVOLVE_ON_OWN_FIRST_TURN: true });
 
   const optionsStart = runtimeHtml.indexOf('      getRareCandyOptions(side) {');

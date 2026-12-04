@@ -59,8 +59,8 @@ const HELPER = `    ${PATCH_MARKER}
       };
       const normalizeStage = value => {
         const raw = String(value || '');
-        return (typeof raw.normalize === 'function' ? raw.normalize('NFKC') : raw)
-          .replace(/[\\s\\u3000]+/g, '').trim();
+        const normalized = typeof raw.normalize === 'function' ? raw.normalize('NFKC') : raw;
+        return normalized.replaceAll(' ', '').replaceAll('　', '').trim();
       };
       return stageMap[normalizeStage(card.stage)] ||
         stageMap[normalizeStage(card.jpDetail?.stageJa)] || null;
