@@ -205,8 +205,12 @@ const assert=require('node:assert/strict');
   }finally{
     global.fetch=originalFetch;
   }
-  const middleware=fs.readFileSync('functions/_middleware.js','utf8');
-  assert.match(middleware,/for \(const \[name, applyPatch\] of htmlPatches\)/,
+  const registry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
+  const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
+  assert.ok(registry.includes('patchPackDataProxyRuntime'),
+    'the static runtime registry must retain the card-data loader patch');
+  assert.ok(generator.includes('for (const [name, applyPatch] of HTML_RUNTIME_PATCHES)') &&
+            generator.includes('catch (error)'),
     'a separate runtime patch failure must not prevent the card-data loader patch');
   assert.match(patched,/カードデータサーバーから取得できず、開封できませんでした/,
     'the failure message must identify the card-data server rather than blame user connectivity');
