@@ -2170,3 +2170,13 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Fixed the Ilima / Iono P2P regression test's newline delimiter so the remote-effect method extraction executes; existing Ilima / Kai / Iono and Giant Cape tests now pass.
 - Existing Dragonite and Rare Candy regression checks continue to pass.
 - Full regression and card-effect audit passed on main in [run 47244720499](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47244720499). The effect audit loaded 26/26 gameplay shards and scanned 3,377 cards; remaining effect-parser candidates are provisional and require per-card runtime comparison.
+
+## Game8 Ilima deck — public 20-card registration verified (2026-12-04)
+- Corrected Japanese effect-target comparison to ignore Japanese corner quotes around card names before detecting the target player. This fixes the false conflict on Oricorio A3-066 (「このポケモンは、相手の『ポケモンex』からワザのダメージを受けない。」 versus the source gameplay text), while preserving the conflict gate for real mismatches.
+- Added an exact Japanese/English Oricorio Safeguard regression: the quoted Pokémon-ex clause must match the opponent target, then the parsed passive Ability prevents attacks from Pokémon ex but does not prevent attacks from non-ex Pokémon.
+- Cloudflare Pages smoke test passed against runtime commit 33c9bae67d9a81f93d664fb94f3d8acaa1812ad6 in run 47246852348 (https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47246852348):
+  - all 5 card-data sets used by the list loaded;
+  - the exact 12-card / 20-card Game8 list added and saved in the real deck builder;
+  - every card was non-collection-only, ownership/playability issues were zero, and the saved deck contained exactly 20 cards with each requested copy count;
+  - Dragonite cold-start add, Water + Lightning dual-Energy selection, Mewtwo/Palkia pack opening and battle attack smoke checks also passed.
+- The current verification panel still records separate comparison warnings for Iono A2b-069 and Rare Candy A3-144 (Trainer effect-kind / effect-quantity comparisons). They are not deck-registration blockers: both runtime handlers were recognized and both cards were included in the saved 20-card deck. Keep these verification-warning cleanups separate from the now-passing playability path.
