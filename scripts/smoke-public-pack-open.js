@@ -415,7 +415,7 @@ async function gotoReadyApp(page, label) {
         try {
           builder.tempDeck = [];
           for (const item of items) {
-            if (item.collectionOnly) throw new Error(item.name + ' is still marked collection-only');
+            if (item.collectionOnly) throw new Error(item.name + ' is still marked collection-only: ' + JSON.stringify(item));
             if (item.effect && item.effectId !== item.effect) {
               throw new Error(item.name + ' is missing its runtime effect alias: ' + JSON.stringify(item));
             }
