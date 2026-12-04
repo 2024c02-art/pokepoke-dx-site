@@ -1,10 +1,17 @@
-const MARKER = "/* generic attack effect initialization order patch v1 */";
+const MARKER = "/* generic attack effect initialization order patch v2 */";
 const LATE_DECLARATION_ANCHOR =
   "        const ge=atk.genericEffect||{};\n        if(Array.isArray(ge.randomizeNextGeneratedEnergyForOpponent)";
 const FIRST_EFFECT_USE_ANCHOR =
   "        if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){";
 const EARLY_DECLARATION =
   "        const ge=atk.genericEffect||{};\n        " + MARKER + "\n";
+const LATE_PROTECTION_DECLARATION =
+  "        const opponentActiveProtected=this.isAttackProtected(opp.active);\n";
+const PRE_DAMAGE_ANCHOR =
+  "        const prev = this.calcDamagePreview(s.active, atk, opp.active, side);\n";
+const EARLY_PROTECTION_DECLARATION =
+  LATE_PROTECTION_DECLARATION +
+  "        // Snapshot the defending Active's protection state before resolving damage.\n";
 
 function replaceExactlyOnce(source, needle, replacement, label) {
   const first = source.indexOf(needle);
@@ -34,6 +41,18 @@ export function patchAttackEffectInitializationOrder(html) {
     FIRST_EFFECT_USE_ANCHOR,
     EARLY_DECLARATION + FIRST_EFFECT_USE_ANCHOR,
     "first generic attack effect reference"
+  );
+  patched = replaceExactlyOnce(
+    patched,
+    LATE_PROTECTION_DECLARATION,
+    "",
+    "late defending Active protection declaration"
+  );
+  patched = replaceExactlyOnce(
+    patched,
+    PRE_DAMAGE_ANCHOR,
+    EARLY_PROTECTION_DECLARATION + PRE_DAMAGE_ANCHOR,
+    "pre-damage calculation"
   );
 
   return patched;
