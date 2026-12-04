@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "policy": "Add an entry only after a human has checked the exact Japanese print, production runtime path, and cited regression assertions. A test-file name or ID text match alone never qualifies.",
+  "entries": []
+}
