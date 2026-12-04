@@ -191,7 +191,7 @@ function extractMethod(source,name,signature){
   assert.equal(applyRemoteReceiverBoard.call(remoteReceiver,remotePayload),true);
   assert.equal(remoteReceiver.p.fireAttackDamageBonus,50);
 
-  for(const path of ['functions/_middleware.js','scripts/audit-card-effect-support.js']){
+  for(const path of ['scripts/pages-runtime-patches.mjs','scripts/audit-card-effect-support.js']){
     const content=fs.readFileSync(path,'utf8');
     assert.match(content,/passionate-voice\.mjs/,'runtime and effect-audit chains must include the shared patch');
   }
