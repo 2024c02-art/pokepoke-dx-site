@@ -128,7 +128,7 @@ const assert=require('node:assert/strict');
   assert.deepEqual(routeConfig.include,['/api/card-data/*'],
     'only card-data API requests should execute the Pages Worker');
 
-  const redirects=fs.readFileSync('_redirects','utf8').split(/\\r?\\n/);
+  const redirects=fs.readFileSync('_redirects','utf8').split('\n');
   assert.ok(redirects.includes('/ /index-static.html 200'),
     'the site root must rewrite to the static app shell');
   assert.ok(redirects.includes('/index.html /index-static.html 200'),

@@ -77,7 +77,7 @@ const assert=require('node:assert/strict');
   assert.match(html,/s\.bench\.forEach\(b => \{ b\.abilityUsed = false; \}\)/,
     'all used Victory Star copies refresh at the beginning of their owner’s next turn');
 
-  const middleware=fs.readFileSync('functions/_middleware.js','utf8');
+  const patchRegistry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
   assert.match(middleware,/import \{ patchVictoryStarReroll \} from '\.\/victory-star\.mjs';/);
   assert.match(middleware,/\['Victory Star coin reroll', patchVictoryStarReroll\]/);
   const octilleryOrder=middleware.indexOf("['Octillery persistent Active attack-failure effect'");
