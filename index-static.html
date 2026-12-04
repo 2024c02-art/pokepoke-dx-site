@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="9a81b61cc3c40b834de84d9762f5697adfeab5c9">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="10f9adbc3f71dd2c8a0f9bef888d269bbd1a4781">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -1600,20 +1600,31 @@
         .map(normalizeEvolutionToken).some(name => knownNames.has(name));
     }
     /* Rare Candy cross-set preload patch v1 */
+    function getRareCandyStage(card) {
+      if (!card) return null;
+      const stageMap = {
+        Basic: 'Basic', Stage1: 'Stage1', Stage2: 'Stage2',
+        'Stage 1': 'Stage1', 'Stage 2': 'Stage2',
+        'たね': 'Basic', '1進化': 'Stage1', '2進化': 'Stage2'
+      };
+      return stageMap[String(card.stage || '')] ||
+        stageMap[String(card.jpDetail?.stageJa || '')] || null;
+    }
+
     function getRareCandyPreloadSetCodes(board, cardMap, supplement) {
       if (!board || !cardMap || !supplement) return [];
-      const cardsOnField = [board.active, ...(Array.isArray(board.bench) ? board.bench : [])]
-        .filter(Boolean)
-        .map(inst => cardMap[inst.cardId])
-        .filter(Boolean);
-      // A hand card can still be a catalogue placeholder before its gameplay shard is loaded.
-      // Do not require category or Stage 2 metadata until after loading its source set.
+      // Only the Stage 2 candidates in hand need gameplay data for this Item.
+      // Loading unrelated field/basic-card shards could make one irrelevant failure cancel Rare Candy.
       const cardsInHand = (Array.isArray(board.hand) ? board.hand : [])
         .map(id => cardMap[id])
-        .filter(card => card && card.category !== 'Trainer');
+        .filter(card => {
+          if (!card || card.category === 'Trainer') return false;
+          const stage = getRareCandyStage(card);
+          return stage === 'Stage2' || (!stage && (card.category === 'Pokemon' || card.category === 'Catalog'));
+        });
       const allowedCodes = Array.isArray(supplement.sourceCodes) ? supplement.sourceCodes : [];
       const loadedCodes = supplement.gameplayLoaded || new Set();
-      return [...new Set([...cardsOnField, ...cardsInHand]
+      return [...new Set(cardsInHand
         .map(card => String(
           card.setCode || card.sourceSet || String(card.catalogKey || '').split('-')[0] || ''
         ).toLowerCase())
