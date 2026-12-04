@@ -5,6 +5,7 @@ const assert=require('node:assert/strict');
 
 (async()=>{
   const {patchCardVerificationPlayability}=await import('../functions/card-verification-playability.mjs');
+  const {japaneseCardDetailFieldPatches}=await import('../functions/japanese-card-detail-field-patches.mjs');
   const source=fs.readFileSync('index.html','utf8');
   const html=patchCardVerificationPlayability(source);
   assert.notEqual(html,source,'the runtime verification patch must apply');
@@ -74,6 +75,49 @@ const assert=require('node:assert/strict');
       assert.equal(trainerCard.japaneseEffectDataVerified,true,printId+' Japanese Trainer effect must be verified');
     }
   }
+
+  // A4-031 Magcargo: exact Japanese print fields, effect semantics, and gameplay data must agree.
+  const detailStart=html.indexOf('const JAPANESE_CARD_DETAILS = ');
+  const detailEnd=html.indexOf(';\\n    const japaneseCardDetail',detailStart);
+  assert.ok(detailStart>=0&&detailEnd>detailStart,'Japanese print detail cache must exist');
+  const japaneseDetails=JSON.parse(html.slice(html.indexOf('{',detailStart),detailEnd));
+  const magcargoDetail={...japaneseDetails['A4-031']};
+  const magcargoPatch=japaneseCardDetailFieldPatches['A4-031'];
+  assert.ok(magcargoDetail.identityVerified,'A4-031 identity must be verified against its exact print');
+  assert.equal(magcargoDetail.nameJa,'マグカルゴ');
+  assert.equal(magcargoDetail.hp,120);
+  assert.equal(magcargoDetail.typeJa,'炎');
+  assert.equal(magcargoDetail.stageJa,'1進化');
+  assert.equal(magcargoPatch.nationalDexNumber,219);
+  assert.equal(magcargoPatch.weaknessText,'水');
+  assert.equal(magcargoPatch.weaknessValue,'+20');
+  assert.equal(magcargoPatch.retreatCost,3);
+  assert.deepEqual(magcargoPatch.attackList,[{
+    name:'ぶちまけファイヤー',cost:{'炎':1,'無':1},damage:'',
+    effect:'このポケモン以外の、おたがいのポケモンがランダムに3回選ばれ、選ばれたポケモン全員に、選ばれた回数×50ダメージ。'
+  }]);
+  Object.assign(magcargoDetail,{
+    weaknessText:magcargoPatch.weaknessText,
+    weaknessValue:magcargoPatch.weaknessValue,
+    retreatCost:magcargoPatch.retreatCost,
+    attacks:magcargoPatch.attackList.map(attack=>({...attack,cost:{...attack.cost}}))
+  });
+  const magcargoEn={...baseEn,name:'Magcargo',type:'Fire',stage:'Stage1',evolvesFrom:'Slugma',
+    hp:120,weakness:'Water',retreat:3,gameplayFieldsComplete:true};
+  const magcargoAttack=makeAttack({
+    name:'Spurt Fire',cost:['Fire','Colorless'],costComplete:true,damage:0,damageLabel:'',
+    text:"1 other Pokémon (either yours or your opponent's) is chosen at random 3 times. For each time a Pokémon was chosen, do 50 damage to it.",
+    genericEffect:{randomBothPokemonDamage:50,randomBothPokemonDamageCount:3},unsupportedEffect:false
+  });
+  const magcargoCard={printId:'A4-031'};
+  apply(magcargoCard,magcargoEn,magcargoDetail,[magcargoAttack],null,'');
+  assert.equal(magcargoCard.dataVerificationStatus,'verified',
+    'A4-031 must match its Japanese print without treating the English target article as an effect amount: '+magcargoCard.dataVerificationIssues.join('、'));
+  assert.deepEqual(magcargoCard.dataVerificationConflicts,[]);
+  assert.deepEqual(magcargoCard.dataVerificationMissingFields,[]);
+  assert.deepEqual(magcargoCard.dataVerificationCoverage,[]);
+  assert.equal(canUnlock(magcargoCard,'Pokemon',magcargoEn,[magcargoAttack],null,'',null),true,
+    'A4-031 must remain playable when its three-hit random damage effect is supported');
 
   // Verify all source-backed Dragonite attack texts against the actual parser.
   const parserStart=html.indexOf('      parseGenericEffect(text) {');
