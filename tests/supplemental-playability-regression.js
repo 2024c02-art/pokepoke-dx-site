@@ -5,8 +5,9 @@ const assert=require('node:assert/strict');
 
 (async()=>{
   const {patchCardVerificationPlayability}=await import('../functions/card-verification-playability.mjs');
+  const {patchSupplementalCardDataParserBinding}=await import('../functions/supplemental-card-data-binding.mjs');
   const source=fs.readFileSync('index.html','utf8');
-  const html=patchCardVerificationPlayability(source);
+  const html=patchCardVerificationPlayability(patchSupplementalCardDataParserBinding(source));
   const start=html.indexOf('function canUnlockSupplementalPokemon(');
   const end=html.indexOf('\n    // Reuse an already-implemented Trainer effect',start);
   assert.ok(start>=0&&end>start,'patched supplemental playability gate exists');
@@ -46,6 +47,37 @@ const assert=require('node:assert/strict');
     'unverified secondary subtypes must remain locked');
   assert.equal(canUnlock(card,'Pokemon',detail,[],null,'',null),false,
     'a Pokémon without a playable attack must remain locked');
+  const applyStart=html.indexOf('function applySupplementalCardData(');
+  const applyEnd=html.indexOf('\n    // Supplemental card data:',applyStart);
+  assert.ok(applyStart>=0&&applyEnd>applyStart,'the patched Japanese detail verifier exists');
+  const applySupplementalCardData=new Function('CARD_DATA_SUPPLEMENT','hasJapaneseText',
+    html.slice(applyStart,applyEnd)+';return applySupplementalCardData;')({
+      parseGenericAbility(){return {passive:true,preventDamageFromOpponentEx:true};}
+    },
+    value=>/[ぁ-んァ-ン一-龯]/.test(String(value||''))
+  );
+  const oricorioCard={};
+  const oricorioAbility={
+    name:'Safeguard',
+    text:"Prevent all damage done to this Pokémon by attacks from your opponent's Pokémon ex.",
+    genericEffect:{passive:true,preventDamageFromOpponentEx:true}
+  };
+  const oricorioAttacks=[{
+    name:'Zzzap',cost:['Lightning','Colorless'],costComplete:true,
+    damage:50,damageLabel:'50',text:'',unsupportedEffect:false
+  }];
+  applySupplementalCardData(oricorioCard,
+    {category:'Pokemon',type:'Lightning',stage:'Basic',hp:70,weakness:'Fighting',retreat:1,ex:false,points:1},
+    {hp:70,typeJa:'雷',stageJa:'たね',weaknessText:'+20',retreatCost:null,
+      abilities:[{name:'しんぴのまもり',effect:'このポケモンは、相手の「ポケモンex」からワザのダメージを受けない。'}],
+      attacks:[{name:'パチパチ',damage:'50'}],cardEffectAvailable:false},
+    oricorioAttacks,oricorioAbility,'');
+  assert.deepEqual(oricorioCard.dataVerificationConflicts,[],
+    'quoted Japanese Pokémon-ex wording must not be misclassified as a target-player contradiction');
+  assert.equal(canUnlock(oricorioCard,'Pokemon',{gameplayFieldsComplete:true},
+    oricorioAttacks,oricorioAbility,'',null),true,
+    'Oricorio A3-066 must become deck-eligible once its exact ability and attack are supported');
+
   assert.match(html,/canUnlockSupplementalPokemon\(card,category,enDetail,attacks,ability,text,g\.subtype_2\)/,
     'loadSet must use the patched playability gate');
   assert.match(html,/else if\(playablePokemon && !unlockedDeckNr\.has\(gameNumber\)\)/,
