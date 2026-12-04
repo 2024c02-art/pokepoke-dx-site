@@ -106,6 +106,23 @@ const assert=require('node:assert/strict');
   assert.match(attackSource,/getCardDisplayAttackName\(attC,atk,atkIdx\)/,
     'copied attack resolution must retain the source card attack label');
 
+  // The CPU branch must choose the strongest legal copied attack using the production selector.
+  const cpuChoiceStart=attackSource.indexOf('const best = copies.reduce');
+  const cpuChoiceEnd=attackSource.indexOf('\n        }',cpuChoiceStart);
+  assert.ok(cpuChoiceStart>=0&&cpuChoiceEnd>cpuChoiceStart,'CPU copied-attack selector must exist');
+  const cpuChoiceSource=attackSource.slice(cpuChoiceStart,cpuChoiceEnd).trim();
+  const chooseCpuCopy=new Function('copies','s','opp','side',
+    'let copiedAttackIdx=null;'+cpuChoiceSource+';return copiedAttackIdx;');
+  const cpuChoices=[
+    {i:0,copy:{name:'弱いワザ',damage:20}},
+    {i:1,copy:{name:'強いワザ',damage:80}},
+    {i:2,copy:{name:'中間のワザ',damage:50}}
+  ];
+  const cpuPickedIndex=chooseCpuCopy.call({
+    calcDamagePreview(attacker,attack,defender,side){return {final:Number(attack.damage)||0};}
+  },cpuChoices,{active:{cardId:'zoroark'}},{active:{cardId:'opponent'}},'opp');
+  assert.equal(cpuPickedIndex,1,'CPU must select the highest-damage legal copied attack');
+
   // The existing Mew special case remains intact while a generic Foul Play uses the same resolver.
   assert.match(attackSource,/const isGenomeHack = declaredAtk\.fx === 'genome';/);
   assert.ok(attackSource.includes("if(!isGenomeHack && String(atk.name||'').toLowerCase()==='sweets relay')"),
