@@ -58,6 +58,7 @@ assert.equal(ilima.call(battle,'player','active',0,0),true,'Ilima should return 
 assert.deepEqual(board.hand,['spare','snorlax','dratini'],'the Pokémon and its evolution stack should return to hand');
 assert.deepEqual(board.discard,['ilima','cape'],'Ilima and the attached Tool should be discarded; attached Energy leaves play');
 assert.equal(board.active.cardId,'dragonite','the selected Benched Pokémon must replace the returned Active');
+assert.equal(board.active.movedToActiveTurn,battle.turn,'the promoted Pokémon must be marked as newly Active');
 assert.equal(board.bench.length,0);
 assert.equal(board.supporterUsed,true);
 assert.ok(logs.some(line=>line.includes('イリマ')));
