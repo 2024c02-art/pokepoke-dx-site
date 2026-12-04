@@ -1,0 +1,239 @@
+#!/usr/bin/env node
+'use strict';
+
+// Join the Japanese print-detail audit, gameplay parser/playability audit,
+// and explicitly reviewed per-print regression evidence. A field-complete
+// record, parser result, or test-file ID reference is never enough by itself.
+
+const fs = require('node:fs');
+const path = require('node:path');
+const PRINT_ID_RE = /\b(?:A\d[A-Z]?|B\d[A-Z]?|C\d|P[A-Z]|P-[A-Z])-\d{3}\b/gi;
+
+function normalizeId(value) {
+  return String(value || '').trim().toUpperCase();
+}
+function readJson(filePath, label) {
+  if (!filePath) throw new Error('Missing path for ' + label + '.');
+  const resolved = path.resolve(process.cwd(), filePath);
+  if (!fs.existsSync(resolved)) throw new Error(label + ' report not found: ' + resolved);
+  return JSON.parse(fs.readFileSync(resolved, 'utf8'));
+}
+function scanTestFiles(testFiles) {
+  const references = new Map();
+  for (const test of testFiles) {
+    const matches = new Set((test.content.match(PRINT_ID_RE) || []).map(normalizeId));
+    for (const id of matches) {
+      if (!references.has(id)) references.set(id, []);
+      references.get(id).push(test.path);
+    }
+  }
+  for (const [id, paths] of references) references.set(id, [...new Set(paths)].sort());
+  return references;
+}
+function validateManifestEntry(entry, id, testByPath, fieldReady, gameplayReady) {
+  if (!entry || entry.reviewed !== true) return { valid: false, reason: 'no-reviewed-manifest-entry' };
+  if (normalizeId(entry.printId) !== id) return { valid: false, reason: 'manifest-print-id-mismatch' };
+  if (typeof entry.reviewedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(entry.reviewedAt)) {
+    return { valid: false, reason: 'missing-review-date' };
+  }
+  if (entry.exactPrintVerified !== true || !fieldReady) {
+    return { valid: false, reason: 'exact-print-verification-not-confirmed' };
+  }
+  if (entry.gameplayImplemented !== true || !gameplayReady) {
+    return { valid: false, reason: 'gameplay-implementation-not-confirmed' };
+  }
+  if (entry.battleRegressionCovered !== true) {
+    return { valid: false, reason: 'battle-regression-not-confirmed' };
+  }
+  if (!Array.isArray(entry.coveredEffects) || entry.coveredEffects.length === 0 ||
+      entry.coveredEffects.some(effect => typeof effect !== 'string' || !effect.trim())) {
+    return { valid: false, reason: 'covered-effects-not-listed' };
+  }
+  if (!Array.isArray(entry.testFiles) || entry.testFiles.length === 0) {
+    return { valid: false, reason: 'test-files-not-listed' };
+  }
+  const verifiedTestFiles = [];
+  for (const file of entry.testFiles) {
+    const test = testByPath.get(file);
+    if (!test) return { valid: false, reason: 'referenced-test-file-not-found:' + file };
+    const escapedId = id.replace(/-/g, '\\-');
+    const idPattern = new RegExp('\\b' + escapedId + '\\b', 'i');
+    if (!idPattern.test(test.content)) {
+      return { valid: false, reason: 'test-file-does-not-reference-print:' + file };
+    }
+    verifiedTestFiles.push(file);
+  }
+  return { valid: true, reason: null, verifiedTestFiles, coveredEffects: entry.coveredEffects };
+}
+
+function buildReport(japanese, effects, testFiles, coverageManifest, commitSha = null) {
+  if (!Array.isArray(japanese.cataloguePrintIds) ||
+      !Array.isArray(japanese.pokemonPrintIds) ||
+      !Array.isArray(japanese.completePokemonDetailIds) ||
+      !Array.isArray(japanese.trainerPrintIds) ||
+      !Array.isArray(japanese.completeTrainerEffectTextIds)) {
+    throw new Error('Japanese detail audit is missing per-print ID sets.');
+  }
+  if (!Array.isArray(effects.playabilityCards)) {
+    throw new Error('Gameplay audit is missing per-print playabilityCards; rerun the updated effect audit.');
+  }
+  const catalogueIds = [...new Set(japanese.cataloguePrintIds.map(normalizeId).filter(Boolean))].sort();
+  const pokemonIds = new Set(japanese.pokemonPrintIds.map(normalizeId));
+  const completePokemonIds = new Set(japanese.completePokemonDetailIds.map(normalizeId));
+  const trainerIds = new Set(japanese.trainerPrintIds.map(normalizeId));
+  const completeTrainerIds = new Set(japanese.completeTrainerEffectTextIds.map(normalizeId));
+  const missingDetails = new Set((japanese.missingJapaneseDetails || []).map(item => normalizeId(item.id)));
+  const incompletePokemon = new Map((japanese.incompletePokemonDetails || [])
+    .map(item => [normalizeId(item.id), item]));
+  const trainerGaps = new Map((japanese.trainerEffectTextGaps || [])
+    .map(item => [normalizeId(item.id), item]));
+  const gameplayById = new Map(effects.playabilityCards.map(item => [normalizeId(item.id), item]));
+  const candidatesById = new Map();
+  for (const candidate of effects.candidates || []) {
+    const id = normalizeId(candidate.id);
+    if (!id) continue;
+    if (!candidatesById.has(id)) candidatesById.set(id, []);
+    candidatesById.get(id).push(candidate);
+  }
+  const testReferences = scanTestFiles(testFiles);
+  const testByPath = new Map(testFiles.map(test => [test.path, test]));
+  const manifestEntries = new Map((coverageManifest.entries || [])
+    .map(entry => [normalizeId(entry.printId), entry]));
+
+  const cards = catalogueIds.map(id => {
+    let cardKind = 'unclassified';
+    let fieldGaps = [];
+    let fieldReady = false;
+    if (missingDetails.has(id)) {
+      cardKind = 'missing-japanese-print-detail';
+      fieldGaps = ['Japanese print detail record'];
+    } else if (pokemonIds.has(id)) {
+      cardKind = 'pokemon';
+      const incomplete = incompletePokemon.get(id);
+      fieldGaps = incomplete ? incomplete.missingFields.slice() : [];
+      fieldReady = completePokemonIds.has(id) && !incomplete;
+    } else if (trainerIds.has(id)) {
+      cardKind = 'trainer';
+      const gap = trainerGaps.get(id);
+      fieldGaps = gap ? ['Japanese Trainer effect text'] : [];
+      fieldReady = completeTrainerIds.has(id) && !gap;
+    }
+
+    const gameplay = gameplayById.get(id) || null;
+    const parserCandidates = candidatesById.get(id) || gameplay?.parserCandidates || [];
+    const gameplayReady = !!gameplay && gameplay.eligible === true && parserCandidates.length === 0;
+    const refs = testReferences.get(id) || [];
+    const manifest = validateManifestEntry(
+      manifestEntries.get(id), id, testByPath, fieldReady, gameplayReady
+    );
+
+    const exactPrintStatus = manifest.valid ? 'pass' :
+      fieldReady ? 'fields-complete-but-exact-print-not-reviewed' :
+      fieldGaps.length ? 'missing-required-fields' : 'not-classified-or-not-audited';
+
+    let gameplayStatus = 'not-in-gameplay-audit';
+    if (gameplay) {
+      if (!gameplay.eligible) gameplayStatus = 'blocked-by-gameplay-audit';
+      else if (parserCandidates.length) gameplayStatus = 'parser-candidate-needs-runtime-review';
+      else gameplayStatus = 'upper-bound-eligible-needs-runtime-confirmation';
+    }
+    const battleStatus = manifest.valid ? 'pass' :
+      refs.length ? 'test-file-reference-only-not-proof' : 'no-explicit-test-file-reference';
+    const completePass = manifest.valid && exactPrintStatus === 'pass';
+    if (completePass) gameplayStatus = 'pass';
+
+    return {
+      id,
+      kind: cardKind,
+      exactPrintData: { status: exactPrintStatus, fieldGaps },
+      gameplay: {
+        status: manifest.valid ? 'pass' : gameplayStatus,
+        eligibleUpperBound: gameplay?.eligible === true,
+        parserCandidateCount: parserCandidates.length,
+        blockingReasons: gameplay?.reasons || []
+      },
+      battleRegression: {
+        status: manifest.valid ? 'pass' : battleStatus,
+        testFileReferences: refs,
+        reviewedTestFiles: manifest.verifiedTestFiles || [],
+        coveredEffects: manifest.coveredEffects || []
+      },
+      completePass
+    };
+  });
+
+  const completePassIds = cards.filter(card => card.completePass).map(card => card.id);
+  const countBy = predicate => cards.filter(predicate).length;
+  const summary = {
+    cataloguePrints: cards.length,
+    strictCompletePasses: completePassIds.length,
+    strictCompletePassPercent: Number((completePassIds.length / Math.max(1, cards.length) * 100).toFixed(2)),
+    exactPrintFieldCompleteCandidates: countBy(card =>
+      ['pokemon', 'trainer'].includes(card.kind) &&
+      card.exactPrintData.status === 'fields-complete-but-exact-print-not-reviewed'),
+    exactPrintMissingOrUnclassified: countBy(card =>
+      card.exactPrintData.status !== 'pass' &&
+      card.exactPrintData.status !== 'fields-complete-but-exact-print-not-reviewed'),
+    gameplayUpperBoundEligible: countBy(card => card.gameplay.eligibleUpperBound),
+    gameplayNotConfirmedOrBlocked: countBy(card => card.gameplay.status !== 'pass'),
+    cardsWithTestFileIdReferences: countBy(card => card.battleRegression.testFileReferences.length > 0),
+    battleRegressionNotExplicitlyReviewed: countBy(card => card.battleRegression.status !== 'pass'),
+    unclassifiedPrints: countBy(card => card.kind === 'unclassified'),
+    auditCoverage: {
+      pokemonPrintsInGameplayAudit: effects.playability?.pokemonPrints || 0,
+      perPrintGameplayRecords: effects.playabilityCards.length,
+      effectParserCandidates: (effects.candidates || []).length,
+      testFilesScanned: testFiles.length,
+      reviewedManifestEntries: manifestEntries.size
+    },
+    note: 'A test-file ID reference is only a discovery hint. Strict pass requires a reviewed exact-print, gameplay, and battle-regression entry in the coverage manifest, plus matching audit prerequisites.'
+  };
+  return {
+    schemaVersion: 1,
+    generatedAt: new Date().toISOString(),
+    auditCommit: commitSha,
+    summary,
+    completePassIds,
+    cards
+  };
+}
+
+function parseArg(name) {
+  const index = process.argv.indexOf(name);
+  return index >= 0 ? process.argv[index + 1] : null;
+}
+if (require.main === module) {
+  try {
+    const japanese = readJson(parseArg('--japanese'), 'Japanese detail');
+    const effects = readJson(parseArg('--effects'), 'Gameplay effect');
+    const manifestPath = path.resolve(__dirname, '..', 'docs/card-battle-regression-coverage.json');
+    const coverageManifest = fs.existsSync(manifestPath)
+      ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+      : { schemaVersion: 1, entries: [] };
+    const testsDir = path.resolve(__dirname, '..', 'tests');
+    const testFiles = fs.readdirSync(testsDir)
+      .filter(file => file.endsWith('.js')).sort()
+      .map(file => ({
+        path: 'tests/' + file,
+        content: fs.readFileSync(path.join(testsDir, file), 'utf8')
+      }));
+    const report = buildReport(japanese, effects, testFiles, coverageManifest, process.env.GITHUB_SHA || null);
+    console.log('Catalogue prints: ' + report.summary.cataloguePrints);
+    console.log('Strict complete passes: ' + report.summary.strictCompletePasses);
+    console.log('Field-complete candidates awaiting exact-print review: ' + report.summary.exactPrintFieldCompleteCandidates);
+    console.log('Gameplay upper-bound eligible (not yet strict-pass): ' + report.summary.gameplayUpperBoundEligible);
+    console.log('Prints with test-file ID references (not proof of coverage): ' + report.summary.cardsWithTestFileIdReferences);
+    console.log('Unclassified prints: ' + report.summary.unclassifiedPrints);
+    const outputPath = parseArg('--json');
+    if (outputPath) {
+      const resolved = path.resolve(process.cwd(), outputPath);
+      fs.mkdirSync(path.dirname(resolved), { recursive: true });
+      fs.writeFileSync(resolved, JSON.stringify(report, null, 2) + '\n');
+      console.log('Strict card completion report written to ' + resolved);
+    }
+  } catch (error) {
+    console.error(error);
+    process.exitCode = 1;
+  }
+}
+module.exports = { buildReport };
