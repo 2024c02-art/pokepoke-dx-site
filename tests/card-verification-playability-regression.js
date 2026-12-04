@@ -119,6 +119,37 @@ const assert=require('node:assert/strict');
   assert.equal(canUnlock(magcargoCard,'Pokemon',magcargoEn,[magcargoAttack],null,'',null),true,
     'A4-031 must remain playable when its three-hit random damage effect is supported');
 
+  // C1-088 Zoroark: the exact Japanese print and opponent-attack-copy gameplay text must agree.
+  const zoroarkDetail={...japaneseDetails['C1-088']};
+  assert.ok(zoroarkDetail.identityVerified,'C1-088 identity must be verified against its exact print');
+  assert.equal(zoroarkDetail.nameJa,'ゾロアーク');
+  assert.equal(zoroarkDetail.hp,100);
+  assert.equal(zoroarkDetail.typeJa,'悪');
+  assert.equal(zoroarkDetail.stageJa,'1進化');
+  assert.equal(zoroarkDetail.weaknessText,'草');
+  assert.equal(zoroarkDetail.retreatCost,1);
+  assert.deepEqual(zoroarkDetail.attacks,[{
+    name:'イカサマ',damage:null,
+    effect:'相手のバトルポケモンが持っているワザを1つ選び、このワザとして使う。',
+    cost:{'無':2}
+  }]);
+  const zoroarkEn={...baseEn,name:'Zoroark',type:'Darkness',stage:'Stage1',evolvesFrom:'Zorua',
+    hp:100,weakness:'Grass',retreat:1,gameplayFieldsComplete:true};
+  const zoroarkAttack=makeAttack({
+    name:'Foul Play',cost:['Colorless','Colorless'],costComplete:true,damage:0,damageLabel:'',
+    text:"Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack.",
+    genericEffect:{copyOpponentActiveAttack:true},unsupportedEffect:false
+  });
+  const zoroarkCard={printId:'C1-088'};
+  apply(zoroarkCard,zoroarkEn,zoroarkDetail,[zoroarkAttack],null,'');
+  assert.equal(zoroarkCard.dataVerificationStatus,'verified',
+    'C1-088 must match the Japanese print exactly: '+zoroarkCard.dataVerificationIssues.join('、'));
+  assert.deepEqual(zoroarkCard.dataVerificationConflicts,[]);
+  assert.deepEqual(zoroarkCard.dataVerificationMissingFields,[]);
+  assert.deepEqual(zoroarkCard.dataVerificationCoverage,[]);
+  assert.equal(canUnlock(zoroarkCard,'Pokemon',zoroarkEn,[zoroarkAttack],null,'',null),true,
+    'C1-088 must remain playable when Foul Play uses the supported opponent-attack-copy resolver');
+
   // Verify all source-backed Dragonite attack texts against the actual parser.
   const parserStart=html.indexOf('      parseGenericEffect(text) {');
   const parserEnd=html.indexOf('\n      parseGenericAbility(',parserStart);
