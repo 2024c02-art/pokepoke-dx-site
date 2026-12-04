@@ -131,6 +131,11 @@ export function patchCardVerificationPlayability(html) {
           "do not compare a missing fixed-damage field for attacks whose damage is in the effect text"
         ],
         [
+          " {label:'効果種類:山札に戻す',ja:/山札に(?:戻|もど)/,en:/\\b(?:shuffle|put)\\b[\\s\\S]{0,100}\\bdeck\\b/i},",
+          " {label:'効果種類:山札に戻す',ja:/山札に(?:戻|もど)/,en:/\\b(?:shuffle(?:s|d|ing)?|put(?:s|ting)?)\\b[\\s\\S]{0,100}\\bdeck\\b/i},",
+          "recognize inflected English shuffle and put verbs for Trainer effect comparison"
+        ],
+        [
           ": text.replace(/相手のポケモンからワザのダメージを受けた/g,'');",
           ": text.replace(/[「」『』]/g,'').replace(/相手のポケモンからワザのダメージを受けた/g,'');",
           "normalize Japanese quote marks around Pokémon names before comparing effect targets"
