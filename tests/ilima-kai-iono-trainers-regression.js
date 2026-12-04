@@ -126,7 +126,8 @@ const onlineSenderBoard=makeBoard(['iono','sender-a','sender-b'],null,[],['sende
 const onlineSenderBattle={
   p:onlineSenderBoard,o:{hand:['hidden-1','hidden-2'],deck:[]},over:false,actionLocked:false,turn:2,
   isOnlineP2P:true,canUseSupporter:()=>true,log(){},render(){},shuffle:cards=>cards,
-  drawCards(side,count){const b=side==='player'?this.p:this.o;for(let i=0;i<count&&b.deck.length&&b.hand.length<10;i++)b.hand.push(b.deck.shift());}
+  drawCards(side,count){const b=side==='player'?this.p:this.o;for(let i=0;i<count&&b.deck.length&&b.hand.length<10;i++)b.hand.push(b.deck.shift());},
+  syncToPeer(){}
 };
 onlineExecTrainer.call(onlineSenderBattle,'player',0);
 assert.deepEqual(sentIonoMessage,{type:'REMOTE_EFFECT',effect:'iono'},
