@@ -38,6 +38,10 @@ jobs:
         env:
           PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
         run: node scripts/smoke-public-pack-open.js
+      - name: Use Rare Candy on the bench Dratini and evolve it into Dragonite
+        env:
+          PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+        run: node scripts/smoke-public-rare-candy.js
       - name: Upload deployed page screenshots
         if: always()
         uses: actions/upload-artifact@v4
