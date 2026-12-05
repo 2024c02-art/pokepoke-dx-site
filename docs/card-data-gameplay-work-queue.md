@@ -23,19 +23,21 @@ A print counts as a **complete pass only when all three gates pass**. Reprints a
 - Regression tests and both data/effect audit steps completed successfully.
 - **Strict three-gate complete-pass count: not yet measured.** Existing reports do not yet join exact-print verification, production gameplay support, and per-effect runtime regression coverage by print ID. Do not substitute any of the counts above for it.
 
-## Latest strict three-gate audit — 2026-12-04
+## Latest strict three-gate audit — 2026-12-05
 
-- Audited main commit: `5c4c768259c00d74b5ae8a800b73da687e2ae5ba`.
-- GitHub Actions: [Regression tests and strict card audit run 47332597284](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47332597284) — **success**. Cloudflare Pages check on the same commit: **success**.
+- Audited main commit: `3f32997c2cb4acf713665a108694ecaa7d77af8e`.
+- GitHub Actions: [Regression tests and strict card audit run 47451432925](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47451432925) — **success**. Cloudflare Pages check on the same commit: **success**.
 - Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
-- Strict complete passes: **6** — A2-031 ウリムー, A2-032 イノムー, A2-033 マンムー, A4-031 マグカルゴ, A4-050 マリルリ, and C1-088 ゾロアーク. All six pass exact-print, production gameplay, and card-specific battle-regression gates.
-- Japanese field-complete candidates awaiting exact-print review: **1,538**. This is a candidate count, not a confirmed complete-pass count.
+- Strict complete passes: **9** — A1-001 フシギダネ, A1-185 カイリュー, A1-244 カイリュー (alternate print), A2-031 ウリムー, A2-032 イノムー, A2-033 マンムー, A4-031 マグカルゴ, A4-050 マリルリ, and C1-088 ゾロアーク. Each passes all three gates with exact-print evidence and traceable battle regressions.
+- Japanese field-complete candidates awaiting exact-print review: **1,535**. This is a candidate count, not a confirmed complete-pass count.
 - Prints with required Japanese detail gaps: **2,338**.
 - Gameplay upper-bound eligible within the current 3,882-print catalogue: **2,348**. This is not a strict implementation pass.
-- Prints with test-file ID references: **1,308**. This is discovery-only evidence, not proof of battle coverage.
-- Reviewed per-print evidence manifest entries: **6**.
-- A2-031's evidence list was narrowed to its two print-specific regression files; generic tests that do not reference the print ID are not counted as card-specific proof.
-- A2-033 マンムー's Frosty Flattening printed cost remains corrected to Water ×2 + Colorless ×2 and is covered by its exact-print regression.
+- Prints with test-file ID references: **1,308**. This remains discovery-only evidence, not proof of battle coverage.
+- Reviewed per-print evidence manifest entries: **9**; one card (A1-244) is verified through strict exact-reprint inheritance from directly audited A1-185.
+- A1-001's missing National Pokédex number was filled as **0001**, and its printed Fire Weakness modifier was recorded as **+20**. Its Grass + Colorless, 40-damage Vine Whip was exercised through the production battle resolver for both player and CPU.
+- A1-244 is counted separately from A1-185 only because its own Japanese print fingerprint and its own A1-244 runtime attack test both pass; no name-only reprint inheritance is permitted.
+- A2-031's evidence list remains limited to its two print-specific regression files; generic tests that do not reference the print ID are not counted as card-specific proof.
+- A2-033 マンムー's Frosty Flattening printed cost remains Water ×2 + Colorless ×2 and is covered by its exact-print regression.
 - The strict audit artifact is uploaded as `card-complete-pass-audit` in the linked CI run. Do not substitute diagnostic candidate counts for the strict complete-pass count.
 
 ## Previous field-completeness and effect audit — 2026-12-03
