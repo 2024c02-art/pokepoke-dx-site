@@ -1,6 +1,6 @@
 # Card Data and Gameplay Coverage Work Queue
 
-Generated from the GitHub Actions audits; latest baseline refreshed on 2026-12-04 (main).
+Generated from the GitHub Actions audits; latest strict baseline refreshed on 2026-12-05 (main).
 
 ## Strict complete-pass standard — adopted 2026-12-04
 
@@ -12,7 +12,7 @@ The official progress metric is now the three-gate standard in [card-complete-pa
 
 A print counts as a **complete pass only when all three gates pass**. Reprints are assessed independently.
 
-### Latest baseline — Regression tests run 47259793519 (2026-12-04)
+### Initial baseline at metric adoption — Regression tests run 47259793519 (2026-12-04)
 
 - Audited main commit: `738dc0f28781ba1317832a49338148434531a14b`.
 - Catalogue: **3,882 prints**; no catalogue print IDs lack an embedded Japanese detail record.
