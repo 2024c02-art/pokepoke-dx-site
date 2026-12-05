@@ -149,5 +149,24 @@ const assert=require('node:assert/strict');
   assert.deepEqual(attacker.energies,['Grass','Colorless'],
     'the ordinary Vine Whip attack does not discard its attached Energy');
 
-  console.log('A1-001 Bulbasaur exact-print, Energy payment, and production attack-resolution regressions passed.');
+  // CPU uses the same production resolver and the reverse Active HUD.
+  {
+    opponent.active.hp=100;
+    damageEvents.splice(0);
+    logs.splice(0);
+    battle.p=opponent;
+    battle.o=player;
+    battle.currentSide='opp';
+    battle.attack('opp',0);
+    assert.equal(opponent.active.hp,40,
+      'the CPU Vine Whip must apply 40 damage plus Active Weakness +20');
+    assert.deepEqual(damageEvents,[{zone:'player-active',amount:60,isWeak:true}],
+      'the CPU attack must display the player Active Weakness-adjusted damage');
+    assert.ok(logs.some(message=>message.includes('つるのムチ')&&message.includes('60ダメージ')),
+      'the CPU log must preserve the Japanese attack name and final damage');
+    assert.deepEqual(attacker.energies,['Grass','Colorless'],
+      'the CPU ordinary attack must not discard attached Energy');
+  }
+
+  console.log('A1-001 Bulbasaur exact-print, Energy payment, player/CPU production attack resolution, and Active Weakness regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
