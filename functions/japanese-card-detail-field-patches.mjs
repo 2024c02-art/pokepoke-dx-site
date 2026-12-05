@@ -14,6 +14,8 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 1,
     weaknessValue: "+20"
   },
+  // The exact A1-002 Japanese face shows No.0002 and two Retreat icons.
+  // Guard the previous one-icon embedded value before correcting the display data.
   "A1-002": {
     nameJa: "フシギソウ",
     nationalDexNumber: 2,
