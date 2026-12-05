@@ -13,9 +13,9 @@ const assert=require('node:assert/strict');
   assert.match(html,/generic attack effect initialization order patch v2/);
 
   function method(name){
-    const start=html.indexOf('\\n      '+name+'(');
+    const start=html.indexOf('\n      '+name+'(');
     assert.ok(start>=0,'missing production method: '+name);
-    const end=html.indexOf('\\n      },',start);
+    const end=html.indexOf('\n      },',start);
     assert.ok(end>start,'could not isolate production method: '+name);
     return html.slice(start+7,end+8);
   }
@@ -27,7 +27,7 @@ const assert=require('node:assert/strict');
     const ch=html[i];
     if(quote){
       if(escaped)escaped=false;
-      else if(ch==='\\\\')escaped=true;
+      else if(ch==='\\')escaped=true;
       else if(ch===quote)quote='';
       continue;
     }
