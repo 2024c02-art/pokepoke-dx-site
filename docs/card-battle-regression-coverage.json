@@ -334,6 +334,44 @@
         "ciRun": "47521561794",
         "ciCommit": "35903fed1d30d1db1b35db98e67c3e174679917c"
       }
+    },
+    {
+      "printId": "A1-004",
+      "reviewed": true,
+      "reviewedAt": "2026-12-05",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:フシギバナex A1-004、HP190、草、2進化、フシギソウから進化",
+        "attack:はっぱカッター",
+        "attack-cost:草エネルギー1 + 無色エネルギー2",
+        "damage:はっぱカッター60ダメージ",
+        "attack:ジャイアントブルーム",
+        "attack-cost:草エネルギー2 + 無色エネルギー2",
+        "damage:ジャイアントブルーム100ダメージ",
+        "self-heal:自分のHPを30回復",
+        "self-heal-cap:最大HP190を超えて回復しない",
+        "weakness:炎弱点+20を本番ダメージ計算で適用",
+        "retreat:無色エネルギー3個",
+        "ex-rule:きぜつ時に相手へ2ポイント",
+        "runtime:本番generic effect parserがselfHeal:30を生成",
+        "runtime:プレイヤー側・CPU側の本番battle.attack解決",
+        "print-correction:全国図鑑No.0003、炎弱点+20、にげるアイコン3個"
+      ],
+      "testFiles": [
+        "tests/a1-004-venusaur-ex-attack-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/004/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/004",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/004-venusaur-ex",
+        "secondJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647863",
+        "cardFaceImageReference": "https://www.pokemontcgpocket.app/_next/image?q=75&url=https%3A%2F%2Fgame.pokemontcgpocket.app%2Fja%2Ftcgp%2FA1%2F004%2Fhigh.webp&w=3840",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-004 Venusaur ex is Grass Stage 2, HP 190, Fire Weakness +20, Retreat 3, Razor Leaf GCC for 60, Giant Bloom GGCC for 100 with self-heal 30, no Ability, and ex knockout value 2.",
+        "ciRun": "47522027822",
+        "ciCommit": "3ba82a0fc911a4848b31f92a32fb2d500233937a"
+      }
     }
   ]
 }
