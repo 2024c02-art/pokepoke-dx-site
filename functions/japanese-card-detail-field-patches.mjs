@@ -16,7 +16,8 @@ const japaneseCardDetailFieldPatches = {
   },
   "A1-002": {
     nameJa: "フシギソウ",
-    nationalDexNumber: 2
+    nationalDexNumber: 2,
+    weaknessValue: "+20"
   },
   "A4-037": {
     nameJa: "クイタラン",
