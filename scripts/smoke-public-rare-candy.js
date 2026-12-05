@@ -124,7 +124,31 @@ async function gotoReadyApp(page) {
       };
       const loadedBeforeUse = supplement.gameplayLoaded.has('b2b');
 
-      await game.execTrainer('player', 1);
+      const rareCandyPlayable = game.isPlayable(candy.id);
+      if (!rareCandyPlayable) {
+        throw new Error('Rare Candy is not playable from the real hand state: ' +
+          JSON.stringify({ turn: game.turn, currentSide: game.currentSide, phase: game.phase,
+            trainerBlockedUntilTurn: game.p.trainerBlockedUntilTurn,
+            itemBlockedUntilTurn: game.p.itemBlockedUntilTurn }));
+      }
+      const appUi = eval('ui');
+      const modalReady = new Promise(resolve => {
+        const originalOpenSelectModal = appUi.openSelectModal;
+        appUi.openSelectModal = function (...args) {
+          const result = originalOpenSelectModal.apply(this, args);
+          resolve();
+          return result;
+        };
+      });
+      // Exercise the same card-click route used by the visible hand, not execTrainer directly.
+      game.playHandCard(1);
+      await Promise.race([
+        modalReady,
+        new Promise((_, reject) => setTimeout(
+          () => reject(new Error('Clicking Rare Candy did not open the evolution target modal')),
+          30000
+        ))
+      ]);
 
       const modal = document.getElementById('modal-select');
       return {
@@ -139,6 +163,7 @@ async function gotoReadyApp(page) {
           attacks: (cardMap[dragonite.id]?.attacks || []).map(attack => attack.name)
         },
         eligibilityBeforeUse,
+        rareCandyPlayable,
         modalVisible: !!modal && !modal.classList.contains('hidden'),
         modalTitle: document.getElementById('modal-select-title')?.textContent || '',
         modalText: document.getElementById('modal-select-grid')?.innerText || '',
@@ -158,6 +183,8 @@ async function gotoReadyApp(page) {
       'Dragonite must be a Stage 2 after the real gameplay shard loads');
     assert.equal(setup.eligibilityBeforeUse, true,
       'the real timing rule must permit an established bench Dratini to evolve on turn 3');
+    assert.equal(setup.rareCandyPlayable, true,
+      'the real hand UI must consider Rare Candy playable in the legal test state');
     assert.equal(setup.modalVisible, true,
       'using Rare Candy must open the real evolution target modal');
     assert.match(setup.modalTitle, /ふしぎなアメ/);
