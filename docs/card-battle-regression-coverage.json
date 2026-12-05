@@ -241,6 +241,36 @@
         "ciRun": "47450344625",
         "ciCommit": "59bf8ee2283560c54901db6f1922bc8acb0b192e"
       }
+    },
+    {
+      "printId": "A1-001",
+      "reviewed": true,
+      "reviewedAt": "2026-12-05",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:つるのムチ",
+        "attack-cost:草1 + 無色1",
+        "energy-gate:草エネルギー1個のみでは攻撃不可",
+        "damage:基本40ダメージ",
+        "weakness:相手のバトル場が草弱点なら+20",
+        "runtime:本番battle.attackで最終60ダメージを適用",
+        "cpu:CPU側攻撃の逆HUDと同じ弱点補正を確認",
+        "energy-retention:通常攻撃で装着エネルギーをトラッシュしない"
+      ],
+      "testFiles": [
+        "tests/a1-001-basic-attack-runtime-regression.js",
+        "tests/japanese-card-detail-field-patches-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/001/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-001",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647758",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-001 Bulbasaur Grass Basic HP70, Fire Weakness, Retreat 1, Vine Whip Grass+Colorless 40, no Ability or extra effect",
+        "ciRun": "47451318347",
+        "ciCommit": "d8c4525eb856f82253d6b74540ec9a1cb6b19ac7"
+      }
     }
   ]
 }
