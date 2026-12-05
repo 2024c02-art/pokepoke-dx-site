@@ -110,7 +110,7 @@ async function gotoReadyApp(page) {
       game.over = false;
       game.actionLocked = false;
       game.pendingRareCandy = false;
-      game.render = () => {};
+      game.render = original.render;
       game.log = () => {};
       game.showCutin = () => {};
       eval('sound').rarePull = () => {};
@@ -140,12 +140,18 @@ async function gotoReadyApp(page) {
           return result;
         };
       });
-      // Exercise the same card-click route used by the visible hand, not execTrainer directly.
-      game.playHandCard(1);
+      // Render the actual battle hand and click its Rare Candy DOM card, exactly as the player does.
+      game.render();
+      const candyHandCard = document.querySelector('#player-hand [onclick="battle.playHandCard(1)"]');
+      if (!candyHandCard) {
+        throw new Error('Rare Candy did not render as the second clickable card in the real player hand');
+      }
+      const rareCandyHandDomClick = candyHandCard.classList.contains('playable-glow');
+      candyHandCard.click();
       await Promise.race([
         modalReady,
         new Promise((_, reject) => setTimeout(
-          () => reject(new Error('Clicking Rare Candy did not open the evolution target modal')),
+          () => reject(new Error('Clicking the rendered Rare Candy hand card did not open the evolution target modal')),
           30000
         ))
       ]);
@@ -164,6 +170,7 @@ async function gotoReadyApp(page) {
         },
         eligibilityBeforeUse,
         rareCandyPlayable,
+        rareCandyHandDomClick,
         modalVisible: !!modal && !modal.classList.contains('hidden'),
         modalTitle: document.getElementById('modal-select-title')?.textContent || '',
         modalText: document.getElementById('modal-select-grid')?.innerText || '',
@@ -185,6 +192,8 @@ async function gotoReadyApp(page) {
       'the real timing rule must permit an established bench Dratini to evolve on turn 3');
     assert.equal(setup.rareCandyPlayable, true,
       'the real hand UI must consider Rare Candy playable in the legal test state');
+    assert.equal(setup.rareCandyHandDomClick, true,
+      'the rendered Rare Candy card must receive the same playable glow as a user-visible playable Item');
     assert.equal(setup.modalVisible, true,
       'using Rare Candy must open the real evolution target modal');
     assert.match(setup.modalTitle, /ふしぎなアメ/);
