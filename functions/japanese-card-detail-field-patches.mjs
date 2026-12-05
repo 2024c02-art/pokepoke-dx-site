@@ -11,7 +11,8 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 const japaneseCardDetailFieldPatches = {
   "A1-001": {
     nameJa: "フシギダネ",
-    nationalDexNumber: 1
+    nationalDexNumber: 1,
+    weaknessValue: "+20"
   },
   "A4-037": {
     nameJa: "クイタラン",
