@@ -48,4 +48,9 @@ jobs:
             exit 0
           fi
           git commit -m "Generate static Pages HTML runtime patches"
+          # Another main push can land after this workflow's checkout. Rebase the
+          # generated shell commit onto the current main tip before pushing; never
+          # force-push or overwrite independently committed project changes.
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:main
