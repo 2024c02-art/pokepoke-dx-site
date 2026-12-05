@@ -38,9 +38,15 @@ jobs:
         env:
           PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
         run: node scripts/smoke-public-pack-open.js
-      - name: Use Rare Candy on the bench Dratini and evolve it into Dragonite
+      - name: Use Rare Candy on A1-183 Dratini and evolve into A1-185 Dragonite
         env:
           PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+          RARE_CANDY_PRINT_SET: a1
+        run: node scripts/smoke-public-rare-candy.js
+      - name: Use Rare Candy on B2b-051 Dratini and evolve into B2b-053 Dragonite
+        env:
+          PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+          RARE_CANDY_PRINT_SET: b2b
         run: node scripts/smoke-public-rare-candy.js
       - name: Upload deployed page screenshots
         if: always()
