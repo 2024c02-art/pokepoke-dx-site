@@ -23,6 +23,15 @@ const japaneseCardDetailFieldPatches = {
     replaceRetreatEnergyIconsFrom: [["無"]],
     retreatEnergyIcons: ["無", "無"]
   },
+  // A1-003's exact Japanese card face shows No.0003 and three Retreat icons.
+  // Guard the previous one-icon embedded value before correcting the display data.
+  "A1-003": {
+    nameJa: "フシギバナ",
+    nationalDexNumber: 3,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無"]
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
