@@ -32,6 +32,14 @@ const japaneseCardDetailFieldPatches = {
     replaceRetreatEnergyIconsFrom: [["無"]],
     retreatEnergyIcons: ["無", "無", "無"]
   },
+  // A1-004 is the separately assessed ex print of Venusaur (National Dex No.0003).
+  "A1-004": {
+    nameJa: "フシギバナex",
+    nationalDexNumber: 3,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無"]
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
