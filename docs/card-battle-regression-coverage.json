@@ -271,6 +271,36 @@
         "ciRun": "47451318347",
         "ciCommit": "d8c4525eb856f82253d6b74540ec9a1cb6b19ac7"
       }
+    },
+    {
+      "printId": "A1-002",
+      "reviewed": true,
+      "reviewedAt": "2026-12-05",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:はっぱカッター",
+        "attack-cost:草エネルギー1 + 無色エネルギー2",
+        "energy-gate:草1 + 無色1では使用不可",
+        "damage:印字どおり60ダメージ",
+        "weakness:炎弱点のバトルポケモンへのダメージ+20",
+        "runtime:プレイヤー側・CPU側の本番battle.attack解決",
+        "no-extra-effect:Abilityなし・追加ワザ効果なし",
+        "print-correction:全国図鑑No.0002とにげるアイコン2個を日本語カード面に一致"
+      ],
+      "testFiles": [
+        "tests/a1-002-ivysaur-attack-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/002/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-002",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647760",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0002",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; a1-002 Ivysaur is Grass Stage 1 evolving from Bulbasaur, HP 90, Fire Weakness, Retreat 2, Razor Leaf G + C + C for 60, with no Ability or attack effect.",
+        "ciRun": "47510948313",
+        "ciCommit": "2eec6b3a3ccc77d23a6a5e42cea757b93a9df378"
+      }
     }
   ]
 }
