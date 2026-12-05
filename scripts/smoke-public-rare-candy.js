@@ -6,6 +6,13 @@ const { chromium } = require('playwright');
 const BASE_URL = process.env.PAGES_BASE_URL || 'https://pokepoke-dx-site.pages.dev';
 const TIMEOUT = 90000;
 const EXPECTED_DEPLOY_COMMIT = String(process.env.PAGES_EXPECTED_COMMIT || '').trim();
+const SCENARIOS = {
+  a1: { setCode: 'a1', dratiniPrint: 'A1-183', dragonitePrint: 'A1-185', label: 'A1-183/A1-185' },
+  b2b: { setCode: 'b2b', dratiniPrint: 'B2b-051', dragonitePrint: 'B2b-053', label: 'B2b-051/B2b-053' }
+};
+const selectedScenarioKey = String(process.env.RARE_CANDY_PRINT_SET || 'a1').trim().toLowerCase();
+const selectedScenario = SCENARIOS[selectedScenarioKey];
+if (!selectedScenario) throw new Error('Unknown RARE_CANDY_PRINT_SET: ' + selectedScenarioKey);
 
 async function gotoReadyApp(page) {
   const deadline = Date.now() + 240000;
@@ -49,25 +56,25 @@ async function gotoReadyApp(page) {
       }
     }, null, { timeout: TIMEOUT });
 
-    const setup = await page.evaluate(async () => {
+    const setup = await page.evaluate(async (scenario) => {
       const cards = eval('CARDS');
       const cardMap = eval('CARD_MAP');
       const supplement = eval('CARD_DATA_SUPPLEMENT');
-      // Load the Shining Mega Dratini/Dragonite and Rare Candy catalogues, but keep gameplay cold until the Item is used.
-      await supplement.loadSet('b2b', true, false);
+      // Load the selected Dratini/Dragonite print set and Rare Candy catalogue, but keep gameplay cold until the Item is used.
+      await supplement.loadSet(scenario.setCode, true, false);
       await supplement.loadSet('a3', true, false);
       const game = eval('battle');
-      const dratini = cards.find(card => card?.catalogKey === 'B2b-051');
-      const dragonite = cards.find(card => card?.catalogKey === 'B2b-053');
+      const dratini = cards.find(card => card?.catalogKey === scenario.dratiniPrint);
+      const dragonite = cards.find(card => card?.catalogKey === scenario.dragonitePrint);
       const candy = cards.find(card => card?.catalogKey === 'A3-144');
 
       if (!dratini || !dragonite || !candy) {
-        throw new Error('Missing exact Japanese prints B2b-051/B2b-053/A3-144: ' + JSON.stringify({
+        throw new Error('Missing exact Japanese prints ' + scenario.label + '/A3-144: ' + JSON.stringify({
           dratini: !!dratini, dragonite: !!dragonite, rareCandy: !!candy
         }));
       }
       if (dratini.category !== 'Pokemon' || dratini.stage !== 'Basic') {
-        throw new Error('B2b-051 Dratini was not classified as a Basic Pokémon: ' +
+        throw new Error(scenario.dratiniPrint + ' Dratini was not classified as a Basic Pokémon: ' +
           JSON.stringify({ category: dratini.category, stage: dratini.stage, id: dratini.id }));
       }
       if (candy.category !== 'Trainer' || candy.subType !== 'Item') {
@@ -122,7 +129,7 @@ async function gotoReadyApp(page) {
         dragonite: { category: dragonite.category, stage: dragonite.stage, collectionOnly: dragonite.collectionOnly },
         rareCandy: { category: candy.category, subType: candy.subType }
       };
-      const loadedBeforeUse = supplement.gameplayLoaded.has('b2b');
+      const loadedBeforeUse = supplement.gameplayLoaded.has(scenario.setCode);
 
       const rareCandyPlayable = game.isPlayable(candy.id);
       if (!rareCandyPlayable) {
@@ -160,8 +167,8 @@ async function gotoReadyApp(page) {
       return {
         cardIds: { dratini: dratini.id, dragonite: dragonite.id, candy: candy.id },
         stageBeforeLoad,
-        b2bGameplayLoadedBeforeUse: loadedBeforeUse,
-        b2bGameplayLoadedAfterUse: supplement.gameplayLoaded.has('b2b'),
+        gameplayLoadedBeforeUse: loadedBeforeUse,
+        gameplayLoadedAfterUse: supplement.gameplayLoaded.has(scenario.setCode),
         dragoniteAfterLoad: {
           category: cardMap[dragonite.id]?.category,
           stage: cardMap[dragonite.id]?.stage,
@@ -179,11 +186,11 @@ async function gotoReadyApp(page) {
         pendingRareCandy: game.pendingRareCandy,
         actionLocked: game.actionLocked
       };
-    });
+    }, selectedScenario);
 
     console.log('[Rare Candy real battle path before selection] ' + JSON.stringify(setup));
-    assert.equal(setup.b2bGameplayLoadedAfterUse, true,
-      'playing Rare Candy must load the actual Dragonite B2b gameplay shard');
+    assert.equal(setup.gameplayLoadedAfterUse, true,
+      'playing Rare Candy must load the actual Dragonite ' + selectedScenario.setCode + ' gameplay shard');
     assert.equal(setup.dragoniteAfterLoad.category, 'Pokemon',
       'Dragonite must be a Pokémon after the real gameplay shard loads');
     assert.equal(setup.dragoniteAfterLoad.stage, 'Stage2',
@@ -232,7 +239,7 @@ async function gotoReadyApp(page) {
       'the real selection modal must close after confirming the evolution');
     assert.deepEqual(pageErrors, [], 'the Rare Candy browser path must not throw page errors');
 
-    console.log('Rare Candy public browser integration passed: real B2b-051 Dratini + B2b-053 Dragonite cross-pack Item load, legal bench timing, UI target selection, evolution and Item discard.');
+    console.log('Rare Candy public browser integration passed: real ' + selectedScenario.label + ' Dratini + Dragonite cross-pack Item load, legal bench timing, UI target selection, evolution and Item discard.');
   } catch (error) {
     console.error('[Rare Candy browser smoke] FAILED', error);
     console.error('[Rare Candy browser smoke] page errors: ' + JSON.stringify(pageErrors));
