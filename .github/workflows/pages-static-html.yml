@@ -10,6 +10,7 @@ on:
       - '_redirects'
       - 'scripts/generate-pages-html.mjs'
       - 'scripts/pages-runtime-patches.mjs'
+      - 'scripts/smoke-public-rare-candy.js'
       - '.github/workflows/pages-static-html.yml'
 
 permissions:
