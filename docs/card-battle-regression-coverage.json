@@ -301,6 +301,39 @@
         "ciRun": "47510948313",
         "ciCommit": "2eec6b3a3ccc77d23a6a5e42cea757b93a9df378"
       }
+    },
+    {
+      "printId": "A1-003",
+      "reviewed": true,
+      "reviewedAt": "2026-12-05",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:メガドレイン",
+        "attack-cost:草エネルギー2 + 無色エネルギー2",
+        "energy-gate:草2 + 無色1では使用不可",
+        "damage:印字どおり80ダメージ",
+        "self-heal:自分のHPを30回復",
+        "self-heal-cap:最大HP160を超えて回復しない",
+        "runtime:本番generic effect parserがselfHeal:30を生成",
+        "runtime:プレイヤー側・CPU側の本番battle.attack解決",
+        "weakness:炎ポケモンから受けるワザのダメージ+20",
+        "print-correction:全国図鑑No.0003、炎弱点+20、にげるアイコン3個"
+      ],
+      "testFiles": [
+        "tests/a1-003-venusaur-attack-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/003/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/003",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/003-venusaur",
+        "secondJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647862",
+        "cardFaceImageReference": "https://cdn.gamerch.com/contents/wiki/5081/entry/RyEKBtR9.png",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; a1-003 Venusaur is Grass Stage 2 evolving from Ivysaur, HP 160, Fire Weakness, Retreat 3, Mega Drain GGCC for 80 with Heal 30 damage from this Pokémon and no Ability.",
+        "ciRun": "47521561794",
+        "ciCommit": "35903fed1d30d1db1b35db98e67c3e174679917c"
+      }
     }
   ]
 }
