@@ -46,7 +46,10 @@ const assert=require('node:assert/strict');
   assert.equal(raw.stageJa,'1進化');
   assert.equal(raw.weaknessText,'炎');
   assert.equal(raw.retreatCost,2);
-  assert.deepEqual(raw.retreatEnergyIcons,['無','無']);
+  assert.deepEqual(raw.retreatEnergyIcons,['無'],
+    'the embedded print record contains only one Retreat icon and must be corrected against the exact card face');
+  assert.deepEqual(japaneseCardDetailFieldPatches['A1-002'].replaceRetreatEnergyIconsFrom,[['無']],
+    'the Retreat icon correction must be guarded by the exact known prior one-icon value');
   assert.deepEqual(raw.attacks,[{
     name:'はっぱカッター',damage:'60',effect:'',cost:{'草':1,'無':2}
   }]);
@@ -68,7 +71,8 @@ const assert=require('node:assert/strict');
   assert.equal(detail.stageJa,'1進化');
   assert.equal(detail.weaknessText,'炎');
   assert.equal(detail.retreatCost,2);
-  assert.deepEqual(detail.retreatEnergyIcons,['無','無']);
+  assert.deepEqual(detail.retreatEnergyIcons,['無','無'],
+    'A1-002 must display the two Retreat icons printed on its Japanese face');
   assert.deepEqual(detail.abilities,[]);
   assert.deepEqual(detail.attacks,[{
     name:'はっぱカッター',damage:'60',effect:'',cost:{'草':1,'無':2}
