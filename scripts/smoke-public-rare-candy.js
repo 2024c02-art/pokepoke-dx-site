@@ -53,21 +53,21 @@ async function gotoReadyApp(page) {
       const cards = eval('CARDS');
       const cardMap = eval('CARD_MAP');
       const supplement = eval('CARD_DATA_SUPPLEMENT');
-      // Load Japanese print catalogues first, but keep gameplay cold until the Item is used.
-      await supplement.loadSet('a1', true, false);
+      // Load the Shining Mega Dratini/Dragonite and Rare Candy catalogues, but keep gameplay cold until the Item is used.
+      await supplement.loadSet('b2b', true, false);
       await supplement.loadSet('a3', true, false);
       const game = eval('battle');
-      const dratini = cards.find(card => card?.catalogKey === 'A1-183');
-      const dragonite = cards.find(card => card?.catalogKey === 'A1-185');
+      const dratini = cards.find(card => card?.catalogKey === 'B2b-051');
+      const dragonite = cards.find(card => card?.catalogKey === 'B2b-053');
       const candy = cards.find(card => card?.catalogKey === 'A3-144');
 
       if (!dratini || !dragonite || !candy) {
-        throw new Error('Missing exact Japanese prints: ' + JSON.stringify({
+        throw new Error('Missing exact Japanese prints B2b-051/B2b-053/A3-144: ' + JSON.stringify({
           dratini: !!dratini, dragonite: !!dragonite, rareCandy: !!candy
         }));
       }
       if (dratini.category !== 'Pokemon' || dratini.stage !== 'Basic') {
-        throw new Error('A1-183 Dratini was not classified as a Basic Pokémon: ' +
+        throw new Error('B2b-051 Dratini was not classified as a Basic Pokémon: ' +
           JSON.stringify({ category: dratini.category, stage: dratini.stage, id: dratini.id }));
       }
       if (candy.category !== 'Trainer' || candy.subType !== 'Item') {
@@ -122,7 +122,7 @@ async function gotoReadyApp(page) {
         dragonite: { category: dragonite.category, stage: dragonite.stage, collectionOnly: dragonite.collectionOnly },
         rareCandy: { category: candy.category, subType: candy.subType }
       };
-      const loadedBeforeUse = supplement.gameplayLoaded.has('a1');
+      const loadedBeforeUse = supplement.gameplayLoaded.has('b2b');
 
       await game.execTrainer('player', 1);
 
@@ -130,8 +130,8 @@ async function gotoReadyApp(page) {
       return {
         cardIds: { dratini: dratini.id, dragonite: dragonite.id, candy: candy.id },
         stageBeforeLoad,
-        a1GameplayLoadedBeforeUse: loadedBeforeUse,
-        a1GameplayLoadedAfterUse: supplement.gameplayLoaded.has('a1'),
+        b2bGameplayLoadedBeforeUse: loadedBeforeUse,
+        b2bGameplayLoadedAfterUse: supplement.gameplayLoaded.has('b2b'),
         dragoniteAfterLoad: {
           category: cardMap[dragonite.id]?.category,
           stage: cardMap[dragonite.id]?.stage,
@@ -150,8 +150,8 @@ async function gotoReadyApp(page) {
     });
 
     console.log('[Rare Candy real battle path before selection] ' + JSON.stringify(setup));
-    assert.equal(setup.a1GameplayLoadedAfterUse, true,
-      'playing Rare Candy must load the actual Dragonite A1 gameplay shard');
+    assert.equal(setup.b2bGameplayLoadedAfterUse, true,
+      'playing Rare Candy must load the actual Dragonite B2b gameplay shard');
     assert.equal(setup.dragoniteAfterLoad.category, 'Pokemon',
       'Dragonite must be a Pokémon after the real gameplay shard loads');
     assert.equal(setup.dragoniteAfterLoad.stage, 'Stage2',
@@ -196,7 +196,7 @@ async function gotoReadyApp(page) {
       'the real selection modal must close after confirming the evolution');
     assert.deepEqual(pageErrors, [], 'the Rare Candy browser path must not throw page errors');
 
-    console.log('Rare Candy public browser integration passed: real A1 data load, legal bench timing, UI target selection, Dragonite evolution and Item discard.');
+    console.log('Rare Candy public browser integration passed: real B2b-051 Dratini + B2b-053 Dragonite cross-pack Item load, legal bench timing, UI target selection, evolution and Item discard.');
   } catch (error) {
     console.error('[Rare Candy browser smoke] FAILED', error);
     console.error('[Rare Candy browser smoke] page errors: ' + JSON.stringify(pageErrors));
