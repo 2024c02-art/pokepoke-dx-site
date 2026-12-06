@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="1de9679ef7267ab5c1b7d73ccd2fc791cfd55bf0">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="584f68386801ee56e8aa6ac646e61c924b447de7">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -2359,6 +2359,26 @@
       },
 
       openCardModal(card, actionsHtml = '', dmgPreviewList = null, fieldStatusHtml = '') {
+        if(card?.collectionOnly&&card.category==='Pokemon'){
+          const setCode=String(card.setCode||card.sourceSet||'').toLowerCase();
+          if(setCode&&!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode)){
+            if(!card._gameplayLookupPending){
+              card._gameplayLookupPending=true;
+              const requestedCardId=String(card.id);
+              ui.toast('対戦データを確認しています…');
+              CARD_DATA_SUPPLEMENT.loadSet(setCode,false,true).then(()=>{
+                delete card._gameplayLookupPending;
+                const refreshedCard=CARD_MAP[requestedCardId]||card;
+                ui.openCardModal(refreshedCard,actionsHtml,dmgPreviewList,fieldStatusHtml);
+              }).catch(error=>{
+                delete card._gameplayLookupPending;
+                console.warn('[Pokepoke DX] card detail gameplay lookup failed:',setCode,error);
+                ui.toast('カードの対戦データを取得できませんでした。時間をおいてもう一度お試しください');
+              });
+            }
+            return;
+          }
+        }
         const ownedCnt = accountMgr.data?.collection?.[card.id] || 0;
         const isHolo = ['UR', 'SAR', 'SR', 'RR', 'AR', 'S', 'SSR', 'IM'].includes(card.rarity || card.catalogRarity);
         const isDark = card.type === 'Darkness';
@@ -2383,8 +2403,8 @@
             </div>
             <div class="bg-white/94 rounded-2xl p-2.5 space-y-2 text-slate-800 z-10">
               ${card.collectionOnly ? `<div class="bg-amber-50 border border-amber-200 rounded-xl p-2 text-[10px] font-bold text-amber-900">このカードは対戦シミュレーターの効果処理が未対応のため、対戦デッキには入れられません。${card.rarityEstimated ? ' レアリティは未確認のため暫定表示です。' : ''}</div>` : '' }
-              ${card.dataVerified === true ? `<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-[10px] font-bold text-emerald-900">カードの基本情報・ワザ・特性を参照データと収録番号単位で照合済み（非公式データ）</div>` : `<div class="rounded-xl border border-amber-200 bg-amber-50 p-2 text-[10px] font-bold text-amber-900">カード情報は未照合です。${card.dataVerificationIssues?.length ? '確認項目: '+escapeHtml(card.dataVerificationIssues.join('、')) : ''}</div>`}
-              ${card.dataVerified === true && card.dataVerificationCoverage?.length ? `<div class="text-[9px] text-slate-500">${escapeHtml(card.dataVerificationCoverage.join('。'))}。ゲーム効果データは参照元の内容を使用しています。</div>` : ''}
+              ${card.dataVerificationStatus === 'verified' ? `<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-[10px] font-bold text-emerald-900">カードの基本情報・ワザ・特性を参照データと収録番号単位で照合済み（非公式データ）</div>` : card.dataVerificationStatus === 'mismatch' ? `<div class="rounded-xl border border-amber-200 bg-amber-50 p-2 text-[10px] font-bold text-amber-900">参照データと不一致の項目があります。${card.dataVerificationIssues?.length ? '確認項目: '+escapeHtml(card.dataVerificationIssues.join('、')) : ''}</div>` : card.dataVerificationStatus === 'incomplete' ? `<div class="rounded-xl border border-amber-100 bg-amber-50 p-2 text-[10px] font-bold text-amber-900">カード詳細に未補完の項目があります。${card.dataVerificationIssues?.length ? '確認項目: '+escapeHtml(card.dataVerificationIssues.join('、')) : ''}</div>` : card.dataVerificationStatus === 'not-verified' ? `<div class="rounded-xl border border-slate-200 bg-slate-50 p-2 text-[10px] font-bold text-slate-700">日本語カード詳細との照合情報がありません（対戦登録可否とは別判定です）。</div>` : ''}
+              ${card.dataVerificationCoverage?.length ? `<div class="text-[9px] text-slate-500">参照データの補足: ${escapeHtml(card.dataVerificationCoverage.join('。'))}。</div>` : ''}
               ${card.japaneseEffectDataVerified === true ? `<div class="text-[9px] text-emerald-700">日本語の特性・効果文も参照データとの数値・有無を照合済み</div>` : ''}
               ${displayAbility ? `<div class="bg-rose-50 border border-rose-200 rounded-xl p-2"><div class="text-[11px] font-black text-rose-700">特性: ${escapeHtml(displayAbility.name)}</div>${displayAbility.text ? `<p class="text-[10px] leading-snug mt-0.5">${escapeHtml(displayAbility.text)}</p>` : ''}</div>` : ''}
               ${card.attacks ? card.attacks.map((atk, idx) => {
@@ -119249,7 +119269,7 @@ const PACK_CATALOG_DATA = {
         const jpText=normalText(japanese), enText=normalText(english);
         if(!jpText||!enText) return;
         const jpNumbers=effectNumbers(jpText), enNumbers=effectNumbers(enText);
-        if(/相手のポケモン1匹/.test(jpText)&&/\b1 of your opponent['’]s Pokémon\b/i.test(enText)){const jpTargetIndex=jpNumbers.indexOf('1');if(jpTargetIndex>=0)jpNumbers.splice(jpTargetIndex,1);const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/ランダムに1個トラッシュ/.test(jpText)&&/\bdiscard a random Energy\b/i.test(enText))enNumbers.unshift('1'); if(/エネルギーを1個/.test(jpText)&&/\b(?:a|an)\s+\[[A-Za-z]+\]\s*Energy\b/i.test(enText))enNumbers.unshift('1'); if(/コインを1回(?:投げ|なげ)/.test(jpText)&&/\bflip a coin\b/i.test(enText)){const coinIndex=jpNumbers.indexOf('1');if(coinIndex>=0)jpNumbers.splice(coinIndex,1);} if(jpNumbers.join(',')!==enNumbers.join(',')) conflicts.push(label+'効果量');
+        if(/相手のポケモン1匹/.test(jpText)&&/\b1 of your opponent['’]s Pokémon\b/i.test(enText)){const jpTargetIndex=jpNumbers.indexOf('1');if(jpTargetIndex>=0)jpNumbers.splice(jpTargetIndex,1);const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/相手のポケモンがランダムに\d+回選ばれ/.test(jpText)&&/\b1 of your opponent['’]s Pokémon is chosen at random \d+ times?\b/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/このポケモン以外の、おたがいのポケモン/.test(jpText)&&/\b1 other Pokémon \(either yours or your opponent['’]s\)/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/ランダムに1個トラッシュ/.test(jpText)&&/\bdiscard a random Energy\b/i.test(enText))enNumbers.unshift('1'); if(/エネルギーを1個/.test(jpText)&&/\b(?:a|an)\s+\[[A-Za-z]+\]\s*Energy\b/i.test(enText))enNumbers.unshift('1'); if(/コインを1回(?:投げ|なげ)/.test(jpText)&&/\bflip a coin\b/i.test(enText)){const coinIndex=jpNumbers.indexOf('1');if(coinIndex>=0)jpNumbers.splice(coinIndex,1);} if(jpNumbers.join(',')!==enNumbers.join(',')) conflicts.push(label+'効果量');
       };
       const effectTargetZone=(value,language)=>{
         const text=normalText(value);
@@ -119267,12 +119287,14 @@ const PACK_CATALOG_DATA = {
         // Remove the attack-source clause before determining who an effect targets.
         const targetText=language==='en'
           ? text.replace(/\bdamaged\s+by\s+an\s+attack\s+from\s+(?:your\s+)?opponent['’]s\s+(?:(?:Active|Benched)\s+)?(?:Pokémon|Pokemon)\b/ig,'')
-          : text.replace(/相手のポケモンからワザのダメージを受けた/g,'');
+          : text.replace(/[「」『』]/g,'').replace(/相手のポケモンからワザのダメージを受けた/g,'');
         if(language==='en'){
-          const own=/\byour\s+(?:(?:Active|Benched)\s+(?:\[[A-Za-z]+\]\s*)?)?(?:Pokémon|Pokemon)\b/i.test(targetText);
-          const opponent=/\b(?:your\s+)?opponent['’]s\s+(?:(?:Active|Benched)\s+(?:\[[A-Za-z]+\]\s*)?)?(?:Pokémon|Pokemon)\b/i.test(targetText);
+          const eitherSide=/\beither\s+yours\s+or\s+your\s+opponent['’]s\b/i.test(targetText);
+          const own=eitherSide||/\byour\s+(?:(?:Active|Benched)\s+(?:\[[A-Za-z]+\]\s*)?)?(?:Pokémon|Pokemon)\b/i.test(targetText);
+          const opponent=eitherSide||/\b(?:your\s+)?opponent['’]s\s+(?:(?:Active|Benched)\s+(?:\[[A-Za-z]+\]\s*)?)?(?:Pokémon|Pokemon)\b/i.test(targetText);
           return own&&opponent?'both':opponent?'opponent':own?'own':null;
         }
+        if(/おたがいのポケモン/.test(targetText))return 'both';
         const own=/自分の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);
         const opponent=/相手の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);
         return own&&opponent?'both':opponent?'opponent':own?'own':null;
@@ -119284,7 +119306,7 @@ const PACK_CATALOG_DATA = {
         {label:'効果種類:エネルギー付与',ja:/エネルギー.{0,24}(?:つけ|付け)/,en:/\battach(?:es|ing)?\b[\s\S]{0,100}\b(?:energy|it)\b/i},
         {label:'効果種類:エネルギー破棄',ja:/エネルギー.{0,24}(?:トラッシュ|捨て)/,en:/\bdiscard(?:s|ed|ing)?\b[\s\S]{0,80}\benergy\b/i},
         {label:'効果種類:エネルギー移動',ja:/エネルギー.{0,24}移動/,en:/\bmove(?:s|d|ing)?\b[\s\S]{0,100}\benergy\b/i},
-        {label:'効果種類:山札に戻す',ja:/山札に(?:戻|もど)/,en:/\b(?:shuffle|put)\b[\s\S]{0,100}\bdeck\b/i},
+        {label:'効果種類:山札に戻す',ja:/山札に(?:戻|もど)/,en:/\b(?:shuffle(?:s|d|ing)?|put(?:s|ting)?)\b[\s\S]{0,100}\bdeck\b/i},
         {label:'効果種類:手札に戻す',ja:/手札に(?:戻|もど)/,en:/\b(?:return|put)\b[\s\S]{0,100}\bhand\b/i},
         {label:'効果種類:ねむり',ja:/ねむり|眠り/,en:/\basleep\b/i},
         {label:'効果種類:どく',ja:/どく|毒/,en:/\bpoisoned\b/i},
@@ -119333,13 +119355,13 @@ const PACK_CATALOG_DATA = {
       const jpAttacks=Array.isArray(jp.attacks)?jp.attacks:[];
       const hasJapaneseAttackList=Array.isArray(jp.attacks)&&jpAttacks.length>0;
       const canCheckJapaneseEffects=jp.cardEffectAvailable===true;
-      if(hasJapaneseAttackList||canCheckJapaneseEffects){
+      if(hasJapaneseAttackList){
         if(jpAttacks.length!==sourceAttackList.length) conflicts.push('ワザ数');
         jpAttacks.forEach((a,i)=>{
           const source=sourceAttackList[i];
           if(!source){conflicts.push('ワザ'+(i+1));return;}
           if(!hasJapaneseText(a?.name)) missing.push('ワザ名'+(i+1));
-          if(a?.damage!=null&&source?.damageLabel!=null&&normalizedDamage(a.damage)!==normalizedDamage(source.damageLabel)) conflicts.push('ワザダメージ'+(i+1));
+          if(a?.damage!=null&&String(source?.damageLabel??'').trim()!==''&&normalizedDamage(a.damage)!==normalizedDamage(source.damageLabel)) conflicts.push('ワザダメージ'+(i+1));
           compareCosts('ワザ'+(i+1),a?.cost,source?.cost);
           const jpEffect=normalText(a?.effect||'');
           const sourceEffect=normalText(source?.text||'');
@@ -119361,7 +119383,7 @@ const PACK_CATALOG_DATA = {
         if(jpAbilities.length!==(sourceAbility?1:0)) conflicts.push('特性数');
         if(sourceAbility&&jpAbilities.length){
           if(!hasJapaneseText(jaAbilityName)) missing.push('特性名');
-          if(!normalText(jaAbilityText)) conflicts.push('特性効果文');
+          if(!normalText(jaAbilityText)) missing.push('特性効果文');
         }
       }else if(sourceAbility&&!jpAbilities.length){
         coverage.push('日本語特性情報は一部未収録');
@@ -119411,12 +119433,16 @@ const PACK_CATALOG_DATA = {
       }else if(enDetail.category==='Trainer'){
         if(!String(sourceText||'').trim()) missing.push('trainer text');
       }else missing.push('category');
-      if(japaneseDetail&&jp.cardEffectAvailable!==true) coverage.push('日本語効果文は参照データに未登録の項目あり');
+      if(japaneseDetail&&enDetail.category==='Pokemon'&&((sourceAbility&&(jpAbilities.length!==1||!normalText(jaAbilityText)))||normalText(sourceText))&&jp.cardEffectAvailable!==true) coverage.push('日本語効果文は参照データに未登録の項目あり');
       if(!japaneseDetail) coverage.push('日本語カード詳細は未収録');
-      card.dataVerificationIssues=[...new Set([...missing,...conflicts])];
-      card.dataVerified=card.dataVerificationIssues.length===0;
+      card.dataVerificationMissingFields=[...new Set(missing)];
+      card.dataVerificationConflicts=[...new Set(conflicts)];
+      card.dataVerificationIssues=[...new Set([...card.dataVerificationMissingFields,...card.dataVerificationConflicts])];
       card.dataVerificationCoverage=[...new Set(coverage)];
-      card.japaneseEffectDataVerified=canCheckJapaneseEffects&&conflicts.length===0&&missing.length===0;
+      /* card verification and playability separation v1 */
+      card.dataVerificationStatus=!japaneseDetail?'not-verified':conflicts.length?'mismatch':(missing.length||coverage.length)?'incomplete':'verified';
+      card.dataVerified=card.dataVerificationStatus==='verified';
+      card.japaneseEffectDataVerified=canCheckJapaneseEffects&&conflicts.length===0&&missing.length===0&&coverage.length===0;
       card.dataSourceLabel='PocketDecks Pokémon TCG Pocket Cards v5 (community dataset)';
       card.detailStatus=japaneseDetail?'available':'available-en';
       return card.dataVerified;
@@ -119425,11 +119451,61 @@ const PACK_CATALOG_DATA = {
 
     // Only unlock supplemental Pokémon when their English gameplay record is complete,
     // every attack has a supported effect, and any Ability has a parsed implementation.
-    function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,subtype2) {
-      if(category!=='Pokemon'||card?.dataVerified!==true||enDetail?.gameplayFieldsComplete!==true) return false;
+    function getJapanesePrintGameplayFingerprint(detail) {
+  if(!detail||detail.identityVerified!==true||!Array.isArray(detail.attacks)||!detail.attacks.length||
+    !Array.isArray(detail.abilities)||!Object.prototype.hasOwnProperty.call(detail,'weaknessText')||detail.weaknessText===undefined||
+    !(Number(detail.hp)>0)||!String(detail.nameJa||'').trim()||!String(detail.typeJa||'').trim()||
+    !String(detail.stageJa||'').trim()||detail.retreatCost==null||!Number.isFinite(Number(detail.retreatCost)))return '';
+  const clean=value=>String(value??'').normalize('NFKC').replace(/[\s\u3000]+/g,' ').trim();
+  const attacks=detail.attacks.map(attack=>{
+    if(!attack||!String(attack.name||'').trim()||attack.damage==null||
+      !attack.cost||typeof attack.cost!=='object'||Array.isArray(attack.cost)||!Object.keys(attack.cost).length)return null;
+    return {
+      name:clean(attack.name),damage:clean(attack.damage),effect:clean(attack.effect||''),
+      cost:Object.entries(attack.cost).map(([type,count])=>[clean(type),Number(count)||0]).sort((a,b)=>a[0].localeCompare(b[0]))
+    };
+  });
+  if(attacks.some(attack=>!attack))return '';
+  const abilities=detail.abilities.map(ability=>({
+    name:clean(ability?.name||''),effect:clean(ability?.effect||ability?.text||'')
+  }));
+  if(abilities.some(ability=>!ability.name||!ability.effect))return '';
+  return JSON.stringify({
+    name:clean(detail.nameJa),hp:Number(detail.hp),type:clean(detail.typeJa),stage:clean(detail.stageJa),
+    weakness:detail.weaknessText==null?null:clean(detail.weaknessText),retreat:Number(detail.retreatCost),
+    attacks,abilities,cardEffectAvailable:detail.cardEffectAvailable===true,
+    cardEffectText:clean(detail.cardEffectText||'')
+  });
+}
+
+function inheritPlayablePokemonReprint(card,playablePeer) {
+  if(!card||!playablePeer||card===playablePeer||card.category!=='Pokemon'||
+    playablePeer.category!=='Pokemon'||playablePeer.collectionOnly!==false||
+    !getJapanesePrintGameplayFingerprint(card.jpDetail)||
+    getJapanesePrintGameplayFingerprint(card.jpDetail)!==getJapanesePrintGameplayFingerprint(playablePeer.jpDetail)||
+    playablePeer.deckBuilderNr==null||!Array.isArray(playablePeer.attacks)||!playablePeer.attacks.length||
+    playablePeer.attacks.some(attack=>!attack||attack.unsupportedEffect||attack.costComplete!==true))return false;
+  for(const field of ['category','stage','evolvesFrom','type','hp','weakness','retreat','isEx','pointValue','mega','deckBuilderNr','dataVerificationStatus','dataVerified','japaneseEffectDataVerified','dataSourceLabel']){
+    card[field]=playablePeer[field];
+  }
+  card.attacks=playablePeer.attacks.map(attack=>({...attack,cost:Array.isArray(attack.cost)?[...attack.cost]:[]}));
+  card.ability=playablePeer.ability?{...playablePeer.ability}:null;
+  card.text=playablePeer.text||'';
+  card.collectionOnly=false;
+  card.detailStatus=playablePeer.detailStatus||'available';
+  for(const field of ['dataVerificationMissingFields','dataVerificationConflicts','dataVerificationIssues','dataVerificationCoverage']){
+    card[field]=Array.isArray(playablePeer[field])?[...playablePeer[field]]:[];
+  }
+  card.gameplayReusedFromPrint=playablePeer.catalogKey||playablePeer.id||'';
+  return true;
+}
+
+function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,text,subtype2) {
+      if(category!=='Pokemon'||enDetail?.gameplayFieldsComplete!==true) return false;
+      if(!Array.isArray(card?.dataVerificationConflicts)||card.dataVerificationConflicts.length) return false;
       if(!Array.isArray(attacks)||attacks.length===0) return false;
-      if(!attacks.every(attack=>attack&&String(attack.name||'').trim()&&Array.isArray(attack.cost)&&!attack.unsupportedEffect)) return false;
-      if(ability&&!ability.genericEffect) return false;
+      if(!attacks.every(attack=>attack&&String(attack.name||'').trim()&&attack.costComplete===true&&Array.isArray(attack.cost)&&!attack.unsupportedEffect&&(String(attack.damageLabel??'').trim()||attack.genericEffect))) return false;
+      if(ability&&(!String(ability.name||'').trim()||!String(ability.text||'').trim()||!ability.genericEffect)) return false;
       if(String(text||'').trim()||String(subtype2||'').trim()) return false;
       return true;
     }
@@ -119450,7 +119526,7 @@ const PACK_CATALOG_DATA = {
 
     /* Supplemental card data parser binding patch v1 */
     const CARD_DATA_SUPPLEMENT = {
-      gameplayLoaded: new Set(), collectionLoaded: new Set(), pending: new Map(), catalogRevision: 0,
+      gameplayLoaded: new Set(), collectionLoaded: new Set(), pending: new Map(),
       sourceCodes: [...new Set([...PACKS.map(p => String(p.code || '').toLowerCase()).filter(Boolean), 'pa', 'pb', 'pc'])],
       rarityCode(print) {
         const rarity = String(print?.rarity || ''), style = String(print?.art_style || ''), shiny = !!print?.shiny;
@@ -119554,6 +119630,11 @@ const PACK_CATALOG_DATA = {
         if(/^Discard a random Energy from your opponent's Active (?:Pokémon|Pokemon)$/i.test(t)) return {discardOpponentRandomEnergy:1};
         if((m=t.match(/^Discard all \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i))) return {discardAllEnergyType:this.energyEffectType(m[1])};
         if(/^Discard all Energy from this (?:Pokémon|Pokemon)$/i.test(t)) return {discardAllEnergy:true};
+        const typedEnergyDiscardPairMatch=t.match(/^Discard (?:a|1) \[([A-Za-z]+)\] and (?:a|1) \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i);
+        if(typedEnergyDiscardPairMatch){
+          const discardEnergyTypes=typedEnergyDiscardPairMatch.slice(1).map(type=>this.energyEffectType(type));
+          if(discardEnergyTypes.every(Boolean))return {discardEnergyTypes};
+        }
         const typedPairEnergyDiscardMatch=t.match(/^Discard a \[([A-Za-z]+)\] and a \[([A-Za-z]+)\] Energy from this (?:Pokémon|Pokemon)$/i);
         if(typedPairEnergyDiscardMatch){
           const discardEnergyTypes=typedPairEnergyDiscardMatch.slice(1).map(type=>this.energyEffectType(type));
@@ -119867,7 +119948,9 @@ const PACK_CATALOG_DATA = {
           const damageLabel = String(a.damage ?? ''); const match = damageLabel.match(/\d+/); const text=String(a.effect || '');
           const genericEffect=this.parseGenericEffect(text);
           const unsupportedEffect = (!!text && !genericEffect) || (!/^\d+$/.test(damageLabel) && !genericEffect);
-          return { name:String(a.name), cost:this.parseCost(a.cost), damage:Number(match?.[0] || 0), damageLabel, text, genericEffect, unsupportedEffect };
+          const rawCost=String(a.cost??'');
+          const costComplete=rawCost==='0'||(rawCost.length>0&&[...rawCost].every(symbol=>!!this.energyMap[symbol]));
+          return { name:String(a.name), cost:this.parseCost(a.cost), costComplete, damage:Number(match?.[0] || 0), damageLabel, text, genericEffect, unsupportedEffect };
         });
       },
       async fetchShard(setCode, kind) {
@@ -119942,7 +120025,8 @@ const PACK_CATALOG_DATA = {
              const packId=match?.id||(candidates.length===1?candidates[0].id:'');
              return packId?[packId]:[];
            };
-           const newRecords=[];
+           const trainerEffectIds={'A2a-072':'t_kai','A2a-087':'t_kai','A2b-069':'t_iono','A2b-088':'t_iono','B2a-089':'t_iono','B2a-106':'t_iono','A4b-340':'t_iono','A4b-341':'t_iono','A3-149':'t_ilima','A3-191':'t_ilima','A2-147':'t_giant_cape'};
+          const newRecords=[];
            for(const col of collections){
              const id=String(col?.id||'').toLowerCase();
              const m=id.match(/-(\d+)$/);
@@ -120032,7 +120116,13 @@ const PACK_CATALOG_DATA = {
               record.rarityEstimated=rarityEstimated;
               if(card) card.rarityEstimated=rarityEstimated;
             }
-            if(!g) continue;
+            if(!g){
+              const printDetail=JAPANESE_CARD_DETAILS[record.key]||card?.jpDetail||null;
+              const printFingerprint=getJapanesePrintGameplayFingerprint(printDetail);
+              const playablePeer=printFingerprint?CARDS.find(candidate=>candidate!==card&&candidate.category==='Pokemon'&&candidate.collectionOnly===false&&candidate.deckBuilderNr!=null&&getJapanesePrintGameplayFingerprint(candidate.jpDetail)===printFingerprint):null;
+              if(playablePeer&&card) inheritPlayablePokemonReprint(card,playablePeer);
+              continue;
+            }
             const attacks=this.attacksFrom(g);
             const type=this.typeMap[g.subtype]||'Colorless';
             const category=g.type==='Pokémon'?'Pokemon':'Trainer';
@@ -120041,7 +120131,7 @@ const PACK_CATALOG_DATA = {
             const subtype=/Supporter/i.test(trainerSubtype)?'Supporter':/Tool|Pokémon Tool/i.test(trainerSubtype)?'Tool':/Fossil/i.test(trainerSubtype)?'Fossil':'Item';
             const ability=g.ability?.exists?(()=>{const text=String(g.ability.effect||'');const genericEffect=this.parseGenericAbility(text);return {name:String(g.ability.name||'Ability'),text,genericEffect,passive:!!genericEffect?.passive,unsupported:!genericEffect};})():null;
             const text=String(g.card_text||'');
-            const rawWeakness=String(g.weakness||'').trim(); const normalizedWeakness=!rawWeakness||rawWeakness.toLowerCase()==='none'?'None':(this.typeMap[rawWeakness]||rawWeakness); const gameplayFieldsComplete=category==='Pokemon'&&!!this.typeMap[g.subtype]&&!!stageMap[g.stage]&&Number(g.health)>0&&!!rawWeakness&&g.retreat!=null&&g.retreat!==''; const enDetail={name:String(g.name||col?.name||record.name),type:category==='Pokemon'?type:'Trainer',category,stage:stageMap[g.stage]||null,evolvesFrom:String(g.evolves_from||''),hp:Number(g.health)||null,weakness:normalizedWeakness,retreat:g.retreat==null||g.retreat===''?null:Number(g.retreat),attacks,ability,text,deckBuilderNr:g.deckBuilderNr,points:g.points,ex:!!g.ex,mega:!!g.mega,specialTags:Array.isArray(g.special_tags)?g.special_tags.map(tag=>String(tag)):[],gameplayFieldsComplete,source:'PocketDecks Pokémon TCG Pocket Cards v5'};
+            const rawWeakness=String(g.weakness||'').trim(); const japanesePrintDetail=JAPANESE_CARD_DETAILS[record.key]||null; const verifiedNoWeakness=!!(japanesePrintDetail?.identityVerified===true&&Object.prototype.hasOwnProperty.call(japanesePrintDetail,'weaknessText')&&(japanesePrintDetail.weaknessText===null||String(japanesePrintDetail.weaknessText).trim()==='—')); const normalizedWeakness=!rawWeakness||rawWeakness.toLowerCase()==='none'?'None':(this.typeMap[rawWeakness]||rawWeakness); const gameplayFieldsComplete=category==='Pokemon'&&!!this.typeMap[g.subtype]&&!!stageMap[g.stage]&&Number(g.health)>0&&(!!rawWeakness||verifiedNoWeakness)&&g.retreat!=null&&g.retreat!==''; const enDetail={name:String(g.name||col?.name||record.name),type:category==='Pokemon'?type:'Trainer',category,stage:stageMap[g.stage]||null,evolvesFrom:String(g.evolves_from||''),hp:Number(g.health)||null,weakness:normalizedWeakness,retreat:g.retreat==null||g.retreat===''?null:Number(g.retreat),attacks,ability,text,deckBuilderNr:g.deckBuilderNr,points:g.points,ex:!!g.ex,mega:!!g.mega,specialTags:Array.isArray(g.special_tags)?g.special_tags.map(tag=>String(tag)):[],gameplayFieldsComplete,source:'PocketDecks Pokémon TCG Pocket Cards v5'};
             if(card){
               card.deckBuilderNr=g.deckBuilderNr;
               applySupplementalCardData(card,enDetail,JAPANESE_CARD_DETAILS[record.key]||null,attacks,ability,text);
@@ -120060,11 +120150,13 @@ const PACK_CATALOG_DATA = {
                 card.ability=playablePeer.ability?{...playablePeer.ability}:null; card.text=playablePeer.text||'';
                 card.isEx=!!playablePeer.isEx; card.pointValue=playablePeer.pointValue||1; card.specialTags=[...new Set([...(card.specialTags||[]),...(playablePeer.specialTags||playablePeer.enDetail?.specialTags||[])])];
                 card.collectionOnly=false; card.detailStatus=playablePeer.detailStatus||'available-en';
-                card.dataVerificationIssues=[...new Set([...(card.dataVerificationIssues||[]),...(playablePeer.dataVerificationIssues||[])])];
-                card.dataVerified=!!card.dataVerified&&!!playablePeer.dataVerified&&card.dataVerificationIssues.length===0;
+                // Verification belongs to this exact print; do not inherit a peer print's missing fields or status.
+                card.dataVerified=card.dataVerificationStatus==='verified';
                 card.dataSourceLabel=playablePeer.dataSourceLabel||card.dataSourceLabel;
               }else if(playablePeer && category==='Trainer'){
                 inheritTrainerReprintEffect(card,playablePeer);
+              }else if(category==='Trainer'&&card&&trainerEffectIds[record.key]){
+                card.category='Trainer';card.subType=subtype;card.playableEffectCardId=trainerEffectIds[record.key];card.collectionOnly=false;card.detailStatus='available';if(gameNumber)unlockedDeckNr.add(gameNumber);
               }else if(playablePokemon && !unlockedDeckNr.has(gameNumber)){
                 card.collectionOnly=false; card.detailStatus=JAPANESE_CARD_DETAILS[record.key]?'available':'available-en';
                 if(gameNumber) unlockedDeckNr.add(gameNumber);
@@ -120114,7 +120206,7 @@ const PACK_CATALOG_DATA = {
              }
            }
            CARD_CATALOG_STATS.packPrints=Object.keys(PACK_CATALOG_PRINTS).length;
-if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded.add(code); if(gameplay||collection) this.catalogRevision++;
+if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded.add(code);
           CARD_CATALOG_STATS.battleReady=CARDS.filter(c=>!c.collectionOnly).length;
           CARD_CATALOG_STATS.detailIncluded=Object.keys(PACK_CATALOG_PRINTS).filter(key=>!!CARD_PRINT_MAP[key]?.dataVerified).length;
           CARD_CATALOG_STATS.detailMissing=Math.max(0,CARD_CATALOG_STATS.packPrints-CARD_CATALOG_STATS.detailIncluded);
@@ -120127,7 +120219,15 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
       },
       async loadAllGameplay(){
         const codes=this.sourceCodes.filter(c=>!this.gameplayLoaded.has(c));
-        for(let i=0;i<codes.length;i+=4) await Promise.all(codes.slice(i,i+4).map(code=>this.loadSet(code,false)));
+        const failures=[];
+        for(let i=0;i<codes.length;i+=4){
+          await Promise.all(codes.slice(i,i+4).map(async code=>{
+            try{await this.loadSet(code,false);}
+            catch(error){failures.push({code,message:String(error?.message||error)});console.warn('Supplemental gameplay shard failed:',code,error);}
+          }));
+        }
+        this.lastGameplayLoadFailures=failures;
+        return {loaded:[...this.gameplayLoaded],failures};
       },
       async loadAllCollection(){
         const codes=this.sourceCodes.filter(c=>!this.collectionLoaded.has(c));
@@ -120634,7 +120734,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         this.dexLimit = 72; this.poolLimit = 72;
         if(!this._supplementLoading && CARD_DATA_SUPPLEMENT.gameplayLoaded.size<CARD_DATA_SUPPLEMENT.sourceCodes.length){
           this._supplementLoading=true; ui.toast('追加カードの対戦データを読み込み中…');
-          CARD_DATA_SUPPLEMENT.loadAllGameplay().then(()=>{this._supplementLoading=false;this.render();ui.toast('固定ダメージ・対応済み簡易効果の追加ポケモンをデッキに使えるようにしました');}).catch(()=>{this._supplementLoading=false;ui.toast('追加データ取得に失敗。既存カードは引き続き使用できます');});
+          CARD_DATA_SUPPLEMENT.loadAllGameplay().then(result=>{this._supplementLoading=false;this.render();if(result?.failures?.length){ui.toast('追加カードの対戦データを一部読み込めませんでした（'+result.failures.length+'セット）。他のセットは次回再試行します');}else{ui.toast('固定ダメージ・対応済み簡易効果の追加ポケモンをデッキに使えるようにしました');}}).catch(()=>{this._supplementLoading=false;ui.toast('追加データ取得に失敗。既存カードは引き続き使用できます');});
         }
         const pSel = document.getElementById('preset-deck-select');
         if (pSel && pSel.options.length <= 1) {
@@ -120751,10 +120851,18 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
 
       clearDeck() { this.tempDeck = []; this.render(); },
 
-      addCard(id) {
-        const c = CARD_MAP[id];
+      async addCard(id) {
+        let c = CARD_MAP[id];
         if (!c) { ui.toast('カードデータを読み込めませんでした。図鑑を再読み込みしてください'); return; }
-        if (c.collectionOnly) { ui.toast('このカードは対戦用データ未登録のためデッキに入れられません'); return; }
+        if(c.collectionOnly){
+          const setCode=String(c.setCode||c.sourceSet||'').toLowerCase();
+          if(setCode&&!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode)){
+            ui.toast('カードの対戦データを確認しています…');
+            try{await CARD_DATA_SUPPLEMENT.loadSet(setCode,false);c=CARD_MAP[id]||c;}
+            catch(error){console.warn('[Pokepoke DX] selected card gameplay lookup failed:',setCode,error);ui.toast('カードの対戦データを取得できませんでした。再読み込み後にもう一度お試しください');return;}
+          }
+        }
+        if(c.collectionOnly){ui.toast('このカードは対戦用データ未登録のためデッキに入れられません');this.render();return;}
         if (this.tempDeck.length >= 20) { ui.toast('デッキは20枚までです'); return; }
         if (countDeckCardIdentity(this.tempDeck, c) >= 2) { ui.toast('同じカードは収録違いを含めて2枚までです'); return; }
         const owned = Number(accountMgr.data?.collection?.[id] || 0);
@@ -120939,24 +121047,6 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         panel.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"><div class="flex-1"><div class="text-sm font-black text-slate-900">コレクション完成報酬</div><div class="text-[9px] text-slate-500 font-bold mt-0.5">収録一覧 ${CARD_CATALOG_STATS.packPrints.toLocaleString()}種類を登録 / 詳細データあり ${CARD_CATALOG_STATS.detailIncluded.toLocaleString()} / 詳細未登録 ${CARD_CATALOG_STATS.detailMissing.toLocaleString()} / レアリティ未確認 ${CARD_CATALOG_STATS.rarityEstimated.toLocaleString()} / 対戦対応 ${CARD_CATALOG_STATS.battleReady}枚。収集用カードは開封・交換できますが、対戦には使えません。</div><div class="mt-2 flex items-center gap-2"><div class="h-2 flex-1 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-500 to-emerald-500" style="width:${percent}%"></div></div><span class="text-[10px] font-black text-slate-700">${ownedCards.length}/${total}種類 (${percent}%)</span></div></div><div class="flex flex-col items-start sm:items-end gap-1"><div class="text-[9px] font-bold text-slate-600">全種類達成報酬：砂時計+60</div>${claimedAll ? '<span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-500 text-[10px] font-black">全達成報酬 受取済み</span>' : ownedCards.length === total ? '<button onclick="deckBuilder.claimAllCollectionReward()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-[10px] font-black shadow">全カード報酬を受け取る</button>' : '<span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-500 text-[10px] font-black">全種類集めると受取可能</span>'}</div></div><div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">${rewardPacks.join('')}</div><div class="text-[8px] text-slate-400 font-bold">パック別報酬：コンプリートごとに砂時計+6。対象外のパックは、現在の対戦カードデータに該当カードが未登録です。</div>`;
       },
 
-      // /* deck-builder filtered-card cache v1 */
-      getFilteredCards(q) {
-        const query = String(q || '').trim().toLowerCase();
-        const revision = Number(CARD_DATA_SUPPLEMENT.catalogRevision) || 0;
-        const key = [this.viewMode, this.filter, query, revision].join('\u0000');
-        if (this._filteredCardsCacheKey === key && Array.isArray(this._filteredCardsCache)) {
-          return this._filteredCardsCache;
-        }
-        const filtered = CARDS.filter(card =>
-          (this.viewMode === 'dex' || !card.collectionOnly) &&
-          (this.filter === 'ALL' || card.category === this.filter) &&
-          (!query || (getCardDisplayName(card) + ' ' + (card.jpName || '')).toLowerCase().includes(query))
-        );
-        this._filteredCardsCacheKey = key;
-        this._filteredCardsCache = filtered;
-        return filtered;
-      },
-
       render() {
         const collectionPanel = document.getElementById('collection-progress-panel');
         if (collectionPanel) {
@@ -120970,7 +121060,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }).join('');
 
         const q = (document.getElementById('deck-search')?.value || '').trim().toLowerCase();
-        const filtered = this.getFilteredCards(q);
+        const filtered = CARDS.filter(c => { const setCode=String(c.setCode||c.sourceSet||'').toLowerCase(); const owned=Number(accountMgr.data?.collection?.[c.id]||0)>0; const gameplayPending=!!setCode&&!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode); const availableInBuild=!c.collectionOnly||(owned&&gameplayPending); return (this.viewMode === 'dex' || availableInBuild) && (this.filter === 'ALL' || c.category === this.filter) && (!q || `${getCardDisplayName(c)} ${c.jpName||''}`.toLowerCase().includes(q)); });
         const visibleCards = filtered.slice(0, this.viewMode === 'dex' ? this.dexLimit : this.poolLimit);
         const costMap = { C: 35, U: 70, R: 150, RR: 250, SR: 400, SAR: 600, UR: 800, AR: 100, S: 100, SSR: 100, IM: 100 };
 
