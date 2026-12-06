@@ -1423,6 +1423,151 @@
         "ciRun": "47620126398",
         "ciCommit": "f01233036cb531e18fcd170f41655219302e9155"
       }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-041-to-a1-045-fire-runtime-regression.js"
+      ],
+      "printId": "A1-041",
+      "coveredEffects": [
+        "exact-print:ウインディex A1-041 / Fire / HP150 / Stage 1 from Growlithe / National Pokédex No.0059 / Water Weakness +20 / Retreat 2",
+        "attack:もうかのとっしん / Fire ×2 + Colorless ×1 / 120 damage",
+        "effect:selfDamage:20 after attack damage",
+        "runtime:production parser and player/CPU battle.attack apply the 120 damage and 20 recoil",
+        "ex-rule:production Knock Out resolver awards exactly 2 points",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/41/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/041",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/041-arcanine-ex",
+        "independentCardList": "https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0059",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-041 Arcanine ex is Fire, Stage 1 from Growlithe, HP150, Water Weakness, Retreat 2. Inferno Onrush costs Fire ×2 + Colorless ×1 for 120 and does 20 damage to itself. Exact Japanese card-face image and card database verified. Production parser and player/CPU battle resolver test the 120 damage and 20 recoil; production Knock Out batch resolver awards exactly two points.",
+        "ciRun": "47620517680",
+        "ciCommit": "97c35bcc419c70a03a6fffb1fe930b391118d46a"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-041-to-a1-045-fire-runtime-regression.js"
+      ],
+      "printId": "A1-042",
+      "coveredEffects": [
+        "exact-print:ポニータ A1-042 / Fire / HP60 / Basic / National Pokédex No.0077 / Water Weakness +20 / Retreat 1",
+        "attack:ほのお / Fire ×1 / 20 damage",
+        "effect:none; the exact Japanese card-face image contains no Energy-discard text",
+        "runtime:production parser emits no generic effect, and player/CPU battle.attack deal 20 without discarding Energy",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified",
+        "conflict-resolution:a fan-maintained list claims a Fire Energy discard, but the exact printed image and independent card database show no such effect; implementation follows the exact Japanese print"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/42/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/042",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/042-ponyta",
+        "independentCardList": "https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0077",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-042 Ponyta is Fire, Basic, HP60, Water Weakness, Retreat 1, Flare (Fire ×1) for 20. The exact Japanese card-face image explicitly shows only the attack name and damage with no Energy-discard text; the independent 3D card database likewise lists no effect. A fan-maintained Wiki table incorrectly adds a Fire Energy discard, so the implementation correctly keeps the attack effect-free. Production parser and player/CPU battle resolver verify no Energy is discarded.",
+        "ciRun": "47620517680",
+        "ciCommit": "97c35bcc419c70a03a6fffb1fe930b391118d46a"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-041-to-a1-045-fire-runtime-regression.js"
+      ],
+      "printId": "A1-043",
+      "coveredEffects": [
+        "exact-print:ギャロップ A1-043 / Fire / HP100 / Stage 1 from Ponyta / National Pokédex No.0078 / Water Weakness +20 / Retreat 1",
+        "attack:ほのおのたてがみ / Fire ×1 / 40 damage",
+        "runtime:production parser, exact Energy gate, and player/CPU battle.attack tested",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/43/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/043",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/043-rapidash",
+        "independentCardList": "https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0078",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-043 Rapidash is Fire, Stage 1 from Ponyta, HP100, Water Weakness, Retreat 1; Fire Mane costs Fire ×1 for 40. The Japanese card-face image and independent Japanese card database confirm the card's stats, attack, retreat icon and National Pokédex No.0078. Production parser and player/CPU battle resolver test exact payment and damage.",
+        "ciRun": "47620517680",
+        "ciCommit": "97c35bcc419c70a03a6fffb1fe930b391118d46a"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-041-to-a1-045-fire-runtime-regression.js"
+      ],
+      "printId": "A1-044",
+      "coveredEffects": [
+        "exact-print:ブーバー A1-044 / Fire / HP80 / Basic / National Pokédex No.0126 / Water Weakness +20 / Retreat 2",
+        "attack:マグマパンチ / Fire ×2 / 50 damage",
+        "runtime:production parser, exact Energy gate, and player/CPU battle.attack tested",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/44/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/044",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/044-magmar",
+        "independentCardList": "https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0126",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-044 Magmar is Fire, Basic, HP80, Water Weakness, Retreat 2; Magma Punch costs Fire ×2 for 50. The exact Japanese card face and independent Japanese card database confirm the printed fields, two Retreat icons and National Pokédex No.0126. Production parser and player/CPU battle resolver test exact payment and damage.",
+        "ciRun": "47620517680",
+        "ciCommit": "97c35bcc419c70a03a6fffb1fe930b391118d46a"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-041-to-a1-045-fire-runtime-regression.js"
+      ],
+      "printId": "A1-045",
+      "coveredEffects": [
+        "exact-print:ブースター A1-045 / Fire / HP120 / Stage 1 from Eevee / National Pokédex No.0136 / Water Weakness +20 / Retreat 2",
+        "attack:かえんほうしゃ / Fire ×1 + Colorless ×2 / 110 damage",
+        "effect:discardEnergy:1 / Fire",
+        "runtime:production parser and player/CPU battle.attack discard exactly one Fire Energy after damage while preserving Colorless Energy",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/45/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/045",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/045-flareon",
+        "independentCardList": "https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0136",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-045 Flareon is Fire, Stage 1 from Eevee, HP120, Water Weakness, Retreat 2; Flamethrower costs Fire ×1 + Colorless ×2 for 110 and discards one Fire Energy. The exact Japanese card image visibly confirms the Energy-discard text, the two Retreat icons and National Pokédex No.0136. Production parser and player/CPU resolver test the exact cost, damage, and removal of only one Fire Energy.",
+        "ciRun": "47620517680",
+        "ciCommit": "97c35bcc419c70a03a6fffb1fe930b391118d46a"
+      }
     }
   ]
 }
