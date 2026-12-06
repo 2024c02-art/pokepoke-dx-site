@@ -3082,6 +3082,40 @@
         "ciRun": "47649079716",
         "ciCommit": "5a4f89f87e7821ea82d40e497178ef786067f4f3"
       }
+    },
+    {
+      "printId": "A1-102",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:サンダース A1-102 / 雷 / HP90 / 1進化 from イーブイ / No.0135 / 闘弱点+20 / にげる1",
+        "attack:ミサイルばり",
+        "attack-cost:雷1 + 無色1",
+        "attack-damage:40×",
+        "coin:four independent flips",
+        "coin-damage:40 damage for each heads; 0, 40, 80, 120, or 160 base damage",
+        "weakness:Active opposing Lightning Weakness +20 applies only when the attack deals positive damage",
+        "runtime:production parseGenericEffect and attacksFrom preserve coinCount 4 and coinDamagePerHeads 40",
+        "runtime:production battle.attack tested for every possible heads count 0–4 for both player and CPU",
+        "energy:one Energy short is rejected before rolling coins; Lightning + Colorless pays the exact printed cost",
+        "energy-retention:normal attack does not discard attached Energy"
+      ],
+      "testFiles": [
+        "tests/a1-102-jolteon-coin-runtime-regression.js"
+      ],
+      "evidence": {
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/102",
+        "independentJapaneseCardReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/102-jolteon",
+        "thirdJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/648019",
+        "cardFaceImage": "https://archives.bulbagarden.net/media/upload/a/a1/JolteonGeneticApex102.png",
+        "nationalDexNumber": 135,
+        "gameplayAudit": "A1-102 (a1-102 Jolteon) is eligible with complete gameplay fields, all attack costs parsed, all attack effects supported, no Ability gaps, and zero parser candidates in the per-print gameplay audit generated in run 47649864737.",
+        "ciRun": "47649864737",
+        "ciCommit": "32de246ae253e5d9258cfdbdf8ddbf1a299b0093"
+      }
     }
   ]
 }
