@@ -40,11 +40,16 @@ export function patchMoltresThreeCoinEnergyDistribution(html) {
   ].join("\n"), "coin roll replay guard");
 
   const backtick = String.fromCharCode(96);
-  const coinLogAnchor = "          if(coinRolls>0)this.log(" + backtick +
-    "コイントス！オモテ\${coinHeads}回／\${coinRolls}回。" + backtick + ");";
-  const coinLogReplacement = "          if(coinRolls>0&&!choice?.moltresCoinsAlreadyLogged)this.log(" + backtick +
-    "コイントス！オモテ\${coinHeads}回／\${coinRolls}回。" + backtick + ");";
-  patched = replaceExactlyOnce(patched, coinLogAnchor, coinLogReplacement, "coin result log");
+  // Victory Star can move the same coin log to a different indentation level.
+  // Match the actual statement independent of whitespace, but require exactly one.
+  const coinLogPattern = /^([ \\t]*)if\\(coinRolls>0\\)this\\.log\\(`コイントス！オモテ\\$\\{coinHeads\\}回／\\$\\{coinRolls\\}回。`\\);$/gm;
+  const coinLogMatches = [...patched.matchAll(coinLogPattern)];
+  if (coinLogMatches.length !== 1) {
+    throw new Error(\"Expected one coin result log; found \" + coinLogMatches.length + \".\");
+  }
+  const coinLogReplacement = \"if(coinRolls>0&&!choice?.moltresCoinsAlreadyLogged)this.log(\" + backtick +
+    \"コイントス！オモテ\\${coinHeads}回／\\${coinRolls}回。\" + backtick + \");\";
+  patched = patched.replace(coinLogPattern, (_match, indent) => indent + coinLogReplacement);
 
   const allocationUi = [
     "        if(coinEffect.coinAttachEnergyDistributionFromZonePerHeads&&!Array.isArray(choice?.moltresEnergyDistribution)){",
