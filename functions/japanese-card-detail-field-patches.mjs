@@ -452,7 +452,13 @@ const japaneseCardDetailFieldPatches = {
     nameJa: "フリーザー",
     nationalDexNumber: 144,
     weaknessValue: "+20",
-    attacks: [{
+    replaceAttackListFrom: [{
+      name: "れいとうビーム",
+      damage: "60",
+      effect: "コインを1回投げ表なら、相手のバトルポケモンをマヒにする。",
+      cost: { "水": 2, "無": 1 }
+    }],
+    attackList: [{
       name: "れいとうビーム",
       damage: "60",
       effect: "コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。",
@@ -465,12 +471,34 @@ const japaneseCardDetailFieldPatches = {
     weaknessValue: "+20",
     replaceRetreatEnergyIconsFrom: [["無"]],
     retreatEnergyIcons: ["無", "無"],
-    attacks: [{
-      name: "ふぶき",
-      damage: "80",
-      effect: "相手のベンチポケモン全員にも10ダメージ。",
-      cost: { "水": 3 }
-    }]
+    replaceAttackListFrom: [
+      {
+        name: "アイスウイング",
+        damage: "40",
+        effect: "",
+        cost: { "水": 1, "無": 1 }
+      },
+      {
+        name: "ふぶき",
+        damage: "80",
+        effect: "相手のベンチポケモンにも全員に10ダメージ。",
+        cost: { "水": 3 }
+      }
+    ],
+    attackList: [
+      {
+        name: "アイスウイング",
+        damage: "40",
+        effect: "",
+        cost: { "水": 1, "無": 1 }
+      },
+      {
+        name: "ふぶき",
+        damage: "80",
+        effect: "相手のベンチポケモン全員にも10ダメージ。",
+        cost: { "水": 3 }
+      }
+    ]
   },
   "A1-085": {
     nameJa: "コアルヒー",

@@ -146,19 +146,19 @@ const assert = require('node:assert/strict');
     const printedIcons = id === 'A1-082' || id === 'A1-084' ? ['無'] : card.icons;
     assert.deepEqual(raw.retreatEnergyIcons, printedIcons,
       id + ' existing Retreat icon record must match its guarded source value');
-    if (card.originalAttack) {
-      if (id === 'A1-081') {
-        assert.deepEqual(raw.attacks, [card.originalAttack],
-          'A1-081 wrong Bubble Drain name must be guarded before replacing with Water Gun');
+    if (id === 'A1-084') {
+      const previousAttacks = [card.attack1, card.originalAttack];
+      assert.deepEqual(raw.attacks, previousAttacks,
+        'A1-084 exact two-attack source record must be guarded before correction');
+      assert.deepEqual(japaneseCardDetailFieldPatches[id].replaceAttackListFrom,
+        previousAttacks, 'A1-084 correction must guard both exact prior attacks');
+    } else if (card.originalAttack) {
+      assert.deepEqual(raw.attacks, [card.originalAttack],
+        id + ' source attack text must be guarded before exact correction');
+      if (id === 'A1-081' || id === 'A1-083') {
         assert.deepEqual(japaneseCardDetailFieldPatches[id].replaceAttackListFrom,
-          [card.originalAttack], 'A1-081 correction must guard the exact prior attack record');
-      } else {
-        assert.deepEqual(raw.attacks, [card.originalAttack],
-          id + ' source attack text must be guarded before exact Japanese wording correction');
+          [card.originalAttack], id + ' correction must guard the exact prior attack record');
       }
-    } else if (id === 'A1-084') {
-      assert.deepEqual(raw.attacks, [card.attack1, card.originalAttack],
-        'A1-084 Blizzard wording must be guarded before correction');
     } else {
       assert.deepEqual(raw.attacks, [card.attack], id + ' exact Japanese attack data');
     }
