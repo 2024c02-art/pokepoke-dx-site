@@ -674,6 +674,160 @@
         "ciRun": "47616672771",
         "ciCommit": "3cccdc4e818e2586bc59b4c2ce3174c1d0cb7ef4"
       }
+    },
+    {
+      "printId": "A1-016",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:コンパン A1-016 / Grass / HP60 / Basic / National Pokédex No.0048 / Fire Weakness +20 / Retreat 1",
+        "attack:たいあたり",
+        "attack-cost:Grass ×1",
+        "damage:20",
+        "energy-gate:one Grass Energy required; one-short rejected",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-016-to-a1-020-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/16/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-016",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0048",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-016 コンパン is a Grass Pokémon, Basic, HP60, Fire Weakness, Retreat 1, たいあたり (Grass ×1) for 20. Card data was cross-checked against the exact Japanese print record and official National Pokédex.",
+        "ciRun": "47617328360",
+        "ciCommit": "0815d3609c3c2a36b3f70a491961a147229876e8"
+      }
+    },
+    {
+      "printId": "A1-017",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:モルフォン A1-017 / Grass / HP80 / Stage 1 evolving from Venonat / National Pokédex No.0049 / Fire Weakness +20 / Retreat 1",
+        "attack:どくのこな",
+        "attack-cost:Grass ×1",
+        "damage:30",
+        "effect:opponent Active Pokémon becomes Poisoned",
+        "runtime:production parseGenericEffect emits opponentStatuses:[Poisoned]",
+        "runtime:production battle.attack applies Poisoned to opponent Active through applySpecialCondition",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-016-to-a1-020-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/17/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-017",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0049",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-017 モルフォン is a Grass Pokémon, Stage 1, HP80, Fire Weakness, Retreat 1, どくのこな (Grass ×1) for 30, inflicting Poison on the opponent's Active Pokémon. Card data was cross-checked against the exact Japanese print record and official National Pokédex.",
+        "ciRun": "47617328360",
+        "ciCommit": "0815d3609c3c2a36b3f70a491961a147229876e8"
+      }
+    },
+    {
+      "printId": "A1-018",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:マダツボミ A1-018 / Grass / HP60 / Basic / National Pokédex No.0069 / Fire Weakness +20 / Retreat 1",
+        "attack:つるのムチ",
+        "attack-cost:Grass ×1",
+        "damage:20",
+        "energy-gate:one Grass Energy required; one-short rejected",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-016-to-a1-020-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/18/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-018",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0069",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-018 マダツボミ is a Grass Pokémon, Basic, HP60, Fire Weakness, Retreat 1, つるのムチ (Grass ×1) for 20. Card data was cross-checked against the exact Japanese print record and official National Pokédex.",
+        "ciRun": "47617328360",
+        "ciCommit": "0815d3609c3c2a36b3f70a491961a147229876e8"
+      }
+    },
+    {
+      "printId": "A1-019",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ウツドン A1-019 / Grass / HP90 / Stage 1 evolving from Bellsprout / National Pokédex No.0070 / Fire Weakness +20 / Retreat 2",
+        "attack:はっぱカッター",
+        "attack-cost:Grass ×1 + Colorless ×1",
+        "damage:40",
+        "energy-gate:exact Grass + Colorless required; one-short rejected",
+        "retreat-display:two printed Colorless icons corrected from one-icon cache",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-016-to-a1-020-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/19/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-019",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0070",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-019 ウツドン is a Grass Pokémon, Stage 1, HP90, Fire Weakness, Retreat 2, はっぱカッター (Grass ×1 + Colorless ×1) for 40. Card data was cross-checked against the exact Japanese print record and official National Pokédex.",
+        "ciRun": "47617328360",
+        "ciCommit": "0815d3609c3c2a36b3f70a491961a147229876e8"
+      }
+    },
+    {
+      "printId": "A1-020",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ウツボット A1-020 / Grass / HP140 / Stage 2 evolving from Weepinbell / National Pokédex No.0071 / Fire Weakness +20 / Retreat 2",
+        "Ability:かおりのわな / Fragrance Trap",
+        "ability-parser:action gustOpponent / requiresActive true / requireBasic true",
+        "ability-runtime:production useAbility and resolveGenericAbility",
+        "active-gate:cannot activate from Bench and does not consume the Ability use",
+        "target-filter:only opponent Benched Basic Pokémon; Stage 1 excluded",
+        "target-choice:prompts among multiple Basic Bench Pokémon and swaps the selected Basic with opponent Active",
+        "attack:つるのムチ",
+        "attack-cost:Grass ×1 + Colorless ×1",
+        "damage:60",
+        "retreat-display:two printed Colorless icons corrected from one-icon cache",
+        "weakness:Fire +20 by production damage calculator"
+      ],
+      "testFiles": [
+        "tests/a1-016-to-a1-020-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/20/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-020",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0071",
+        "abilityJapaneseCardReference": "https://www.pokemontcgpocket.app/ja/card/020",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-020 ウツボット is a Grass Pokémon, Stage 2, HP140, Fire Weakness, Retreat 2, つるのムチ (Grass ×1 + Colorless ×1) for 60, with Fragrance Trap gusting a Benched Basic Pokémon. Card data was cross-checked against the exact Japanese print record and official National Pokédex.",
+        "ciRun": "47617328360",
+        "ciCommit": "0815d3609c3c2a36b3f70a491961a147229876e8"
+      }
     }
   ]
 }
