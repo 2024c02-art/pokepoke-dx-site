@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="1b4844e90f8467d18bfdad8be70008a03d08512f">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="c658e2b71bd25559494b2f2561e5cb6db8e586d5">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -120634,7 +120634,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         accountMgr.data.packPointsByExpansion=accountMgr.data.packPointsByExpansion||{};
         const pointsEarned=count*5;
         accountMgr.data.packPointsByExpansion[sourceSet]=(Number(accountMgr.data.packPointsByExpansion[sourceSet])||0)+pointsEarned;
-        const theme = CARDS.filter(c => (c.packIds || []).includes(packId));
+        const theme = deckBuilder.getCardsForPack(packId);
         if(!theme.length)throw new Error('このパックの収録カードデータがありません');
         const packRarity = c => c.catalogRarity || c.rarity || 'C';
         const choose=(weights)=>pickWeightedPackCard(theme,weights,packRarity);
@@ -120981,9 +120981,28 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }
       },
 
+      /* pack-card lookup index v1 */
+      getCardsForPack(packId) {
+        if (!this._cardsByPackId) {
+          const byPack = new Map();
+          for (const card of CARDS) {
+            for (const id of (card.packIds || [])) {
+              let cards = byPack.get(id);
+              if (!cards) {
+                cards = [];
+                byPack.set(id, cards);
+              }
+              cards.push(card);
+            }
+          }
+          this._cardsByPackId = byPack;
+        }
+        return this._cardsByPackId.get(packId) || [];
+      },
+
       claimPackReward(packId) {
         const pack = PACKS.find(p => p.id === packId);
-        const targets = CARDS.filter(c => (c.packIds || []).includes(packId));
+        const targets = this.getCardsForPack(packId);
         if (!pack || !targets.length) { ui.toast('このパックは報酬対象外です'); return; }
         const missing = targets.filter(c => Number(accountMgr.data.collection[c.id] || 0) < 1);
         if (missing.length) { ui.toast(`未収集カードが${missing.length}種類あります`); return; }
@@ -121013,7 +121032,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         const percent = total ? Math.round(ownedCards.length / total * 100) : 0;
         const claimedAll = !!accountMgr.data.allCollectionRewardClaimed;
         const rewardPacks = PACKS.map(pack => {
-          const cards = CARDS.filter(c => (c.packIds || []).includes(pack.id));
+          const cards = this.getCardsForPack(pack.id);
           if (!cards.length) return null;
           const count = cards.filter(c => Number(accountMgr.data.collection[c.id] || 0) > 0).length;
           const complete = count === cards.length;
