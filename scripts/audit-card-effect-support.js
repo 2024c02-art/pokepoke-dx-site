@@ -295,71 +295,25 @@ function summarizePlayability(cards, parsers, canUnlock) {
 
 async function main() {
   const sourceHtml = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
-  // The public app applies these exact patches at the Cloudflare middleware.
-  // Audit the deployed parser, not the unpatched source HTML, to avoid
-  // re-counting effects that are already enabled at runtime.
-  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, randomOpponentDamagePatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch, bombirdierPatch, passionateVoicePatch, offroadPatch, moltresPatch, teamAttackBonusPatch, cardVerificationPatch, octilleryPatch, timeRecallPatch, victoryStarPatch, klefkiPatch, copyAttackPatch, basicAbilitySuppressionPatch, twoTypeEnergyDiscardPatch, coinEnergyAttachmentPatch, moltresThreeCoinPatch] = await Promise.all([
-    import('../functions/weakness-preview.mjs'),
-    import('../functions/team-rocket-bonus.mjs'),
-    import('../functions/random-active-evolution.mjs'),
-    import('../functions/targeted-attack-heal.mjs'),
-    import('../functions/ignore-active-defending-effects.mjs'),
-    import('../functions/random-energy-attachment.mjs'),
-    import('../functions/dunsparce-evolution-energy-discard.mjs'),
-    import('../functions/random-both-pokemon.mjs'),
-    import('../functions/random-opponent-pokemon-damage.mjs'),
-    import('../functions/reveal-opponent-hand.mjs'),
-    import('../functions/discard-opponent-tools.mjs'),
-    import('../functions/energy-blender.mjs'),
-    import('../functions/celesteela-ultra-thrusters.mjs'),
-    import('../functions/bombirdier-retreat-reduction.mjs'),
-    import('../functions/passionate-voice.mjs'),
-    import('../functions/passimian-offroad-pass.mjs'),
-    import('../functions/moltres-inferno-dance.mjs'),
-    import('../functions/next-turn-team-attack-bonus.mjs'),
-    import('../functions/card-verification-playability.mjs'),
-    import('../functions/octillery-attack-failure.mjs'),
-    import('../functions/time-recall.mjs'),
-    import('../functions/victory-star.mjs'),
-    import('../functions/klefki-dismantling-keys.mjs'),
-    import('../functions/copy-opponent-active-attack.mjs'),
-    import('../functions/basic-pokemon-ability-suppression.mjs'),
-    import('../functions/two-type-energy-discard.mjs'),
-    import('../functions/coin-energy-attachment.mjs'),
-    import('../functions/moltres-three-coin-energy-distribution.mjs')
-  ]);
-  const htmlWithExistingPatches = octilleryPatch.patchOctilleryAttackFailure(cardVerificationPatch.patchCardVerificationPlayability(
-    teamAttackBonusPatch.patchNextTurnTeamAttackBonus(moltresPatch.patchMoltresInfernoDance(offroadPatch.patchPassimianOffroadPass(passionateVoicePatch.patchPassionateVoice(bombirdierPatch.patchActiveDarknessRetreatReduction(celesteelaPatch.patchCelesteelaUltraThrusters(energyBlenderPatch.patchEnergyBlender(
-      discardToolsPatch.patchDiscardOpponentTools(
-      revealHandPatch.patchRevealOpponentHand(
-        randomTargetPatch.patchRandomBothPokemon(
-          dunsparceDiscardPatch.patchDunsparceEvolutionEnergyDiscard(
-            randomEnergyPatch.patchRandomEnergyAttachment(
-              ignoreActivePatch.patchIgnoreActiveDefendingEffects(
-              targetedHealPatch.patchTargetedAttackHeal(
-              activeEvolutionPatch.patchRandomActiveEvolution(
-              teamRocketPatch.patchTeamRocketBonus(
-              weaknessPatch.patchWeaknessPreview(sourceHtml)
-                )
-                  )
-                )
-              )
-            )
-          )
-        )
-      )
-      )
-    )))))))));
-  const htmlWithTimeRecall = timeRecallPatch.patchTimeRecallAttacks(htmlWithExistingPatches);
-  const htmlWithVictoryStar = victoryStarPatch.patchVictoryStarReroll(htmlWithTimeRecall);
-  const htmlWithKlefki = klefkiPatch.patchKlefkiDismantlingKeys(htmlWithVictoryStar);
-  const htmlWithAttackCopy = copyAttackPatch.patchCopyOpponentActiveAttack(htmlWithKlefki);
-  const htmlWithAbilitySuppression = basicAbilitySuppressionPatch.patchBasicPokemonAbilitySuppression(htmlWithAttackCopy);
-  const htmlWithTypedDiscard = twoTypeEnergyDiscardPatch.patchTwoTypeEnergyDiscard(htmlWithAbilitySuppression);
-  const htmlWithCoinEnergy = coinEnergyAttachmentPatch.patchCoinEnergyAttachment(htmlWithTypedDiscard);
-  const htmlWithMoltresDistribution = moltresThreeCoinPatch.patchMoltresThreeCoinEnergyDistribution(htmlWithCoinEnergy);
-  const htmlWithOpponentRandomDamage = randomOpponentDamagePatch.patchRandomOpponentPokemonDamage(htmlWithMoltresDistribution);
-  const parsers = loadParsers(htmlWithOpponentRandomDamage);
+  // Audit exactly the ordered runtime patches used to generate the deployed static Pages shell.
+  // This prevents the audit from classifying a supported print as unsupported simply because
+  // its card-specific production patch was missing from a second, hand-maintained patch list.
+  const { HTML_RUNTIME_PATCHES } = await import('./pages-runtime-patches.mjs');
+  let html = sourceHtml;
+  const skippedRuntimePatches = [];
+  for (const [name, applyPatch] of HTML_RUNTIME_PATCHES) {
+    try {
+      const patched = applyPatch(html);
+      if (typeof patched !== 'string') throw new TypeError('Patch did not return HTML text.');
+      html = patched;
+    } catch (error) {
+      skippedRuntimePatches.push(name + ': ' + String(error?.message || error));
+    }
+  }
+  if (skippedRuntimePatches.length) {
+    console.warn('Runtime patches skipped by the public Pages generator: ' + skippedRuntimePatches.join(' | '));
+  }
+  const parsers = loadParsers(html);
   const canUnlock = loadPlayabilityGate(htmlWithOpponentRandomDamage);
   const codes = getSetCodes(htmlWithOpponentRandomDamage);
   const report = {
