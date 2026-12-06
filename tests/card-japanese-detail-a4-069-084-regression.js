@@ -331,13 +331,13 @@ const assert = require('node:assert/strict');
   const badWeakness = JSON.parse(JSON.stringify(raw));
   badWeakness['A4-072'].weaknessText = '闘';
   assert.throws(() => applyJapaneseCardDetailFieldPatches(badWeakness),
-    /Conflicting Japanese Weakness value for A4-072/,
+    /\/conflicting Weakness value for A4-072\//,
     'A4-072 must reject an unrelated previous Weakness value');
 
   const badRetreat = JSON.parse(JSON.stringify(raw));
   badRetreat['A4-084'].retreatCost = 2;
   assert.throws(() => applyJapaneseCardDetailFieldPatches(badRetreat),
-    /Conflicting Retreat Cost for A4-084/,
+    /\/conflicting Retreat Cost for A4-084\//,
     'A4-084 must reject an unrelated previous Retreat Cost');
 
   console.log('A4-069 to A4-084 Japanese print-data regression passed (16 prints).');
