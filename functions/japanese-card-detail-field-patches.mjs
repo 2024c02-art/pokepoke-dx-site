@@ -1509,6 +1509,170 @@ const japaneseCardDetailFieldPatches = {
   "A4-115": { nameJa:"ニューラ", nationalDexNumber:215, weaknessText:"草", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:1, retreatEnergyIcons:["無"], attacks:[{name:"ひっかく",cost:{"悪":1},damage:"20",effect:""}] },
   "A4-116": { nameJa:"マニューラ", nationalDexNumber:461, weaknessText:"草", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:0, retreatEnergyIcons:[], attacks:[{name:"きりさく",cost:{"悪":1},damage:"50",effect:""}] },
 
+  // A4-117 through A4-132 checked against exact Japanese print faces and independent card references.
+  "A4-117": {
+    nameJa: "デルビル",
+    nationalDexNumber: 228,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "かみつく", cost: {"悪":2}, damage: "40", effect: "" }]
+  },
+  "A4-118": {
+    nameJa: "ヘルガー",
+    nationalDexNumber: 229,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無","無"],
+    attacks: [{ name: "スナッチダイブ", cost: {"悪":3}, damage: "70", effect: "相手の手札からランダムに1枚トラッシュ。" }]
+  },
+  "A4-119": {
+    nameJa: "バンギラス",
+    nationalDexNumber: 248,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 4,
+    retreatEnergyIcons: ["無","無","無","無"],
+    attacks: [{ name: "バスターテール", cost: {"悪":3,"無":1}, damage: "130", effect: "" }]
+  },
+  "A4-120": {
+    nameJa: "アブソル",
+    nationalDexNumber: 359,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{ name: "とびこえる", cost: {"悪":1}, damage: "30", effect: "相手のベンチポケモン1匹に30ダメージ。" }]
+  },
+  "A4-121": {
+    nameJa: "フォレトス",
+    nationalDexNumber: 205,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無","無","無"],
+    attacks: [{ name: "シェルクラッシュ", cost: {"鋼":2,"無":1}, damage: "80", effect: "" }]
+  },
+  "A4-122": {
+    nameJa: "ハガネール",
+    nationalDexNumber: 208,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 4,
+    retreatEnergyIcons: ["無","無","無","無"],
+    attacks: [{ name: "ヘビーインパクト", cost: {"鋼":1,"無":3}, damage: "110", effect: "" }]
+  },
+  "A4-123": {
+    nameJa: "ハッサム",
+    nationalDexNumber: 212,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "しっぷうづき", cost: {"鋼":2}, damage: "50+", effect: "この番、このポケモンがベンチからバトル場に出ていたなら、50ダメージ追加。" }]
+  },
+  "A4-124": {
+    nameJa: "エアームドex",
+    nationalDexNumber: 227,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無","無"],
+    attacks: [{ name: "はがねのつばさ", cost: {"鋼":2}, damage: "70", effect: "次の相手の番、このポケモンが受けるワザのダメージを-20する。" }]
+  },
+  "A4-125": {
+    nameJa: "クチート",
+    nationalDexNumber: 303,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "かみつく", cost: {"鋼":1}, damage: "30", effect: "" }]
+  },
+  "A4-126": {
+    nameJa: "ギアル",
+    nationalDexNumber: 599,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "はさむ", cost: {"鋼":1}, damage: "20", effect: "" }]
+  },
+  "A4-127": {
+    nameJa: "ギギアル",
+    nationalDexNumber: 600,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無","無"],
+    attacks: [{ name: "ギアカッター", cost: {"鋼":1,"無":1}, damage: "40", effect: "" }]
+  },
+  "A4-128": {
+    nameJa: "ギギギアル",
+    nationalDexNumber: 601,
+    weaknessText: "炎",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無","無","無"],
+    attacks: [{ name: "ギアスピナー", cost: {"鋼":2,"無":1}, damage: "70", effect: "次の自分の番、このポケモンの「ギアスピナー」のダメージを+70する。" }]
+  },
+  "A4-129": {
+    nameJa: "オニスズメ",
+    nationalDexNumber: 21,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "かっくう", cost: {"無":1}, damage: "10", effect: "" }]
+  },
+  "A4-130": {
+    nameJa: "オニドリル",
+    nationalDexNumber: 22,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "むしをついばむ", cost: {"無":1}, damage: "30+", effect: "相手のバトルポケモンが草ポケモンなら、40ダメージ追加。" }]
+  },
+  "A4-131": {
+    nameJa: "ラッキー",
+    nationalDexNumber: 113,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無","無"],
+    replaceAttackListFrom: [],
+    attackList: [{ name: "まるまる", cost: {"無":2}, damage: "", effect: "コインを1回投げオモテなら、次の相手の番、このポケモンはワザのダメージを受けない。" }]
+  },
+  "A4-132": {
+    nameJa: "ハピナス",
+    nationalDexNumber: 242,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 4,
+    retreatEnergyIcons: ["無","無","無","無"],
+    attacks: [{ name: "エナジーブロー", cost: {"無":3}, damage: "20+", effect: "このポケモンのエネルギーの数×20ダメージ追加。" }]
+  },
+
   "A4-041": {
     nameJa: "タッツー",
     nationalDexNumber: 116,

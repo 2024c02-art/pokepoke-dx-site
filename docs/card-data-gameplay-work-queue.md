@@ -2329,3 +2329,16 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - The pre-batch gameplay-support audit on `99e393e9b3d9f6af6dd153a15831016225f69d72` classified all 16 prints as upper-bound gameplay eligible with no parser candidates. This does not satisfy the strict three-gate complete-pass standard: none of the 16 was added to the reviewed manifest because card-specific production battle regressions still need review.
 - **This batch adds 16 Japanese-detail-complete prints, not 16 strict complete passes.**
 - Japanese print/card-face cross-checks: https://tcgpocket.centropkmn.com/ja_JP/a4/101-tyrogue, /102-hitmontop, /103-larvitar, /104-pupitar, /105-binacle, /106-barbaracle, /107-zubat, /108-golbat, /109-crobat-ex, /110-spinarak, /111-ariados, /112-umbreon-ex, /113-murkrow, /114-honchkrow, /115-sneasel, and /116-weavile. Additional card-data checks: https://www.pokemontcgpocket.app/ja/card/A4-101 through /A4-116 and GameVika records for these prints. These are community-maintained card references, not official Pokémon sources.
+
+
+## Japanese print-data batch — A4-117 to A4-132（2026-12-07）
+
+- Completed a grouped 16-print Japanese detail batch: A4-117 デルビル through A4-132 ハピナス.
+- Verified National Pokédex number, exact Weakness type and +20 modifier, Retreat Cost/icons, full attack Energy cost, damage notation, and Japanese attack effect text for all 16 prints.
+- Added the missing A4-120 アブソル attack `とびこえる` (30 damage plus 30 to one opposing Benched Pokémon) and A4-131 ラッキー attack `まるまる` (coin heads prevents attack damage during the opponent's next turn).
+- Added A4-119 バンギラス Ability `ぶんどりエナジー` effect text to both Japanese Ability registries.
+- Added `tests/card-japanese-detail-a4-117-132-regression.js` and expanded the global Japanese-detail coverage regression to check all 16 exact print IDs.
+- Refreshed the fixed Japanese audit expectations: 1,481 complete / 2,077 incomplete Pokémon detail records; 2,061 missing Retreat Costs; 200 Pokémon with no attack entries; 3,464 attacks; 1,902 missing attack Energy-cost fields; 1,896 missing attack effect-text fields; 286 Ability entries still missing details.
+- The pre-batch effect-support audit on `4b4e6f2a0d70b393f616e0610033c18f58d1f3fd` classified all 16 prints as upper-bound eligible with complete gameplay fields, supported attack effects/Abilities, and no parser candidates. This is not strict complete-pass certification.
+- **This batch adds 16 Japanese-detail-complete prints, not 16 strict complete passes.** Per-print production runtime and battle regression review remains required; no reviewed manifest entries were added.
+- References: matching Japanese print pages https://www.pokemontcgpocket.app/ja/card/A4-117 through /A4-132; Game8 card pages for Houndour, Houndoom, Absol, Forretress, Steelix, Scizor, Skarmory ex, Mawile, Klink, Klang, Klinklang, Spearow, Fearow, Chansey, and Blissey; Japanese card-face cross-checks https://tcgpocket.centropkmn.com/ja_JP/a4/117-houndour through /132-blissey. National Pokédex numbers were cross-checked against Pokémon's species records. Card databases are secondary/community references, not represented as official TCG data sources.
