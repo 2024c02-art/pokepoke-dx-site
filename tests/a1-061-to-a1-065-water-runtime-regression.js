@@ -297,7 +297,7 @@ const assert = require('node:assert/strict');
   // Counterattack triggers only when Poliwrath is the Active Pokémon and its Active receives attack damage.
   for (const side of ['player', 'opp']) {
     const attacker = {
-      cardId: 'attackTest', hp: 100, maxHp: 100, energies: ['Colorless'],
+      cardId: 'A1-062', hp: 60, maxHp: 60, energies: ['Water'],
       status: null, statusEffects: [], under: [], tool: null
     };
     const defender = {
@@ -314,23 +314,23 @@ const assert = require('node:assert/strict');
     battle.actionLocked = false;
     battle.over = false;
     battle.attack(side, 0);
-    assert.equal(defender.hp, 110, 'A1-061 Active Poliwrath must receive the 40-damage attack');
-    assert.equal(attacker.hp, 80, 'A1-061 Counterattack must return exactly 20 damage to the attacker on ' + side);
+    assert.equal(defender.hp, 130, 'A1-061 Active Poliwrath must receive the A1-062 attack damage');
+    assert.equal(attacker.hp, 40, 'A1-061 Counterattack must return exactly 20 damage to the attacker on ' + side);
     assert.ok(logs.some(message => message.includes('ニョロボンの特性') && message.includes('20ダメージ')),
       'Counterattack must be recorded in the production battle log');
   }
 
   // A benched Poliwrath never activates Counterattack when a different Pokémon is Active.
   {
-    const attacker = { cardId: 'attackTest', hp: 100, maxHp: 100, energies: ['Colorless'], status: null, statusEffects: [], under: [], tool: null };
+    const attacker = { cardId: 'A1-062', hp: 60, maxHp: 60, energies: ['Water'], status: null, statusEffects: [], under: [], tool: null };
     const active = { cardId: 'neutralTarget', hp: 5000, maxHp: 5000, energies: [], status: null, statusEffects: [], under: [], tool: null };
     const poliwrath = { cardId: 'A1-061', hp: 150, maxHp: 150, energies: [], status: null, statusEffects: [], under: [], tool: null };
     battle.p = { active: attacker, bench: [], hand: [], deck: [], discard: [], points: 0, dmgBonus: 0, energyTypes: ['Colorless'] };
     battle.o = { active, bench: [poliwrath], hand: [], deck: [], discard: [], points: 0, dmgBonus: 0, energyTypes: ['Colorless'] };
     battle.currentSide = 'player';
     battle.attack('player', 0);
-    assert.equal(active.hp, 4960, 'the opponent Active Pokémon must receive 40 damage');
-    assert.equal(attacker.hp, 100, 'a benched Poliwrath must not Counterattack');
+    assert.equal(active.hp, 4980, 'the opponent Active Pokémon must receive its 20 attack damage');
+    assert.equal(attacker.hp, 60, 'a benched Poliwrath must not Counterattack');
   }
 
   // Tentacruel applies Poison to only the opponent's Active Pokémon through the production status resolver.
