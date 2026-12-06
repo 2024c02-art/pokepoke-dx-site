@@ -3116,6 +3116,43 @@
         "ciRun": "47649864737",
         "ciCommit": "32de246ae253e5d9258cfdbdf8ddbf1a299b0093"
       }
+    },
+    {
+      "printId": "A1-103",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:サンダー A1-103 / 雷 / HP100 / たね / No.0145 / 雷弱点+20 / にげる1",
+        "attack:らくらい",
+        "attack-cost:雷2 + 無色1",
+        "attack-damage:100",
+        "self-bench:30 damage to exactly one of the attacker's own Benched Pokémon",
+        "target-selection:player chooses the affected own Bench Pokémon when multiple candidates exist",
+        "cpu:production attack resolver chooses one of CPU's own Benched Pokémon",
+        "scope:unselected own Bench and opponent Bench are not damaged",
+        "weakness:Active opposing Lightning Weakness +20 applies to the main attack, not own-Bench damage",
+        "knockout:own Bench target Knock Out is removed, discarded, and awards the opponent one point",
+        "no-bench:main attack resolves while the optional Bench damage has no target",
+        "runtime:production parseGenericEffect and attacksFrom parse selfBenchDamageTarget 30",
+        "runtime:production battle.attack target-selection prompt preserved despite attackStatusResolved guard",
+        "energy:Lightning x2 + Colorless exact; Lightning x2 alone is insufficient"
+      ],
+      "testFiles": [
+        "tests/a1-103-zapdos-self-bench-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "cardFaceImage": "https://www.pokemontcgpocket.ai/images/cards/A1/ja/A1-103_ja.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-103",
+        "independentJapaneseCardReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/103-zapdos",
+        "additionalJapaneseCardList": "https://wikiwiki.jp/poke-poke/カード一覧/雷タイプ",
+        "gameplayAudit": "Run 47651181757: A1-103 is eligible with complete gameplay fields, all attack costs parsed, attack effects supported, no Ability gaps, and zero parser candidates. The regression exercises the production parser and battle.attack resolver for player and CPU.",
+        "targetSelectionFix": "functions/attack-target-choice-prompt.mjs; registered in scripts/pages-runtime-patches.mjs and exercised by tests/pages-middleware-patch-chain-regression.js with all 46 deployed runtime patches.",
+        "ciRun": "47651181757",
+        "ciCommit": "87a71f516323cd9b042b1a1cce5fb56e4e69c88b"
+      }
     }
   ]
 }
