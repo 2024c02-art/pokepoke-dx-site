@@ -2520,6 +2520,131 @@
         "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0134",
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-080 Vaporeon as Water, Stage 1 from Eevee, HP130, Lightning Weakness, Retreat 2. Bubble Drain costs Water + Colorless ×2 for 60 and heals 30 damage from this Pokémon. Japanese card face and Japanese text checked."
       }
+    },
+    {
+      "printId": "A1-081",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:オムナイト A1-081 / Water / HP90 / Stage 1 from かいの化石 / National Pokédex No.0138 / Lightning Weakness +20 / Retreat 1",
+        "data-correction:replaced the erroneous embedded Bubble Drain / 60 / WCC record with みずでっぽう / 40 / Water",
+        "attack:みずでっぽう / Water ×1 / 40 damage",
+        "runtime:production attack parser, exact Energy gate, player/CPU battle.attack"
+      ],
+      "testFiles": [
+        "tests/a1-081-to-a1-085-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/81/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/081",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/081-omanyte",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0138",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-081 Omanyte as Water, Stage 1 from Helix Fossil, HP90, Retreat 1, Water Gun costing Water ×1 for 40. The exact Japanese print face and independent Japanese database show みずでっぽう 40; the old embedded Bubble Drain entry was incorrect."
+      }
+    },
+    {
+      "printId": "A1-082",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:オムスター A1-082 / Water / HP140 / Stage 2 from オムナイト / National Pokédex No.0139 / Lightning Weakness +20 / Retreat 2",
+        "attack:こだいのうずしお / Water ×1 + Colorless ×2 / 70 damage",
+        "effect:the Defending Pokémon cannot attack during the opponent's next turn",
+        "runtime:production parser defendingCannotAttackNextTurn and player/CPU attackBlockedUntilTurn enforcement",
+        "retreat-display:two printed Colorless icons corrected from guarded one-icon embedded value"
+      ],
+      "testFiles": [
+        "tests/a1-081-to-a1-085-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/82/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/082",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/082-omastar",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0139",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-082 Omastar as Water, Stage 2 from Omanyte, HP140, Retreat 2. Ancient Whirlpool costs Water + Colorless ×2 for 70 and prevents the Defending Pokémon from attacking during the opponent's next turn. Japanese print face confirms the wording and two Retreat icons."
+      }
+    },
+    {
+      "printId": "A1-083",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:フリーザー A1-083 / Water / HP100 / Basic / National Pokédex No.0144 / Lightning Weakness +20 / Retreat 1",
+        "attack:れいとうビーム / Water ×2 + Colorless ×1 / 60 damage",
+        "coin-effect:flip one coin; on heads, Paralyze the opponent's Active Pokémon; on tails, do not apply Paralyzed",
+        "runtime:production parser opponentStatusesIfHeads, coin result and persistent Active Special Condition tested for player and CPU"
+      ],
+      "testFiles": [
+        "tests/a1-081-to-a1-085-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/83/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/083",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/pokemon/articuno",
+        "secondJapaneseReference": "https://wikiwiki.jp/poke-poke/フリーザー",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0144",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-083 Articuno as Water, Basic, HP100, Lightning Weakness, Retreat 1. Ice Beam costs Water ×2 + Colorless for 60 and Paralyzes the opponent's Active Pokémon on heads. Exact Japanese wording uses オモテ."
+      }
+    },
+    {
+      "printId": "A1-084",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:フリーザーex A1-084 / Water / HP140 / Basic / National Pokédex No.0144 / Lightning Weakness +20 / Retreat 2 / ex worth 2 points",
+        "attack:アイスウイング / Water + Colorless / 40 damage",
+        "attack:ふぶき / Water ×3 / 80 damage plus 10 damage to every opposing Benched Pokémon",
+        "runtime:production parser benchAllDamage:10 and player/CPU all-Bench resolution",
+        "ex-rule:production catalogue ex/pointValue mapping and Knock Out resolver award two points",
+        "retreat-display:two printed Colorless icons corrected from guarded one-icon embedded value"
+      ],
+      "testFiles": [
+        "tests/a1-081-to-a1-085-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/84/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/084",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/pokemon/articuno",
+        "secondJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647901",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0144",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-084 Articuno ex as Water, Basic, HP140, Retreat 2, ex=true and points=2. Ice Wing costs Water + Colorless for 40; Blizzard costs Water ×3 for 80 and deals 10 to each opposing Benched Pokémon. Japanese card face and database confirm both attacks and two Retreat icons."
+      }
+    },
+    {
+      "printId": "A1-085",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:コアルヒー A1-085 / Water / HP50 / Basic / National Pokédex No.0580 / Lightning Weakness +20 / Retreat 1",
+        "attack:はばたく / Colorless ×2 / 30 damage",
+        "runtime:production parser, exact Energy payment, player/CPU battle.attack"
+      ],
+      "testFiles": [
+        "tests/a1-081-to-a1-085-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/85/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/085",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1",
+        "secondJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0580",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-085 Ducklett as Water, Basic, HP50, Lightning Weakness, Retreat 1. Flap costs Colorless ×2 for 30. The exact Japanese print face and Japanese card record show はばたく 30."
+      }
     }
   ]
 }

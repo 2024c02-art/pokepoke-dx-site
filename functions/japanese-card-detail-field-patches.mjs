@@ -422,6 +422,61 @@ const japaneseCardDetailFieldPatches = {
     replaceRetreatEnergyIconsFrom: [["無"]],
     retreatEnergyIcons: ["無", "無"]
   },
+  // A1-081 through A1-085 Water prints checked against exact Japanese print records
+  // and independent Japanese card faces. Correct the erroneous A1-081 Bubble Drain record.
+  "A1-081": {
+    nameJa: "オムナイト",
+    nationalDexNumber: 138,
+    weaknessValue: "+20",
+    replaceAttackListFrom: [{
+      name: "バブルドレイン",
+      damage: "60",
+      effect: "このポケモンのHPを30回復。",
+      cost: { "水": 1, "無": 2 }
+    }],
+    attackList: [{
+      name: "みずでっぽう",
+      damage: "40",
+      effect: "",
+      cost: { "水": 1 }
+    }]
+  },
+  "A1-082": {
+    nameJa: "オムスター",
+    nationalDexNumber: 139,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-083": {
+    nameJa: "フリーザー",
+    nationalDexNumber: 144,
+    weaknessValue: "+20",
+    attacks: [{
+      name: "れいとうビーム",
+      damage: "60",
+      effect: "コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。",
+      cost: { "水": 2, "無": 1 }
+    }]
+  },
+  "A1-084": {
+    nameJa: "フリーザーex",
+    nationalDexNumber: 144,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ふぶき",
+      damage: "80",
+      effect: "相手のベンチポケモン全員にも10ダメージ。",
+      cost: { "水": 3 }
+    }]
+  },
+  "A1-085": {
+    nameJa: "コアルヒー",
+    nationalDexNumber: 580,
+    weaknessValue: "+20"
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
