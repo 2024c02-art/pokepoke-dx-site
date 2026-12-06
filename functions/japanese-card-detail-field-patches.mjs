@@ -1055,6 +1055,7 @@ const japaneseCardDetailFieldPatches = {
 
   // A4-069 to A4-084: Japanese print-face audit batch, 2026-12-06.
   "A4-069": {
+    nameJa: "デンリュウ",
     nationalDexNumber: 181,
     weaknessText: "闘",
     weaknessValue: "+20",
@@ -1069,6 +1070,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-070": {
+    nameJa: "エレキッド",
     nationalDexNumber: 239,
     weaknessText: "—",
     retreatCost: 0,
@@ -1082,6 +1084,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-071": {
+    nameJa: "ライコウ",
     nationalDexNumber: 243,
     weaknessText: "闘",
     weaknessValue: "+20",
@@ -1096,6 +1099,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-072": {
+    nameJa: "エモンガ",
     nationalDexNumber: 587,
     weaknessText: "雷",
     weaknessValue: "+20",
@@ -1110,6 +1114,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-073": {
+    nameJa: "ヤドン",
     nationalDexNumber: 79,
     weaknessText: "悪",
     weaknessValue: "+20",
@@ -1125,6 +1130,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-074": {
+    nameJa: "ヤドキング",
     nationalDexNumber: 199,
     weaknessText: "悪",
     weaknessValue: "+20",
@@ -1139,6 +1145,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-075": {
+    nameJa: "ムチュール",
     nationalDexNumber: 238,
     weaknessText: "—",
     retreatCost: 0,
@@ -1151,6 +1158,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-076": {
+    nameJa: "ルージュラ",
     nationalDexNumber: 124,
     weaknessText: "悪",
     weaknessValue: "+20",
@@ -1165,6 +1173,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-077": {
+    nameJa: "ピィ",
     nationalDexNumber: 173,
     weaknessText: "—",
     retreatCost: 0,
@@ -1178,6 +1187,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-078": {
+    nameJa: "トゲピー",
     nationalDexNumber: 175,
     weaknessText: "鋼",
     weaknessValue: "+20",
@@ -1192,6 +1202,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-079": {
+    nameJa: "トゲチック",
     nationalDexNumber: 176,
     weaknessText: "鋼",
     weaknessValue: "+20",
@@ -1206,6 +1217,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-080": {
+    nameJa: "トゲキッス",
     nationalDexNumber: 468,
     weaknessText: "鋼",
     weaknessValue: "+20",
@@ -1220,6 +1232,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-081": {
+    nameJa: "ネイティ",
     nationalDexNumber: 177,
     weaknessText: "悪",
     weaknessValue: "+20",
@@ -1234,6 +1247,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-082": {
+    nameJa: "ネイティオ",
     nationalDexNumber: 178,
     weaknessText: "悪",
     weaknessValue: "+20",
@@ -1249,6 +1263,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-083": {
+    nameJa: "エーフィex",
     nationalDexNumber: 196,
     weaknessText: "悪",
     weaknessValue: "+20",
@@ -1263,6 +1278,7 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   "A4-084": {
+    nameJa: "アンノーン",
     nationalDexNumber: 201,
     weaknessText: "悪",
     weaknessValue: "+20",
