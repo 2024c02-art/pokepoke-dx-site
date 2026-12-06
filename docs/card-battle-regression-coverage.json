@@ -982,6 +982,156 @@
         "ciRun": "47617830859",
         "ciCommit": "fc19b4fdb5a9ca38308f96b722dea180bf6ef461"
       }
+    },
+    {
+      "printId": "A1-026",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:カイロス A1-026 / Grass / HP90 / Basic / National Pokédex No.0127 / Fire Weakness +20 / Retreat 2",
+        "attack:ダブルホーン",
+        "attack-cost:Grass ×2",
+        "effect:flip two coins; deal 50 damage for each heads (0/50/100 for 0/1/2 heads)",
+        "runtime:production parseGenericEffect yields coinCount 2 and coinDamagePerHeads 50",
+        "runtime:production battle.attack verified deterministic 0, 1 and 2 heads damage totals",
+        "retreat-display:two printed Colorless icons corrected from one-icon cache",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-026-to-a1-030-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/26/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-026",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0127",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-026 カイロス is a Grass Pokémon, Basic, HP90, Fire Weakness, Retreat 2, ダブルホーン (Grass ×2) for 50 base; 50 × heads for two coins. Exact Japanese print fields were checked against the official National Pokédex and gameplay source; variable damage, self-heal and Bench Energy effects were exercised in production-runtime regression tests.",
+        "ciRun": "47618538735",
+        "ciCommit": "a7dd45863f9f2fad583ff1cb151baa5eea457965"
+      }
+    },
+    {
+      "printId": "A1-027",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:モンメン A1-027 / Grass / HP50 / Basic / National Pokédex No.0546 / Fire Weakness +20 / Retreat 1",
+        "attack:くっつく",
+        "attack-cost:Colorless ×1",
+        "damage:10",
+        "energy-gate:Colorless ×1 required; one-short rejected",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-026-to-a1-030-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/27/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-027",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0546",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-027 モンメン is a Grass Pokémon, Basic, HP50, Fire Weakness, Retreat 1, くっつく (Colorless ×1) for 10. Exact Japanese print fields were checked against the official National Pokédex and gameplay source; variable damage, self-heal and Bench Energy effects were exercised in production-runtime regression tests.",
+        "ciRun": "47618538735",
+        "ciCommit": "a7dd45863f9f2fad583ff1cb151baa5eea457965"
+      }
+    },
+    {
+      "printId": "A1-028",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:エルフーン A1-028 / Grass / HP80 / Stage 1 evolving from Cottonee / National Pokédex No.0547 / Fire Weakness +20 / Retreat 1",
+        "attack:ころがりアタック",
+        "attack-cost:Colorless ×1",
+        "damage:40",
+        "energy-gate:Colorless ×1 required; one-short rejected",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-026-to-a1-030-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/28/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-028",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0547",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-028 エルフーン is a Grass Pokémon, Stage 1, HP80, Fire Weakness, Retreat 1, ころがりアタック (Colorless ×1) for 40. Exact Japanese print fields were checked against the official National Pokédex and gameplay source; variable damage, self-heal and Bench Energy effects were exercised in production-runtime regression tests.",
+        "ciRun": "47618538735",
+        "ciCommit": "a7dd45863f9f2fad583ff1cb151baa5eea457965"
+      }
+    },
+    {
+      "printId": "A1-029",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:チュリネ A1-029 / Grass / HP60 / Basic / National Pokédex No.0548 / Fire Weakness +20 / Retreat 1",
+        "attack:ちょっとすいとる",
+        "attack-cost:Grass ×1",
+        "damage:10",
+        "effect:selfHeal:10",
+        "runtime:production battle.attack applies Heal 10 after damage and caps at max HP 60",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-026-to-a1-030-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/29/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-029",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0548",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-029 チュリネ is a Grass Pokémon, Basic, HP60, Fire Weakness, Retreat 1, ちょっとすいとる (Grass ×1) for 10 + Heal 10. Exact Japanese print fields were checked against the official National Pokédex and gameplay source; variable damage, self-heal and Bench Energy effects were exercised in production-runtime regression tests.",
+        "ciRun": "47618538735",
+        "ciCommit": "a7dd45863f9f2fad583ff1cb151baa5eea457965"
+      }
+    },
+    {
+      "printId": "A1-030",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ドレディア A1-030 / Grass / HP100 / Stage 1 evolving from Petilil / National Pokédex No.0549 / Fire Weakness +20 / Retreat 1",
+        "attack:リーフサプライ",
+        "attack-cost:Grass ×2",
+        "damage:50",
+        "effect:attachEnergyFromZone:1 / Grass / Bench / Grass Pokémon only",
+        "runtime:production parseGenericEffect restricts the destination to Grass Benched Pokémon",
+        "runtime:production battle.attack attaches one Grass Energy to the chosen Grass Bench Pokémon and skips a non-Grass Bench Pokémon",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-026-to-a1-030-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/30/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-030",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0549",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-030 ドレディア is a Grass Pokémon, Stage 1, HP100, Fire Weakness, Retreat 1, リーフサプライ (Grass ×2) for 50 + Attach Grass ×1 to a Benched Grass Pokémon. Exact Japanese print fields were checked against the official National Pokédex and gameplay source; variable damage, self-heal and Bench Energy effects were exercised in production-runtime regression tests.",
+        "ciRun": "47618538735",
+        "ciCommit": "a7dd45863f9f2fad583ff1cb151baa5eea457965"
+      }
     }
   ]
 }
