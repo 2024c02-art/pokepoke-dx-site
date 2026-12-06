@@ -256,6 +256,10 @@ const assert = require('node:assert/strict');
     return { attacker, defender };
   };
 
+  function attackDataDiagnostic() {
+    return CARD_MAP['A1-030'].attacks[0]?.genericEffect || null;
+  }
+
   const originalRandom = Math.random;
   try {
     // Ordinary attacks, Pinsir's full 0/1/2-heads range, Petilil's heal, and Lilligant's typed Bench Energy attach.
@@ -312,6 +316,14 @@ const assert = require('node:assert/strict');
           { cardId: 'nonGrassBench', hp: 60, maxHp: 60, energies: [], status: null, statusEffects: [], under: [], tool: null }
         ];
         battle.attack('player', 0);
+        console.log('[A1-030 Leaf Supply diagnostic] ' + JSON.stringify({
+          active: battle.p.active?.cardId,
+          energyTypes: battle.p.energyTypes,
+          bench: battle.p.bench.map(p => ({ cardId: p.cardId, energies: p.energies, cardType: CARD_MAP[p.cardId]?.type })),
+          effect: attackDataDiagnostic(),
+          logs: logs.slice(-6),
+          toasts
+        }));
         assert.equal(defender.hp, 950,
           'Lilligant Leaf Supply must deal its printed 50 damage');
         assert.deepEqual(battle.p.bench[0].energies, ['Grass'],
