@@ -79,7 +79,7 @@ const assert=require('node:assert/strict');
 
   const patchRegistry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
   assert.ok(patchRegistry.includes("import { patchVictoryStarReroll } from '../functions/victory-star.mjs';"));
-  assert.match(patchRegistry,/\\['Victory Star coin reroll', patchVictoryStarReroll\\]/);
+  assert.ok(patchRegistry.includes("['Victory Star coin reroll', patchVictoryStarReroll]"));
   const octilleryOrder=patchRegistry.indexOf("['Octillery persistent Active attack-failure effect'");
   const timeRecallOrder=patchRegistry.indexOf("['Time Recall previous-evolution attacks'");
   const victoryStarOrder=patchRegistry.indexOf("['Victory Star coin reroll'");
