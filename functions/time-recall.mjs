@@ -80,31 +80,36 @@ export function patchTimeRecallAttacks(html) {
     "prev.isWeak ? '（弱点+20！）' : ''}" + TICK + ");";
   patched = replaceExactlyOnce(patched, oldAttackLog, newAttackLog, "previous-evolution attack display name");
 
-  const oldAttackUi = [
-    "          if (z === 'active' && this.o.active) {",
-    "            prevList = c.attacks.map(a => this.calcDamagePreview(inst, a, this.o.active, 'player'));",
-    "            c.attacks.forEach((a, ai) => {",
-    "              const ok = this.canPay(inst, a.cost) && !this.isFirstTurnFor('player') && !['Asleep','Paralyzed'].includes(inst.status) && Number(inst.attackBlockedUntilTurn||0)<this.turn;",
-    "              act += " + TICK + "<button " + INTERP + "ok ? '' : 'disabled'} onclick=\"battle.attack('player'," + INTERP + "ai});ui.closeCardModal();\" class=\"px-4 py-2 rounded-xl " + INTERP + "ok ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black shadow' : 'bg-slate-200 text-slate-400'} text-xs\">" + INTERP + "a.name} (" + INTERP + "prevList[ai].final})</button>" + TICK + ";",
-    "            });",
-    "          }"
-  ].join("\n");
+  // The shared attack-state patch can adjust the original menu markup before Time Recall runs.
+  // Replace the whole Active attack-menu block by its stable surrounding markers instead of
+  // depending on the exact button template string.
+  const attackUiStart = "          if (z === 'active' && this.o.active) {";
+  const attackUiEnd = "\n          }\n        }\n        ui.openCardModal(c, act, prevList, fieldStatusHtml);";
+  const attackUiStartIndex = patched.indexOf(attackUiStart);
+  const attackUiEndIndex = attackUiStartIndex < 0 ? -1 : patched.indexOf(attackUiEnd, attackUiStartIndex);
+  const secondAttackUi = attackUiStartIndex < 0 ? -1 : patched.indexOf(attackUiStart, attackUiStartIndex + attackUiStart.length);
+  if (attackUiStartIndex < 0 || attackUiEndIndex < 0 || secondAttackUi >= 0) {
+    throw new Error("Expected one Active attack-menu block for Time Recall.");
+  }
   const newAttackUi = [
     "          if (z === 'active' && this.o.active) {",
-    "            prevList = c.attacks.map(a => this.calcDamagePreview(inst, a, this.o.active, 'player'));",
     "            const availableAttacks=this.getAvailableAttacks(inst,'player');",
-    "            availableAttacks.forEach(entry=>{",
+    "            prevList=availableAttacks.map(entry=>this.calcDamagePreview(inst,entry.attack,this.o.active,'player'));",
+    "            availableAttacks.forEach((entry,entryIndex)=>{",
     "              const a=entry.attack;",
-    "              const preview=this.calcDamagePreview(inst,a,this.o.active,'player');",
-    "              const ok = this.canPay(inst, a.cost) && !this.isFirstTurnFor('player') && !['Asleep','Paralyzed'].includes(inst.status) && Number(inst.attackBlockedUntilTurn||0)<this.turn;",
+    "              const preview=prevList[entryIndex];",
+    "              const availability=this.getAttackAvailability('player',inst,a);",
+    "              const ok=availability.ok;",
     "              const safeSourceId=String(entry.sourceCardId||'').replace(/[^A-Za-z0-9_-]/g,'');",
     "              const command=entry.isPrevious ? \"battle.attack('player',\"+entry.index+\",null,{timeRecallSourceCardId:'\"+safeSourceId+\"'})\" : \"battle.attack('player',\"+entry.index+\")\";",
     "              const origin=entry.isPrevious ? ' <span class=\"block text-[9px] text-amber-700\">進化前：'+escapeHtml(getCardDisplayName(entry.sourceCard))+'</span>' : '';",
-    "              act += '<button '+(ok?'':'disabled')+' onclick=\"'+command+';ui.closeCardModal();\" class=\"px-4 py-2 rounded-xl '+(ok?'bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black shadow':'bg-slate-200 text-slate-400')+' text-xs\">'+escapeHtml(getCardDisplayAttackName(entry.sourceCard,a,entry.index))+origin+' ('+preview.final+')</button>';",
+    "              act += '<button '+(ok?'':'disabled')+' title=\"'+escapeHtml(availability.reason)+'\" onclick=\"'+command+';ui.closeCardModal();\" class=\"px-4 py-2 rounded-xl '+(ok?'bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black shadow':'bg-slate-200 text-slate-400')+' text-xs\">'+escapeHtml(getCardDisplayAttackName(entry.sourceCard,a,entry.index))+origin+' ('+preview.final+')</button>';",
     "            });",
     "          }"
   ].join("\n");
-  patched = replaceExactlyOnce(patched, oldAttackUi, newAttackUi, "Time Recall attack selection UI");
+  patched = patched.slice(0,attackUiStartIndex)+newAttackUi+patched.slice(attackUiEndIndex+attackUiEnd.length-("\n        }\n        ui.openCardModal(c, act, prevList, fieldStatusHtml);").length);
+
+
 
   patched = replaceExactlyOnce(
     patched,
@@ -119,18 +124,25 @@ export function patchTimeRecallAttacks(html) {
     "CPU previous-evolution attack execution"
   );
 
-  patched = replaceExactlyOnce(
-    patched,
-    "        const canAtk = isActive && side === 'player' && !this.actionLocked && this.phase === 'play' && this.currentSide === 'player' && !this.isFirstTurnFor('player') && !['Asleep','Paralyzed'].includes(inst.status) && c.attacks.some(a => this.canPay(inst, a.cost));",
-    "        const canAtk = isActive && side === 'player' && !this.actionLocked && this.phase === 'play' && this.currentSide === 'player' && !this.isFirstTurnFor('player') && !['Asleep','Paralyzed'].includes(inst.status) && this.getAvailableAttacks(inst,side).some(entry=>this.canPay(inst,entry.attack.cost));",
-    "Time Recall field attack-available indicator"
-  );
-  patched = replaceExactlyOnce(
-    patched,
-    "        const showAtk = !this.actionLocked && this.phase === 'play' && this.currentSide === 'player' && !this.isFirstTurnFor('player') && this.p.active && !['Asleep','Paralyzed'].includes(this.p.active.status) && CARD_MAP[this.p.active.cardId].attacks.some(a => this.canPay(this.p.active, a.cost));",
-    "        const showAtk = !this.actionLocked && this.phase === 'play' && this.currentSide === 'player' && !this.isFirstTurnFor('player') && this.p.active && !['Asleep','Paralyzed'].includes(this.p.active.status) && this.getAvailableAttacks(this.p.active,'player').some(entry=>this.canPay(this.p.active,entry.attack.cost));",
-    "Time Recall quick attack visibility"
-  );
+  const battleCanAtkLine = "        const canAtk = isActive && (c.attacks || []).some(a => this.getAttackAvailability('player', inst, a).ok);";
+  const legacyCanAtkLine = "        const canAtk = isActive && side === 'player' && !this.actionLocked && this.phase === 'play' && this.currentSide === 'player' && !this.isFirstTurnFor('player') && !['Asleep','Paralyzed'].includes(inst.status) && c.attacks.some(a => this.canPay(inst, a.cost));";
+  const canAtkLine = patched.includes(battleCanAtkLine) ? battleCanAtkLine : legacyCanAtkLine;
+  const canAtkIndex = patched.indexOf(canAtkLine);
+  if (canAtkIndex < 0 || patched.indexOf(canAtkLine,canAtkIndex+canAtkLine.length)>=0) {
+    throw new Error("Expected one Active attack availability line for Time Recall.");
+  }
+  patched = patched.replace(canAtkLine,
+    "        const canAtk = isActive && this.getAvailableAttacks(inst,side).some(entry=>this.getAttackAvailability(side,inst,entry.attack).ok);");
+  const battleShowAtkLine = "        const showAtk = !!this.p.active && (CARD_MAP[this.p.active.cardId]?.attacks || []).some(a => this.getAttackAvailability('player', this.p.active, a).ok);";
+  const legacyShowAtkLine = "        const showAtk = !this.actionLocked && this.phase === 'play' && this.currentSide === 'player' && !this.isFirstTurnFor('player') && this.p.active && !['Asleep','Paralyzed'].includes(this.p.active.status) && CARD_MAP[this.p.active.cardId].attacks.some(a => this.canPay(this.p.active, a.cost));";
+  const showAtkLine = patched.includes(battleShowAtkLine) ? battleShowAtkLine : legacyShowAtkLine;
+  const showAtkIndex = patched.indexOf(showAtkLine);
+  if (showAtkIndex < 0 || patched.indexOf(showAtkLine,showAtkIndex+showAtkLine.length)>=0) {
+    throw new Error("Expected one quick attack visibility line for Time Recall.");
+  }
+  patched = patched.replace(showAtkLine,
+    "        const showAtk = !!this.p.active && this.getAvailableAttacks(this.p.active,'player').some(entry=>this.getAttackAvailability('player',this.p.active,entry.attack).ok);");
+
   return patched;
 }
 
