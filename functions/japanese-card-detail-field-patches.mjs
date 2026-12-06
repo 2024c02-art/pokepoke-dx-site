@@ -4564,6 +4564,48 @@ const japaneseCardDetailFieldPatches = {
     replaceRetreatEnergyIconsFrom: [["無"]],
     retreatEnergyIcons: ["無", "無"]
   },
+  // A1-036 through A1-040 were checked against their exact Japanese card print records.
+  "A1-036": {
+    nameJa: "リザードンex",
+    nationalDexNumber: 6,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-037": {
+    nameJa: "ロコン",
+    nationalDexNumber: 37,
+    weaknessValue: "+20",
+    replaceAttackListFrom: [{
+      name: "しっぽをふる",
+      damage: "0",
+      effect: "コインを1回投げオモテなら、次の相手の番、このワザを受けたポケモンはワザが使えない。",
+      cost: { "無": 1 }
+    }],
+    attackList: [{
+      name: "しっぽをふる",
+      damage: "",
+      effect: "コインを1回投げオモテなら、次の相手の番、このワザを受けたポケモンはワザが使えない。",
+      cost: { "無": 1 }
+    }]
+  },
+  "A1-038": {
+    nameJa: "キュウコン",
+    nationalDexNumber: 38,
+    weaknessValue: "+20"
+  },
+  "A1-039": {
+    nameJa: "ガーディ",
+    nationalDexNumber: 58,
+    weaknessValue: "+20"
+  },
+  "A1-040": {
+    nameJa: "ウインディ",
+    nationalDexNumber: 59,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
   "A1-183": { nameJa: "ミニリュウ", weaknessText: "—" },
   "A1-184": { nameJa: "ハクリュー", weaknessText: "—" },
   "A1-185": {
