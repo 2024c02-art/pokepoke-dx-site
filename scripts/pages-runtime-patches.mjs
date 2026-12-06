@@ -44,6 +44,7 @@ import { patchBasicPokemonAbilitySuppression } from '../functions/basic-pokemon-
 import { patchTwoTypeEnergyDiscard } from '../functions/two-type-energy-discard.mjs';
 import { patchCoinEnergyAttachment } from '../functions/coin-energy-attachment.mjs';
 import { patchMoltresThreeCoinEnergyDistribution } from '../functions/moltres-three-coin-energy-distribution.mjs';
+import { patchAttackTargetChoicePrompt } from '../functions/attack-target-choice-prompt.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -90,6 +91,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['two-type Energy discard', patchTwoTypeEnergyDiscard],
     ['coin-gated Energy Zone attachment', patchCoinEnergyAttachment],
     ['Moltres ex three-coin Bench Energy distribution', patchMoltresThreeCoinEnergyDistribution],
+    ['attack target choice prompt preservation', patchAttackTargetChoicePrompt],
     // Apply filter memoization last so earlier runtime patches can still replace the original render filter.
     ['cached deck-builder card filtering', patchDeckBuilderFilterCache]
   ];
