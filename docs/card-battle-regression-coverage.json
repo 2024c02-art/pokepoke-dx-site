@@ -2929,7 +2929,8 @@
       "battleRegressionCovered": true,
       "coveredEffects": [
         "exact print HP/type/stage/weakness/retreat",
-        "exact Energy gate and player/CPU battle attack"
+        "exact Energy gate and player/CPU battle attack",
+        "data-correction: corrected the embedded typo ビッカリだま to the exact printed name ピッカリだま"
       ],
       "testFiles": [
         "tests/a1-096-to-a1-100-lightning-runtime-regression.js"
@@ -2938,9 +2939,9 @@
         "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/97/high.webp",
         "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/097",
         "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/雷タイプ",
-        "secondJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/097",
+        "secondJapaneseReference": "https://pokemontcgpocket.app/ja/card/097",
         "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0081",
-        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 and Japanese print records identify コイル (A1-097): Lightning / HP60 / Basic / Fighting Weakness +20 / Retreat 1; ピッカリだま costs Lightning ×1 for 20."
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-097 Magnemite as Lightning, Basic, HP60, Lightning Ball L for 20. Japanese print pages show the exact name ピッカリだま 20; the prior embedded detail typo ビッカリだま was corrected with an exact old-value guard."
       }
     },
     {

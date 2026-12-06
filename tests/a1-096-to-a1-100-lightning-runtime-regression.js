@@ -71,6 +71,7 @@ const assert = require('node:assert/strict');
     },
     'A1-097': {
       nameJa: 'コイル', dex: 81, hp: 60, stage: 'たね', retreat: 1, icons: ['無'],
+      oldAttack: { name: 'ビッカリだま', damage: '20', effect: '', cost: { '雷': 1 } },
       attack: { name: 'ピッカリだま', damage: '20', effect: '', cost: { '雷': 1 } },
       gameplay: { name: 'Lightning Ball', cost: 'L', damage: 20, effect: null },
       energy: ['Lightning'], isEx: false, points: 1
@@ -109,9 +110,11 @@ const assert = require('node:assert/strict');
     assert.equal(japaneseCardDetailFieldPatches[id].nationalDexNumber, card.dex);
     assert.equal(japaneseCardDetailFieldPatches[id].weaknessValue, '+20');
     assert.deepEqual(raw.retreatEnergyIcons, id === 'A1-098' ? ['無'] : card.icons);
-    if (id === 'A1-096') {
-      assert.deepEqual(raw.attacks, [card.oldAttack]);
-      assert.deepEqual(japaneseCardDetailFieldPatches[id].replaceAttackListFrom, [card.oldAttack]);
+    if (id === 'A1-096' || id === 'A1-097') {
+      assert.deepEqual(raw.attacks, [card.oldAttack],
+        id + ' old embedded attack record must be guarded before correction');
+      assert.deepEqual(japaneseCardDetailFieldPatches[id].replaceAttackListFrom, [card.oldAttack],
+        id + ' correction must guard the exact previous embedded record');
     } else {
       assert.deepEqual(raw.attacks, [card.attack]);
     }

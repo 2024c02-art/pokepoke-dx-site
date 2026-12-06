@@ -596,7 +596,19 @@ const japaneseCardDetailFieldPatches = {
   "A1-097": {
     nameJa: "コイル",
     nationalDexNumber: 81,
-    weaknessValue: "+20"
+    weaknessValue: "+20",
+    replaceAttackListFrom: [{
+      name: "ビッカリだま",
+      damage: "20",
+      effect: "",
+      cost: { "雷": 1 }
+    }],
+    attackList: [{
+      name: "ピッカリだま",
+      damage: "20",
+      effect: "",
+      cost: { "雷": 1 }
+    }]
   },
   "A1-098": {
     nameJa: "レアコイル",
