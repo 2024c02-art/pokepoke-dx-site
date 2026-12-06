@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="ccf6cc2fa43e93f5e4ae59865c0cad9beaa63243">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="a6e074143f2b29601bf79d84db9458f1128c85cd">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -119813,6 +119813,8 @@ function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,tex
       parseGenericAbility(text) {
         const t=String(text||'').replace(/\u00a0/g,' ').trim().replace(/[.!。]$/,'');if(!t)return null;
         let m;
+        if(/^Each of your evolved (?:Pokémon|Pokemon) can use any attack from its previous Evolutions[.] [(]You still need the necessary Energy to use each attack[.][)]$/i.test(t))return {passive:true,timeRecall:true};
+        /* Time Recall previous-evolution attack patch v1 */
         if(/^Once during your turn, after you flip any coins for an attack of 1 of your \[R\] (?:Pokémon|Pokemon), you may ignore all results of those coin flips and begin flipping those coins again\. You can't use more than 1 Victory Star Ability each turn$/i.test(t))return {passive:true,victoryStarReroll:true};
         /* Victory Star coin reroll patch v1 */
         if(/^Basic (?:Pokémon|Pokemon) in play \(both yours and your opponent's\) have no Abilities$/i.test(t))return {passive:true,suppressBasicPokemonAbilities:true};
@@ -124127,7 +124129,15 @@ resolveMoltresAbility(side, sourceZ, sourceI, energyCount = null, benchIndex = n
         const attackingInst = s.active;
         const defendingInst = opp.active;
         const attackerIsStillActive = () => s.active === attackingInst;
-        const declaredAtk = attC.attacks[atkIdx];
+        const selectedTimeRecallSourceId=String(choice?.timeRecallSourceCardId||'');
+        const selectedTimeRecallSourceCard=selectedTimeRecallSourceId?CARD_MAP[selectedTimeRecallSourceId]:null;
+        const timeRecallActive=[s.active,...s.bench].filter(Boolean).some(pokemon=>this.getPokemonAbilityEffect(pokemon)?.timeRecall===true);
+        const isStoredPreviousEvolution=!!selectedTimeRecallSourceCard&&selectedTimeRecallSourceCard.category==='Pokemon'&&
+          timeRecallActive&&Array.isArray(s.active.under)&&s.active.under.some(id=>String(id)===selectedTimeRecallSourceId);
+        if(selectedTimeRecallSourceId&&!isStoredPreviousEvolution)return;
+        const selectedAttackCard=isStoredPreviousEvolution?selectedTimeRecallSourceCard:attC;
+        const declaredAtk=(selectedAttackCard.attacks||[])[atkIdx];
+        if(isStoredPreviousEvolution&&(!declaredAtk||declaredAtk.costComplete===false||declaredAtk.unsupportedEffect===true))return;
         if (!declaredAtk) return;
         if(Number(s.active.attackNameBlockUntilTurn||0)>=this.turn && Array.isArray(s.active.blockedAttackNames) && s.active.blockedAttackNames.includes(String(declaredAtk.name||''))){
           if(side==='player')ui.toast('ワザの効果で、このワザは次の自分の番に使えません');
@@ -124585,7 +124595,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         if(damageToApply>0){
           opp.active.hp -= damageToApply;
           this.showDmg(side === 'player' ? 'opp-active' : 'player-active', damageToApply, prev.isWeak);
-          this.log(`${getCardDisplayName(attC)}の「${isGenomeHack ? 'ゲノムハック' : getCardDisplayAttackName(attC,atk,atkIdx)}」！${defendingCardName}に${damageToApply}ダメージ！${prev.isWeak ? '（弱点+20！）' : ''}`);
+          this.log(`${getCardDisplayName(attC)}の「${isGenomeHack ? 'ゲノムハック' : getCardDisplayAttackName(selectedAttackCard,atk,atkIdx)}」！${defendingCardName}に${damageToApply}ダメージ！${prev.isWeak ? '（弱点+20！）' : ''}`);
         }else if(dmg>0){
           // preventFirstAttackDamage already recorded the one-time Ability activation.
         }else if(!(ge.opponentPokemonDamage>0)&&!(ge.randomOpponentPokemonDamage>0)){
@@ -125401,8 +125411,8 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         setTimeout(() => {
           if (scheduledSession !== this.sessionId || this.over || this.currentSide !== 'opp' || this.isOnlineP2P) return;
           if (o.active && this.p.active) {
-            const atks = CARD_MAP[o.active.cardId].attacks || [];
-            const ready = atks.map((atk, ai) => ({ atk, ai, damage: this.calcDamagePreview(o.active, atk, this.p.active, 'opp').final }))
+            const atks = this.getAvailableAttacks(o.active,'opp');
+            const ready = atks.map(entry => ({ atk:entry.attack, ai:entry.index, sourceCardId:entry.sourceCardId, damage: this.calcDamagePreview(o.active, entry.attack, this.p.active, 'opp').final }))
               .filter(x => this.canPay(o.active, x.atk.cost));
             if (ready.length) {
               const choice = difficulty === 'easy' || difficulty === 'normal'
@@ -125421,7 +125431,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
                     };
                     return score(x) > score(best) ? x : best;
                   }, ready[0]);
-              this.attack('opp', choice.ai);
+              this.attack('opp',choice.ai,null,choice.sourceCardId?{timeRecallSourceCardId:choice.sourceCardId}:null);
               if(this.pendingGustChoice){
                 const waitForReplacement=()=>{
                   if(scheduledSession!==this.sessionId||this.over||this.currentSide!=='opp'||this.isOnlineP2P)return;
@@ -125457,6 +125467,26 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
           };
           setTimeout(waitForChoice, 250);
         } else finishTurn();
+      },
+      getAvailableAttacks(inst,side) {
+        const card=inst&&CARD_MAP[inst.cardId];
+        if(!card)return [];
+        const current=(card.attacks||[]).map((attack,index)=>({attack,index,sourceCard:card,sourceCardId:null,isPrevious:false}));
+        const board=side==='player'?this.p:this.o;
+        const hasTimeRecall=[board?.active,...(board?.bench||[])].filter(Boolean)
+          .some(pokemon=>this.getPokemonAbilityEffect(pokemon)?.timeRecall===true);
+        if(!hasTimeRecall||!Array.isArray(inst.under)||!inst.under.length)return current;
+        const previous=[];
+        for(const sourceId of [...new Set(inst.under.map(String))]){
+          const sourceCard=CARD_MAP[sourceId];
+          if(!sourceCard||sourceCard.category!=='Pokemon'||sourceCard.collectionOnly===true)continue;
+          (sourceCard.attacks||[]).forEach((attack,index)=>{
+            if(!attack||!String(attack.name||'').trim()||!Array.isArray(attack.cost)||
+              attack.costComplete===false||attack.unsupportedEffect===true)return;
+            previous.push({attack,index,sourceCard,sourceCardId:sourceId,isPrevious:true});
+          });
+        }
+        return current.concat(previous);
       },
       hasAvailableVictoryStar(side) {
         const board=side==='player'?this.p:this.o;
@@ -125555,11 +125585,17 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
             act += `<button onclick="battle.useAbility('player','${z}',${i});ui.closeCardModal();" class="px-3.5 py-2 rounded-xl bg-rose-500 text-white text-xs font-black">特性: ${this.getPokemonAbility(inst).name}</button>`;
           }
           if (z === 'active' && this.o.active) {
-            prevList = (c.attacks || []).map(a => this.calcDamagePreview(inst, a, this.o.active, 'player'));
-            (c.attacks || []).forEach((a, ai) => {
-              const availability = this.getAttackAvailability('player', inst, a);
-              const ok = availability.ok;
-              act += `<button ${ok ? '' : 'disabled'} title="${escapeHtml(availability.reason)}" onclick="battle.attack('player',${ai});ui.closeCardModal();" class="px-4 py-2 rounded-xl ${ok ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black shadow' : 'bg-slate-200 text-slate-400'} text-xs">${a.name} (${prevList[ai].final})</button>`;
+            const availableAttacks=this.getAvailableAttacks(inst,'player');
+            prevList=availableAttacks.map(entry=>this.calcDamagePreview(inst,entry.attack,this.o.active,'player'));
+            availableAttacks.forEach((entry,entryIndex)=>{
+              const a=entry.attack;
+              const preview=prevList[entryIndex];
+              const availability=this.getAttackAvailability('player',inst,a);
+              const ok=availability.ok;
+              const safeSourceId=String(entry.sourceCardId||'').replace(/[^A-Za-z0-9_-]/g,'');
+              const command=entry.isPrevious ? "battle.attack('player',"+entry.index+",null,{timeRecallSourceCardId:'"+safeSourceId+"'})" : "battle.attack('player',"+entry.index+")";
+              const origin=entry.isPrevious ? ' <span class="block text-[9px] text-amber-700">進化前：'+escapeHtml(getCardDisplayName(entry.sourceCard))+'</span>' : '';
+              act += '<button '+(ok?'':'disabled')+' title="'+escapeHtml(availability.reason)+'" onclick="'+command+';ui.closeCardModal();" class="px-4 py-2 rounded-xl '+(ok?'bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black shadow':'bg-slate-200 text-slate-400')+' text-xs">'+escapeHtml(getCardDisplayAttackName(entry.sourceCard,a,entry.index))+origin+' ('+preview.final+')</button>';
             });
           }
         }
@@ -125654,7 +125690,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
 
         const c = CARD_MAP[inst.cardId];
         const pct = Math.max(0, Math.round((inst.hp / inst.maxHp) * 100));
-        const canAtk = isActive && (c.attacks || []).some(a => this.getAttackAvailability('player', inst, a).ok);
+        const canAtk = isActive && this.getAvailableAttacks(inst,side).some(entry=>this.getAttackAvailability(side,inst,entry.attack).ok);
         const hasAb = this.getPokemonAbility(inst) && !this.getPokemonAbility(inst).passive && !inst.abilityUsed && side === 'player' && !this.actionLocked && this.phase === 'play' && this.currentSide === 'player';
         const conditionLabels={Poisoned:'どく',Burned:'やけど',Asleep:'ねむり',Paralyzed:'マヒ',Confused:'こんらん'};
         const conditionHtml=[...(inst.statusEffects||[]),...(inst.status?[inst.status]:[])].map(status=>conditionLabels[status]?'<span class="px-1 py-0.5 rounded bg-slate-900/90 text-white text-[7px] font-black">'+conditionLabels[status]+'</span>':'').join('');
@@ -125729,7 +125765,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         document.getElementById('player-bench').innerHTML = [0, 1, 2].map(i => this.renderFieldSlot(this.p.bench[i], 'player', 'bench', i, false)).join('');
 
         const qBtn = document.getElementById('quick-attack-btn');
-        const showAtk = !!this.p.active && (CARD_MAP[this.p.active.cardId]?.attacks || []).some(a => this.getAttackAvailability('player', this.p.active, a).ok);
+        const showAtk = !!this.p.active && this.getAvailableAttacks(this.p.active,'player').some(entry=>this.getAttackAvailability('player',this.p.active,entry.attack).ok);
         qBtn.classList.toggle('hidden', !showAtk);
 
         document.getElementById('player-hand').innerHTML = this.p.hand.map((id, idx) => {
