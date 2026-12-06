@@ -287,11 +287,16 @@ const assert = require('node:assert/strict');
       id + ' must reject an Energy pool one short of the printed attack cost');
     assert.equal(battle.canPay(attacker, attackData.cost), true,
       id + ' must accept the exact printed attack Energy cost');
-    assert.deepEqual(
-      calcDamagePreview.call(battle, attacker, attackData, defender, 'player'),
-      { final: expectedDamage[id], isWeak: false, isProtected: false },
-      id + ' must preview exactly its printed damage against a neutral target'
-    );
+    if (id === 'A1-005') {
+      assert.equal(attackData.damage, 0,
+        'A1-005 is an effect-only attack; its generic attack parser must not invent numeric base damage');
+    } else {
+      assert.deepEqual(
+        calcDamagePreview.call(battle, attacker, attackData, defender, 'player'),
+        { final: expectedDamage[id], isWeak: false, isProtected: false },
+        id + ' must preview exactly its printed damage against a neutral target'
+      );
+    }
 
     if (id === 'A1-005') {
       player.deck = ['grassTarget', 'fireTarget'];
