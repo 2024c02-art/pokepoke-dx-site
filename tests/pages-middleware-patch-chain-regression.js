@@ -112,12 +112,14 @@ const assert=require('node:assert/strict');
     'the static patch registry must retain the battle runtime fix');
   assert.ok(registry.includes('patchPackDataProxyRuntime'),
     'the static patch registry must retain the pack data loader');
+  assert.ok(registry.includes('patchPackCardIndex'),
+    'the static patch registry must use the cached pack-to-card index');
   assert.ok(registry.includes('patchTimeRecallAttacks'),
     'the static patch registry must retain the Time Recall patch module');
   assert.ok(registry.includes('patchAttackEffectInitializationOrder'),
     'the static patch registry must include the generic attack effect initialization fix');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,42,
-    'the static patch registry must retain all 42 runtime patches');
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,43,
+    'the static patch registry must retain all 43 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
   assert.ok(generator.includes('HTML_RUNTIME_PATCHES'),
