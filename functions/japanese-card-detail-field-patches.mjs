@@ -315,6 +315,39 @@ const japaneseCardDetailFieldPatches = {
     replaceRetreatEnergyIconsFrom: [["無"]],
     retreatEnergyIcons: ["無", "無", "無"]
   },
+  // A1-066 through A1-070 Water prints checked against exact Japanese card faces,
+  // independent Japanese print records, and official National Pokédex species numbers.
+  "A1-066": {
+    nameJa: "シェルダー",
+    nationalDexNumber: 90,
+    weaknessValue: "+20"
+  },
+  "A1-067": {
+    nameJa: "パルシェン",
+    nationalDexNumber: 91,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無"]
+  },
+  "A1-068": {
+    nameJa: "クラブ",
+    nationalDexNumber: 98,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-069": {
+    nameJa: "キングラー",
+    nationalDexNumber: 99,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無"]
+  },
+  "A1-070": {
+    nameJa: "タッツー",
+    nationalDexNumber: 116,
+    weaknessValue: "+20"
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,

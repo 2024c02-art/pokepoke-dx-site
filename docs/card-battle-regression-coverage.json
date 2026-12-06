@@ -2134,6 +2134,141 @@
         "ciRun": "47623989156",
         "ciCommit": "56e0bf38e0edb9e104f00911f95dd9bd72388b54"
       }
+    },
+    {
+      "printId": "A1-066",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:シェルダー A1-066 / Water / HP60 / Basic / National Pokédex No.0090 / Lightning Weakness +20 / Retreat 1",
+        "attack:ベロではたく / Water ×1 / 20 damage",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Lightning +20 via production damage calculator",
+        "retreat-display:single printed Colorless icon retained",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-066-to-a1-070-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/66/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/066",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/066-shellder",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0090",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-066 Shellder is Water, Basic, HP60, Lightning Weakness, Retreat 1. Tongue Slap costs Water ×1 for 20. Exact Japanese card face and independent Japanese print record checked."
+      }
+    },
+    {
+      "printId": "A1-067",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:パルシェン A1-067 / Water / HP120 / Stage 1 from シェルダー / National Pokédex No.0091 / Lightning Weakness +20 / Retreat 3",
+        "ability:シェルアーマー / attacks deal 10 less damage to this Pokémon",
+        "runtime:production Ability parser passiveDamageReduction:10; reduction applies to Active and Benched Cloyster",
+        "attack:なみのり / Water ×2 + Colorless ×1 / 70 damage",
+        "runtime:player/CPU battle.attack and exact Energy payment",
+        "weakness:Lightning +20 is calculated before Shell Armor reduction"
+      ],
+      "testFiles": [
+        "tests/a1-066-to-a1-070-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/67/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/067",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/067-cloyster",
+        "secondJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647899",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0091",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-067 Cloyster is Water, Stage 1 from Shellder, HP120, Lightning Weakness, Retreat 3. Shell Armor reduces attack damage by 10; Surf costs Water ×2 + Colorless ×1 for 70. Japanese Ability text and exact print face checked."
+      }
+    },
+    {
+      "printId": "A1-068",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:クラブ A1-068 / Water / HP70 / Basic / National Pokédex No.0098 / Lightning Weakness +20 / Retreat 2",
+        "attack:はさむ / Water ×1 + Colorless ×1 / 40 damage",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Lightning +20 via production damage calculator",
+        "retreat-display:two printed Colorless icons corrected from exact one-icon source value",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-066-to-a1-070-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/68/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/068",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/068-krabby",
+        "secondJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647802",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0098",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-068 Krabby is Water, Basic, HP70, Lightning Weakness, Retreat 2. Vise Grip costs Water + Colorless for 40. Exact Japanese print face and independent Japanese print record checked."
+      }
+    },
+    {
+      "printId": "A1-069",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:キングラー A1-069 / Water / HP120 / Stage 1 from クラブ / National Pokédex No.0099 / Lightning Weakness +20 / Retreat 3",
+        "attack:ひっさつクラブ / Water ×2 + Colorless ×1 / base 80 damage",
+        "coin-effect:flip exactly two coins; add 80 damage only when both are heads",
+        "runtime:production parser coinCount:2 and coinAllHeadsBonus:80; player and CPU battle.attack test both one-head and two-head outcomes",
+        "weakness:Lightning +20 via production damage calculator",
+        "retreat-display:three printed Colorless icons corrected from exact one-icon source value",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-066-to-a1-070-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/69/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/069",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/069-kingler",
+        "secondJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647900",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0099",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-069 Kingler is Water, Stage 1 from Krabby, HP120, Lightning Weakness, Retreat 3. KO Crab costs Water ×2 + Colorless ×1 for 80 and adds 80 only if both coin flips are heads. Japanese card image and Japanese text cross-checked."
+      }
+    },
+    {
+      "printId": "A1-070",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:タッツー A1-070 / Water / HP60 / Basic / National Pokédex No.0116 / Lightning Weakness +20 / Retreat 1",
+        "attack:みずでっぽう / Water ×1 / 20 damage",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Lightning +20 via production damage calculator",
+        "retreat-display:single printed Colorless icon retained",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-066-to-a1-070-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/70/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/070",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/070-horsea",
+        "secondJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647803",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0116",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-070 Horsea is Water, Basic, HP60, Lightning Weakness, Retreat 1. Water Gun costs Water ×1 for 20. Exact Japanese print face and Japanese card record checked."
+      }
     }
   ]
 }
