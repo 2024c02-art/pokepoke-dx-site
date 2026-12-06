@@ -2645,6 +2645,133 @@
         "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0580",
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-085 Ducklett as Water, Basic, HP50, Lightning Weakness, Retreat 1. Flap costs Colorless ×2 for 30. The exact Japanese print face and Japanese card record show はばたく 30."
       }
+    },
+    {
+      "printId": "A1-086",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:スワンナ A1-086 / Water / HP90 / Stage 1 from コアルヒー / National Pokédex No.0581 / Lightning Weakness +20 / Retreat 1",
+        "attack:つばさでうつ / Colorless ×3 / 70 damage",
+        "runtime:production attack parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-086-to-a1-090-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/86/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/086",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0581",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-086 Swanna as Water, Stage 1 from Ducklett, HP90, Lightning Weakness, Retreat 1. Wing Attack costs Colorless ×3 for 70. Japanese A1 card page and the independent Water card list agree."
+      }
+    },
+    {
+      "printId": "A1-087",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ケロマツ A1-087 / Water / HP60 / Basic / National Pokédex No.0656 / Lightning Weakness +20 / Retreat 1",
+        "attack:はねまわる / Colorless ×1 / 10 damage",
+        "runtime:production attack parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-086-to-a1-090-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/87/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/087",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0656",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-087 Froakie as Water, Basic, HP60, Lightning Weakness, Retreat 1. Flop costs Colorless ×1 for 10. The exact Japanese card face and the independent Water card list agree."
+      }
+    },
+    {
+      "printId": "A1-088",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ゲコガシラ A1-088 / Water / HP80 / Stage 1 from ケロマツ / National Pokédex No.0657 / Lightning Weakness +20 / Retreat 1",
+        "attack:みずきり / Colorless ×1 / 30 damage",
+        "runtime:production attack parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-086-to-a1-090-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/88/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/088",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0657",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-088 Frogadier as Water, Stage 1 from Froakie, HP80, Lightning Weakness, Retreat 1. Water Drip costs Colorless ×1 for 30. The exact Japanese card page and independent Water card list agree."
+      }
+    },
+    {
+      "printId": "A1-089",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ゲッコウガ A1-089 / Water / HP120 / Stage 2 from ゲコガシラ / National Pokédex No.0658 / Lightning Weakness +20 / Retreat 1",
+        "data-correction:かすみぎり is 60 damage, not the old embedded 70; cost Water ×1 + Colorless ×1",
+        "ability:みずしゅりけん / once during your turn, deal 20 damage to one opposing Pokémon",
+        "runtime:production parseGenericAbility action damageOpponentOne; player target picker, explicit Active/Bench resolution, CPU priority target, once-per-turn lock",
+        "attack-runtime:production attack parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Lightning +20 via production damage calculator"
+      ],
+      "testFiles": [
+        "tests/a1-086-to-a1-090-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/89/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/089",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/ゲッコウガ",
+        "secondJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/089-greninja",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0658",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-089 Greninja as Water, Stage 2 from Frogadier, HP120, Lightning Weakness, Retreat 1. Water Shuriken deals 20 to one opposing Pokémon once during the turn. Mist Slash costs Water + Colorless for 60. The Japanese A1-089 card page confirms both the 20-damage Ability and 60-damage attack; the previous embedded 70 was incorrect."
+      }
+    },
+    {
+      "printId": "A1-090",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ナマコブシ A1-090 / Water / HP70 / Basic / National Pokédex No.0771 / Lightning Weakness +20 / Retreat 1",
+        "attack:みずかけ / Water ×1 / 30 damage",
+        "runtime:production attack parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-086-to-a1-090-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/90/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/090",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/br/pokedex/0771",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-090 Pyukumuku as Water, Basic, HP70, Lightning Weakness, Retreat 1. Rain Splash costs Water ×1 for 30. The Japanese A1 card page and independent Water card list agree."
+      }
     }
   ]
 }

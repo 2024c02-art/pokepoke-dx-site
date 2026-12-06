@@ -505,6 +505,45 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 580,
     weaknessValue: "+20"
   },
+  // A1-086 through A1-090 Water prints checked against Japanese card pages,
+  // the printed attack text, and National Pokédex species numbers.
+  "A1-086": {
+    nameJa: "スワンナ",
+    nationalDexNumber: 581,
+    weaknessValue: "+20"
+  },
+  "A1-087": {
+    nameJa: "ケロマツ",
+    nationalDexNumber: 656,
+    weaknessValue: "+20"
+  },
+  "A1-088": {
+    nameJa: "ゲコガシラ",
+    nationalDexNumber: 657,
+    weaknessValue: "+20"
+  },
+  "A1-089": {
+    nameJa: "ゲッコウガ",
+    nationalDexNumber: 658,
+    weaknessValue: "+20",
+    replaceAttackListFrom: [{
+      name: "かすみぎり",
+      damage: "70",
+      effect: "",
+      cost: { "水": 1, "無": 1 }
+    }],
+    attackList: [{
+      name: "かすみぎり",
+      damage: "60",
+      effect: "",
+      cost: { "水": 1, "無": 1 }
+    }]
+  },
+  "A1-090": {
+    nameJa: "ナマコブシ",
+    nationalDexNumber: 771,
+    weaknessValue: "+20"
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
