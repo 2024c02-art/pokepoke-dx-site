@@ -285,7 +285,19 @@ const assert = require('node:assert/strict');
       targetId: 'lightningWeakTarget'
     });
     battle.attack('player', 0);
-    assert.equal(battle.actionLocked, true, 'player input is locked while the own-Bench target is being chosen');
+    assert.equal(battle.actionLocked, true,
+      'player input is locked while the own-Bench target is being chosen: ' +
+      JSON.stringify({
+        currentSide: battle.currentSide,
+        phase: battle.phase,
+        over: battle.over,
+        pendingSelfKO: battle.pendingSelfKO,
+        attacker: own.active?.cardId,
+        ownBench: own.bench.map(inst => ({ cardId: inst.cardId, hp: inst.hp })),
+        genericEffect: cardMap['A1-103'].attacks[0].genericEffect,
+        toasts, logs, modals,
+        pendingAttackChoice: battle.pendingAttackChoice
+      }));
     assert.ok(battle.pendingAttackChoice, 'the attack waits for the player target choice');
     assert.equal(modals.length, 1, 'the attack opens one target-selection modal');
     assert.match(modals[0].title, /自分のベンチ/, 'the target-selection title identifies the player own Bench');
