@@ -1491,6 +1491,24 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  // A4-101 through A4-116 checked against matching Japanese print faces and independent card references.
+  "A4-101": { nameJa:"バルキー", nationalDexNumber:236, weaknessText:"—", retreatCost:0, retreatEnergyIcons:[], attacks:[{name:"ばしばしナックル",cost:{},damage:"20",effect:""}] },
+  "A4-102": { nameJa:"カポエラー", nationalDexNumber:237, weaknessText:"超", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:2, retreatEnergyIcons:["無","無"], attacks:[{name:"つきぬけスピン",cost:{"闘":1},damage:"20",effect:"相手のベンチポケモン1匹にも20ダメージ。"}] },
+  "A4-103": { nameJa:"ヨーギラス", nationalDexNumber:246, weaknessText:"草", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:1, retreatEnergyIcons:["無"], attacks:[{name:"たいあたり",cost:{"無":1},damage:"10",effect:""}] },
+  "A4-104": { nameJa:"サナギラス", nationalDexNumber:247, weaknessText:"草", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:2, retreatEnergyIcons:["無","無"], attacks:[{name:"ガードプレス",cost:{"無":2},damage:"20",effect:"次の相手の番、このポケモンが受けるワザのダメージを-30する。"}] },
+  "A4-105": { nameJa:"カメテテ", nationalDexNumber:688, weaknessText:"草", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:2, retreatEnergyIcons:["無","無"], attacks:[{name:"ダブルチョップ",cost:{"闘":1,"無":1},damage:"30×",effect:"コインを2回投げ、オモテの数×30ダメージ。"}] },
+  "A4-106": { nameJa:"ガメノデス", nationalDexNumber:689, weaknessText:"草", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:2, retreatEnergyIcons:["無","無"], attacks:[{name:"ばくれつチョップ",cost:{"闘":1,"無":2},damage:"70",effect:""}] },
+  "A4-107": { nameJa:"ズバット", nationalDexNumber:41, weaknessText:"闘", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:1, retreatEnergyIcons:["無"], attacks:[{name:"どくのキバ",cost:{"悪":1},damage:"10",effect:"相手のバトルポケモンをどくにする。"}] },
+  "A4-108": { nameJa:"ゴルバット", nationalDexNumber:42, weaknessText:"闘", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:1, retreatEnergyIcons:["無"], attacks:[{name:"どくのキバ",cost:{"悪":1},damage:"20",effect:"相手のバトルポケモンをどくにする。"}] },
+  "A4-109": { nameJa:"クロバットex", nationalDexNumber:169, weaknessText:"闘", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:1, retreatEnergyIcons:["無"], attacks:[{name:"ベノムスラッシュ",cost:{"悪":1},damage:"70",effect:"相手のバトルポケモンをどくにする。"}] },
+  "A4-110": { nameJa:"イトマル", nationalDexNumber:167, weaknessText:"闘", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:1, retreatEnergyIcons:["無"], attacks:[{name:"つきさす",cost:{"悪":1},damage:"20",effect:""}] },
+  "A4-111": { nameJa:"アリアドス", nationalDexNumber:168, weaknessText:"闘", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:1, retreatEnergyIcons:["無"], attacks:[{name:"しばりつける",cost:{"悪":1},damage:"40",effect:"次の相手の番、このワザを受けたポケモンはにげるができない。"}] },
+  "A4-112": { nameJa:"ブラッキーex", nationalDexNumber:197, weaknessText:"草", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:2, retreatEnergyIcons:["無","無"], attacks:[{name:"やみのキバ",cost:{"悪":2},damage:"80",effect:""}] },
+  "A4-113": { nameJa:"ヤミカラス", nationalDexNumber:198, weaknessText:"雷", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:1, retreatEnergyIcons:["無"], replaceAttackListFrom:[], attackList:[{name:"おどろかす",cost:{"悪":1},damage:"",effect:"コインを1回投げオモテなら、相手の手札をランダムに1枚、オモテを見て、相手の山札にもどす。"}] },
+  "A4-114": { nameJa:"ドンカラス", nationalDexNumber:430, weaknessText:"雷", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:2, retreatEnergyIcons:["無","無"], attacks:[{name:"ダークカッター",cost:{"悪":1,"無":1},damage:"60",effect:""}] },
+  "A4-115": { nameJa:"ニューラ", nationalDexNumber:215, weaknessText:"草", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:1, retreatEnergyIcons:["無"], attacks:[{name:"ひっかく",cost:{"悪":1},damage:"20",effect:""}] },
+  "A4-116": { nameJa:"マニューラ", nationalDexNumber:461, weaknessText:"草", weaknessValue:"+20", replaceWeaknessText:["+20"], retreatCost:0, retreatEnergyIcons:[], attacks:[{name:"きりさく",cost:{"悪":1},damage:"50",effect:""}] },
+
   "A4-041": {
     nameJa: "タッツー",
     nationalDexNumber: 116,
