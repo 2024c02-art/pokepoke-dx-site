@@ -267,7 +267,7 @@ const assert = require('node:assert/strict');
   function setBoards(id, side = 'player', benchIds = []) {
     const card = expected[id];
     const attacker = {
-      cardId: id, hp: card.hp, maxHp: card.hp, energies: id === 'A1-050' ? ['Fire', 'Colorless'] : ['Fire'],
+      cardId: id, hp: card.hp, maxHp: card.hp, energies: id === 'A1-050' ? ['Fire', 'Colorless'] : id === 'A1-047' ? ['Fire', 'Colorless', 'Colorless'] : ['Fire'],
       status: null, statusEffects: [], under: [], tool: null
     };
     const defender = {
@@ -384,6 +384,19 @@ const assert = require('node:assert/strict');
       'CPU should attach all three heads-worth to one eligible Fire Pokémon');
   }
 
+  // A1-047's second printed attack, Heat Blast, must remain separately playable for both sides.
+  for (const side of ['player', 'opp']) {
+    const { attacker, defender } = setBoards('A1-047', side);
+    attacker.energies = ['Fire', 'Colorless', 'Colorless'];
+    const data = CARD_MAP['A1-047'].attacks[1];
+    assert.deepEqual(data.cost, ['Fire', 'Colorless', 'Colorless']);
+    assert.equal(battle.canPay(attacker, data.cost), true,
+      'Moltres ex Heat Blast must accept Fire + two Colorless Energy');
+    battle.attack(side, 1);
+    assert.equal(defender.hp, 4930,
+      'Moltres ex Heat Blast must deal 70 in the player and CPU production resolvers');
+  }
+
   // A1-047 ex Knock Out still awards exactly two points through the production KO resolver.
   {
     const resolveStart = html.indexOf('\n      resolveKnockoutBatch(');
@@ -415,14 +428,16 @@ const assert = require('node:assert/strict');
       'Knocking Out A1-047 Moltres ex must award two points');
   }
 
-  // The four simpler A1 Fire prints resolve their exact damage in the production attacker.
+  // The three simpler A1 Fire prints resolve their exact damage in player and CPU production attackers.
   for (const id of ['A1-048', 'A1-049', 'A1-050']) {
-    const { attacker, defender } = setBoards(id);
-    const data = CARD_MAP[id].attacks[0];
-    assert.equal(battle.canPay(attacker, data.cost), true, id + ' exact printed cost is payable');
-    battle.attack('player', 0);
-    assert.equal(defender.hp, 5000 - expected[id].gameplay[0].damage,
-      id + ' production attack must apply printed damage');
+    for (const side of ['player', 'opp']) {
+      const { attacker, defender } = setBoards(id, side);
+      const data = CARD_MAP[id].attacks[0];
+      assert.equal(battle.canPay(attacker, data.cost), true, id + ' exact printed cost is payable');
+      battle.attack(side, 0);
+      assert.equal(defender.hp, 5000 - expected[id].gameplay[0].damage,
+        id + ' production attack must apply printed damage for ' + side);
+    }
   }
 
   // Moltres prints have Lightning Weakness; the other three prints have Water Weakness.
