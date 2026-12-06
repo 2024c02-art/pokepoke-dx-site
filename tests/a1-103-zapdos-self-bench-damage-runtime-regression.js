@@ -306,7 +306,7 @@ const assert = require('node:assert/strict');
     assert.match(modals[0].title, /自分のベンチ/, 'the target-selection title identifies the player own Bench');
     assert.equal(other.active.hp, 2000, 'damage must wait until the player chooses a Bench target');
 
-    battle.resolveAttackChoice('bench', 1);
+    battle.resolveAttackChoice(1);
     assert.equal(battle.actionLocked, false, 'target selection unlocks player input');
     assert.equal(battle.pendingAttackChoice, null, 'the pending attack choice is cleared');
     assert.equal(other.active.hp, 1880, '100 attack damage plus Active Weakness +20 is applied');
