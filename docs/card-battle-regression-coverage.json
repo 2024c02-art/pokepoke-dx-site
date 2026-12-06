@@ -3049,6 +3049,39 @@
         "ciRun": "47648240956",
         "ciCommit": "a71444f996bbb3a8e1298d5120bc67d90b25b897"
       }
+    },
+    {
+      "printId": "A1-101",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:エレブー A1-101 / 雷 / HP70 / たね / No.0125 / 闘弱点+20 / にげる1",
+        "attack:かみなりパンチ",
+        "attack-cost:雷2",
+        "damage:printed base 40",
+        "coin:heads adds 40 damage",
+        "coin:tails deals 20 damage to the attacking Electabuzz",
+        "weakness:Lightning Weakness +20 applies to the opponent Active target on both coin outcomes",
+        "runtime:production parseGenericEffect and attacksFrom preserve the complete coin effect",
+        "runtime:production battle.attack executes coin heads and tails for player and CPU",
+        "energy:one Lightning is insufficient; two Lightning pay the exact printed cost",
+        "energy-retention:normal attack does not discard attached Energy"
+      ],
+      "testFiles": [
+        "tests/a1-101-electabuzz-coin-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/101/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/101",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/101-electabuzz",
+        "secondJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647919",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-101 was eligible in the per-print gameplay audit with zero generic parser candidates. The regression exercises the production effect parser, attack parser, and battle.attack resolver.",
+        "ciRun": "47649079716",
+        "ciCommit": "5a4f89f87e7821ea82d40e497178ef786067f4f3"
+      }
     }
   ]
 }
