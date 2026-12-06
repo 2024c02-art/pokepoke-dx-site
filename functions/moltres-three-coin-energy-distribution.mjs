@@ -42,7 +42,7 @@ export function patchMoltresThreeCoinEnergyDistribution(html) {
   const backtick = String.fromCharCode(96);
   // Victory Star can move the same coin log to a different indentation level.
   // Match the actual statement independent of whitespace, but require exactly one.
-  const coinLogPattern = /^([ \\t]*)if\\(coinRolls>0\\)this\\.log\\(`コイントス！オモテ\\$\\{coinHeads\\}回／\\$\\{coinRolls\\}回。`\\);$/gm;
+  const coinLogPattern = /^([ \t]*)if\(coinRolls>0\)this\.log\(`コイントス！オモテ\$\{coinHeads\}回／\$\{coinRolls\}回。`\);$/gm;
   const coinLogMatches = [...patched.matchAll(coinLogPattern)];
   if (coinLogMatches.length !== 1) {
     throw new Error("Expected one coin result log; found " + coinLogMatches.length + ".");
