@@ -97,8 +97,13 @@ const assert = require('node:assert/strict');
     assert.deepEqual(raw.attacks, [card.attack], id + ' exact Japanese attack data');
     assert.deepEqual(raw.retreatEnergyIcons, ['無'],
       id + ' embedded Retreat icon record must match the exact known one-icon source value');
-    assert.deepEqual(japaneseCardDetailFieldPatches[id].replaceRetreatEnergyIconsFrom, [['無']],
-      id + ' Retreat icon correction must be guarded against the exact source value');
+    if (card.retreat > 1) {
+      assert.deepEqual(japaneseCardDetailFieldPatches[id].replaceRetreatEnergyIconsFrom, [['無']],
+        id + ' Retreat icon correction must be guarded against the exact source value');
+    } else {
+      assert.equal(japaneseCardDetailFieldPatches[id].replaceRetreatEnergyIconsFrom, undefined,
+        id + ' already has the correct single Retreat icon and must not need a replacement patch');
+    }
   }
   assert.deepEqual(rawDetails['A1-061'].abilities, ['はんげき']);
   assert.deepEqual(rawDetails['A1-062'].abilities, []);
