@@ -138,7 +138,8 @@ const assert = require('node:assert/strict');
     fireBenchB: { id: 'fireBenchB', name: 'Fire Bench B', jpName: 'ギャロップ', category: 'Pokemon', type: 'Fire', stage: 'Stage1', hp: 100, retreat: 1, weakness: 'Water', attacks: [] },
     waterBench: { id: 'waterBench', name: 'Water Bench', jpName: 'ゼニガメ', category: 'Pokemon', type: 'Water', stage: 'Basic', hp: 60, retreat: 1, weakness: 'Lightning', attacks: [] },
     defender: { id: 'defender', name: 'Neutral Target', jpName: '対象', category: 'Pokemon', type: 'Colorless', stage: 'Basic', hp: 5000, maxHp: 5000, retreat: 1, weakness: 'None', attacks: [] },
-    waterAttacker: { id: 'waterAttacker', name: 'Water Test', jpName: '水テスト', category: 'Pokemon', type: 'Water', stage: 'Basic', hp: 100, retreat: 1, weakness: 'None', attacks: [{ name: 'Test', cost: ['Water'], damage: 40, text: '', genericEffect: null }] }
+    waterAttacker: { id: 'waterAttacker', name: 'Water Test', jpName: '水テスト', category: 'Pokemon', type: 'Water', stage: 'Basic', hp: 100, retreat: 1, weakness: 'None', attacks: [{ name: 'Test', cost: ['Water'], damage: 40, text: '', genericEffect: null }] },
+    lightningAttacker: { id: 'lightningAttacker', name: 'Lightning Test', jpName: '雷テスト', category: 'Pokemon', type: 'Lightning', stage: 'Basic', hp: 100, retreat: 1, weakness: 'None', attacks: [{ name: 'Test', cost: ['Lightning'], damage: 40, text: '', genericEffect: null }] }
   };
 
   const parseCost = new Function('return ({' + method('parseCost') + '}).parseCost;')();
@@ -424,16 +425,19 @@ const assert = require('node:assert/strict');
       id + ' production attack must apply printed damage');
   }
 
-  // Water attacks into the Fire cards receive the printed +20 Weakness.
+  // Moltres prints have Lightning Weakness; the other three prints have Water Weakness.
   for (const id of Object.keys(expected)) {
+    const weaknessType = expected[id].weakness;
+    const attackerId = weaknessType === '雷' ? 'lightningAttacker' : 'waterAttacker';
+    const energyType = weaknessType === '雷' ? 'Lightning' : 'Water';
     const defender = { cardId: id, hp: expected[id].hp, maxHp: expected[id].hp, energies: [], status: null, statusEffects: [], under: [], tool: null };
-    const attacker = { cardId: 'waterAttacker', hp: 100, maxHp: 100, energies: ['Water'], status: null, statusEffects: [], under: [], tool: null };
-    battle.p = { active: attacker, bench: [], hand: [], deck: [], discard: [], points: 0, dmgBonus: 0, energyTypes: ['Fire', 'Water'] };
-    battle.o = { active: defender, bench: [], hand: [], deck: [], discard: [], points: 0, dmgBonus: 0, energyTypes: ['Fire', 'Water'] };
+    const attacker = { cardId: attackerId, hp: 100, maxHp: 100, energies: [energyType], status: null, statusEffects: [], under: [], tool: null };
+    battle.p = { active: attacker, bench: [], hand: [], deck: [], discard: [], points: 0, dmgBonus: 0, energyTypes: ['Fire', 'Water', 'Lightning'] };
+    battle.o = { active: defender, bench: [], hand: [], deck: [], discard: [], points: 0, dmgBonus: 0, energyTypes: ['Fire', 'Water', 'Lightning'] };
     assert.deepEqual(
-      calcDamagePreview.call(battle, attacker, CARD_MAP.waterAttacker.attacks[0], defender, 'player'),
+      calcDamagePreview.call(battle, attacker, CARD_MAP[attackerId].attacks[0], defender, 'player'),
       { final: 60, isWeak: true, isProtected: false },
-      id + ' Water Weakness must add 20 with the production damage calculator'
+      id + ' exact printed Weakness must add 20 with the production damage calculator'
     );
   }
 
