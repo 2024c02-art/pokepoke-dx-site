@@ -25,6 +25,21 @@ A print counts as a **complete pass only when all three gates pass**. Reprints a
 
 ## Latest strict three-gate audit — 2026-12-06
 
+- Audited main commit: `a3fec05cb86bda8d775768ac133fe4fae3af8d02`.
+- GitHub Actions: [Full regression suite, Japanese detail/effect audits, and strict three-gate audit run 47619494449](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47619494449) — **success**.
+- Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
+- Strict complete passes: **42** — A1-001–A1-006, A1-008–A1-035, A1-185, A1-244, A2-031–A2-033, A4-031, A4-050, and C1-088. A1-007 is intentionally excluded pending verified Ability detail/runtime coverage.
+- Strict complete-pass percentage: **1.08%** (42 / 3,882).
+- Japanese field-complete candidates awaiting exact-print review: **1,502**. This is a candidate count, not a confirmed complete-pass count.
+- Prints with required Japanese detail gaps: **2,338** (2,141 Pokémon field-incomplete records plus 197 Trainer effect-text gaps).
+- Gameplay upper-bound eligible within the current 3,882-print catalogue: **2,348**. This is not a strict implementation pass.
+- Prints with test-file ID references: **1,337**. This remains discovery-only evidence, not proof of coverage.
+- Reviewed per-print evidence manifest entries: **42**. Every listed print has exact-print verification, production gameplay coverage, and traceable battle regression coverage.
+- Effect-support discovery audit: **26 / 26 sets loaded**, covering **3,377 cards**; it reported **168 attack-effect candidates**, **51 Ability candidates**, and **217 distinct candidate card IDs**. These remain parser-review candidates, not confirmed unsupported cards.
+- Public Pages smoke: [run 47619221465](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47619221465) — **success**, including Mewtwo/Palkia pack opening, Dragonite deck registration, dual-Energy selection, and battle attack smoke.
+
+## Latest strict three-gate audit — 2026-12-06
+
 - Audited main commit: `d263681525e7a4eead9bf8db80c54ae9255dcffa`.
 - GitHub Actions: [Regression tests and strict card audit run 47617942154](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47617942154) — **success**; full regression suite, Japanese detail audit, effect support audit, and strict three-gate audit passed.
 - Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
@@ -73,6 +88,17 @@ A print counts as a **complete pass only when all three gates pass**. Reprints a
 - A2-031's evidence list remains limited to its two print-specific regression files; generic tests that do not reference the print ID are not counted as card-specific proof.
 - A2-033 マンムー's Frosty Flattening printed cost remains Water ×2 + Colorless ×2 and is covered by its exact-print regression.
 - The strict audit artifact is uploaded as `card-complete-pass-audit` in the linked CI run. Do not substitute diagnostic candidate counts for the strict complete-pass count.
+
+### Newly certified A1 Fire batch — A1-031 to A1-035 (2026-12-06)
+
+- A1-031 メェークル: Grass / HP70 / Basic / National Pokédex No.0672 / Fire Weakness +20 / Retreat 1 / ふいをつく Colorless ×1 for 40 damage; tails makes the attack fail. The production parser emits `coinCount:1` and `coinFailDamageZero:true`; player and CPU production battle resolvers were tested with deterministic heads and tails.
+- A1-032 ゴーゴート: Grass / HP120 / Stage 1 from Skiddo / National Pokédex No.0673 / Fire Weakness +20 / Retreat 2 / はっぱカッター Grass ×1 + Colorless ×2 for 70. The Retreat cache was corrected from one icon to the two printed icons, guarded against the exact prior value.
+- A1-033 ヒトカゲ: Fire / HP60 / Basic / National Pokédex No.0004 / Water Weakness +20 / Retreat 1 / ひのこ Fire ×1 for 30, then discards one Fire Energy. Production parser and player/CPU battle resolver were tested.
+- A1-034 リザード: Fire / HP90 / Stage 1 from Charmander / National Pokédex No.0005 / Water Weakness +20 / Retreat 2 / ほのおのツメ Fire ×1 + Colorless ×2 for 60. The Retreat cache was corrected to the two printed icons, guarded against the exact prior value.
+- A1-035 リザードン: Fire / HP150 / Stage 2 from Charmeleon / National Pokédex No.0006 / Water Weakness +20 / Retreat 2 / ほのおのうず Fire ×2 + Colorless ×2 for 150, discarding exactly two Fire Energy while preserving the two Colorless Energy. Production parser and player/CPU resolver were tested.
+- Combined regression: `tests/a1-031-to-a1-035-fire-runtime-regression.js` checks exact Japanese print fields, exact Energy payments and one-short failures, player/CPU attacks, damage, Weakness, coin outcomes, and typed Energy discard. CI run [47619317876](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47619317876) — **success**.
+- Evidence: Japanese card faces and Japanese card records for all five; independent Game8 references [A1-031](https://game8.jp/pokemon-tcg-pocket/647786), [A1-032](https://game8.jp/pokemon-tcg-pocket/647879), [A1-033](https://game8.jp/pokemon-tcg-pocket/647787), [A1-034](https://game8.jp/pokemon-tcg-pocket/647788), [A1-035](https://game8.jp/pokemon-tcg-pocket/647880), and the official [Pokémon National Pokédex](https://www.pokemon.com/us/pokedex/).
+
 
 ## Previous field-completeness and effect audit — 2026-12-03
 
