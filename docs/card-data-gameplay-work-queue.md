@@ -23,19 +23,19 @@ A print counts as a **complete pass only when all three gates pass**. Reprints a
 - Regression tests and both data/effect audit steps completed successfully.
 - **Strict three-gate complete-pass count: not yet measured.** Existing reports do not yet join exact-print verification, production gameplay support, and per-effect runtime regression coverage by print ID. Do not substitute any of the counts above for it.
 
-## Latest strict three-gate audit — 2026-12-06 (108 complete passes)
+## Latest strict three-gate audit — 2026-12-06 (109 complete passes)
 
-- Audited main commit: `4488133007cd7b42789a08d2d03233d30972b44f`.
-- GitHub Actions: [full regression suite, Japanese detail audit, effect-support audit, and strict three-gate audit run 47648418316](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47648418316) — **success**. All 237 regression test files and all three audits completed successfully on the audited commit.
-- Static Pages generation: [run 47648235695](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47648235695) — **success**. Public browser smoke: [run 47648271190](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47648271190) — **success**.
+- Audited main commit: `db0f860756c6a63bc73856dfc73275c52bb5d8ad`.
+- GitHub Actions: [full regression suite, Japanese detail audit, effect-support audit, and strict three-gate audit run 47649214579](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47649214579) — **success**. All 238 regression test files and all three audits completed successfully on the audited commit.
+- Static Pages generation: [run 47649075834](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47649075834) — **success**. Public browser smoke: [run 47649108084](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47649108084) — **success**.
 - Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
-- Strict complete passes: **108** — A1-001–A1-100, A1-185, A1-244, A2-031–A2-033, A4-031, A4-050, and C1-088. All 108 prints have exact Japanese print verification, production gameplay support, and reviewed battle regression evidence.
-- Strict complete-pass percentage: **2.78%** (108 / 3,882).
-- **Gate 1 — exact Japanese print data:** 108 pass; **1,436** have all required fields present but still await exact-print review; **2,338** have required field gaps. Field presence alone is not proof that values match the exact print.
-- **Gate 2 — production gameplay:** 108 pass; **2,244** are upper-bound eligible but still need reviewed runtime confirmation; **173** are blocked by the gameplay audit; **1,357** are not represented in the gameplay audit. The effect-support discovery audit reported **217 candidates**; these remain review candidates, not confirmed unsupported effects.
-- **Gate 3 — battle regression:** 108 pass; **1,289** have only a test-file ID reference (discovery evidence, not proof); **2,485** have no explicit test-file reference.
-- Reviewed per-print evidence manifest entries: **108**. Test files scanned: **237**. Gameplay audit records: **3,072**. The upper-bound gameplay eligibility count is **2,351** and must not be reported as a strict complete-pass count.
-- **Newly certified A1-007 バタフリー:** verified Grass / HP120 / Stage 2 / National Pokédex No.0012 / Fire Weakness +20 / Retreat Cost 1 / かぜおこし Grass ×1 + Colorless ×2 for 60 damage / パウダーヒール (once per turn, heal 20 HP from each of your Pokémon). The new regression runs the production Ability parser, `useAbility`, and `resolveGenericAbility` for both player and CPU paths, including Active and Bench Pokémon, healing caps, opponent-side isolation, once-per-turn use, and the no-damaged-target case.
+- Strict complete passes: **109** — A1-001–A1-101, A1-185, A1-244, A2-031–A2-033, A4-031, A4-050, and C1-088. All 109 prints have exact Japanese print verification, production gameplay support, and reviewed battle regression evidence.
+- Strict complete-pass percentage: **2.81%** (109 / 3,882).
+- **Gate 1 — exact Japanese print data:** 109 pass; **1,435** have all required fields present but still await exact-print review; **2,338** have required field gaps. Field presence alone is not proof that values match the exact print.
+- **Gate 2 — production gameplay:** 109 pass; **2,243** are upper-bound eligible but still need reviewed runtime confirmation; **173** are blocked by the gameplay audit; **1,357** are not represented in the gameplay audit. The effect-support discovery audit reported **217 candidates**; these remain review candidates, not confirmed unsupported effects.
+- **Gate 3 — battle regression:** 109 pass; **1,289** have only a test-file ID reference (discovery evidence, not proof); **2,484** have no explicit test-file reference.
+- Reviewed per-print evidence manifest entries: **109**. Test files scanned: **238**. Gameplay audit records: **3,072**. The upper-bound gameplay eligibility count is **2,351** and must not be reported as a strict complete-pass count.
+- **Newly certified A1-101 エレブー:** verified Lightning / HP70 / Basic / National Pokédex No.0125 / Fighting Weakness +20 / Retreat Cost 1 / かみなりパンチ Lightning ×2 for 40 base damage; heads adds 40, tails also deals 20 to itself. The new regression checks the production parser, exact Energy payment, all heads/tails branches, Weakness on an opposing Active target, and actual `battle.attack` resolution for both player and CPU.
 - The pending counts above are gate-specific and overlap; do not add them as though they were separate cards.
 
 ## Previous strict three-gate audit snapshot — 2026-12-06 (32 complete passes)
