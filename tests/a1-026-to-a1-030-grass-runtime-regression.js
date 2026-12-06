@@ -315,7 +315,7 @@ const assert = require('node:assert/strict');
           { cardId: 'grassBench', hp: 60, maxHp: 60, energies: [], status: null, statusEffects: [], under: [], tool: null },
           { cardId: 'nonGrassBench', hp: 60, maxHp: 60, energies: [], status: null, statusEffects: [], under: [], tool: null }
         ];
-        battle.attack('player', 0);
+        battle.attack('player', 0, null, { bench: 0 });
         console.log('[A1-030 Leaf Supply diagnostic] ' + JSON.stringify({
           active: battle.p.active?.cardId,
           energyTypes: battle.p.energyTypes,
