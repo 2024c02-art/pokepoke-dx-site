@@ -4606,6 +4606,38 @@ const japaneseCardDetailFieldPatches = {
     replaceRetreatEnergyIconsFrom: [["無"]],
     retreatEnergyIcons: ["無", "無"]
   },
+  // A1-041 through A1-045 are verified against their exact Japanese card-face images.
+  "A1-041": {
+    nameJa: "ウインディex",
+    nationalDexNumber: 59,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-042": {
+    nameJa: "ポニータ",
+    nationalDexNumber: 77,
+    weaknessValue: "+20"
+  },
+  "A1-043": {
+    nameJa: "ギャロップ",
+    nationalDexNumber: 78,
+    weaknessValue: "+20"
+  },
+  "A1-044": {
+    nameJa: "ブーバー",
+    nationalDexNumber: 126,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-045": {
+    nameJa: "ブースター",
+    nationalDexNumber: 136,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
   "A1-183": { nameJa: "ミニリュウ", weaknessText: "—" },
   "A1-184": { nameJa: "ハクリュー", weaknessText: "—" },
   "A1-185": {
