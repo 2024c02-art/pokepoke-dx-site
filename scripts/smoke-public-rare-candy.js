@@ -25,7 +25,7 @@ async function gotoReadyApp(page) {
     last = { status: response?.status() ?? null, runtimeCommit, patchVersion };
     if (last.status === 200 && patchVersion === 'static-v1' &&
         (!EXPECTED_DEPLOY_COMMIT || runtimeCommit === EXPECTED_DEPLOY_COMMIT)) {
-      console.log('[Rare Candy deployment gate] ' + JSON.stringify(last));
+      console.log('[Rare Candy deployment gate] ' + JSON.stringify({ ...last, printPair: selectedScenario.label }));
       return response;
     }
     await page.waitForTimeout(5000);
