@@ -40,6 +40,7 @@ import { patchCopyOpponentActiveAttack } from '../functions/copy-opponent-active
 import { patchBasicPokemonAbilitySuppression } from '../functions/basic-pokemon-ability-suppression.mjs';
 import { patchTwoTypeEnergyDiscard } from '../functions/two-type-energy-discard.mjs';
 import { patchCoinEnergyAttachment } from '../functions/coin-energy-attachment.mjs';
+import { patchMoltresThreeCoinEnergyDistribution } from '../functions/moltres-three-coin-energy-distribution.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -82,5 +83,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['Genome Hacking / Foul Play attack copy', patchCopyOpponentActiveAttack],
     ['Alolan Muk Basic Pokémon Ability suppression', patchBasicPokemonAbilitySuppression],
     ['two-type Energy discard', patchTwoTypeEnergyDiscard],
-    ['coin-gated Energy Zone attachment', patchCoinEnergyAttachment]
+    ['coin-gated Energy Zone attachment', patchCoinEnergyAttachment],
+    ['Moltres ex three-coin Bench Energy distribution', patchMoltresThreeCoinEnergyDistribution]
   ];
