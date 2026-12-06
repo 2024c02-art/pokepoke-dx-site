@@ -2409,8 +2409,7 @@
         "runtime:exact Energy payment, player/CPU attack, Active Weakness calculation, zero Retreat"
       ],
       "testFiles": [
-        "tests/a1-076-to-a1-080-water-runtime-regression.js",
-        "tests/battle-knockout-batch-regression.js"
+        "tests/a1-076-to-a1-080-water-runtime-regression.js"
       ],
       "evidence": {
         "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/76/high.webp",
