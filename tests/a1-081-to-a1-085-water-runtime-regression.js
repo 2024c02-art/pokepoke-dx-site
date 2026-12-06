@@ -216,7 +216,8 @@ const assert = require('node:assert/strict');
       ? [card.gameplay1, card.gameplay2].map(gameplay => attacksFrom.call(parserContext, { attacks: { 1: gameplay } })[0])
       : [attacksFrom.call(parserContext, { attacks: { 1: card.gameplay } })[0]];
     const expectedCount = id === 'A1-084' ? 2 : 1;
-    assert.equal(parsedAttacks.length, 1, id + ' parser call must yield one attack');
+    assert.equal(parsedAttacks.length, expectedCount,
+      id + ' parser calls must yield the printed number of attacks');
     const expectedAttacks = id === 'A1-084' ? [card.gameplay1, card.gameplay2] : [card.gameplay];
     for (let i = 0; i < expectedAttacks.length; i++) {
       const source = expectedAttacks[i];
