@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="d613fc9cffd2914ca8b7ef46537a6af131a68883">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="acb1a401040a3f1cce68a79f5e15cb7a1eedc316">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -124157,7 +124157,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
             choice={benches:selected};
           }
         }
-        if(pickKind==='oppPokemon'&&!choice){
+        if(pickKind==='oppPokemon'&&!choice?.targetZone){
           const requiresDamage=!!atk.genericEffect?.opponentPokemonDamageRequiresDamage;
           const targets=[...(opp.active?[{z:'active',i:0,inst:opp.active}]:[]),...opp.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>!requiresDamage||t.inst.hp<t.inst.maxHp);
           if(!targets.length) choice={targetZone:null,targetIndex:-1};
