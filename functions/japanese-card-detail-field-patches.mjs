@@ -40,6 +40,51 @@ const japaneseCardDetailFieldPatches = {
     replaceRetreatEnergyIconsFrom: [["無"]],
     retreatEnergyIcons: ["無", "無", "無"]
   },
+  // These five A1 Grass prints were checked against their Japanese card faces.
+  // A1-005 is an effect-only attack; the embedded "0" was not printed damage.
+  "A1-005": {
+    nameJa: "キャタピー",
+    nationalDexNumber: 10,
+    weaknessValue: "+20",
+    replaceAttackListFrom: [{
+      name: "ともだちをさがす",
+      damage: "0",
+      effect: "自分の山札から草ポケモンをランダムに1枚、手札に加える。",
+      cost: { "無": 1 }
+    }],
+    attackList: [{
+      name: "ともだちをさがす",
+      damage: "",
+      effect: "自分の山札から草ポケモンをランダムに1枚、手札に加える。",
+      cost: { "無": 1 }
+    }]
+  },
+  // The A1-006 card face prints two Retreat Energy icons, not the old one-icon cache value.
+  "A1-006": {
+    nameJa: "トランセル",
+    nationalDexNumber: 11,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-008": {
+    nameJa: "ビードル",
+    nationalDexNumber: 13,
+    weaknessValue: "+20"
+  },
+  // The A1-009 card face prints two Retreat Energy icons, not the old one-icon cache value.
+  "A1-009": {
+    nameJa: "コクーン",
+    nationalDexNumber: 14,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-010": {
+    nameJa: "スピアー",
+    nationalDexNumber: 15,
+    weaknessValue: "+20"
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
