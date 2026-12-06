@@ -544,6 +544,36 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 771,
     weaknessValue: "+20"
   },
+  // A1-091 through A1-095 bridge the Water and Lightning sections.
+  // A1-091's embedded HP 70 conflicts with the verified Japanese print HP 90;
+  // replace it only when the exact prior value (70) is still present.
+  "A1-091": {
+    nameJa: "ハギギシリ",
+    nationalDexNumber: 779,
+    weaknessValue: "+20",
+    hp: 90,
+    replaceHpFrom: [70]
+  },
+  "A1-092": {
+    nameJa: "ユキハミ",
+    nationalDexNumber: 872,
+    weaknessValue: "+20"
+  },
+  "A1-093": {
+    nameJa: "モスノウ",
+    nationalDexNumber: 873,
+    weaknessValue: "+20"
+  },
+  "A1-094": {
+    nameJa: "ピカチュウ",
+    nationalDexNumber: 25,
+    weaknessValue: "+20"
+  },
+  "A1-095": {
+    nameJa: "ライチュウ",
+    nationalDexNumber: 26,
+    weaknessValue: "+20"
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
@@ -5643,7 +5673,11 @@ function applyOneCardPatch(card, patch, id, runtime = false) {
     }
   }
   if (Object.prototype.hasOwnProperty.call(patch, "hp")) {
-    if (card.hp != null && Number(card.hp) !== Number(patch.hp)) throw new Error("Refusing to overwrite a conflicting HP value for " + id + ".");
+    const canReplace = Array.isArray(patch.replaceHpFrom) &&
+      patch.replaceHpFrom.some(previous => Number(previous) === Number(card.hp));
+    if (card.hp != null && Number(card.hp) !== Number(patch.hp) && !canReplace) {
+      throw new Error("Refusing to overwrite a conflicting HP value for " + id + ".");
+    }
     card.hp = Number(patch.hp);
   }
   if (Object.prototype.hasOwnProperty.call(patch, "nationalDexNumber")) {

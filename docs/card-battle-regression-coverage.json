@@ -2772,6 +2772,128 @@
         "officialNationalPokedex": "https://www.pokemon.com/br/pokedex/0771",
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-090 Pyukumuku as Water, Basic, HP70, Lightning Weakness, Retreat 1. Rain Splash costs Water ×1 for 30. The Japanese A1 card page and independent Water card list agree."
       }
+    },
+    {
+      "printId": "A1-091",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ハギギシリ A1-091 / Water / HP90 (embedded HP70 corrected under exact prior-value guard) / Basic / National Pokédex No.0779 / Lightning Weakness +20 / Retreat 1",
+        "attack:きずをえぐる / Water ×1 + Colorless ×1 / 10 base damage",
+        "attack-effect:if the opposing Active Pokémon already has damage, add 60 damage",
+        "runtime:production bonusIfOpponentDamaged calculation is verified against both undamaged and damaged Active targets for player and CPU",
+        "weakness:Lightning +20 via production damage calculator"
+      ],
+      "testFiles": [
+        "tests/a1-091-to-a1-095-water-lightning-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/91/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/091",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0779",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-091 Bruxish as Water, Basic, HP90, Lightning Weakness, Retreat 1. Second Strike costs Water + Colorless for 10 and adds 60 if the opponent's Active Pokémon already has damage. The Japanese A1-091 card page confirms HP90 and the exact condition. The embedded HP70 was incorrect."
+      }
+    },
+    {
+      "printId": "A1-092",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ユキハミ A1-092 / Water / HP50 / Basic / National Pokédex No.0872 / Metal Weakness +20 / Retreat 1",
+        "attack:ぶつかる / Colorless ×1 / 10 damage",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Metal +20 via production damage calculator; does not inherit the Water section's Lightning Weakness"
+      ],
+      "testFiles": [
+        "tests/a1-091-to-a1-095-water-lightning-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/92/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/092",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0872",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-092 Snom as Water, Basic, HP50, Metal Weakness, Retreat 1. Ram costs Colorless ×1 for 10. The Japanese card page and official National Pokédex record were checked."
+      }
+    },
+    {
+      "printId": "A1-093",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:モスノウ A1-093 / Water / HP90 / Stage 1 from ユキハミ / National Pokédex No.0873 / Metal Weakness +20 / Retreat 1",
+        "attack:こなゆき / Water ×1 + Colorless ×1 / 40 damage",
+        "attack-effect:the opponent's Active Pokémon becomes Asleep",
+        "runtime:production opponentStatuses parser and player/CPU battle.attack both set the Active status to Asleep"
+      ],
+      "testFiles": [
+        "tests/a1-091-to-a1-095-water-lightning-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/93/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/093",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0873",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-093 Frosmoth as Water, Stage 1 from Snom, HP90, Metal Weakness, Retreat 1. Powder Snow costs Water + Colorless for 40 and makes the opponent's Active Pokémon Asleep. The Japanese A1-093 card page confirms all printed details."
+      }
+    },
+    {
+      "printId": "A1-094",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ピカチュウ A1-094 / Lightning / HP60 / Basic / National Pokédex No.0025 / Fighting Weakness +20 / Retreat 1",
+        "attack:かじる / Lightning ×1 / 20 damage",
+        "runtime:production parser, exact Lightning Energy gate, player/CPU battle.attack",
+        "weakness:Fighting +20 via production damage calculator; type and weakness switch correctly from Water to Lightning"
+      ],
+      "testFiles": [
+        "tests/a1-091-to-a1-095-water-lightning-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/94/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/094",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/雷タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0025",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-094 Pikachu as Lightning, Basic, HP60, Fighting Weakness, Retreat 1. Gnaw costs Lightning ×1 for 20. The Japanese A1-094 card page confirms the printed type and attack."
+      }
+    },
+    {
+      "printId": "A1-095",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ライチュウ A1-095 / Lightning / HP100 / Stage 1 from ピカチュウ / National Pokédex No.0026 / Fighting Weakness +20 / Retreat 1",
+        "attack:10まんボルト / Lightning ×3 / 140 damage",
+        "attack-effect:discard all Energy attached to this Raichu after attacking",
+        "runtime:production discardAllEnergy parser and player/CPU battle.attack both remove every attached Energy",
+        "weakness:Fighting +20 via production damage calculator"
+      ],
+      "testFiles": [
+        "tests/a1-091-to-a1-095-water-lightning-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/95/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/095",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/雷タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0026",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-095 Raichu as Lightning, Stage 1 from Pikachu, HP100, Fighting Weakness, Retreat 1. Thunderbolt costs Lightning ×3 for 140 and discards all Energy from this Pokémon. The Japanese A1-095 card page confirms the exact attack effect."
+      }
     }
   ]
 }
