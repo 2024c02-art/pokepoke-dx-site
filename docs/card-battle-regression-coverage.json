@@ -2894,6 +2894,126 @@
         "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0026",
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-095 Raichu as Lightning, Stage 1 from Pikachu, HP100, Fighting Weakness, Retreat 1. Thunderbolt costs Lightning ×3 for 140 and discards all Energy from this Pokémon. The Japanese A1-095 card page confirms the exact attack effect."
       }
+    },
+    {
+      "printId": "A1-096",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact print 30× label",
+        "exclusive per-Benched-Lightning damage formula; count Lightning Bench only",
+        "player/CPU battle attack tested with 0, 1, 2 Lightning Bench and non-Lightning decoy",
+        "ex point value 2"
+      ],
+      "testFiles": [
+        "tests/a1-096-to-a1-100-lightning-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/96/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/096",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/ピカチュウex",
+        "secondJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/雷タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0025",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 and Japanese print records identify ピカチュウex (A1-096): Lightning / HP120 / Basic / Fighting Weakness +20 / Retreat 1; エレキサークル costs Lightning ×2 and deals 30× per Benched Lightning Pokémon; ex rule is 2 points."
+      }
+    },
+    {
+      "printId": "A1-097",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact print HP/type/stage/weakness/retreat",
+        "exact Energy gate and player/CPU battle attack"
+      ],
+      "testFiles": [
+        "tests/a1-096-to-a1-100-lightning-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/97/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/097",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/雷タイプ",
+        "secondJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/097",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0081",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 and Japanese print records identify コイル (A1-097): Lightning / HP60 / Basic / Fighting Weakness +20 / Retreat 1; ピッカリだま costs Lightning ×1 for 20."
+      }
+    },
+    {
+      "printId": "A1-098",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact Japanese ボルトチャージ Ability text",
+        "Energy Zone Lightning precondition; failure does not consume Ability",
+        "one Lightning Energy attached and once-per-turn state enforced for player and CPU",
+        "exact Energy gate and player/CPU attack",
+        "two printed Retreat icons corrected"
+      ],
+      "testFiles": [
+        "tests/a1-096-to-a1-100-lightning-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/98/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/098",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/レアコイル",
+        "secondJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647917",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0082",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 and Japanese print records identify レアコイル (A1-098): Lightning / HP80 / Stage 1 from コイル / Fighting Weakness +20 / Retreat 2; ボルトチャージ attaches one Lightning Energy from Energy Zone once per turn; かいてんアタック costs Lightning + Colorless ×3 for 60."
+      }
+    },
+    {
+      "printId": "A1-099",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact print HP/type/stage/weakness/retreat",
+        "exact Energy gate and player/CPU battle attack"
+      ],
+      "testFiles": [
+        "tests/a1-096-to-a1-100-lightning-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/99/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/099",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/雷タイプ",
+        "secondJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/099",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0100",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 and Japanese print records identify ビリリダマ (A1-099): Lightning / HP60 / Basic / Fighting Weakness +20 / Retreat 1; たいあたり costs Lightning ×1 for 20."
+      }
+    },
+    {
+      "printId": "A1-100",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact print HP/type/stage/weakness/zero Retreat",
+        "exact Energy gate and player/CPU battle attack"
+      ],
+      "testFiles": [
+        "tests/a1-096-to-a1-100-lightning-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/100/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/100",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/雷タイプ",
+        "secondJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/100",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0101",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 and Japanese print records identify マルマイン (A1-100): Lightning / HP80 / Stage 1 from ビリリダマ / Fighting Weakness +20 / Retreat 0; エレキボール costs Lightning ×2 for 70."
+      }
     }
   ]
 }

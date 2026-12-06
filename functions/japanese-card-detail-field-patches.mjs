@@ -574,6 +574,47 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 26,
     weaknessValue: "+20"
   },
+  // A1-096 through A1-100 Lightning prints checked against Japanese card faces,
+  // the exact attack/Ability text, independent Japanese references, and National Pokédex.
+  "A1-096": {
+    nameJa: "ピカチュウex",
+    nationalDexNumber: 25,
+    weaknessValue: "+20",
+    replaceAttackListFrom: [{
+      name: "エレキサークル",
+      damage: "30",
+      effect: "自分のベンチの雷ポケモンの数×30ダメージ。",
+      cost: { "雷": 2 }
+    }],
+    attackList: [{
+      name: "エレキサークル",
+      damage: "30×",
+      effect: "自分のベンチの雷ポケモンの数×30ダメージ。",
+      cost: { "雷": 2 }
+    }]
+  },
+  "A1-097": {
+    nameJa: "コイル",
+    nationalDexNumber: 81,
+    weaknessValue: "+20"
+  },
+  "A1-098": {
+    nameJa: "レアコイル",
+    nationalDexNumber: 82,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-099": {
+    nameJa: "ビリリダマ",
+    nationalDexNumber: 100,
+    weaknessValue: "+20"
+  },
+  "A1-100": {
+    nameJa: "マルマイン",
+    nationalDexNumber: 101,
+    weaknessValue: "+20"
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,

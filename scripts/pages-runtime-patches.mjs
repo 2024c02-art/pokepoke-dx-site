@@ -32,6 +32,7 @@ import { patchCardVerificationPlayability } from '../functions/card-verification
 import { patchIlimaKaiIonoTrainers } from '../functions/ilima-kai-iono-trainers.mjs';
 // Keep attack effect and defending-protection snapshots initialized before their first runtime reads.
 import { patchAttackEffectInitializationOrder } from '../functions/attack-effect-initialization-order.mjs';
+import { patchBenchDamageFormula } from '../functions/bench-damage-formula.mjs';
 import { patchBattleAttackAvailability } from '../functions/battle-attack-availability.mjs';
 import { patchBattleAttackState } from '../functions/battle-attack-state.mjs';
 import { patchOctilleryAttackFailure } from '../functions/octillery-attack-failure.mjs';
@@ -77,6 +78,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['card verification/playability separation', patchCardVerificationPlayability],
     ['Ilima, Kai, Iono and Giant Cape Trainer effects', patchIlimaKaiIonoTrainers],
     ['generic attack effect initialization order', patchAttackEffectInitializationOrder],
+    ['exclusive per-Bench damage formulas', patchBenchDamageFormula],
     ['battle attack availability', patchBattleAttackAvailability],
     ['battle attack state unification', patchBattleAttackState],
     ['Octillery persistent Active attack-failure effect', patchOctilleryAttackFailure],
