@@ -280,6 +280,41 @@ const japaneseCardDetailFieldPatches = {
     replaceRetreatEnergyIconsFrom: [["無"]],
     retreatEnergyIcons: ["無", "無"]
   },
+  // A1-061 through A1-065 are checked against their exact Japanese print faces,
+  // including National Pokédex numbers, Weakness modifiers, and printed Retreat icons.
+  "A1-061": {
+    nameJa: "ニョロボン",
+    nationalDexNumber: 62,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-062": {
+    nameJa: "メノクラゲ",
+    nationalDexNumber: 72,
+    weaknessValue: "+20"
+  },
+  "A1-063": {
+    nameJa: "ドククラゲ",
+    nationalDexNumber: 73,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-064": {
+    nameJa: "パウワウ",
+    nationalDexNumber: 86,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-065": {
+    nameJa: "ジュゴン",
+    nationalDexNumber: 87,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無"]
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
