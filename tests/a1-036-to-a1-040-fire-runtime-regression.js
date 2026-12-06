@@ -121,7 +121,12 @@ const assert = require('node:assert/strict');
     assert.equal(japaneseCardDetailFieldPatches[id].weaknessValue, '+20',
       id + ' Weakness modifier must be +20');
     assert.deepEqual(raw.abilities, [], id + ' has no Ability');
-    assert.deepEqual(raw.attacks, card.attacks, id + ' exact Japanese attacks');
+    if (id === 'A1-037') {
+      assert.deepEqual(raw.attacks, japaneseCardDetailFieldPatches[id].replaceAttackListFrom,
+        id + ' must match the exact legacy effect-only record before guarded correction');
+    } else {
+      assert.deepEqual(raw.attacks, card.attacks, id + ' exact Japanese attacks');
+    }
     assert.deepEqual(raw.retreatEnergyIcons, ['無'],
       id + ' embedded retreat icons are the exact old one-icon value');
   }
@@ -147,6 +152,7 @@ const assert = require('node:assert/strict');
     assert.equal(details[id].nationalDexNumber, card.dex, id + ' corrected National Pokédex number');
     assert.equal(details[id].weaknessValue, '+20', id + ' corrected Weakness modifier');
     assert.deepEqual(details[id].retreatEnergyIcons, card.icons, id + ' corrected Retreat icons');
+    assert.deepEqual(details[id].attacks, card.attacks, id + ' corrected Japanese attacks');
   }
   assert.equal(details['A1-037'].attacks[0].damage, '',
     'Vulpix effect-only attack must not show numeric 0 damage');
