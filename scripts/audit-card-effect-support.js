@@ -314,8 +314,8 @@ async function main() {
     console.warn('Runtime patches skipped by the public Pages generator: ' + skippedRuntimePatches.join(' | '));
   }
   const parsers = loadParsers(html);
-  const canUnlock = loadPlayabilityGate(htmlWithOpponentRandomDamage);
-  const codes = getSetCodes(htmlWithOpponentRandomDamage);
+  const canUnlock = loadPlayabilityGate(html);
+  const codes = getSetCodes(html);
   const report = {
     source: BASE,
     generatedAt: new Date().toISOString(),
