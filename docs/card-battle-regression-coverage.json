@@ -522,6 +522,158 @@
         "ciRun": "47615840593",
         "ciCommit": "ea6b52123f852d2e8f34b4f84ef5453f391c6935"
       }
+    },
+    {
+      "printId": "A1-011",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ナゾノクサ A1-011 / Grass / HP60 / Basic / National Pokédex No.0043 / Fire Weakness +20 / Retreat 1",
+        "attack:ぶつかる",
+        "attack-cost:Grass ×1",
+        "damage:20",
+        "energy-gate:exact Grass ×1 required; one-short rejected",
+        "weakness:Fire +20 applied by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-011-to-a1-015-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/11/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-011",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0043",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-011 ナゾノクサ is a Grass Pokémon, Basic, HP60, Fire Weakness, Retreat 1, ぶつかる (Grass ×1) for 20, and no Ability. The Japanese card page and Grass card index were cross-checked against the official National Pokédex number and gameplay source data.",
+        "ciRun": "47616672771",
+        "ciCommit": "3cccdc4e818e2586bc59b4c2ce3174c1d0cb7ef4"
+      }
+    },
+    {
+      "printId": "A1-012",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:クサイハナ A1-012 / Grass / HP80 / Stage 1 evolving from Oddish / National Pokédex No.0044 / Fire Weakness +20 / Retreat 2",
+        "attack:よだれ",
+        "attack-cost:Grass ×1 + Colorless ×1",
+        "damage:40",
+        "energy-gate:exact Grass + Colorless required; one-short rejected",
+        "retreat-display:two printed Colorless icons restored from one-icon cache value",
+        "weakness:Fire +20 applied by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-011-to-a1-015-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/12/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-012",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0044",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-012 クサイハナ is a Grass Pokémon, Stage 1, HP80, Fire Weakness, Retreat 2, よだれ (Grass ×1 + Colorless ×1) for 40, and no Ability. The Japanese card page and Grass card index were cross-checked against the official National Pokédex number and gameplay source data.",
+        "ciRun": "47616672771",
+        "ciCommit": "3cccdc4e818e2586bc59b4c2ce3174c1d0cb7ef4"
+      }
+    },
+    {
+      "printId": "A1-013",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ラフレシア A1-013 / Grass / HP140 / Stage 2 evolving from Gloom / National Pokédex No.0045 / Fire Weakness +20 / Retreat 3",
+        "attack:アロマスリープ",
+        "attack-cost:Grass ×2 + Colorless ×1",
+        "damage:80",
+        "effect:opponent Active Pokémon becomes Asleep",
+        "runtime:production parseGenericEffect emits opponentStatuses:[Asleep]",
+        "runtime:production battle.attack applies Sleep for player and CPU Vileplume attacks",
+        "condition:Sleep prevents the affected Active Pokémon from attacking in the production resolver",
+        "condition:Sleep prevents retreat in the production retreat handler without discarding Energy",
+        "retreat-display:three printed Colorless icons restored from one-icon cache value",
+        "weakness:Fire +20 applied by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-011-to-a1-015-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/13/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-013",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0045",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-013 ラフレシア is a Grass Pokémon, Stage 2, HP140, Fire Weakness, Retreat 3, アロマスリープ (Grass ×2 + Colorless ×1) for 80 with Sleep on the opponent's Active Pokémon, and no Ability. The Japanese card page and Grass card index were cross-checked against the official National Pokédex number and gameplay source data.",
+        "ciRun": "47616672771",
+        "ciCommit": "3cccdc4e818e2586bc59b4c2ce3174c1d0cb7ef4"
+      }
+    },
+    {
+      "printId": "A1-014",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:パラス A1-014 / Grass / HP70 / Basic / National Pokédex No.0046 / Fire Weakness +20 / Retreat 1",
+        "attack:ひっかく",
+        "attack-cost:Grass ×1 + Colorless ×1",
+        "damage:30",
+        "energy-gate:exact Grass + Colorless required; one-short rejected",
+        "weakness:Fire +20 applied by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-011-to-a1-015-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/14/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-014",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0046",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-014 パラス is a Grass Pokémon, Basic, HP70, Fire Weakness, Retreat 1, ひっかく (Grass ×1 + Colorless ×1) for 30, and no Ability. The Japanese card page and Grass card index were cross-checked against the official National Pokédex number and gameplay source data.",
+        "ciRun": "47616672771",
+        "ciCommit": "3cccdc4e818e2586bc59b4c2ce3174c1d0cb7ef4"
+      }
+    },
+    {
+      "printId": "A1-015",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:パラセクト A1-015 / Grass / HP120 / Stage 1 evolving from Paras / National Pokédex No.0047 / Fire Weakness +20 / Retreat 2",
+        "attack:きりさく",
+        "attack-cost:Grass ×2 + Colorless ×1",
+        "damage:80",
+        "energy-gate:exact Grass ×2 + Colorless ×1 required; one-short rejected",
+        "retreat-display:two printed Colorless icons restored from one-icon cache value",
+        "weakness:Fire +20 applied by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-011-to-a1-015-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/15/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-015",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0047",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-015 パラセクト is a Grass Pokémon, Stage 1, HP120, Fire Weakness, Retreat 2, きりさく (Grass ×2 + Colorless ×1) for 80, and no Ability. The Japanese card page and Grass card index were cross-checked against the official National Pokédex number and gameplay source data.",
+        "ciRun": "47616672771",
+        "ciCommit": "3cccdc4e818e2586bc59b4c2ce3174c1d0cb7ef4"
+      }
     }
   ]
 }
