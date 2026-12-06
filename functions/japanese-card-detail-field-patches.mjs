@@ -1194,7 +1194,8 @@ const japaneseCardDetailFieldPatches = {
     replaceWeaknessText: ["+20"],
     retreatCost: 1,
     retreatEnergyIcons: ["無"],
-    attacks: [{
+    replaceAttackListFrom: [],
+    attackList: [{
       name: "あまえる",
       cost: { "無": 1 },
       damage: "",
