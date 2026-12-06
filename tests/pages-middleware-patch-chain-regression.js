@@ -147,5 +147,25 @@ const assert=require('node:assert/strict');
     'the site root must rewrite to the static app shell');
   assert.ok(redirects.includes('/index.html /index-static.html 200'),
     'direct index.html requests must rewrite to the static app shell');
+
+  // Mirror the exact deploy-time registry and require every runtime patch to apply.
+  const { HTML_RUNTIME_PATCHES } = await import('../scripts/pages-runtime-patches.mjs');
+  let fullyPatchedHtml = sourceHtml;
+  const skippedRuntimePatches = [];
+  for (const [name, applyPatch] of HTML_RUNTIME_PATCHES) {
+    try {
+      fullyPatchedHtml = applyPatch(fullyPatchedHtml);
+    } catch (error) {
+      skippedRuntimePatches.push(name + ': ' + String(error?.message || error));
+    }
+  }
+  assert.deepEqual(skippedRuntimePatches, [],
+    'all runtime patches must apply in the exact deployed Pages order');
+  assert.equal(HTML_RUNTIME_PATCHES.length, 45,
+    'the regression suite must exercise all 45 deployed runtime patches');
+  assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
+    'the full registry must include working previous-evolution attack selection');
+  assert.ok(fullyPatchedHtml.includes('Moltres three-coin Bench Energy distribution patch v1'),
+    'the full registry must include working Moltres three-coin Bench Energy allocation');
   console.log('Static Pages app-shell delivery and ordered runtime patch regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
