@@ -633,6 +633,12 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 101,
     weaknessValue: "+20"
   },
+  // A1-101 is verified against the exact Japanese Electabuzz print: No.0125 and Fighting Weakness +20.
+  "A1-101": {
+    nameJa: "エレブー",
+    nationalDexNumber: 125,
+    weaknessValue: "+20"
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
