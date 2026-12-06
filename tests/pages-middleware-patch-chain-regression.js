@@ -21,6 +21,8 @@ const assert=require('node:assert/strict');
     ['Checkup Ability Knock Out',(await import('../functions/checkup-ability-ko.mjs')).patchCheckupAbilityKnockout],
     ['Energy Blender',(await import('../functions/energy-blender.mjs')).patchEnergyBlender],
     ['Moltres ex Inferno Dance',(await import('../functions/moltres-inferno-dance.mjs')).patchMoltresInfernoDance],
+    ['coin-gated Energy attachment',(await import('../functions/coin-energy-attachment.mjs')).patchCoinEnergyAttachment],
+    ['Moltres ex three-coin Bench Energy distribution',(await import('../functions/moltres-three-coin-energy-distribution.mjs')).patchMoltresThreeCoinEnergyDistribution],
     ['next-turn team attack bonus',(await import('../functions/next-turn-team-attack-bonus.mjs')).patchNextTurnTeamAttackBonus],
     ['pack card-data loader',(await import('../functions/pack-data-proxy-runtime.mjs')).patchPackDataProxyRuntime],
     ['pack catalogue runtime',(await import('../functions/pack-catalogue-runtime.mjs')).patchPackCatalogueRuntime],
@@ -114,8 +116,8 @@ const assert=require('node:assert/strict');
     'the static patch registry must retain the Time Recall patch module');
   assert.ok(registry.includes('patchAttackEffectInitializationOrder'),
     'the static patch registry must include the generic attack effect initialization fix');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,41,
-    'the static patch registry must retain all 40 runtime patches');
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,42,
+    'the static patch registry must retain all 42 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
   assert.ok(generator.includes('HTML_RUNTIME_PATCHES'),
