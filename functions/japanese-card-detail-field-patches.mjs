@@ -5857,7 +5857,11 @@ export function patchJapaneseCardDetailFields(html) {
           }
         }
         if (Object.prototype.hasOwnProperty.call(patch, 'hp')) {
-          if (card.hp != null && Number(card.hp) !== Number(patch.hp)) throw new Error('Conflicting HP value for ' + id + '.');
+          const canReplace = Array.isArray(patch.replaceHpFrom) &&
+            patch.replaceHpFrom.some(previous => Number(previous) === Number(card.hp));
+          if (card.hp != null && Number(card.hp) !== Number(patch.hp) && !canReplace) {
+            throw new Error('Conflicting HP value for ' + id + '.');
+          }
           card.hp = Number(patch.hp);
         }
         if (Object.prototype.hasOwnProperty.call(patch, 'nationalDexNumber')) {
