@@ -25,28 +25,28 @@ A print counts as a **complete pass only when all three gates pass**. Reprints a
 
 ## Latest strict three-gate audit — 2026-12-06
 
-- Audited main commit: `8c86754bf024ef6e5158e8187a1a55f0e39edb5b`.
-- GitHub Actions: [Full regression suite, Japanese detail/effect audits, and strict three-gate audit run 47620235242](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47620235242) — **success**.
+- Audited main commit: `abd065514e0f1dd0e566b75603715d70fb65ba74`.
+- GitHub Actions: [Full regression suite, Japanese detail/effect audits, and strict three-gate audit run 47620613130](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47620613130) — **success**.
 - Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
-- Strict complete passes: **47** — A1-001–A1-006, A1-008–A1-040, A1-185, A1-244, A2-031–A2-033, A4-031, A4-050, and C1-088. A1-007 remains excluded pending verified Ability detail/runtime coverage.
-- Strict complete-pass percentage: **1.21%** (47 / 3,882).
-- Japanese field-complete candidates awaiting exact-print review: **1,497**. This is a candidate count, not a confirmed complete-pass count.
+- Strict complete passes: **52** — A1-001–A1-006, A1-008–A1-045, A1-185, A1-244, A2-031–A2-033, A4-031, A4-050, and C1-088. A1-007 remains excluded pending verified Ability detail/runtime coverage.
+- Strict complete-pass percentage: **1.34%** (52 / 3,882).
+- Japanese field-complete candidates awaiting exact-print review: **1,492**. This is a candidate count, not a confirmed complete-pass count.
 - Prints with required Japanese detail gaps: **2,338** (2,141 Pokémon field-incomplete records plus 197 Trainer effect-text gaps).
 - Gameplay upper-bound eligible within the current 3,882-print catalogue: **2,348**. This is not a strict implementation pass.
-- Prints with test-file ID references: **1,342**. This remains discovery-only evidence, not proof of coverage.
-- Reviewed per-print evidence manifest entries: **47**. Every listed print has exact-print verification, production gameplay coverage, and traceable battle regression coverage.
+- Prints with test-file ID references: **1,346**. This remains discovery-only evidence, not proof of coverage.
+- Reviewed per-print evidence manifest entries: **52**. Every listed print has exact-print verification, production gameplay coverage, and traceable battle regression coverage.
 - Effect-support discovery audit: **26 / 26 sets loaded**, covering **3,377 cards**; it reported **168 attack-effect candidates**, **51 Ability candidates**, and **217 distinct candidate card IDs**. These remain parser-review candidates, not confirmed unsupported cards.
-- Public Pages smoke: [run 47619797379](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47619797379) — **success**, including pack opening, Dragonite deck registration, dual-Energy selection, and battle attack smoke.
+- Public Pages smoke: [run 47620478926](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47620478926) — **success**, confirming the latest static shell deployment after the Japanese detail patch, pack opening, and core battle smoke.
 
-### Newly certified A1 Fire batch — A1-036 to A1-040 (2026-12-06)
+### Newly certified A1 Fire batch — A1-041 to A1-045 (2026-12-06)
 
-- A1-036 リザードンex: Fire / HP180 / Stage 2 from Charmeleon / National Pokédex No.0006 / Water Weakness +20 / Retreat 2. きりさく Fire ×1 + Colorless ×2 for 60; ぐれんのあらし Fire ×2 + Colorless ×2 for 200, discarding exactly two Fire Energy. Production Knock Out resolver awards exactly two points for this Pokémon-ex print.
-- A1-037 ロコン: Fire / HP50 / Basic / National Pokédex No.0037 / Water Weakness +20 / Retreat 1. しっぽをふる Colorless ×1 is effect-only; on heads the Defending Pokémon cannot attack during the opponent's next turn, on tails no lock applies. Corrected legacy numeric damage `0` to an empty damage field with an exact-old-record guard. The Japanese print record and Japanese Fire card list both show HP50; a conflicting external listing was not used.
-- A1-038 キュウコン: Fire / HP90 / Stage 1 from Vulpix / National Pokédex No.0038 / Water Weakness +20 / Retreat 1. かえんほうしゃ Fire ×2 for 90 and discards exactly one Fire Energy.
-- A1-039 ガーディ: Fire / HP70 / Basic / National Pokédex No.0058 / Water Weakness +20 / Retreat 1. かみつく Colorless ×2 for 20.
-- A1-040 ウインディ: Fire / HP130 / Stage 1 from Growlithe / National Pokédex No.0059 / Water Weakness +20 / Retreat 2. ヒートタックル Fire ×2 + Colorless ×1 for 100 and 20 recoil damage to itself.
-- Added `tests/a1-036-to-a1-040-fire-runtime-regression.js`. It checks exact Japanese print fields, production parser results, player/CPU attack execution, energy payment, damage, coin attack-lock outcomes, Energy discard, Arcanine recoil, Weakness, and the Charizard-ex two-point Knock Out rule. CI [run 47620126398](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47620126398) — **success**.
-- Evidence: exact Japanese card-face images and Japanese card records [A1-036](https://www.pokemontcgpocket.app/ja/card/036), [A1-037](https://www.pokemontcgpocket.app/ja/card/037), [A1-038](https://www.pokemontcgpocket.app/ja/card/038), [A1-039](https://www.pokemontcgpocket.app/ja/card/039), [A1-040](https://www.pokemontcgpocket.app/ja/card/040); independent Japanese Fire card list [WikiWiki](https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ); independent Game8 references [A1-036](https://game8.jp/pokemon-tcg-pocket/647881), [A1-038](https://game8.jp/pokemon-tcg-pocket/647882), [A1-039](https://game8.jp/pokemon-tcg-pocket/647790), [A1-040](https://game8.jp/pokemon-tcg-pocket/647883); and official [Pokémon National Pokédex](https://www.pokemon.com/us/pokedex/).
+- A1-041 ウインディex: Fire / HP150 / Stage 1 from Growlithe / National Pokédex No.0059 / Water Weakness +20 / Retreat 2. もうかのとっしん Fire ×2 + Colorless ×1 for 120, then 20 recoil damage. Production Knock Out resolver awards exactly two points for this ex print.
+- A1-042 ポニータ: Fire / HP60 / Basic / National Pokédex No.0077 / Water Weakness +20 / Retreat 1. ほのお Fire ×1 for 20 damage and no other effect. The exact Japanese card-face image and independent 3D card record show no discard text; a fan-maintained list incorrectly adds a Fire Energy discard, so the game and regression test intentionally preserve the printed no-effect attack.
+- A1-043 ギャロップ: Fire / HP100 / Stage 1 from Ponyta / National Pokédex No.0078 / Water Weakness +20 / Retreat 1. ほのおのたてがみ Fire ×1 for 40.
+- A1-044 ブーバー: Fire / HP80 / Basic / National Pokédex No.0126 / Water Weakness +20 / Retreat 2. マグマパンチ Fire ×2 for 50.
+- A1-045 ブースター: Fire / HP120 / Stage 1 from Eevee / National Pokédex No.0136 / Water Weakness +20 / Retreat 2. かえんほうしゃ Fire ×1 + Colorless ×2 for 110, discarding exactly one Fire Energy.
+- Added `tests/a1-041-to-a1-045-fire-runtime-regression.js`. It checks exact Japanese print fields, exact costs, production parser outputs, player/CPU attack resolution, recoil, Energy discard, Weakness, and Arcanine-ex two-point Knock Out scoring. CI [run 47620517680](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47620517680) — **success**.
+- Evidence: exact Japanese card-face images and records [A1-041](https://www.pokemontcgpocket.app/ja/card/041), [A1-042](https://www.pokemontcgpocket.app/ja/card/042), [A1-043](https://www.pokemontcgpocket.app/ja/card/043), [A1-044](https://www.pokemontcgpocket.app/ja/card/044), [A1-045](https://www.pokemontcgpocket.app/ja/card/045); independent 3D card database [A1-041](https://tcgpocket.centropkmn.com/ja_JP/a1/041-arcanine-ex), [A1-042](https://tcgpocket.centropkmn.com/ja_JP/a1/042-ponyta), [A1-043](https://tcgpocket.centropkmn.com/ja_JP/a1/043-rapidash), [A1-044](https://tcgpocket.centropkmn.com/ja_JP/a1/044-magmar), [A1-045](https://tcgpocket.centropkmn.com/ja_JP/a1/045-flareon); independent [Japanese Fire card list](https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ); and official [Pokémon National Pokédex](https://www.pokemon.com/us/pokedex/).
 
 
 ## Previous strict three-gate audit snapshot — 2026-12-06 (32 complete passes)
