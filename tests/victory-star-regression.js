@@ -79,17 +79,16 @@ const assert=require('node:assert/strict');
 
   const patchRegistry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
   assert.ok(patchRegistry.includes("import { patchVictoryStarReroll } from '../functions/victory-star.mjs';"));
-  assert.match(patchRegistry,/\['Victory Star coin reroll', patchVictoryStarReroll\]/);
+  assert.match(patchRegistry,/\\['Victory Star coin reroll', patchVictoryStarReroll\\]/);
   const octilleryOrder=patchRegistry.indexOf("['Octillery persistent Active attack-failure effect'");
   const timeRecallOrder=patchRegistry.indexOf("['Time Recall previous-evolution attacks'");
   const victoryStarOrder=patchRegistry.indexOf("['Victory Star coin reroll'");
   assert.ok(octilleryOrder>=0&&octilleryOrder<timeRecallOrder&&timeRecallOrder<victoryStarOrder,
     'Cloudflare must apply the Victory Star patch after Octillery and Time Recall');
   const audit=fs.readFileSync('scripts/audit-card-effect-support.js','utf8');
-  assert.match(audit,/import\('\.\.\/functions\/victory-star\.mjs'\)/);
-  assert.match(audit,/patchVictoryStarReroll/);
-  assert.ok(audit.indexOf('octilleryPatch.patchOctilleryAttackFailure')<audit.indexOf('timeRecallPatch.patchTimeRecallAttacks')&&audit.indexOf('timeRecallPatch.patchTimeRecallAttacks')<audit.indexOf('victoryStarPatch.patchVictoryStarReroll'),
-    'the effect audit must use the same runtime patch order as Cloudflare');
-
+  assert.ok(audit.includes("import('./pages-runtime-patches.mjs')"),
+    'the effect audit must import the same ordered runtime registry as Cloudflare');
+  assert.match(audit,/HTML_RUNTIME_PATCHES/,
+    'the effect audit must apply the shared runtime patches before parsing');
   console.log('Victory Star parser, once-per-turn use, coin reroll replay, cost protection, and runtime wiring regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
