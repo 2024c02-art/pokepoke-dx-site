@@ -2394,6 +2394,133 @@
         "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0121",
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-075 Starmie is Water, Stage 1 from Staryu, HP90, Lightning Weakness, Retreat 0. Splash costs Water ×1 for 40. Exact Japanese print face and Japanese card record checked."
       }
+    },
+    {
+      "printId": "A1-076",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:スターミーex A1-076 / Water / HP130 / Stage 1 from ヒトデマン / National Pokédex No.0121 / Lightning Weakness +20 / Retreat 0",
+        "attack:ハイドロスプラッシュ / Water ×2 / 90 damage; corrected the mismatched embedded Japanese attack label スプラッシュ using an exact-source guard",
+        "ex-rule:the exact upstream game record identifies this print as ex with two points; production catalog maps ex/points and the production KO resolver awards two points",
+        "runtime:exact Energy payment, player/CPU attack, Active Weakness calculation, zero Retreat"
+      ],
+      "testFiles": [
+        "tests/a1-076-to-a1-080-water-runtime-regression.js",
+        "tests/battle-knockout-batch-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/76/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/076",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/076-starmie-ex",
+        "secondJapaneseReference": "https://wikiwiki.jp/poke-poke/スターミーex",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0121",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-076 as Starmie ex, Water, Stage 1, HP130, zero Retreat, two Water Energy for Hydro Splash 90, ex=true and points=2. Japanese print image/database records confirm ハイドロスプラッシュ; the prior embedded label スプラッシュ was incorrect."
+      }
+    },
+    {
+      "printId": "A1-077",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:コイキング A1-077 / Water / HP30 / Basic / National Pokédex No.0129 / Lightning Weakness +20 / Retreat 1",
+        "attack:はねる / Colorless ×1 / 10 damage",
+        "runtime:exact Energy payment, player/CPU attack, Active Weakness calculation"
+      ],
+      "testFiles": [
+        "tests/a1-076-to-a1-080-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/77/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/077",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0129",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-077 Magikarp as Water, Basic, HP30, Lightning Weakness, Retreat 1. Splash costs Colorless ×1 and deals 10. Exact Japanese print face and Japanese card record checked."
+      }
+    },
+    {
+      "printId": "A1-078",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ギャラドス A1-078 / Water / HP150 / Stage 1 from コイキング / National Pokédex No.0130 / Lightning Weakness +20 / Retreat 4",
+        "attack:はかいこうせん / Water ×4 / 100 damage",
+        "effect:discard exactly one random Energy from the opponent Active Pokémon after damage",
+        "runtime:production parser discardOpponentRandomEnergy:1 and player/CPU battle.attack integration with deterministic random-selection coverage",
+        "retreat-display:four printed Colorless Energy icons corrected from the guarded one-icon embedded value"
+      ],
+      "testFiles": [
+        "tests/a1-076-to-a1-080-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/78/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/078",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/078-gyarados",
+        "secondJapaneseReference": "https://wikiwiki.jp/poke-poke/ギャラドス",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0130",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-078 Gyarados as Water, Stage 1 from Magikarp, HP150, Lightning Weakness, Retreat 4. Hyper Beam costs Water ×4 for 100 and discards one random Energy from the opponent's Active Pokémon. Japanese print records confirm the exact effect and four Retreat icons."
+      }
+    },
+    {
+      "printId": "A1-079",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ラプラス A1-079 / Water / HP100 / Basic / National Pokédex No.0131 / Lightning Weakness +20 / Retreat 2",
+        "attack:ハイドロポンプ / Water ×1 / base 20 damage",
+        "effect:requires three additional Water Energy beyond the attack cost to add 70 damage (90 total)",
+        "runtime:production parser minExtraEnergy:3, energyType:Water, bonusIfExtraEnergy:70; player/CPU damage tested at 1, 3, and 4 attached Water Energy",
+        "retreat-display:two printed Colorless Energy icons corrected from the guarded one-icon embedded value"
+      ],
+      "testFiles": [
+        "tests/a1-076-to-a1-080-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/79/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/079",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/079-lapras",
+        "secondJapaneseReference": "https://wikiwiki.jp/poke-poke/ラプラス",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0131",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-079 Lapras as Water, Basic, HP100, Lightning Weakness, Retreat 2. Hydro Pump costs Water ×1 for 20 and adds 70 only with at least three extra Water Energy beyond its cost. Japanese card face and Japanese effect text checked."
+      }
+    },
+    {
+      "printId": "A1-080",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:シャワーズ A1-080 / Water / HP130 / Stage 1 from イーブイ / National Pokédex No.0134 / Lightning Weakness +20 / Retreat 2",
+        "attack:バブルドレイン / Water ×1 + Colorless ×2 / 60 damage",
+        "effect:heal 30 damage from this Active Pokémon, capped at its maximum HP",
+        "runtime:production parser selfHeal:30 and player/CPU attack integration, including max-HP cap",
+        "retreat-display:two printed Colorless Energy icons corrected from the guarded one-icon embedded value"
+      ],
+      "testFiles": [
+        "tests/a1-076-to-a1-080-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/80/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/080",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/シャワーズ",
+        "secondJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/080-vaporeon",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0134",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 records A1-080 Vaporeon as Water, Stage 1 from Eevee, HP130, Lightning Weakness, Retreat 2. Bubble Drain costs Water + Colorless ×2 for 60 and heals 30 damage from this Pokémon. Japanese card face and Japanese text checked."
+      }
     }
   ]
 }

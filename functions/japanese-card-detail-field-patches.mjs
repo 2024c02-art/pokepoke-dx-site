@@ -375,6 +375,53 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 121,
     weaknessValue: "+20"
   },
+  // A1-076 through A1-080 Water prints checked against Japanese card faces,
+  // independent Japanese card records, and the official National Pokédex.
+  // The A1-076 Japanese attack label was mistranscribed as スプラッシュ;
+  // the exact Japanese print reads ハイドロスプラッシュ.
+  "A1-076": {
+    nameJa: "スターミーex",
+    nationalDexNumber: 121,
+    weaknessValue: "+20",
+    replaceAttackListFrom: [{
+      name: "スプラッシュ",
+      damage: "90",
+      effect: "",
+      cost: { "水": 2 }
+    }],
+    attackList: [{
+      name: "ハイドロスプラッシュ",
+      damage: "90",
+      effect: "",
+      cost: { "水": 2 }
+    }]
+  },
+  "A1-077": {
+    nameJa: "コイキング",
+    nationalDexNumber: 129,
+    weaknessValue: "+20"
+  },
+  "A1-078": {
+    nameJa: "ギャラドス",
+    nationalDexNumber: 130,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無", "無"]
+  },
+  "A1-079": {
+    nameJa: "ラプラス",
+    nationalDexNumber: 131,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-080": {
+    nameJa: "シャワーズ",
+    nationalDexNumber: 134,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
