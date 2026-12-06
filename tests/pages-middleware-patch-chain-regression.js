@@ -165,7 +165,7 @@ const assert=require('node:assert/strict');
     'the regression suite must exercise all 45 deployed runtime patches');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
     'the full registry must include working previous-evolution attack selection');
-  assert.ok(fullyPatchedHtml.includes('Moltres three-coin Bench Energy distribution patch v1'),
+  assert.ok(fullyPatchedHtml.includes('Moltres ex three-coin Bench Energy distribution patch v1'),
     'the full registry must include working Moltres three-coin Bench Energy allocation');
   console.log('Static Pages app-shell delivery and ordered runtime patch regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
