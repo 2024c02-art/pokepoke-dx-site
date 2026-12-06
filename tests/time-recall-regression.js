@@ -4,17 +4,14 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 (async () => {
-  const { patchAttackEffectInitializationOrder } = await import('../functions/attack-effect-initialization-order.mjs');
-  const { patchOctilleryAttackFailure } = await import('../functions/octillery-attack-failure.mjs');
-  const { patchBattleAttackAvailability } = await import('../functions/battle-attack-availability.mjs');
-  const { patchBattleAttackState } = await import('../functions/battle-attack-state.mjs');
+  const { HTML_RUNTIME_PATCHES } = await import('../scripts/pages-runtime-patches.mjs');
   const { patchTimeRecallAttacks, MARKER } = await import('../functions/time-recall.mjs');
   const source = fs.readFileSync('index.html', 'utf8');
-  const prepared = patchOctilleryAttackFailure(
-    patchBattleAttackState(
-      patchBattleAttackAvailability(patchAttackEffectInitializationOrder(source))
-    )
-  );
+  let prepared = source;
+  for (const [name, applyPatch] of HTML_RUNTIME_PATCHES) {
+    if (name === 'Time Recall previous-evolution attacks') break;
+    prepared = applyPatch(prepared);
+  }
   const html = patchTimeRecallAttacks(prepared);
 
   assert.notEqual(html, source, 'Time Recall runtime patch must apply');
