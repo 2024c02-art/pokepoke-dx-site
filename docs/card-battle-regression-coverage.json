@@ -2269,6 +2269,131 @@
         "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0116",
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-070 Horsea is Water, Basic, HP60, Lightning Weakness, Retreat 1. Water Gun costs Water ×1 for 20. Exact Japanese print face and Japanese card record checked."
       }
+    },
+    {
+      "printId": "A1-071",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:シードラ A1-071 / Water / HP70 / Stage 1 from タッツー / National Pokédex No.0117 / Lightning Weakness +20 / Retreat 1",
+        "attack:ウォーターアロー / Water ×3 / 50 damage to 1 chosen opposing Pokémon (Active or Bench)",
+        "runtime:production parser opponentPokemonDamage:50; player choice and CPU target selection route through battle.attack",
+        "damage targeting:effect damage is dealt to the chosen target, not automatically to the opposing Active",
+        "weakness:effect-only target damage follows production Active-only Weakness calculation"
+      ],
+      "testFiles": [
+        "tests/a1-071-to-a1-075-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/71/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/071",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/071-seadra",
+        "secondJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0117",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-071 Seadra is Water, Stage 1 from Horsea, HP70, Lightning Weakness, Retreat 1. Water Arrow costs Water ×3 and deals 50 damage to one chosen opposing Pokémon. Exact Japanese card face and Japanese database record checked."
+      }
+    },
+    {
+      "printId": "A1-072",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:トサキント A1-072 / Water / HP60 / Basic / National Pokédex No.0118 / Lightning Weakness +20 / Retreat 1",
+        "attack:はねまわる / Colorless ×1 / 10 damage",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack"
+      ],
+      "testFiles": [
+        "tests/a1-071-to-a1-075-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/72/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/072",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/072",
+        "secondJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0118",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-072 Goldeen is Water, Basic, HP60, Lightning Weakness, Retreat 1. Flop costs Colorless ×1 for 10. Exact Japanese print face and Japanese card record checked."
+      }
+    },
+    {
+      "printId": "A1-073",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:アズマオウ A1-073 / Water / HP100 / Stage 1 from トサキント / National Pokédex No.0119 / Lightning Weakness +20 / Retreat 1",
+        "attack:つのでつつく / Water ×1 / base 80 damage",
+        "coin-effect:flip one coin; if tails, the attack fails and deals zero damage; heads applies the printed 80 damage",
+        "runtime:production parser coinCount:1 and coinFailDamageZero:true; player and CPU battle.attack tested for heads and tails"
+      ],
+      "testFiles": [
+        "tests/a1-071-to-a1-075-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/73/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/073",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/073",
+        "secondJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647902",
+        "thirdJapaneseReference": "https://wikiwiki.jp/poke-poke/アズマオウ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0119",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-073 Seaking is Water, Stage 1 from Goldeen, HP100, Lightning Weakness, Retreat 1. Horn Hazard costs Water ×1 for 80; on tails, the attack fails. Exact Japanese card text checked."
+      }
+    },
+    {
+      "printId": "A1-074",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ヒトデマン A1-074 / Water / HP50 / Basic / National Pokédex No.0120 / Lightning Weakness +20 / Retreat 1",
+        "attack:ひらてうち / Water ×1 / 20 damage",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack"
+      ],
+      "testFiles": [
+        "tests/a1-071-to-a1-075-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/74/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/074",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/074",
+        "secondJapaneseReference": "https://gamepedia.jp/pokemon-tcgp/card/425",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0120",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-074 Staryu is Water, Basic, HP50, Lightning Weakness, Retreat 1. Smack costs Water ×1 for 20. Exact Japanese print face and Japanese card record checked."
+      }
+    },
+    {
+      "printId": "A1-075",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:スターミー A1-075 / Water / HP90 / Stage 1 from ヒトデマン / National Pokédex No.0121 / Lightning Weakness +20 / Retreat 0",
+        "attack:スプラッシュ / Water ×1 / 40 damage",
+        "retreat:printed Retreat Cost is zero and must not display or require any Colorless Energy",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack"
+      ],
+      "testFiles": [
+        "tests/a1-071-to-a1-075-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/75/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/075",
+        "independentJapaneseReference": "https://pocketcards.net/card/starmie-a1-075",
+        "secondJapaneseReference": "https://wikiwiki.jp/poke-poke/スターミー",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0121",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-075 Starmie is Water, Stage 1 from Staryu, HP90, Lightning Weakness, Retreat 0. Splash costs Water ×1 for 40. Exact Japanese print face and Japanese card record checked."
+      }
     }
   ]
 }

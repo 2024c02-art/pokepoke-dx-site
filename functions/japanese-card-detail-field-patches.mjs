@@ -348,6 +348,33 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 116,
     weaknessValue: "+20"
   },
+  // A1-071 through A1-075 Water prints checked against exact Japanese card faces,
+  // independent Japanese print records, and National Pokédex species numbers.
+  "A1-071": {
+    nameJa: "シードラ",
+    nationalDexNumber: 117,
+    weaknessValue: "+20"
+  },
+  "A1-072": {
+    nameJa: "トサキント",
+    nationalDexNumber: 118,
+    weaknessValue: "+20"
+  },
+  "A1-073": {
+    nameJa: "アズマオウ",
+    nationalDexNumber: 119,
+    weaknessValue: "+20"
+  },
+  "A1-074": {
+    nameJa: "ヒトデマン",
+    nationalDexNumber: 120,
+    weaknessValue: "+20"
+  },
+  "A1-075": {
+    nameJa: "スターミー",
+    nationalDexNumber: 121,
+    weaknessValue: "+20"
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
