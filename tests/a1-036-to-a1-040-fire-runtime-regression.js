@@ -318,7 +318,7 @@ const assert = require('node:assert/strict');
             id + ' tails must not apply the attack lock');
         } else {
           battle.attack(side, 0);
-          assert.equal(defender.hp, 5000 - card.baseDamage,
+          assert.equal(defender.hp, 5000 - expected[id].baseDamage,
             id + ' must apply printed damage through production battle.attack');
         }
 
