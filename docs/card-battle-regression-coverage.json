@@ -1576,8 +1576,7 @@
       "gameplayImplemented": true,
       "battleRegressionCovered": true,
       "testFiles": [
-        "tests/a1-046-to-a1-050-fire-runtime-regression.js",
-        "tests/moltres-inferno-dance-regression.js"
+        "tests/a1-046-to-a1-050-fire-runtime-regression.js"
       ],
       "printId": "A1-046",
       "coveredEffects": [
@@ -1604,8 +1603,7 @@
       "gameplayImplemented": true,
       "battleRegressionCovered": true,
       "testFiles": [
-        "tests/a1-046-to-a1-050-fire-runtime-regression.js",
-        "tests/moltres-inferno-dance-regression.js"
+        "tests/a1-046-to-a1-050-fire-runtime-regression.js"
       ],
       "printId": "A1-047",
       "coveredEffects": [
@@ -1638,8 +1636,7 @@
       "gameplayImplemented": true,
       "battleRegressionCovered": true,
       "testFiles": [
-        "tests/a1-046-to-a1-050-fire-runtime-regression.js",
-        "tests/moltres-inferno-dance-regression.js"
+        "tests/a1-046-to-a1-050-fire-runtime-regression.js"
       ],
       "printId": "A1-048",
       "coveredEffects": [
@@ -1665,8 +1662,7 @@
       "gameplayImplemented": true,
       "battleRegressionCovered": true,
       "testFiles": [
-        "tests/a1-046-to-a1-050-fire-runtime-regression.js",
-        "tests/moltres-inferno-dance-regression.js"
+        "tests/a1-046-to-a1-050-fire-runtime-regression.js"
       ],
       "printId": "A1-049",
       "coveredEffects": [
@@ -1692,8 +1688,7 @@
       "gameplayImplemented": true,
       "battleRegressionCovered": true,
       "testFiles": [
-        "tests/a1-046-to-a1-050-fire-runtime-regression.js",
-        "tests/moltres-inferno-dance-regression.js"
+        "tests/a1-046-to-a1-050-fire-runtime-regression.js"
       ],
       "printId": "A1-050",
       "coveredEffects": [
@@ -1710,6 +1705,151 @@
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-050 Salazzle is Fire, Stage 1 from Salandit, HP90, Water Weakness, Retreat 1; Fire Claws costs Fire ×1 + Colorless ×1 for 60. Exact Japanese print and National Pokédex No.0758 verified. Production parser and player/CPU attack resolver cover Energy payment, damage and Weakness.",
         "ciRun": "47621656918",
         "ciCommit": "8194d6ef3edc3d660918a0a6c72b6d09eaac1cbe"
+      }
+    },
+    {
+      "printId": "A1-051",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ヤクデ A1-051 / Fire / HP60 / Basic / National Pokédex No.0850 / Water Weakness +20 / Retreat 1",
+        "attack:かじる / Colorless ×1 / 10 damage",
+        "runtime:production parser and player/CPU battle.attack",
+        "energy-gate:Colorless ×1 exactly required",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-051-to-a1-055-fire-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/51/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/051",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0850",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; Sizzlipede is Fire, Basic, HP60, Water Weakness, Retreat 1; Gnaw costs Colorless ×1 for 10. Japanese card face, Japanese record, Fire card list and official National Pokédex checked.",
+        "ciRun": "47622126757",
+        "ciCommit": "236173ed6bc1a166edd372bec6121304779c1342"
+      }
+    },
+    {
+      "printId": "A1-052",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:マルヤクデ A1-052 / Fire / HP130 / Stage 1 / National Pokédex No.0851 / Water Weakness +20 / Retreat 3",
+        "attack:だいもんじ / Fire ×1 + Colorless ×3 / 130 damage",
+        "effect:discard exactly 1 Fire Energy from this Pokémon",
+        "runtime:production parser emits discardEnergy:1 / Fire; player/CPU battle.attack discard exactly one Fire Energy",
+        "retreat-display:three printed Colorless icons corrected from old one-icon cache",
+        "energy-gate:Fire ×1 + Colorless ×3 exactly required",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-051-to-a1-055-fire-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/52/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/052",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/マルヤクデ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0851",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; Centiskorch is Fire, Stage 1 from Sizzlipede, HP130, Water Weakness, Retreat 3; Fire Blast costs Fire ×1 + Colorless ×3 for 130 and discards one Fire Energy. Japanese card face, Japanese record, independent Japanese card entry and official National Pokédex checked.",
+        "ciRun": "47622126757",
+        "ciCommit": "236173ed6bc1a166edd372bec6121304779c1342"
+      }
+    },
+    {
+      "printId": "A1-053",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ゼニガメ A1-053 / Water / HP60 / Basic / National Pokédex No.0007 / Lightning Weakness +20 / Retreat 1",
+        "attack:みずでっぽう / Water ×1 / 20 damage",
+        "runtime:production parser and player/CPU battle.attack",
+        "energy-gate:Water ×1 exactly required",
+        "weakness:Lightning +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-051-to-a1-055-fire-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/53/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/053",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0007",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; Squirtle is Water, Basic, HP60, Lightning Weakness, Retreat 1; Water Gun costs Water ×1 for 20. Japanese card face, Japanese record, Water card list and official National Pokédex checked.",
+        "ciRun": "47622126757",
+        "ciCommit": "236173ed6bc1a166edd372bec6121304779c1342"
+      }
+    },
+    {
+      "printId": "A1-054",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:カメール A1-054 / Water / HP80 / Stage 1 / National Pokédex No.0008 / Lightning Weakness +20 / Retreat 1",
+        "attack:スプラッシュ / Water ×1 + Colorless ×1 / 40 damage",
+        "runtime:production parser and player/CPU battle.attack",
+        "energy-gate:Water ×1 + Colorless ×1 exactly required",
+        "weakness:Lightning +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-051-to-a1-055-fire-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/54/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/054",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0008",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; Wartortle is Water, Stage 1 from Squirtle, HP80, Lightning Weakness, Retreat 1; Wave Splash costs Water ×1 + Colorless ×1 for 40. Exact Japanese card face and record confirm Japanese attack name スプラッシュ; Water card list and official National Pokédex checked.",
+        "ciRun": "47622126757",
+        "ciCommit": "236173ed6bc1a166edd372bec6121304779c1342"
+      }
+    },
+    {
+      "printId": "A1-055",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:カメックス A1-055 / Water / HP150 / Stage 2 / National Pokédex No.0009 / Lightning Weakness +20 / Retreat 3",
+        "attack:ハイドロポンプ / Water ×2 + Colorless ×1 / 80 base damage",
+        "effect:requires at least 2 extra Water Energy beyond attack cost for +60 damage",
+        "runtime:production parser emits minExtraEnergy:2 / Water / bonusIfExtraEnergy:60",
+        "runtime:production damage calculator tested with 0, 1 and 2 extra Water Energy (80 / 80 / 140)",
+        "retreat-display:three printed Colorless icons corrected from old one-icon cache",
+        "energy-gate:Water ×2 + Colorless ×1 exactly required",
+        "weakness:Lightning +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-051-to-a1-055-fire-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/55/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/055",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カメックス",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0009",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; Blastoise is Water, Stage 2 from Wartortle, HP150, Lightning Weakness, Retreat 3; Hydro Pump costs Water ×2 + Colorless ×1 for 80 and adds 60 only when at least two extra Water Energy are attached beyond its attack cost. Exact Japanese card face, Japanese record, independent Japanese card entry and official National Pokédex checked.",
+        "ciRun": "47622126757",
+        "ciCommit": "236173ed6bc1a166edd372bec6121304779c1342"
       }
     }
   ]
