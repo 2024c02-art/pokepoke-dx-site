@@ -1132,6 +1132,154 @@
         "ciRun": "47618538735",
         "ciCommit": "a7dd45863f9f2fad583ff1cb151baa5eea457965"
       }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-031-to-a1-035-fire-runtime-regression.js"
+      ],
+      "printId": "A1-031",
+      "coveredEffects": [
+        "exact-print:メェークル A1-031 / Grass / HP70 / Basic / National Pokédex No.0672 / Fire Weakness +20 / Retreat 1",
+        "attack:ふいをつく",
+        "attack-cost:Colorless ×1",
+        "damage:40 on heads; zero damage and attack failure on tails",
+        "runtime:production parser emits coinCount:1 and coinFailDamageZero:true",
+        "runtime:production battle.attack tested for player and CPU with deterministic heads/tails",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/31/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/031",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647786",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0672",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-031 Skiddo is Grass, Basic, HP70, Fire Weakness, Retreat 1, Surprise Attack (Colorless ×1) for 40; on tails it does nothing. The exact Japanese print image, Japanese record, Game8 reference and official National Pokédex were checked. Production parser and player/CPU battle resolvers tested coin heads and tails.",
+        "ciRun": "47619317876",
+        "ciCommit": "68d90f8a93d09b9f2f1dbe4bf3612c7f8a4354e4"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-031-to-a1-035-fire-runtime-regression.js"
+      ],
+      "printId": "A1-032",
+      "coveredEffects": [
+        "exact-print:ゴーゴート A1-032 / Grass / HP120 / Stage 1 evolving from Skiddo / National Pokédex No.0673 / Fire Weakness +20 / Retreat 2",
+        "attack:はっぱカッター",
+        "attack-cost:Grass ×1 + Colorless ×2",
+        "damage:70",
+        "energy-gate:exact three-Energy payment required; one-short rejected",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/32/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/032",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647879",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0673",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-032 Gogoat is Grass, Stage 1 evolving from Skiddo, HP120, Fire Weakness, Retreat 2, Razor Leaf (Grass ×1 + Colorless ×2) for 70. Exact print details were checked against the Japanese card image, Japanese card record, Game8 and official National Pokédex; exact payment and production player/CPU battle resolution are covered.",
+        "ciRun": "47619317876",
+        "ciCommit": "68d90f8a93d09b9f2f1dbe4bf3612c7f8a4354e4"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-031-to-a1-035-fire-runtime-regression.js"
+      ],
+      "printId": "A1-033",
+      "coveredEffects": [
+        "exact-print:ヒトカゲ A1-033 / Fire / HP60 / Basic / National Pokédex No.0004 / Water Weakness +20 / Retreat 1",
+        "attack:ひのこ",
+        "attack-cost:Fire ×1",
+        "damage:30",
+        "effect:discardEnergy:1 / Fire",
+        "runtime:production parser and player/CPU battle.attack discard exactly one Fire Energy after damage",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/33/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/033",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647787",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0004",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-033 Charmander is Fire, Basic, HP60, Water Weakness, Retreat 1, Ember (Fire ×1) for 30, discarding one Fire Energy from itself. The exact Japanese print and National Pokédex No.0004 were checked against independent card data. Production parser and player/CPU battle resolver confirm damage followed by exactly one Fire Energy discard.",
+        "ciRun": "47619317876",
+        "ciCommit": "68d90f8a93d09b9f2f1dbe4bf3612c7f8a4354e4"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-031-to-a1-035-fire-runtime-regression.js"
+      ],
+      "printId": "A1-034",
+      "coveredEffects": [
+        "exact-print:リザード A1-034 / Fire / HP90 / Stage 1 evolving from Charmander / National Pokédex No.0005 / Water Weakness +20 / Retreat 2",
+        "attack:ほのおのツメ",
+        "attack-cost:Fire ×1 + Colorless ×2",
+        "damage:60",
+        "energy-gate:exact three-Energy payment required; one-short rejected",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/34/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/034",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647788",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0005",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-034 Charmeleon is Fire, Stage 1 evolving from Charmander, HP90, Water Weakness, Retreat 2, Fire Claws (Fire ×1 + Colorless ×2) for 60. The exact Japanese print details and official National Pokédex No.0005 were cross-checked; production exact Energy gate and player/CPU attack resolution are covered.",
+        "ciRun": "47619317876",
+        "ciCommit": "68d90f8a93d09b9f2f1dbe4bf3612c7f8a4354e4"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-031-to-a1-035-fire-runtime-regression.js"
+      ],
+      "printId": "A1-035",
+      "coveredEffects": [
+        "exact-print:リザードン A1-035 / Fire / HP150 / Stage 2 evolving from Charmeleon / National Pokédex No.0006 / Water Weakness +20 / Retreat 2",
+        "attack:ほのおのうず",
+        "attack-cost:Fire ×2 + Colorless ×2",
+        "damage:150",
+        "effect:discardEnergy:2 / Fire",
+        "runtime:production parser and player/CPU battle.attack discard exactly two Fire Energy while preserving two Colorless Energy",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/35/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/035",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647880",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0006",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-035 Charizard is Fire, Stage 2 evolving from Charmeleon, HP150, Water Weakness, Retreat 2, Fire Spin (Fire ×2 + Colorless ×2) for 150, discarding exactly two Fire Energy. The exact Japanese print, Japanese record and official National Pokédex No.0006 were cross-checked. Production parser and player/CPU resolver preserve the Colorless Energy while discarding the two Fire Energy.",
+        "ciRun": "47619317876",
+        "ciCommit": "68d90f8a93d09b9f2f1dbe4bf3612c7f8a4354e4"
+      }
     }
   ]
 }
