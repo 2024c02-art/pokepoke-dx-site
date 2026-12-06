@@ -21,7 +21,8 @@ const TARGET_SELECTION_GUARDS = [
     "if(pickKind==='oppBench'&&multiBenchTargetCount>1&&!hasExplicitAttackChoice){"
   ],
   [
-    "if(pickKind==='oppPokemon'&&!choice){",
+    // battle-attack-state.mjs rewrites this one guard before this patch runs.
+    "if(pickKind==='oppPokemon'&&!choice?.targetZone){",
     "if(pickKind==='oppPokemon'&&!hasExplicitAttackChoice){"
   ],
   [
@@ -52,7 +53,7 @@ export function patchAttackTargetChoicePrompt(html) {
       patched,
       needle,
       replacement,
-      'target selection guard'
+      'own multi-Bench Energy selection'
     );
   }
   return patched;
