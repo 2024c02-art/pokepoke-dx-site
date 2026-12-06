@@ -361,16 +361,18 @@ const assert = require('node:assert/strict');
   // Articuno Ice Beam: heads Paralyzes the opponent Active; tails applies no condition.
   for(const side of ['player','opp']){
     for(const scenario of [
-      {roll:0.1,expected:['Paralyzed'],label:'heads'},
-      {roll:0.9,expected:[],label:'tails'}
+      {roll:0.1,expectedStatus:'Paralyzed',label:'heads'},
+      {roll:0.9,expectedStatus:null,label:'tails'}
     ]){
       const {defender}=setBoards('A1-083',side,costs['A1-083']);
       const savedRandom=Math.random;
       Math.random=()=>scenario.roll;
       try{battle.attack(side,0);}finally{Math.random=savedRandom;}
       assert.equal(defender.hp,4940,'Ice Beam must deal 60 on '+scenario.label);
-      assert.deepEqual(defender.statusEffects,scenario.expected,
-        'Ice Beam must apply Paralyzed only on heads for '+side);
+      assert.equal(defender.status,scenario.expectedStatus,
+        'Ice Beam must set Paralyzed only on heads for '+side);
+      assert.deepEqual(defender.statusEffects,[],
+        'Ice Beam must not record Paralyzed as a Poison/Burn status effect');
     }
   }
 
