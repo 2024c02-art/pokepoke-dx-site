@@ -1568,6 +1568,149 @@
         "ciRun": "47620517680",
         "ciCommit": "97c35bcc419c70a03a6fffb1fe930b391118d46a"
       }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-046-to-a1-050-fire-runtime-regression.js",
+        "tests/moltres-inferno-dance-regression.js"
+      ],
+      "printId": "A1-046",
+      "coveredEffects": [
+        "exact-print:ファイヤー A1-046 / Fire / HP100 / Basic / National Pokédex No.0146 / Lightning Weakness +20 / Retreat 1",
+        "attack:ゴッドバード / Fire ×1 + Colorless ×2 / 130 damage",
+        "effect:coinCount:1 + coinFailDamageZero; tails causes attack failure and zero damage",
+        "runtime:production parser and battle.attack tested for heads damage 130 and tails failure",
+        "weakness:Lightning +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/46/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/046",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0146",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-046 Moltres is Fire, Basic, HP100, Lightning Weakness, Retreat 1. God Bird costs Fire ×1 + Colorless ×2 for 130; on coin tails the attack does nothing. The exact Japanese card record and print image were checked; production parser and attack resolver cover both coin outcomes and printed Lightning Weakness.",
+        "ciRun": "47621656918",
+        "ciCommit": "8194d6ef3edc3d660918a0a6c72b6d09eaac1cbe"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-046-to-a1-050-fire-runtime-regression.js",
+        "tests/moltres-inferno-dance-regression.js"
+      ],
+      "printId": "A1-047",
+      "coveredEffects": [
+        "exact-print:ファイヤーex A1-047 / Fire / HP140 / Basic / National Pokédex No.0146 / Lightning Weakness +20 / Retreat 2 / two-point Pokémon-ex",
+        "attack:れっかのまい / Fire ×1 / effect-only with three coin flips",
+        "effect:attach one Fire Energy from Energy Zone per heads to Benched Fire Pokémon, with arbitrary player-selected distribution",
+        "runtime:parser maps the exact three-coin rule to coinAttachEnergyDistributionFromZonePerHeads",
+        "runtime:player can allocate 2 heads as 1+1 to two different Fire Bench Pokémon; Water Bench is excluded",
+        "runtime:three heads CPU allocation to a Fire Bench Pokémon; tails attaches no Energy; original coin outcomes are preserved when resuming the attack",
+        "attack:ヒートブラスト / Fire ×1 + Colorless ×2 / 70 damage, player and CPU production resolver",
+        "ex-rule:production Knock Out resolver awards exactly two points",
+        "weakness:Lightning +20 by production damage calculator",
+        "print-data:corrected attack order and removed the incorrect numeric 0 from effect-only れっかのまい damage"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/47/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/047",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647881",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0146",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 and exact A1-047 Japanese card face. Moltres ex is Fire, HP140, Basic, Lightning Weakness, Retreat 2. れっかのまい costs Fire ×1, flips three coins, and attaches one Fire Energy from the Energy Zone per heads to Benched Fire Pokémon in any distribution. The previous Japanese detail cache reversed the two attacks and incorrectly showed 0 attack damage; guarded correction restores printed order and leaves れっかのまい effect-only. Production player/CPU resolver tests include arbitrary allocation, no re-roll on modal resume, tails, and Heat Blast 70. Ex Knock Out gives two points.",
+        "ciRun": "47621656918",
+        "ciCommit": "8194d6ef3edc3d660918a0a6c72b6d09eaac1cbe",
+        "runtimePatch": "functions/moltres-three-coin-energy-distribution.mjs"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-046-to-a1-050-fire-runtime-regression.js",
+        "tests/moltres-inferno-dance-regression.js"
+      ],
+      "printId": "A1-048",
+      "coveredEffects": [
+        "exact-print:クイタラン A1-048 / Fire / HP80 / Basic / National Pokédex No.0631 / Water Weakness +20 / Retreat 1",
+        "attack:かえん / Fire ×1 / 30 damage",
+        "runtime:production parser, exact Energy cost, player/CPU battle.attack",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/48/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/048",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0631",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-048 Heatmor is Fire, Basic, HP80, Water Weakness, Retreat 1; Combustion costs Fire ×1 for 30. The Japanese print record and card face confirm the fields. Production parser, player/CPU attack resolver, exact payment and Weakness are covered.",
+        "ciRun": "47621656918",
+        "ciCommit": "8194d6ef3edc3d660918a0a6c72b6d09eaac1cbe"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-046-to-a1-050-fire-runtime-regression.js",
+        "tests/moltres-inferno-dance-regression.js"
+      ],
+      "printId": "A1-049",
+      "coveredEffects": [
+        "exact-print:ヤトウモリ A1-049 / Fire / HP60 / Basic / National Pokédex No.0757 / Water Weakness +20 / Retreat 1",
+        "attack:ひっかく / Fire ×1 / 20 damage",
+        "runtime:production parser, exact Energy cost, player/CPU battle.attack",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/49/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/049",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0757",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-049 Salandit is Fire, Basic, HP60, Water Weakness, Retreat 1; Scratch costs Fire ×1 for 20. Exact Japanese print record and card face were checked. Production parser, player/CPU battle resolver, Energy gate and Weakness are covered.",
+        "ciRun": "47621656918",
+        "ciCommit": "8194d6ef3edc3d660918a0a6c72b6d09eaac1cbe"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-046-to-a1-050-fire-runtime-regression.js",
+        "tests/moltres-inferno-dance-regression.js"
+      ],
+      "printId": "A1-050",
+      "coveredEffects": [
+        "exact-print:エンニュート A1-050 / Fire / HP90 / Stage 1 from Salandit / National Pokédex No.0758 / Water Weakness +20 / Retreat 1",
+        "attack:ほのおのツメ / Fire ×1 + Colorless ×1 / 60 damage",
+        "runtime:production parser, exact Energy cost, player/CPU battle.attack",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/50/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/050",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0758",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-050 Salazzle is Fire, Stage 1 from Salandit, HP90, Water Weakness, Retreat 1; Fire Claws costs Fire ×1 + Colorless ×1 for 60. Exact Japanese print and National Pokédex No.0758 verified. Production parser and player/CPU attack resolver cover Energy payment, damage and Weakness.",
+        "ciRun": "47621656918",
+        "ciCommit": "8194d6ef3edc3d660918a0a6c72b6d09eaac1cbe"
+      }
     }
   ]
 }
