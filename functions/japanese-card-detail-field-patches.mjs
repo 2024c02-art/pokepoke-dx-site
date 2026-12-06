@@ -85,6 +85,38 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 15,
     weaknessValue: "+20"
   },
+  // A1-011 through A1-015 are checked against the exact Japanese A1 print pages.
+  "A1-011": {
+    nameJa: "ナゾノクサ",
+    nationalDexNumber: 43,
+    weaknessValue: "+20"
+  },
+  "A1-012": {
+    nameJa: "クサイハナ",
+    nationalDexNumber: 44,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-013": {
+    nameJa: "ラフレシア",
+    nationalDexNumber: 45,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無"]
+  },
+  "A1-014": {
+    nameJa: "パラス",
+    nationalDexNumber: 46,
+    weaknessValue: "+20"
+  },
+  "A1-015": {
+    nameJa: "パラセクト",
+    nationalDexNumber: 47,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
