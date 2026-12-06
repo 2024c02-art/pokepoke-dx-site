@@ -2291,3 +2291,15 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - The existing Ilima / Kai / Iono runtime regression continues to cover Ilima's return-to-hand and attached-card handling, Kai's 40-damage healing on Water-Energy-bearing Pokémon, and Iono's same-count hand shuffle/redraw in both local and online play.
 - Validation: full GitHub Actions regression suite passed on `main` in [run 47250889591](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47250889591). The separate Rare Candy A3-144 effect-comparison warning recorded above remains outside this six-print Trainer cleanup.
 
+
+
+## Japanese print-data batch — A4-069 to A4-084（2026-12-06）
+
+- Added guarded detail patches for 16 consecutive A4 Japanese prints: デンリュウ through アンノーン.
+- Confirmed each print against its matching Japanese card-face image and an independent Japanese card-reference page; completed National Pokédex number, exact Weakness (including printed no-Weakness cases), Retreat Cost/icons, attack Energy cost, damage notation, and full attack effect.
+- Added exact Japanese Ability text for A4-080 トゲキッス（てんのしゅくふく）, A4-083 エーフィex（サイコヒール）, and A4-084 アンノーン（GUARD [ガード]）.
+- Added `tests/card-japanese-detail-a4-069-084-regression.js`, a single 16-print field regression that checks exact IDs, Japanese names, HP/type/stage, National Pokédex numbers, Weakness, Retreat, attack name/cost/damage/effect, Ability text, and rejection of unexpected previous Weakness/Retreat values.
+- The latest gameplay-support audit (run 47651331247, main commit 1b688637c704387ec2f2c4b23a9a3d766bc3af5d) classifies A4-069 through A4-083 as eligible with no parser candidates. A4-084 remains blocked by its GUARD Ability; the new Japanese text patch does not claim to implement that battle Ability.
+- **This is a Japanese print-data completion batch, not 16 strict complete passes.** No strict-pass manifest entries are added here; production battle regressions and the unresolved A4-084 Ability must be reviewed separately.
+- Japanese card records: https://www.pokemontcgpocket.app/ja/card/A4-069, https://www.pokemontcgpocket.app/ja/card/A4-070, https://www.pokemontcgpocket.app/ja/card/A4-071, https://www.pokemontcgpocket.app/ja/card/A4-072, https://www.pokemontcgpocket.app/ja/card/A4-073, https://www.pokemontcgpocket.app/ja/card/A4-074, https://www.pokemontcgpocket.app/ja/card/A4-075, https://www.pokemontcgpocket.app/ja/card/A4-076, https://www.pokemontcgpocket.app/ja/card/A4-077, https://www.pokemontcgpocket.app/ja/card/A4-078, https://www.pokemontcgpocket.app/ja/card/A4-079, https://www.pokemontcgpocket.app/ja/card/A4-080, https://www.pokemontcgpocket.app/ja/card/A4-081, https://www.pokemontcgpocket.app/ja/card/A4-082, https://www.pokemontcgpocket.app/ja/card/A4-083, https://www.pokemontcgpocket.app/ja/card/A4-084.
+- Matching card-face image pattern: `https://game.pokemontcgpocket.app/ja/tcgp/A4/{069–084}/high.webp`.

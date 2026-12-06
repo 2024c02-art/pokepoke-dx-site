@@ -1053,6 +1053,230 @@ const japaneseCardDetailFieldPatches = {
     attacks: [{ name: "エレキック", cost: { "雷": 2 }, damage: "50", effect: "" }]
   },
 
+  // A4-069 to A4-084: Japanese print-face audit batch, 2026-12-06.
+  "A4-069": {
+    nationalDexNumber: 181,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "かみなりパンチ",
+      cost: { "雷": 2 },
+      damage: "80+",
+      effect: "コインを1回投げオモテなら、40ダメージ追加。ウラなら、このポケモンにも20ダメージ。"
+    }]
+  },
+  "A4-070": {
+    nationalDexNumber: 239,
+    weaknessText: "—",
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "ぴりぴりショット",
+      cost: { "無": 1 },
+      damage: "",
+      effect: "相手のベンチポケモン1匹に20ダメージ。"
+    }]
+  },
+  "A4-071": {
+    nationalDexNumber: 243,
+    weaknessText: "闘",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "かみなり",
+      cost: { "雷": 1, "無": 1 },
+      damage: "70",
+      effect: "このポケモンにも20ダメージ。"
+    }]
+  },
+  "A4-072": {
+    nationalDexNumber: 587,
+    weaknessText: "雷",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "らくらい",
+      cost: { "雷": 1 },
+      damage: "40",
+      effect: "自分のベンチポケモン1匹にも10ダメージ。"
+    }]
+  },
+  "A4-073": {
+    nationalDexNumber: 79,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "ねむる",
+      cost: { "無": 1 },
+      damage: "",
+      effect: "このポケモンをねむりにする。このポケモンのHPを30回復。"
+    }]
+  },
+  "A4-074": {
+    nationalDexNumber: 199,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "サイコキネシス",
+      cost: { "超": 1, "無": 1 },
+      damage: "10+",
+      effect: "相手のバトルポケモンのエネルギーの数×30ダメージ追加。"
+    }]
+  },
+  "A4-075": {
+    nationalDexNumber: 238,
+    weaknessText: "—",
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    attacks: [{
+      name: "ぞわぞわウェーブ",
+      cost: { "無": 1 },
+      damage: "20×",
+      effect: "相手のバトルポケモンのエネルギーの数×20ダメージ。"
+    }]
+  },
+  "A4-076": {
+    nationalDexNumber: 124,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "メロメロアタック",
+      cost: { "超": 1, "無": 1 },
+      damage: "30",
+      effect: "コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。"
+    }]
+  },
+  "A4-077": {
+    nationalDexNumber: 173,
+    weaknessText: "—",
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "きらきらコール",
+      cost: { "無": 1 },
+      damage: "",
+      effect: "自分の山札からポケモンをランダムに1枚、手札に加える。"
+    }]
+  },
+  "A4-078": {
+    nationalDexNumber: 175,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "あまえる",
+      cost: { "無": 1 },
+      damage: "",
+      effect: "次の相手の番、このワザを受けたポケモンが使うワザのダメージを-20する。"
+    }]
+  },
+  "A4-079": {
+    nationalDexNumber: 176,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "スピードひこう",
+      cost: { "無": 2 },
+      damage: "30",
+      effect: ""
+    }]
+  },
+  "A4-080": {
+    nationalDexNumber: 468,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "マジカルショット",
+      cost: { "超": 1, "無": 2 },
+      damage: "70",
+      effect: ""
+    }]
+  },
+  "A4-081": {
+    nationalDexNumber: 177,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "つつく",
+      cost: { "超": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+  "A4-082": {
+    nationalDexNumber: 178,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{
+      name: "ライフダウン",
+      cost: { "超": 2 },
+      damage: "",
+      effect: "コインを1回投げオモテなら、相手のバトルポケモンの残りHPを10にする。"
+    }]
+  },
+  "A4-083": {
+    nationalDexNumber: 196,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "ちょうねんりき",
+      cost: { "超": 2 },
+      damage: "80",
+      effect: ""
+    }]
+  },
+  "A4-084": {
+    nationalDexNumber: 201,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "めざめるパワー",
+      cost: { "無": 1 },
+      damage: "20",
+      effect: ""
+    }]
+  },
+
   "A4-041": {
     nameJa: "タッツー",
     nationalDexNumber: 116,
