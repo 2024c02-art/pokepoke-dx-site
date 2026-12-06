@@ -310,8 +310,8 @@ const assert = require('node:assert/strict');
         'Sleep must remain active before retreat is attempted');
       assert.ok(retreatToasts.some(message => message.includes('ねむり状態のためにげられません')),
         'a sleeping Active Pokémon must not be allowed to retreat in the production retreat handler');
-      assert.equal(defender.energies.length, 0,
-        'a refused retreat while asleep must not discard any Energy');
+      assert.deepEqual(defender.energies, ['Colorless'],
+        'a refused retreat while asleep must not discard the Energy attached to make its attack otherwise payable');
 
       // A CPU-side Vileplume attack uses the same production status-resolution path.
       const cpuAttacker = {
