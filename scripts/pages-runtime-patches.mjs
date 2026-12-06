@@ -69,7 +69,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['pack card-data loader', patchPackDataProxyRuntime],
     ['pack catalogue runtime', patchPackCatalogueRuntime],
     ['cached pack-to-card index', patchPackCardIndex],
-    ['cached deck-builder card filtering', patchDeckBuilderFilterCache],
     ['card catalogue set-key normalization', patchCardCatalogueSetKeyNormalization],
     ['pack opening request cancellation', patchPackOpenCancellation],
     ['supplemental card data parser method binding', patchSupplementalCardDataParserBinding],
@@ -88,5 +87,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['Alolan Muk Basic Pokémon Ability suppression', patchBasicPokemonAbilitySuppression],
     ['two-type Energy discard', patchTwoTypeEnergyDiscard],
     ['coin-gated Energy Zone attachment', patchCoinEnergyAttachment],
-    ['Moltres ex three-coin Bench Energy distribution', patchMoltresThreeCoinEnergyDistribution]
+    ['Moltres ex three-coin Bench Energy distribution', patchMoltresThreeCoinEnergyDistribution],
+    // Apply filter memoization last so earlier runtime patches can still replace the original render filter.
+    ['cached deck-builder card filtering', patchDeckBuilderFilterCache]
   ];
