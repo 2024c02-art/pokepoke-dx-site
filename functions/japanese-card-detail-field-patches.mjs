@@ -1294,6 +1294,203 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  // A4-085 through A4-100 checked against matching Japanese card-face and independent card references.
+  "A4-085": {
+    nameJa: "アンノーン",
+    nationalDexNumber: 201,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "めざめるパワー", cost: { "無": 1 }, damage: "20", effect: "" }]
+  },
+  "A4-086": {
+    nameJa: "ソーナンス",
+    nationalDexNumber: 202,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "つよめにかえす",
+      cost: { "超": 1, "無": 1 },
+      damage: "30+",
+      effect: "前の相手の番、このポケモンがバトル場でワザのダメージを受けていたなら、50ダメージ追加。"
+    }]
+  },
+  "A4-087": {
+    nameJa: "キリンリキ",
+    nationalDexNumber: 203,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{
+      name: "サイケこうせん",
+      cost: { "超": 1, "無": 2 },
+      damage: "50",
+      effect: "相手のバトルポケモンをこんらんにする。"
+    }]
+  },
+  "A4-088": {
+    nameJa: "ブルー",
+    nationalDexNumber: 209,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "ぶつかる", cost: { "超": 1 }, damage: "20", effect: "" }]
+  },
+  "A4-089": {
+    nameJa: "グランブル",
+    nationalDexNumber: 210,
+    weaknessText: "鋼",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "ワイルドタックル",
+      cost: { "超": 2, "無": 1 },
+      damage: "100",
+      effect: "このポケモンにも20ダメージ。"
+    }]
+  },
+  "A4-090": {
+    nameJa: "ムンナ",
+    nationalDexNumber: 517,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{ name: "サイコショット", cost: { "超": 1 }, damage: "20", effect: "" }]
+  },
+  "A4-091": {
+    nameJa: "ムシャーナ",
+    nationalDexNumber: 518,
+    weaknessText: "悪",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ゆめみのまい",
+      cost: { "超": 1, "無": 1 },
+      damage: "60",
+      effect: "おたがいのバトルポケモンをねむりにする。"
+    }]
+  },
+  "A4-092": {
+    nameJa: "イワーク",
+    nationalDexNumber: 95,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{ name: "ずつき", cost: { "無": 3 }, damage: "50", effect: "" }]
+  },
+  "A4-093": {
+    nameJa: "ウソッキー",
+    nationalDexNumber: 185,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{ name: "いわおとし", cost: { "闘": 2 }, damage: "50", effect: "" }]
+  },
+  "A4-094": {
+    nameJa: "グライガー",
+    nationalDexNumber: 207,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "かっくう", cost: { "無": 1 }, damage: "10", effect: "" }]
+  },
+  "A4-095": {
+    nameJa: "グライオン",
+    nationalDexNumber: 472,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 1,
+    retreatEnergyIcons: ["無"],
+    attacks: [{ name: "するどいキバ", cost: { "無": 2 }, damage: "60", effect: "" }]
+  },
+  "A4-096": {
+    nameJa: "ウリムー",
+    nationalDexNumber: 220,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{ name: "どろかけ", cost: { "闘": 1, "無": 1 }, damage: "30", effect: "" }]
+  },
+  "A4-097": {
+    nameJa: "イノムー",
+    nationalDexNumber: 221,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{ name: "とびだしヘッド", cost: { "闘": 2, "無": 1 }, damage: "70", effect: "" }]
+  },
+  "A4-098": {
+    nameJa: "マンムー",
+    nationalDexNumber: 473,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 4,
+    retreatEnergyIcons: ["無", "無", "無", "無"],
+    attacks: [{
+      name: "じしん",
+      cost: { "闘": 3, "無": 1 },
+      damage: "160",
+      effect: "自分のベンチポケモン全員にも20ダメージ。"
+    }]
+  },
+  "A4-099": {
+    nameJa: "ゴマゾウ",
+    nationalDexNumber: 231,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 2,
+    retreatEnergyIcons: ["無", "無"],
+    attacks: [{
+      name: "とつげき",
+      cost: { "闘": 1 },
+      damage: "30",
+      effect: "このポケモンにも10ダメージ。"
+    }]
+  },
+  "A4-100": {
+    nameJa: "ドンファンex",
+    nationalDexNumber: 232,
+    weaknessText: "草",
+    weaknessValue: "+20",
+    replaceWeaknessText: ["+20"],
+    retreatCost: 3,
+    retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{
+      name: "ギガントプレス",
+      cost: { "闘": 1 },
+      damage: "50+",
+      effect: "追加で闘エネルギーが2個ついているなら、60ダメージ追加。"
+    }]
+  },
+
   "A4-041": {
     nameJa: "タッツー",
     nationalDexNumber: 116,
