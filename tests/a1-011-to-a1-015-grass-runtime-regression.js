@@ -189,9 +189,13 @@ const assert = require('node:assert/strict');
   const applySpecialCondition = new Function('CARD_MAP', 'getCardDisplayName',
     'return ({' + method('applySpecialCondition') + '}).applySpecialCondition;'
   )(CARD_MAP, card => card?.jpName || card?.name || 'ポケモン');
+  const retreatToasts = [];
   const initiateRetreat = new Function('ui',
     'return ({' + method('initiateRetreat') + '}).initiateRetreat;'
-  )({ toast() {}, openSelectModal() {} });
+  )({
+    toast(message) { retreatToasts.push(String(message)); },
+    openSelectModal() {}
+  });
 
   const uiToasts = [];
   const ui = { toast(message) { uiToasts.push(String(message)); }, openSelectModal() {} };
@@ -304,7 +308,7 @@ const assert = require('node:assert/strict');
       battle.initiateRetreat();
       assert.equal(defender.status, 'Asleep',
         'Sleep must remain active before retreat is attempted');
-      assert.ok(uiToasts.some(message => message.includes('ねむり状態のためにげられません')),
+      assert.ok(retreatToasts.some(message => message.includes('ねむり状態のためにげられません')),
         'a sleeping Active Pokémon must not be allowed to retreat in the production retreat handler');
       assert.equal(defender.energies.length, 0,
         'a refused retreat while asleep must not discard any Energy');
