@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="2e78b96e6ed2dbbf5ee7978f9e30bb84f105b528">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="1b4844e90f8467d18bfdad8be70008a03d08512f">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -119058,7 +119058,11 @@ const PACK_CATALOG_DATA = {
           }
         }
         if (Object.prototype.hasOwnProperty.call(patch, 'hp')) {
-          if (card.hp != null && Number(card.hp) !== Number(patch.hp)) throw new Error('Conflicting HP value for ' + id + '.');
+          const canReplace = Array.isArray(patch.replaceHpFrom) &&
+            patch.replaceHpFrom.some(previous => Number(previous) === Number(card.hp));
+          if (card.hp != null && Number(card.hp) !== Number(patch.hp) && !canReplace) {
+            throw new Error('Conflicting HP value for ' + id + '.');
+          }
           card.hp = Number(patch.hp);
         }
         if (Object.prototype.hasOwnProperty.call(patch, 'nationalDexNumber')) {
