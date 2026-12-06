@@ -4,15 +4,15 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 
 (async()=>{
-  const {patchAttackEffectInitializationOrder}=await import('../functions/attack-effect-initialization-order.mjs');
-  const {patchOctilleryAttackFailure}=await import('../functions/octillery-attack-failure.mjs');
-  const {patchBattleAttackAvailability}=await import('../functions/battle-attack-availability.mjs');
-  const {patchBattleAttackState}=await import('../functions/battle-attack-state.mjs');
-  const {patchTimeRecallAttacks}=await import('../functions/time-recall.mjs');
+  const {HTML_RUNTIME_PATCHES}=await import('../scripts/pages-runtime-patches.mjs');
   const {patchVictoryStarReroll,MARKER}=await import('../functions/victory-star.mjs');
   const source=fs.readFileSync('index.html','utf8');
-  const prepared=patchOctilleryAttackFailure(patchBattleAttackState(patchBattleAttackAvailability(patchAttackEffectInitializationOrder(source))));
-  const html=patchVictoryStarReroll(patchTimeRecallAttacks(prepared));
+  let prepared=source;
+  for(const [name,applyPatch] of HTML_RUNTIME_PATCHES){
+    if(name==='Victory Star coin reroll')break;
+    prepared=applyPatch(prepared);
+  }
+  const html=patchVictoryStarReroll(prepared);
 
   assert.notEqual(html,source,'Victory Star patch must apply');
   assert.ok(html.includes(MARKER),'patched HTML must contain an idempotence marker');
