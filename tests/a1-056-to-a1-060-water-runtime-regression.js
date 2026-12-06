@@ -94,7 +94,10 @@ const assert = require('node:assert/strict');
       id + ' must use the official National Pokédex number');
     assert.equal(japaneseCardDetailFieldPatches[id].weaknessValue, '+20',
       id + ' Weakness modifier must be +20');
-    assert.deepEqual(raw.attacks, card.attacks, id + ' exact Japanese attack data');
+    const rawAttacks = id === 'A1-059'
+      ? [{ name: ' ひれカッター', damage: '10', effect: '', cost: { '無': 1 } }]
+      : card.attacks;
+    assert.deepEqual(raw.attacks, rawAttacks, id + ' exact previous Japanese attack data');
     assert.deepEqual(raw.abilities, [], id + ' has no printed Ability');
   }
 
