@@ -18,6 +18,7 @@ import { patchNextTurnTeamAttackBonus } from '../functions/next-turn-team-attack
 import { patchPackDataProxyRuntime } from '../functions/pack-data-proxy-runtime.mjs';
 import { patchPackCatalogueRuntime } from '../functions/pack-catalogue-runtime.mjs';
 import { patchPackCardIndex } from '../functions/pack-card-index.mjs';
+import { patchDeckBuilderFilterCache } from '../functions/deck-builder-filter-cache.mjs';
 import { patchCardCatalogueSetKeyNormalization } from '../functions/card-catalogue-set-key-normalization.mjs';
 import { patchCelesteelaUltraThrusters } from '../functions/celesteela-ultra-thrusters.mjs';
 import { patchActiveDarknessRetreatReduction } from '../functions/bombirdier-retreat-reduction.mjs';
@@ -68,6 +69,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['pack card-data loader', patchPackDataProxyRuntime],
     ['pack catalogue runtime', patchPackCatalogueRuntime],
     ['cached pack-to-card index', patchPackCardIndex],
+    ['cached deck-builder card filtering', patchDeckBuilderFilterCache],
     ['card catalogue set-key normalization', patchCardCatalogueSetKeyNormalization],
     ['pack opening request cancellation', patchPackOpenCancellation],
     ['supplemental card data parser method binding', patchSupplementalCardDataParserBinding],
