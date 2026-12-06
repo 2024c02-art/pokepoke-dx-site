@@ -84,7 +84,7 @@ export function patchTimeRecallAttacks(html) {
   // Replace the whole Active attack-menu block by its stable surrounding markers instead of
   // depending on the exact button template string.
   const attackUiStart = "          if (z === 'active' && this.o.active) {";
-  const attackUiEnd = "\n          }\n        }\n        ui.openCardModal(c, act, prevList, fieldStatusHtml);";
+  const attackUiEnd = "\n          }\n        }\n        ui.openCardModal(c, act, prevList, fieldStatusHtml";
   const attackUiStartIndex = patched.indexOf(attackUiStart);
   const attackUiEndIndex = attackUiStartIndex < 0 ? -1 : patched.indexOf(attackUiEnd, attackUiStartIndex);
   const secondAttackUi = attackUiStartIndex < 0 ? -1 : patched.indexOf(attackUiStart, attackUiStartIndex + attackUiStart.length);
@@ -107,7 +107,7 @@ export function patchTimeRecallAttacks(html) {
     "            });",
     "          }"
   ].join("\n");
-  patched = patched.slice(0,attackUiStartIndex)+newAttackUi+patched.slice(attackUiEndIndex+attackUiEnd.length-("\n        }\n        ui.openCardModal(c, act, prevList, fieldStatusHtml);").length);
+  patched = patched.slice(0,attackUiStartIndex)+newAttackUi+patched.slice(attackUiEndIndex+"\n          }".length);
 
 
 
