@@ -372,6 +372,156 @@
         "ciRun": "47522027822",
         "ciCommit": "3ba82a0fc911a4848b31f92a32fb2d500233937a"
       }
+    },
+    {
+      "printId": "A1-005",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:キャタピー A1-005 / 草 / HP50 / たね / No.0010 / 炎弱点+20 / にげる1",
+        "attack:ともだちをさがす",
+        "attack-cost:無色エネルギー1",
+        "effect:山札から草ポケモンをランダムに1枚、手札に加える",
+        "effect-only:no numeric attack damage; former embedded damage 0 corrected to blank",
+        "runtime:production parseGenericEffect returns searchRandomCardInDeck / hand / Grass / Pokémon",
+        "runtime:production battle.attack invokes resolveRandomDeckSearch and adds only Grass Pokémon to hand",
+        "energy-gate:Colorless ×1 required",
+        "weakness:Fire +20 on incoming Active damage",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-005-to-a1-010-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/05/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-005",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0010",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-005 キャタピー is a Grass Pokémon, Basic, HP 50, Fire Weakness, Retreat 1, ともだちをさがす (Colorless ×1) for 効果のみ（印字ダメージなし）, with no Ability. Japanese card-face, Japanese card record, Grass card-list entry, and official National Pokédex number were cross-checked.",
+        "ciRun": "47615840593",
+        "ciCommit": "ea6b52123f852d2e8f34b4f84ef5453f391c6935"
+      }
+    },
+    {
+      "printId": "A1-006",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:トランセル A1-006 / 草 / HP80 / 1進化 / No.0011 / 炎弱点+20 / にげる2",
+        "attack:むしくい",
+        "attack-cost:無色エネルギー2",
+        "damage:30",
+        "energy-gate:Colorless ×2; one Energy is insufficient",
+        "weakness:Fire +20 on incoming Active damage",
+        "retreat-display:two printed Colorless icons corrected from one-icon cache",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-005-to-a1-010-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/06/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-006",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0011",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-006 トランセル is a Grass Pokémon, Stage 1, HP 80, Fire Weakness, Retreat 2, むしくい (Colorless ×2) for 30, with no Ability. Japanese card-face, Japanese card record, Grass card-list entry, and official National Pokédex number were cross-checked.",
+        "ciRun": "47615840593",
+        "ciCommit": "ea6b52123f852d2e8f34b4f84ef5453f391c6935"
+      }
+    },
+    {
+      "printId": "A1-008",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ビードル A1-008 / 草 / HP50 / たね / No.0013 / 炎弱点+20 / にげる1",
+        "attack:チクチクさす",
+        "attack-cost:草エネルギー1",
+        "damage:20",
+        "energy-gate:Grass ×1; missing Energy is rejected",
+        "weakness:Fire +20 on incoming Active damage",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-005-to-a1-010-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/08/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-008",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0013",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-008 ビードル is a Grass Pokémon, Basic, HP 50, Fire Weakness, Retreat 1, チクチクさす (Grass ×1) for 20, with no Ability. Japanese card-face, Japanese card record, Grass card-list entry, and official National Pokédex number were cross-checked.",
+        "ciRun": "47615840593",
+        "ciCommit": "ea6b52123f852d2e8f34b4f84ef5453f391c6935"
+      }
+    },
+    {
+      "printId": "A1-009",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:コクーン A1-009 / 草 / HP80 / 1進化 / No.0014 / 炎弱点+20 / にげる2",
+        "attack:むしくい",
+        "attack-cost:草エネルギー1",
+        "damage:30",
+        "energy-gate:Grass ×1; missing Energy is rejected",
+        "weakness:Fire +20 on incoming Active damage",
+        "retreat-display:two printed Colorless icons corrected from one-icon cache",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-005-to-a1-010-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/09/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-009",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0014",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-009 コクーン is a Grass Pokémon, Stage 1, HP 80, Fire Weakness, Retreat 2, むしくい (Grass ×1) for 30, with no Ability. Japanese card-face, Japanese card record, Grass card-list entry, and official National Pokédex number were cross-checked.",
+        "ciRun": "47615840593",
+        "ciCommit": "ea6b52123f852d2e8f34b4f84ef5453f391c6935"
+      }
+    },
+    {
+      "printId": "A1-010",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:スピアー A1-010 / 草 / HP120 / 2進化 / No.0015 / 炎弱点+20 / にげる1",
+        "attack:するどいはり",
+        "attack-cost:草エネルギー1",
+        "damage:70",
+        "energy-gate:Grass ×1; missing Energy is rejected",
+        "weakness:Fire +20 on incoming Active damage",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-005-to-a1-010-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/10/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-010",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0015",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-010 スピアー is a Grass Pokémon, Stage 2, HP 120, Fire Weakness, Retreat 1, するどいはり (Grass ×1) for 70, with no Ability. Japanese card-face, Japanese card record, Grass card-list entry, and official National Pokédex number were cross-checked.",
+        "ciRun": "47615840593",
+        "ciCommit": "ea6b52123f852d2e8f34b4f84ef5453f391c6935"
+      }
     }
   ]
 }
