@@ -62,10 +62,10 @@ export function patchDeckBuilderFilterCache(html) {
 ${renderAnchor}`;
   patched = replaceExactlyOnce(patched, renderAnchor, filterMethod, 'deck builder filtered-card cache method');
 
-  const filteredLines = patched.split('\\n');
+  const filteredLines = patched.split('\n');
   const filterLineIndexes = [];
   for (let index = 0; index < filteredLines.length; index++) {
-    if (/^\\s*const filtered = CARDS\\.filter\\(c => \\{.*\\}\\);$/.test(filteredLines[index])) {
+    if (/^\s*const filtered = CARDS\.filter\(c => \{.*\}\);$/.test(filteredLines[index])) {
       filterLineIndexes.push(index);
     }
   }
@@ -73,9 +73,9 @@ ${renderAnchor}`;
     throw new Error('Expected one post-verification deck filter line; found ' + filterLineIndexes.length + '.');
   }
   const filterLineIndex = filterLineIndexes[0];
-  const indentation = filteredLines[filterLineIndex].match(/^\\s*/)[0];
+  const indentation = filteredLines[filterLineIndex].match(/^\s*/)[0];
   filteredLines[filterLineIndex] = indentation + 'const filtered = this.getFilteredCards(q);';
-  patched = filteredLines.join('\\n');
+  patched = filteredLines.join('\n');
 
   return patched;
 }
