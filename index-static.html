@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="0ab6fcadf90bd1fa47b70638dd457d24c74af707">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="96cdf5745425d71d460fa9a045d6366e806914db">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -124179,6 +124179,8 @@ resolveMoltresAbility(side, sourceZ, sourceI, energyCount = null, benchIndex = n
           }
         }
 
+        /* attack target choice prompt preservation patch v1 */
+        const hasExplicitAttackChoice=!!choice&&Object.keys(choice).some(key=>key!=='attackStatusResolved');
         choice={...(choice||{}),attackStatusResolved:true};
         let atk = declaredAtk;
         if (copiesOpponentActiveAttack && declaredAtk.genericEffect?.copyOpponentActiveAttackIfHeads === true && copiedAttackIdx === null && !this.flipCopyAttackCoin(attC)) copiedAttackIdx = -2;
@@ -124215,7 +124217,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
 
         const pickKind = genericOpponentPokemonDamage>0 ? 'oppPokemon' : (genericSelfPokemonDamageTarget>0||genericHealOwnPokemonTarget>0) ? 'ownPokemon' : (atk.fx === 'bench_snipe30' || genericBenchDamage>0) ? 'oppBench' : (atk.fx === 'metal_turbo' || atk.genericEffect?.switchSelf || atk.genericEffect?.selfBenchDamageTarget>0 || atk.genericEffect?.attachEnergyTarget==='bench' || atk.genericEffect?.attachEnergyTarget==='multiBench' || atk.genericEffect?.moveEnergyToBench) ? 'ownBench' : null;
         const multiBenchTargetCount=Math.max(1,Math.min(3,Number(atk.genericEffect?.benchDamageCount||atk.genericEffect?.attachEnergyTargetCount)||1));
-        if(pickKind==='ownBench'&&atk.genericEffect?.attachEnergyTarget==='multiBench'&&!choice){
+        if(pickKind==='ownBench'&&atk.genericEffect?.attachEnergyTarget==='multiBench'&&!hasExplicitAttackChoice){
           const candidates=s.bench.map((inst,index)=>({inst,index})).filter(item=>(!atk.genericEffect?.attachEnergyPokemonType||CARD_MAP[item.inst.cardId]?.type===atk.genericEffect.attachEnergyPokemonType)&&(!atk.genericEffect?.attachEnergyPokemonStage||CARD_MAP[item.inst.cardId]?.stage===atk.genericEffect.attachEnergyPokemonStage));
           const required=Math.min(multiBenchTargetCount,candidates.length);
           if(!candidates.length)choice={benches:[],targetSide:'self'};
@@ -124231,7 +124233,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
             choice={benches:candidates.slice(0,multiBenchTargetCount).map(item=>item.index),targetSide:'self'};
           }
         }
-        if(pickKind==='oppBench'&&multiBenchTargetCount>1&&!choice){
+        if(pickKind==='oppBench'&&multiBenchTargetCount>1&&!hasExplicitAttackChoice){
           const candidates=opp.bench.map((inst,index)=>({inst,index}));
           if(!candidates.length)choice={benches:[]};
           else if(side==='player'){
@@ -124252,7 +124254,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
             choice={benches:selected};
           }
         }
-        if(pickKind==='oppPokemon'&&!choice?.targetZone){
+        if(pickKind==='oppPokemon'&&!hasExplicitAttackChoice){
           const requiresDamage=!!atk.genericEffect?.opponentPokemonDamageRequiresDamage;
           const targets=[...(opp.active?[{z:'active',i:0,inst:opp.active}]:[]),...opp.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>!requiresDamage||t.inst.hp<t.inst.maxHp);
           if(!targets.length) choice={targetZone:null,targetIndex:-1};
@@ -124273,7 +124275,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
             choice={targetZone:target.z,targetIndex:target.i};
           }
         }
-        if(pickKind==='ownPokemon'&&!choice){
+        if(pickKind==='ownPokemon'&&!hasExplicitAttackChoice){
           const targets=[...(s.active?[{z:'active',i:0,inst:s.active}]:[]),...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>(genericHealOwnPokemonTarget>0?Number(t.inst.hp)<Number(t.inst.maxHp):true)&&(atk.genericEffect?.healOwnPokemonTargetZone!=='bench'||t.z==='bench'));
           if(!targets.length)choice={targetZone:null,targetIndex:-1};
           else if(targets.length===1)choice={targetZone:targets[0].z,targetIndex:targets[0].i};
@@ -124293,7 +124295,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
             choice={targetZone:target.z,targetIndex:target.i};
           }
         }
-        if(pickKind&&pickKind!=='oppPokemon'&&pickKind!=='ownPokemon'&&!choice){
+        if(pickKind&&pickKind!=='oppPokemon'&&pickKind!=='ownPokemon'&&!hasExplicitAttackChoice){
           const list = (pickKind === 'oppBench' ? opp.bench : s.bench).map((b,bi)=>({...b,_targetIndex:bi})).filter(b=>pickKind==='oppBench'||((!atk.genericEffect?.attachEnergyPokemonType||CARD_MAP[b.cardId]?.type===atk.genericEffect.attachEnergyPokemonType)&&(!atk.genericEffect?.attachEnergyPokemonStage||CARD_MAP[b.cardId]?.stage===atk.genericEffect.attachEnergyPokemonStage)&&(!atk.genericEffect?.switchSelfBenchPokemonType||CARD_MAP[b.cardId]?.type===atk.genericEffect.switchSelfBenchPokemonType)));
           if (list.length === 0) choice = { bench: -1 };
           else if (list.length === 1) choice = { bench: list[0]._targetIndex };
