@@ -129,7 +129,11 @@ const assert = require('node:assert/strict');
     'A1-013': { id: 'A1-013', name: 'Vileplume', jpName: 'ラフレシア', category: 'Pokemon', type: 'Grass', stage: 'Stage2', hp: 140, retreat: 3, weakness: 'Fire', evolvesFrom: 'Gloom', attacks: [] },
     'A1-014': { id: 'A1-014', name: 'Paras', jpName: 'パラス', category: 'Pokemon', type: 'Grass', stage: 'Basic', hp: 70, retreat: 1, weakness: 'Fire', attacks: [] },
     'A1-015': { id: 'A1-015', name: 'Parasect', jpName: 'パラセクト', category: 'Pokemon', type: 'Grass', stage: 'Stage1', hp: 120, retreat: 2, weakness: 'Fire', evolvesFrom: 'Paras', attacks: [] },
-    neutralTarget: { id: 'neutralTarget', name: 'Neutral Target', jpName: '弱点なしの対象', category: 'Pokemon', type: 'Colorless', stage: 'Basic', hp: 1000, retreat: 1, weakness: 'None', attacks: [] },
+    neutralTarget: {
+      id: 'neutralTarget', name: 'Neutral Target', jpName: '弱点なしの対象',
+      category: 'Pokemon', type: 'Colorless', stage: 'Basic', hp: 1000, retreat: 1, weakness: 'None',
+      attacks: [{ name: 'Test Attack', cost: ['Colorless'], damage: 10, text: '', genericEffect: null }]
+    },
     fireAttacker: {
       id: 'fireAttacker', name: 'Fire Test', jpName: '炎の攻撃テスト', category: 'Pokemon',
       type: 'Fire', stage: 'Basic', hp: 100, weakness: 'None',
@@ -236,7 +240,7 @@ const assert = require('node:assert/strict');
       status: null, statusEffects: [], statusUntilTurn: 0, under: [], tool: null
     };
     const defender = {
-      cardId: 'neutralTarget', hp: 1000, maxHp: 1000, energies: [],
+      cardId: 'neutralTarget', hp: 1000, maxHp: 1000, energies: ['Colorless'],
       status: null, statusEffects: [], statusUntilTurn: 0, under: [], tool: null
     };
     const player = {
