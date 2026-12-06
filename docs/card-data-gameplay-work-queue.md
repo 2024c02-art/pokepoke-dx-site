@@ -1,6 +1,6 @@
 # Card Data and Gameplay Coverage Work Queue
 
-Generated from the GitHub Actions audits; latest strict baseline refreshed on 2026-12-05 (main).
+Generated from the GitHub Actions audits; latest strict baseline refreshed on 2026-12-06 (main).
 
 ## Strict complete-pass standard — adopted 2026-12-04
 
@@ -23,31 +23,19 @@ A print counts as a **complete pass only when all three gates pass**. Reprints a
 - Regression tests and both data/effect audit steps completed successfully.
 - **Strict three-gate complete-pass count: not yet measured.** Existing reports do not yet join exact-print verification, production gameplay support, and per-effect runtime regression coverage by print ID. Do not substitute any of the counts above for it.
 
-## Latest strict three-gate audit — 2026-12-06
+## Latest strict three-gate audit — 2026-12-06 (107 complete passes)
 
-- Audited main commit: `abd065514e0f1dd0e566b75603715d70fb65ba74`.
-- GitHub Actions: [Full regression suite, Japanese detail/effect audits, and strict three-gate audit run 47620613130](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47620613130) — **success**.
+- Audited main commit: `ebab975d4fbf3139fe24f97f2b8296525e44dc0a`.
+- GitHub Actions: [full regression suite, Japanese detail audit, effect-support audit, and strict three-gate audit run 47645498294](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47645498294) — **success**. Every job step, including all three audits, completed successfully.
+- Static Pages generation: [run 47645002728](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47645002728) — **success**, with **45 / 45 runtime patches applied** and no skipped patches. Public browser smoke: [run 47645035220](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47645035220) — **success**, including real Mewtwo-pack opening and Rare Candy evolution tests for A1-183 → A1-185 and B2b-051 → B2b-053.
 - Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
-- Strict complete passes: **52** — A1-001–A1-006, A1-008–A1-045, A1-185, A1-244, A2-031–A2-033, A4-031, A4-050, and C1-088. A1-007 remains excluded pending verified Ability detail/runtime coverage.
-- Strict complete-pass percentage: **1.34%** (52 / 3,882).
-- Japanese field-complete candidates awaiting exact-print review: **1,492**. This is a candidate count, not a confirmed complete-pass count.
-- Prints with required Japanese detail gaps: **2,338** (2,141 Pokémon field-incomplete records plus 197 Trainer effect-text gaps).
-- Gameplay upper-bound eligible within the current 3,882-print catalogue: **2,348**. This is not a strict implementation pass.
-- Prints with test-file ID references: **1,346**. This remains discovery-only evidence, not proof of coverage.
-- Reviewed per-print evidence manifest entries: **52**. Every listed print has exact-print verification, production gameplay coverage, and traceable battle regression coverage.
-- Effect-support discovery audit: **26 / 26 sets loaded**, covering **3,377 cards**; it reported **168 attack-effect candidates**, **51 Ability candidates**, and **217 distinct candidate card IDs**. These remain parser-review candidates, not confirmed unsupported cards.
-- Public Pages smoke: [run 47620478926](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47620478926) — **success**, confirming the latest static shell deployment after the Japanese detail patch, pack opening, and core battle smoke.
-
-### Newly certified A1 Fire batch — A1-041 to A1-045 (2026-12-06)
-
-- A1-041 ウインディex: Fire / HP150 / Stage 1 from Growlithe / National Pokédex No.0059 / Water Weakness +20 / Retreat 2. もうかのとっしん Fire ×2 + Colorless ×1 for 120, then 20 recoil damage. Production Knock Out resolver awards exactly two points for this ex print.
-- A1-042 ポニータ: Fire / HP60 / Basic / National Pokédex No.0077 / Water Weakness +20 / Retreat 1. ほのお Fire ×1 for 20 damage and no other effect. The exact Japanese card-face image and independent 3D card record show no discard text; a fan-maintained list incorrectly adds a Fire Energy discard, so the game and regression test intentionally preserve the printed no-effect attack.
-- A1-043 ギャロップ: Fire / HP100 / Stage 1 from Ponyta / National Pokédex No.0078 / Water Weakness +20 / Retreat 1. ほのおのたてがみ Fire ×1 for 40.
-- A1-044 ブーバー: Fire / HP80 / Basic / National Pokédex No.0126 / Water Weakness +20 / Retreat 2. マグマパンチ Fire ×2 for 50.
-- A1-045 ブースター: Fire / HP120 / Stage 1 from Eevee / National Pokédex No.0136 / Water Weakness +20 / Retreat 2. かえんほうしゃ Fire ×1 + Colorless ×2 for 110, discarding exactly one Fire Energy.
-- Added `tests/a1-041-to-a1-045-fire-runtime-regression.js`. It checks exact Japanese print fields, exact costs, production parser outputs, player/CPU attack resolution, recoil, Energy discard, Weakness, and Arcanine-ex two-point Knock Out scoring. CI [run 47620517680](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47620517680) — **success**.
-- Evidence: exact Japanese card-face images and records [A1-041](https://www.pokemontcgpocket.app/ja/card/041), [A1-042](https://www.pokemontcgpocket.app/ja/card/042), [A1-043](https://www.pokemontcgpocket.app/ja/card/043), [A1-044](https://www.pokemontcgpocket.app/ja/card/044), [A1-045](https://www.pokemontcgpocket.app/ja/card/045); independent 3D card database [A1-041](https://tcgpocket.centropkmn.com/ja_JP/a1/041-arcanine-ex), [A1-042](https://tcgpocket.centropkmn.com/ja_JP/a1/042-ponyta), [A1-043](https://tcgpocket.centropkmn.com/ja_JP/a1/043-rapidash), [A1-044](https://tcgpocket.centropkmn.com/ja_JP/a1/044-magmar), [A1-045](https://tcgpocket.centropkmn.com/ja_JP/a1/045-flareon); independent [Japanese Fire card list](https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ); and official [Pokémon National Pokédex](https://www.pokemon.com/us/pokedex/).
-
+- Strict complete passes: **107** — A1-001–A1-006, A1-008–A1-100, A1-185, A1-244, A2-031–A2-033, A4-031, A4-050, and C1-088. The 107 records each have exact Japanese print verification, production gameplay support, and reviewed battle regression evidence. A1-047 is now included after its three-coin Moltres ex effect was verified through the production runtime.
+- Strict complete-pass percentage: **2.76%** (107 / 3,882).
+- **Gate 1 — exact Japanese print data:** 107 pass; **1,437** have all required fields present but still await exact-print review; **2,338** have required field gaps. A complete-looking field record is not proof that the value matches the exact Japanese print.
+- **Gate 2 — production gameplay:** 107 pass; **2,245** are upper-bound eligible but still need reviewed runtime confirmation; **173** are blocked by the gameplay audit; **1,357** are not represented in the gameplay audit. The latter groups are pending classifications, not a license to infer unsupported effects. The parser discovery audit reported **217 candidates**; those remain review candidates, not confirmed unsupported cards.
+- **Gate 3 — battle regression:** 107 pass; **1,290** have only a test-file ID reference (discovery evidence, not proof); **2,485** have no explicit test-file reference. A card passes this gate only after every applicable effect is covered by reviewed runtime regression assertions.
+- Reviewed per-print evidence manifest entries: **107**. Test files scanned: **236**. Gameplay audit records: **3,072**. The upper-bound gameplay eligibility count is **2,351** and must not be reported as a strict complete-pass count.
+- The pending counts above are gate-specific and overlap; they must not be added together as though they were separate cards.
 
 ## Previous strict three-gate audit snapshot — 2026-12-06 (32 complete passes)
 
