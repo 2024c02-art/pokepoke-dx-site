@@ -4638,6 +4638,62 @@ const japaneseCardDetailFieldPatches = {
     replaceRetreatEnergyIconsFrom: [["無"]],
     retreatEnergyIcons: ["無", "無"]
   },
+  // A1-046 through A1-050 checked against their Japanese card-face records.
+  "A1-046": {
+    nameJa: "ファイヤー",
+    nationalDexNumber: 146,
+    weaknessValue: "+20"
+  },
+  "A1-047": {
+    nameJa: "ファイヤーex",
+    nationalDexNumber: 146,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"],
+    replaceAttackListFrom: [
+      {
+        name: "ヒートブラスト",
+        damage: "70",
+        effect: "",
+        cost: { "無": 2, "炎": 1 }
+      },
+      {
+        name: "れっかのまい",
+        damage: "0",
+        effect: "コインを3回投げ、オモテの数ぶんの炎エネルギーを自分のエネルギーゾーンから出し、ベンチの炎ポケモンに好きなようにつける。",
+        cost: { "炎": 1 }
+      }
+    ],
+    attackList: [
+      {
+        name: "れっかのまい",
+        damage: "",
+        effect: "コインを3回投げ、オモテの数ぶんの炎エネルギーを自分のエネルギーゾーンから出し、ベンチの炎ポケモンに好きなようにつける。",
+        cost: { "炎": 1 }
+      },
+      {
+        name: "ヒートブラスト",
+        damage: "70",
+        effect: "",
+        cost: { "無": 2, "炎": 1 }
+      }
+    ]
+  },
+  "A1-048": {
+    nameJa: "クイタラン",
+    nationalDexNumber: 631,
+    weaknessValue: "+20"
+  },
+  "A1-049": {
+    nameJa: "ヤトウモリ",
+    nationalDexNumber: 757,
+    weaknessValue: "+20"
+  },
+  "A1-050": {
+    nameJa: "エンニュート",
+    nationalDexNumber: 758,
+    weaknessValue: "+20"
+  },
   "A1-183": { nameJa: "ミニリュウ", weaknessText: "—" },
   "A1-184": { nameJa: "ハクリュー", weaknessText: "—" },
   "A1-185": {
