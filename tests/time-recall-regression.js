@@ -4,9 +4,15 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 (async () => {
+  const { patchOctilleryAttackFailure } = await import('../functions/octillery-attack-failure.mjs');
+  const { patchBattleAttackAvailability } = await import('../functions/battle-attack-availability.mjs');
+  const { patchBattleAttackState } = await import('../functions/battle-attack-state.mjs');
   const { patchTimeRecallAttacks, MARKER } = await import('../functions/time-recall.mjs');
   const source = fs.readFileSync('index.html', 'utf8');
-  const html = patchTimeRecallAttacks(source);
+  const prepared = patchBattleAttackState(
+    patchBattleAttackAvailability(patchOctilleryAttackFailure(source))
+  );
+  const html = patchTimeRecallAttacks(prepared);
 
   assert.notEqual(html, source, 'Time Recall runtime patch must apply');
   assert.ok(html.includes(MARKER), 'patched HTML must carry its idempotence marker');
