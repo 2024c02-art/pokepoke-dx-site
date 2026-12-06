@@ -1851,6 +1851,289 @@
         "ciRun": "47622126757",
         "ciCommit": "236173ed6bc1a166edd372bec6121304779c1342"
       }
+    },
+    {
+      "printId": "A1-056",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:カメックスex A1-056 / Water / HP180 / Stage 2 / National Pokédex No.0009 / Lightning Weakness +20 / Retreat 3",
+        "attack:なみのり / Water ×1 + Colorless ×1 / 40 damage",
+        "attack:ハイドロバズーカ / Water ×2 + Colorless ×1 / 100 damage",
+        "effect:Hydro Bazooka adds 60 only with at least two extra Water Energy beyond attack cost",
+        "runtime:production parser minExtraEnergy:2 / Water / bonusIfExtraEnergy:60; player/CPU attacks",
+        "ex-rule:production Knock Out resolver awards exactly two points",
+        "retreat-display:three printed Colorless icons corrected from exact one-icon legacy value",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-056-to-a1-060-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/56/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/056",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0009",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-056 Blastoise ex is Water, Stage 2, HP180, Lightning Weakness, Retreat 3. Surf costs Water + Colorless for 40; Hydro Bazooka costs Water ×2 + Colorless for 100 and adds 60 only with two additional Water Energy. Exact Japanese print face and Japanese card record checked.",
+        "ciRun": "47623989156",
+        "ciCommit": "56e0bf38e0edb9e104f00911f95dd9bd72388b54"
+      }
+    },
+    {
+      "printId": "A1-057",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:コダック A1-057 / Water / HP60 / Basic / National Pokédex No.0054 / Lightning Weakness +20 / Retreat 1",
+        "attack:ずつう / Colorless ×1 / 10 damage",
+        "effect:opponent cannot use Supporter cards from hand during their next turn",
+        "runtime:production parser opponentSupporterLockNextTurn; player/CPU battle.attack sets opponent support lock until next turn",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-056-to-a1-060-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/57/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/057",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0054",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-057 Psyduck is Water, Basic, HP60, Lightning Weakness, Retreat 1. Headache costs Colorless ×1 for 10 and prevents the opponent from using Supporter cards from hand during their next turn. Exact Japanese card face and Japanese record checked.",
+        "ciRun": "47623989156",
+        "ciCommit": "56e0bf38e0edb9e104f00911f95dd9bd72388b54"
+      }
+    },
+    {
+      "printId": "A1-058",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ゴルダック A1-058 / Water / HP90 / Stage 1 / National Pokédex No.0055 / Lightning Weakness +20 / Retreat 1",
+        "attack:アクアエッジ / Water ×2 / 70 damage",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-056-to-a1-060-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/58/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/058",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0055",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-058 Golduck is Water, Stage 1 from Psyduck, HP90, Lightning Weakness, Retreat 1. Aqua Edge costs Water ×2 for 70. Exact Japanese print face and Japanese record checked.",
+        "ciRun": "47623989156",
+        "ciCommit": "56e0bf38e0edb9e104f00911f95dd9bd72388b54"
+      }
+    },
+    {
+      "printId": "A1-059",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ニョロモ A1-059 / Water / HP60 / Basic / National Pokédex No.0060 / Lightning Weakness +20 / Retreat 1",
+        "attack:ひれカッター / Colorless ×1 / 10 damage",
+        "print-data:corrected the leading space in the previous embedded Japanese attack name using exact prior-list guard",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-056-to-a1-060-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/59/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/059",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0060",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-059 Poliwag is Water, Basic, HP60, Lightning Weakness, Retreat 1. Razor Fin costs Colorless ×1 for 10. The Japanese attack-name whitespace correction is guarded against the exact previous embedded record. Exact Japanese print face and Japanese record checked.",
+        "ciRun": "47623989156",
+        "ciCommit": "56e0bf38e0edb9e104f00911f95dd9bd72388b54"
+      }
+    },
+    {
+      "printId": "A1-060",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ニョロゾ A1-060 / Water / HP90 / Stage 1 / National Pokédex No.0061 / Lightning Weakness +20 / Retreat 2",
+        "attack:げんこつ / Colorless ×2 / 40 damage",
+        "retreat-display:two printed Colorless icons corrected from exact one-icon legacy value",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-056-to-a1-060-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/60/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/060",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0061",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-060 Poliwhirl is Water, Stage 1 from Poliwag, HP90, Lightning Weakness, Retreat 2. Knuckle Punch costs Colorless ×2 for 40. The exact Japanese print face and Japanese record confirm two Retreat icons and the printed attack data.",
+        "ciRun": "47623989156",
+        "ciCommit": "56e0bf38e0edb9e104f00911f95dd9bd72388b54"
+      }
+    },
+    {
+      "printId": "A1-061",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ニョロボン A1-061 / Water / HP150 / Stage 2 / National Pokédex No.0062 / Lightning Weakness +20 / Retreat 2",
+        "ability:はんげき / Counterattack: active-only 20 damage to attacker when damage from an opposing attack is received",
+        "runtime:production Ability parser returns passive counterDamageOnAttack:20 and requiresActive:true",
+        "runtime:production player and CPU battle.attack counterattack; inactive/Benched Poliwrath does not counterattack",
+        "attack:メガトンパンチ / Water ×1 + Colorless ×2 / 80 damage",
+        "weakness:Lightning +20 via production damage calculator",
+        "retreat-display:two printed Colorless icons corrected from exact one-icon legacy value"
+      ],
+      "testFiles": [
+        "tests/a1-061-to-a1-065-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/61/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/061",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0062",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-061 Poliwrath is Water, Stage 2 from Poliwhirl, HP150, Lightning Weakness, Retreat 2. Counterattack reflects 20 damage only when Poliwrath is Active and receives attack damage; Mega Punch costs Water + Colorless ×2 for 80. Exact Japanese print face, Japanese Ability detail and Japanese card record checked.",
+        "ciRun": "47623989156",
+        "ciCommit": "56e0bf38e0edb9e104f00911f95dd9bd72388b54"
+      }
+    },
+    {
+      "printId": "A1-062",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:メノクラゲ A1-062 / Water / HP60 / Basic / National Pokédex No.0072 / Lightning Weakness +20 / Retreat 1",
+        "attack:ひっぱたく / Water ×1 / 20 damage",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack; used as the actual attacker in Counterattack tests",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-061-to-a1-065-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/62/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/062",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0072",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-062 Tentacool is Water, Basic, HP60, Lightning Weakness, Retreat 1. Gentle Slap costs Water ×1 for 20. Exact Japanese print face and Japanese card record checked.",
+        "ciRun": "47623989156",
+        "ciCommit": "56e0bf38e0edb9e104f00911f95dd9bd72388b54"
+      }
+    },
+    {
+      "printId": "A1-063",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ドククラゲ A1-063 / Water / HP110 / Stage 1 / National Pokédex No.0073 / Lightning Weakness +20 / Retreat 2",
+        "attack:どくのしょくしゅ / Water ×1 + Colorless ×1 / 50 damage",
+        "effect:opponent Active Pokémon is Poisoned",
+        "runtime:production generic-effect parser returns opponentStatuses:['Poisoned']; production applySpecialCondition persists Poisoned on opposing Active",
+        "player/CPU attack resolution; Lightning Weakness +20 via production damage calculator",
+        "retreat-display:two printed Colorless icons corrected from exact one-icon legacy value",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-061-to-a1-065-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/63/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/063",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0073",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-063 Tentacruel is Water, Stage 1 from Tentacool, HP110, Lightning Weakness, Retreat 2. Poison Tentacles costs Water + Colorless for 50 and poisons the opponent's Active Pokémon. Exact Japanese print face and Japanese card record checked.",
+        "ciRun": "47623989156",
+        "ciCommit": "56e0bf38e0edb9e104f00911f95dd9bd72388b54"
+      }
+    },
+    {
+      "printId": "A1-064",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:パウワウ A1-064 / Water / HP80 / Basic / National Pokédex No.0086 / Lightning Weakness +20 / Retreat 2",
+        "attack:ずつき / Colorless ×2 / 30 damage",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack",
+        "retreat-display:two printed Colorless icons corrected from exact one-icon legacy value",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-061-to-a1-065-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/64/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/064",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0086",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-064 Seel is Water, Basic, HP80, Lightning Weakness, Retreat 2. Headbutt costs Colorless ×2 for 30. Exact Japanese print face and Japanese card record checked.",
+        "ciRun": "47623989156",
+        "ciCommit": "56e0bf38e0edb9e104f00911f95dd9bd72388b54"
+      }
+    },
+    {
+      "printId": "A1-065",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ジュゴン A1-065 / Water / HP120 / Stage 1 / National Pokédex No.0087 / Lightning Weakness +20 / Retreat 3",
+        "attack:なみのり / Water ×3 / 90 damage",
+        "runtime:production parser, exact Energy gate, player/CPU battle.attack",
+        "retreat-display:three printed Colorless icons corrected from exact one-icon legacy value",
+        "weakness:Lightning +20 via production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-061-to-a1-065-water-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/65/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/065",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/水タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0087",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-065 Dewgong is Water, Stage 1 from Seel, HP120, Lightning Weakness, Retreat 3. Surf costs Water ×3 for 90. Exact Japanese print face and Japanese card record checked.",
+        "ciRun": "47623989156",
+        "ciCommit": "56e0bf38e0edb9e104f00911f95dd9bd72388b54"
+      }
     }
   ]
 }
