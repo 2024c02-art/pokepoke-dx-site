@@ -207,6 +207,37 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 549,
     weaknessValue: "+20"
   },
+  // A1-051 through A1-055 were checked against their Japanese card faces,
+  // independent Japanese print records, and the official National Pokédex.
+  "A1-051": {
+    nameJa: "ヤクデ",
+    nationalDexNumber: 850,
+    weaknessValue: "+20"
+  },
+  "A1-052": {
+    nameJa: "マルヤクデ",
+    nationalDexNumber: 851,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無"]
+  },
+  "A1-053": {
+    nameJa: "ゼニガメ",
+    nationalDexNumber: 7,
+    weaknessValue: "+20"
+  },
+  "A1-054": {
+    nameJa: "カメール",
+    nationalDexNumber: 8,
+    weaknessValue: "+20"
+  },
+  "A1-055": {
+    nameJa: "カメックス",
+    nationalDexNumber: 9,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無"]
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
