@@ -13,22 +13,9 @@ const assert = require('node:assert/strict');
 
   const html = fs.readFileSync('index.html', 'utf8');
   const start = html.indexOf('const JAPANESE_CARD_DETAILS = ');
-  const objectStart = html.indexOf('{', start);
-  let depth = 0, quote = '', escaped = false, objectEnd = -1;
-  for (let i = objectStart; i < html.length; i++) {
-    const ch = html[i];
-    if (quote) {
-      if (escaped) escaped = false;
-      else if (ch === '\\\\') escaped = true;
-      else if (ch === quote) quote = '';
-      continue;
-    }
-    if (ch === '"' || ch === "'") quote = ch;
-    else if (ch === '{') depth++;
-    else if (ch === '}' && --depth === 0) { objectEnd = i; break; }
-  }
-  assert.ok(objectEnd > objectStart, 'embedded Japanese card detail object exists');
-  const raw = JSON.parse(html.slice(objectStart, objectEnd + 1));
+  const end = html.indexOf(';\\n    const japaneseCardDetail', start);
+  assert.ok(start >= 0 && end > start, 'embedded Japanese card detail object exists');
+  const raw = JSON.parse(html.slice(html.indexOf('{', start), end));
   const details = JSON.parse(JSON.stringify(raw));
   applyJapaneseCardDetailFieldPatches(details);
   applyJapaneseAbilityPatches(details);
@@ -330,12 +317,12 @@ const assert = require('node:assert/strict');
   const badWeakness = JSON.parse(JSON.stringify(raw));
   badWeakness['A4-088'].weaknessText = '草';
   assert.throws(() => applyJapaneseCardDetailFieldPatches(badWeakness),
-    /Conflicting Weakness for A4-088/,
+    /conflicting Weakness value for A4-088/i,
     'refuse to overwrite an unexpected previous Weakness');
   const badRetreat = JSON.parse(JSON.stringify(raw));
   badRetreat['A4-099'].retreatCost = 3;
   assert.throws(() => applyJapaneseCardDetailFieldPatches(badRetreat),
-    /Conflicting Retreat Cost for A4-099/,
+    /conflicting Retreat Cost for A4-099/i,
     'refuse to overwrite an unexpected previous Retreat Cost');
 
   console.log('A4-085 to A4-100 Japanese print-data regression passed (16 prints).');
