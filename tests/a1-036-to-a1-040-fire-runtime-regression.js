@@ -45,6 +45,7 @@ const assert = require('node:assert/strict');
     'A1-036': {
       nameJa: 'リザードンex', dex: 6, hp: 180, type: '炎', stage: '2進化',
       weakness: '水', retreat: 2, icons: ['無', '無'], isEx: true,
+      energy: ['Fire', 'Fire', 'Colorless', 'Colorless'], baseDamage: 60,
       attacks: [
         { name: 'きりさく', damage: '60', effect: '', cost: { '炎': 1, '無': 2 } },
         { name: 'ぐれんのあらし', damage: '200', effect: 'このポケモンから炎エネルギーを2個トラッシュ。', cost: { '炎': 2, '無': 2 } }
@@ -58,6 +59,7 @@ const assert = require('node:assert/strict');
     'A1-037': {
       nameJa: 'ロコン', dex: 37, hp: 50, type: '炎', stage: 'たね',
       weakness: '水', retreat: 1, icons: ['無'], isEx: false,
+      energy: ['Colorless'], baseDamage: 0,
       attacks: [
         { name: 'しっぽをふる', damage: '', effect: 'コインを1回投げオモテなら、次の相手の番、このワザを受けたポケモンはワザが使えない。', cost: { '無': 1 } }
       ],
@@ -69,6 +71,7 @@ const assert = require('node:assert/strict');
     'A1-038': {
       nameJa: 'キュウコン', dex: 38, hp: 90, type: '炎', stage: '1進化',
       weakness: '水', retreat: 1, icons: ['無'], isEx: false,
+      energy: ['Fire', 'Fire'], baseDamage: 90,
       attacks: [
         { name: 'かえんほうしゃ', damage: '90', effect: 'このポケモンから炎エネルギーを1個トラッシュ。', cost: { '炎': 2 } }
       ],
@@ -80,6 +83,7 @@ const assert = require('node:assert/strict');
     'A1-039': {
       nameJa: 'ガーディ', dex: 58, hp: 70, type: '炎', stage: 'たね',
       weakness: '水', retreat: 1, icons: ['無'], isEx: false,
+      energy: ['Colorless', 'Colorless'], baseDamage: 20,
       attacks: [
         { name: 'かみつく', damage: '20', effect: '', cost: { '無': 2 } }
       ],
@@ -91,6 +95,7 @@ const assert = require('node:assert/strict');
     'A1-040': {
       nameJa: 'ウインディ', dex: 59, hp: 130, type: '炎', stage: '1進化',
       weakness: '水', retreat: 2, icons: ['無', '無'], isEx: false,
+      energy: ['Fire', 'Fire', 'Colorless'], baseDamage: 100,
       attacks: [
         { name: 'ヒートタックル', damage: '100', effect: 'このポケモンにも20ダメージ。', cost: { '炎': 2, '無': 1 } }
       ],
@@ -153,7 +158,7 @@ const assert = require('node:assert/strict');
     'A1-038': { id: 'A1-038', name: 'Ninetales', jpName: 'キュウコン', category: 'Pokemon', type: 'Fire', stage: 'Stage1', hp: 90, retreat: 1, weakness: 'Water', evolvesFrom: 'Vulpix', attacks: [] },
     'A1-039': { id: 'A1-039', name: 'Growlithe', jpName: 'ガーディ', category: 'Pokemon', type: 'Fire', stage: 'Basic', hp: 70, retreat: 1, weakness: 'Water', attacks: [] },
     'A1-040': { id: 'A1-040', name: 'Arcanine', jpName: 'ウインディ', category: 'Pokemon', type: 'Fire', stage: 'Stage1', hp: 130, retreat: 2, weakness: 'Water', evolvesFrom: 'Growlithe', attacks: [] },
-    defender: { id: 'defender', name: 'Neutral Target', jpName: '対象', category: 'Pokemon', type: 'Colorless', stage: 'Basic', hp: 5000, maxHp: 5000, retreat: 1, weakness: 'None', attacks: [] },
+    defender: { id: 'defender', name: 'Neutral Target', jpName: '対象', category: 'Pokemon', type: 'Colorless', stage: 'Basic', hp: 5000, maxHp: 5000, retreat: 1, weakness: 'None', attacks: [{ name: 'Basic hit', cost: ['Colorless'], damage: 40, text: '', genericEffect: null }] },
     waterAttacker: { id: 'waterAttacker', name: 'Water Test', jpName: '水テスト', category: 'Pokemon', type: 'Water', stage: 'Basic', hp: 100, retreat: 1, weakness: 'None', attacks: [{ name: 'Test', cost: ['Water'], damage: 40, text: '', genericEffect: null }] }
   };
 
@@ -346,8 +351,12 @@ const assert = require('node:assert/strict');
 
   // Pokémon-ex scoring is assessed by the same production Knock Out batch resolver.
   {
+    const resolveStart = html.indexOf('\n      resolveKnockoutBatch(');
+    const resolveEnd = html.indexOf('\n      checkKO(', resolveStart);
+    assert.ok(resolveStart >= 0 && resolveEnd > resolveStart, 'production resolveKnockoutBatch must exist');
+    const resolveSource = html.slice(resolveStart + 7, resolveEnd);
     const resolveKnockoutBatch = new Function('CARD_MAP', 'getCardDisplayName',
-      'return ({' + method('resolveKnockoutBatch', '\n      },\n\n      checkKO(') + '}).resolveKnockoutBatch;'
+      'return ({' + resolveSource + '}).resolveKnockoutBatch;'
     )(CARD_MAP, getCardDisplayName);
     const exPokemon = { cardId: 'A1-036', hp: 0, maxHp: 180, under: [], energies: [], tool: null };
     const backup = { cardId: 'defender', hp: 100, maxHp: 100, under: [], energies: [], tool: null };
