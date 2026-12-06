@@ -266,7 +266,7 @@ const assert = require('node:assert/strict');
   function setBoards(id, side = 'player', benchIds = []) {
     const card = expected[id];
     const attacker = {
-      cardId: id, hp: card.hp, maxHp: card.hp, energies: ['Fire'],
+      cardId: id, hp: card.hp, maxHp: card.hp, energies: id === 'A1-050' ? ['Fire', 'Colorless'] : ['Fire'],
       status: null, statusEffects: [], under: [], tool: null
     };
     const defender = {
