@@ -384,10 +384,12 @@ const assert = require('node:assert/strict');
       {cardId:'A1-082',hp:140,maxHp:140,energies:[],status:null,statusEffects:[],under:[],tool:null}
     ];
     const {defender,other}=setBoards('A1-084',side,costs['A1-084'][1],bench);
-    assert.equal(battle.canPay({...battle.p[side==='player'?'active':'active'],energies:['Water','Water']},CARD_MAP['A1-084'].attacks[1].cost),false,
-      'Blizzard rejects two Water instead of three');
-    assert.equal(battle.canPay(battle.p.active,CARD_MAP['A1-084'].attacks[1].cost),true,
-      'Blizzard accepts three Water');
+    const attackingBoard=side==='player'?battle.p:battle.o;
+    const attacker=attackingBoard.active;
+    assert.equal(battle.canPay({...attacker,energies:['Water','Water']},CARD_MAP['A1-084'].attacks[1].cost),false,
+      'Blizzard rejects two Water instead of three for '+side);
+    assert.equal(battle.canPay(attacker,CARD_MAP['A1-084'].attacks[1].cost),true,
+      'Blizzard accepts three Water for '+side);
     battle.attack(side,1);
     assert.equal(defender.hp,4920,'Blizzard deals 80 to the opposing Active');
     assert.deepEqual(bench.map(x=>x.hp),[40,80,130],
