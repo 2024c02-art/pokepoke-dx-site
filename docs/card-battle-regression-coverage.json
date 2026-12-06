@@ -3015,6 +3015,40 @@
         "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0101",
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 and Japanese print records identify マルマイン (A1-100): Lightning / HP80 / Stage 1 from ビリリダマ / Fighting Weakness +20 / Retreat 0; エレキボール costs Lightning ×2 for 70."
       }
+    },
+    {
+      "printId": "A1-007",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:バタフリー A1-007 / 草 / HP120 / 2進化 / No.0012 / 炎弱点+20 / にげる1",
+        "attack:かぜおこし",
+        "attack-cost:草1 + 無色2",
+        "damage:60",
+        "ability:パウダーヒール",
+        "ability-parser:20 HP healing from each of your Pokémon",
+        "healing:all damaged own Active and Bench Pokémon across types",
+        "healing-cap:healing does not exceed printed max HP",
+        "scope:opponent Active and Bench remain unchanged",
+        "cpu:production useAbility and resolveGenericAbility path from the Bench",
+        "timing:one use per Butterfree per turn",
+        "no-op:no damaged own Pokémon does not consume the Ability"
+      ],
+      "testFiles": [
+        "tests/a1-007-butterfree-ability-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/007/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/007",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/007-butterfree",
+        "secondJapaneseReference": "https://pocketdb.net/ja/cards/10/PK_10_000070_00",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-007 was eligible with no parser candidates. The new regression exercises the production parseGenericAbility, useAbility, and resolveGenericAbility paths, including player and CPU healing.",
+        "ciRun": "47648240956",
+        "ciCommit": "a71444f996bbb3a8e1298d5120bc67d90b25b897"
+      }
     }
   ]
 }
