@@ -28,20 +28,32 @@ export function patchDeckBuilderFilterCache(html) {
     'supplemental catalogue revision update'
   );
 
+  patched = replaceExactlyOnce(
+    patched,
+    '      saveCurrent() {\n        if (!this.data) return;',
+    '      saveCurrent() {\n        if (!this.data) return;\n        this.collectionRevision = (this.collectionRevision || 0) + 1;',
+    'account collection revision'
+  );
+
   const renderAnchor = '      render() {\n        const collectionPanel = document.getElementById(\'collection-progress-panel\');';
   const filterMethod = `      // ${PATCH_MARKER}
       getFilteredCards(q) {
         const query = String(q || '').trim().toLowerCase();
-        const revision = Number(CARD_DATA_SUPPLEMENT.catalogRevision) || 0;
-        const key = [this.viewMode, this.filter, query, revision].join('\\u0000');
+        const catalogueRevision = Number(CARD_DATA_SUPPLEMENT.catalogRevision) || 0;
+        const collectionRevision = Number(accountMgr.collectionRevision) || 0;
+        const key = [this.viewMode, this.filter, query, catalogueRevision, collectionRevision].join('\\u0000');
         if (this._filteredCardsCacheKey === key && Array.isArray(this._filteredCardsCache)) {
           return this._filteredCardsCache;
         }
-        const filtered = CARDS.filter(card =>
-          (this.viewMode === 'dex' || !card.collectionOnly) &&
-          (this.filter === 'ALL' || card.category === this.filter) &&
-          (!query || (getCardDisplayName(card) + ' ' + (card.jpName || '')).toLowerCase().includes(query))
-        );
+        const filtered = CARDS.filter(card => {
+          const setCode = String(card.setCode || card.sourceSet || '').toLowerCase();
+          const owned = Number(accountMgr.data?.collection?.[card.id] || 0) > 0;
+          const gameplayPending = !!setCode && !CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode);
+          const availableInBuild = !card.collectionOnly || (owned && gameplayPending);
+          return (this.viewMode === 'dex' || availableInBuild) &&
+            (this.filter === 'ALL' || card.category === this.filter) &&
+            (!query || (getCardDisplayName(card) + ' ' + (card.jpName || '')).toLowerCase().includes(query));
+        });
         this._filteredCardsCacheKey = key;
         this._filteredCardsCache = filtered;
         return filtered;
@@ -50,9 +62,10 @@ export function patchDeckBuilderFilterCache(html) {
 ${renderAnchor}`;
   patched = replaceExactlyOnce(patched, renderAnchor, filterMethod, 'deck builder filtered-card cache method');
 
+  const previousFilter = "        const filtered = CARDS.filter(c => { const setCode=String(c.setCode||c.sourceSet||'').toLowerCase(); const owned=Number(accountMgr.data?.collection?.[c.id]||0)>0; const gameplayPending=!!setCode&&!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode); const availableInBuild=!c.collectionOnly||(owned&&gameplayPending); return (this.viewMode === 'dex' || availableInBuild) && (this.filter === 'ALL' || c.category === this.filter) && (!q || \`\${getCardDisplayName(c)} \${c.jpName||''}\`.toLowerCase().includes(q)); });";
   patched = replaceExactlyOnce(
     patched,
-    "        const filtered = CARDS.filter(c => (this.viewMode === 'dex' || !c.collectionOnly) && (this.filter === 'ALL' || c.category === this.filter) && (!q || \`${getCardDisplayName(c)} ${c.jpName||''}\`.toLowerCase().includes(q)));",
+    previousFilter,
     '        const filtered = this.getFilteredCards(q);',
     'deck builder filtered-card lookup'
   );
