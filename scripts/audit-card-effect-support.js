@@ -298,7 +298,7 @@ async function main() {
   // The public app applies these exact patches at the Cloudflare middleware.
   // Audit the deployed parser, not the unpatched source HTML, to avoid
   // re-counting effects that are already enabled at runtime.
-  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, randomOpponentDamagePatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch, bombirdierPatch, passionateVoicePatch, offroadPatch, moltresPatch, teamAttackBonusPatch, cardVerificationPatch, octilleryPatch, timeRecallPatch, victoryStarPatch, klefkiPatch, copyAttackPatch, basicAbilitySuppressionPatch, twoTypeEnergyDiscardPatch, coinEnergyAttachmentPatch] = await Promise.all([
+  const [weaknessPatch, teamRocketPatch, activeEvolutionPatch, targetedHealPatch, ignoreActivePatch, randomEnergyPatch, dunsparceDiscardPatch, randomTargetPatch, randomOpponentDamagePatch, revealHandPatch, discardToolsPatch, energyBlenderPatch, celesteelaPatch, bombirdierPatch, passionateVoicePatch, offroadPatch, moltresPatch, teamAttackBonusPatch, cardVerificationPatch, octilleryPatch, timeRecallPatch, victoryStarPatch, klefkiPatch, copyAttackPatch, basicAbilitySuppressionPatch, twoTypeEnergyDiscardPatch, coinEnergyAttachmentPatch, moltresThreeCoinPatch] = await Promise.all([
     import('../functions/weakness-preview.mjs'),
     import('../functions/team-rocket-bonus.mjs'),
     import('../functions/random-active-evolution.mjs'),
@@ -325,7 +325,8 @@ async function main() {
     import('../functions/copy-opponent-active-attack.mjs'),
     import('../functions/basic-pokemon-ability-suppression.mjs'),
     import('../functions/two-type-energy-discard.mjs'),
-    import('../functions/coin-energy-attachment.mjs')
+    import('../functions/coin-energy-attachment.mjs'),
+    import('../functions/moltres-three-coin-energy-distribution.mjs')
   ]);
   const htmlWithExistingPatches = octilleryPatch.patchOctilleryAttackFailure(cardVerificationPatch.patchCardVerificationPlayability(
     teamAttackBonusPatch.patchNextTurnTeamAttackBonus(moltresPatch.patchMoltresInfernoDance(offroadPatch.patchPassimianOffroadPass(passionateVoicePatch.patchPassionateVoice(bombirdierPatch.patchActiveDarknessRetreatReduction(celesteelaPatch.patchCelesteelaUltraThrusters(energyBlenderPatch.patchEnergyBlender(
@@ -355,8 +356,9 @@ async function main() {
   const htmlWithAttackCopy = copyAttackPatch.patchCopyOpponentActiveAttack(htmlWithKlefki);
   const htmlWithAbilitySuppression = basicAbilitySuppressionPatch.patchBasicPokemonAbilitySuppression(htmlWithAttackCopy);
   const htmlWithTypedDiscard = twoTypeEnergyDiscardPatch.patchTwoTypeEnergyDiscard(htmlWithAbilitySuppression);
-  const html = coinEnergyAttachmentPatch.patchCoinEnergyAttachment(htmlWithTypedDiscard);
-  const htmlWithOpponentRandomDamage = randomOpponentDamagePatch.patchRandomOpponentPokemonDamage(html);
+  const htmlWithCoinEnergy = coinEnergyAttachmentPatch.patchCoinEnergyAttachment(htmlWithTypedDiscard);
+  const htmlWithMoltresDistribution = moltresThreeCoinPatch.patchMoltresThreeCoinEnergyDistribution(htmlWithCoinEnergy);
+  const htmlWithOpponentRandomDamage = randomOpponentDamagePatch.patchRandomOpponentPokemonDamage(htmlWithMoltresDistribution);
   const parsers = loadParsers(htmlWithOpponentRandomDamage);
   const canUnlock = loadPlayabilityGate(htmlWithOpponentRandomDamage);
   const codes = getSetCodes(htmlWithOpponentRandomDamage);
