@@ -296,23 +296,11 @@ const assert = require('node:assert/strict');
 
   // Counterattack triggers only when Poliwrath is the Active Pokémon and its Active receives attack damage.
   for (const side of ['player', 'opp']) {
-    const attacker = {
-      cardId: 'A1-062', hp: 60, maxHp: 60, energies: ['Water'],
-      status: null, statusEffects: [], under: [], tool: null
-    };
-    const defender = {
-      cardId: 'A1-061', hp: 150, maxHp: 150, energies: [],
-      status: null, statusEffects: [], under: [], tool: null
-    };
-    const own = { active: side === 'player' ? attacker : defender, bench: [], hand: [], deck: [], discard: [], points: 0, dmgBonus: 0, energyTypes: ['Water', 'Lightning', 'Colorless'] };
-    const other = { active: side === 'player' ? defender : attacker, bench: [], hand: [], deck: [], discard: [], points: 0, dmgBonus: 0, energyTypes: ['Water', 'Lightning', 'Colorless'] };
-    battle.p = side === 'player' ? own : other;
-    battle.o = side === 'player' ? other : own;
-    battle.currentSide = side;
-    battle.turn = 4;
-    battle.phase = 'play';
-    battle.actionLocked = false;
-    battle.over = false;
+    const { attacker, defender } = setBoards('A1-062', side, ['Water']);
+    Object.assign(defender, {
+      cardId: 'A1-061', hp: 150, maxHp: 150,
+      energies: [], status: null, statusEffects: [], under: [], tool: null
+    });
     battle.attack(side, 0);
     assert.equal(defender.hp, 130, 'A1-061 Active Poliwrath must receive the A1-062 attack damage');
     assert.equal(attacker.hp, 40, 'A1-061 Counterattack must return exactly 20 damage to the attacker on ' + side);
@@ -322,14 +310,17 @@ const assert = require('node:assert/strict');
 
   // A benched Poliwrath never activates Counterattack when a different Pokémon is Active.
   {
-    const attacker = { cardId: 'A1-062', hp: 60, maxHp: 60, energies: ['Water'], status: null, statusEffects: [], under: [], tool: null };
-    const active = { cardId: 'neutralTarget', hp: 5000, maxHp: 5000, energies: [], status: null, statusEffects: [], under: [], tool: null };
-    const poliwrath = { cardId: 'A1-061', hp: 150, maxHp: 150, energies: [], status: null, statusEffects: [], under: [], tool: null };
-    battle.p = { active: attacker, bench: [], hand: [], deck: [], discard: [], points: 0, dmgBonus: 0, energyTypes: ['Colorless'] };
-    battle.o = { active, bench: [poliwrath], hand: [], deck: [], discard: [], points: 0, dmgBonus: 0, energyTypes: ['Colorless'] };
-    battle.currentSide = 'player';
+    const { attacker, defender } = setBoards('A1-062', 'player', ['Water']);
+    Object.assign(defender, {
+      cardId: 'neutralTarget', hp: 5000, maxHp: 5000,
+      energies: [], status: null, statusEffects: [], under: [], tool: null
+    });
+    battle.o.bench.push({
+      cardId: 'A1-061', hp: 150, maxHp: 150, energies: [],
+      status: null, statusEffects: [], under: [], tool: null
+    });
     battle.attack('player', 0);
-    assert.equal(active.hp, 4980, 'the opponent Active Pokémon must receive its 20 attack damage');
+    assert.equal(defender.hp, 4980, 'the opponent Active Pokémon must receive its 20 attack damage');
     assert.equal(attacker.hp, 60, 'a benched Poliwrath must not Counterattack');
   }
 
