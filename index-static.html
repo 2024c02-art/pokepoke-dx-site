@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="fd48f8f8b0ca1cd41dc0a370f0ea2a77fb60a2e4">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="ccf6cc2fa43e93f5e4ae59865c0cad9beaa63243">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -119574,7 +119574,13 @@ function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,tex
           const attachEnergyType=energyTypeFromText(coinBenchEnergyMatch[2]);
           if(attachEnergyType)return {coinCount:1,coinAttachEnergyFromZoneOnHeads:true,attachEnergyFromZone:Number(coinBenchEnergyMatch[1]||1),attachEnergyType,attachEnergyTarget:'bench',attachEnergyPokemonStage:coinBenchEnergyMatch[3]||null,attachEnergyPokemonType:energyTypeFromText(coinBenchEnergyMatch[4])};
         }
-        /* Coin-gated Energy Zone attachment patch v1 */
+        const moltresDanceMatch=t.match(/^Flip 3 coins\. Take an amount of \[([A-Za-z]+)\] Energy from your Energy Zone equal to the number of heads and attach it to your Benched \[([A-Za-z]+)\] (?:Pokémon|Pokemon) in any way you like$/i);
+        if(moltresDanceMatch){
+          const energyType=energyTypeFromText(moltresDanceMatch[1]);
+          const targetType=energyTypeFromText(moltresDanceMatch[2]);
+          if(energyType&&energyType===targetType)return {coinCount:3,coinAttachEnergyDistributionFromZonePerHeads:true,attachEnergyType:energyType,attachEnergyPokemonType:targetType};
+        }
+        /* Moltres ex three-coin Bench Energy distribution patch v1 */
         if((m=t.match(/^Take (?:a|(\d+)) \[([A-Za-z]+)\] Energy from your Energy Zone and attach it to 1 of your Benched(?: (Basic))?(?: \[([A-Za-z]+)\])? (?:Pokémon|Pokemon)$/i)))return {attachEnergyFromZone:Number(m[1]||1),attachEnergyType:energyTypeFromText(m[2]),attachEnergyTarget:'bench',attachEnergyPokemonStage:m[3]||null,attachEnergyPokemonType:energyTypeFromText(m[4])};
         if((m=t.match(/^Move (all|a|1|\d+)(?: random)?(?: \[([A-Za-z]+)\])? Energy from this (?:Pokémon|Pokemon) to 1 of your Benched (?:Pokémon|Pokemon)$/i)))return {moveEnergyToBench:/^all$/i.test(m[1])?-1:Number(m[1]==='a'?1:m[1]),moveEnergyRandom:/random/i.test(t),moveEnergyType:energyTypeFromText(m[2])};
 
@@ -123825,6 +123831,33 @@ resolveMoltresAbility(side, sourceZ, sourceI, energyCount = null, benchIndex = n
       shouldApplyCoinEnergyAttachment(effect,heads) {
         return effect?.coinAttachEnergyFromZoneOnHeads!==true||Number(heads)>0;
       },
+      resolveMoltresEnergyDistributionChoice() {
+        const pending=this.pendingAttackChoice;
+        if(!pending||pending.session!==this.sessionId||!pending.coinEnergyDistribution)return;
+        const board=pending.side==='player'?this.p:this.o;
+        const inputs=[...document.querySelectorAll('input[data-moltres-energy-count]')];
+        const allocations=[];
+        let total=0;
+        for(const input of inputs){
+          const bench=Number(input.getAttribute('data-moltres-energy-count'));
+          const count=Number(input.value);
+          if(!Number.isInteger(bench)||bench<0||bench>=board.bench.length||CARD_MAP[board.bench[bench]?.cardId]?.type!=='Fire'||!Number.isInteger(count)||count<0||count>Number(pending.coinHeads)){
+            ui.toast('ベンチと炎エネルギーの配分を確認してください');
+            return;
+          }
+          if(count>0)allocations.push({bench,count});
+          total+=count;
+        }
+        if(total!==Number(pending.coinHeads)){
+          ui.toast('炎エネルギーを合計'+pending.coinHeads+'個配分してください');
+          return;
+        }
+        this.pendingAttackChoice=null;
+        this.actionLocked=false;
+        this.render();
+        ui.closeSelectModal();
+        this.attack(pending.side,pending.atkIdx,pending.copiedAttackIdx,{...(pending.choice||{}),moltresEnergyDistribution:allocations});
+      },
       resolveGenomeHack(side, atkIdx, copiedAttackIdx) {
         if (!this.pendingGenomeAttack || this.pendingGenomeAttack.session !== this.sessionId) return;
         const pending=this.pendingGenomeAttack;
@@ -124306,9 +124339,12 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         if(choice?.victoryStarCoinResult){
           coinHeads=Math.max(0,Number(choice.victoryStarCoinResult.heads)||0);
           coinRolls=Math.max(0,Number(choice.victoryStarCoinResult.rolls)||0);
-        }else if(coinEffect.coinBonusDamage||coinEffect.coinDamagePerHeads||coinEffect.coinFailDamageZero||coinEffect.coinThenDiscardOpponentRandomEnergy||coinEffect.coinDiscardOpponentRandomEnergyPerHeads||coinEffect.coinUntilTails||coinEffect.selfDamageOnTails||coinEffect.coinAllHeadsBonus||coinEffect.coinPerPokemon||coinEffect.coinPerEnergy||coinEffect.coinPerEnergyType||coinEffect.opponentStatusesIfHeads||coinEffect.opponentStatusesIfAtLeastHeads||coinEffect.defendingCannotAttackNextTurnIfHeads||coinEffect.coinThenDiscardOpponentRandomHand||coinEffect.coinDiscardOpponentRandomHandPerHeads||coinEffect.coinShuffleOpponentRandomHandIfHeads||coinEffect.coinShuffleOpponentRandomHandPerHeads||coinEffect.selfCannotAttackNextTurnIfTails||coinEffect.opponentStatusesIfTails||coinEffect.setOpponentActiveRemainingHpTo10IfHeads||coinEffect.knockOutOpponentActiveIfAllHeads||coinEffect.preventOnlyAttackDamageNextTurnIfHeads||coinEffect.coinAttachEnergyFromZoneOnHeads){
+        }else if(coinEffect.coinBonusDamage||coinEffect.coinDamagePerHeads||coinEffect.coinFailDamageZero||coinEffect.coinThenDiscardOpponentRandomEnergy||coinEffect.coinDiscardOpponentRandomEnergyPerHeads||coinEffect.coinUntilTails||coinEffect.selfDamageOnTails||coinEffect.coinAllHeadsBonus||coinEffect.coinPerPokemon||coinEffect.coinPerEnergy||coinEffect.coinPerEnergyType||coinEffect.opponentStatusesIfHeads||coinEffect.opponentStatusesIfAtLeastHeads||coinEffect.defendingCannotAttackNextTurnIfHeads||coinEffect.coinThenDiscardOpponentRandomHand||coinEffect.coinDiscardOpponentRandomHandPerHeads||coinEffect.coinShuffleOpponentRandomHandIfHeads||coinEffect.coinShuffleOpponentRandomHandPerHeads||coinEffect.selfCannotAttackNextTurnIfTails||coinEffect.opponentStatusesIfTails||coinEffect.setOpponentActiveRemainingHpTo10IfHeads||coinEffect.knockOutOpponentActiveIfAllHeads||coinEffect.preventOnlyAttackDamageNextTurnIfHeads||coinEffect.coinAttachEnergyFromZoneOnHeads||coinEffect.coinAttachEnergyDistributionFromZonePerHeads){
           const coinCount=coinEffect.coinPerPokemon?Math.max(1,Math.min(4,(s.active?1:0)+s.bench.length)):coinEffect.coinPerEnergy?Math.max(1,Math.min(10,s.active.energies.length)):coinEffect.coinPerEnergyType?Math.min(10,s.active.energies.filter(e=>e===coinEffect.coinPerEnergyType).length):Math.max(1,Math.min(4,Number(coinEffect.coinCount)||1));
-          if(coinEffect.coinUntilTails){
+          if(coinEffect.coinAttachEnergyDistributionFromZonePerHeads&&Number.isInteger(choice?.moltresCoinHeads)){
+            coinHeads=Math.max(0,Math.min(3,Number(choice.moltresCoinHeads)));
+            coinRolls=3;
+          }else if(coinEffect.coinUntilTails){
             let tails=false;
             while(coinRolls<10&&!tails){coinRolls++;if(Math.random()<0.5)coinHeads++;else tails=true;}
           }else{
@@ -124340,7 +124376,25 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
             return this.attack(side,atkIdx,copiedAttackIdx,choice);
           }
         }
-        if(coinRolls>0)this.log(`コイントス！オモテ${coinHeads}回／${coinRolls}回。`);
+        if(coinRolls>0&&!choice?.moltresCoinsAlreadyLogged)this.log(`コイントス！オモテ${coinHeads}回／${coinRolls}回。`);
+        if(coinEffect.coinAttachEnergyDistributionFromZonePerHeads&&!Array.isArray(choice?.moltresEnergyDistribution)){
+          const candidates=s.bench.map((inst,index)=>({inst,index})).filter(item=>CARD_MAP[item.inst.cardId]?.type===coinEffect.attachEnergyPokemonType);
+          const heads=Math.max(0,Math.min(3,Number(coinHeads)||0));
+          if(heads>0&&candidates.length&&side==='player'){
+            const pendingChoice={...(choice||{}),moltresCoinHeads:heads,moltresCoinsAlreadyLogged:true};
+            this.pendingAttackChoice={session:this.sessionId,side,atkIdx,copiedAttackIdx,coinEnergyDistribution:true,coinHeads:heads,choice:pendingChoice};
+            this.actionLocked=true;
+            const html=candidates.map(item=>'<label class="p-3 rounded-xl border bg-orange-50 flex items-center gap-3"><span class="flex-1 text-sm font-bold">'+escapeHtml(getCardDisplayName(CARD_MAP[item.inst.cardId]))+'</span>'+ui.renderMiniCard(item.inst.cardId)+'<input type="number" min="0" max="'+heads+'" step="1" value="0" data-moltres-energy-count="'+item.index+'" class="w-16 p-2 rounded-lg border text-center font-black" /></label>').join('');
+            this.render();
+            ui.openSelectModal('れっかのまい：炎エネルギー'+heads+'個をベンチに配分','<div class="grid gap-2">'+html+'</div><p class="text-xs text-slate-600 mt-2">コインのオモテ'+heads+'回分を、ベンチの炎ポケモンに自由に配分してください</p><button class="w-full mt-3 p-3 rounded-xl bg-orange-600 text-white font-black" onclick="battle.resolveMoltresEnergyDistributionChoice();">配分を確定</button>',true);
+            return;
+          }
+          if(heads>0&&candidates.length&&side!=='player'){
+            choice={...(choice||{}),moltresCoinHeads:heads,moltresCoinsAlreadyLogged:true,moltresEnergyDistribution:[{bench:candidates[0].index,count:heads}]};
+          }else{
+            choice={...(choice||{}),moltresCoinHeads:heads,moltresCoinsAlreadyLogged:true,moltresEnergyDistribution:[]};
+          }
+        }
         if(!isGenomeHack && String(atk.name||'').toLowerCase()==='sweets relay'){
           s.sweetsRelayUses=Number(s.sweetsRelayUses||0)+1;
           s.sweetsRelayUsedTurn=this.turn;
@@ -124378,6 +124432,24 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         if(Array.isArray(ge.randomizeNextGeneratedEnergyForOpponent)&&ge.randomizeNextGeneratedEnergyForOpponent.length){
           const changed=this.randomizeNextGeneratedEnergy(side==='player'?'opp':'player',ge.randomizeNextGeneratedEnergyForOpponent);
           if(changed)this.log(`相手の次に発生するエネルギーが${TYPE_META[changed]?.code||changed}に変化！`);
+        }
+        if(ge.coinAttachEnergyDistributionFromZonePerHeads&&Array.isArray(choice?.moltresEnergyDistribution)){
+          const energyType=ge.attachEnergyType||'Fire';
+          const hasEnergyType=Array.isArray(s.energyTypes)&&s.energyTypes.includes(energyType);
+          const heads=Math.max(0,Math.min(3,Number(choice.moltresCoinHeads)||0));
+          const allocations=choice.moltresEnergyDistribution;
+          const total=allocations.reduce((sum,item)=>sum+Math.max(0,Number(item.count)||0),0);
+          if(total===heads&&hasEnergyType){
+            for(const allocation of allocations){
+              const target=s.bench[Number(allocation.bench)];
+              const count=Math.max(0,Math.floor(Number(allocation.count)||0));
+              if(!target||CARD_MAP[target.cardId]?.type!==ge.attachEnergyPokemonType)continue;
+              for(let n=0;n<count;n++){target.energies.push(energyType);this.nightmareAura(side,target,energyType);}
+              if(count)this.log('れっかのまい！'+getCardDisplayName(CARD_MAP[target.cardId])+'に炎エネルギーを'+count+'個つけた！');
+            }
+          }else if(side==='player'&&!hasEnergyType){
+            ui.toast('炎エネルギーがエネルギーゾーンにありません');
+          }
         }
         if(ge.attachEnergyFromZone>0&&this.shouldApplyCoinEnergyAttachment(ge,coinHeads)){
           const availableEnergyTypes=Array.isArray(s.energyTypes)
