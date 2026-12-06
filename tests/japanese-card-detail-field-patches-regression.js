@@ -20,6 +20,23 @@ const assert=require('node:assert/strict');
   const details=JSON.parse(JSON.stringify(raw));
   applyJapaneseCardDetailFieldPatches(details);
 
+  // A1-091 Bruxish: the verified Japanese print is HP90; only its known
+  // embedded legacy HP70 may be replaced. A different prior value stays blocked.
+  assert.equal(raw['A1-091'].hp,70,'A1-091 legacy source value is the documented 70 HP');
+  assert.equal(japaneseCardDetailFieldPatches['A1-091'].hp,90,'A1-091 verified Japanese print HP');
+  assert.deepEqual(japaneseCardDetailFieldPatches['A1-091'].replaceHpFrom,[70],
+    'A1-091 may replace only the specifically reviewed legacy HP70');
+  assert.equal(details['A1-091'].hp,90,'A1-091 effective Japanese detail must be HP90');
+  const unexpectedBruxish=JSON.parse(JSON.stringify(raw));
+  unexpectedBruxish['A1-091'].hp=80;
+  assert.throws(()=>applyJapaneseCardDetailFieldPatches(unexpectedBruxish),
+    /conflicting HP value for A1-091/,
+    'A1-091 must reject an unknown prior HP rather than overwrite it');
+  const patchedRuntimeHtml=patchJapaneseCardDetailFields(html);
+  assert.ok(patchedRuntimeHtml.includes(
+    "const canReplace = Array.isArray(patch.replaceHpFrom) &&"
+  ),'the generated Pages runtime must honor the same guarded HP replacement allowlist');
+
   // A1-001 Bulbasaur: the Japanese print visibly carries National Pokédex No. 0001.
   assert.ok(raw['A1-001']&&raw['A1-001'].identityVerified,'A1-001 exact print identity');
   assert.equal(raw['A1-001'].nameJa,'フシギダネ');
