@@ -639,6 +639,12 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 125,
     weaknessValue: "+20"
   },
+  // A1-102 is verified against the exact Japanese Jolteon print: No.0135 and Fighting Weakness +20.
+  "A1-102": {
+    nameJa: "サンダース",
+    nationalDexNumber: 135,
+    weaknessValue: "+20"
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
