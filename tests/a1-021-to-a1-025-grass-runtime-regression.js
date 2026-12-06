@@ -260,6 +260,9 @@ const assert = require('node:assert/strict');
           id + ' coin tails must leave only the printed base damage');
         // Heads: the printed coin bonus is added by the production resolver.
         defender.hp = 1000;
+        battle.currentSide = 'player';
+        battle.turn++;
+        battle.p.retreated = false;
         Math.random = () => 0.01;
         battle.attack('player', 0);
         const bonus = id === 'A1-022' ? 30 : 40;
@@ -282,6 +285,9 @@ const assert = require('node:assert/strict');
           'Tangela Absorb must heal the damaged attacker by exactly 10 HP after dealing 40');
         attacker.hp = 78;
         defender.hp = 1000;
+        battle.currentSide = 'player';
+        battle.turn++;
+        battle.p.retreated = false;
         battle.attack('player', 0);
         assert.equal(attacker.hp, 80,
           'Tangela Absorb must stop at the printed 80 HP maximum and never over-heal');
