@@ -645,6 +645,12 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 135,
     weaknessValue: "+20"
   },
+  // A1-103 is verified against the exact Japanese Zapdos print: No.0145 and Lightning Weakness +20.
+  "A1-103": {
+    nameJa: "サンダー",
+    nationalDexNumber: 145,
+    weaknessValue: "+20"
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
