@@ -141,7 +141,7 @@ const assert = require('node:assert/strict');
       hp: 70, maxHp: 70, retreat: 1, weakness: 'Lightning', attacks: []
     },
     ownBenchGrass: {
-      id: 'ownBenchGrass', name: 'Grass bench', jpName: '自分の草ベンチ',
+      id: 'ownBenchGrass', name: 'Grass bench', jpName: '草ベンチ',
       category: 'Pokemon', type: 'Grass', stage: 'Basic',
       hp: 70, maxHp: 70, retreat: 1, weakness: 'Fire', attacks: []
     }
