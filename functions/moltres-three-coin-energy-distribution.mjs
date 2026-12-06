@@ -48,7 +48,7 @@ export function patchMoltresThreeCoinEnergyDistribution(html) {
     throw new Error(\"Expected one coin result log; found \" + coinLogMatches.length + \".\");
   }
   const coinLogReplacement = \"if(coinRolls>0&&!choice?.moltresCoinsAlreadyLogged)this.log(\" + backtick +
-    \"コイントス！オモテ\\${coinHeads}回／\\${coinRolls}回。\" + backtick + \");\";
+    \"コイントス！オモテ${coinHeads}回／${coinRolls}回。\" + backtick + \");\";
   patched = patched.replace(coinLogPattern, (_match, indent) => indent + coinLogReplacement);
 
   const allocationUi = [
