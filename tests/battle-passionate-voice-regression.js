@@ -191,9 +191,14 @@ function extractMethod(source,name,signature){
   assert.equal(applyRemoteReceiverBoard.call(remoteReceiver,remotePayload),true);
   assert.equal(remoteReceiver.p.fireAttackDamageBonus,50);
 
-  for(const path of ['scripts/pages-runtime-patches.mjs','scripts/audit-card-effect-support.js']){
-    const content=fs.readFileSync(path,'utf8');
-    assert.match(content,/passionate-voice\.mjs/,'runtime and effect-audit chains must include the shared patch');
-  }
+  const runtimeRegistry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
+  assert.match(runtimeRegistry,/passionate-voice\\.mjs/,
+    'the deployed runtime registry must include the shared Passionate Voice patch');
+  const effectAudit=fs.readFileSync('scripts/audit-card-effect-support.js','utf8');
+  assert.match(effectAudit,/import\\(['"]\\.\\/pages-runtime-patches\\.mjs['"]\\)/,
+    'the gameplay effect audit must consume the exact same ordered Pages runtime patch registry');
+  assert.match(effectAudit,/HTML_RUNTIME_PATCHES/,
+    'the gameplay effect audit must apply the shared production patches before parsing cards');
+
   console.log('All Skeledirge Passionate Voice parsing, player/CPU, damage, turn cleanup, and online sync regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
