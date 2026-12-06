@@ -238,6 +238,48 @@ const japaneseCardDetailFieldPatches = {
     replaceRetreatEnergyIconsFrom: [["無"]],
     retreatEnergyIcons: ["無", "無", "無"]
   },
+  // A1-056 through A1-060 Water prints checked against Japanese card faces and the National Pokédex.
+  "A1-056": {
+    nameJa: "カメックスex",
+    nationalDexNumber: 9,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無", "無"]
+  },
+  "A1-057": {
+    nameJa: "コダック",
+    nationalDexNumber: 54,
+    weaknessValue: "+20"
+  },
+  "A1-058": {
+    nameJa: "ゴルダック",
+    nationalDexNumber: 55,
+    weaknessValue: "+20"
+  },
+  "A1-059": {
+    nameJa: "ニョロモ",
+    nationalDexNumber: 60,
+    weaknessValue: "+20",
+    replaceAttackListFrom: [{
+      name: " ひれカッター",
+      damage: "10",
+      effect: "",
+      cost: { "無": 1 }
+    }],
+    attackList: [{
+      name: "ひれカッター",
+      damage: "10",
+      effect: "",
+      cost: { "無": 1 }
+    }]
+  },
+  "A1-060": {
+    nameJa: "ニョロゾ",
+    nationalDexNumber: 61,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
   "A4-037": {
     nameJa: "クイタラン",
     nationalDexNumber: 631,
