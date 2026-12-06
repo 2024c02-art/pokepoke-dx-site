@@ -62,13 +62,20 @@ export function patchDeckBuilderFilterCache(html) {
 ${renderAnchor}`;
   patched = replaceExactlyOnce(patched, renderAnchor, filterMethod, 'deck builder filtered-card cache method');
 
-  const previousFilter = "        const filtered = CARDS.filter(c => { const setCode=String(c.setCode||c.sourceSet||'').toLowerCase(); const owned=Number(accountMgr.data?.collection?.[c.id]||0)>0; const gameplayPending=!!setCode&&!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode); const availableInBuild=!c.collectionOnly||(owned&&gameplayPending); return (this.viewMode === 'dex' || availableInBuild) && (this.filter === 'ALL' || c.category === this.filter) && (!q || \`\${getCardDisplayName(c)} \${c.jpName||''}\`.toLowerCase().includes(q)); });";
-  patched = replaceExactlyOnce(
-    patched,
-    previousFilter,
-    '        const filtered = this.getFilteredCards(q);',
-    'deck builder filtered-card lookup'
-  );
+  const filteredLines = patched.split('\\n');
+  const filterLineIndexes = [];
+  for (let index = 0; index < filteredLines.length; index++) {
+    if (/^\\s*const filtered = CARDS\\.filter\\(c => \\{.*\\}\\);$/.test(filteredLines[index])) {
+      filterLineIndexes.push(index);
+    }
+  }
+  if (filterLineIndexes.length !== 1) {
+    throw new Error('Expected one post-verification deck filter line; found ' + filterLineIndexes.length + '.');
+  }
+  const filterLineIndex = filterLineIndexes[0];
+  const indentation = filteredLines[filterLineIndex].match(/^\\s*/)[0];
+  filteredLines[filterLineIndex] = indentation + 'const filtered = this.getFilteredCards(q);';
+  patched = filteredLines.join('\\n');
 
   return patched;
 }
