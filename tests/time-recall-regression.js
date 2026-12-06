@@ -4,13 +4,16 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 (async () => {
+  const { patchAttackEffectInitializationOrder } = await import('../functions/attack-effect-initialization-order.mjs');
   const { patchOctilleryAttackFailure } = await import('../functions/octillery-attack-failure.mjs');
   const { patchBattleAttackAvailability } = await import('../functions/battle-attack-availability.mjs');
   const { patchBattleAttackState } = await import('../functions/battle-attack-state.mjs');
   const { patchTimeRecallAttacks, MARKER } = await import('../functions/time-recall.mjs');
   const source = fs.readFileSync('index.html', 'utf8');
-  const prepared = patchBattleAttackState(
-    patchBattleAttackAvailability(patchOctilleryAttackFailure(source))
+  const prepared = patchOctilleryAttackFailure(
+    patchBattleAttackState(
+      patchBattleAttackAvailability(patchAttackEffectInitializationOrder(source))
+    )
   );
   const html = patchTimeRecallAttacks(prepared);
 
