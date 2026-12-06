@@ -23,19 +23,20 @@ A print counts as a **complete pass only when all three gates pass**. Reprints a
 - Regression tests and both data/effect audit steps completed successfully.
 - **Strict three-gate complete-pass count: not yet measured.** Existing reports do not yet join exact-print verification, production gameplay support, and per-effect runtime regression coverage by print ID. Do not substitute any of the counts above for it.
 
-## Latest strict three-gate audit — 2026-12-06 (110 complete passes)
+## Latest strict three-gate audit — 2026-12-06 (111 complete passes)
 
-- Audited main commit: `bac11943d023c5c812aa7173840d2ec17cc6597d`.
-- GitHub Actions: [full regression suite, Japanese detail audit, effect-support audit, and strict three-gate audit run 47650028732](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47650028732) — **success**. All 239 regression test files and all three audits completed successfully on the audited commit.
-- Static Pages generation: [run 47649859975](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47649859975) — **success**. Public browser smoke: [run 47649891299](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47649891299) — **success**.
+- Audited main commit: `1b688637c704387ec2f2c4b23a9a3d766bc3af5d`.
+- GitHub Actions: [full regression suite, Japanese detail audit, effect-support audit, and strict three-gate audit run 47651331247](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47651331247) — **success**. All **240** regression test files and all three audits completed successfully on the audited commit.
+- Static Pages generation: [run 47651048972](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47651048972) — **success**. Public browser smoke: [run 47651080364](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47651080364) — **success**. The deploy registry now applies **46** runtime patches, including the attack target-selection prompt fix.
 - Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
-- Strict complete passes: **110** — A1-001–A1-102, A1-185, A1-244, A2-031–A2-033, A4-031, A4-050, and C1-088. All 110 prints have exact Japanese print verification, production gameplay support, and reviewed battle regression evidence.
-- Strict complete-pass percentage: **2.83%** (110 / 3,882).
-- **Gate 1 — exact Japanese print data:** 110 pass; **1,434** have all required fields present but still await exact-print review; **2,338** have required field gaps. Field presence alone is not proof that values match the exact print.
-- **Gate 2 — production gameplay:** 110 pass; **2,241** are upper-bound eligible but still need reviewed runtime confirmation; **173** are blocked by the gameplay audit; **1,357** are not represented in the gameplay audit. The effect-support discovery audit reported **217 candidates**; these remain review candidates, not confirmed unsupported effects.
-- **Gate 3 — battle regression:** 110 pass; **1,399** have test-file ID references (discovery evidence, not proof); **3,772** do not yet have reviewed per-print regression evidence.
-- Reviewed per-print evidence manifest entries: **110**. Test files scanned: **239**. Gameplay audit records: **3,072**. The upper-bound gameplay eligibility count is **2,351** and must not be reported as a strict complete-pass count.
-- **Newly certified A1-102 サンダース:** verified Lightning / HP90 / Stage 1 from イーブイ / National Pokédex No.0135 / Fighting Weakness +20 / Retreat Cost 1 / ミサイルばり Lightning ×1 + Colorless ×1 for 40× damage, flipping four coins for 40 damage per heads. The new regression checks the production parser, exact Energy payment, every possible heads count from 0–4 for both player and CPU, Active Weakness, and that insufficient Energy prevents the attack before any coin flip.
+- Strict complete passes: **111** — A1-001–A1-103, A1-185, A1-244, A2-031–A2-033, A4-031, A4-050, and C1-088. All 111 prints have exact Japanese print verification, production gameplay support, and reviewed battle regression evidence.
+- Strict complete-pass percentage: **2.86%** (111 / 3,882).
+- **Gate 1 — exact Japanese print data:** 111 pass; **1,433** have all required fields present but still await exact-print review; **2,338** have required field gaps. Field presence alone is not proof that values match the exact print.
+- **Gate 2 — production gameplay:** 111 pass; **2,351** are upper-bound eligible, including reviewed passes; **3,771** remain not confirmed or blocked by the strict gameplay gate. The effect-support discovery audit reported **217 candidates**; these remain review candidates, not confirmed unsupported effects.
+- **Gate 3 — battle regression:** 111 pass; **1,400** have test-file ID references (discovery evidence, not proof); **3,771** do not yet have reviewed per-print regression evidence.
+- Reviewed per-print evidence manifest entries: **111**. Test files scanned: **240**. Gameplay audit records: **3,072**. The upper-bound gameplay eligibility count is **2,351** and must not be reported as a strict implementation pass.
+- **Newly certified A1-103 サンダー:** verified Lightning / HP100 / Basic / National Pokédex No.0145 / Lightning Weakness +20 / Retreat Cost 1 / らくらい Lightning ×2 + Colorless ×1 for 100 damage, plus 30 damage to one of its own Benched Pokémon. The new regression checks the player target-selection prompt, one-target-only damage, CPU resolution, Weakness only on the Active target, Bench Knock Out and point award, no-Bench behavior, and exact Energy payment.
+- **Battle runtime fix included:** the attack status-completion flag had made an empty attack-choice object truthy, suppressing target-selection prompts. The runtime patch now distinguishes an already-resolved attack status from an actual selected target, restoring target selection for affected attack families. The A1-103 test exercises the fix, and the full 240-test suite and Pages smoke test pass.
 - The pending counts above are gate-specific and overlap; do not add them as though they were separate cards.
 
 ## Previous strict three-gate audit snapshot — 2026-12-06 (32 complete passes)
