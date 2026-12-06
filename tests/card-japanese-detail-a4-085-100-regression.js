@@ -13,7 +13,7 @@ const assert = require('node:assert/strict');
 
   const html = fs.readFileSync('index.html', 'utf8');
   const start = html.indexOf('const JAPANESE_CARD_DETAILS = ');
-  const end = html.indexOf(';\\n    const japaneseCardDetail', start);
+  const end = html.indexOf(';' + String.fromCharCode(10) + '    const japaneseCardDetail', start);
   assert.ok(start >= 0 && end > start, 'embedded Japanese card detail object exists');
   const raw = JSON.parse(html.slice(html.indexOf('{', start), end));
   const details = JSON.parse(JSON.stringify(raw));
