@@ -16,14 +16,17 @@ const assert = require('node:assert/strict');
   const { patchEnergyBlender } = await import('../functions/energy-blender.mjs');
   const { patchBattleAttackAvailability } = await import('../functions/battle-attack-availability.mjs');
   const { patchBattleAttackState } = await import('../functions/battle-attack-state.mjs');
+  const { patchAttackTargetChoicePrompt } = await import('../functions/attack-target-choice-prompt.mjs');
 
   const source = fs.readFileSync('index.html', 'utf8');
   const beforeDefending = patchTargetedAttackHeal(
     patchRandomActiveEvolution(patchTeamRocketBonus(patchWeaknessPreview(source)))
   );
-  const html = patchBattleAttackState(
-    patchBattleAttackAvailability(
-      patchEnergyBlender(patchIgnoreActiveDefendingEffects(beforeDefending))
+  const html = patchAttackTargetChoicePrompt(
+    patchBattleAttackState(
+      patchBattleAttackAvailability(
+        patchEnergyBlender(patchIgnoreActiveDefendingEffects(beforeDefending))
+      )
     )
   );
 
