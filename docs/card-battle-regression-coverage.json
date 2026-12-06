@@ -1280,6 +1280,149 @@
         "ciRun": "47619317876",
         "ciCommit": "68d90f8a93d09b9f2f1dbe4bf3612c7f8a4354e4"
       }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-036-to-a1-040-fire-runtime-regression.js"
+      ],
+      "printId": "A1-036",
+      "coveredEffects": [
+        "exact-print:リザードンex A1-036 / Fire / HP180 / Stage 2 from Charmeleon / National Pokédex No.0006 / Water Weakness +20 / Retreat 2",
+        "attack:きりさく / Fire ×1 + Colorless ×2 / 60 damage",
+        "attack:ぐれんのあらし / Fire ×2 + Colorless ×2 / 200 damage",
+        "effect:discard exactly 2 Fire Energy; preserve Colorless Energy",
+        "ex-rule:production Knock Out resolver awards exactly 2 points",
+        "runtime:both attacks and exact Energy payment tested in player and CPU battle.attack",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/36/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/036",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647881",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0006",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-036 Charizard ex is Fire, Stage 2, HP180, Water Weakness, Retreat 2, Slash Fire ×1 + Colorless ×2 for 60 and Crimson Storm Fire ×2 + Colorless ×2 for 200, discarding two Fire Energy. Exact Japanese print and No.0006 verified. Production battle.attack covers player/CPU attacks, exact costs, energy discard, Weakness; production Knock Out batch resolver awards exactly two points.",
+        "ciRun": "47620126398",
+        "ciCommit": "f01233036cb531e18fcd170f41655219302e9155"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-036-to-a1-040-fire-runtime-regression.js"
+      ],
+      "printId": "A1-037",
+      "coveredEffects": [
+        "exact-print:ロコン A1-037 / Fire / HP50 / Basic / National Pokédex No.0037 / Water Weakness +20 / Retreat 1",
+        "attack:しっぽをふる / Colorless ×1 / effect-only, no numeric damage",
+        "effect:coin heads prevents the Defending Pokémon from attacking during its next turn; tails applies no lock",
+        "runtime:production parser emits defendingCannotAttackNextTurnIfHeads",
+        "runtime:player and CPU battle.attack tested for heads lock and blocked next-turn attack; tails leaves attack available",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified",
+        "print-data:correct effect-only attack's legacy damage 0 to empty damage label using exact prior-record guard"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/37/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/037",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/炎タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0037",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-037 Vulpix is Fire, Basic, HP50, Water Weakness, Retreat 1. Tail Whip costs Colorless ×1 and has no numeric attack damage: on coin heads the Defending Pokémon cannot attack during the opponent's next turn. The Japanese card page and Fire card-list record agree on HP50; an inconsistent external listing showing HP60 was not used. Runtime verifies coin outcomes and the actual next-turn attack lock for player and CPU. The embedded 0 damage label is corrected to effect-only with an exact-old-record guard.",
+        "ciRun": "47620126398",
+        "ciCommit": "f01233036cb531e18fcd170f41655219302e9155"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-036-to-a1-040-fire-runtime-regression.js"
+      ],
+      "printId": "A1-038",
+      "coveredEffects": [
+        "exact-print:キュウコン A1-038 / Fire / HP90 / Stage 1 from Vulpix / National Pokédex No.0038 / Water Weakness +20 / Retreat 1",
+        "attack:かえんほうしゃ / Fire ×2 / 90 damage",
+        "effect:discard exactly 1 Fire Energy after damage",
+        "runtime:production parser and player/CPU battle.attack tested for exact payment, 90 damage and one-Fire discard",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/38/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/038",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647882",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0038",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-038 Ninetales is Fire, Stage 1 from Vulpix, HP90, Water Weakness, Retreat 1; Flamethrower is Fire ×2 for 90 damage, then discards one Fire Energy. Exact Japanese print and National Pokédex No.0038 verified. Production parser and player/CPU battle resolver assert exact payment, damage and the remaining one Fire Energy.",
+        "ciRun": "47620126398",
+        "ciCommit": "f01233036cb531e18fcd170f41655219302e9155"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-036-to-a1-040-fire-runtime-regression.js"
+      ],
+      "printId": "A1-039",
+      "coveredEffects": [
+        "exact-print:ガーディ A1-039 / Fire / HP70 / Basic / National Pokédex No.0058 / Water Weakness +20 / Retreat 1",
+        "attack:かみつく / Colorless ×2 / 20 damage",
+        "runtime:production parser, exact Energy gate, and player/CPU battle.attack tested",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/39/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/039",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647790",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0058",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-039 Growlithe is Fire, Basic, HP70, Water Weakness, Retreat 1; Bite costs Colorless ×2 for 20 damage. Exact Japanese print and National Pokédex No.0058 verified. Production parser checks the cost, one-short payment rejection, player/CPU battle resolution, damage and Weakness.",
+        "ciRun": "47620126398",
+        "ciCommit": "f01233036cb531e18fcd170f41655219302e9155"
+      }
+    },
+    {
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "testFiles": [
+        "tests/a1-036-to-a1-040-fire-runtime-regression.js"
+      ],
+      "printId": "A1-040",
+      "coveredEffects": [
+        "exact-print:ウインディ A1-040 / Fire / HP130 / Stage 1 from Growlithe / National Pokédex No.0059 / Water Weakness +20 / Retreat 2",
+        "attack:ヒートタックル / Fire ×2 + Colorless ×1 / 100 damage",
+        "effect:selfDamage:20 after attack damage",
+        "runtime:production parser and player/CPU battle.attack verify recoil; attacker HP falls from 130 to 110",
+        "weakness:Water +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/40/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/040",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/647883",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0059",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-040 Arcanine is Fire, Stage 1 from Growlithe, HP130, Water Weakness, Retreat 2; Heat Tackle costs Fire ×2 + Colorless ×1 for 100 damage and also does 20 damage to itself. Exact Japanese print and National Pokédex No.0059 verified. Production parser and player/CPU battle resolver test the 100 damage and 20 recoil, leaving the attacker at 110 HP.",
+        "ciRun": "47620126398",
+        "ciCommit": "f01233036cb531e18fcd170f41655219302e9155"
+      }
     }
   ]
 }
