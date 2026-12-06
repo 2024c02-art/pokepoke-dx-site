@@ -195,7 +195,7 @@ function extractMethod(source,name,signature){
   assert.match(runtimeRegistry,/passionate-voice\\.mjs/,
     'the deployed runtime registry must include the shared Passionate Voice patch');
   const effectAudit=fs.readFileSync('scripts/audit-card-effect-support.js','utf8');
-  assert.match(effectAudit,/import\\(['"]\\.\\/pages-runtime-patches\\.mjs['"]\\)/,
+  assert.ok(effectAudit.includes("import('./pages-runtime-patches.mjs')"),
     'the gameplay effect audit must consume the exact same ordered Pages runtime patch registry');
   assert.match(effectAudit,/HTML_RUNTIME_PATCHES/,
     'the gameplay effect audit must apply the shared production patches before parsing cards');
