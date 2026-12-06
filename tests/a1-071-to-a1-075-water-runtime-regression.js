@@ -12,9 +12,21 @@ const assert = require('node:assert/strict');
     applyJapaneseAbilityPatches
   } = await import('../functions/japanese-ability-details.mjs');
   const { patchWeaknessPreview } = await import('../functions/weakness-preview.mjs');
-  const { patchAttackEffectInitializationOrder } = await import('../functions/attack-effect-initialization-order.mjs');
-  const html = patchAttackEffectInitializationOrder(
-    patchWeaknessPreview(fs.readFileSync('index.html', 'utf8'))
+  const { patchTeamRocketBonus } = await import('../functions/team-rocket-bonus.mjs');
+  const { patchRandomActiveEvolution } = await import('../functions/random-active-evolution.mjs');
+  const { patchTargetedAttackHeal } = await import('../functions/targeted-attack-heal.mjs');
+  const { patchIgnoreActiveDefendingEffects } = await import('../functions/ignore-active-defending-effects.mjs');
+  const { patchEnergyBlender } = await import('../functions/energy-blender.mjs');
+  const { patchBattleAttackAvailability } = await import('../functions/battle-attack-availability.mjs');
+  const { patchBattleAttackState } = await import('../functions/battle-attack-state.mjs');
+  const source = fs.readFileSync('index.html', 'utf8');
+  const beforeDefending = patchTargetedAttackHeal(
+    patchRandomActiveEvolution(patchTeamRocketBonus(patchWeaknessPreview(source)))
+  );
+  const html = patchBattleAttackState(
+    patchBattleAttackAvailability(
+      patchEnergyBlender(patchIgnoreActiveDefendingEffects(beforeDefending))
+    )
   );
 
   function method(name, ending = '\n      },') {
@@ -155,6 +167,9 @@ const assert = require('node:assert/strict');
   }
 
   const canPay = new Function('CARD_MAP', 'return ({' + method('canPay') + '}).canPay;')(CARD_MAP);
+  const getAttackAvailability = new Function(
+    'CARD_MAP', 'return ({' + method('getAttackAvailability') + '}).getAttackAvailability;'
+  )(CARD_MAP);
   const calcDamagePreview = new Function('CARD_MAP', 'return ({' + method('calcDamagePreview') + '}).calcDamagePreview;')(CARD_MAP);
   const attackDamageAfterDefenses = new Function('CARD_MAP',
     'return ({' + method('attackDamageAfterDefenses') + '}).attackDamageAfterDefenses;'
@@ -171,9 +186,10 @@ const assert = require('node:assert/strict');
   )(CARD_MAP, card => card?.jpName || card?.name || 'ポケモン');
 
   const logs = [];
+  const modalTitles = [];
   const ui = {
     toast() {},
-    openSelectModal() {},
+    openSelectModal(title) { modalTitles.push(String(title)); },
     renderMiniCard(id) { return '<card>' + id + '</card>'; }
   };
   const document = { getElementById() { return null; } };
@@ -197,6 +213,7 @@ const assert = require('node:assert/strict');
     p: null, o: null, turn: 4, sessionId: 1, over: false, actionLocked: false,
     phase: 'play', currentSide: 'player', pendingSelfKO: false, isOnlineP2P: false,
     isFirstTurnFor() { return false; },
+    getAttackAvailability(...args) { return getAttackAvailability.call(this, ...args); },
     hasPokemonNamed() { return false; },
     canPay(...args) { return canPay.call(this, ...args); },
     calcDamagePreview(...args) { return calcDamagePreview.call(this, ...args); },
@@ -244,6 +261,7 @@ const assert = require('node:assert/strict');
     battle.o = side === 'player' ? other : own;
     battle.currentSide = side;
     battle.actionLocked = false;
+    battle.pendingAttackChoice = null;
     battle.over = false;
     battle.phase = 'play';
     battle.turn = 4;
@@ -284,7 +302,24 @@ const assert = require('node:assert/strict');
     assert.ok(logs.some(message => message.includes('ワザ効果！') && message.includes('50ダメージ')),
       'Seadra Water Arrow target damage must be logged');
   }
-  // CPU target selection should also resolve the effect-only attack against a legal opponent Pokémon.
+  // Player target selection must expose the Active/Bench chooser when no target has been chosen.
+  {
+    const { other } = setBoards('A1-071', 'player', costs['A1-071']);
+    const benchTarget = {
+      cardId: 'neutralTarget', hp: 5000, maxHp: 5000, energies: [],
+      status: null, statusEffects: [], under: [], tool: null
+    };
+    other.bench.push(benchTarget);
+    battle.attack('player', 0);
+    assert.equal(battle.actionLocked, true, 'Seadra must lock actions while awaiting target selection');
+    assert.equal(battle.pendingAttackChoice.side, 'player', 'Seadra must retain the pending player attack selection');
+    assert.ok(modalTitles.at(-1).includes('ウォーターアロー'),
+      'Seadra must open a target selection dialog');
+    assert.equal(other.active.hp, 5000, 'Seadra must not damage a target before the player selects one');
+    assert.equal(benchTarget.hp, 5000, 'Seadra must not damage the Bench before the player selects one');
+  }
+
+  // CPU target selection must automatically choose a legal opponent Pokémon.
   {
     const { other } = setBoards('A1-071', 'opp', costs['A1-071']);
     const benchTarget = {

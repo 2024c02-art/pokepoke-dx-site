@@ -83,6 +83,16 @@ export function patchBattleAttackState(html) {
     "active Pokémon attack indicator"
   );
 
+  // attack() normalizes a missing choice to { attackStatusResolved:true } before target selection.
+  // Check for the actual selected target, not the truthiness of the normalized object.
+  patched = replaceExactlyOnce(
+    patched,
+    "        if(pickKind==='oppPokemon'&&!choice){",
+    "        if(pickKind==='oppPokemon'&&!choice?.targetZone){",
+    "opponent Pokémon target selection after attack choice initialization"
+  );
+
+
   patched = replaceExactlyOnce(
     patched,
     "              const ok = this.canPay(inst, a.cost) && !this.isFirstTurnFor('player') && !['Asleep','Paralyzed'].includes(inst.status) && Number(inst.attackBlockedUntilTurn||0)<this.turn;\n              act += `<button \${ok ? '' : 'disabled'} onclick=\"battle.attack('player',\${ai});ui.closeCardModal();\" class=\"px-4 py-2 rounded-xl \${ok ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black shadow' : 'bg-slate-200 text-slate-400'} text-xs\">\${a.name} (\${prevList[ai].final})</button>`;",
