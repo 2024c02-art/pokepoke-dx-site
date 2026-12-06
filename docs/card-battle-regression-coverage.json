@@ -828,6 +828,160 @@
         "ciRun": "47617328360",
         "ciCommit": "0815d3609c3c2a36b3f70a491961a147229876e8"
       }
+    },
+    {
+      "printId": "A1-021",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:タマタマ A1-021 / Grass / HP50 / Basic / National Pokédex No.0102 / Fire Weakness +20 / Retreat 1",
+        "attack:タネばくだん",
+        "attack-cost:Grass ×1",
+        "damage:20",
+        "energy-gate:one Grass Energy required; one-short rejected",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-021-to-a1-025-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/21/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-021",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0102",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-021 タマタマ is a Grass Pokémon, Basic, HP50, Fire Weakness, Retreat 1, タネばくだん (Grass ×1) for 20. Exact Japanese print fields were cross-checked against the official National Pokédex and the gameplay source.",
+        "ciRun": "47617830859",
+        "ciCommit": "fc19b4fdb5a9ca38308f96b722dea180bf6ef461"
+      }
+    },
+    {
+      "printId": "A1-022",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ナッシー A1-022 / Grass / HP130 / Stage 1 evolving from Exeggcute / National Pokédex No.0103 / Fire Weakness +20 / Retreat 3",
+        "attack:ふみつけ",
+        "attack-cost:Grass ×1",
+        "base damage:30",
+        "effect:one coin; heads adds 30 damage, tails leaves base 30",
+        "runtime:production parseGenericEffect yields coinCount 1 and coinBonusDamage 30",
+        "runtime:production battle.attack verified deterministic tails and heads outcomes",
+        "retreat-display:three printed Colorless icons corrected from one-icon cache value",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-021-to-a1-025-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/22/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-022",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0103",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-022 ナッシー is a Grass Pokémon, Stage 1, HP130, Fire Weakness, Retreat 3, ふみつけ (Grass ×1) for 30, with one-coin variable bonus damage. Exact Japanese print fields were cross-checked against the official National Pokédex and the gameplay source.",
+        "ciRun": "47617830859",
+        "ciCommit": "fc19b4fdb5a9ca38308f96b722dea180bf6ef461"
+      }
+    },
+    {
+      "printId": "A1-023",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ナッシーex A1-023 / Grass / HP160 / Stage 1 evolving from Exeggcute / National Pokédex No.0103 / Fire Weakness +20 / Retreat 3 / Pokémon ex knockout value 2",
+        "attack:トロピカルスイング",
+        "attack-cost:Grass ×1",
+        "base damage:40",
+        "effect:one coin; heads adds 40 damage, tails leaves base 40",
+        "runtime:production parseGenericEffect yields coinCount 1 and coinBonusDamage 40",
+        "runtime:production battle.attack verified deterministic tails and heads outcomes",
+        "retreat-display:three printed Colorless icons corrected from one-icon cache value",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-021-to-a1-025-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/23/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-023",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0103",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-023 ナッシーex is a Grass Pokémon, Stage 1, HP160, Fire Weakness, Retreat 3, トロピカルスイング (Grass ×1) for 40, with one-coin variable bonus damage. Exact Japanese print fields were cross-checked against the official National Pokédex and the gameplay source.",
+        "ciRun": "47617830859",
+        "ciCommit": "fc19b4fdb5a9ca38308f96b722dea180bf6ef461"
+      }
+    },
+    {
+      "printId": "A1-024",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:モンジャラ A1-024 / Grass / HP80 / Basic / National Pokédex No.0114 / Fire Weakness +20 / Retreat 2",
+        "attack:すいとる",
+        "attack-cost:Grass ×1 + Colorless ×1",
+        "damage:40",
+        "effect:selfHeal 10",
+        "runtime:production parseGenericEffect yields selfHeal 10",
+        "runtime:production battle.attack applies 10 HP self-heal after damage and caps healing at max HP 80",
+        "retreat-display:two printed Colorless icons corrected from one-icon cache value",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-021-to-a1-025-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/24/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-024",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0114",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-024 モンジャラ is a Grass Pokémon, Basic, HP80, Fire Weakness, Retreat 2, すいとる (Grass ×1 + Colorless ×1) for 40, healing 10 HP from itself. Exact Japanese print fields were cross-checked against the official National Pokédex and the gameplay source.",
+        "ciRun": "47617830859",
+        "ciCommit": "fc19b4fdb5a9ca38308f96b722dea180bf6ef461"
+      }
+    },
+    {
+      "printId": "A1-025",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ストライク A1-025 / Grass / HP70 / Basic / National Pokédex No.0123 / Fire Weakness +20 / Retreat 1",
+        "attack:するどいカマ",
+        "attack-cost:Grass ×1",
+        "damage:30",
+        "energy-gate:one Grass Energy required; one-short rejected",
+        "weakness:Fire +20 by production damage calculator",
+        "no-ability:empty Ability list verified"
+      ],
+      "testFiles": [
+        "tests/a1-021-to-a1-025-grass-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/25/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-025",
+        "independentJapaneseReference": "https://wikiwiki.jp/poke-poke/カード一覧/草タイプ",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0123",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-025 ストライク is a Grass Pokémon, Basic, HP70, Fire Weakness, Retreat 1, するどいカマ (Grass ×1) for 30. Exact Japanese print fields were cross-checked against the official National Pokédex and the gameplay source.",
+        "ciRun": "47617830859",
+        "ciCommit": "fc19b4fdb5a9ca38308f96b722dea180bf6ef461"
+      }
     }
   ]
 }
