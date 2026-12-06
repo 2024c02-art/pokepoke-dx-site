@@ -208,10 +208,18 @@ const assert = require('node:assert/strict');
 
   const canPay = new Function('CARD_MAP', 'return ({' + method('canPay') + '}).canPay;')(CARD_MAP);
   const calcDamagePreview = new Function('CARD_MAP', 'return ({' + method('calcDamagePreview') + '}).calcDamagePreview;')(CARD_MAP);
-  const attackDamageAfterDefenses = function (_inst, damage) { return damage; };
-  const attackDamageWithActiveWeakness = function (_inst, damage) { return damage; };
-  const isAttackProtected = function () { return false; };
-  const preventFirstAttackDamage = function (_inst, damage) { return damage; };
+  const attackDamageAfterDefenses = new Function('CARD_MAP',
+    'return ({' + method('attackDamageAfterDefenses') + '}).attackDamageAfterDefenses;'
+  )(CARD_MAP);
+  const attackDamageWithActiveWeakness = new Function('CARD_MAP',
+    'return ({' + method('attackDamageWithActiveWeakness') + '}).attackDamageWithActiveWeakness;'
+  )(CARD_MAP);
+  const isAttackProtected = new Function(
+    'return ({' + method('isAttackProtected') + '}).isAttackProtected;'
+  )();
+  const preventFirstAttackDamage = new Function('CARD_MAP', 'getCardDisplayName',
+    'return ({' + method('preventFirstAttackDamage') + '}).preventFirstAttackDamage;'
+  )(CARD_MAP, card => card?.jpName || card?.name || 'ポケモン');
   const resolveRandomDeckSearch = new Function('CARD_MAP', 'ui', 'getCardDisplayName',
     'return ({' + method('resolveRandomDeckSearch') + '}).resolveRandomDeckSearch;'
   )(CARD_MAP, { toast() {} }, card => card?.jpName || card?.name || 'ポケモン');
