@@ -59,9 +59,9 @@ const assert = require('node:assert/strict');
       nameJa: 'オムナイト', dex: 138, hp: 90, stage: '1進化', retreat: 1,
       icons: ['無'],
       originalAttack: {
-        name: 'バブルドレイン', damage: '60',
-        effect: 'このポケモンのHPを30回復。',
-        cost: { '水': 1, '無': 2 }
+        name: 'バブルドレイン', damage: '40',
+        effect: '',
+        cost: { '水': 1 }
       },
       attack: { name: 'みずでっぽう', damage: '40', effect: '', cost: { '水': 1 } },
       gameplay: { name: 'Water Gun', cost: 'W', damage: 40, effect: null },
@@ -149,7 +149,7 @@ const assert = require('node:assert/strict');
     if (card.originalAttack) {
       if (id === 'A1-081') {
         assert.deepEqual(raw.attacks, [card.originalAttack],
-          'A1-081 wrong Bubble Drain record must be guarded before replacing with Water Gun');
+          'A1-081 wrong Bubble Drain name must be guarded before replacing with Water Gun');
         assert.deepEqual(japaneseCardDetailFieldPatches[id].replaceAttackListFrom,
           [card.originalAttack], 'A1-081 correction must guard the exact prior attack record');
       } else {

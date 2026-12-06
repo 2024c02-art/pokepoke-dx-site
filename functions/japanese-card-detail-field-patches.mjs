@@ -423,16 +423,16 @@ const japaneseCardDetailFieldPatches = {
     retreatEnergyIcons: ["無", "無"]
   },
   // A1-081 through A1-085 Water prints checked against exact Japanese print records
-  // and independent Japanese card faces. Correct the erroneous A1-081 Bubble Drain record.
+  // and independent Japanese card faces. Correct only the erroneous A1-081 attack name.
   "A1-081": {
     nameJa: "オムナイト",
     nationalDexNumber: 138,
     weaknessValue: "+20",
     replaceAttackListFrom: [{
       name: "バブルドレイン",
-      damage: "60",
-      effect: "このポケモンのHPを30回復。",
-      cost: { "水": 1, "無": 2 }
+      damage: "40",
+      effect: "",
+      cost: { "水": 1 }
     }],
     attackList: [{
       name: "みずでっぽう",
