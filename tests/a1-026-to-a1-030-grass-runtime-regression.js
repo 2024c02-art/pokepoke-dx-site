@@ -172,6 +172,7 @@ const assert = require('node:assert/strict');
         attachEnergyFromZone: 1,
         attachEnergyType: 'Grass',
         attachEnergyTarget: 'bench',
+        attachEnergyPokemonStage: null,
         attachEnergyPokemonType: 'Grass'
       }, 'Lilligant Leaf Supply must parse a Grass Energy attachment restricted to a Benched Grass Pokémon');
     } else {
