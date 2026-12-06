@@ -4532,6 +4532,38 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+  // The five A1-031 through A1-035 prints were checked against the Japanese card-face images.
+  "A1-031": {
+    nameJa: "メェークル",
+    nationalDexNumber: 672,
+    weaknessValue: "+20"
+  },
+  "A1-032": {
+    nameJa: "ゴーゴート",
+    nationalDexNumber: 673,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-033": {
+    nameJa: "ヒトカゲ",
+    nationalDexNumber: 4,
+    weaknessValue: "+20"
+  },
+  "A1-034": {
+    nameJa: "リザード",
+    nationalDexNumber: 5,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
+  "A1-035": {
+    nameJa: "リザードン",
+    nationalDexNumber: 6,
+    weaknessValue: "+20",
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
   "A1-183": { nameJa: "ミニリュウ", weaknessText: "—" },
   "A1-184": { nameJa: "ハクリュー", weaknessText: "—" },
   "A1-185": {
