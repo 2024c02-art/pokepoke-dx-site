@@ -192,7 +192,7 @@ function extractMethod(source,name,signature){
   assert.equal(remoteReceiver.p.fireAttackDamageBonus,50);
 
   const runtimeRegistry=fs.readFileSync('scripts/pages-runtime-patches.mjs','utf8');
-  assert.match(runtimeRegistry,/passionate-voice\\.mjs/,
+  assert.ok(runtimeRegistry.includes('passionate-voice.mjs'),
     'the deployed runtime registry must include the shared Passionate Voice patch');
   const effectAudit=fs.readFileSync('scripts/audit-card-effect-support.js','utf8');
   assert.ok(effectAudit.includes("import('./pages-runtime-patches.mjs')"),
