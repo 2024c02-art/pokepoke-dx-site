@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="ad8a75d228feff73fc5bd924479a9e6c364a4ff9">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="55e7eab3bc46dcd0c82e870522475887d95b1210">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -1825,7 +1825,6 @@
 
       saveCurrent() {
         if (!this.data) return;
-        this.collectionRevision = (this.collectionRevision || 0) + 1;
         try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); } catch (e) {}
         const item = this.index.find(a => a.id === this.currentId);
         if (item) { item.name = this.data.name; item.avatar = this.data.avatar; item.hasPass = !!this.data.password; this.saveIndex(); }
@@ -119527,7 +119526,7 @@ function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,tex
 
     /* Supplemental card data parser binding patch v1 */
     const CARD_DATA_SUPPLEMENT = {
-      gameplayLoaded: new Set(), collectionLoaded: new Set(), pending: new Map(), catalogRevision: 0,
+      gameplayLoaded: new Set(), collectionLoaded: new Set(), pending: new Map(),
       sourceCodes: [...new Set([...PACKS.map(p => String(p.code || '').toLowerCase()).filter(Boolean), 'pa', 'pb', 'pc'])],
       rarityCode(print) {
         const rarity = String(print?.rarity || ''), style = String(print?.art_style || ''), shiny = !!print?.shiny;
@@ -120207,7 +120206,7 @@ function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,tex
              }
            }
            CARD_CATALOG_STATS.packPrints=Object.keys(PACK_CATALOG_PRINTS).length;
-if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded.add(code); if(gameplay||collection) this.catalogRevision++;
+if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded.add(code);
           CARD_CATALOG_STATS.battleReady=CARDS.filter(c=>!c.collectionOnly).length;
           CARD_CATALOG_STATS.detailIncluded=Object.keys(PACK_CATALOG_PRINTS).filter(key=>!!CARD_PRINT_MAP[key]?.dataVerified).length;
           CARD_CATALOG_STATS.detailMissing=Math.max(0,CARD_CATALOG_STATS.packPrints-CARD_CATALOG_STATS.detailIncluded);
@@ -121048,29 +121047,6 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         panel.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"><div class="flex-1"><div class="text-sm font-black text-slate-900">コレクション完成報酬</div><div class="text-[9px] text-slate-500 font-bold mt-0.5">収録一覧 ${CARD_CATALOG_STATS.packPrints.toLocaleString()}種類を登録 / 詳細データあり ${CARD_CATALOG_STATS.detailIncluded.toLocaleString()} / 詳細未登録 ${CARD_CATALOG_STATS.detailMissing.toLocaleString()} / レアリティ未確認 ${CARD_CATALOG_STATS.rarityEstimated.toLocaleString()} / 対戦対応 ${CARD_CATALOG_STATS.battleReady}枚。収集用カードは開封・交換できますが、対戦には使えません。</div><div class="mt-2 flex items-center gap-2"><div class="h-2 flex-1 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-500 to-emerald-500" style="width:${percent}%"></div></div><span class="text-[10px] font-black text-slate-700">${ownedCards.length}/${total}種類 (${percent}%)</span></div></div><div class="flex flex-col items-start sm:items-end gap-1"><div class="text-[9px] font-bold text-slate-600">全種類達成報酬：砂時計+60</div>${claimedAll ? '<span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-500 text-[10px] font-black">全達成報酬 受取済み</span>' : ownedCards.length === total ? '<button onclick="deckBuilder.claimAllCollectionReward()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-[10px] font-black shadow">全カード報酬を受け取る</button>' : '<span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-500 text-[10px] font-black">全種類集めると受取可能</span>'}</div></div><div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">${rewardPacks.join('')}</div><div class="text-[8px] text-slate-400 font-bold">パック別報酬：コンプリートごとに砂時計+6。対象外のパックは、現在の対戦カードデータに該当カードが未登録です。</div>`;
       },
 
-      // /* deck-builder filtered-card cache v1 */
-      getFilteredCards(q) {
-        const query = String(q || '').trim().toLowerCase();
-        const catalogueRevision = Number(CARD_DATA_SUPPLEMENT.catalogRevision) || 0;
-        const collectionRevision = Number(accountMgr.collectionRevision) || 0;
-        const key = [this.viewMode, this.filter, query, catalogueRevision, collectionRevision].join('\u0000');
-        if (this._filteredCardsCacheKey === key && Array.isArray(this._filteredCardsCache)) {
-          return this._filteredCardsCache;
-        }
-        const filtered = CARDS.filter(card => {
-          const setCode = String(card.setCode || card.sourceSet || '').toLowerCase();
-          const owned = Number(accountMgr.data?.collection?.[card.id] || 0) > 0;
-          const gameplayPending = !!setCode && !CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode);
-          const availableInBuild = !card.collectionOnly || (owned && gameplayPending);
-          return (this.viewMode === 'dex' || availableInBuild) &&
-            (this.filter === 'ALL' || card.category === this.filter) &&
-            (!query || (getCardDisplayName(card) + ' ' + (card.jpName || '')).toLowerCase().includes(query));
-        });
-        this._filteredCardsCacheKey = key;
-        this._filteredCardsCache = filtered;
-        return filtered;
-      },
-
       render() {
         const collectionPanel = document.getElementById('collection-progress-panel');
         if (collectionPanel) {
@@ -121084,7 +121060,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }).join('');
 
         const q = (document.getElementById('deck-search')?.value || '').trim().toLowerCase();
-        const filtered = this.getFilteredCards(q);
+        const filtered = CARDS.filter(c => { const setCode=String(c.setCode||c.sourceSet||'').toLowerCase(); const owned=Number(accountMgr.data?.collection?.[c.id]||0)>0; const gameplayPending=!!setCode&&!CARD_DATA_SUPPLEMENT.gameplayLoaded.has(setCode); const availableInBuild=!c.collectionOnly||(owned&&gameplayPending); return (this.viewMode === 'dex' || availableInBuild) && (this.filter === 'ALL' || c.category === this.filter) && (!q || `${getCardDisplayName(c)} ${c.jpName||''}`.toLowerCase().includes(q)); });
         const visibleCards = filtered.slice(0, this.viewMode === 'dex' ? this.dexLimit : this.poolLimit);
         const costMap = { C: 35, U: 70, R: 150, RR: 250, SR: 400, SAR: 600, UR: 800, AR: 100, S: 100, SSR: 100, IM: 100 };
 
