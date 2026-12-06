@@ -60,6 +60,12 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
   // The A1-006 card face prints two Retreat Energy icons, not the old one-icon cache value.
+  // A1-007 is verified against the exact Japanese Butterfree print: No.0012 and Fire Weakness +20.
+  "A1-007": {
+    nameJa: "バタフリー",
+    nationalDexNumber: 12,
+    weaknessValue: "+20"
+  },
   "A1-006": {
     nameJa: "トランセル",
     nationalDexNumber: 11,
