@@ -81,12 +81,10 @@ async function gotoReadyApp(page, label) {
       const summary = document.getElementById('pack-result-summary')?.textContent || '';
       return !!results && !results.classList.contains('hidden') && summary.includes('1パック(5枚)開封');
     }, null, { timeout: TIMEOUT });
-    return page.evaluate(() => ({
-      summary: document.getElementById('pack-result-summary')?.textContent || '',
-      resultCards: document.querySelectorAll('#pack-opening-results-grid > *').length,
-      renderedCardText: [...document.querySelectorAll('#pack-opening-results-grid > *')]
-        .map(node => (node.textContent || '').trim()).filter(Boolean).length
-    }));
+    const layout = await inspectResultGrid();
+    assert.equal(layout.overlapPairs.length, 0,
+      'the five-card result list must not overlap: ' + JSON.stringify(layout));
+    return layout;
   }
 
   async function openTenPacks(tileTitle) {
@@ -126,12 +124,39 @@ async function gotoReadyApp(page, label) {
       return !!results && !results.classList.contains('hidden') &&
         summary.includes('10パック(50枚)開封');
     }, null, { timeout: TIMEOUT });
-    return page.evaluate(() => ({
-      summary: document.getElementById('pack-result-summary')?.textContent || '',
-      resultCards: document.querySelectorAll('#pack-opening-results-grid > *').length,
-      renderedCardText: [...document.querySelectorAll('#pack-opening-results-grid > *')]
-        .map(node => (node.textContent || '').trim()).filter(Boolean).length
-    }));
+    const layout = await inspectResultGrid();
+    assert.equal(layout.resultCards, 50, 'the 10-pack result grid must contain all 50 cards');
+    assert.equal(layout.overlapPairs.length, 0,
+      'the 50-card result grid must not overlap: ' + JSON.stringify(layout));
+    await page.screenshot({ path: '/tmp/pokepoke-pack-results.png', fullPage: true });
+    return layout;
+  }
+
+  async function inspectResultGrid() {
+    return page.evaluate(() => {
+      const grid = document.getElementById('pack-opening-results-grid');
+      const cards = [...(grid?.children || [])].map(node => node.querySelector('.pk-card')).filter(Boolean);
+      const rects = cards.map(card => {
+        const rect = card.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height };
+      });
+      const overlaps = [];
+      for (let i = 0; i < rects.length; i += 1) {
+        for (let j = i + 1; j < rects.length; j += 1) {
+          const a = rects[i], b = rects[j];
+          if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+              Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) overlaps.push([i, j]);
+        }
+      }
+      return {
+        summary: document.getElementById('pack-result-summary')?.textContent || '',
+        resultCards: grid?.children.length || 0,
+        renderedCardText: [...(grid?.children || [])].map(node => (node.textContent || '').trim()).filter(Boolean).length,
+        overlapPairs: overlaps,
+        gridColumns: grid ? getComputedStyle(grid).gridTemplateColumns : '',
+        cardRects: rects.slice(0, 3)
+      };
+    });
   }
 
   async function readAccount() {
