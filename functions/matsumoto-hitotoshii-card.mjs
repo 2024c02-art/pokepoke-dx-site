@@ -56,10 +56,6 @@ const CARD_DEFINITION = [
   ''
 ].join('\n');
 
-const ABILITY_DISPLAY_ANCHOR =
-  "      if(hasJapaneseText(card?.ability.jpName)) return {name:card.ability.jpName,text:card.ability.jpText||card.ability.text||''};\n" +
-  "      if(card?.ability) return {name:(card.ability.name||'特性情報未登録')+'（EN原文）',text:card.ability.text||''};";
-
 const REWARD_ANCHOR =
   "        const expectedDigest = '9a31c0dec6edb78edb216ce81dd45daaeb28a5c232b38caccabfe51a084dc70e';\n" +
   "        if (digest !== expectedDigest) { ui.toast('コードが違います'); return false; }\n" +
@@ -155,18 +151,6 @@ export function patchMatsumotoHitotoshiiCard(html) {
     '    const CARD_MAP = Object.fromEntries(CARDS.map(c => [c.id, c]));',
     CARD_DEFINITION + '    const CARD_MAP = Object.fromEntries(CARDS.map(c => [c.id, c]));',
     'special card catalogue insertion'
-  );
-
-  patched = replaceExactlyOnce(
-    patched,
-    ABILITY_DISPLAY_ANCHOR,
-    "      if(card?.ability?.additionalAbilities?.length) {\n" +
-      "        const additional = card.ability.additionalAbilities;\n" +
-      "        const names = [card.ability.jpName || card.ability.name || '', ...additional.map(item => item.jpName || item.name || '')].filter(Boolean);\n" +
-      "        const texts = [card.ability.jpText || card.ability.text || '', ...additional.map(item => (item.jpName || item.name || '特性') + '：' + (item.jpText || item.text || ''))].filter(Boolean);\n" +
-      "        return {name: names.join('／'), text: texts.join('\\n')};\n" +
-      "      }\n" + ABILITY_DISPLAY_ANCHOR,
-    'multiple passive Ability display'
   );
 
   patched = replaceExactlyOnce(
