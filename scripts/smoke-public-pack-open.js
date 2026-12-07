@@ -64,6 +64,19 @@ async function gotoReadyApp(page, label) {
     }, null, { timeout: TIMEOUT });
     await page.locator('#swipe-pack-box').click({ timeout: TIMEOUT });
     await page.waitForFunction(() => {
+      const stage = document.getElementById('pack-reveal-stage');
+      const cards = eval('packSystem').revealCards;
+      return !!stage && !stage.classList.contains('hidden') && Array.isArray(cards) && cards.length === 5;
+    }, null, { timeout: TIMEOUT });
+    // The production reveal flow asks the user to flip each card before showing the results grid.
+    for (let index = 0; index < 5; index += 1) {
+      await page.locator('#pack-reveal-action').click({ timeout: TIMEOUT });
+      await page.waitForFunction(expected => Number(eval('packSystem').revealIndex) === expected,
+        index, { timeout: TIMEOUT });
+      await page.waitForTimeout(650);
+    }
+    await page.locator('#pack-reveal-action').click({ timeout: TIMEOUT });
+    await page.waitForFunction(() => {
       const results = document.getElementById('pack-results');
       const summary = document.getElementById('pack-result-summary')?.textContent || '';
       return !!results && !results.classList.contains('hidden') && summary.includes('1パック(5枚)開封');
@@ -817,7 +830,7 @@ async function gotoReadyApp(page, label) {
       screen: ['screen-home','screen-pack'].map(id => ({
         id, hidden: document.getElementById(id)?.classList.contains('hidden')
       })),
-      stages: ['pack-stage','pack-swipe-stage','pack-ten-stage','pack-results'].map(id => ({
+      stages: ['pack-stage','pack-swipe-stage','pack-ten-stage','pack-reveal-stage','pack-results'].map(id => ({
         id, hidden: document.getElementById(id)?.classList.contains('hidden')
       })),
       summary: document.getElementById('pack-result-summary')?.textContent || '',
