@@ -19,6 +19,7 @@ const assert = require('node:assert/strict');
   assert.ok(patched.includes('.pack-reveal-single-stage:not(.hidden)'), 'the single-card reveal must respect the hidden state');
   assert.ok(patched.includes('.pack-reveal-bulk-grid:not(.hidden)'), 'the bulk grid must respect the hidden state');
   assert.ok(patched.includes('pack-ripping'), 'the single-pack tear animation must be added');
+  assert.ok(!patched.includes('#swipe-pack-box { transform-style: preserve-3d; animation:'), 'the interactive pack must not continuously move while waiting for a click');
   assert.ok(patched.includes('}, 1320);'), '10-pack opening should leave time for the pack animation');
 
   const revealStart = patched.indexOf('      showReveal(list, meta = {}) {');

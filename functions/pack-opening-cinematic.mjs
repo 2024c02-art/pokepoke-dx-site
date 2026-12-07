@@ -25,7 +25,7 @@ const HTML_MARKER = '<!-- pack opening cinematic v1 -->';
 
 const STYLE = [
   '  <style id="pack-opening-cinematic-styles">',
-  '    #swipe-pack-box { transform-style: preserve-3d; animation: packIdleFloat 3.4s ease-in-out infinite; }',
+  '    #swipe-pack-box { transform-style: preserve-3d; }',
   '    #pack-top-tear { transform-origin: left top; backface-visibility: hidden; box-shadow: inset 0 -5px 8px rgba(15,23,42,.18); }',
   '    #swipe-pack-box.pack-ripping { animation: packRipShake .42s cubic-bezier(.2,.8,.2,1); }',
   '    @keyframes packIdleFloat { 0%,100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -7px; rotate: -.6deg; } }',
