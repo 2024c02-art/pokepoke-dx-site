@@ -1,4 +1,4 @@
-// Regression coverage for the Aipom-style draw-until-hand-size attack effect.
+// Regression coverage for A4-142 Aipom (さるまね): draw until both hands match.
 'use strict';
 
 const fs = require('node:fs');

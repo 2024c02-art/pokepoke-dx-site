@@ -3153,6 +3153,448 @@
         "ciRun": "47651181757",
         "ciCommit": "87a71f516323cd9b042b1a1cce5fb56e4e69c88b"
       }
+    },
+    {
+      "printId": "A4-133",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ガルーラ A4-133 / 無色 / HP100 / たね / No.0115 / 闘弱点+20 / にげる3",
+        "attack:ふりおろす",
+        "damage:20 base +40 only when the opposing Active Pokémon is an Evolution"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/133/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-133",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/133-kangaskhan",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0115",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-133 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-133 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-134",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:イーブイ A4-134 / 無色 / HP60 / たね / No.0133 / 闘弱点+20 / にげる1",
+        "attack:ともだちをさがす",
+        "deck-search:random Pokémon card from own Deck to hand; excludes Trainers"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/134/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-134",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/134-eevee",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0133",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-134 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-134 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-135",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ポリゴン A4-135 / 無色 / HP60 / たね / No.0137 / 闘弱点+20 / にげる1",
+        "attack:ぶつかる",
+        "damage:20"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/135/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-135",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/135-porygon",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0137",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-135 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-135 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-136",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ポリゴン2 A4-136 / 無色 / HP80 / 1進化 / No.0233 / 闘弱点+20 / にげる2",
+        "ability:バグしんか",
+        "trigger:on Energy attached from Energy Zone",
+        "evolution:random eligible Evolution from own Deck that evolves from Porygon2",
+        "state:preserve attached Energy and evolution stack; prevent evolution when no legal candidate"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-136-porygon2-buggy-evolution-regression.js",
+        "tests/japanese-ability-details-a1-batch-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/136/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-136",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/136-porygon2",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0233",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-136 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-136 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-137",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ポリゴンZ A4-137 / 無色 / HP130 / 2進化 / No.0474 / 闘弱点+20 / にげる1",
+        "attack:スロービーム",
+        "effect:Defending Pokémon attacks cost +1 Colorless during the next opponent turn only",
+        "energy-payment:extra cost expires after the protected turn"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/137/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-137",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/137-porygon-z",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0474",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-137 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-137 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-138",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:オタチ A4-138 / 無色 / HP60 / たね / No.0161 / 闘弱点+20 / にげる1",
+        "attack:ひっかく",
+        "damage:20"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/138/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-138",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/138-sentret",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0161",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-138 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-138 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-139",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:オオタチ A4-139 / 無色 / HP90 / 1進化 / No.0162 / 闘弱点+20 / にげる1",
+        "attack:テールスマッシュ",
+        "coin:tails fails the attack; heads deals 80"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/139/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-139",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/139-furret",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0162",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-139 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-139 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-140",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ホーホー A4-140 / 無色 / HP50 / たね / No.0163 / 雷弱点+20 / にげる1",
+        "ability:ふみん",
+        "status-immunity:cannot become Asleep, but other Special Conditions are not globally blocked",
+        "attack:つばさでうつ / damage:30"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js",
+        "tests/japanese-ability-details-a1-batch-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/140/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-140",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/140-hoothoot",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0163",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-140 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-140 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-141",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ヨルノズク A4-141 / 無色 / HP100 / 1進化 / No.0164 / 雷弱点+20 / にげる1",
+        "attack:そらをとぶ",
+        "coin:tails fails the attack; heads deals 90 and prevents attack damage and effects during the next opponent turn only",
+        "defense:protection expires after that turn"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/141/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-141",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/141-noctowl",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0164",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-141 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-141 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-142",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:エイパム A4-142 / 無色 / HP50 / たね / No.0190 / 闘弱点+20 / にげる1",
+        "attack:さるまね",
+        "draw:draw only until own hand size matches opponent; no draw if already equal or larger; short Deck draws only available cards"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js",
+        "tests/battle-draw-until-opponent-hand-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/142/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-142",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/142-aipom",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0190",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-142 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-142 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-143",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:エテボース A4-143 / 無色 / HP100 / 1進化 / No.0424 / 闘弱点+20 / にげる1",
+        "attack:しっぽパンチ",
+        "damage:40"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/143/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-143",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/143-ambipom",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0424",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-143 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-143 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-144",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ノコッチ A4-144 / 無色 / HP50 / たね / No.0206 / 闘弱点+20 / にげる1",
+        "attack:スネークフラッシュ",
+        "coin:heads applies Paralysis to opposing Active; tails does not apply it",
+        "status:use production Special Condition resolver"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/144/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-144",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/144-dunsparce",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0206",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-144 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-144 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-145",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ヒメグマ A4-145 / 無色 / HP60 / たね / No.0216 / 闘弱点+20 / にげる1",
+        "attack:みつをなめる",
+        "healing:self-heal 20 damage, capped at printed maximum HP"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/145/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-145",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/145-teddiursa",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0216",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-145 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-145 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-146",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:リングマ A4-146 / 無色 / HP120 / 1進化 / No.0217 / 闘弱点+20 / にげる3",
+        "attack:ふりまわす",
+        "coin:two independent flips; +20 damage for each heads (0/20/40 bonus)"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/146/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-146",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/146-ursaring",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0217",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-146 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-146 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-147",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:オドシシ A4-147 / 無色 / HP80 / たね / No.0234 / 闘弱点+20 / にげる1",
+        "attack:きょうかホーン",
+        "damage:20 base +50 only while a Pokémon Tool is attached to itself"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-133-to-a4-147-generic-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/147/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-147",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/147-stantler",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0234",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-147 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-147 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
+    },
+    {
+      "printId": "A4-148",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ドーブル A4-148 / 無色 / HP70 / たね / No.0235 / 闘弱点+20 / にげる1",
+        "attack:ぬりたくる",
+        "energy:randomly select one Energy attached to opposing Active and change it to a random one of Grass/Fire/Water/Lightning/Psychic/Fighting/Darkness/Metal",
+        "energy:does not add or discard Energy; all eight target types are covered"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-133-148-regression.js",
+        "tests/a4-148-smeargle-energy-type-change-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/148/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-148",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/148-smeargle",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0235",
+        "gameplayAudit": "Per-print gameplay audit in run 47823172474: A4-148 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. This print uses its own audited runtime implementation; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 plus the production runtime in index.html and the registered A4-specific runtime patch where applicable. A4-148 effects listed in coveredEffects are exercised by the cited print-specific regression suite.",
+        "ciRun": "47823172474",
+        "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
+      }
     }
   ]
 }
