@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="0e223f1015cd3b0a2b4a0ba72a8904491ff139b8">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="07e757b4f673bc25d15bd4158c83774e15764ae8">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -1418,6 +1418,7 @@
     // 日本語版カード画像。セット番号はv23の日本語パック収録リストと照合。
     const JAPANESE_CARD_IMAGE_PRINTS = Object.freeze({"c_charmander":{"set":"A1","number":"033"},"c_charmeleon":{"set":"A1","number":"034"},"c_charizard_ex":{"set":"A1","number":"036"},"c_mega_charizard_y":{"set":"B1a","number":"014"},"c_shiny_charizard":{"set":"A2b","number":"108"},"c_moltres_ex":{"set":"A1","number":"047"},"c_hooh_ex":{"set":"A4","number":"034"},"c_mega_blaziken_ex":{"set":"B1","number":"036"},"c_squirtle":{"set":"A1","number":"053"},"c_wartortle":{"set":"A1","number":"054"},"c_blastoise_ex":{"set":"A1","number":"056"},"c_palkia_ex":{"set":"A2","number":"049"},"c_greninja_ex":{"set":"B1","number":"073"},"c_suicune_ex":{"set":"A4a","number":"020"},"c_mega_gyarados_ex":{"set":"B1","number":"052"},"c_bulbasaur":{"set":"A1","number":"001"},"c_ivysaur":{"set":"A1","number":"002"},"c_venusaur_ex":{"set":"A1","number":"004"},"c_celebi_ex":{"set":"A1a","number":"003"},"c_buzzwole_ex":{"set":"A3a","number":"006"},"c_meowscarada_ex":{"set":"B2a","number":"003"},"c_pikachu_ex":{"set":"A1","number":"096"},"c_zapdos_ex":{"set":"A1","number":"104"},"c_raikou_v":{"set":"A4a","number":"025"},"c_miraidon_ex":{"set":"B3a","number":"019"},"c_dedenne_ex":{"set":"B3b","number":"024"},"c_ralts":{"set":"A1","number":"130"},"c_kirlia":{"set":"A1","number":"131"},"c_gardevoir_ex":{"set":"A1","number":"132"},"c_mega_gardevoir_ex":{"set":"B2","number":"066"},"c_mewtwo_ex":{"set":"A1","number":"129"},"c_mega_mewtwo_x":{"set":"C1","number":"056"},"c_mew_ex":{"set":"A1a","number":"032"},"c_lunala_ex":{"set":"A3","number":"087"},"c_sylveon_ex":{"set":"A3b","number":"034"},"c_lucario_ex":{"set":"A2b","number":"043"},"c_mega_lucario_ex":{"set":"B3","number":"081"},"c_koraidon_ex":{"set":"B3a","number":"036"},"c_umbreon_vmax":{"set":"A4","number":"112"},"c_darkrai_vstar":{"set":"A2","number":"110"},"c_dialga_ex":{"set":"A2","number":"119"},"c_solgaleo_ex":{"set":"A3","number":"122"},"c_rayquaza_vmax":{"set":"B4","number":"119"},"c_mega_rayquaza_ex":{"set":"B4","number":"120"},"c_giratina_vstar":{"set":"A2b","number":"035"},"c_mega_altaria_ex":{"set":"B1","number":"102"},"c_arceus_ex":{"set":"A2a","number":"071"},"c_lugia_ex":{"set":"A4","number":"149"},"c_eevee":{"set":"A3b","number":"055"},"c_bidoof":{"set":"A2","number":"135"},"c_bibarel":{"set":"A2","number":"136"},"t_prof_research":{"set":"P-A","number":"007","hash":"92f90e05b03ef41e"},"t_pokeball":{"set":"P-A","number":"005","hash":"bec2b4436bb1c633"},"t_potion":{"set":"P-A","number":"001","hash":"5b835e9c4a067eff"},"t_x_speed":{"set":"P-A","number":"002","hash":"c0ce49ff4fb1d575"},"t_sabrina":{"set":"A1","number":"225"},"t_giovanni":{"set":"A1","number":"223"},"t_misty":{"set":"A1","number":"220"},"t_erika":{"set":"A1","number":"219"},"t_red_card":{"set":"P-A","number":"006","hash":"d097bb6ea4fe5b0c"},"t_rare_candy":{"set":"A3","number":"144"}});
     function getJapaneseCardImageUrl(card) {
+      if (card && typeof card.customImageUrl === 'string' && card.customImageUrl) return card.customImageUrl;
       const print = card && (JAPANESE_CARD_IMAGE_PRINTS[card.id] || (card.setCode && card.collectorNumber ? { set: card.setCode, number: card.collectorNumber } : null));
       if (!print) return '';
       const localId = String(parseInt(print.number, 10));
@@ -1592,7 +1593,7 @@
     // Private code-reward card. It is deliberately not assigned to any booster pack.
     CARDS.push({
       id: 'custom_matsumoto_hitotoshii', name: '松本等しい', jpName: '松本等しい', category: 'Pokemon', stage: 'Basic',
-      type: 'Colorless', hp: 500, rarity: 'UR', pack: null, customOnly: true, pointValue: 1,
+      type: 'Colorless', hp: 500, rarity: 'UR', pack: null, customOnly: true, customImageUrl: '/images/matsumoto-hitotoshii.jpg', pointValue: 1,
       retreat: 0, weakness: 'None',
       ability: {
         name: '古田敦也じゃねえよ／そこはあかん言うてるやろ', jpName: '古田敦也じゃねえよ／そこはあかん言うてるやろ',
