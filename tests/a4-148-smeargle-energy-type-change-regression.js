@@ -32,7 +32,7 @@ const assert=require('node:assert/strict');
   const end=attack.indexOf('\n        if(!opponentActiveProtected&&opp.active===defendingInst&&defendingInst.hp>0&&ge.halveOpponentActiveRemainingHp)',start);
   assert.ok(start>=0&&end>start,'the type-change resolver must execute inside the production attack flow');
 
-  const damageApplication=attack.indexOf('opp.active.hp -= damageToApply;',start);
+  const damageApplication=attack.indexOf('opp.active.hp -= damageToApply;');
   assert.ok(damageApplication>0&&start>damageApplication,
     'Smeargle effect must run after the printed attack damage has been applied');
 
