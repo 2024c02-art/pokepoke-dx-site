@@ -6,7 +6,7 @@ const PARSER_INSERT = [
   "          if(types.length===8&&new Set(types).size===8&&!types.includes('Colorless'))return {changeRandomOpponentActiveEnergyType:types};",
   "        }"
 ].join('\n')+'\n';
-const ATTACK_ANCHOR = "        const opponentActiveProtected=this.isAttackProtected(opp.active);";
+const ATTACK_ANCHOR = "        if(!opponentActiveProtected&&opp.active===defendingInst&&defendingInst.hp>0&&ge.halveOpponentActiveRemainingHp){";
 const ATTACK_INSERT = [
   "        if(!opponentActiveProtected&&Array.isArray(ge.changeRandomOpponentActiveEnergyType)&&ge.changeRandomOpponentActiveEnergyType.length&&opp.active===defendingInst&&Array.isArray(defendingInst.energies)&&defendingInst.energies.length){",
   "          const types=ge.changeRandomOpponentActiveEnergyType.filter(type=>typeof type==='string'&&type!=='Colorless');",
@@ -34,7 +34,7 @@ export function patchA4_148SmeargleEnergyTypeChange(html){
   if(typeof html!=="string")throw new TypeError("Expected HTML source text.");
   if(html.includes(PATCH_MARKER))return html;
   let patched=replaceExactlyOnce(html,PARSER_ANCHOR,PARSER_INSERT+PARSER_ANCHOR,"generic attack effect parser");
-  patched=replaceExactlyOnce(patched,ATTACK_ANCHOR,ATTACK_INSERT+ATTACK_ANCHOR,"attack effect resolver");
+  patched=replaceExactlyOnce(patched,ATTACK_ANCHOR,ATTACK_INSERT+ATTACK_ANCHOR,"post-damage effect resolver");
   const attackStart=patched.indexOf("\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {");
   const attackEnd=patched.indexOf("\n      },",attackStart);
   if(attackStart<0||attackEnd<0)throw new Error("Could not locate the attack resolver end.");
