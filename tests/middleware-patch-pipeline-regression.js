@@ -90,13 +90,13 @@ const assert = require('node:assert/strict');
   assert.ok(matsumotoReflectionStart >= 0 && matsumotoReflectionEnd > matsumotoReflectionStart,
     'the Matsumoto reflection method must be present as a complete battle method');
   const matsumotoReflectionMethod = html.slice(matsumotoReflectionStart, matsumotoReflectionEnd);
-  assert.match(matsumotoReflectionMethod, /const activated = Math\\.random\\(\\) < 0\\.5;/,
+  assert.ok(matsumotoReflectionMethod.includes('const activated = Math.random() < 0.5;'),
     'the 古田敦也じゃねえよ ability must roll a separate 50-percent chance');
-  assert.match(matsumotoReflectionMethod, /this\\.playCoinTossSequence\\(/,
+  assert.ok(matsumotoReflectionMethod.includes('this.playCoinTossSequence('),
     'the reflection roll must display the shared 3D coin-toss animation');
-  assert.match(matsumotoReflectionMethod, /if \\(!activated\\) \\{[\\s\\S]*?return 0;/,
+  assert.ok(matsumotoReflectionMethod.includes('if (!activated) {') && matsumotoReflectionMethod.includes('return 0;'),
     'a tails result must not return damage');
-  assert.match(matsumotoReflectionMethod, /const reflected = receivedDamage \\* 2;/,
+  assert.ok(matsumotoReflectionMethod.includes('const reflected = receivedDamage * 2;'),
     'a heads result must return exactly twice the damage received');
   assert.ok(html.includes('async playCoinTossSequence(title, sub, results, resultMessages = null)'),
     'the shared coin-toss animation must support ability-specific result labels');
