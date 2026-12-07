@@ -12,6 +12,19 @@ The official progress metric is now the three-gate standard in [card-complete-pa
 
 A print counts as a **complete pass only when all three gates pass**. Reprints are assessed independently.
 
+## Latest strict three-gate audit — 2026-12-07 (111 complete passes)
+
+- Audited source commit: `fd21b270476d7522541dc27a774e5ddc1c66bb3e`; generated static Pages commit: `5cb5576317fb598c5655a474be7dab489080309f`.
+- GitHub Actions: [main regression and all audits, run 47724635480](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47724635480) — **success**; [static Pages generation, run 47724635442](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47724635442) — **success**; [deployed Pages browser smoke, run 47724671593](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47724671593) — **success**.
+- Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
+- Strict complete passes: **111**; strict complete-pass percentage: **2.86%**. No print from A4-133–A4-148 was added to the reviewed three-gate manifest.
+- Gate 1 — exact Japanese print data: **111 strict passes**; **1,513** additional prints have all required fields present but still await explicit exact-print review; **2,258** have missing required fields or remain unclassified.
+- Gate 2 — production gameplay: **2,351** upper-bound eligible prints, including the 111 reviewed strict passes; this is not a strict implementation-pass count. The effect-support audit found **166 unparsed attack-effect candidates**, **51 Ability candidates**, and **215 unique candidate card IDs**. Candidates require card-specific runtime checks before being classified as unsupported.
+- Gate 3 — battle regression: **111 strict passes**; **1,480** prints have test-file ID references (discovery hints only); **3,771** lack reviewed per-print regression evidence. Reviewed manifest entries: **111**; test files scanned: **245**; gameplay audit records: **3,072**.
+- Japanese Pokémon detail audit after the A4-133–A4-148 batch: **1,497 complete / 2,061 incomplete**; missing Retreat Cost records: **2,045**; Pokémon without attack entries: **197**; attack entries: **3,467**; missing attack Energy-cost fields: **1,891**; missing attack effect-text fields: **1,885**; Ability entries still missing detail fields: **284**. These field totals do not prove exact-print identity or gameplay support.
+- A4-133–A4-148 effect audit: **14 / 16** are upper-bound eligible with no generic parser candidates. A4-136 ポリゴン2 remains a candidate for its `バグしんか` Ability, and A4-148 ドーブル remains a candidate for `ぬりたくる`; both require card-specific runtime review. The other 14 still need reviewed exact-print evidence and card-specific production battle regression before strict certification.
+- The production Pages smoke test passed on the generated main commit, including the Mewtwo pack data/opening flow and Rare Candy evolution from Dratini to Dragonite.
+
 ### Initial baseline at metric adoption — Regression tests run 47259793519 (2026-12-04)
 
 - Audited main commit: `738dc0f28781ba1317832a49338148434531a14b`.
@@ -2342,3 +2355,17 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - The pre-batch effect-support audit on `4b4e6f2a0d70b393f616e0610033c18f58d1f3fd` classified all 16 prints as upper-bound eligible with complete gameplay fields, supported attack effects/Abilities, and no parser candidates. This is not strict complete-pass certification.
 - **This batch adds 16 Japanese-detail-complete prints, not 16 strict complete passes.** Per-print production runtime and battle regression review remains required; no reviewed manifest entries were added.
 - References: matching Japanese print pages https://www.pokemontcgpocket.app/ja/card/A4-117 through /A4-132; Game8 card pages for Houndour, Houndoom, Absol, Forretress, Steelix, Scizor, Skarmory ex, Mawile, Klink, Klang, Klinklang, Spearow, Fearow, Chansey, and Blissey; Japanese card-face cross-checks https://tcgpocket.centropkmn.com/ja_JP/a4/117-houndour through /132-blissey. National Pokédex numbers were cross-checked against Pokémon's species records. Card databases are secondary/community references, not represented as official TCG data sources.
+
+
+## Japanese print-data batch — A4-133 to A4-148（2026-12-07）
+
+- Completed a grouped 16-print Japanese detail batch: A4-133 ガルーラ through A4-148 ドーブル.
+- Added guarded National Pokédex numbers, exact Weakness types and +20 modifiers, Retreat Costs/icons, attack Energy costs, damage notation, and Japanese attack-effect text for all 16 prints. A4-140 ホーホー and A4-141 ヨルノズク correctly use Lightning Weakness rather than Fighting Weakness.
+- Added the three previously missing attack entries for A4-134 イーブイ, A4-142 エイパム, and A4-145 ヒメグマ.
+- Added Japanese Ability text to both registries for A4-136 ポリゴン2（バグしんか）and A4-140 ホーホー（ふみん）.
+- Added `tests/card-japanese-detail-a4-133-148-regression.js`, checking all 16 IDs, names, HP, type, stage, National Pokédex number, Weakness, Retreat, attack name/cost/damage/effect, Ability text, and guarded rejection of unexpected previous values. Extended the global Japanese detail coverage and Ability audit regressions.
+- Validation on the merged main source commit: all regression tests, Japanese detail audit, effect parser audit, and strict three-gate audit passed. Static Pages generation and the deployed browser smoke test also passed.
+- Japanese Pokémon detail totals are now 1,497 complete / 2,061 incomplete. This batch adds 16 field-complete records; **it does not add 16 strict complete passes**.
+- The effect audit found no generic parser candidates for 14 cards. A4-136（バグしんか）and A4-148（ぬりたくる）remain parser-review candidates. All 16 still need reviewed exact-print evidence and per-print battle regressions before strict complete-pass certification; no manifest entries were added.
+- Japanese card-data records used for the cross-check: https://www.pokemontcgpocket.app/ja/card/A4-133 through https://www.pokemontcgpocket.app/ja/card/A4-148. Matching card-face images: `https://game.pokemontcgpocket.app/ja/tcgp/A4/{133–148}/high.webp`. These are community-maintained card references and image records, not represented as official Pokémon data sources.
+
