@@ -51,10 +51,10 @@ const STYLE = [
   '    .pack-reveal-bulk-card .pk-card { width: 100% !important; height: auto !important; aspect-ratio: 2 / 3; padding: .28rem !important; }',
   '    .pack-reveal-bulk-card--rare .pk-card { box-shadow: 0 0 0 2px #fbbf24, 0 0 18px rgba(245,158,11,.8), 0 7px 18px rgba(15,23,42,.22) !important; }',
   '    @keyframes packBulkCardFlip { 0% { opacity: 0; transform: perspective(900px) rotateY(88deg) translateY(12px) scale(.86); filter: brightness(1.8); } 70% { opacity: 1; transform: perspective(900px) rotateY(-7deg) translateY(0) scale(1.02); } 100% { opacity: 1; transform: perspective(900px) rotateY(0) translateY(0) scale(1); filter: brightness(1); } }',
-  '    .pack-ten-stage .anim-pack-pop { animation: packTenBurst .86s cubic-bezier(.2,.8,.2,1) both; }',
+  '    #pack-ten-stage .anim-pack-pop { animation: packTenBurst .86s cubic-bezier(.2,.8,.2,1) both; }',
   '    @keyframes packTenBurst { 0% { opacity: 0; transform: translateY(24px) scale(.6) rotate(-8deg); } 42% { opacity: 1; transform: translateY(-8px) scale(1.12) rotate(5deg); filter: brightness(1.5); } 72% { transform: translateY(0) scale(.98) rotate(-2deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); filter: brightness(1); } }',
   '    @media (max-width: 640px) { .pack-reveal-single-stage { min-height: 21rem; } .pack-reveal-card-face .pk-card { transform: scale(1.38); } .pack-reveal-bulk-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .42rem; padding: .45rem; max-height: 58vh; } }',
-  '    @media (prefers-reduced-motion: reduce) { #swipe-pack-box, #swipe-pack-box.pack-ripping, .pack-reveal-back, .pack-reveal-card-face, .pack-reveal-bulk-card, .pack-ten-stage .anim-pack-pop { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }',
+  '    @media (prefers-reduced-motion: reduce) { #swipe-pack-box, #swipe-pack-box.pack-ripping, .pack-reveal-back, .pack-reveal-card-face, .pack-reveal-bulk-card, #pack-ten-stage .anim-pack-pop { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }',
   '  </style>'
 ].join('\n') + '\n';
 
@@ -118,6 +118,8 @@ const CINEMATIC_METHODS = [
   "            const delay = Math.min(index * 48, 2600);",
   "            return '<div class=\"pack-reveal-bulk-card ' + (isRare ? 'pack-reveal-bulk-card--rare' : '') + '\" style=\"--reveal-delay:' + delay + 'ms\">' + ui.renderMiniCard(item.card.id, { isNew: item.isNew }) + '</div>';",
   "          }).join('');",
+  "          sound.draw();",
+  "          if ((Number(meta.srCnt) || 0) > 0) sound.rarePull();",
   "          document.getElementById('pack-reveal-prompt').textContent = 'レアカードは光の演出で強調されるよ';",
   "        } else {",
   "          grid.classList.add('hidden');",
@@ -133,8 +135,10 @@ const CINEMATIC_METHODS = [
   "        if (!cards.length || this.revealIndex >= cards.length - 1) return this.finishReveal();",
   '        this.revealIndex += 1;',
   '        const item = cards[this.revealIndex];',
+  '        sound.draw();',
   "        const rarity = String(item.card.catalogRarity || item.card.rarity || '').toUpperCase();",
   "        const isRare = ['RR', 'SR', 'SAR', 'UR', 'SSR', 'IM', 'AR', 'S', 'PR', 'CHR', 'CSR'].includes(rarity);",
+  "        if (isRare) sound.rarePull();",
   "        const visual = document.getElementById('pack-reveal-visual');",
   "        visual.innerHTML = '<div class=\"pack-reveal-card-face ' + (isRare ? 'pack-reveal-card-face--rare' : '') + '\">' + ui.renderMiniCard(item.card.id, { isNew: item.isNew }) + '</div>' + (isRare ? '<div class=\"pack-reveal-rarity-stamp\">SPECIAL PULL</div>' : '');",
   "        document.getElementById('pack-reveal-title').textContent = isRare ? 'レアカードが現れた！' : 'カードをめくった！';",
@@ -208,6 +212,17 @@ export function patchPackOpeningCinematic(html) {
     '\n      executeOpen(',
     [['}, 820);', '}, 1320);', 'ten-pack opening duration']],
     'ten-pack opening'
+  );
+
+  const executeSignature = patched.includes('      executeOpen(packId, count, requestToken = null) {')
+    ? '      executeOpen(packId, count, requestToken = null) {'
+    : '      executeOpen(packId, count) {';
+  patched = patchMethod(
+    patched,
+    executeSignature,
+    '\n      sortResults(',
+    [['        sound.rarePull();', '        // Rare-pull audio is played at card reveal, not before the reveal sequence.', 'defer rare-pull fanfare']],
+    'pack execution audio'
   );
 
   return patched;

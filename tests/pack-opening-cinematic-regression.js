@@ -21,6 +21,9 @@ const assert = require('node:assert/strict');
   assert.ok(patched.includes('pack-ripping'), 'the single-pack tear animation must be added');
   assert.ok(!patched.includes('#swipe-pack-box { transform-style: preserve-3d; animation:'), 'the interactive pack must not continuously move while waiting for a click');
   assert.ok(patched.includes('}, 1320);'), '10-pack opening should leave time for the pack animation');
+  assert.ok(patched.includes('#pack-ten-stage .anim-pack-pop'), 'the 10-pack animation must target the actual stage ID');
+  assert.ok(patched.includes('sound.draw();'), 'each revealed card must play the card-draw sound');
+  assert.ok(patched.includes('if (isRare) sound.rarePull();'), 'the rare-pull fanfare must play on rare card reveals');
 
   const revealStart = patched.indexOf('      showReveal(list, meta = {}) {');
   const sortStart = patched.indexOf('\n      sortResults(', revealStart);
@@ -34,6 +37,11 @@ const assert = require('node:assert/strict');
     "document.getElementById('pack-results').classList.remove('hidden');",
     'this.renderPulled(pulled);'
   ].join('\n');
+  const executeStart = patched.indexOf('      executeOpen(packId, count) {');
+  const executeEnd = patched.indexOf('\n      sortResults(', executeStart);
+  assert.ok(executeStart >= 0 && executeEnd > executeStart, 'the pack execution method must remain patchable');
+  assert.ok(!patched.slice(executeStart, executeEnd).includes('sound.rarePull();'),
+    'the old unconditional rare-pull fanfare must be removed from pack execution');
   assert.ok(!patched.includes(oldResultFlow), 'the old immediate-results transition must be removed');
   assert.ok(patched.includes('this.showReveal(pulled, { count, pointsEarned, srCnt });'),
     'the existing successful pull result must transition into the cinematic reveal');
