@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="29612200759c524322a19aeb6ba751fd7496af33">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="0e223f1015cd3b0a2b4a0ba72a8904491ff139b8">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -1611,7 +1611,7 @@
           genericEffect: { randomOpponentPokemonDamage: 40, randomOpponentPokemonDamageCount: 8 }
         },
         {
-          name: 'お祭り男', cost: [], damage: 999,
+          name: 'お祭り男', cost: ['Colorless', 'Colorless', 'Colorless'], damage: 999,
           text: '相手のバトルポケモンに999ダメージ。さらに、相手のベンチポケモンそれぞれについて25%の確率で100ダメージ。',
           genericEffect: { randomOpponentBenchDamage: 100, randomOpponentBenchDamageChance: 0.25 }
         }
