@@ -29,8 +29,13 @@ const assert=require('node:assert/strict');
 
   const attack=method(html,'attack','\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
   const start=attack.indexOf('if(!opponentActiveProtected&&Array.isArray(ge.changeRandomOpponentActiveEnergyType)');
-  const end=attack.indexOf('\n        const opponentEnergyDiscards',start);
+  const end=attack.indexOf('\n        if(!opponentActiveProtected&&opp.active===defendingInst&&defendingInst.hp>0&&ge.halveOpponentActiveRemainingHp)',start);
   assert.ok(start>=0&&end>start,'the type-change resolver must execute inside the production attack flow');
+
+  const damageApplication=attack.indexOf('opp.active.hp -= damageToApply;',start);
+  assert.ok(damageApplication>0&&start>damageApplication,
+    'Smeargle effect must run after the printed attack damage has been applied');
+
   const resolverSource=attack.slice(start,end);
   const resolve=new Function('ge','opp','defendingInst','opponentActiveProtected','TYPE_META',
     'return function(){'+resolverSource+'};');
