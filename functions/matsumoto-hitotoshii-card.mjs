@@ -47,7 +47,7 @@ const CARD_DEFINITION = [
   '          genericEffect: { randomOpponentPokemonDamage: 40, randomOpponentPokemonDamageCount: 8 }',
   '        },',
   '        {',
-  "          name: 'お祭り男', cost: [], damage: 999,",
+  "          name: 'お祭り男', cost: ['Colorless', 'Colorless', 'Colorless'], damage: 999,",
   "          text: '相手のバトルポケモンに999ダメージ。さらに、相手のベンチポケモンそれぞれについて25%の確率で100ダメージ。',",
   '          genericEffect: { randomOpponentBenchDamage: 100, randomOpponentBenchDamageChance: 0.25 }',
   '        }',

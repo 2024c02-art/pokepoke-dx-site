@@ -111,6 +111,9 @@ const assert = require('node:assert/strict');
   assert.ok(html.includes('custom_matsumoto_hitotoshii'), 'the private special card must be included in the card catalogue');
   assert.ok(html.includes('5554dd98ba57c48ac9b8ee353a8e8644e84d45736b914119aaff975b1a387a79'),
     'only the SHA-256 digest of the private redemption code may be embedded');
+  assert.ok(html.includes("name: 'お祭り男', cost: ['Colorless', 'Colorless', 'Colorless']"),
+    'the O-matsuri Otoko attack must require exactly three Colorless Energy');
+
   assert.ok(html.includes('randomOpponentPokemonDamageCount: 8'),
     'the first attack must select opponent Pokémon eight times');
   assert.ok(html.includes('randomOpponentBenchDamageChance: 0.25'),
