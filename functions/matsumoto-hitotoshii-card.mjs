@@ -192,13 +192,6 @@ export function patchMatsumotoHitotoshiiCard(html) {
 
   patched = replaceExactlyOnce(
     patched,
-    '        this.sessionId++;\n        this.localBoardRevision = 0; this.remoteBoardRevision = 0;',
-    '        this.sessionId++;\n        this.pokemonInstanceSequence = 0;\n        this.matsumotoActiveSeen = { player: null, opp: null };\n        this.localBoardRevision = 0; this.remoteBoardRevision = 0;',
-    'battle-session special-card state reset'
-  );
-
-  patched = replaceExactlyOnce(
-    patched,
     '          points: this.p.points,',
     '          points: this.p.points,\n          victoryTargetIncrease: Number(this.p.victoryTargetIncrease || 0),',
     'local-board victory target synchronization'
