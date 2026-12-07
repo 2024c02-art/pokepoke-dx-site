@@ -32,8 +32,8 @@ const CARD_DEFINITION = [
   "      retreat: 0, weakness: 'None',",
   '      ability: {',
   "        name: '古田敦也じゃねえよ／そこはあかん言うてるやろ', jpName: '古田敦也じゃねえよ／そこはあかん言うてるやろ',",
-  "        text: 'このポケモンが相手のポケモンからダメージを受けたとき、ダメージを与えたポケモンに受けたダメージの2倍を返す。',",
-  "        jpText: '古田敦也じゃねえよ：このポケモンが相手のポケモンからダメージを受けたとき、ダメージを与えたポケモンに受けたダメージの2倍を返す。\\nそこはあかん言うてるやろ：このポケモンをバトル場に出したとき、50%の確率で発動する。発動した場合、このポケモンはにげられず、自分が勝利するために必要なポイント数が5増える。',",
+  "        text: 'このポケモンが相手のポケモンからダメージを受けたとき、コインを1回投げ、オモテなら受けたダメージの2倍を与えたポケモンに返す（発動確率50%）。ウラなら何も起こらない。',",
+  "        jpText: '古田敦也じゃねえよ：このポケモンが相手のポケモンからダメージを受けたとき、コインを1回投げ、オモテなら受けたダメージの2倍を与えたポケモンに返す（発動確率50%）。ウラなら何も起こらない。\\nそこはあかん言うてるやろ：このポケモンをバトル場に出したとき、50%の確率で発動する。発動した場合、このポケモンはにげられず、自分が勝利するために必要なポイント数が5増える。',",
   '        passive: true,',
   '        additionalAbilities: [{',
   "          name: 'そこはあかん言うてるやろ',",
@@ -131,11 +131,29 @@ const BATTLE_HELPERS = [
   '',
   '      reflectMatsumotoDamage(side, target, attacker, amount) {',
   "        if (!target || target.cardId !== '" + CARD_ID + "' || !attacker || !Number.isFinite(Number(amount)) || Number(amount) <= 0) return 0;",
-  '        const reflected = Math.max(0, Math.floor(Number(amount)) * 2);',
-  '        if (!reflected) return 0;',
+  '        const receivedDamage = Math.floor(Number(amount));',
+  '        if (!receivedDamage) return 0;',
+  '        const activated = Math.random() < 0.5;',
+  '        const resultMessage = activated',
+  "          ? 'オモテ！特性「古田敦也じゃねえよ」発動！受けたダメージの2倍を返す！'",
+  "          : 'ウラ！特性「古田敦也じゃねえよ」不発！ダメージを返さない！';",
+  '        const previousToss = Promise.resolve(this.matsumotoCoinTossQueue).catch(() => {});',
+  '        this.matsumotoCoinTossQueue = previousToss.then(() => this.playCoinTossSequence(',
+  "          '特性「古田敦也じゃねえよ」',",
+  "          'オモテなら受けたダメージの2倍を返す！',",
+  '          [activated],',
+  '          [resultMessage]',
+  '        )).catch(error => {',
+  "          console.warn('[Pokepoke DX] Matsumoto coin animation failed:', error);",
+  '        });',
+  '        if (!activated) {',
+  "          this.log('松本等しいの特性「古田敦也じゃねえよ」不発！コイントスはウラ！');",
+  '          return 0;',
+  '        }',
+  '        const reflected = receivedDamage * 2;',
   '        attacker.hp -= reflected;',
   "        this.showDmg(side === 'player' ? 'player-active' : 'opp-active', reflected, false);",
-  "        this.log('松本等しいの特性「古田敦也じゃねえよ」！受けた' + Math.floor(Number(amount)) + 'ダメージを2倍にして、' + getCardDisplayName(CARD_MAP[attacker.cardId]) + 'に' + reflected + 'ダメージを返した！');",
+  "        this.log('松本等しいの特性「古田敦也じゃねえよ」発動！受けた' + receivedDamage + 'ダメージを2倍にして、' + getCardDisplayName(CARD_MAP[attacker.cardId]) + 'に' + reflected + 'ダメージを返した！');",
   '        return reflected;',
   '      },',
   ''
@@ -172,7 +190,7 @@ export function patchMatsumotoHitotoshiiCard(html) {
   patched = replaceExactlyOnce(
     patched,
     '      emoteTimer: null, cutinTimer: null,',
-    '      emoteTimer: null, cutinTimer: null,\n      pokemonInstanceSequence: 0, matsumotoActiveSeen: { player: null, opp: null },',
+    '      emoteTimer: null, cutinTimer: null,\n      pokemonInstanceSequence: 0, matsumotoActiveSeen: { player: null, opp: null }, matsumotoCoinTossQueue: Promise.resolve(),',
     'battle special-card tracking state'
   );
 
@@ -181,6 +199,29 @@ export function patchMatsumotoHitotoshiiCard(html) {
     '        return { cardId, hp: b.hp, maxHp: b.hp, energies: [],',
     "        return { cardId, instanceId: String(this.sessionId) + ':' + String(++this.pokemonInstanceSequence), hp: b.hp, maxHp: b.hp, energies: [],",
     'stable Pokémon instance ID'
+  );
+
+  patched = replaceExactlyOnce(
+    patched,
+    "      async playCoinTossSequence(title, sub, results) {",
+    "      async playCoinTossSequence(title, sub, results, resultMessages = null) {",
+    'optional coin-toss result messages'
+  );
+
+  patched = replaceExactlyOnce(
+    patched,
+    [
+      "          document.getElementById('coin-sub').textContent = isHeads",
+      "            ? `${i + 1}回目：オモテ！水エネルギー+1！`",
+      "            : `${i + 1}回目：ウラ（コイントス終了）`;"
+    ].join('\n'),
+    [
+      "          const resultMessage = Array.isArray(resultMessages) ? resultMessages[i] : null;",
+      "          document.getElementById('coin-sub').textContent = resultMessage || (isHeads",
+      "            ? (i + 1) + '回目：オモテ！水エネルギー+1！'",
+      "            : (i + 1) + '回目：ウラ（コイントス終了）');"
+    ].join('\n'),
+    'generic coin-toss result display'
   );
 
   patched = replaceExactlyOnce(
