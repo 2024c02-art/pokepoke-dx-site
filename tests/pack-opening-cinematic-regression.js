@@ -1,0 +1,47 @@
+'use strict';
+
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+
+(async () => {
+  const { patchPackOpeningCinematic } = await import('../functions/pack-opening-cinematic.mjs');
+  const source = fs.readFileSync('index.html', 'utf8');
+  const patched = patchPackOpeningCinematic(source);
+
+  assert.equal(
+    patchPackOpeningCinematic(patched),
+    patched,
+    'the cinematic patch must be idempotent'
+  );
+
+  assert.ok(patched.includes('id="pack-reveal-stage"'), 'the reveal stage must be added');
+  assert.ok(patched.includes('pack-reveal-bulk-grid'), 'the 10-pack reveal grid must be added');
+  assert.ok(patched.includes('.pack-reveal-single-stage:not(.hidden)'), 'the single-card reveal must respect the hidden state');
+  assert.ok(patched.includes('.pack-reveal-bulk-grid:not(.hidden)'), 'the bulk grid must respect the hidden state');
+  assert.ok(patched.includes('pack-ripping'), 'the single-pack tear animation must be added');
+  assert.ok(patched.includes('}, 1320);'), '10-pack opening should leave time for the pack animation');
+
+  const revealStart = patched.indexOf('      showReveal(list, meta = {}) {');
+  const sortStart = patched.indexOf('\n      sortResults(', revealStart);
+  assert.ok(revealStart >= 0 && sortStart > revealStart, 'reveal methods must be inserted into packSystem');
+  const revealMethods = patched.slice(revealStart, sortStart);
+  assert.match(revealMethods, /this\.revealMode = Number\(meta\.count\) >= 10 \? 'bulk' : 'single'/);
+  assert.match(revealMethods, /ui\.renderMiniCard\(item\.card\.id, \{ isNew: item\.isNew \}\)/);
+  assert.match(revealMethods, /this\.finishReveal\(\)/);
+
+  const oldResultFlow = [
+    "document.getElementById('pack-results').classList.remove('hidden');",
+    'this.renderPulled(pulled);'
+  ].join('\n');
+  assert.ok(!patched.includes(oldResultFlow), 'the old immediate-results transition must be removed');
+  assert.ok(patched.includes('this.showReveal(pulled, { count, pointsEarned, srCnt });'),
+    'the existing successful pull result must transition into the cinematic reveal');
+
+  const resetHidden = "['pack-swipe-stage', 'pack-ten-stage', 'pack-reveal-stage', 'pack-results']";
+  assert.ok(patched.includes(resetHidden), 'resetStage must hide the added reveal screen');
+
+  console.log('All pack opening cinematic regressions passed.');
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

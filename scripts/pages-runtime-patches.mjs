@@ -27,6 +27,7 @@ import { patchActiveDarknessRetreatReduction } from '../functions/bombirdier-ret
 import { patchPassionateVoice } from '../functions/passionate-voice.mjs';
 import { patchPassimianOffroadPass } from '../functions/passimian-offroad-pass.mjs';
 import { patchPackOpenCancellation } from '../functions/pack-open-cancellation.mjs';
+import { patchPackOpeningCinematic } from '../functions/pack-opening-cinematic.mjs';
 import { patchSupplementalCardDataParserBinding } from '../functions/supplemental-card-data-binding.mjs';
 import { patchRareCandyCrossSetPreload } from '../functions/rare-candy-cross-set-preload.mjs';
 import { patchGiratinaExCardData } from '../functions/giratina-ex-card-data.mjs';
@@ -77,6 +78,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['cached pack-to-card index', patchPackCardIndex],
     ['card catalogue set-key normalization', patchCardCatalogueSetKeyNormalization],
     ['pack opening request cancellation', patchPackOpenCancellation],
+    ['pack opening cinematic', patchPackOpeningCinematic],
     ['supplemental card data parser method binding', patchSupplementalCardDataParserBinding],
     ['Rare Candy cross-set gameplay preload', patchRareCandyCrossSetPreload],
     ['Giratina ex A2b-035 exact card gameplay data', patchGiratinaExCardData],
