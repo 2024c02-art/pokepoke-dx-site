@@ -1,6 +1,8 @@
 import { patchWeaknessPreview } from '../functions/weakness-preview.mjs';
 import { patchTeamRocketBonus } from '../functions/team-rocket-bonus.mjs';
 import { patchRandomActiveEvolution } from '../functions/random-active-evolution.mjs';
+import { patchA4_136BuggyEvolution } from '../functions/a4-136-buggy-evolution.mjs';
+import { patchA4_148SmeargleEnergyTypeChange } from '../functions/a4-148-smeargle-energy-type-change.mjs';
 import { patchTargetedAttackHeal } from '../functions/targeted-attack-heal.mjs';
 import { patchIgnoreActiveDefendingEffects } from '../functions/ignore-active-defending-effects.mjs';
 import { patchRandomEnergyAttachment } from '../functions/random-energy-attachment.mjs';
@@ -50,6 +52,8 @@ export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
     ['Team Rocket bonus', patchTeamRocketBonus],
     ['random Active evolution', patchRandomActiveEvolution],
+    ['A4-136 Porygon2 Buggy Evolution', patchA4_136BuggyEvolution],
+    ['A4-148 Smeargle Energy type change', patchA4_148SmeargleEnergyTypeChange],
     ['targeted attack healing', patchTargetedAttackHeal],
     ['Active defending effects', patchIgnoreActiveDefendingEffects],
     ['random Energy attachment', patchRandomEnergyAttachment],
