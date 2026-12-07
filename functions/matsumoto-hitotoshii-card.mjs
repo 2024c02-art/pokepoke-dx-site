@@ -28,7 +28,7 @@ const CARD_DEFINITION = [
   '    // Private code-reward card. It is deliberately not assigned to any booster pack.',
   '    CARDS.push({',
   "      id: '" + CARD_ID + "', name: '松本等しい', jpName: '松本等しい', category: 'Pokemon', stage: 'Basic',",
-  "      type: 'Colorless', hp: 500, rarity: 'UR', pack: null, customOnly: true, pointValue: 1,",
+  "      type: 'Colorless', hp: 500, rarity: 'UR', pack: null, customOnly: true, customImageUrl: '/images/matsumoto-hitotoshii.jpg', pointValue: 1,",
   "      retreat: 0, weakness: 'None',",
   '      ability: {',
   "        name: '古田敦也じゃねえよ／そこはあかん言うてるやろ', jpName: '古田敦也じゃねえよ／そこはあかん言うてるやろ',",
@@ -151,6 +151,13 @@ export function patchMatsumotoHitotoshiiCard(html) {
     '    const CARD_MAP = Object.fromEntries(CARDS.map(c => [c.id, c]));',
     CARD_DEFINITION + '    const CARD_MAP = Object.fromEntries(CARDS.map(c => [c.id, c]));',
     'special card catalogue insertion'
+  );
+
+  patched = replaceExactlyOnce(
+    patched,
+    '    function getJapaneseCardImageUrl(card) {',
+    "    function getJapaneseCardImageUrl(card) {\n      if (card && typeof card.customImageUrl === 'string' && card.customImageUrl) return card.customImageUrl;",
+    'custom card image URL'
   );
 
   patched = replaceExactlyOnce(
