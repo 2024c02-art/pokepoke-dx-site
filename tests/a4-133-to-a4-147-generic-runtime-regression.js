@@ -149,11 +149,11 @@ function damageContext(attacker, defender, turn = 5) {
   const start = attackMethod.indexOf('if(!opponentActiveProtected&&ge.defendingAttackCostIncreaseNextTurn>0){');
   const end = attackMethod.indexOf('\n        if(!opponentActiveProtected&&ge.defendingRetreatCostIncreaseNextTurn>0)', start);
   assert.ok(start >= 0 && end > start, 'A4-137 production temporary attack-cost resolver');
-  const applyCost = new Function('ge', 'opp', 'opponentActiveProtected',
-    'return function(){' + attackMethod.slice(start, end) + '};'
-  )(effect, { active: null }, false);
   const defender = cardInst('defenderBasic', { energies: ['Colorless'] });
   const opponent = { active: defender };
+  const applyCost = new Function('ge', 'opp', 'opponentActiveProtected',
+    'return function(){' + attackMethod.slice(start, end) + '};'
+  )(effect, opponent, false);
   const costContext = { turn: 5, log() {} };
   applyCost.call(costContext);
   assert.equal(defender.attackCostIncrease, 1);
