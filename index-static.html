@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="804e7ecf2cd645e9f7bb633d81c24513bd75d5df">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="29612200759c524322a19aeb6ba751fd7496af33">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -1211,7 +1211,7 @@
       </div>
 
       <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
-        <div class="text-xs font-black text-amber-800">🎁 シークレットコード</div><p class="text-[10px] text-amber-900">コード入力で砂時計を受け取れます。1アカウントにつき1回です。</p>
+        <div class="text-xs font-black text-amber-800">🎁 シークレットコード</div><p class="text-[10px] text-amber-900">コード入力で特別報酬を受け取れます。1アカウントにつき1回です。</p>
         <div class="flex gap-2"><input id="acc-secret-code" type="text" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="シークレットコード" class="min-w-0 flex-1 bg-white border border-amber-300 rounded-xl px-3 py-2 text-xs font-mono font-bold uppercase" onkeydown="if(event.key==='Enter') accountMgr.redeemSecretCode()" /><button type="button" onclick="accountMgr.redeemSecretCode()" class="px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-black shrink-0">受け取る</button></div>
         <div class="text-[9px] text-amber-700">受け取り履歴はアカウントのセーブデータに保存されます。</div>
       </div>
@@ -1589,6 +1589,34 @@
       { id: 't_rare_candy', name: 'ふしぎなアメ', category: 'Trainer', subType: 'Item', type: 'Trainer', rarity: 'R', pack: 'a3_solgaleo', text: '手札の2進化ポケモンを場のたねポケモンに直接のせて進化！' }
     ];
 
+    // Private code-reward card. It is deliberately not assigned to any booster pack.
+    CARDS.push({
+      id: 'custom_matsumoto_hitotoshii', name: '松本等しい', jpName: '松本等しい', category: 'Pokemon', stage: 'Basic',
+      type: 'Colorless', hp: 500, rarity: 'UR', pack: null, customOnly: true, pointValue: 1,
+      retreat: 0, weakness: 'None',
+      ability: {
+        name: '古田敦也じゃねえよ／そこはあかん言うてるやろ', jpName: '古田敦也じゃねえよ／そこはあかん言うてるやろ',
+        text: 'このポケモンが相手のポケモンからダメージを受けたとき、ダメージを与えたポケモンに受けたダメージの2倍を返す。',
+        jpText: '古田敦也じゃねえよ：このポケモンが相手のポケモンからダメージを受けたとき、ダメージを与えたポケモンに受けたダメージの2倍を返す。\nそこはあかん言うてるやろ：このポケモンをバトル場に出したとき、50%の確率で発動する。発動した場合、このポケモンはにげられず、自分が勝利するために必要なポイント数が5増える。',
+        passive: true,
+        additionalAbilities: [{
+          name: 'そこはあかん言うてるやろ',
+          text: 'このポケモンをバトル場に出したとき、50%の確率で発動する。発動した場合、このポケモンはにげられず、自分が勝利するために必要なポイント数が5増える。'
+        }]
+      },
+      attacks: [
+        {
+          name: '良かったこの距離で', cost: ['Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless'], damage: 0,
+          text: '相手のポケモンがランダムに合計8回選ばれる。選ばれたポケモンは、選ばれた回数×40ダメージ。同じポケモンが複数回選ばれることもある。',
+          genericEffect: { randomOpponentPokemonDamage: 40, randomOpponentPokemonDamageCount: 8 }
+        },
+        {
+          name: 'お祭り男', cost: [], damage: 999,
+          text: '相手のバトルポケモンに999ダメージ。さらに、相手のベンチポケモンそれぞれについて25%の確率で100ダメージ。',
+          genericEffect: { randomOpponentBenchDamage: 100, randomOpponentBenchDamageChance: 0.25 }
+        }
+      ]
+    });
     const CARD_MAP = Object.fromEntries(CARDS.map(c => [c.id, c]));
 
     // Different printings of the same Pocket card share a deck identity. Collection
@@ -1961,20 +1989,30 @@
           const bytes = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
           digest = Array.from(new Uint8Array(bytes)).map(v => v.toString(16).padStart(2, '0')).join('');
         } catch (e) { ui.toast("コード照合に失敗しました。ページを再読み込みしてください"); return false; }
-        const expectedDigest = '9a31c0dec6edb78edb216ce81dd45daaeb28a5c232b38caccabfe51a084dc70e';
-        if (digest !== expectedDigest) { ui.toast('コードが違います'); return false; }
-        const rewardKey = 'DX_MIRACLE_2026';
-        const reward = 100000;
+        const rewardDefinitions = {
+          '9a31c0dec6edb78edb216ce81dd45daaeb28a5c232b38caccabfe51a084dc70e': { key: 'DX_MIRACLE_2026', type: 'hourglass', amount: 100000 },
+          '5554dd98ba57c48ac9b8ee353a8e8644e84d45736b914119aaff975b1a387a79': { key: 'DX_MATSUMOTO_HITOTOSHII', type: 'card', cardId: 'custom_matsumoto_hitotoshii', amount: 1 }
+        };
+        const rewardDefinition = rewardDefinitions[digest];
+        if (!rewardDefinition) { ui.toast('コードが違います'); return false; }
         const redeemed = new Set(Array.isArray(this.data.secretCodesRedeemed) ? this.data.secretCodesRedeemed : []);
-        if (redeemed.has(rewardKey)) { ui.toast('この特典コードは使用済みです'); return false; }
-        const current = this.sanitizeCount(this.data.hourglass, 240, 10000000);
-        if (current + reward > 10000000) { ui.toast('砂時計の所持上限に達しています'); return false; }
-        redeemed.add(rewardKey);
+        if (redeemed.has(rewardDefinition.key)) { ui.toast('この特典コードは使用済みです'); return false; }
+        if (rewardDefinition.type === 'card') {
+          if (!this.data.collection || typeof this.data.collection !== 'object') this.data.collection = {};
+          const owned = this.sanitizeCount(this.data.collection[rewardDefinition.cardId], 0, 999);
+          if (owned >= 999) { ui.toast('カードの所持上限に達しています'); return false; }
+          this.data.collection[rewardDefinition.cardId] = owned + rewardDefinition.amount;
+        } else {
+          const current = this.sanitizeCount(this.data.hourglass, 240, 10000000);
+          if (current + rewardDefinition.amount > 10000000) { ui.toast('砂時計の所持上限に達しています'); return false; }
+          this.data.hourglass = current + rewardDefinition.amount;
+        }
+        redeemed.add(rewardDefinition.key);
         this.data.secretCodesRedeemed = [...redeemed].slice(0, 100);
-        this.data.hourglass = current + reward;
         this.saveCurrent();
         if (input) input.value = '';
-        ui.toast('特別報酬！砂時計を' + reward.toLocaleString() + '個受け取りました！');
+        if (rewardDefinition.type === 'card') ui.toast('特別カード「松本等しい」を獲得しました！');
+        else ui.toast('特別報酬！砂時計を' + rewardDefinition.amount.toLocaleString() + '個受け取りました！');
         return true;
       },
       closeModal() { document.getElementById('modal-account').classList.add('hidden'); },
@@ -121326,6 +121364,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
 
     /* ==================== 12. バトルエンジン ==================== */
     const battle = {
+      /* Matsumoto Hitoshii special-card patch v1 */
       /* battle attack state unification patch v2 */
       /* battle attack availability lazy gameplay patch v1 */
       phase: 'setup', turn: 1, currentSide: 'player', isFirstTurnPlayer: true, over: false,
@@ -121341,6 +121380,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
       pendingGustChoice: null, pendingRemoteChoice: null, remoteChoiceTimer: null,
       pendingBattleCardLoads: new Map(),
       emoteTimer: null, cutinTimer: null,
+      pokemonInstanceSequence: 0, matsumotoActiveSeen: { player: null, opp: null },
 
       shuffle(arr) {
         const a = [...arr];
@@ -121427,9 +121467,45 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
 
       createInst(cardId, turnPlayed = 0) {
         const b = CARD_MAP[cardId];
-        return { cardId, hp: b.hp, maxHp: b.hp, energies: [], tool: null, turnPlayed, movedToActiveTurn: null, attackNameDamageBonus: 0, attackNameDamageBonusName: null, attackNameDamageBonusUntilTurn: 0, abilityUsed: false, status: null, statusEffects: [], statusUntilTurn: 0, preventAttackDamageUntilTurn: 0, attackDamageReduction: 0, attackDamageReductionUntilTurn: 0, attackDamagePenalty: 0, attackDamagePenaltyUntilTurn: 0, attackFailureOnTailsUntilTurn: 0, retreatBlockedUntilTurn: 0, attackBlockedUntilTurn: 0, attackNameBlockUntilTurn: 0, attackCostIncrease: 0, attackCostIncreaseUntilTurn: 0, retreatCostIncrease: 0, retreatCostIncreaseUntilTurn: 0, blockedAttackNames: [], under: [] };
+        return { cardId, instanceId: String(this.sessionId) + ':' + String(++this.pokemonInstanceSequence), hp: b.hp, maxHp: b.hp, energies: [], tool: null, turnPlayed, movedToActiveTurn: null, attackNameDamageBonus: 0, attackNameDamageBonusName: null, attackNameDamageBonusUntilTurn: 0, abilityUsed: false, status: null, statusEffects: [], statusUntilTurn: 0, preventAttackDamageUntilTurn: 0, attackDamageReduction: 0, attackDamageReductionUntilTurn: 0, attackDamagePenalty: 0, attackDamagePenaltyUntilTurn: 0, attackFailureOnTailsUntilTurn: 0, retreatBlockedUntilTurn: 0, attackBlockedUntilTurn: 0, attackNameBlockUntilTurn: 0, attackCostIncrease: 0, attackCostIncreaseUntilTurn: 0, retreatCostIncrease: 0, retreatCostIncreaseUntilTurn: 0, blockedAttackNames: [], under: [] };
       },
 
+      getVictoryTarget(side) {
+        const board = side === 'opp' ? this.o : this.p;
+        const increase = Math.max(0, Math.min(5, Number(board?.victoryTargetIncrease) || 0));
+        return 3 + increase;
+      },
+
+      matsumotoCheckActiveEntry(side) {
+        if (!this.p || !this.o || (side !== 'player' && side !== 'opp')) return false;
+        const board = side === 'opp' ? this.o : this.p;
+        const active = board?.active;
+        const instanceId = active?.instanceId || null;
+        if (!this.matsumotoActiveSeen) this.matsumotoActiveSeen = { player: null, opp: null };
+        if (this.matsumotoActiveSeen[side] === instanceId) return false;
+        this.matsumotoActiveSeen[side] = instanceId;
+        if (!active || active.cardId !== 'custom_matsumoto_hitotoshii' || active.matsumotoRetreatLocked) return false;
+        const activated = Math.random() < 0.5;
+        if (activated) {
+          active.matsumotoRetreatLocked = true;
+          board.victoryTargetIncrease = 5;
+          this.log('松本等しいの特性「そこはあかん言うてるやろ」発動！このポケモンはにげられない。自分の勝利に必要なポイント数が8になった！');
+        } else {
+          this.log('松本等しいの特性「そこはあかん言うてるやろ」不発！50%の確率に外れた。');
+        }
+        if (side === 'player' && this.isOnlineP2P) this.syncToPeer(false);
+        return activated;
+      },
+
+      reflectMatsumotoDamage(side, target, attacker, amount) {
+        if (!target || target.cardId !== 'custom_matsumoto_hitotoshii' || !attacker || !Number.isFinite(Number(amount)) || Number(amount) <= 0) return 0;
+        const reflected = Math.max(0, Math.floor(Number(amount)) * 2);
+        if (!reflected) return 0;
+        attacker.hp -= reflected;
+        this.showDmg(side === 'player' ? 'player-active' : 'opp-active', reflected, false);
+        this.log('松本等しいの特性「古田敦也じゃねえよ」！受けた' + Math.floor(Number(amount)) + 'ダメージを2倍にして、' + getCardDisplayName(CARD_MAP[attacker.cardId]) + 'に' + reflected + 'ダメージを返した！');
+        return reflected;
+      },
       pickRandomEnergy(types) {
         const list = normalizeEnergyTypes(types);
         return list[Math.floor(Math.random() * list.length)];
@@ -121457,7 +121533,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         }
         return {
           name, deck, hand, discard: [], active, bench,
-          points: 0, energyTypes: [...selectedEnergyTypes],
+          points: 0, victoryTargetIncrease: 0, energyTypes: [...selectedEnergyTypes],
           currentEnergy: null, nextEnergy: this.pickRandomEnergy(selectedEnergyTypes),
           supporterUsed: false, supporterBlockedUntilTurn: 0, itemBlockedUntilTurn: 0, trainerBlockedUntilTurn: 0,
           lastKOByOpponentAttack: {turn:-1,types:[]}, sweetsRelayUsedTurn: -1, sweetsRelayUses: 0,
@@ -121617,6 +121693,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           handCount: this.p.hand.length,
           deckCount: this.p.deck.length,
           points: this.p.points,
+          victoryTargetIncrease: Number(this.p.victoryTargetIncrease || 0),
           supporterBlockedUntilTurn: Number(this.p.supporterBlockedUntilTurn||0),
           itemBlockedUntilTurn: Number(this.p.itemBlockedUntilTurn||0),
           trainerBlockedUntilTurn: Number(this.p.trainerBlockedUntilTurn||0),
@@ -121636,6 +121713,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         return {
           basedOnRevision: this.remoteBoardRevision,
           points: this.o.points,
+          victoryTargetIncrease: Number(this.o.victoryTargetIncrease || 0),
           supporterBlockedUntilTurn: Number(this.o.supporterBlockedUntilTurn||0),
           itemBlockedUntilTurn: Number(this.o.itemBlockedUntilTurn||0),
           trainerBlockedUntilTurn: Number(this.o.trainerBlockedUntilTurn||0),
@@ -121673,6 +121751,8 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         const statusEffects=[...new Set(rawStatusEffects)];
         const statusUntilTurn=Number(inst.statusUntilTurn||0);
         if(!Number.isInteger(statusUntilTurn)||statusUntilTurn<0||statusUntilTurn>100000) return null;
+        const instanceId = typeof inst.instanceId === 'string' && /^[A-Za-z0-9:_-]{1,80}$/.test(inst.instanceId) ? inst.instanceId : String(inst.cardId) + ':' + String(turnPlayed);
+        const matsumotoRetreatLocked = card.id === 'custom_matsumoto_hitotoshii' && inst.matsumotoRetreatLocked === true;
         const effectTurnFields=['preventAttackDamageUntilTurn','attackDamageReductionUntilTurn','attackDamagePenaltyUntilTurn','attackFailureOnTailsUntilTurn','retreatBlockedUntilTurn','attackBlockedUntilTurn','attackNameBlockUntilTurn','attackCostIncreaseUntilTurn','retreatCostIncreaseUntilTurn','energyZoneAttachBlockedUntilTurn'];
         const effectTurns={};
         for(const key of effectTurnFields){const value=Number(inst[key]||0);if(!Number.isInteger(value)||value<0||value>100000)return null;effectTurns[key]=value;}
@@ -121683,7 +121763,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         const blockedAttackNames=Array.isArray(inst.blockedAttackNames)?inst.blockedAttackNames:[];
         if(blockedAttackNames.length>3||blockedAttackNames.some(name=>typeof name!=='string'||name.length>100))return null;
         return {
-          cardId: inst.cardId, hp: Math.floor(hp), maxHp: Math.floor(maxHp),
+          cardId: inst.cardId, instanceId, matsumotoRetreatLocked, hp: Math.floor(hp), maxHp: Math.floor(maxHp),
           energies: [...inst.energies], tool, turnPlayed,
           abilityUsed: !!inst.abilityUsed, status, statusEffects, statusUntilTurn, ...effectTurns, attackDamageReduction, attackDamagePenalty, attackCostIncrease:Math.max(0,Math.min(5,Number(inst.attackCostIncrease||0))), retreatCostIncrease:Math.max(0,Math.min(5,Number(inst.retreatCostIncrease||0))), blockedAttackNames:[...blockedAttackNames], under: [...under]
         };
@@ -121698,7 +121778,8 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if (bench.some(inst => !inst)) return null;
         if (!Array.isArray(board.discard) || board.discard.length > 20 || board.discard.some(id => typeof id !== 'string' || !CARD_MAP[id])) return null;
         const points = Number(board.points);
-        if (!Number.isInteger(points) || points < 0 || points > 3) return null;
+        const victoryTargetIncrease = Number(board.victoryTargetIncrease || 0);
+        if (!Number.isInteger(points) || points < 0 || points > 8 || ![0, 5].includes(victoryTargetIncrease)) return null;
         const supporterBlockedUntilTurn=Number(board.supporterBlockedUntilTurn||0);
         const itemBlockedUntilTurn=Number(board.itemBlockedUntilTurn||0);
         const trainerBlockedUntilTurn=Number(board.trainerBlockedUntilTurn||0);
@@ -121718,7 +121799,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         const koTurn=Number(rawKO.turn??-1);
         const koTypes=Array.isArray(rawKO.types)?rawKO.types:[];
         if(!Number.isInteger(koTurn)||koTurn< -1||koTurn>100000||koTypes.length>4||koTypes.some(type=>!ENERGY_TYPES.includes(type)))return null;
-        const clean = { active, bench, discard: [...board.discard], points, supporterBlockedUntilTurn, itemBlockedUntilTurn, trainerBlockedUntilTurn,
+        const clean = { active, bench, discard: [...board.discard], points, victoryTargetIncrease, supporterBlockedUntilTurn, itemBlockedUntilTurn, trainerBlockedUntilTurn,
           lastKOByOpponentAttack:{turn:koTurn,types:[...new Set(koTypes)]}, sweetsRelayUsedTurn, sweetsRelayUses, nextTurnTeamAttackDamageBonus,nextTurnTeamAttackDamageBonusUntilTurn, fireAttackDamageBonus };
         if (includeCounts) {
           const handCount = Number(board.handCount), deckCount = Number(board.deckCount);
@@ -121736,6 +121817,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         this.o.bench = clean.bench;
         this.o.discard = clean.discard;
         this.o.points = clean.points;
+        this.o.victoryTargetIncrease = clean.victoryTargetIncrease;
         this.o.supporterBlockedUntilTurn = clean.supporterBlockedUntilTurn;
         this.o.itemBlockedUntilTurn = clean.itemBlockedUntilTurn;
         this.o.trainerBlockedUntilTurn = clean.trainerBlockedUntilTurn;
@@ -121760,6 +121842,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         this.p.bench = clean.bench;
         this.p.discard = clean.discard;
         this.p.points = clean.points;
+        this.p.victoryTargetIncrease = clean.victoryTargetIncrease;
         this.p.supporterBlockedUntilTurn = clean.supporterBlockedUntilTurn;
         this.p.itemBlockedUntilTurn = clean.itemBlockedUntilTurn;
         this.p.trainerBlockedUntilTurn = clean.trainerBlockedUntilTurn;
@@ -121949,7 +122032,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
               return;
             }
             if (Number.isFinite(senderRev)) this.remoteBoardRevision = senderRev;
-            if (this.o.points >= 3) { this.endMatch('opp', '相手が3ポイント先取しました！'); return; }
+            if (this.o.points >= this.getVictoryTarget('opp')) { this.endMatch('opp', this.getVictoryTarget('opp') + 'ポイント先取しました！'); return; }
           }
         }
         let acceptedReceiverBoard = false;
@@ -124754,6 +124837,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         const defendingCardName = getCardDisplayName(CARD_MAP[opp.active.cardId]);
         if(damageToApply>0){
           opp.active.hp -= damageToApply;
+          this.reflectMatsumotoDamage(side,opp.active,attackingInst,damageToApply);
           this.showDmg(side === 'player' ? 'opp-active' : 'player-active', damageToApply, prev.isWeak);
           this.log(`${getCardDisplayName(attC)}の「${isGenomeHack ? 'ゲノムハック' : getCardDisplayAttackName(selectedAttackCard,atk,atkIdx)}」！${defendingCardName}に${damageToApply}ダメージ！${prev.isWeak ? '（弱点+20！）' : ''}`);
         }else if(dmg>0){
@@ -124799,6 +124883,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
             const extraResult=this.attackDamageWithActiveWeakness(target,targetRawDamage,attC.type,attC.isEx,!!ge.ignoreWeakness);
             const extraDamage=this.preventFirstAttackDamage(target,extraResult.final,false);
             target.hp-=extraDamage;
+            this.reflectMatsumotoDamage(side,target,attackingInst,extraDamage);
             if(choice.targetZone==='active'&&extraDamage>0) this.showDmg(side==='player'?'opp-active':'player-active',extraDamage,extraResult.isWeak);
             this.log(`ワザ効果！${getCardDisplayName(CARD_MAP[target.cardId])}に${extraDamage}ダメージ${extraResult.isWeak?'（弱点+20！）':''}！`);
           }
@@ -124926,11 +125011,12 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         }
         if(genericBenchAllDamage>0 && opp.bench.length){
           const targets=opp.bench.filter(b=>(!ge.damagedBenchOnly||b.hp<b.maxHp)&&(!ge.benchRequiresEnergy||(b.energies?.length||0)>0));
-          targets.forEach(b=>{const damage=this.attackDamageAfterDefenses(b,genericBenchAllDamage,attC.type,attC.isEx);b.hp-=this.preventFirstAttackDamage(b,damage,false);});
+          targets.forEach(b=>{const damage=this.attackDamageAfterDefenses(b,genericBenchAllDamage,attC.type,attC.isEx);const applied=this.preventFirstAttackDamage(b,damage,false);b.hp-=applied;this.reflectMatsumotoDamage(side,b,attackingInst,applied);});
           if(targets.length)this.log(`相手のベンチ${ge.damagedBenchOnly?'ダメージを受けているポケモン':''}にも${genericBenchAllDamage}ダメージ！`);
         }
         if(ge.randomOpponentPokemonDamage>0){
-          const hitCount=Math.max(1,Math.min(4,Number(ge.randomOpponentPokemonDamageCount)||1));
+          const maxHitCount = attackingInst.cardId === 'custom_matsumoto_hitotoshii' ? 8 : 4;
+          const hitCount=Math.max(1,Math.min(maxHitCount,Number(ge.randomOpponentPokemonDamageCount)||1));
           const baseDamage=Number(ge.randomOpponentPokemonDamage)||0;
           let hitTotal=0;
           for(let hit=0;hit<hitCount;hit++){
@@ -124945,13 +125031,14 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
             const isWeak=damageResult.isWeak;
             const amount=this.preventFirstAttackDamage(target.inst,damageResult.final,false);
             target.inst.hp-=amount;
+            this.reflectMatsumotoDamage(side,target.inst,attackingInst,amount);
             hitTotal++;
             if(target.zone==='active'&&amount>0){
               this.showDmg(side==='player'?'opp-active':'player-active',amount,isWeak);
             }
-            this.log(`りゅうせいぐん！相手の${getCardDisplayName(targetCard)}に${amount}ダメージ${isWeak?'（弱点+20）':''}！`);
+            this.log(`ランダム攻撃！相手の${getCardDisplayName(targetCard)}に${amount}ダメージ${isWeak?'（弱点+20）':''}！`);
           }
-          this.log(`りゅうせいぐん：ランダムに${hitTotal}回命中（最大${hitCount}回）。`);
+          this.log(`ランダム攻撃：ランダムに${hitTotal}回命中（最大${hitCount}回）。`);
         }
         if(ge.healOwnPokemonTarget>0&&choice?.targetZone){
           const target=choice.targetZone==='active'?s.active:s.bench[choice.targetIndex];
@@ -124963,6 +125050,18 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         if(ge.randomBothPokemonDamage>0){
           const result=this.applyRandomBothPokemonDamage(side,attackingInst,attC,ge);
           this.log('ワザの効果！合計'+result.hitTotal+'回ランダムにポケモンが選ばれた。');
+        }
+        if(ge.randomOpponentBenchDamage>0&&opp.bench.length){
+          const chance=Math.max(0,Math.min(1,Number(ge.randomOpponentBenchDamageChance)||0));
+          for(let bi=0;bi<opp.bench.length;bi++){
+            const target=opp.bench[bi];
+            if(!target||target.hp<=0||Math.random()>=chance)continue;
+            const baseDamage=this.attackDamageAfterDefenses(target,Number(ge.randomOpponentBenchDamage),attC.type,attC.isEx);
+            const amount=this.preventFirstAttackDamage(target,baseDamage,false);
+            target.hp-=amount;
+            this.reflectMatsumotoDamage(side,target,attackingInst,amount);
+            this.log('お祭り男の効果！相手のベンチの'+getCardDisplayName(CARD_MAP[target.cardId])+'に'+amount+'ダメージ！');
+          }
         }
         if(ge.selfPokemonDamageTarget>0&&choice?.targetZone){
           const target=choice.targetZone==='active'?s.active:s.bench[choice.targetIndex];
@@ -125054,6 +125153,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
           const baseDamage=this.attackDamageAfterDefenses(target,Number(amount)||0,attackerType,attackerIsEx);
           const damage=this.preventFirstAttackDamage(target,baseDamage,false);
           target.hp-=damage;
+          this.reflectMatsumotoDamage(side,target,(side==='player'?this.p:this.o)?.active,damage);
           const name=getCardDisplayName(CARD_MAP[target.cardId]);
           this.log(`${sourceLabel}！${name}に${damage}ダメージ！`);
           results.push({index,cardId:target.cardId,damage,hp:target.hp});
@@ -125207,7 +125307,8 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
               boards[owner].lastKOByOpponentAttack=record;
             }
             const recipient=owner==='player'?this.o:this.p;
-            recipient.points=Math.min(3,Number(recipient.points||0)+points);
+            const recipientSide = owner === 'player' ? 'opp' : 'player';
+            recipient.points=Math.min(this.getVictoryTarget(recipientSide),Number(recipient.points||0)+points);
             boards[owner].discard.push(...(inst.under||[]),inst.cardId,...(inst.tool?[inst.tool]:[]));
             inst.tool=null;
             this.log(`${getCardDisplayName(card)}はきぜつ！（${recipient.name}に ${points}ポイント！）`);
@@ -125222,15 +125323,17 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         }
         const playerNoPokemon=!this.p.active&&this.p.bench.length===0;
         const opponentNoPokemon=!this.o.active&&this.o.bench.length===0;
-        const playerWinConditions=Number(this.p.points>=3)+Number(opponentNoPokemon);
-        const opponentWinConditions=Number(this.o.points>=3)+Number(playerNoPokemon);
+        const playerVictoryTarget=this.getVictoryTarget('player');
+        const opponentVictoryTarget=this.getVictoryTarget('opp');
+        const playerWinConditions=Number(this.p.points>=playerVictoryTarget)+Number(opponentNoPokemon);
+        const opponentWinConditions=Number(this.o.points>=opponentVictoryTarget)+Number(playerNoPokemon);
         if(playerWinConditions>0||opponentWinConditions>0){
           if(playerWinConditions===opponentWinConditions){
             this.endMatch('draw','同時に勝利条件を満たしたため、引き分けです！');
           }else if(playerWinConditions>opponentWinConditions){
-            this.endMatch('player',this.p.points>=3?'3ポイント先取しました！':'相手の場にポケモンがいなくなりました！');
+            this.endMatch('player',this.p.points>=playerVictoryTarget?playerVictoryTarget+'ポイント先取しました！':'相手の場にポケモンがいなくなりました！');
           }else{
-            this.endMatch('opp',this.o.points>=3?'3ポイント先取しました！':'自分の場にポケモンがいなくなりました！');
+            this.endMatch('opp',this.o.points>=opponentVictoryTarget?opponentVictoryTarget+'ポイント先取しました！':'自分の場にポケモンがいなくなりました！');
           }
           return false;
         }
@@ -125276,6 +125379,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         const knockoutAbility=c?.ability?.genericEffect;
         const attackerSide=defSide==='player'?'opp':'player';
         const knockedOutByOpponentAttack=!!this.resolvingAttackSide&&this.resolvingAttackSide!==defSide;
+        const attackerVictoryTarget=this.getVictoryTarget(attackerSide);
         if(z==='active'&&knockedOutByOpponentAttack&&knockoutAbility?.counterDamageOnKnockout>0&&att.active){
           const counter=Number(knockoutAbility.counterDamageOnKnockout);
           att.active.hp-=counter;
@@ -125299,7 +125403,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         // A recursive Knock Out may end the match; leaving this card in the Active slot
         // would then preserve an already-KO'd Pokémon in the final board state.
         if(!isBench) def.active=null;
-        att.points = Math.min(3, att.points + pts);
+        att.points = Math.min(attackerVictoryTarget, att.points + pts);
         this.log(`${getCardDisplayName(c)}はきぜつ！（${att.name}に ${pts}ポイント！）`);
         if(knockedOutByOpponentAttack&&z==='active'&&knockoutAbility?.counterDamageOnKnockout>0&&att.active&&att.active.hp<=0&&!this.over){
           this.checkKO(attackerSide,'active',0);
@@ -125308,12 +125412,12 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
 
         if (isBench) {
           def.bench.splice(i, 1);
-          if (att.points >= 3) this.endMatch(defSide === 'player' ? 'opp' : 'player', '3ポイント先取しました！');
+          if (att.points >= attackerVictoryTarget) this.endMatch(defSide === 'player' ? 'opp' : 'player', attackerVictoryTarget + 'ポイント先取しました！');
           return true;
         }
 
-        if (att.points >= 3) {
-          this.endMatch(defSide === 'player' ? 'opp' : 'player', '3ポイント先取しました！');
+        if (att.points >= attackerVictoryTarget) {
+          this.endMatch(defSide === 'player' ? 'opp' : 'player', attackerVictoryTarget + 'ポイント先取しました！');
           return true;
         }
         if (def.bench.length === 0) {
@@ -125423,6 +125527,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         if (this.over || this.actionLocked || this.phase !== 'play' || this.currentSide !== 'player' || this.p.retreated || !this.p.active || this.p.bench.length === 0) {
           ui.toast('今はにげられません'); return;
         }
+        if(this.p.active.matsumotoRetreatLocked){ui.toast('松本等しいの特性により、にげることができません');return;}
         if(['Asleep','Paralyzed'].includes(this.p.active.status)){ui.toast(this.p.active.status==='Asleep'?'ねむり状態のためにげられません':'マヒ状態のためにげられません');return;}
         if(Number(this.p.active.retreatBlockedUntilTurn||0)>=this.turn){ui.toast('ワザの効果で、今はにげられません');return;}
         const cost=this.getEffectiveRetreatCost('player',this.p.active);
@@ -125432,6 +125537,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
 
       startRetreat(bi, cost) {
         if (this.over || this.actionLocked || this.currentSide !== 'player' || !this.p.active || !this.p.bench[bi]) return;
+        if (this.p.active.matsumotoRetreatLocked) { ui.toast('松本等しいの特性により、にげることができません'); return; }
         const en = this.p.active.energies;
         if (cost <= 0 || new Set(en).size <= 1 || en.length <= cost) { this.execRetreat(bi, cost, null); return; }
         this.pendingRetreat = { session: this.sessionId, bi, cost, picked: [] };
@@ -125463,6 +125569,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
       confirmRetreat() {
         const pr = this.pendingRetreat;
         if (!pr || pr.session !== this.sessionId || pr.picked.length !== pr.cost) return;
+        if (this.p.active?.matsumotoRetreatLocked) { this.pendingRetreat = null; this.actionLocked = false; ui.toast('松本等しいの特性により、にげることができません'); this.render(); return; }
         this.pendingRetreat = null;
         this.actionLocked = false;
         this.execRetreat(pr.bi, pr.cost, pr.picked);
@@ -125470,6 +125577,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
 
       execRetreat(bi, cost, picked = null) {
         if (this.over || this.actionLocked || this.currentSide !== 'player') return;
+        if (this.p.active?.matsumotoRetreatLocked) { ui.toast('松本等しいの特性により、にげることができません'); return; }
         if (picked && picked.length) [...picked].sort((a, b) => b - a).forEach(idx => this.p.active.energies.splice(idx, 1));
         else this.p.active.energies.splice(0, cost);
         const old = this.p.active; this.clearSpecialConditions(old); old.attackFailureOnTailsUntilTurn=0; this.p.active = this.p.bench.splice(bi, 1)[0]; this.p.active.movedToActiveTurn = this.turn; this.p.bench.push(old);
@@ -125844,9 +125952,11 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         document.getElementById('modal-result').classList.remove('hidden');
       },
 
-      renderPointDots(elId, pts, activeColor) {
+      renderPointDots(elId, pts, activeColor, target = 3) {
         const el = document.getElementById(elId); if (!el) return;
-        el.innerHTML = [1, 2, 3].map(n => `<span class="w-4 h-4 rounded-full border-2 ${pts >= n ? activeColor : 'bg-slate-200 border-slate-300'} inline-block transition"></span>`).join('');
+        const count = Math.max(3, Math.min(8, Math.floor(Number(target) || 3)));
+        el.innerHTML = Array.from({ length: count }, (_, index) => '<span class="w-4 h-4 rounded-full border-2 ' + (Number(pts) >= index + 1 ? activeColor : 'bg-slate-200 border-slate-300') + ' inline-block transition"></span>').join('');
+        el.title = '勝利に必要なポイント：' + count;
       },
 
       renderFieldSlot(inst, side, z, i, isActive = false) {
@@ -125891,14 +126001,23 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
 
       render() {
         if (!this.p || !this.o) return;
+        if (this.phase === 'play') {
+          this.matsumotoCheckActiveEntry('player');
+          if (!this.isOnlineP2P) this.matsumotoCheckActiveEntry('opp');
+        }
         document.getElementById('battle-turn-badge').textContent = this.phase === 'setup' ? '初期配置フェーズ' : `ターン ${this.turn}`;
         const setupBtn = document.getElementById('btn-setup-ready');
         setupBtn.classList.toggle('hidden', this.phase !== 'setup');
         setupBtn.disabled = this.isOnlineP2P && this.localSetupReady;
         if (this.phase === 'setup') setupBtn.textContent = this.localSetupReady ? '相手の初期配置を待っています...' : 'バトル開始！（オープン）';
 
-        this.renderPointDots('opp-points-dots', this.o.points, 'bg-rose-500 border-rose-700');
-        this.renderPointDots('player-points-dots', this.p.points, 'bg-sky-500 border-sky-700');
+        this.renderPointDots('opp-points-dots', this.o.points, 'bg-rose-500 border-rose-700', this.getVictoryTarget('opp'));
+        this.renderPointDots('player-points-dots', this.p.points, 'bg-sky-500 border-sky-700', this.getVictoryTarget('player'));
+        const retreatButton = document.getElementById('btn-retreat');
+        if (retreatButton) {
+          retreatButton.disabled = !!this.p.active?.matsumotoRetreatLocked;
+          retreatButton.title = retreatButton.disabled ? '松本等しいの特性により、にげることができません' : '';
+        }
 
         document.getElementById('opp-hand-count').textContent = this.o.hand.length;
         document.getElementById('opp-deck-count').textContent = this.o.deck.length;
