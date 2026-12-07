@@ -48,6 +48,7 @@ import { patchTwoTypeEnergyDiscard } from '../functions/two-type-energy-discard.
 import { patchCoinEnergyAttachment } from '../functions/coin-energy-attachment.mjs';
 import { patchMoltresThreeCoinEnergyDistribution } from '../functions/moltres-three-coin-energy-distribution.mjs';
 import { patchAttackTargetChoicePrompt } from '../functions/attack-target-choice-prompt.mjs';
+import { patchMatsumotoHitotoshiiCard } from '../functions/matsumoto-hitotoshii-card.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -99,5 +100,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['Moltres ex three-coin Bench Energy distribution', patchMoltresThreeCoinEnergyDistribution],
     ['attack target choice prompt preservation', patchAttackTargetChoicePrompt],
     // Apply filter memoization last so earlier runtime patches can still replace the original render filter.
-    ['cached deck-builder card filtering', patchDeckBuilderFilterCache]
+    ['cached deck-builder card filtering', patchDeckBuilderFilterCache],
+    ['private Matsumoto Hitoshii special card', patchMatsumotoHitotoshiiCard]
   ];
