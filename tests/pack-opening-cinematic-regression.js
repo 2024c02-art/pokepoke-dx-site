@@ -38,7 +38,7 @@ const assert = require('node:assert/strict');
     'this.renderPulled(pulled);'
   ].join('\n');
   const executeStart = patched.indexOf('      executeOpen(packId, count) {');
-  const executeEnd = patched.indexOf('\n      sortResults(', executeStart);
+  const executeEnd = patched.indexOf('\n      showReveal(', executeStart);
   assert.ok(executeStart >= 0 && executeEnd > executeStart, 'the pack execution method must remain patchable');
   assert.ok(!patched.slice(executeStart, executeEnd).includes('sound.rarePull();'),
     'the old unconditional rare-pull fanfare must be removed from pack execution');
