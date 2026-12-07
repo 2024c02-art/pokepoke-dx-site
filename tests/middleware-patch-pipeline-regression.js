@@ -83,6 +83,27 @@ const assert = require('node:assert/strict');
     'a successful 50-percent trigger must prevent retreat');
   assert.ok(html.includes('reflectMatsumotoDamage'),
     'damage reflection must be integrated into attack damage resolution');
+  assert.ok(html.includes('コインを1回投げ、オモテなら受けたダメージの2倍を与えたポケモンに返す（発動確率50%）。ウラなら何も起こらない。'),
+    'the card text must explain the 50-percent coin-gated reflection');
+  const matsumotoReflectionStart = html.indexOf('      reflectMatsumotoDamage(side, target, attacker, amount) {');
+  const matsumotoReflectionEnd = html.indexOf('\n      },', matsumotoReflectionStart);
+  assert.ok(matsumotoReflectionStart >= 0 && matsumotoReflectionEnd > matsumotoReflectionStart,
+    'the Matsumoto reflection method must be present as a complete battle method');
+  const matsumotoReflectionMethod = html.slice(matsumotoReflectionStart, matsumotoReflectionEnd);
+  assert.match(matsumotoReflectionMethod, /const activated = Math\\.random\\(\\) < 0\\.5;/,
+    'the 古田敦也じゃねえよ ability must roll a separate 50-percent chance');
+  assert.match(matsumotoReflectionMethod, /this\\.playCoinTossSequence\\(/,
+    'the reflection roll must display the shared 3D coin-toss animation');
+  assert.match(matsumotoReflectionMethod, /if \\(!activated\\) \\{[\\s\\S]*?return 0;/,
+    'a tails result must not return damage');
+  assert.match(matsumotoReflectionMethod, /const reflected = receivedDamage \\* 2;/,
+    'a heads result must return exactly twice the damage received');
+  assert.ok(html.includes('async playCoinTossSequence(title, sub, results, resultMessages = null)'),
+    'the shared coin-toss animation must support ability-specific result labels');
+  assert.ok(html.includes('const resultMessage = Array.isArray(resultMessages) ? resultMessages[i] : null;'),
+    'Matsumoto coin results must not display Misty-only Energy text');
+  assert.ok(html.includes("(i + 1) + '回目：オモテ！水エネルギー+1！'"),
+    'Misty coin toss must retain its existing water Energy result label');
   const matsumotoPatch = HTML_RUNTIME_PATCHES.find(([name]) => name === 'private Matsumoto Hitoshii special card')?.[1];
   assert.equal(typeof matsumotoPatch, 'function', 'the private Matsumoto patch must be registered');
   const twicePatched = matsumotoPatch(html);
