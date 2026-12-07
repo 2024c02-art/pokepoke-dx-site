@@ -4,74 +4,19 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 (async () => {
-  const modules = await Promise.all([
-    import('../functions/weakness-preview.mjs'),
-    import('../functions/team-rocket-bonus.mjs'),
-    import('../functions/random-active-evolution.mjs'),
-    import('../functions/targeted-attack-heal.mjs'),
-    import('../functions/ignore-active-defending-effects.mjs'),
-    import('../functions/random-energy-attachment.mjs'),
-    import('../functions/dunsparce-evolution-energy-discard.mjs'),
-    import('../functions/random-both-pokemon.mjs'),
-    import('../functions/reveal-opponent-hand.mjs'),
-    import('../functions/discard-opponent-tools.mjs'),
-    import('../functions/japanese-ability-details.mjs'),
-    import('../functions/japanese-card-detail-field-patches.mjs'),
-    import('../functions/checkup-ability-ko.mjs'),
-    import('../functions/energy-blender.mjs'),
-    import('../functions/moltres-inferno-dance.mjs'),
-    import('../functions/next-turn-team-attack-bonus.mjs'),
-    import('../functions/pack-data-proxy-runtime.mjs'),
-    import('../functions/celesteela-ultra-thrusters.mjs'),
-    import('../functions/bombirdier-retreat-reduction.mjs'),
-    import('../functions/passionate-voice.mjs'),
-    import('../functions/passimian-offroad-pass.mjs'),
-    import('../functions/pack-open-cancellation.mjs'),
-    import('../functions/card-verification-playability.mjs'),
-    import('../functions/pack-catalogue-runtime.mjs'),
-    import('../functions/battle-attack-availability.mjs'),
-    import('../functions/battle-attack-state.mjs'),
-    import('../functions/octillery-attack-failure.mjs'),
-    import('../functions/matsumoto-hitotoshii-card.mjs')
-  ]);
+  const { HTML_RUNTIME_PATCHES } = await import('../scripts/pages-runtime-patches.mjs');
 
-  const patches = [
-    ['weakness preview', modules[0].patchWeaknessPreview],
-    ['Team Rocket bonus', modules[1].patchTeamRocketBonus],
-    ['random Active evolution', modules[2].patchRandomActiveEvolution],
-    ['targeted attack healing', modules[3].patchTargetedAttackHeal],
-    ['Active defending effects', modules[4].patchIgnoreActiveDefendingEffects],
-    ['random Energy attachment', modules[5].patchRandomEnergyAttachment],
-    ['Dunsparce evolution discard', modules[6].patchDunsparceEvolutionEnergyDiscard],
-    ['random damage to both boards', modules[7].patchRandomBothPokemon],
-    ['opponent hand reveal', modules[8].patchRevealOpponentHand],
-    ['opponent Tool discard', modules[9].patchDiscardOpponentTools],
-    ['Japanese Ability details', modules[10].patchJapaneseAbilityDetails],
-    ['Japanese card detail fields', modules[11].patchJapaneseCardDetailFields],
-    ['Checkup Ability Knock Out', modules[12].patchCheckupAbilityKnockout],
-    ['Energy Blender', modules[13].patchEnergyBlender],
-    ['Moltres ex Inferno Dance', modules[14].patchMoltresInfernoDance],
-    ['next-turn team attack bonus', modules[15].patchNextTurnTeamAttackBonus],
-    ['Celesteela Ultra Thrusters', modules[17].patchCelesteelaUltraThrusters],
-    ['Bombirdier Retreat reduction', modules[18].patchActiveDarknessRetreatReduction],
-    ['Skeledirge Passionate Voice', modules[19].patchPassionateVoice],
-    ['Passimian Off-Road Pass', modules[20].patchPassimianOffroadPass],
-    ['pack card-data loader', modules[16].patchPackDataProxyRuntime],
-    ['pack catalogue runtime', modules[23].patchPackCatalogueRuntime],
-    ['pack opening request cancellation', modules[21].patchPackOpenCancellation],
-    ['card verification/playability separation', modules[22].patchCardVerificationPlayability],
-    ['battle attack availability', modules[24].patchBattleAttackAvailability],
-    ['battle attack state unification', modules[25].patchBattleAttackState],
-    ['Octillery persistent Active attack-failure effect', modules[26].patchOctilleryAttackFailure],
-    ['private Matsumoto Hitoshii special card', modules[27].patchMatsumotoHitotoshiiCard]
-  ];
-
+  assert.equal(HTML_RUNTIME_PATCHES.length, 50,
+    'the production runtime registry must contain the expected 50 registered patches');
+  assert.equal(new Set(HTML_RUNTIME_PATCHES.map(([name]) => name)).size, HTML_RUNTIME_PATCHES.length,
+    'every registered runtime patch must have a unique name');
   let html = fs.readFileSync('index.html', 'utf8');
   const failures = [];
-  for (const [name, applyPatch] of patches) {
+  for (const [name, applyPatch] of HTML_RUNTIME_PATCHES) {
     try {
       const next = applyPatch(html);
       assert.equal(typeof next, 'string', name + ' must return HTML text');
+      assert.notEqual(next, html, name + ' must apply a change to the production HTML');
       html = next;
     } catch (error) {
       failures.push(name + ': ' + String(error?.message || error));
@@ -79,7 +24,7 @@ const assert = require('node:assert/strict');
   }
 
   assert.deepEqual(failures, [],
-    'Every Cloudflare middleware patch must apply in the exact production order');
+    'All 50 registered Pages runtime patches must apply in the exact production order');
 
   assert.match(html, /card verification and playability separation v1/,
     'the card verification fix must be present after the full middleware patch chain');
@@ -138,7 +83,9 @@ const assert = require('node:assert/strict');
     'a successful 50-percent trigger must prevent retreat');
   assert.ok(html.includes('reflectMatsumotoDamage'),
     'damage reflection must be integrated into attack damage resolution');
-  const twicePatched = modules[27].patchMatsumotoHitotoshiiCard(html);
+  const matsumotoPatch = HTML_RUNTIME_PATCHES.find(([name]) => name === 'private Matsumoto Hitoshii special card')?.[1];
+  assert.equal(typeof matsumotoPatch, 'function', 'the private Matsumoto patch must be registered');
+  const twicePatched = matsumotoPatch(html);
   assert.equal(twicePatched, html, 'Matsumoto patch must be idempotent');
 
   console.log('All Cloudflare runtime patches apply together in production order.');
