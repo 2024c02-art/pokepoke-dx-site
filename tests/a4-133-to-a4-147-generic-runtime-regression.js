@@ -196,7 +196,8 @@ function runCoins(effect, baseDamage, sequence) {
   try {
     Math.random = () => sequence[index++] ?? 0.99;
     const result = rollCoins.call({ log(message) { logs.push(message); } },
-      effect, { active: { energies: [] }, bench: [] }, { name: 'attack', damage: baseDamage });
+      effect, { active: { energies: [] }, bench: [] },
+      { name: 'attack', damage: baseDamage, genericEffect: effect });
     return { ...result, logs };
   } finally {
     Math.random = oldRandom;
@@ -293,9 +294,13 @@ function runCoins(effect, baseDamage, sequence) {
     'return ({' + method(html, 'applySpecialCondition') + '}).applySpecialCondition;'
   )(CARD_MAP, card => card?.name || 'ポケモン');
   const paralyzed = cardInst('target');
+  const heads = runCoins(effect, 20, [0.1]);
+  const tails = runCoins(effect, 20, [0.9]);
+  assert.equal(heads.coinHeads, 1);
+  assert.equal(tails.coinHeads, 0);
   const applyHeadStatus = new Function('ge', 'coinHeads', 'opp', 'opponentActiveProtected',
     'return function(){' + attackMethod.slice(start, end) + '};'
-  )(effect, 1, { active: paralyzed }, false);
+  )(effect, heads.coinHeads, { active: paralyzed }, false);
   applyHeadStatus.call({
     applySpecialCondition: applySpecialCondition.bind({
       p: { active: cardInst('kangaskhan'), bench: [] },
@@ -309,7 +314,7 @@ function runCoins(effect, baseDamage, sequence) {
   const tailsTarget = cardInst('target');
   const applyNoStatus = new Function('ge', 'coinHeads', 'opp', 'opponentActiveProtected',
     'return function(){' + attackMethod.slice(start, end) + '};'
-  )(effect, 0, { active: tailsTarget }, false);
+  )(effect, tails.coinHeads, { active: tailsTarget }, false);
   applyNoStatus.call({
     applySpecialCondition() { throw new Error('tails must not apply Paralysis'); }
   });
