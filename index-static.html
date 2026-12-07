@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="48009805c878301a026f975abf085c24630b97f2">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="32e31c478cec8ab9f297324172cb50d9fb1c9489">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -1597,8 +1597,8 @@
       retreat: 0, weakness: 'None',
       ability: {
         name: '古田敦也じゃねえよ／そこはあかん言うてるやろ', jpName: '古田敦也じゃねえよ／そこはあかん言うてるやろ',
-        text: 'このポケモンが相手のポケモンからダメージを受けたとき、ダメージを与えたポケモンに受けたダメージの2倍を返す。',
-        jpText: '古田敦也じゃねえよ：このポケモンが相手のポケモンからダメージを受けたとき、ダメージを与えたポケモンに受けたダメージの2倍を返す。\nそこはあかん言うてるやろ：このポケモンをバトル場に出したとき、50%の確率で発動する。発動した場合、このポケモンはにげられず、自分が勝利するために必要なポイント数が5増える。',
+        text: 'このポケモンが相手のポケモンからダメージを受けたとき、コインを1回投げ、オモテなら受けたダメージの2倍を与えたポケモンに返す（発動確率50%）。ウラなら何も起こらない。',
+        jpText: '古田敦也じゃねえよ：このポケモンが相手のポケモンからダメージを受けたとき、コインを1回投げ、オモテなら受けたダメージの2倍を与えたポケモンに返す（発動確率50%）。ウラなら何も起こらない。\nそこはあかん言うてるやろ：このポケモンをバトル場に出したとき、50%の確率で発動する。発動した場合、このポケモンはにげられず、自分が勝利するために必要なポイント数が5増える。',
         passive: true,
         additionalAbilities: [{
           name: 'そこはあかん言うてるやろ',
@@ -121381,7 +121381,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
       pendingGustChoice: null, pendingRemoteChoice: null, remoteChoiceTimer: null,
       pendingBattleCardLoads: new Map(),
       emoteTimer: null, cutinTimer: null,
-      pokemonInstanceSequence: 0, matsumotoActiveSeen: { player: null, opp: null },
+      pokemonInstanceSequence: 0, matsumotoActiveSeen: { player: null, opp: null }, matsumotoCoinTossQueue: Promise.resolve(),
 
       shuffle(arr) {
         const a = [...arr];
@@ -121438,7 +121438,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         });
       },
 
-      async playCoinTossSequence(title, sub, results) {
+      async playCoinTossSequence(title, sub, results, resultMessages = null) {
         const ov = document.getElementById('battle-coin-overlay');
         const disc = document.getElementById('coin-disc');
         document.getElementById('coin-title').textContent = title;
@@ -121457,9 +121457,10 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           disc.style.background = isHeads
             ? 'linear-gradient(135deg, #fef08a, #f59e0b)'
             : 'linear-gradient(135deg, #cbd5e1, #475569)';
-          document.getElementById('coin-sub').textContent = isHeads
-            ? `${i + 1}回目：オモテ！水エネルギー+1！`
-            : `${i + 1}回目：ウラ（コイントス終了）`;
+          const resultMessage = Array.isArray(resultMessages) ? resultMessages[i] : null;
+          document.getElementById('coin-sub').textContent = resultMessage || (isHeads
+            ? (i + 1) + '回目：オモテ！水エネルギー+1！'
+            : (i + 1) + '回目：ウラ（コイントス終了）');
           await new Promise(r => setTimeout(r, 480));
         }
         ov.classList.add('hidden');
@@ -121500,11 +121501,29 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
 
       reflectMatsumotoDamage(side, target, attacker, amount) {
         if (!target || target.cardId !== 'custom_matsumoto_hitotoshii' || !attacker || !Number.isFinite(Number(amount)) || Number(amount) <= 0) return 0;
-        const reflected = Math.max(0, Math.floor(Number(amount)) * 2);
-        if (!reflected) return 0;
+        const receivedDamage = Math.floor(Number(amount));
+        if (!receivedDamage) return 0;
+        const activated = Math.random() < 0.5;
+        const resultMessage = activated
+          ? 'オモテ！特性「古田敦也じゃねえよ」発動！受けたダメージの2倍を返す！'
+          : 'ウラ！特性「古田敦也じゃねえよ」不発！ダメージを返さない！';
+        const previousToss = Promise.resolve(this.matsumotoCoinTossQueue).catch(() => {});
+        this.matsumotoCoinTossQueue = previousToss.then(() => this.playCoinTossSequence(
+          '特性「古田敦也じゃねえよ」',
+          'オモテなら受けたダメージの2倍を返す！',
+          [activated],
+          [resultMessage]
+        )).catch(error => {
+          console.warn('[Pokepoke DX] Matsumoto coin animation failed:', error);
+        });
+        if (!activated) {
+          this.log('松本等しいの特性「古田敦也じゃねえよ」不発！コイントスはウラ！');
+          return 0;
+        }
+        const reflected = receivedDamage * 2;
         attacker.hp -= reflected;
         this.showDmg(side === 'player' ? 'player-active' : 'opp-active', reflected, false);
-        this.log('松本等しいの特性「古田敦也じゃねえよ」！受けた' + Math.floor(Number(amount)) + 'ダメージを2倍にして、' + getCardDisplayName(CARD_MAP[attacker.cardId]) + 'に' + reflected + 'ダメージを返した！');
+        this.log('松本等しいの特性「古田敦也じゃねえよ」発動！受けた' + receivedDamage + 'ダメージを2倍にして、' + getCardDisplayName(CARD_MAP[attacker.cardId]) + 'に' + reflected + 'ダメージを返した！');
         return reflected;
       },
       pickRandomEnergy(types) {
