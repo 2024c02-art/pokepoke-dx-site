@@ -6266,6 +6266,93 @@ const japaneseCardDetailFieldPatches = {
     }]
   },
 
+
+  // A4-133 through A4-148: exact Japanese print fields cross-checked against the
+  // matching A4 card records and Japanese card-face references.
+  "A4-133": {
+    nameJa: "ガルーラ", nationalDexNumber: 115, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 3, retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{ name: "ふりおろす", cost: { "無": 1 }, damage: "20+", effect: "相手のバトルポケモンが進化ポケモンなら、40ダメージ追加。" }]
+  },
+  "A4-134": {
+    nameJa: "イーブイ", nationalDexNumber: 133, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{ name: "ともだちをさがす", cost: { "無": 1 }, damage: "", effect: "自分の山札からポケモンをランダムに1枚、手札に加える。" }]
+  },
+  "A4-135": {
+    nameJa: "ポリゴン", nationalDexNumber: 137, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    attacks: [{ name: "ぶつかる", cost: { "無": 1 }, damage: "20", effect: "" }]
+  },
+  "A4-136": {
+    nameJa: "ポリゴン2", nationalDexNumber: 233, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"],
+    attacks: [{ name: "かいてんアタック", cost: { "無": 2 }, damage: "40", effect: "" }]
+  },
+  "A4-137": {
+    nameJa: "ポリゴンZ", nationalDexNumber: 474, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    attacks: [{ name: "スロービーム", cost: { "無": 2 }, damage: "70", effect: "次の相手の番、このワザを受けたポケモンの、ワザを使うためのエネルギーを、無色エネルギー1個ぶん多くする。" }]
+  },
+  "A4-138": {
+    nameJa: "オタチ", nationalDexNumber: 161, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    attacks: [{ name: "ひっかく", cost: { "無": 1 }, damage: "20", effect: "" }]
+  },
+  "A4-139": {
+    nameJa: "オオタチ", nationalDexNumber: 162, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    attacks: [{ name: "テールスマッシュ", cost: { "無": 1 }, damage: "80", effect: "コインを1回投げウラなら、このワザは失敗。" }]
+  },
+  "A4-140": {
+    nameJa: "ホーホー", nationalDexNumber: 163, weaknessText: "雷", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    attacks: [{ name: "つばさでうつ", cost: { "無": 2 }, damage: "30", effect: "" }]
+  },
+  "A4-141": {
+    nameJa: "ヨルノズク", nationalDexNumber: 164, weaknessText: "雷", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    attacks: [{ name: "そらをとぶ", cost: { "無": 3 }, damage: "90", effect: "コインを1回投げウラなら、このワザは失敗。オモテなら、次の相手の番、このポケモンはワザのダメージや効果を受けない。" }]
+  },
+  "A4-142": {
+    nameJa: "エイパム", nationalDexNumber: 190, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{ name: "さるまね", cost: { "無": 1 }, damage: "", effect: "自分の手札が、相手の手札と同じ枚数になるように、山札を引く。" }]
+  },
+  "A4-143": {
+    nameJa: "エテボース", nationalDexNumber: 424, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    attacks: [{ name: "しっぽパンチ", cost: { "無": 2 }, damage: "40", effect: "" }]
+  },
+  "A4-144": {
+    nameJa: "ノコッチ", nationalDexNumber: 206, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    attacks: [{ name: "スネークフラッシュ", cost: { "無": 1 }, damage: "20", effect: "コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。" }]
+  },
+  "A4-145": {
+    nameJa: "ヒメグマ", nationalDexNumber: 216, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    replaceAttackListFrom: [],
+    attackList: [{ name: "みつをなめる", cost: { "無": 1 }, damage: "", effect: "このポケモンのHPを20回復。" }]
+  },
+  "A4-146": {
+    nameJa: "リングマ", nationalDexNumber: 217, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 3, retreatEnergyIcons: ["無", "無", "無"],
+    attacks: [{ name: "ふりまわす", cost: { "無": 3 }, damage: "60+", effect: "コインを2回投げ、オモテの数×20ダメージ追加。" }]
+  },
+  "A4-147": {
+    nameJa: "オドシシ", nationalDexNumber: 234, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    attacks: [{ name: "きょうかホーン", cost: { "無": 2 }, damage: "20+", effect: "このポケモンに「ポケモンのどうぐ」がついているなら、50ダメージ追加。" }]
+  },
+  "A4-148": {
+    nameJa: "ドーブル", nationalDexNumber: 235, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 1, retreatEnergyIcons: ["無"],
+    attacks: [{ name: "ぬりたくる", cost: { "無": 2 }, damage: "50", effect: "相手のバトルポケモンについているエネルギーをランダムに1個、草・炎・水・雷・超・闘・悪・鋼の中からランダムなタイプに変える。" }]
+  },
+
 };
 
 function applyOneCardPatch(card, patch, id, runtime = false) {
