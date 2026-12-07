@@ -150,7 +150,7 @@ const assert=require('node:assert/strict');
   }
 
   // The Energy-attachment trigger is wired through the same method called by manual, CPU, and attack-driven Zone attachments.
-  assert.match(method(html,'assignZoneEnergy'),/this\\.nightmareAura\\('player',\\s*t,\\s*eType\\)/);
+  assert.match(method(html,'assignZoneEnergy'),/this\.nightmareAura\('player',\s*t,\s*eType\)/);
   assert.match(method(html,'nightmareAura'),/evolveRandomFromDeckOnEnergyAttach/);
 
   console.log('A4-136 Porygon2 Buggy Evolution player, Bench, CPU, random Deck, preservation, and evolution-lock regressions passed.');
