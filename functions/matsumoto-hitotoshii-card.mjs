@@ -354,7 +354,7 @@ export function patchMatsumotoHitotoshiiCard(html) {
   patched = replaceExactlyOnce(
     patched,
     '          const hitCount=Math.max(1,Math.min(4,Number(ge.randomOpponentPokemonDamageCount)||1));',
-    '          const hitCount=Math.max(1,Math.min(8,Number(ge.randomOpponentPokemonDamageCount)||1));',
+    "          const maxHitCount = attackingInst.cardId === '" + CARD_ID + "' ? 8 : 4;\n          const hitCount=Math.max(1,Math.min(maxHitCount,Number(ge.randomOpponentPokemonDamageCount)||1));",
     'eight-hit random attack limit'
   );
   patched = replaceExactlyOnce(
