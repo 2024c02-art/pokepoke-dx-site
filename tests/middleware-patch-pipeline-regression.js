@@ -31,7 +31,8 @@ const assert = require('node:assert/strict');
     import('../functions/pack-catalogue-runtime.mjs'),
     import('../functions/battle-attack-availability.mjs'),
     import('../functions/battle-attack-state.mjs'),
-    import('../functions/octillery-attack-failure.mjs')
+    import('../functions/octillery-attack-failure.mjs'),
+    import('../functions/matsumoto-hitotoshii-card.mjs')
   ]);
 
   const patches = [
@@ -61,7 +62,8 @@ const assert = require('node:assert/strict');
     ['card verification/playability separation', modules[22].patchCardVerificationPlayability],
     ['battle attack availability', modules[24].patchBattleAttackAvailability],
     ['battle attack state unification', modules[25].patchBattleAttackState],
-    ['Octillery persistent Active attack-failure effect', modules[26].patchOctilleryAttackFailure]
+    ['Octillery persistent Active attack-failure effect', modules[26].patchOctilleryAttackFailure],
+    ['private Matsumoto Hitoshii special card', modules[27].patchMatsumotoHitotoshiiCard]
   ];
 
   let html = fs.readFileSync('index.html', 'utf8');
@@ -104,6 +106,27 @@ const assert = require('node:assert/strict');
     'the production patch chain must include unified attack availability');
   assert.ok(html.includes('getAttackAvailability(side, availabilityInst, availabilityAttack'),
     'the final production HTML must guard attack execution with the shared availability check');
+
+
+  assert.ok(html.includes('custom_matsumoto_hitotoshii'), 'the private special card must be included in the card catalogue');
+  assert.ok(html.includes('5554dd98ba57c48ac9b8ee353a8e8644e84d45736b914119aaff975b1a387a79'),
+    'only the SHA-256 digest of the private redemption code may be embedded');
+  assert.ok(html.includes('randomOpponentPokemonDamageCount: 8'),
+    'the first attack must select opponent Pokémon eight times');
+  assert.ok(html.includes('randomOpponentBenchDamageChance: 0.25'),
+    'the second attack must use an independent 25-percent roll for each opposing Bench Pokémon');
+  assert.ok(html.includes('Math.min(8,Number(ge.randomOpponentPokemonDamageCount)||1)'),
+    'the existing random-damage runtime must allow the eight-hit attack');
+  assert.ok(html.includes('victoryTargetIncrease = clean.victoryTargetIncrease'),
+    'the +5 victory threshold must survive online board synchronization');
+  assert.ok(html.includes('getVictoryTarget(\'player\')'),
+    'the increased victory target must be used by the win condition');
+  assert.ok(html.includes('matsumotoRetreatLocked'),
+    'a successful 50-percent trigger must prevent retreat');
+  assert.ok(html.includes('reflectMatsumotoDamage'),
+    'damage reflection must be integrated into attack damage resolution');
+  const twicePatched = modules[27].patchMatsumotoHitotoshiiCard(html);
+  assert.equal(twicePatched, html, 'Matsumoto patch must be idempotent');
 
   console.log('All Cloudflare runtime patches apply together in production order.');
 })().catch(error => {
