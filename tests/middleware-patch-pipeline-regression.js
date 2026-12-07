@@ -118,8 +118,10 @@ const assert = require('node:assert/strict');
   assert.ok(fs.existsSync('images/matsumoto-hitotoshii.jpg'),
     'the static Matsumoto artwork file must be present');
 
+  assert.ok(html.includes("name: '良かったこの距離で', cost: ['Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless'], damage: 0"),
+    'Yokatta Kono Kyori de must require exactly six Colorless Energy');
   assert.ok(html.includes("name: 'お祭り男', cost: ['Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless']"),
-    'the O-matsuri Otoko attack must require exactly three Colorless Energy');
+    'the O-matsuri Otoko attack must require exactly seven Colorless Energy');
 
   assert.ok(html.includes('randomOpponentPokemonDamageCount: 8'),
     'the first attack must select opponent Pokémon eight times');

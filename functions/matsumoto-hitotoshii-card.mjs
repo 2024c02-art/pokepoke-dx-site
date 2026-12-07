@@ -42,7 +42,7 @@ const CARD_DEFINITION = [
   '      },',
   '      attacks: [',
   '        {',
-  "          name: '良かったこの距離で', cost: ['Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless'], damage: 0,",
+  "          name: '良かったこの距離で', cost: ['Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless'], damage: 0,",
   "          text: '相手のポケモンがランダムに合計8回選ばれる。選ばれたポケモンは、選ばれた回数×40ダメージ。同じポケモンが複数回選ばれることもある。',",
   '          genericEffect: { randomOpponentPokemonDamage: 40, randomOpponentPokemonDamageCount: 8 }',
   '        },',
