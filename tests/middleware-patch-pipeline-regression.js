@@ -115,12 +115,13 @@ const assert = require('node:assert/strict');
     'the first attack must select opponent Pokémon eight times');
   assert.ok(html.includes('randomOpponentBenchDamageChance: 0.25'),
     'the second attack must use an independent 25-percent roll for each opposing Bench Pokémon');
-  assert.ok(html.includes('Math.min(8,Number(ge.randomOpponentPokemonDamageCount)||1)'),
-    'the existing random-damage runtime must allow the eight-hit attack');
+  assert.ok(html.includes("const maxHitCount = attackingInst.cardId === 'custom_matsumoto_hitotoshii' ? 8 : 4"),
+    'the existing random-damage runtime must allow eight hits only for the special card');
   assert.ok(html.includes('victoryTargetIncrease = clean.victoryTargetIncrease'),
     'the +5 victory threshold must survive online board synchronization');
   assert.ok(html.includes('getVictoryTarget(\'player\')'),
     'the increased victory target must be used by the win condition');
+  assert.ok(html.includes('Math.random() < 0.5'), 'the Active-entry ability must activate at exactly 50 percent');
   assert.ok(html.includes('matsumotoRetreatLocked'),
     'a successful 50-percent trigger must prevent retreat');
   assert.ok(html.includes('reflectMatsumotoDamage'),
