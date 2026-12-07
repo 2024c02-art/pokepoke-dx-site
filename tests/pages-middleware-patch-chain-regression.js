@@ -163,7 +163,7 @@ const assert=require('node:assert/strict');
   }
   assert.deepEqual(skippedRuntimePatches, [],
     'all runtime patches must apply in the exact deployed Pages order');
-  assert.equal(HTML_RUNTIME_PATCHES.length, 46,
+  assert.equal(HTML_RUNTIME_PATCHES.length, 48,
     'the regression suite must exercise all 48 deployed runtime patches');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
     'the full registry must include working previous-evolution attack selection');
