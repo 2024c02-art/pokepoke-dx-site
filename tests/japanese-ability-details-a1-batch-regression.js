@@ -83,7 +83,9 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
     'A4-021': ['ツボツボex', 'かたいこうら', 'このポケモンが受けるワザのダメージを-20する。'],
     'A4-023': ['チェリンボ', 'はりきりフルーツ', 'このポケモンに「ポケモンのどうぐ」がついているなら、このポケモンがワザを使うためのエネルギーを、草エネルギー1個ぶん少なくする。'],
     'A4-029': ['バクフーン', 'バーニングブレス', '自分の番に1回使える。相手のバトルポケモンをやけどにする。'],
-    'A4-040': ['ニョロトノ', 'とのさまエール', 'このポケモンがベンチにいるかぎり、自分の「ニョロゾ」から進化するポケモンが使うワザの、相手のバトルポケモンへのダメージを+40する。']
+    'A4-040': ['ニョロトノ', 'とのさまエール', 'このポケモンがベンチにいるかぎり、自分の「ニョロゾ」から進化するポケモンが使うワザの、相手のバトルポケモンへのダメージを+40する。'],
+    'A4-136': ['ポリゴン2', 'バグしんか', '自分のエネルギーゾーンからこのポケモンにエネルギーをつけるたび、このポケモンから進化するカードを、自分の山札からランダムに1枚、このポケモンにのせて進化させる。'],
+    'A4-140': ['ホーホー', 'ふみん', 'このポケモンはねむりにならない。']
   };
 
   for (const [id, [nameJa, abilityName, effect]] of Object.entries(expected)) {
@@ -104,15 +106,15 @@ const { audit } = require('../scripts/audit-japanese-card-detail-coverage.js');
   }
   // Some A3 cards still have unrelated gaps (for example Retreat Cost or attack fields),
   // so this batch must not falsely count them as fully complete Pokémon records.
-  assert.equal(report.summary.completePokemonDetailRecords, 1481);
-  assert.equal(report.summary.incompletePokemonDetailRecords, 2077);
-  assert.equal(report.summary.abilityEntriesMissingFields, 286);
+  assert.equal(report.summary.completePokemonDetailRecords, 1497);
+  assert.equal(report.summary.incompletePokemonDetailRecords, 2061);
+  assert.equal(report.summary.abilityEntriesMissingFields, 284);
   assert.equal(report.summary.pokemonMissingWeaknessRecords, 108);
-  assert.equal(report.summary.pokemonMissingRetreatRecords, 2061);
-  assert.equal(report.summary.pokemonMissingAttackRecords, 200);
-  assert.equal(report.summary.attackEntries, 3464);
-  assert.equal(report.summary.attackEntriesMissingEnergyCost, 1904);
-  assert.equal(report.summary.attackEntriesMissingEffectTextField, 1898);
+  assert.equal(report.summary.pokemonMissingRetreatRecords, 2045);
+  assert.equal(report.summary.pokemonMissingAttackRecords, 197);
+  assert.equal(report.summary.attackEntries, 3467);
+  assert.equal(report.summary.attackEntriesMissingEnergyCost, 1891);
+  assert.equal(report.summary.attackEntriesMissingEffectTextField, 1885);
   assert.equal(report.summary.attackEntriesMissingDamage, 0);
 
   const patchedHtml = patchJapaneseAbilityDetails(html);
