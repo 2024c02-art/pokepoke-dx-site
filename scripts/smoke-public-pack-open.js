@@ -89,6 +89,51 @@ async function gotoReadyApp(page, label) {
     }));
   }
 
+  async function openTenPacks(tileTitle) {
+    await page.locator('#pack-results').getByRole('button', { name: 'パック一覧へ' }).click({ timeout: TIMEOUT });
+    await page.waitForFunction(() => {
+      const stage = document.getElementById('pack-stage');
+      return !!stage && !stage.classList.contains('hidden');
+    }, null, { timeout: TIMEOUT });
+    const tile = page.locator('#pack-grid .pack-3d').filter({ hasText: tileTitle }).first();
+    await tile.waitFor({ state: 'visible', timeout: TIMEOUT });
+    await tile.getByRole('button', { name: /10連開封 50枚/ }).click({ timeout: TIMEOUT });
+    await page.waitForFunction(() => {
+      const stage = document.getElementById('pack-ten-stage');
+      return !!stage && !stage.classList.contains('hidden');
+    }, null, { timeout: TIMEOUT });
+    await page.waitForFunction(() => {
+      const stage = document.getElementById('pack-reveal-stage');
+      const system = eval('packSystem');
+      return !!stage && !stage.classList.contains('hidden') &&
+        system.revealMode === 'bulk' &&
+        Array.isArray(system.revealCards) &&
+        system.revealCards.length === 50;
+    }, null, { timeout: TIMEOUT });
+    await page.waitForTimeout(3000);
+    const reveal = await page.evaluate(() => ({
+      cardCount: document.querySelectorAll('#pack-reveal-grid > .pack-reveal-bulk-card').length,
+      rareCards: document.querySelectorAll('#pack-reveal-grid > .pack-reveal-bulk-card--rare').length,
+      revealMode: eval('packSystem').revealMode
+    }));
+    assert.equal(reveal.cardCount, 50, '10-pack reveal must stagger all 50 card faces');
+    assert.equal(reveal.revealMode, 'bulk', '10-pack opening must use the bulk reveal mode');
+    await page.screenshot({ path: '/tmp/pokepoke-pack-reveal.png', fullPage: true });
+    await page.locator('#pack-reveal-action').click({ timeout: TIMEOUT });
+    await page.waitForFunction(() => {
+      const results = document.getElementById('pack-results');
+      const summary = document.getElementById('pack-result-summary')?.textContent || '';
+      return !!results && !results.classList.contains('hidden') &&
+        summary.includes('10パック(50枚)開封');
+    }, null, { timeout: TIMEOUT });
+    return page.evaluate(() => ({
+      summary: document.getElementById('pack-result-summary')?.textContent || '',
+      resultCards: document.querySelectorAll('#pack-opening-results-grid > *').length,
+      renderedCardText: [...document.querySelectorAll('#pack-opening-results-grid > *')]
+        .map(node => (node.textContent || '').trim()).filter(Boolean).length
+    }));
+  }
+
   async function readAccount() {
     return page.evaluate(() => {
       const manager = eval('accountMgr');
@@ -547,6 +592,8 @@ async function gotoReadyApp(page, label) {
 
     const palkia = await openOnePack('時空の激闘 パルキア');
     const afterPalkia = await readAccount();
+    const palkiaTenPack = await openTenPacks('時空の激闘 パルキア');
+    const afterPalkiaTenPack = await readAccount();
 
     // Regression-check both normal Dragonite prints against the deployed, patched A1 gameplay loader.
     const dragonitePlayability = await page.evaluate(async () => {
@@ -627,6 +674,11 @@ async function gotoReadyApp(page, label) {
     assert.equal(afterPalkia.a1Points, before.a1Points + 5, 'Mewtwo pack must award five A1 points');
     assert.equal(afterPalkia.a2Points, before.a2Points + 5, 'Palkia pack must award five A2 points');
     assert.equal(afterPalkia.owned, before.owned + 10, 'both packs must add ten owned cards');
+    assert.equal(palkiaTenPack.resultCards, 50, 'Palkia 10-pack opening must reveal exactly 50 cards');
+    assert.equal(palkiaTenPack.renderedCardText, 50, 'all 50 Palkia 10-pack cards must show visible information');
+    assert.equal(afterPalkiaTenPack.hourglass, afterPalkia.hourglass - 120, '10-pack opening must spend 120 additional hourglasses');
+    assert.equal(afterPalkiaTenPack.a2Points, afterPalkia.a2Points + 50, '10-pack opening must award 50 additional A2 pack points');
+    assert.equal(afterPalkiaTenPack.owned, afterPalkia.owned + 50, '10-pack opening must add 50 additional owned cards');
 
     assert.ok(dataResponses.some(response =>
       response.status === 200 && response.url.includes('/api/card-data/a1/collection')),
@@ -811,10 +863,11 @@ async function gotoReadyApp(page, label) {
     console.log('[pack browser smoke] REAL OPEN SUCCESS: ' + JSON.stringify({
       packs: [
         { id: 'a1_mewtwo', rendered: mewtwo.resultCards, pointsEarned: afterMewtwo.a1Points - before.a1Points },
-        { id: 'a2_palkia', rendered: palkia.resultCards, pointsEarned: afterPalkia.a2Points - before.a2Points }
+        { id: 'a2_palkia', rendered: palkia.resultCards, pointsEarned: afterPalkia.a2Points - before.a2Points },
+        { id: 'a2_palkia_ten_pack', rendered: palkiaTenPack.resultCards, pointsEarned: afterPalkiaTenPack.a2Points - afterPalkia.a2Points }
       ],
-      hourglassesSpent: before.hourglass - afterPalkia.hourglass,
-      ownedCardsAdded: afterPalkia.owned - before.owned,
+      hourglassesSpent: before.hourglass - afterPalkiaTenPack.hourglass,
+      ownedCardsAdded: afterPalkiaTenPack.owned - before.owned,
       dragonitePlayability,
       dragoniteRegistration,
       dualEnergyUI,
