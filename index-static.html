@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="fd21b270476d7522541dc27a774e5ddc1c66bb3e">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="ae4bcd54be341dea654428fef1df1e2155f2deda">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -119794,6 +119794,11 @@ function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,tex
         if((m=t.match(/^If this Pokémon and your opponent's Active Pokémon have 1 or more of the same type of Energy attached, this attack does (\d+) more damage$/i)))return {bonusIfSharedEnergyType:Number(m[1])};
         if((m=t.match(/^If this (?:Pokémon|Pokemon) has any \[([A-Za-z]+)\] Energy attached, this attack does (\d+) more damage$/i))){const energyType=energyTypeFromText(m[1]);if(energyType)return {bonusIfSelfHasEnergyType:energyType,bonusIfSelfHasEnergyTypeDamage:Number(m[2])};}
         if(/^Put a random card from your deck that evolves from this (?:Pokémon|Pokemon) onto this (?:Pokémon|Pokemon) to evolve it$/i.test(t))return {evolveRandomFromDeck:true};
+        const randomAttachedEnergyTypeMatch=t.match(/^Change the type of a random Energy attached to your opponent's Active (?:Pokémon|Pokemon) to 1 of the following at random:\s*(.+)$/i);
+        if(randomAttachedEnergyTypeMatch){
+          const types=[...randomAttachedEnergyTypeMatch[1].matchAll(/\[([A-Za-z]+)\]/g)].map(match=>this.energyEffectType(match[1])).filter(Boolean);
+          if(types.length===8&&new Set(types).size===8&&!types.includes('Colorless'))return {changeRandomOpponentActiveEnergyType:types};
+        }
         if((m=t.match(/^Heal (\d+) damage from 1 of your Benched (?:Pokémon|Pokemon)$/i)))return {healOwnPokemonTarget:Number(m[1]),healOwnPokemonTargetZone:'bench'};
         if((m=t.match(/^Heal (\d+) damage from 1 of your (?:Pokémon|Pokemon)$/i)))return {healOwnPokemonTarget:Number(m[1])};
         if(/^This attack's damage isn't affected by Weakness or by any effects on your opponent's Active (?:Pokémon|Pokemon)$/i.test(t))return {ignoreOpponentActiveEffects:true};
@@ -119873,6 +119878,7 @@ function canUnlockSupplementalPokemon(card,category,enDetail,attacks,ability,tex
         if(/^Once during your turn, you may discard the top card of your opponent's deck$/i.test(t))return {action:'discardTopOpponentDeck'};
         if(/^You must discard a card from your hand in order to use this Ability\. Once during your turn, you may draw a card$/i.test(t))return {action:'discardHandCardDrawOne'};
         if((m=t.match(/^Once during your turn, you may move all \[([A-Za-z]+)\] Energy from each of your (?:Pokémon|Pokemon) to this (?:Pokémon|Pokemon)$/i)))return {action:'moveAllOwnEnergyToSelf',energyType:typeOf(m[1])};
+        if(/^Whenever you attach an Energy from your Energy Zone to this (?:Pokémon|Pokemon), put a random card from your deck that evolves from this (?:Pokémon|Pokemon) onto this (?:Pokémon|Pokemon) to evolve it$/i.test(t))return {passive:true,evolveRandomFromDeckOnEnergyAttach:true};
         if(/^As long as this (?:Pokémon|Pokemon) is in the Active Spot, whenever you attach an Energy from your Energy Zone to it, it is now Asleep$/i.test(t))return {passive:true,statusOnEnergyAttach:'Asleep',statusOnEnergyAttachRequiresActive:true};
         if((m=t.match(/^Whenever you attach a \[([A-Za-z]+)\] Energy from your Energy Zone to this (?:Pokémon|Pokemon), heal (\d+) damage from this (?:Pokémon|Pokemon)$/i)))return {passive:true,energyType:typeOf(m[1]),healOnEnergyAttach:Number(m[2])};
         if((m=t.match(/^Once during your turn, if this (?:Pokémon|Pokemon) is on your Bench, you may move (\d+) damage that your Active (?:Pokémon|Pokemon) has on it to this (?:Pokémon|Pokemon)$/i)))return {action:'moveActiveDamageToSelf',amount:Number(m[1]),requiresBench:true};
@@ -122207,6 +122213,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           inst.hp=Math.min(inst.maxHp,inst.hp+Number(effect.healOnEnergyAttach));
           if(healed)this.log(getCardDisplayName(card)+'の特性「'+(card.ability?.name||'特性')+'」！HPを'+healed+'回復！');
         }
+        if(effect.evolveRandomFromDeckOnEnergyAttach)this.evolveInstanceFromRandomDeck(side,inst);
         const amount=card?.id==='c_darkrai_vstar'&&eType==='Darkness'?20:(effect.damageOpponentOnEnergyAttach>0&&effect.energyType===eType?Number(effect.damageOpponentOnEnergyAttach):0);
         if(amount<=0)return false;
         const opp=side==='player'?this.o:this.p;if(!opp.active)return false;
@@ -122214,6 +122221,35 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         const abilityName=card?.id==='c_darkrai_vstar'?'ナイトメアオーラ':(this.getPokemonAbility(inst)?.name||'特性');
         this.log(getCardDisplayName(card)+'の特性「'+abilityName+'」！相手に'+amount+'ダメージ！');
         return this.checkKO(oppSide,'active',0);
+      },
+
+      /* A4-136 Buggy Evolution runtime v1 */
+      evolveInstanceFromRandomDeck(side,inst) {
+        const board=side==='player'?this.p:this.o;
+        if(!board||!inst||!Array.isArray(board.deck)||!Array.isArray(board.hand))return false;
+        const zone=board.active===inst?'active':(board.bench||[]).includes(inst)?'bench':null;
+        if(!zone)return false;
+        const baseCard=CARD_MAP[inst.cardId];
+        if(!baseCard)return false;
+        const opposingBoard=side==='player'?this.o:this.p;
+        if(zone==='active'&&this.getPokemonAbilityEffect(opposingBoard?.active)?.preventOpponentActiveEvolution)return false;
+        const candidates=board.deck.map((id,index)=>({id,index,card:CARD_MAP[id]})).filter(({card})=>
+          card&&card.category==='Pokemon'&&card.stage!=='Basic'&&isEvolutionFrom(card,baseCard)
+        );
+        if(!candidates.length)return false;
+        const chosen=candidates[Math.floor(Math.random()*candidates.length)];
+        const handIndex=board.hand.length;
+        const targetIndex=zone==='active'?0:board.bench.indexOf(inst);
+        board.deck.splice(chosen.index,1);
+        board.hand.push(chosen.id);
+        const evolved=this.evolveCard(side,handIndex,zone,targetIndex,false,true,true);
+        if(!evolved){
+          if(board.hand[handIndex]===chosen.id)board.hand.splice(handIndex,1);
+          board.deck.splice(chosen.index,0,chosen.id);
+          return false;
+        }
+        board.deck=this.shuffle(board.deck);
+        return true;
       },
 
       isFirstTurnFor(side) {
@@ -122500,7 +122536,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         return true;
       },
 
-      evolveCard(side, hIdx, z, i, allowRareCandy = false, deferRenderAndSync = false) {
+      evolveCard(side, hIdx, z, i, allowRareCandy = false, deferRenderAndSync = false, allowEffectEvolution = false) {
         const board = side === 'player' ? this.p : this.o;
         const evoId = board.hand[hIdx], evoC = CARD_MAP[evoId];
         const t = z === 'active' ? board.active : board.bench[i];
@@ -122508,7 +122544,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         if(z==='active'&&this.getPokemonAbilityEffect(opposingBoard?.active)?.preventOpponentActiveEvolution)return false;
         if (!evoC || !t || evoC.category !== 'Pokemon' || getRareCandyStage(evoC) === 'Basic') return false;
         const baseC = CARD_MAP[t.cardId];
-        if (!baseC || !this.canEvolveInstanceNow(side,t)) return false;
+        if (!baseC || (!allowEffectEvolution && !this.canEvolveInstanceNow(side,t))) return false;
         const directLine = isEvolutionFrom(evoC, baseC);
         const rareCandyLine = allowRareCandy && getRareCandyStage(baseC) === 'Basic' && getRareCandyStage(evoC) === 'Stage2' &&
           (isKnownRareCandyLine(evoC, baseC) || CARDS.some(c => c.category === 'Pokemon' && c.stage === 'Stage1' &&
@@ -124603,6 +124639,18 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         }else if(!(ge.opponentPokemonDamage>0)&&!(ge.randomOpponentPokemonDamage>0)){
           this.log(`${getCardDisplayName(attC)}の「${isGenomeHack ? 'ゲノムハック' : getCardDisplayAttackName(attC,atk,atkIdx)}」！${defendingCardName}に0ダメージ！`);
         }
+        if(!opponentActiveProtected&&Array.isArray(ge.changeRandomOpponentActiveEnergyType)&&ge.changeRandomOpponentActiveEnergyType.length&&opp.active===defendingInst&&Array.isArray(defendingInst.energies)&&defendingInst.energies.length){
+          const types=ge.changeRandomOpponentActiveEnergyType.filter(type=>typeof type==='string'&&type!=='Colorless');
+          if(types.length){
+            const energyIndex=Math.floor(Math.random()*defendingInst.energies.length);
+            const previousType=defendingInst.energies[energyIndex];
+            const nextType=types[Math.floor(Math.random()*types.length)];
+            if(nextType){
+              defendingInst.energies[energyIndex]=nextType;
+              this.log('ワザの効果！相手のバトルポケモンについている'+(TYPE_META[previousType]?.code||previousType)+'エネルギー1個のタイプを'+(TYPE_META[nextType]?.code||nextType)+'に変更！');
+            }
+          }
+        }
         if(!opponentActiveProtected&&opp.active===defendingInst&&defendingInst.hp>0&&ge.halveOpponentActiveRemainingHp){
           const previousHp=defendingInst.hp,remainingHp=Math.floor(previousHp/2),damage=previousHp-remainingHp;
           defendingInst.hp=remainingHp;
@@ -124861,6 +124909,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
             }, 750);
           }
         }
+/* A4-148 Smeargle Energy Type Change runtime v1 */
       },
 
       showDmg(id, amt, isWeak = false) {
