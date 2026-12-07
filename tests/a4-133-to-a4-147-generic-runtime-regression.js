@@ -227,10 +227,10 @@ function runCoins(effect, baseDamage, sequence) {
   const start = attackMethod.indexOf('if(attackerIsStillActive()&&ge.preventAttackDamageNextTurnIfHeads&&coinHeads>0){');
   const end = attackMethod.indexOf('\n        if(attackerIsStillActive()&&ge.preventOnlyAttackDamageNextTurnIfHeads', start);
   assert.ok(start >= 0 && end > start, 'A4-141 protection effect resolver exists');
+  const noctowl = cardInst('noctowl');
   const applyProtection = new Function('ge', 'coinHeads', 'attackingInst', 'attackerIsStillActive',
     'return function(){' + attackMethod.slice(start, end) + '};'
-  )(effect, heads.coinHeads, cardInst('noctowl'), () => true);
-  const noctowl = cardInst('noctowl');
+  )(effect, heads.coinHeads, noctowl, () => true);
   applyProtection.call({ turn: 5, log() {} });
   assert.equal(noctowl.preventAttackDamageUntilTurn, 6);
 
@@ -240,7 +240,7 @@ function runCoins(effect, baseDamage, sequence) {
   )(CARD_MAP);
   const defenseContext = {
     turn: 6, p: { active: cardInst('kangaskhan'), bench: [] }, o: { active: noctowl, bench: [] },
-    isAttackProtected: isAttackProtected.bind({ turn: 6 }),
+    isAttackProtected(inst) { return isAttackProtected.call(this, inst); },
     hasPokemonNamed() { return false; }
   };
   assert.equal(isAttackProtected.call(defenseContext, noctowl), true);
@@ -289,12 +289,20 @@ function runCoins(effect, baseDamage, sequence) {
   const start = attackMethod.indexOf('if(opp.active&&!opponentActiveProtected&&ge.opponentStatusesIfHeads&&coinHeads>0)');
   const end = attackMethod.indexOf('\n        if(opp.active&&!opponentActiveProtected&&ge.opponentStatusesIfTails', start);
   assert.ok(start >= 0 && end > start, 'A4-144 heads-only Special Condition resolver');
+  const applySpecialCondition = new Function('CARD_MAP', 'getCardDisplayName',
+    'return ({' + method(html, 'applySpecialCondition') + '}).applySpecialCondition;'
+  )(CARD_MAP, card => card?.name || 'ポケモン');
+  const paralyzed = cardInst('target');
   const applyHeadStatus = new Function('ge', 'coinHeads', 'opp', 'opponentActiveProtected',
     'return function(){' + attackMethod.slice(start, end) + '};'
-  )(effect, 1, { active: cardInst('target') }, false);
-  const paralyzed = cardInst('target');
+  )(effect, 1, { active: paralyzed }, false);
   applyHeadStatus.call({
-    applySpecialCondition(inst, status) { inst.status = status; return true; }
+    applySpecialCondition: applySpecialCondition.bind({
+      p: { active: cardInst('kangaskhan'), bench: [] },
+      o: { active: paralyzed, bench: [] },
+      turn: 5,
+      log() {}
+    })
   });
   assert.equal(paralyzed.status, 'Paralyzed');
 
