@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="cfe4fdd5c8e5afff20ccf814905029e03df1143d">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="30bb62a015327329c739aa64f104659c011f27a4">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -2542,7 +2542,7 @@ const matsumotoRaid = {
     if (!deck) return;
     const bossCard = CARD_MAP["custom_matsumoto_hitotoshii"];
     if (!bossCard || !Number.isFinite(Number(bossCard.hp)) || Number(bossCard.hp) <= 0) { ui.toast("松本等しいのカードデータを読み込めませんでした。"); return; }
-    const bossHp = Math.max(1, Math.floor(Number(bossCard.hp) * 0.5));
+    const bossHp = Math.max(1, Math.floor(Number(bossCard.hp)));
     battle.startBattle({ mode: "raid", playerCustomDeck: deck.cards, playerEnergyTypes: deck.energies, playerDeckName: deck.name, raidBossHP: bossHp, raidPlayerCount: 1, oppCustomDeck: [], oppEnergies: ["Colorless"], oppName: "松本等しい", cpuDifficulty: "expert", isOnlineP2P: false });
   },
   leaveRoom() { if (this.isHost && this.players.some(item => item.id !== this.playerId && item.connected)) { ui.toast("参加者がいる場合のホスト権限引き継ぎは、次のネットワーク実装工程で接続します。"); return; } if (!this.isHost && this.conn?.open) { try { this.conn.send({ type: "RAID_LEAVE" }); } catch (error) {} } if (this.isHost) for (const connection of this.connections.values()) { try { connection.send({ type: "RAID_ROOM_CLOSED" }); } catch (error) {} } this.resetRoom(); },
