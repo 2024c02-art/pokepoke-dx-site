@@ -447,7 +447,7 @@ matsumotoRaidCoop.startHostBattle = function() {
   }
   return result;
 };
-\`;
+`;
 
 export function patchMatsumotoRaidHostDisconnect(html) {
   if (typeof html !== 'string') throw new TypeError('Expected HTML source text.');
