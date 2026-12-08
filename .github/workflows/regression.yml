@@ -30,6 +30,8 @@ jobs:
             echo "Running ${test_file}"
             node "${test_file}"
           done
+      - name: Verify all required runtime patches and generate the static shell
+        run: node scripts/generate-pages-html.mjs
       - name: Audit embedded Japanese card detail coverage
         run: |
           node scripts/audit-japanese-card-detail-coverage.js --json "$RUNNER_TEMP/japanese-card-detail-coverage.json"
