@@ -4,10 +4,12 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 (async () => {
+  const { patchMatsumotoHitotoshiiCard } = await import('../functions/matsumoto-hitotoshii-card.mjs');
   const { patchMatsumotoRaidLobby } = await import('../functions/matsumoto-raid-lobby.mjs');
   const { patchMatsumotoRaidSoloBattle } = await import('../functions/matsumoto-raid-solo-battle.mjs');
   const source = fs.readFileSync('index.html', 'utf8');
-  const withLobby = patchMatsumotoRaidLobby(source);
+  const withMatsumotoCard = patchMatsumotoHitotoshiiCard(source);
+  const withLobby = patchMatsumotoRaidLobby(withMatsumotoCard);
   const patched = patchMatsumotoRaidSoloBattle(withLobby);
 
   assert.notEqual(patched, withLobby, 'solo raid patch must modify the lobby and battle runtime');
