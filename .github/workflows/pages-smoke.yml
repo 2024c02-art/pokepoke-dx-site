@@ -15,12 +15,13 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'main'
     concurrency:
-      group: cloudflare-pages-smoke-${{ github.event.workflow_run.head_branch }}
-      cancel-in-progress: true
+      # Keep each completed source run's deployment check; a newer run must not cancel an older check.
+      group: cloudflare-pages-smoke-${{ github.event.workflow_run.id }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out tested main commit
+      - name: Check out the current generated main artifact
         uses: actions/checkout@v4
         with:
           ref: main
@@ -28,6 +29,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Read the runtime source commit actually embedded in index-static.html
+        id: expected-runtime
+        run: |
+          set -euo pipefail
+          source_commit="$(grep -oE 'data-source-commit="[0-9a-f]{40}"' index-static.html | head -n 1 | cut -d '"' -f 2)"
+          if [[ ! "$source_commit" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "index-static.html does not contain a valid runtime source commit marker."
+            exit 1
+          fi
+          echo "source_commit=$source_commit" >> "$GITHUB_OUTPUT"
+          echo "Public browser tests will require runtime source $source_commit."
       - name: Verify deployed Mewtwo pack data API
         run: node scripts/smoke-public-pack-data.js
       - name: Install Playwright
@@ -36,16 +48,16 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Open a Mewtwo pack in the real browser
         env:
-          PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+          PAGES_EXPECTED_COMMIT: ${{ steps.expected-runtime.outputs.source_commit }}
         run: node scripts/smoke-public-pack-open.js
       - name: Use Rare Candy on A1-183 Dratini and evolve into A1-185 Dragonite
         env:
-          PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+          PAGES_EXPECTED_COMMIT: ${{ steps.expected-runtime.outputs.source_commit }}
           RARE_CANDY_PRINT_SET: a1
         run: node scripts/smoke-public-rare-candy.js
       - name: Use Rare Candy on B2b-051 Dratini and evolve into B2b-053 Dragonite
         env:
-          PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+          PAGES_EXPECTED_COMMIT: ${{ steps.expected-runtime.outputs.source_commit }}
           RARE_CANDY_PRINT_SET: b2b
         run: node scripts/smoke-public-rare-candy.js
       - name: Upload deployed page screenshots
