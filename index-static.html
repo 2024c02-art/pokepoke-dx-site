@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="30bb62a015327329c739aa64f104659c011f27a4">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="067fd059774bd245f94a546c690b7052a06f3146">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -126390,6 +126390,128 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
       }
     };
 
+const RAID_CARD_ID = "custom_matsumoto_hitotoshii";
+const VALID_ACTION_TIMES = [0,30,60,90,120,180];
+
+function calculateRaidBossHp(baseHp, playerCount) {
+  const hp = Number(baseHp);
+  if (!Number.isInteger(hp) || hp <= 0) throw new TypeError('Boss HP must be a positive integer.');
+  if (![2, 3, 4].includes(Number(playerCount))) throw new RangeError('Co-op raids require 2 to 4 players.');
+  const scaled = hp * Number(playerCount);
+  if (!Number.isInteger(scaled)) throw new RangeError('The configured boss HP does not produce an integer.');
+  return scaled;
+}
+
+function createRaidCoopState(players, bossHp, actionTime = 60) {
+  if (!Array.isArray(players) || players.length < 2 || players.length > 4) {
+    throw new RangeError('A co-op raid requires 2 to 4 players.');
+  }
+  if (!Number.isInteger(Number(bossHp)) || Number(bossHp) <= 0) {
+    throw new TypeError('A positive integer shared boss HP is required.');
+  }
+  if (!VALID_ACTION_TIMES.includes(Number(actionTime))) {
+    throw new RangeError('Unsupported per-player action time.');
+  }
+  const ordered = players
+    .map((player, index) => ({
+      id: String(player.id || ''),
+      name: String(player.name || 'プレイヤー').slice(0, 24),
+      joinedAt: Number(player.joinedAt) || index,
+      alive: true,
+      withdrawn: false,
+      connected: player.connected !== false,
+      fieldReady: false,
+      activeName: '',
+      activeHp: null,
+      activeMaxHp: null,
+      benchCount: 0
+    }))
+    .sort((a, b) => a.joinedAt - b.joinedAt);
+  if (ordered.some(player => !player.id) || new Set(ordered.map(player => player.id)).size !== ordered.length) {
+    throw new TypeError('Raid player IDs must be non-empty and unique.');
+  }
+  return {
+    version: 1,
+    phase: 'field-setup',
+    round: 1,
+    bossHp: Number(bossHp),
+    bossMaxHp: Number(bossHp),
+    bossState: null,
+    actionTime: Number(actionTime),
+    players: ordered,
+    order: ordered.map(player => player.id),
+    turnIndex: -1,
+    currentPlayerId: null,
+    bossTargetId: null
+  };
+}
+
+function advanceRaidCoopTurn(state) {
+  if (!state || state.phase !== 'player' || !Array.isArray(state.order) || !Array.isArray(state.players)) {
+    throw new TypeError('The raid is not in a player-turn phase.');
+  }
+  const aliveIds = new Set(state.players.filter(player => player.alive).map(player => player.id));
+  const currentIndex = state.order.indexOf(state.currentPlayerId);
+  const order = state.order.filter(id => aliveIds.has(id));
+  const nextId = currentIndex < 0 ? null : state.order.slice(currentIndex + 1).find(id => aliveIds.has(id));
+  if (nextId) {
+    return { ...state, order, turnIndex: order.indexOf(nextId), phase: 'player', currentPlayerId: nextId, bossTargetId: null };
+  }
+  return { ...state, order, turnIndex: order.length, phase: 'boss', currentPlayerId: null, bossTargetId: null };
+}
+
+function advanceRaidCoopRound(state) {
+  if (!state || state.phase !== 'boss' || !Array.isArray(state.players)) {
+    throw new TypeError('The raid is not in a boss-turn phase.');
+  }
+  const aliveIds = new Set(state.players.filter(player => player.alive).map(player => player.id));
+  const order = state.order.filter(id => aliveIds.has(id));
+  return {
+    ...state,
+    round: Number(state.round) + 1,
+    phase: 'order',
+    order,
+    turnIndex: -1,
+    currentPlayerId: null,
+    bossTargetId: null
+  };
+}
+
+function transferRaidHostState(state, oldHostId, reason = 'voluntary', randomValue = 0) {
+  if (!state || !Array.isArray(state.players) || !Array.isArray(state.order)) throw new TypeError('A valid raid state is required for host transfer.');
+  if (!['voluntary', 'disconnect'].includes(reason)) throw new RangeError('Host transfer reason must be voluntary or disconnect.');
+  const next = JSON.parse(JSON.stringify(state));
+  const outgoing = next.players.find(player => player.id === oldHostId);
+  if (!outgoing) throw new RangeError('The outgoing host is not in the raid roster.');
+  outgoing.alive = false;
+  outgoing.withdrawn = reason === 'voluntary';
+  outgoing.connected = false;
+  outgoing.ready = false;
+  outgoing.fieldReady = false;
+  const living = next.players.filter(player => player.alive);
+  if (!living.length) {
+    next.phase = 'finished'; next.result = 'lose'; next.currentPlayerId = null;
+    next.bossTargetId = null; next.order = []; next.turnIndex = -1;
+    return next;
+  }
+  if (next.phase === 'player' && next.currentPlayerId === oldHostId) return advanceRaidCoopTurn(next);
+  next.order = next.order.filter(id => id !== oldHostId && next.players.some(player => player.id === id && player.alive));
+  if (next.phase === 'player') next.turnIndex = Math.max(0, next.order.indexOf(next.currentPlayerId));
+  else if (next.phase === 'order') next.turnIndex = -1;
+  else if (next.phase === 'boss') {
+    next.turnIndex = next.order.length;
+    if (next.bossTargetId === oldHostId) {
+      const normalized = Math.max(0, Math.min(0.999999999, Number(randomValue) || 0));
+      next.bossTargetId = living[Math.floor(normalized * living.length)].id;
+    }
+  } else if (next.phase === 'field-setup' && living.every(player => player.fieldReady)) {
+    next.phase = 'order'; next.round = Math.max(1, Number(next.round) || 1);
+    next.order = living.map(player => player.id); next.turnIndex = -1;
+    next.currentPlayerId = null; next.bossTargetId = null;
+  }
+  return next;
+}
+
 /* Matsumoto Raid coop battle patch v1 */
 const matsumotoRaidCoop = {
   active: false, state: null, localPlayerId: "", localTurnActive: false, bossActionInProgress: false, finalized: false,
@@ -126687,55 +126809,6 @@ battle.render = function() { const result = matsumotoRaidCoop.originalRender.cal
 
 const previousRaidGuestChat = matsumotoRaidCoop.handleGuestPacket.bind(matsumotoRaidCoop);
 matsumotoRaidCoop.handleGuestPacket = function(message) { if (message?.type === "RAID_COOP_CHAT") { this.appendChat(message.message); return; } return previousRaidGuestChat(message); };
-
-function advanceRaidCoopTurn(state) {
-  if (!state || state.phase !== 'player' || !Array.isArray(state.order) || !Array.isArray(state.players)) {
-    throw new TypeError('The raid is not in a player-turn phase.');
-  }
-  const aliveIds = new Set(state.players.filter(player => player.alive).map(player => player.id));
-  const currentIndex = state.order.indexOf(state.currentPlayerId);
-  const order = state.order.filter(id => aliveIds.has(id));
-  const nextId = currentIndex < 0 ? null : state.order.slice(currentIndex + 1).find(id => aliveIds.has(id));
-  if (nextId) {
-    return { ...state, order, turnIndex: order.indexOf(nextId), phase: 'player', currentPlayerId: nextId, bossTargetId: null };
-  }
-  return { ...state, order, turnIndex: order.length, phase: 'boss', currentPlayerId: null, bossTargetId: null };
-}
-
-function transferRaidHostState(state, oldHostId, reason = 'voluntary', randomValue = 0) {
-  if (!state || !Array.isArray(state.players) || !Array.isArray(state.order)) throw new TypeError('A valid raid state is required for host transfer.');
-  if (!['voluntary', 'disconnect'].includes(reason)) throw new RangeError('Host transfer reason must be voluntary or disconnect.');
-  const next = JSON.parse(JSON.stringify(state));
-  const outgoing = next.players.find(player => player.id === oldHostId);
-  if (!outgoing) throw new RangeError('The outgoing host is not in the raid roster.');
-  outgoing.alive = false;
-  outgoing.withdrawn = reason === 'voluntary';
-  outgoing.connected = false;
-  outgoing.ready = false;
-  outgoing.fieldReady = false;
-  const living = next.players.filter(player => player.alive);
-  if (!living.length) {
-    next.phase = 'finished'; next.result = 'lose'; next.currentPlayerId = null;
-    next.bossTargetId = null; next.order = []; next.turnIndex = -1;
-    return next;
-  }
-  if (next.phase === 'player' && next.currentPlayerId === oldHostId) return advanceRaidCoopTurn(next);
-  next.order = next.order.filter(id => id !== oldHostId && next.players.some(player => player.id === id && player.alive));
-  if (next.phase === 'player') next.turnIndex = Math.max(0, next.order.indexOf(next.currentPlayerId));
-  else if (next.phase === 'order') next.turnIndex = -1;
-  else if (next.phase === 'boss') {
-    next.turnIndex = next.order.length;
-    if (next.bossTargetId === oldHostId) {
-      const normalized = Math.max(0, Math.min(0.999999999, Number(randomValue) || 0));
-      next.bossTargetId = living[Math.floor(normalized * living.length)].id;
-    }
-  } else if (next.phase === 'field-setup' && living.every(player => player.fieldReady)) {
-    next.phase = 'order'; next.round = Math.max(1, Number(next.round) || 1);
-    next.order = living.map(player => player.id); next.turnIndex = -1;
-    next.currentPlayerId = null; next.bossTargetId = null;
-  }
-  return next;
-}
 
 
 matsumotoRaidCoop.transferHostOnVoluntaryExit = function() {
