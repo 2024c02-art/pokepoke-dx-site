@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="d28a3fecb137dee714604d4ad0555dee1cf35a67">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="cfe4fdd5c8e5afff20ccf814905029e03df1143d">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -1139,6 +1139,7 @@
           <div class="flex items-center justify-between px-2">
             <div class="flex items-center gap-2">
               <span class="text-xs font-black text-rose-600" id="opp-name">対戦相手</span>
+              <span id="raid-boss-berries" class="hidden text-[9px] font-black text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-full px-2 py-0.5"></span>
               <span class="text-[11px] bg-slate-200/80 px-2 py-0.5 rounded-full font-bold">手札: <b id="opp-hand-count">5</b></span>
             </div>
             <div class="flex items-center gap-1.5 bg-white/90 border border-rose-200 px-3 py-1 rounded-full shadow-xs">
@@ -126242,6 +126243,17 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
 
       render() {
         if (!this.p || !this.o) return;
+        if (this.raidConfig && this.o.active?.cardId === 'custom_matsumoto_hitotoshii' && !Array.isArray(this.o.active.raidItems)) {
+          this.o.active.raidItems = ['A2-149', 'B1-218'];
+        }
+        const raidBerryLabel = document.getElementById('raid-boss-berries');
+        if (raidBerryLabel) {
+          const berryNames = this.raidConfig && this.o.active?.cardId === 'custom_matsumoto_hitotoshii' && Array.isArray(this.o.active.raidItems)
+            ? this.o.active.raidItems.map(id => ({ 'A2-149': 'ラムのみ', 'B1-218': 'オボンのみ' }[id])).filter(Boolean)
+            : [];
+          raidBerryLabel.textContent = berryNames.length ? '装備中：' + berryNames.join('・') : '';
+          raidBerryLabel.classList.toggle('hidden', berryNames.length === 0);
+        }
         if (this.phase === 'play') {
           this.matsumotoCheckActiveEntry('player');
           if (!this.isOnlineP2P) this.matsumotoCheckActiveEntry('opp');
