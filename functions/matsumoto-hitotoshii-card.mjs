@@ -497,7 +497,7 @@ export function patchMatsumotoHitotoshiiCard(html) {
       '        choice = activationResult.choice;',
       '',
       '        // Single-target and bench-target attacks: the player chooses the target; CPU prefers a likely KO.'
-    ].join('\\n'),
+    ].join('\n'),
     'Matsumoto attack-level activation check'
   );
   return patched;
