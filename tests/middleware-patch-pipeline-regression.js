@@ -85,10 +85,12 @@ const assert = require('node:assert/strict');
 
   assert.ok(html.includes('randomOpponentPokemonDamageCount: 8'),
     'the first attack must select opponent Pokémon eight times');
-  assert.ok(html.includes('randomOpponentBenchDamageChance: 0.7'),
-    'the second attack must use an independent 70-percent roll for each opposing Bench Pokémon');
-  assert.ok(html.includes('相手のベンチポケモンそれぞれについて70%の確率で100ダメージ。'),
-    'the O-matsuri Otoko card text must describe the 70-percent Bench damage chance');
+  assert.ok(html.includes('attackActivationChance: 0.7'),
+    'the O-matsuri Otoko attack itself must have a 70-percent activation chance');
+  assert.ok(html.includes('randomOpponentBenchDamageChance: 0.25'),
+    'each opposing Bench Pokémon must retain its independent 25-percent extra-damage roll');
+  assert.ok(html.includes('70%の確率でワザが発動する。発動した場合、相手のバトルポケモンに999ダメージ。さらに、相手のベンチポケモンそれぞれについて25%の確率で100ダメージ。'),
+    'the O-matsuri Otoko card text must distinguish 70-percent attack activation from 25-percent Bench damage');
   assert.ok(html.includes("const maxHitCount = attackingInst.cardId === 'custom_matsumoto_hitotoshii' ? 8 : 4"),
     'the existing random-damage runtime must allow eight hits only for the special card');
   assert.ok(html.includes('victoryTargetIncrease = clean.victoryTargetIncrease'),
@@ -118,6 +120,58 @@ const assert = require('node:assert/strict');
     'the guaranteed trigger must prevent retreat');
   assert.ok(html.includes('reflectMatsumotoDamage'),
     'damage reflection must be integrated into attack damage resolution');
+  const matsumotoActivationStart = html.indexOf('      resolveAttackActivationChance(side, attack, choice = null) {');
+  const matsumotoActivationEnd = html.indexOf('\n      },', matsumotoActivationStart);
+  assert.ok(matsumotoActivationStart >= 0 && matsumotoActivationEnd > matsumotoActivationStart,
+    'the attack activation chance resolver must be present as a complete battle method');
+  const matsumotoActivationMethodSource = html.slice(matsumotoActivationStart, matsumotoActivationEnd + '\n      }'.length);
+  const matsumotoActivationMethod = new Function('return ({' + matsumotoActivationMethodSource + '\n});')();
+  const originalRandom = Math.random;
+  try {
+    let endTurnCount = 0;
+    const startedSides = [];
+    const activationLogs = [];
+    const activationBattle = {
+      turn: 7,
+      log: message => activationLogs.push(message),
+      endTurn: () => { endTurnCount++; },
+      startTurn: side => { startedSides.push(side); }
+    };
+    Math.random = () => 0.699;
+    const success = matsumotoActivationMethod.resolveAttackActivationChance.call(
+      activationBattle, 'player', { name: 'お祭り男', genericEffect: { attackActivationChance: 0.7 } }, null);
+    assert.equal(success.activated, true, 'a roll below 0.7 must activate O-matsuri Otoko');
+    assert.equal(success.choice.attackActivationResolved, true, 'a successful roll must be recorded to prevent rerolls');
+    assert.equal(endTurnCount, 0, 'a successful activation must not end the turn before attack effects resolve');
+    let retryRandomCalls = 0;
+    Math.random = () => { retryRandomCalls++; return 0.99; };
+    const retry = matsumotoActivationMethod.resolveAttackActivationChance.call(
+      activationBattle, 'player', { name: 'お祭り男', genericEffect: { attackActivationChance: 0.7 } }, success.choice);
+    assert.equal(retry.activated, true, 'a resumed attack choice must retain its original successful activation');
+    assert.equal(retryRandomCalls, 0, 'resuming an attack after target selection must not roll its activation chance again');
+    Math.random = () => 0.7;
+    const failure = matsumotoActivationMethod.resolveAttackActivationChance.call(
+      activationBattle, 'player', { name: 'お祭り男', genericEffect: { attackActivationChance: 0.7 } }, null);
+    assert.equal(failure.activated, false, 'a roll of exactly 0.7 must fail the 70-percent activation check');
+    assert.equal(endTurnCount, 1, 'a failed player attack activation must end the player turn');
+    Math.random = () => 0.99;
+    matsumotoActivationMethod.resolveAttackActivationChance.call(
+      activationBattle, 'opp', { name: 'お祭り男', genericEffect: { attackActivationChance: 0.7 } }, null);
+    assert.equal(activationBattle.turn, 8, 'a failed CPU attack activation must advance the turn once');
+    assert.deepEqual(startedSides, ['player'], 'a failed CPU attack activation must pass play to the player');
+    const noChance = matsumotoActivationMethod.resolveAttackActivationChance.call(
+      activationBattle, 'player', { name: '通常ワザ', genericEffect: {} }, null);
+    assert.equal(noChance.activated, true, 'attacks without an activation chance must resolve normally');
+  } finally {
+    Math.random = originalRandom;
+  }
+  const attackRuntimeStart = html.indexOf('      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
+  const activationCallAt = html.indexOf('const activationResult = this.resolveAttackActivationChance(side, atk, choice);', attackRuntimeStart);
+  const damageResolutionAt = html.indexOf('const prev = this.calcDamagePreview(s.active, atk, opp.active, side);', attackRuntimeStart);
+  assert.ok(activationCallAt > attackRuntimeStart && damageResolutionAt > activationCallAt,
+    'the attack-wide 70-percent roll must happen before the Active or Bench damage is applied');
+  assert.ok(html.includes('if (!activationResult.activated) return;'),
+    'a failed attack-wide activation roll must stop all attack effects');
   assert.ok(html.includes('コインを1回投げ、オモテなら受けたダメージの2倍を与えたポケモンに返す（発動確率30%）。ウラなら何も起こらない。'),
     'the card text must explain the 30-percent coin-gated reflection');
   const matsumotoReflectionStart = html.indexOf('      reflectMatsumotoDamage(side, target, attacker, amount) {');
