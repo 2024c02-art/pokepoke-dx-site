@@ -95,7 +95,6 @@ const PLAYER_DISCONNECT_RUNTIME = [
   '  }',
   '  const result = originalRaidHostMessageForParticipantRecovery(connection, message);',
   '  if (message?.type === \"RAID_HELLO\" && matsumotoRaid.isHost && matsumotoRaidCoop.active) {',
-  '    const player = matsumotoRaidCoop.findPlayer(playerId);',
     '    matsumotoRaidCoop.publishState();',
   '  }',
   '  return result;',
