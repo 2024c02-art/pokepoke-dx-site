@@ -4,13 +4,15 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 
 (async()=>{
-  const {HTML_RUNTIME_PATCHES}=await import('../scripts/pages-runtime-patches.mjs');
-  let html=fs.readFileSync('index.html','utf8');
-  for(const [name,applyPatch] of HTML_RUNTIME_PATCHES){
-    const next=applyPatch(html);
-    assert.equal(typeof next,'string',name+' must return HTML source');
-    html=next;
-  }
+  const {
+    patchA4_150UnboundedCoinUntilTails,
+    PATCH_MARKER
+  }=await import('../functions/a4-150-unbounded-coin-until-tails.mjs');
+  const source=fs.readFileSync('index.html','utf8');
+  const html=patchA4_150UnboundedCoinUntilTails(source);
+  assert.notEqual(html,source,'the A4-150 coin patch must modify the production shell');
+  assert.ok(html.includes(PATCH_MARKER),'the runtime patch marker must be present');
+  assert.equal(patchA4_150UnboundedCoinUntilTails(html),html,'the runtime patch must be idempotent');
 
   function method(source,name,signature,endMarker='\n      },'){
     const start=source.indexOf(signature||('\n      '+name+'('));
@@ -55,32 +57,27 @@ const assert=require('node:assert/strict');
     const effectEnd=attackMethod.indexOf('\n        if(ge.discardEnergy){',effectStart);
     assert.ok(effectStart>=0&&effectEnd>effectStart,
       'Lugia exact Energy discard must be invoked from the production attack effect resolver');
-    const discardEffect=new Function('ge','s','attC','getCardDisplayName',
-      'return function(){'+attackMethod.slice(effectStart,effectEnd)+'};'
-    )(effect,{active:null},{name:'ルギアex'},card=>card?.name||'ポケモン');
 
-    const pokemon={energies:['Fire','Water','Lightning','Colorless','Water','Psychic']};
-    const logs=[];
     const discardSpecificEnergyTypes=new Function(
       'return ({'+method(html,'discardSpecificEnergyTypes','\n      discardSpecificEnergyTypes(inst, energyTypes, sourceName) {')+'}).discardSpecificEnergyTypes;'
     )();
+    const pokemon={energies:['Fire','Water','Lightning','Colorless','Water','Psychic']};
+    const sideState={active:pokemon};
+    const logs=[];
     const battleContext={
       discardSpecificEnergyTypes(inst,types,name){
         return discardSpecificEnergyTypes.call(this,inst,types,name);
       },
       log(message){logs.push(message);}
     };
-    // The production attack resolver reads the attacker's active Pokémon from its side state.
-    const sideState={active:pokemon};
-    const effectForPokemon=new Function('ge','s','attC','getCardDisplayName',
+    const discardEffect=new Function('ge','s','attC','getCardDisplayName',
       'return function(){'+attackMethod.slice(effectStart,effectEnd)+'};'
     )(effect,sideState,{name:'ルギアex'},card=>card?.name||'ポケモン');
-    effectForPokemon.call(battleContext);
+    discardEffect.call(battleContext);
     assert.deepEqual(pokemon.energies,['Colorless','Water','Psychic'],
       'Elemental Blast must discard exactly one Fire, one Water, and one Lightning Energy');
     assert.ok(logs.some(message=>message.includes('炎・水・雷エネルギーをトラッシュ')),
       'the production resolver must log the three typed Energy discards');
-    void discardEffect;
   }
 
   // A4-150: Continuous Headbutt must keep flipping until tails, without an artificial ten-flip cap.
@@ -100,6 +97,7 @@ const assert=require('node:assert/strict');
     const rollCoins=new Function('ge','s','atk',
       attackMethod.slice(coinStart,coinEnd)+'\nreturn {atk,coinHeads,coinRolls};'
     );
+
     const oldRandom=Math.random;
     try{
       // Twelve heads followed by tails proves the full effect no longer stops at ten flips.
