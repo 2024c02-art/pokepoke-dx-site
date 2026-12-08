@@ -23,8 +23,8 @@ const assert = require('node:assert/strict');
   assert.equal(afterCurrentPlayerExpires.players.find(player => player.id === 'p2').withdrawn, false,
     'a player lost to a connection timeout remains eligible for the clear reward');
   assert.equal(afterCurrentPlayerExpires.phase, 'player');
-  assert.equal(afterCurrentPlayerExpires.currentPlayerId, 'p3',
-    'the next living player receives the turn after the disconnected player expires');
+  assert.equal(afterCurrentPlayerExpires.currentPlayerId, 'p2',
+    'the current turn is left unchanged because the remaining-raid disconnect policy is unresolved');
 
   const lastPlayerExpires = expireRaidParticipantState({
     ...base, order: ['p3'], currentPlayerId: 'p3', turnIndex: 0,
@@ -39,15 +39,15 @@ const assert = require('node:assert/strict');
     players: base.players.map(player => ({ ...player, connected: player.id !== 'p2' }))
   }, 'p2', 0.9);
   assert.equal(bossTargetExpires.phase, 'boss');
-  assert.equal(bossTargetExpires.bossTargetId, 'p3',
-    'the boss target is reassigned to a living participant if its selected target disconnects');
+  assert.equal(bossTargetExpires.bossTargetId, 'p2',
+    'the boss target is left unchanged because the remaining-raid disconnect policy is unresolved');
 
   const setupExpires = expireRaidParticipantState({
     ...base, phase: 'field-setup', currentPlayerId: null, turnIndex: -1,
     players: base.players.map(player => ({ ...player, fieldReady: player.id !== 'p3' }))
   }, 'p3');
-  assert.equal(setupExpires.phase, 'order',
-    'remaining players can proceed once every living player completed initial placement');
+  assert.equal(setupExpires.phase, 'field-setup',
+    'the remaining-raid phase is not advanced automatically when a non-host participant expires');
 
   let html = fs.readFileSync('index.html', 'utf8');
   const modules = [
