@@ -12,12 +12,12 @@ const assert=require('node:assert/strict');
     html=next;
   }
 
-  function method(source,name,signature,endMarker='\\n      },'){
-    const start=source.indexOf(signature||('\\n      '+name+'('));
+  function method(source,name,signature,endMarker='\n      },'){
+    const start=source.indexOf(signature||('\n      '+name+'('));
     assert.ok(start>=0,'missing production method: '+name);
     const end=source.indexOf(endMarker,start);
     assert.ok(end>start,'could not isolate production method: '+name);
-    return source.slice(start,end+8);
+    return source.slice(start,end+(endMarker==='\n      },'?8:0));
   }
 
   const energyMap={
@@ -49,20 +49,20 @@ const assert=require('node:assert/strict');
       'Elemental Blast must require one Fire, one Water, and one Lightning Energy');
 
     const attackMethod=method(html,'attack',
-      '\\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {',
-      '\\n      runCpuTurn() {');
+      '\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {',
+      '\n      runCpuTurn() {');
     const effectStart=attackMethod.indexOf('if(Array.isArray(ge.discardEnergyTypes)&&ge.discardEnergyTypes.length)this.discardSpecificEnergyTypes(s.active,ge.discardEnergyTypes,getCardDisplayName(attC));');
-    const effectEnd=attackMethod.indexOf('\\n        if(ge.discardEnergy){',effectStart);
+    const effectEnd=attackMethod.indexOf('\n        if(ge.discardEnergy){',effectStart);
     assert.ok(effectStart>=0&&effectEnd>effectStart,
       'Lugia exact Energy discard must be invoked from the production attack effect resolver');
     const discardEffect=new Function('ge','s','attC','getCardDisplayName',
       'return function(){'+attackMethod.slice(effectStart,effectEnd)+'};'
-    )(effect,s,{name:'ルギアex'},card=>card?.name||'ポケモン');
+    )(effect,{active:null},{name:'ルギアex'},card=>card?.name||'ポケモン');
 
     const pokemon={energies:['Fire','Water','Lightning','Colorless','Water','Psychic']};
     const logs=[];
     const discardSpecificEnergyTypes=new Function(
-      'return ({'+method(html,'discardSpecificEnergyTypes','\\n      discardSpecificEnergyTypes(inst, energyTypes, sourceName) {')+'}).discardSpecificEnergyTypes;'
+      'return ({'+method(html,'discardSpecificEnergyTypes','\n      discardSpecificEnergyTypes(inst, energyTypes, sourceName) {')+'}).discardSpecificEnergyTypes;'
     )();
     const battleContext={
       discardSpecificEnergyTypes(inst,types,name){
@@ -70,11 +70,17 @@ const assert=require('node:assert/strict');
       },
       log(message){logs.push(message);}
     };
-    discardEffect.call(battleContext);
+    // The production attack resolver reads the attacker's active Pokémon from its side state.
+    const sideState={active:pokemon};
+    const effectForPokemon=new Function('ge','s','attC','getCardDisplayName',
+      'return function(){'+attackMethod.slice(effectStart,effectEnd)+'};'
+    )(effect,sideState,{name:'ルギアex'},card=>card?.name||'ポケモン');
+    effectForPokemon.call(battleContext);
     assert.deepEqual(pokemon.energies,['Colorless','Water','Psychic'],
       'Elemental Blast must discard exactly one Fire, one Water, and one Lightning Energy');
     assert.ok(logs.some(message=>message.includes('炎・水・雷エネルギーをトラッシュ')),
       'the production resolver must log the three typed Energy discards');
+    void discardEffect;
   }
 
   // A4-150: Continuous Headbutt must keep flipping until tails, without an artificial ten-flip cap.
@@ -86,13 +92,13 @@ const assert=require('node:assert/strict');
       'Continuous Headbutt must require three Colorless Energy');
 
     const attackMethod=method(html,'attack',
-      '\\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {',
-      '\\n      runCpuTurn() {');
+      '\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {',
+      '\n      runCpuTurn() {');
     const coinStart=attackMethod.indexOf('const coinEffect=atk.genericEffect||{};');
-    const coinEnd=attackMethod.indexOf('\\n        if(!isGenomeHack',coinStart);
+    const coinEnd=attackMethod.indexOf('\n        if(!isGenomeHack',coinStart);
     assert.ok(coinStart>=0&&coinEnd>coinStart,'production attack coin-roll block exists');
     const rollCoins=new Function('ge','s','atk',
-      attackMethod.slice(coinStart,coinEnd)+'\\nreturn {atk,coinHeads,coinRolls};'
+      attackMethod.slice(coinStart,coinEnd)+'\nreturn {atk,coinHeads,coinRolls};'
     );
     const oldRandom=Math.random;
     try{
@@ -113,10 +119,6 @@ const assert=require('node:assert/strict');
       Math.random=oldRandom;
     }
 
-    const tailFirst=rollCoins.call({log(){}},effect,{active:{energies:[]},bench:[]},
-      {name:'Continuous Headbutt',damage:70,genericEffect:effect});
-    // A deterministic immediate tail is checked separately below.
-    void tailFirst;
     const saved=Math.random;
     try{
       Math.random=()=>0.99;
