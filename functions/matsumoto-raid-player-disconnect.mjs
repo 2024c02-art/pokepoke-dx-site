@@ -162,6 +162,79 @@ const PLAYER_DISCONNECT_RUNTIME = [
   'matsumotoRaid.resetRoom = function() { matsumotoRaidCoop.clearParticipantDisconnectTimers(); return originalRaidResetRoomForParticipantRecovery(); };'
 ].join('\n');
 
+const LOCAL_PEER_RECOVERY_RUNTIME = [
+  'matsumotoRaidCoop.localPeerLossActive = false;',
+  'matsumotoRaidCoop.localPeerLossRemainingMs = null;',
+  'matsumotoRaidCoop.localPeerLossTimer = null;',
+  'matsumotoRaidCoop.pauseForLocalPeerLoss = function(peer) {',
+  '  if (!this.active || this.finalized || matsumotoRaid.isHost || this.localPeerLossActive) return false;',
+  '  this.localPeerLossActive = true;',
+  '  this.localPeerLossRemainingMs = this.localTurnActive && Number.isFinite(Number(this.actionDeadline)) ? Math.max(0, Number(this.actionDeadline) - Date.now()) : null;',
+  '  this.stopActionTimer(); battle.actionLocked = true; battle.currentSide = "raid-wait"; battle.render();',
+  '  const status = document.getElementById("raid-coop-status"); if (status) status.textContent = "自分の通信復帰を待っています";',
+  '  this.localPeerLossTimer = setTimeout(() => this.expireLocalPeerLoss(), 60000);',
+  '  try { if (peer?.disconnected) peer.reconnect(); } catch (error) {}',
+  '  return true;',
+  '};',
+  'matsumotoRaidCoop.expireLocalPeerLoss = function() {',
+  '  if (!this.localPeerLossActive) return false;',
+  '  if (this.localPeerLossTimer) clearTimeout(this.localPeerLossTimer);',
+  '  this.localPeerLossTimer = null; this.localPeerLossActive = false; this.localPeerLossRemainingMs = null;',
+  '  const player = this.findPlayer(this.localPlayerId);',
+  '  if (player) { player.alive = false; player.connected = false; player.withdrawn = false; }',
+  '  this.localTurnActive = false; this.bossActionInProgress = false; this.stopActionTimer();',
+  '  battle.over = false; battle.actionLocked = true; battle.currentSide = "raid-spectator"; battle.render(); this.renderToolbar();',
+  '  return true;',
+  '};',
+  'matsumotoRaidCoop.resumeAfterLocalPeerRestored = function(state) {',
+  '  if (!this.localPeerLossActive) return false;',
+  '  const remaining = this.localPeerLossRemainingMs;',
+  '  if (this.localPeerLossTimer) clearTimeout(this.localPeerLossTimer);',
+  '  this.localPeerLossTimer = null; this.localPeerLossActive = false; this.localPeerLossRemainingMs = null;',
+  '  if (state) this.applyState(state);',
+  '  const player = this.findPlayer(this.localPlayerId);',
+  '  if (!player || !player.alive) { this.expireLocalPeerLoss(); return true; }',
+  '  if (this.state?.phase === "player" && this.state.currentPlayerId === this.localPlayerId && this.localTurnActive) {',
+  '    battle.currentSide = "player"; battle.actionLocked = false;',
+  '    if (Number.isFinite(Number(remaining))) this.resumeRaidActionTimer(remaining);',
+  '  } else if (this.state?.phase === "boss" && this.state.bossTargetId === this.localPlayerId && this.bossActionInProgress) {',
+  '    battle.currentSide = "opp"; battle.actionLocked = false;',
+  '    setTimeout(() => { if (this.active && !this.localPeerLossActive && this.bossActionInProgress && battle.currentSide === "opp" && !this.bossCpuStarted) battle.runCpuTurn(); }, 800);',
+  '  } else {',
+  '    this.localTurnActive = false; this.bossActionInProgress = false; battle.currentSide = "raid-wait"; battle.actionLocked = true;',
+  '  }',
+  '  battle.render(); this.renderToolbar();',
+  '  return true;',
+  '};',
+  'const originalHostTransportLostForLocalPeerRecovery = matsumotoRaidCoop.onHostTransportLost.bind(matsumotoRaidCoop);',
+  'matsumotoRaidCoop.onHostTransportLost = function(reason) {',
+  '  if (reason === "guest-connection" && this.localPeerLossActive) return true;',
+  '  if (reason === "guest-connection" && matsumotoRaid.peer?.disconnected === true) return this.pauseForLocalPeerLoss(matsumotoRaid.peer);',
+  '  return originalHostTransportLostForLocalPeerRecovery(reason);',
+  '};',
+  'matsumotoRaidCoop.watchRaidGuestPeer = function(peer) {',
+  '  if (!peer || peer.__matsumotoRaidParticipantWatch) return;',
+  '  peer.__matsumotoRaidParticipantWatch = true;',
+  '  peer.on("disconnected", () => { if (!matsumotoRaid.isHost && matsumotoRaid.mode === "guest" && this.active) this.pauseForLocalPeerLoss(peer); });',
+  '  peer.on("open", () => {',
+  '    if (matsumotoRaid.isHost || matsumotoRaid.mode !== "guest" || !this.active || matsumotoRaid.conn?.open) return;',
+  '    if (this.localPeerLossActive || this.state?.phase === "finished") this.reconnectTransferredGuest(0);',
+  '  });',
+  '  peer.on("close", () => { if (this.localPeerLossActive) this.expireLocalPeerLoss(); });',
+  '};',
+  'const originalJoinRaidRoomForLocalPeerRecovery = matsumotoRaid.joinRoom.bind(matsumotoRaid);',
+  'matsumotoRaid.joinRoom = function(...args) {',
+  '  const result = originalJoinRaidRoomForLocalPeerRecovery(...args);',
+  '  if (!this.isHost && this.mode === "guest") matsumotoRaidCoop.watchRaidGuestPeer(this.peer);',
+  '  return result;',
+  '};',
+  'const originalGuestPacketForLocalPeerRecovery = matsumotoRaidCoop.handleGuestPacket.bind(matsumotoRaidCoop);',
+  'matsumotoRaidCoop.handleGuestPacket = function(message) {',
+  '  if (message?.type === "RAID_COOP_HOST_RESUME" && this.localPeerLossActive) { this.resumeAfterLocalPeerRestored(message.state); return; }',
+  '  return originalGuestPacketForLocalPeerRecovery(message);',
+  '};'
+].join('\n');
+
 export function patchMatsumotoRaidParticipantDisconnect(html) {
   if (typeof html !== 'string') throw new TypeError('Expected HTML source text.');
   if (html.includes(PATCH_MARKER)) return html;
@@ -175,7 +248,7 @@ export function patchMatsumotoRaidParticipantDisconnect(html) {
   const second = first < 0 ? -1 : patched.indexOf(anchor, first + anchor.length);
   const count = first < 0 ? 0 : second < 0 ? 1 : 2;
   if (count !== 1) throw new Error('Expected one participant reconnect runtime anchor; found ' + count + '.');
-  patched = patched.replace(anchor, PLAYER_DISCONNECT_RUNTIME + '\n\n' + anchor);
+  patched = patched.replace(anchor, PLAYER_DISCONNECT_RUNTIME + '\n\n' + LOCAL_PEER_RECOVERY_RUNTIME + '\n\n' + anchor);
   return patched.replace('</head>', '<meta name="matsumoto-raid-participant-disconnect" content="' + PATCH_MARKER + '"></head>');
 }
 
