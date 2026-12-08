@@ -1,0 +1,44 @@
+'use strict';
+
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+
+(async () => {
+  const { patchMatsumotoHitotoshiiCard } = await import('../functions/matsumoto-hitotoshii-card.mjs');
+  const { patchMatsumotoRaidLobby } = await import('../functions/matsumoto-raid-lobby.mjs');
+  const { patchMatsumotoRaidSoloBattle } = await import('../functions/matsumoto-raid-solo-battle.mjs');
+  const source = fs.readFileSync('index.html', 'utf8');
+  const withMatsumotoCard = patchMatsumotoHitotoshiiCard(source);
+  const withLobby = patchMatsumotoRaidLobby(withMatsumotoCard);
+  const patched = patchMatsumotoRaidSoloBattle(withLobby);
+
+  assert.notEqual(patched, withLobby, 'solo raid patch must modify the lobby and battle runtime');
+  assert.match(patched, /matsumotoRaid\.startSoloBattle\(\)/, 'solo start button must call the solo battle launcher');
+  assert.match(patched, /ソロレイドを開始/, 'solo start control must be labeled clearly');
+  assert.match(patched, /startButton\.disabled = self\?\.ready !== true/, 'solo combat must require the player to mark ready');
+  assert.match(patched, /協力レイド戦闘（準備中）/, 'coop combat must remain disabled until the multiplayer engine is ready');
+  assert.match(patched, /raidBossHP: bossHp/, 'the solo launcher must pass the computed boss HP to the battle engine');
+  assert.match(patched, /Number\(bossCard\.hp\) \* 0\.5/, 'solo boss HP must use the agreed 0.5x multiplier');
+  assert.match(patched, /playerCustomDeck: deck\.cards/, 'solo battle must use the deck selected in the raid room');
+  assert.match(patched, /playerEnergyTypes: deck\.energies/, 'solo battle must use the selected deck energy configuration');
+  assert.match(patched, /custom_matsumoto_hitotoshii/, 'solo raid must use the existing Matsumoto card');
+  assert.match(patched, /this\.o\.active\.maxHp = this\.raidConfig\.bossHp/, 'the Matsumoto instance max HP must be set to the raid HP');
+  assert.match(patched, /this\.o\.nextEnergy = 'Colorless'/, 'Matsumoto must use the normal Colorless energy system');
+  assert.match(patched, /cpuDifficulty: "expert"/, 'Matsumoto must use automatic expert CPU action selection');
+  assert.match(patched, /this\.raidConfig && side === 'opp'/, 'the boss must not lose by deck-out because its raid deck is intentionally empty');
+  assert.match(patched, /if\(!this\.raidConfig\) recipient\.points=/, 'normal points must not be awarded in a raid');
+  assert.match(patched, /this\.raidConfig \? Number\(opponentNoPokemon\)/, 'the raid victory condition must be boss knockout rather than points');
+  assert.match(patched, /this\.raidConfig \? Number\(playerNoPokemon\)/, 'the raid loss condition must be player field elimination');
+  assert.match(patched, /accountMgr\.data\.hourglass = currentHourglass \+ this\.raidRewardAmount/, 'the raid reward must be added to the player hourglass balance');
+  assert.match(patched, /Math\.min\(10000, Math\.max\(0, maxHourglass - currentHourglass\)\)/, 'raid clear reward must be 10,000 hourglasses within the existing account limit');
+  assert.match(patched, /if \(win && !this\.raidRewardApplied\)/, 'the raid reward must be protected against duplicate grant calls');
+  assert.match(patched, /パック砂時計\+/, 'the result screen must identify the Pack Hourglass reward');
+  assert.match(patched, /classList\.toggle\('hidden', !!this\.raidConfig\)/, 'normal three-point UI must be hidden during raids');
+  assert.match(patched, /Matsumoto Raid solo battle patch v1/, 'the solo patch marker must be present');
+  assert.equal(patchMatsumotoRaidSoloBattle(patched), patched, 'solo raid patch must be idempotent');
+
+  console.log('Matsumoto Raid solo battle regression passed.');
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
