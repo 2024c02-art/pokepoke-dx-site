@@ -68,10 +68,11 @@ export function advanceRaidCoopTurn(state) {
     throw new TypeError('The raid is not in a player-turn phase.');
   }
   const aliveIds = new Set(state.players.filter(player => player.alive).map(player => player.id));
+  const currentIndex = state.order.indexOf(state.currentPlayerId);
   const order = state.order.filter(id => aliveIds.has(id));
-  const nextIndex = order.indexOf(state.currentPlayerId) + 1;
-  if (nextIndex >= 0 && nextIndex < order.length) {
-    return { ...state, order, turnIndex: nextIndex, phase: 'player', currentPlayerId: order[nextIndex], bossTargetId: null };
+  const nextId = currentIndex < 0 ? null : state.order.slice(currentIndex + 1).find(id => aliveIds.has(id));
+  if (nextId) {
+    return { ...state, order, turnIndex: order.indexOf(nextId), phase: 'player', currentPlayerId: nextId, bossTargetId: null };
   }
   return { ...state, order, turnIndex: order.length, phase: 'boss', currentPlayerId: null, bossTargetId: null };
 }
@@ -151,7 +152,7 @@ const RUNTIME = [
   '  },',
   '  handleHostPacket(senderId, message) {',
   '    if (!matsumotoRaid.isHost || !this.active || !this.state || !message || typeof message !== "object") return;',
-  '    const player = this.findPlayer(senderId); if (!player || !player.alive) return;',
+  '    const player = this.findPlayer(senderId); if (!player || (!player.alive && message.type !== "RAID_COOP_ELIMINATED")) return;',
   '    if (message.type === "RAID_COOP_FIELD_READY") {',
   '      player.fieldReady = true;',
   '      if (this.alivePlayers().every(item => item.fieldReady)) { this.state.phase = "order"; this.state.round = 1; this.state.order = this.alivePlayers().map(item => item.id); this.state.turnIndex = -1; this.state.currentPlayerId = null; }',
@@ -323,7 +324,7 @@ const RUNTIME = [
   '    const sendButton = toolbar.querySelector("button[onclick=\\"matsumotoRaidCoop.sendChat()\\"]"); if (sendButton) sendButton.disabled = !canChat;',
   '  },',
   '  appendChat(message) { if (!message || typeof message !== "object") return; this.chat.push({ name: String(message.name || "プレイヤー").slice(0, 24), text: String(message.text || "").slice(0, 200), time: Number(message.time) || Date.now() }); if (this.chat.length > 60) this.chat.splice(0, this.chat.length - 60); const log = document.getElementById("raid-coop-chat-log"); if (log) log.innerHTML = this.chat.map(item => "<div><b>" + escapeHtml(item.name) + "</b>：" + escapeHtml(item.text) + "</div>").join(""); if (log) log.scrollTop = log.scrollHeight; },',
-  '  broadcastChat(name, rawText) { const text = typeof rawText === "string" ? rawText.trim().slice(0, 200) : ""; if (!text) return; const message = { name: String(name || "プレイヤー").slice(0, 24), text, time: Date.now() }; this.appendChat(message); const packet = { type: "RAID_COOP_CHAT", message }; this.sendToAll(packet); for (const connection of matsumotoRaid.connections.values()) { if (connection?.open) { try { connection.send(packet); } catch (error) {} } } },',
+  '  broadcastChat(name, rawText) { const text = typeof rawText === "string" ? rawText.trim().slice(0, 200) : ""; if (!text) return; const message = { name: String(name || "プレイヤー").slice(0, 24), text, time: Date.now() }; this.appendChat(message); this.sendToAll({ type: "RAID_COOP_CHAT", message }); },',
   '  sendChat() { if (!this.active || !this.isAlive(this.localPlayerId)) return; const input = document.getElementById("raid-coop-chat-input"); const text = String(input?.value || "").trim().slice(0, 200); if (!text) return; if (input) input.value = ""; if (matsumotoRaid.isHost) this.broadcastChat(matsumotoRaid.players.find(player => player.id === this.localPlayerId)?.name || "ホスト", text); else this.sendToHost({ type: "RAID_COOP_CHAT", text }); },',
   '};',
   '',
@@ -354,7 +355,7 @@ const RUNTIME = [
   '  if (winner === "opp") { matsumotoRaidCoop.markLocalEliminated(reason, String(reason || "").includes("降参")); return; }',
   '  return matsumotoRaidCoop.originalEndMatch.call(this, winner, reason, notifyPeer);',
   '};',
-  'battle.render = function() { const result = matsumotoRaidCoop.originalRender.call(this); if (matsumotoRaidCoop.active) { if (this.currentSide === "raid-wait" || this.currentSide === "raid-spectator") { const banner = document.getElementById("battle-banner"); if (banner) banner.textContent = this.currentSide === "raid-spectator" ? "脱落しました。仲間のレイドを観戦中です。" : "他のプレイヤーの行動を待っています。"; } matsumotoRaidCoop.renderToolbar(); } return result; };',
+  'battle.render = function() { const result = matsumotoRaidCoop.originalRender.call(this); if (matsumotoRaidCoop.active) { const setup = document.getElementById("btn-setup-ready"); if (setup && this.phase === "setup" && this.localSetupReady) { setup.disabled = true; setup.textContent = "全員の初期配置を待っています..."; } if (this.currentSide === "raid-wait" || this.currentSide === "raid-spectator") { const banner = document.getElementById("battle-banner"); if (banner) banner.textContent = this.currentSide === "raid-spectator" ? "脱落しました。仲間のレイドを観戦中です。" : "他のプレイヤーの行動を待っています。"; } matsumotoRaidCoop.renderToolbar(); } return result; };',
   '',
   'const previousRaidGuestChat = matsumotoRaidCoop.handleGuestPacket.bind(matsumotoRaidCoop);',
   'matsumotoRaidCoop.handleGuestPacket = function(message) { if (message?.type === "RAID_COOP_CHAT") { this.appendChat(message.message); return; } return previousRaidGuestChat(message); };'
