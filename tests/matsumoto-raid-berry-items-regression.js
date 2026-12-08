@@ -99,6 +99,15 @@ const assert = require('node:assert/strict');
   assert.match(patched, /Matsumoto Raid dual berry equipment patch v1/);
   assert.match(patched, /this\.o\.active\.raidItems = \['A2-149', 'B1-218'\]/,
     'solo and co-op raid initialization must attach both berries before the first turn');
+  assert.match(patched, /id="raid-boss-berries"/,
+    'the opponent field must visibly show the berries equipped to Matsumoto');
+  assert.match(patched, /berryNames\.join\('・'\)/,
+    'the visible boss equipment label must match the currently equipped berry state');
+  assert.match(patched, /if \(this\.raidConfig && this\.o\.active\?\.cardId === 'custom_matsumoto_hitotoshii' && !Array\.isArray\(this\.o\.active\.raidItems\)\)/,
+    'the initial raid draw must restore both berries if the raid boss instance has lost its raid item array');
+  assert.match(patched, /raidBerryLabel\.classList\.toggle\('hidden', berryNames\.length === 0\)/,
+    'the visible label must disappear only after both berries have been consumed');
+
   assert.match(patched, /ラムのみの効果！松本等しいの特殊状態をすべて回復！/,
     "Lum Berry must clear all Special Conditions at the end of either player turn");
   assert.match(patched, /currentHp<=maxHp\/2/,
