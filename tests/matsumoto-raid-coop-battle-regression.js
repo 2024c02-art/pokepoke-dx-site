@@ -83,9 +83,10 @@ const assert = require('node:assert/strict');
   assert.equal(disconnectedHostState.players.find(player => player.id === 'p1').withdrawn, false,
     'a disconnected host must not be treated as a voluntary withdrawal for reward eligibility');
 
-  const finalHostState = createRaidCoopState([{ id: 'only', joinedAt: 1 }], 250, 60);
+  const finalHostState = createRaidCoopState([{ id: 'only', joinedAt: 1 }, { id: 'already-out', joinedAt: 2 }], 250, 60);
+  finalHostState.players.find(player => player.id === 'already-out').alive = false;
   finalHostState.phase = 'player';
-  finalHostState.order = ['only'];
+  finalHostState.order = ['only', 'already-out'];
   finalHostState.currentPlayerId = 'only';
   const afterLastHostExit = transferRaidHostState(finalHostState, 'only', 'voluntary', 0);
   assert.equal(afterLastHostExit.phase, 'finished');
