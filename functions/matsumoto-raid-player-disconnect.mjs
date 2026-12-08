@@ -217,7 +217,7 @@ const LOCAL_PEER_RECOVERY_RUNTIME = [
   '  peer.__matsumotoRaidParticipantWatch = true;',
   '  peer.on("disconnected", () => { if (!matsumotoRaid.isHost && matsumotoRaid.mode === "guest" && this.active) this.pauseForLocalPeerLoss(peer); });',
   '  peer.on("open", () => {',
-  '    if (matsumotoRaid.isHost || matsumotoRaid.mode !== "guest" || !this.active || matsumotoRaid.conn?.open) return;',
+  '    if (matsumotoRaid.isHost || matsumotoRaid.mode !== "guest" || !this.active || matsumotoRaid.conn) return;',
   '    this.reconnectTransferredGuest(0);',
   '  });',
   '  peer.on("close", () => { if (this.localPeerLossActive) this.expireLocalPeerLoss(); });',
