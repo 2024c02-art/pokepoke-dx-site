@@ -75,6 +75,12 @@ const assert = require('node:assert/strict');
     'a participant-side transport loss must pause only that participant while reconnecting');
   assert.match(patched, /resumeAfterLocalPeerRestored/,
     'a participant who reconnects within 60 seconds must resume their preserved turn state');
+  assert.match(patched, /localPeerExpired/,
+    'a participant reconnecting after the 60-second grace period must remain a spectator');
+  assert.match(patched, /RAID_COOP_ELIMINATED/,
+    'a participant who reconnects after expiry must synchronize their elimination with the host');
+  assert.match(patched, /matsumotoRaid\.conn\?\.open && deck/,
+    'an existing data connection must be reused when the PeerJS signalling socket reconnects');
   assert.match(patched, /60-second reconnect patch v1/);
   assert.equal(patchMatsumotoRaidParticipantDisconnect(patched), patched,
     'the participant disconnect patch must be idempotent');
