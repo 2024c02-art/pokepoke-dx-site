@@ -71,7 +71,7 @@ const assert = require('node:assert/strict');
     'player-turn completion must be sent to the host coordinator');
   assert.match(patched, /RAID_COOP_BOSS_DONE/,
     'the selected boss-target client must report boss-turn completion');
-  assert.match(patched, /RAID_COOP_BOSS_STATE/,
+  assert.match(patched, /RAID_COOP_STATE/,
     'the shared Matsumoto state must be synchronized to all clients');
   assert.match(patched, /startActionTimer\(\)/,
     'each active player must receive an individual action timer');
