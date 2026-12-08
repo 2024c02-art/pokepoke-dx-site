@@ -78,6 +78,20 @@ const assert = require('node:assert/strict');
   assert.match(html, /コード入力限定/,
     'the disabled exchange control must explain that Matsumoto is code-only');
 
+  assert.ok(html.includes("Matsumoto Raid dual berry equipment patch v1"),
+    'the complete production runtime chain must include both raid berries');
+  assert.ok(html.includes("this.o.active.raidItems = ['A2-149', 'B1-218']"),
+    'every solo or co-op Matsumoto boss must start with Lum Berry and Oran Berry equipped');
+  assert.ok(html.includes('source.raidItems'),
+    'co-op shared boss synchronization must preserve the two raid-only berry attachments');
+  assert.ok(html.includes('currentHp<=maxHp/2'),
+    'Oran Berry must only trigger at or below half of the scaled boss HP');
+  assert.ok(html.includes('this.clearSpecialConditions(inst)'),
+    'Lum Berry must clear all Special Conditions on the raid boss');
+  assert.ok(html.includes("inst.raidItems.filter(id=>id!==\"B1-218\")"),
+    'the raid berries must be discarded after their individual effects resolve');
+
+
   assert.ok(html.includes("name: '良かったこの距離で', cost: ['Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless'], damage: 0"),
     'Yokatta Kono Kyori de must require exactly six Colorless Energy');
   assert.ok(html.includes("name: 'お祭り男', cost: ['Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless']"),
