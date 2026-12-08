@@ -201,7 +201,7 @@ export function patchMatsumotoRaidParticipantDisconnect(html) {
   if (typeof html !== 'string') throw new TypeError('Expected HTML source text.');
   if (html.includes(PATCH_MARKER)) return html;
   let patched = html.replace(
-    '  if (attempt >= 20) {',
+    '  if (attempt >= 180) {',
     '  if (attempt >= 120) {'
   );
   if (patched === html) throw new Error('Expected one guest reconnection retry limit of 20.');
