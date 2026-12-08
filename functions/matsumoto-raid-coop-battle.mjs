@@ -431,7 +431,8 @@ matsumotoRaidCoop.transferHostOnVoluntaryExit = function() {
     const copy = this.clone(this.state);
     const boss = this.serializeBoss();
     if (boss) { copy.bossState = boss; copy.bossHp = Number(boss.active.hp); }
-    state = transferRaidHostState(copy, oldId, "voluntary", 0);\n    state.hostId = nextHost.id;
+    state = transferRaidHostState(copy, oldId, "voluntary", 0);
+    state.hostId = nextHost.id;
   }
   const players = matsumotoRaid.players
     .filter(player => player.id !== oldId)
