@@ -54,6 +54,7 @@ import { patchMatsumotoRaidLobby } from '../functions/matsumoto-raid-lobby.mjs';
 import { patchMatsumotoRaidSoloBattle } from '../functions/matsumoto-raid-solo-battle.mjs';
 import { patchMatsumotoRaidCoopBattle } from '../functions/matsumoto-raid-coop-battle.mjs';
 import { patchMatsumotoRaidBerryItems } from '../functions/matsumoto-raid-berry-items.mjs';
+import { patchMatsumotoRaidHostDisconnect } from '../functions/matsumoto-raid-host-disconnect.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -111,5 +112,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['Matsumoto Raid lobby', patchMatsumotoRaidLobby],
     ['Matsumoto Raid solo battle', patchMatsumotoRaidSoloBattle],
     ['Matsumoto Raid co-op battle', patchMatsumotoRaidCoopBattle],
-    ['Matsumoto Raid dual berry equipment', patchMatsumotoRaidBerryItems]
+    ['Matsumoto Raid dual berry equipment', patchMatsumotoRaidBerryItems],
+    ['Matsumoto Raid host disconnect recovery', patchMatsumotoRaidHostDisconnect]
   ];
