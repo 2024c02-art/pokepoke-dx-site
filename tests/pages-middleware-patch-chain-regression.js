@@ -124,12 +124,16 @@ const assert=require('node:assert/strict');
     'the static patch registry must include the Matsumoto Raid lobby foundation');
   assert.ok(registry.includes('patchMatsumotoHitotoshiiCard'),
     'the static patch registry must include the private Matsumoto Hitoshii special card');
+  assert.ok(registry.includes('patchMatsumotoRaidCoopBattle'),
+    'the static patch registry must include the co-op Matsumoto raid battle runtime');
+  assert.ok(registry.includes('patchMatsumotoRaidBerryItems'),
+    'the static patch registry must include both raid berries for solo and co-op battles');
   assert.ok(registry.includes('patchAttackTargetChoicePrompt'),
     'the static patch registry must preserve attack target selection when attack status is guarded');
   assert.ok(registry.includes('patchBenchDamageFormula'),
     'the static patch registry must retain the exclusive Bench damage formula correction');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,54,
-    'the static patch registry must retain all 54 runtime patches');
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,55,
+    'the static patch registry must retain all 55 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
   assert.ok(generator.includes('HTML_RUNTIME_PATCHES'),
@@ -167,8 +171,8 @@ const assert=require('node:assert/strict');
   }
   assert.deepEqual(skippedRuntimePatches, [],
     'all runtime patches must apply in the exact deployed Pages order');
-  assert.equal(HTML_RUNTIME_PATCHES.length, 54,
-    'the regression suite must exercise all 54 deployed runtime patches');
+  assert.equal(HTML_RUNTIME_PATCHES.length, 55,
+    'the regression suite must exercise all 55 deployed runtime patches');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
     'the full registry must include working previous-evolution attack selection');
   assert.ok(fullyPatchedHtml.includes('attack target choice prompt preservation patch v1'),

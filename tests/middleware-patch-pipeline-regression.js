@@ -6,8 +6,8 @@ const assert = require('node:assert/strict');
 (async () => {
   const { HTML_RUNTIME_PATCHES } = await import('../scripts/pages-runtime-patches.mjs');
 
-  assert.equal(HTML_RUNTIME_PATCHES.length, 54,
-    'the production runtime registry must contain the expected 54 registered patches');
+  assert.equal(HTML_RUNTIME_PATCHES.length, 55,
+    'the production runtime registry must contain the expected 55 registered patches');
   assert.equal(new Set(HTML_RUNTIME_PATCHES.map(([name]) => name)).size, HTML_RUNTIME_PATCHES.length,
     'every registered runtime patch must have a unique name');
   let html = fs.readFileSync('index.html', 'utf8');
@@ -24,7 +24,7 @@ const assert = require('node:assert/strict');
   }
 
   assert.deepEqual(failures, [],
-    'All 54 registered Pages runtime patches must apply in the exact production order');
+    'All 55 registered Pages runtime patches must apply in the exact production order');
 
   assert.match(html, /card verification and playability separation v1/,
     'the card verification fix must be present after the full middleware patch chain');
@@ -77,6 +77,20 @@ const assert = require('node:assert/strict');
     'the Matsumoto exchange button must be disabled in the Pokédex');
   assert.match(html, /コード入力限定/,
     'the disabled exchange control must explain that Matsumoto is code-only');
+
+  assert.ok(html.includes("Matsumoto Raid dual berry equipment patch v1"),
+    'the complete production runtime chain must include both raid berries');
+  assert.ok(html.includes("this.o.active.raidItems = ['A2-149', 'B1-218']"),
+    'every solo or co-op Matsumoto boss must start with Lum Berry and Oran Berry equipped');
+  assert.ok(html.includes('source.raidItems'),
+    'co-op shared boss synchronization must preserve the two raid-only berry attachments');
+  assert.ok(html.includes('currentHp<=maxHp/2'),
+    'Oran Berry must only trigger at or below half of the scaled boss HP');
+  assert.ok(html.includes('this.clearSpecialConditions(inst)'),
+    'Lum Berry must clear all Special Conditions on the raid boss');
+  assert.ok(html.includes("inst.raidItems.filter(id=>id!==\"B1-218\")"),
+    'the raid berries must be discarded after their individual effects resolve');
+
 
   assert.ok(html.includes("name: '良かったこの距離で', cost: ['Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless'], damage: 0"),
     'Yokatta Kono Kyori de must require exactly six Colorless Energy');

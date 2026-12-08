@@ -94,6 +94,42 @@ export function advanceRaidCoopRound(state) {
   };
 }
 
+
+export function transferRaidHostState(state, oldHostId, reason = 'voluntary', randomValue = 0) {
+  if (!state || !Array.isArray(state.players) || !Array.isArray(state.order)) throw new TypeError('A valid raid state is required for host transfer.');
+  if (!['voluntary', 'disconnect'].includes(reason)) throw new RangeError('Host transfer reason must be voluntary or disconnect.');
+  const next = JSON.parse(JSON.stringify(state));
+  const outgoing = next.players.find(player => player.id === oldHostId);
+  if (!outgoing) throw new RangeError('The outgoing host is not in the raid roster.');
+  outgoing.alive = false;
+  outgoing.withdrawn = reason === 'voluntary';
+  outgoing.connected = false;
+  outgoing.ready = false;
+  outgoing.fieldReady = false;
+  const living = next.players.filter(player => player.alive);
+  if (!living.length) {
+    next.phase = 'finished'; next.result = 'lose'; next.currentPlayerId = null;
+    next.bossTargetId = null; next.order = []; next.turnIndex = -1;
+    return next;
+  }
+  if (next.phase === 'player' && next.currentPlayerId === oldHostId) return advanceRaidCoopTurn(next);
+  next.order = next.order.filter(id => id !== oldHostId && next.players.some(player => player.id === id && player.alive));
+  if (next.phase === 'player') next.turnIndex = Math.max(0, next.order.indexOf(next.currentPlayerId));
+  else if (next.phase === 'order') next.turnIndex = -1;
+  else if (next.phase === 'boss') {
+    next.turnIndex = next.order.length;
+    if (next.bossTargetId === oldHostId) {
+      const normalized = Math.max(0, Math.min(0.999999999, Number(randomValue) || 0));
+      next.bossTargetId = living[Math.floor(normalized * living.length)].id;
+    }
+  } else if (next.phase === 'field-setup' && living.every(player => player.fieldReady)) {
+    next.phase = 'order'; next.round = Math.max(1, Number(next.round) || 1);
+    next.order = living.map(player => player.id); next.turnIndex = -1;
+    next.currentPlayerId = null; next.bossTargetId = null;
+  }
+  return next;
+}
+
 const TOOLBAR = [
   '      <section id="raid-coop-toolbar" class="hidden mx-2 sm:mx-3 my-1 rounded-2xl bg-violet-950 text-white border border-violet-700 shadow-lg p-3 space-y-2">',
   '        <div class="flex flex-wrap items-center justify-between gap-2">',
@@ -378,6 +414,205 @@ const RUNTIME = [
   'matsumotoRaidCoop.handleGuestPacket = function(message) { if (message?.type === "RAID_COOP_CHAT") { this.appendChat(message.message); return; } return previousRaidGuestChat(message); };'
 ].join('\n');
 
+const HOST_MIGRATION_RUNTIME = String.raw`
+matsumotoRaidCoop.transferHostOnVoluntaryExit = function() {
+  if (!matsumotoRaid.isHost || !matsumotoRaid.roomCode || matsumotoRaid.mode !== "host") return false;
+  const oldId = this.localPlayerId || matsumotoRaid.playerId;
+  const nextHost = matsumotoRaid.players
+    .filter(player => player.id !== oldId && player.connected)
+    .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0))[0];
+  if (!nextHost) {
+    if (this.active) this.markLocalEliminated("自主退出", true);
+    matsumotoRaid.resetRoom();
+    return true;
+  }
+  let state = null;
+  if (this.active && this.state) {
+    const copy = this.clone(this.state);
+    const boss = this.serializeBoss();
+    if (boss) { copy.bossState = boss; copy.bossHp = Number(boss.active.hp); }
+    state = transferRaidHostState(copy, oldId, "voluntary", 0);
+  }
+  const players = matsumotoRaid.players
+    .filter(player => player.id !== oldId)
+    .map(player => ({ ...player, connected: false, peerId: player.peerId || player.id }));
+  const packet = {
+    type: "RAID_COOP_HOST_MIGRATE",
+    reason: "voluntary",
+    newHostId: nextHost.id,
+    roomCode: matsumotoRaid.roomCode,
+    state,
+    players,
+    settings: this.clone(matsumotoRaid.settings),
+    chatMessages: this.clone(matsumotoRaid.chatMessages)
+  };
+  for (const connection of matsumotoRaid.connections.values()) {
+    if (connection?.open) { try { connection.send(packet); } catch (error) {} }
+  }
+  this.stopActionTimer();
+  this.localTurnActive = false; this.bossActionInProgress = false;
+  this.active = false; this.finalized = true;
+  battle.over = true; battle.sessionId++; battle.actionLocked = false;
+  battle.currentSide = "raid-spectator";
+  matsumotoRaid.isHost = false; matsumotoRaid.mode = "leaving";
+  ui.toast("作成者権限を次のプレイヤーに引き継いで退出します。");
+  setTimeout(() => { if (matsumotoRaid.mode === "leaving") matsumotoRaid.resetRoom(); }, 1600);
+  return true;
+};
+
+matsumotoRaidCoop.receiveHostMigration = function(message) {
+  if (!message || message.type !== "RAID_COOP_HOST_MIGRATE" || !message.newHostId || !message.roomCode) return;
+  const oldConnection = matsumotoRaid.conn; matsumotoRaid.conn = null;
+  if (oldConnection) { try { oldConnection.close(); } catch (error) {} }
+  matsumotoRaid.roomCode = String(message.roomCode);
+  matsumotoRaid.settings = {
+    actionTime: [0, 30, 60, 90, 120, 180].includes(Number(message.settings?.actionTime))
+      ? Number(message.settings.actionTime) : 60
+  };
+  matsumotoRaid.chatMessages = Array.isArray(message.chatMessages) ? message.chatMessages.slice(-100) : matsumotoRaid.chatMessages;
+  matsumotoRaid.players = Array.isArray(message.players)
+    ? message.players.slice(0, 4).map(player => ({
+        ...player, id: String(player.id || ""),
+        peerId: String(player.peerId || player.id || ""),
+        connected: player.id === this.localPlayerId,
+        ready: player.ready === true
+      }))
+    : matsumotoRaid.players;
+  matsumotoRaid.connections = new Map();
+  if (message.state) {
+    this.state = this.clone(message.state);
+    this.active = true; this.finalized = false;
+    this.localTurnActive = false; this.bossActionInProgress = false;
+    this.hostMigrationPending = true;
+    for (const player of this.state.players) player.connected = player.id === this.localPlayerId;
+  } else { this.active = false; this.state = null; this.hostMigrationPending = false; }
+  if (this.localPlayerId === message.newHostId) {
+    matsumotoRaid.isHost = true; matsumotoRaid.mode = "host";
+    this.openTransferredHostPeer(0);
+  } else {
+    matsumotoRaid.isHost = false; matsumotoRaid.mode = "guest";
+    this.reconnectTransferredGuest(0);
+  }
+  this.stopActionTimer(); battle.actionLocked = true; battle.currentSide = "raid-wait";
+  matsumotoRaid.render(); this.renderToolbar();
+};
+
+matsumotoRaidCoop.openTransferredHostPeer = function(attempt) {
+  if (!matsumotoRaid.isHost || matsumotoRaid.mode !== "host") return;
+  if (attempt >= 16) { ui.toast("新しいホストの通信を開始できませんでした。"); return; }
+  const peerId = "pokepokedx-p20-raid-" + matsumotoRaid.roomCode;
+  let peer;
+  try { peer = new Peer(peerId); }
+  catch (error) { setTimeout(() => this.openTransferredHostPeer(attempt + 1), 500); return; }
+  matsumotoRaid.migrationPeer = peer;
+  peer.on("open", () => {
+    if (matsumotoRaid.migrationPeer !== peer || !matsumotoRaid.isHost) {
+      try { peer.destroy(); } catch (error) {}
+      return;
+    }
+    peer.on("connection", connection => {
+      if (matsumotoRaid.isHost) matsumotoRaid.bindHostConnection(connection);
+      else { try { connection.close(); } catch (error) {} }
+    });
+    if (this.active && this.state) {
+      this.hostMigrationPending = false; battle.actionLocked = false;
+      if (this.state.bossState) this.applyBossState(this.state.bossState);
+      if (this.state.phase === "boss" && !this.state.bossTargetId) this.startBossTurn();
+      else { this.applyState(this.state); this.publishState(); }
+    } else matsumotoRaid.broadcastState();
+    matsumotoRaid.render(); this.renderToolbar();
+    ui.toast("作成者権限を引き継ぎました。");
+  });
+  peer.on("error", error => {
+    if (matsumotoRaid.migrationPeer !== peer) return;
+    if (error?.type === "unavailable-id") {
+      try { peer.destroy(); } catch (closeError) {}
+      matsumotoRaid.migrationPeer = null;
+      setTimeout(() => this.openTransferredHostPeer(attempt + 1), 500);
+    } else ui.toast("新しいホストの通信に失敗しました。");
+  });
+};
+
+matsumotoRaidCoop.reconnectTransferredGuest = function(attempt) {
+  if (matsumotoRaid.isHost || matsumotoRaid.mode !== "guest" || !matsumotoRaid.peer) return;
+  if (attempt >= 20) {
+    const status = document.getElementById("raid-room-status");
+    if (status) status.textContent = "新しいホストへの再接続に失敗しました。招待コードを確認してください。";
+    return;
+  }
+  const targetId = "pokepokedx-p20-raid-" + matsumotoRaid.roomCode;
+  let connection;
+  try { connection = matsumotoRaid.peer.connect(targetId, { reliable: true }); }
+  catch (error) { setTimeout(() => this.reconnectTransferredGuest(attempt + 1), 500); return; }
+  let retried = false;
+  const retry = () => {
+    if (retried || matsumotoRaid.isHost || matsumotoRaid.conn === connection) return;
+    retried = true;
+    try { connection.close(); } catch (error) {}
+    setTimeout(() => this.reconnectTransferredGuest(attempt + 1), 500);
+  };
+  connection.on("open", () => {
+    if (matsumotoRaid.isHost || matsumotoRaid.mode !== "guest") { try { connection.close(); } catch (error) {} return; }
+    matsumotoRaid.conn = connection;
+    const deck = matsumotoRaid.validateLocalDeck();
+    if (!deck) return;
+    connection.send({
+      type: "RAID_HELLO", playerId: matsumotoRaid.playerId,
+      name: accountMgr.data?.name || "トレーナー",
+      deckName: deck.name, cards: deck.cards, energies: deck.energies
+    });
+  });
+  connection.on("data", packet => matsumotoRaid.handleGuestMessage(packet));
+  connection.on("close", () => {
+    if (matsumotoRaid.conn === connection) matsumotoRaid.conn = null;
+    retry();
+  });
+  connection.on("error", () => retry());
+};
+
+const previousCoopGuestPacketForMigration = matsumotoRaidCoop.handleGuestPacket.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.handleGuestPacket = function(message) {
+  if (message?.type === "RAID_COOP_HOST_MIGRATE") { this.receiveHostMigration(message); return; }
+  return previousCoopGuestPacketForMigration(message);
+};
+const previousCoopApplyStateForMigration = matsumotoRaidCoop.applyState.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.applyState = function(state) {
+  if (this.hostMigrationPending) {
+    this.hostMigrationPending = false; battle.actionLocked = false;
+    if (state?.phase !== "player" || state?.currentPlayerId !== this.localPlayerId) battle.currentSide = "raid-wait";
+  }
+  return previousCoopApplyStateForMigration(state);
+};
+const previousHostMessageForMigration = matsumotoRaid.handleHostMessage.bind(matsumotoRaid);
+matsumotoRaid.handleHostMessage = (connection, message) => {
+  previousHostMessageForMigration(connection, message);
+  if (message?.type === "RAID_HELLO" && matsumotoRaidCoop.active && matsumotoRaid.isHost) {
+    const player = matsumotoRaidCoop.findPlayer(connection?.peer);
+    if (player) player.connected = true;
+    matsumotoRaidCoop.publishState();
+  }
+};
+const previousLeaveRoomForMigration = matsumotoRaid.leaveRoom.bind(matsumotoRaid);
+matsumotoRaid.leaveRoom = () => {
+  if (matsumotoRaid.isHost && matsumotoRaid.mode === "host" &&
+      matsumotoRaid.players.some(player => player.id !== matsumotoRaid.playerId && player.connected)) {
+    matsumotoRaidCoop.transferHostOnVoluntaryExit();
+    return;
+  }
+  if (matsumotoRaidCoop.active && matsumotoRaid.isHost && matsumotoRaid.mode === "host") {
+    matsumotoRaidCoop.markLocalEliminated("自主退出", true);
+  }
+  previousLeaveRoomForMigration();
+};
+const previousCloseNetworkForMigration = matsumotoRaid.closeNetwork.bind(matsumotoRaid);
+matsumotoRaid.closeNetwork = () => {
+  const migrationPeer = matsumotoRaid.migrationPeer;
+  matsumotoRaid.migrationPeer = null;
+  if (migrationPeer) { try { migrationPeer.destroy(); } catch (error) {} }
+  previousCloseNetworkForMigration();
+};
+`;
+
 export function patchMatsumotoRaidCoopBattle(html) {
   if (typeof html !== 'string') throw new TypeError('Expected HTML source text.');
   if (html.includes(PATCH_MARKER)) return html;
@@ -390,7 +625,7 @@ export function patchMatsumotoRaidCoopBattle(html) {
   patched = replaceExactlyOnce(
     patched,
     "    window.addEventListener('DOMContentLoaded', () => {",
-    RUNTIME + "\n\n    window.addEventListener('DOMContentLoaded', () => {",
+    RUNTIME + "\n\n" + HOST_MIGRATION_RUNTIME + "\n\n    window.addEventListener('DOMContentLoaded', () => {",
     'co-op raid battle runtime'
   );
   return patched.replace('</head>', '<meta name="matsumoto-raid-coop" content="' + PATCH_MARKER + '"></head>');
