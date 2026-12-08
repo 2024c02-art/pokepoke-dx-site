@@ -144,8 +144,8 @@ export function patchMatsumotoRaidSoloBattle(html) {
   );
   patched = replaceExactlyOnce(
     patched,
-    "            recipient.points=Math.min(3,Number(recipient.points||0)+points);",
-    "            if(!this.raidConfig) recipient.points=Math.min(3,Number(recipient.points||0)+points);",
+    "            recipient.points=Math.min(this.getVictoryTarget(recipientSide),Number(recipient.points||0)+points);",
+    "            if(!this.raidConfig) recipient.points=Math.min(this.getVictoryTarget(recipientSide),Number(recipient.points||0)+points);",
     'disable points awards in raid'
   );
   const tick = String.fromCharCode(96);
