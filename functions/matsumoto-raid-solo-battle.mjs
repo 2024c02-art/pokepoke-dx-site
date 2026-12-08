@@ -234,7 +234,7 @@ export function patchMatsumotoRaidSoloBattle(html) {
     'hide normal point indicators in raid'
   );
 
-  return patched.replace('</head>', '<meta name="matsumoto-raid-solo" content="v1"></head>');
+  return patched.replace('</head>', '<meta name="matsumoto-raid-solo" content="Matsumoto Raid solo battle patch v1"></head>');
 }
 
 export { PATCH_MARKER };
