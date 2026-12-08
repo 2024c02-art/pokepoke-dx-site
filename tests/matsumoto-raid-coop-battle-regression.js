@@ -9,6 +9,7 @@ const assert = require('node:assert/strict');
     createRaidCoopState,
     advanceRaidCoopTurn,
     advanceRaidCoopRound,
+    transferRaidHostState,
     patchMatsumotoRaidCoopBattle
   } = await import('../functions/matsumoto-raid-coop-battle.mjs');
 
@@ -58,6 +59,39 @@ const assert = require('node:assert/strict');
   assert.deepEqual(state.order, ['p1', 'p3', 'p4'],
     'the next round order must omit eliminated players');
 
+  const hostTurnState = createRaidCoopState(players.slice(0, 3), 500, 60);
+  hostTurnState.phase = 'player';
+  hostTurnState.order = ['p1', 'p2', 'p3'];
+  hostTurnState.turnIndex = 0;
+  hostTurnState.currentPlayerId = 'p1';
+  const afterHostVoluntaryExit = transferRaidHostState(hostTurnState, 'p1', 'voluntary', 0);
+  assert.equal(afterHostVoluntaryExit.currentPlayerId, 'p2',
+    'when the outgoing host owns the current turn, the next living player must receive it');
+  assert.equal(afterHostVoluntaryExit.players.find(player => player.id === 'p1').alive, false);
+  assert.equal(afterHostVoluntaryExit.players.find(player => player.id === 'p1').withdrawn, true,
+    'a voluntarily leaving host must be ineligible for the clear reward');
+
+  const bossTargetState = createRaidCoopState(players.slice(0, 3), 500, 60);
+  bossTargetState.phase = 'boss';
+  bossTargetState.order = ['p1', 'p2', 'p3'];
+  bossTargetState.bossTargetId = 'p1';
+  const afterHostTargetExit = transferRaidHostState(bossTargetState, 'p1', 'voluntary', 0.5);
+  assert.equal(afterHostTargetExit.bossTargetId, 'p3',
+    'if the departing host was selected for the boss action, a living player must be selected instead');
+
+  const disconnectedHostState = transferRaidHostState(hostTurnState, 'p1', 'disconnect', 0);
+  assert.equal(disconnectedHostState.players.find(player => player.id === 'p1').withdrawn, false,
+    'a disconnected host must not be treated as a voluntary withdrawal for reward eligibility');
+
+  const finalHostState = createRaidCoopState([{ id: 'only', joinedAt: 1 }], 250, 60);
+  finalHostState.phase = 'player';
+  finalHostState.order = ['only'];
+  finalHostState.currentPlayerId = 'only';
+  const afterLastHostExit = transferRaidHostState(finalHostState, 'only', 'voluntary', 0);
+  assert.equal(afterLastHostExit.phase, 'finished');
+  assert.equal(afterLastHostExit.result, 'lose',
+    'a raid must fail when the departing host is the last living player');
+
   const source = fs.readFileSync('index.html', 'utf8');
   const patched = patchMatsumotoRaidCoopBattle(source);
   assert.notEqual(patched, source, 'the co-op battle patch must modify the source HTML');
@@ -77,6 +111,16 @@ const assert = require('node:assert/strict');
     'each active player must receive an individual action timer');
   assert.match(patched, /Math\.random\(\) \* alive\.length/,
     'the boss target must be selected randomly from living players');
+  assert.match(patched, /RAID_COOP_HOST_MIGRATE/,
+    'voluntary host migration must be sent to every connected room member');
+  assert.match(patched, /transferHostOnVoluntaryExit/,
+    'the host leave action must transfer authority instead of closing the room');
+  assert.match(patched, /openTransferredHostPeer/,
+    'the new host must reopen the existing room PeerJS identifier');
+  assert.match(patched, /reconnectTransferredGuest/,
+    'other clients must reconnect through the unchanged invite code');
+  assert.match(patched, /matsumotoRaid\.migrationPeer/,
+    'the migrated host server peer must be cleaned up with the room');
   assert.match(patched, /matsumoto-raid-coop/,
     'the Pages app shell must carry the co-op runtime marker');
   assert.equal(patchMatsumotoRaidCoopBattle(patched), patched,
