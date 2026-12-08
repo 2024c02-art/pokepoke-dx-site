@@ -69,6 +69,12 @@ const assert = require('node:assert/strict');
   assert.match(patched, /handleParticipantTransportLost/);
   assert.match(patched, /expireParticipantTransportLoss/);
   assert.match(patched, /restoreParticipantTransport/);
+  assert.match(patched, /peer\.reconnect\(\)/,
+    'a participant whose own signalling connection drops must reconnect its PeerJS client');
+  assert.match(patched, /pauseForLocalPeerLoss/,
+    'a participant-side transport loss must pause only that participant while reconnecting');
+  assert.match(patched, /resumeAfterLocalPeerRestored/,
+    'a participant who reconnects within 60 seconds must resume their preserved turn state');
   assert.match(patched, /60-second reconnect patch v1/);
   assert.equal(patchMatsumotoRaidParticipantDisconnect(patched), patched,
     'the participant disconnect patch must be idempotent');
