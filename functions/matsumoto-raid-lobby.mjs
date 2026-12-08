@@ -62,7 +62,7 @@ const RAID_PANEL = [
   '            <div id="raid-chat-messages" aria-live="polite" class="h-40 overflow-y-auto rounded-xl bg-slate-50 border border-slate-100 p-3 space-y-2 text-xs"><div class="text-slate-400">まだメッセージはありません。</div></div>',
   '            <div class="flex gap-2"><input id="raid-chat-input" type="text" maxlength="200" placeholder="メッセージを入力（最大200文字）" class="min-w-0 flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs"><button onclick="matsumotoRaid.sendChat()" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-black text-xs">送信</button></div>',
   '          </div>',
-  '          <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 space-y-2"><div class="font-black text-amber-900 text-sm">レイド戦闘は次の実装工程で接続</div><p id="raid-battle-readiness" class="text-[11px] text-amber-800">ルーム・デッキ・チャットを準備できます。共有ボスHPと複数プレイヤーの独立バトル場は未接続のため、まだ戦闘は開始できません。</p><button id="raid-start-button" disabled class="w-full py-3 rounded-xl bg-slate-300 text-slate-500 font-black text-xs cursor-not-allowed">レイド戦闘（準備中）</button></div>',
+  '          <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 space-y-2"><div class="font-black text-amber-900 text-sm">レイド戦闘の開始</div><p id="raid-battle-readiness" class="text-[11px] text-amber-800">ソロは自分が準備完了になると開始できます。協力は2〜4人が参加して全員準備完了になると、ルーム作成者が開始できます。</p><button id="raid-start-button" disabled class="w-full py-3 rounded-xl bg-slate-300 text-slate-500 font-black text-xs cursor-not-allowed">レイド戦闘（準備中）</button></div>',
   '          <div class="flex justify-end"><button onclick="matsumotoRaid.leaveRoom()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-black">ルームを離れる</button></div>',
   '        </div>',
   '      </div>'
