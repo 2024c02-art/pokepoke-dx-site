@@ -100,7 +100,7 @@ const assert = require('node:assert/strict');
   assert.match(patched, /this\.o\.active\.raidItems = \['A2-149', 'B1-218'\]/,
     'solo and co-op raid initialization must attach both berries before the first turn');
   assert.match(patched, /ラムのみの効果！松本等しいの特殊状態をすべて回復！/,
-    'Lum Berry must clear all Special Conditions at the end of either player's turn');
+    "Lum Berry must clear all Special Conditions at the end of either player turn");
   assert.match(patched, /currentHp<=maxHp\/2/,
     'Oran Berry must use half the scaled maximum HP as its trigger threshold');
   assert.match(patched, /Math\.min\(maxHp,currentHp\+30\)/,
