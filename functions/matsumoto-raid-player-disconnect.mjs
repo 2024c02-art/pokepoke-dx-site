@@ -15,11 +15,9 @@ export function expireRaidParticipantState(state, playerId, randomValue = 0) {
   disconnected.fieldReady = false;
   disconnected.withdrawn = false;
 
+  // Do not advance or pause the remaining raid here. The user explicitly left
+  // the policy for a non-host player's disconnect unresolved.
   const living = next.players.filter(player => player && player.alive === true);
-  const livingIds = new Set(living.map(player => player.id));
-  const previousOrder = [...next.order];
-  next.order = previousOrder.filter(playerId => livingIds.has(playerId));
-
   if (!living.length) {
     next.phase = 'finished';
     next.result = 'lose';
@@ -27,46 +25,7 @@ export function expireRaidParticipantState(state, playerId, randomValue = 0) {
     next.bossTargetId = null;
     next.turnIndex = -1;
     next.order = [];
-    return next;
   }
-
-  if (next.phase === 'player' && next.currentPlayerId === id) {
-    const currentIndex = previousOrder.indexOf(id);
-    const following = currentIndex < 0
-      ? null
-      : previousOrder.slice(currentIndex + 1).find(playerId => livingIds.has(playerId));
-    if (following) {
-      next.currentPlayerId = following;
-      next.turnIndex = next.order.indexOf(following);
-      next.bossTargetId = null;
-      next.phase = 'player';
-    } else {
-      next.phase = 'boss';
-      next.currentPlayerId = null;
-      next.bossTargetId = null;
-      next.turnIndex = next.order.length;
-    }
-    return next;
-  }
-
-  if (next.phase === 'player') {
-    next.turnIndex = Math.max(0, next.order.indexOf(next.currentPlayerId));
-  } else if (next.phase === 'boss' && next.bossTargetId === id) {
-    const normalized = Math.max(0, Math.min(0.999999999, Number(randomValue) || 0));
-    next.bossTargetId = living[Math.floor(normalized * living.length)].id;
-    next.turnIndex = next.order.length;
-  } else if (next.phase === 'field-setup' && living.every(player => player.fieldReady === true)) {
-    next.phase = 'order';
-    next.order = living.map(player => player.id);
-    next.turnIndex = -1;
-    next.currentPlayerId = null;
-    next.bossTargetId = null;
-  } else if (next.phase === 'order') {
-    next.turnIndex = -1;
-    next.currentPlayerId = null;
-    next.bossTargetId = null;
-  }
-
   return next;
 }
 
@@ -101,7 +60,6 @@ const PLAYER_DISCONNECT_RUNTIME = [
   '  if (!matsumotoRaid.isHost || !this.active || !this.state || this.finalized) return false;',
   '  const player = this.findPlayer(id);',
   '  if (!player || !player.alive || player.connected === true) return false;',
-  '  const previousPhase = this.state.phase;',
   '  this.state = expireRaidParticipantState(this.state, id, Math.random());',
   '  const lobbyPlayer = matsumotoRaid.players.find(item => item.id === id || item.peerId === id);',
   '  if (lobbyPlayer) { lobbyPlayer.connected = false; lobbyPlayer.ready = false; }',
