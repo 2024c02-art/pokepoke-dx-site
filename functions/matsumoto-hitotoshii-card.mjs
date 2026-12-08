@@ -136,7 +136,7 @@ const BATTLE_HELPERS = [
   '        }',
   '        return { activated, choice: resolvedChoice };',
   '      },',
-  ''
+  '',
   '      reflectMatsumotoDamage(side, target, attacker, amount) {',
   "        if (!target || target.cardId !== '" + CARD_ID + "' || !attacker || !Number.isFinite(Number(amount)) || Number(amount) <= 0) return 0;",
   '        const receivedDamage = Math.floor(Number(amount));',
@@ -497,7 +497,7 @@ export function patchMatsumotoHitotoshiiCard(html) {
       '        }',
       '',
       '        // Single-target and bench-target attacks: the player chooses the target; CPU prefers a likely KO.'
-    ].join('\\n'),
+    ].join('\n'),
     [
       '        if (isGenomeHack) {',
       '          atk = (CARD_MAP[opp.active.cardId].attacks || [])[copiedAttackIdx];',
@@ -509,7 +509,7 @@ export function patchMatsumotoHitotoshiiCard(html) {
       '        choice = activationResult.choice;',
       '',
       '        // Single-target and bench-target attacks: the player chooses the target; CPU prefers a likely KO.'
-    ].join('\\n'),
+    ].join('\n'),
     'Matsumoto attack-level activation check'
   );
   return patched;
