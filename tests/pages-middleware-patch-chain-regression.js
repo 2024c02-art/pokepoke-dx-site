@@ -124,6 +124,10 @@ const assert=require('node:assert/strict');
     'the static patch registry must include the Matsumoto Raid lobby foundation');
   assert.ok(registry.includes('patchMatsumotoHitotoshiiCard'),
     'the static patch registry must include the private Matsumoto Hitoshii special card');
+  assert.ok(registry.includes('patchMatsumotoRaidCoopBattle'),
+    'the static patch registry must include the co-op Matsumoto raid battle runtime');
+  assert.ok(registry.includes('patchMatsumotoRaidBerryItems'),
+    'the static patch registry must include both raid berries for solo and co-op battles');
   assert.ok(registry.includes('patchAttackTargetChoicePrompt'),
     'the static patch registry must preserve attack target selection when attack status is guarded');
   assert.ok(registry.includes('patchBenchDamageFormula'),
