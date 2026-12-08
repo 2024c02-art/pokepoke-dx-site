@@ -159,26 +159,26 @@ export function patchMatsumotoRaidSoloBattle(html) {
 
   patched = replaceExactlyOnce(
     patched,
+    "        const playerWinConditions=Number(this.p.points>=playerVictoryTarget)+Number(opponentNoPokemon);",
     "        const playerWinConditions=this.raidConfig ? Number(opponentNoPokemon) : Number(this.p.points>=playerVictoryTarget)+Number(opponentNoPokemon);",
-    "        const playerWinConditions=this.raidConfig ? Number(opponentNoPokemon) : Number(this.p.points>=3)+Number(opponentNoPokemon);",
     'raid player victory condition'
   );
   patched = replaceExactlyOnce(
     patched,
+    "        const opponentWinConditions=Number(this.o.points>=opponentVictoryTarget)+Number(playerNoPokemon);",
     "        const opponentWinConditions=this.raidConfig ? Number(playerNoPokemon) : Number(this.o.points>=opponentVictoryTarget)+Number(playerNoPokemon);",
-    "        const opponentWinConditions=this.raidConfig ? Number(playerNoPokemon) : Number(this.o.points>=3)+Number(playerNoPokemon);",
     'raid opponent victory condition'
   );
   patched = replaceExactlyOnce(
     patched,
+    "            this.endMatch('player',this.p.points>=playerVictoryTarget?playerVictoryTarget+'ポイント先取しました！':'相手の場にポケモンがいなくなりました！');",
     "            this.endMatch('player',this.raidConfig ? '松本等しいを倒した！レイド成功！' : this.p.points>=playerVictoryTarget?playerVictoryTarget+'ポイント先取しました！':'相手の場にポケモンがいなくなりました！');",
-    "            this.endMatch('player',this.raidConfig ? '松本等しいを倒した！レイド成功！' : this.p.points>=3?'3ポイント先取しました！':'相手の場にポケモンがいなくなりました！');",
     'raid boss knockout win reason'
   );
   patched = replaceExactlyOnce(
     patched,
+    "            this.endMatch('opp',this.o.points>=opponentVictoryTarget?opponentVictoryTarget+'ポイント先取しました！':'自分の場にポケモンがいなくなりました！');",
     "            this.endMatch('opp',this.raidConfig ? '自分のポケモンが全滅したため、レイド失敗。' : this.o.points>=opponentVictoryTarget?opponentVictoryTarget+'ポイント先取しました！':'自分の場にポケモンがいなくなりました！');",
-    "            this.endMatch('opp',this.raidConfig ? '自分のポケモンが全滅したため、レイド失敗。' : this.o.points>=3?'3ポイント先取しました！':'自分の場にポケモンがいなくなりました！');",
     'raid player elimination loss reason'
   );
 
