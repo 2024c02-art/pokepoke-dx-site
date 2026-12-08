@@ -184,8 +184,8 @@ export function patchMatsumotoRaidSoloBattle(html) {
 
   patched = replaceExactlyOnce(
     patched,
-    "        if (this.mode === 'ranked' && !draw) {",
-    "        if (!this.raidConfig && this.mode === 'ranked' && !draw) {",
+    "        let rpDelta = 0;\n\n        if (this.mode === 'ranked' && !draw) {",
+    "        let rpDelta = 0;\n\n        if (!this.raidConfig && this.mode === 'ranked' && !draw) {",
     'disable rating changes in raid'
   );
   const standardStats = [
