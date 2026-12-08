@@ -138,7 +138,7 @@ const LOCAL_PEER_RECOVERY_RUNTIME = [
   '  if (!this.localPeerLossActive) return false;',
   '  if (this.localPeerLossTimer) clearTimeout(this.localPeerLossTimer);',
   '  this.localPeerLossTimer = null; this.localPeerLossActive = false; this.localPeerLossRemainingMs = null; this.localPeerExpired = true;',
-  '  const player = this.findPlayer(this.localPlayerId);'
+  '  const player = this.findPlayer(this.localPlayerId);',
   '  if (player) { player.alive = false; player.connected = false; player.withdrawn = false; }',
   '  this.localTurnActive = false; this.bossActionInProgress = false; this.stopActionTimer();',
   '  battle.over = false; battle.actionLocked = true; battle.currentSide = "raid-spectator"; battle.render(); this.renderToolbar();',
@@ -218,7 +218,7 @@ export function patchMatsumotoRaidParticipantDisconnect(html) {
     '  if (attempt >= 180) {',
     '  if (attempt >= 120) {'
   );
-  if (patched === html) throw new Error('Expected one guest reconnection retry limit of 20.');
+  if (patched === html) throw new Error('Expected one guest reconnection retry limit of 180.');
   const anchor = "    window.addEventListener('DOMContentLoaded', () => {";
   const first = patched.indexOf(anchor);
   const second = first < 0 ? -1 : patched.indexOf(anchor, first + anchor.length);
