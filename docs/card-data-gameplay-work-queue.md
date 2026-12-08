@@ -2367,3 +2367,14 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - **Strict three-gate result: all 16 / 16 passed.** This raises the strict complete-pass count from 111 to **127 / 3,882 (3.27%)**. Per-print audit output: docs/card-battle-regression-coverage.json; main audit commit: 320eb4d737b46d976a2379843adc8a2b7922cc69; main CI run: [47824288856](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/47824288856) — **success**.
 - Exact Japanese card pages and card-face images were cross-checked using secondary/community-maintained card references. These are not claimed to be official Pokémon-hosted data sources; the printed Japanese card face remains the basis for the print-text comparison.
 
+## Strict gameplay and battle regression checkpoint — A4-149 to A4-150（2026-12-08）
+
+- Completed the first 2 prints in the requested A4-149–A4-164 batch: A4-149 ルギアex and A4-150 バッフロン.
+- A4-149: verified HP150, 無色, たね, No.0249, 雷弱点+20, にげる2, エレメンタルブラスト (炎・水・雷各1 / 180 / 炎・水・雷を各1個ずつトラッシュ). The test checks the production resolver removes exactly one of each required Energy and preserves unrelated Energy.
+- A4-150: verified HP100, 無色, たね, No.0626, 闘弱点+20, にげる2, れんぞくずつき (無色3 / 70× / ウラが出るまで投げてオモテ数×70). Removed the incorrect ten-flip cutoff; regression tests cover twelve heads followed by tails and immediate tails.
+- Added exact-print Japanese-detail tests, production-runtime effect tests, and the dedicated A4-150 unbounded coin-until-tails runtime patch.
+- The first attempt exposed stale fixed counts in the Japanese-detail regression, Pages middleware patch-count regressions, and static Pages generator. Updated all expectations together; the complete regression suite and static Pages generation then passed.
+- **Strict three-gate result: A4-149 and A4-150 both pass.** Strict complete passes increase from 127 to **129 / 3,882 (3.32%)**. Exact per-print audit: run 47959088944; Pages validation: run 47959088912; PR #31.
+- This is a partial checkpoint for the requested 16-print range. **A4-151–A4-164 remain unreviewed and are not counted as complete passes.** A4-162–A4-164 were located in the expanded A4 collection data (they are absent from the core A4 gameplay shard); they need their own direct gameplay/runtime coverage rather than being auto-approved as reprints.
+- Japanese print references: https://www.pokemontcgpocket.app/ja/card/A4-149 through /A4-150 and https://tcgpocket.centropkmn.com/ja_JP/a4/149-lugia-ex through /150-bouffalant. Card database references are community-maintained, not represented as official Pokémon-hosted sources.
+
