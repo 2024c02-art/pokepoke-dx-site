@@ -67,9 +67,9 @@ const assert = require('node:assert/strict');
     'the elected successor must take over the existing invite-code room');
   assert.match(patched, /matsumotoRaidCoop\.onHostTransportLost\("guest-connection"\)/,
     'a guest must start the recovery window when its host connection closes');
-  assert.match(patched, /advanceRaidCoopTurn\.toString\(\)/,
+  assert.match(patched, /function advanceRaidCoopTurn/,
     'the production HTML must contain the host-handoff turn-advance helper');
-  assert.match(patched, /transferRaidHostState\.toString\(\)/,
+  assert.match(patched, /function transferRaidHostState/,
     'the production HTML must contain the state-transfer helper used by host migration');
   assert.equal(patchMatsumotoRaidHostDisconnect(patched), patched,
     'the host-recovery patch must be idempotent');
