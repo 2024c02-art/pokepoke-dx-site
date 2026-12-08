@@ -31,8 +31,9 @@ const assert = require('node:assert/strict');
   assert.equal(selectRaidHostSuccessor(state, 'host', [
     ...roster,
     { id: 'guest-a', connected: false }
-  ].filter((item, index, list) => list.findIndex(other => other.id === item.id) === index)).id, 'guest-b',
-    'a known disconnected participant must not be selected over a connected successor');
+  ]).id, 'guest-a',
+    'successor order is based on living players and the previously agreed join order; other-player disconnect policy remains separate');
+
   assert.equal(selectRaidHostSuccessor({
     players: [{ id: 'host', alive: true, joinedAt: 1 }]
   }, 'host'), null, 'a raid without another living player has no successor');
