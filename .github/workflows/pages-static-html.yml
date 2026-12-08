@@ -39,7 +39,7 @@ permissions:
 
 # Each source change is validated independently; do not cancel a running check.
 concurrency:
-  group: pages-build-validation-\${{ github.event.pull_request.number || github.ref }}
+  group: pages-build-validation-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -51,12 +51,12 @@ jobs:
       - name: Check out the exact source revision
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.sha }}
+          ref: ${{ github.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Verify all required runtime patches and generate the Pages payload
         env:
-          PAGES_SOURCE_COMMIT: \${{ github.sha }}
+          PAGES_SOURCE_COMMIT: ${{ github.sha }}
         run: node scripts/generate-pages-html.mjs
