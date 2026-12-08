@@ -52,6 +52,7 @@ import { patchAttackTargetChoicePrompt } from '../functions/attack-target-choice
 import { patchMatsumotoHitotoshiiCard } from '../functions/matsumoto-hitotoshii-card.mjs';
 import { patchMatsumotoRaidLobby } from '../functions/matsumoto-raid-lobby.mjs';
 import { patchMatsumotoRaidSoloBattle } from '../functions/matsumoto-raid-solo-battle.mjs';
+import { patchMatsumotoRaidCoopBattle } from '../functions/matsumoto-raid-coop-battle.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -107,5 +108,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['cached deck-builder card filtering', patchDeckBuilderFilterCache],
     ['private Matsumoto Hitoshii special card', patchMatsumotoHitotoshiiCard],
     ['Matsumoto Raid lobby', patchMatsumotoRaidLobby],
-    ['Matsumoto Raid solo battle', patchMatsumotoRaidSoloBattle]
+    ['Matsumoto Raid solo battle', patchMatsumotoRaidSoloBattle],
+    ['Matsumoto Raid co-op battle', patchMatsumotoRaidCoopBattle]
   ];
