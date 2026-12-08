@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="f5fd9f2acc3cf0c1ff6775750ccf80cac81f8e8c">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="4084e920fce56e1fe1fb9bebdfa4de60b6d9e1cf">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -1613,8 +1613,8 @@
         },
         {
           name: 'お祭り男', cost: ['Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless'], damage: 999,
-          text: '相手のバトルポケモンに999ダメージ。さらに、相手のベンチポケモンそれぞれについて70%の確率で100ダメージ。',
-          genericEffect: { randomOpponentBenchDamage: 100, randomOpponentBenchDamageChance: 0.7 }
+          text: '70%の確率でワザが発動する。発動した場合、相手のバトルポケモンに999ダメージ。さらに、相手のベンチポケモンそれぞれについて25%の確率で100ダメージ。',
+          genericEffect: { attackActivationChance: 0.7, randomOpponentBenchDamage: 100, randomOpponentBenchDamageChance: 0.25 }
         }
       ]
     });
@@ -121499,6 +121499,19 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
         return true;
       },
 
+      resolveAttackActivationChance(side, attack, choice = null) {
+        const chance = Number(attack?.genericEffect?.attackActivationChance);
+        if (!Number.isFinite(chance) || chance <= 0 || chance >= 1 || choice?.attackActivationResolved) return { activated: true, choice };
+        const activated = Math.random() < chance;
+        this.log('ワザ「' + String(attack.name || 'ワザ') + '」の発動判定（' + Math.round(chance * 100) + '%）：' + (activated ? '成功！' : '失敗！'));
+        const resolvedChoice = { ...(choice || {}), attackActivationResolved: true };
+        if (!activated) {
+          if (side === 'player') this.endTurn();
+          else { this.turn++; this.startTurn('player'); }
+        }
+        return { activated, choice: resolvedChoice };
+      },
+
       reflectMatsumotoDamage(side, target, attacker, amount) {
         if (!target || target.cardId !== 'custom_matsumoto_hitotoshii' || !attacker || !Number.isFinite(Number(amount)) || Number(amount) <= 0) return 0;
         const receivedDamage = Math.floor(Number(amount));
@@ -124468,6 +124481,10 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
           atk = (CARD_MAP[opp.active.cardId].attacks || [])[copiedAttackIdx];
           if (!atk || atk.fx === 'genome' || atk.genericEffect?.copyOpponentActiveAttack) return;
         }
+
+        const activationResult = this.resolveAttackActivationChance(side, atk, choice);
+        if (!activationResult.activated) return;
+        choice = activationResult.choice;
 
         // Single-target and bench-target attacks: the player chooses the target; CPU prefers a likely KO.
         const genericBenchDamage=Number(atk.genericEffect?.benchDamage||0);
