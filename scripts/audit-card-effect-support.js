@@ -253,6 +253,75 @@ function auditPlayability(card, parsers, canUnlock) {
   };
 }
 
+const SUPPORTED_TRAINER_PRINTS = {
+  'a4-151': {
+    handlerId: 't_elemental_switch',
+    name: 'Elemental Switch',
+    effect: 'Move a [R], [W], or [L] Energy from 1 of your Benched Pokémon to your Active Pokémon.',
+    runtimeMarkers: [
+      "if(effectId==='t_elemental_switch')",
+      'resolveA4ElementalSwitch(side,option.i,option.type,hIdx)',
+      'resolveA4ElementalSwitch(side, benchIndex, energyType, handIndex)',
+      "['Fire','Water','Lightning'].includes(energyType)"
+    ]
+  },
+  'a4-152': {
+    handlerId: 't_squirt_bottle',
+    name: 'Squirt Bottle',
+    effect: "Discard a [R] Energy from your opponent's Active Pokémon.",
+    runtimeMarkers: [
+      "else if (effectId === 't_squirt_bottle')",
+      'resolveA4SquirtBottle(side)',
+      "energies.indexOf('Fire')",
+      'energies.splice(energyIndex,1)'
+    ]
+  }
+};
+
+function normalizeTrainerEffectText(value) {
+  return String(value || '').trim().toLowerCase()
+    .replace(/\[\s*/g, '[')
+    .replace(/\s*\]/g, ']')
+    .replace(/\s+,/g, ',')
+    .replace(/\s+/g, ' ');
+}
+
+// Trainer Cards do not have Pokémon attack/Ability records, so audit them by
+// exact print ID, source effect text, deck-unlock mapping and the registered
+// production Trainer resolver. This is deliberately allow-listed per print.
+function auditTrainerPlayability(card, runtimeHtml) {
+  if (String(card?.type || '') !== 'Trainer') return null;
+  const id = String(card.id || '').toLowerCase();
+  const expected = SUPPORTED_TRAINER_PRINTS[id];
+  if (!expected) return null;
+
+  const reasons = [];
+  if (String(card.name || '') !== expected.name) reasons.push('trainerPrintNameMismatch');
+  if (normalizeTrainerEffectText(card.card_text) !== normalizeTrainerEffectText(expected.effect)) {
+    reasons.push('trainerEffectTextMismatch');
+  }
+  if (!String(runtimeHtml || '').includes("'" + id.toUpperCase() + "':'" + expected.handlerId + "'")) {
+    reasons.push('trainerDeckUnlockHandlerMissing');
+  }
+  for (const marker of expected.runtimeMarkers) {
+    if (!String(runtimeHtml || '').includes(marker)) reasons.push('trainerProductionRuntimeMissing:' + marker);
+  }
+
+  return {
+    id: String(card.id || ''),
+    name: String(card.name || ''),
+    kind: 'trainer',
+    eligible: reasons.length === 0,
+    gameplayFieldsComplete: true,
+    attackCount: 0,
+    attackCostsComplete: true,
+    attackEffectsSupported: true,
+    abilitySupported: true,
+    firstBlock: reasons[0] || 'eligible',
+    reasons
+  };
+}
+
 function mergePlayabilitySummary(target, source) {
   for (const key of [
     'pokemonPrints', 'completeGameplayFields', 'printsWithAtLeastOneAttack',
@@ -335,10 +404,11 @@ async function main() {
           cardCount: cards.length,
           candidates: cards.flatMap(card => auditCard(card, parsers)),
           playabilityCards: cards.map(card => {
-            const audit = auditPlayability(card, parsers, canUnlock);
+            const audit = auditPlayability(card, parsers, canUnlock) ||
+              auditTrainerPlayability(card, html);
             return audit ? {
               ...audit,
-              parserCandidates: auditCard(card, parsers)
+              parserCandidates: audit.kind === 'trainer' ? [] : auditCard(card, parsers)
             } : null;
           }).filter(Boolean),
           playability: summarizePlayability(cards, parsers, canUnlock)
@@ -386,7 +456,11 @@ async function main() {
   if (failedSets.length) process.exitCode = 2;
 }
 
-main().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { auditTrainerPlayability, normalizeTrainerEffectText };

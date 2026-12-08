@@ -14,4 +14,8 @@ assert.match(html,/card\.playableEffectCardId=trainerEffectIds\[record\.key\]/,
   'supported Trainer print IDs must unlock only when their explicit handler is registered');
 assert.match(html,/card\.collectionOnly=false;card\.detailStatus='available'/,
   'the mapped Trainer print must become available to the deck builder');
+assert.match(html, /'A4-151':'t_elemental_switch'/,
+  'A4-151 Elemental Switch must be unlocked only with its dedicated runtime handler');
+assert.match(html, /'A4-152':'t_squirt_bottle'/,
+  'A4-152 Squirt Bottle must be unlocked only with its dedicated runtime handler');
 console.log('Supported Trainer print unlock regression checks passed.');

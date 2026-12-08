@@ -3617,7 +3617,7 @@
       "evidence": {
         "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/149/high.webp",
         "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-149",
-        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/149-149-lugia-ex",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/149-lugia-ex",
         "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0249",
         "gameplayAudit": "Per-print gameplay audit in run 47958883279: A4-149 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. Its exact-print implementation is exercised directly by the cited regression tests; no same-name reprint inheritance was used.",
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 exact A4 print data plus the production battle resolver. The production typed-Energy discard resolver is exercised directly.",
@@ -3645,7 +3645,7 @@
       "evidence": {
         "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/150/high.webp",
         "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-150",
-        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/150-150-bouffalant",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/150-bouffalant",
         "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0626",
         "gameplayAudit": "Per-print gameplay audit in run 47958883279: A4-150 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. Its exact-print implementation is exercised directly by the cited regression tests; no same-name reprint inheritance was used.",
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 exact A4 print data plus the production battle resolver. The A4-150-specific unbounded coin-until-tails runtime patch is included.",
