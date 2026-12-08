@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="28e26c6579ead44c79eba5a44b74f16bdc7a5a54">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="92c53a16393f3dcc829f0e7a57af0e4398051a46">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -657,7 +657,7 @@
     @media (max-width: 640px) { .pack-reveal-single-stage { min-height: 21rem; } .pack-reveal-card-face .pk-card { transform: scale(1.38); } .pack-reveal-bulk-grid:not(.hidden) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .42rem; padding: .45rem; max-height: 58vh; } #pack-opening-results-grid { gap: .42rem; } }
     @media (prefers-reduced-motion: reduce) { #swipe-pack-box, #swipe-pack-box.pack-ripping, .pack-reveal-back, .pack-reveal-card-face, .pack-reveal-bulk-card, #pack-ten-stage .anim-pack-pop { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
   </style>
-<meta name="matsumoto-raid-lobby" content="v1"><meta name="matsumoto-raid-solo" content="Matsumoto Raid solo battle patch v1"><meta name="matsumoto-raid-coop" content="Matsumoto Raid coop battle patch v1"><meta name="matsumoto-raid-berries" content="Matsumoto Raid dual berry equipment patch v1"></head>
+<meta name="matsumoto-raid-lobby" content="v1"><meta name="matsumoto-raid-solo" content="Matsumoto Raid solo battle patch v1"><meta name="matsumoto-raid-coop" content="Matsumoto Raid coop battle patch v1"><meta name="matsumoto-raid-berries" content="Matsumoto Raid dual berry equipment patch v1"><meta name="matsumoto-raid-host-disconnect" content="Matsumoto Raid 60-second host recovery patch v1"></head>
 <body class="flex flex-col min-h-screen">
 
   <!-- トップナビゲーション -->
@@ -2485,7 +2485,7 @@ const matsumotoRaid = {
     this.prepareRoom("guest"); this.roomCode = code; this.isHost = false; document.getElementById("raid-room-status").textContent = "ルームに接続しています..."; const peer = new Peer(); this.peer = peer;
     peer.on("open", () => { if (this.peer !== peer) return; this.playerId = peer.id; const connection = peer.connect("pokepokedx-p20-raid-" + code, { reliable: true }); this.conn = connection;
       connection.on("open", () => { if (this.peer !== peer || this.conn !== connection) { try { connection.close(); } catch (error) {} return; } const deck = this.validateLocalDeck(); if (!deck) return; connection.send({ type: "RAID_HELLO", playerId: peer.id, name: accountMgr.data?.name || "トレーナー", deckName: deck.name, cards: deck.cards, energies: deck.energies }); document.getElementById("raid-room-status").textContent = "ルーム情報を受信しています..."; });
-      connection.on("data", message => this.handleGuestMessage(message)); connection.on("close", () => { if (this.conn !== connection) return; this.conn = null; document.getElementById("raid-room-status").textContent = "ホストとの通信が切断されました。"; ui.toast("ホストとの通信が切断されました。"); });
+      connection.on("data", message => this.handleGuestMessage(message)); connection.on("close", () => { if (this.conn !== connection) return; this.conn = null; document.getElementById("raid-room-status").textContent = "ホストとの通信が切断されました。"; ui.toast("ホストとの通信が切断されました。"); if (typeof matsumotoRaidCoop !== "undefined" && matsumotoRaidCoop.active) matsumotoRaidCoop.onHostTransportLost("guest-connection"); });
       connection.on("error", () => { document.getElementById("raid-room-status").textContent = "接続できませんでした。招待コードを確認してください。"; });
     }); peer.on("error", () => { document.getElementById("raid-room-status").textContent = "P2P接続に失敗しました。"; });
   },
@@ -126398,6 +126398,7 @@ const matsumotoRaidCoop = {
     if (!deck || !bossCard || !Number.isInteger(Number(bossCard.hp))) { ui.toast("デッキまたは松本等しいのカードデータを確認できません。"); return; }
     let bossHp; try { bossHp = calculateRaidBossHp(Number(bossCard.hp), players.length); } catch (error) { ui.toast(error.message); return; }
     const state = createRaidCoopState(players, bossHp, matsumotoRaid.settings.actionTime);
+    state.hostId = matsumotoRaid.playerId;
     const payload = { type: "RAID_COOP_START", state, hostId: matsumotoRaid.playerId };
     this.startLocalBattle(payload); this.sendToAll(payload);
     ui.toast("協力レイドを開始しました。全員の初期配置を待っています。");
@@ -126646,6 +126647,55 @@ battle.render = function() { const result = matsumotoRaidCoop.originalRender.cal
 const previousRaidGuestChat = matsumotoRaidCoop.handleGuestPacket.bind(matsumotoRaidCoop);
 matsumotoRaidCoop.handleGuestPacket = function(message) { if (message?.type === "RAID_COOP_CHAT") { this.appendChat(message.message); return; } return previousRaidGuestChat(message); };
 
+function advanceRaidCoopTurn(state) {
+  if (!state || state.phase !== 'player' || !Array.isArray(state.order) || !Array.isArray(state.players)) {
+    throw new TypeError('The raid is not in a player-turn phase.');
+  }
+  const aliveIds = new Set(state.players.filter(player => player.alive).map(player => player.id));
+  const currentIndex = state.order.indexOf(state.currentPlayerId);
+  const order = state.order.filter(id => aliveIds.has(id));
+  const nextId = currentIndex < 0 ? null : state.order.slice(currentIndex + 1).find(id => aliveIds.has(id));
+  if (nextId) {
+    return { ...state, order, turnIndex: order.indexOf(nextId), phase: 'player', currentPlayerId: nextId, bossTargetId: null };
+  }
+  return { ...state, order, turnIndex: order.length, phase: 'boss', currentPlayerId: null, bossTargetId: null };
+}
+
+function transferRaidHostState(state, oldHostId, reason = 'voluntary', randomValue = 0) {
+  if (!state || !Array.isArray(state.players) || !Array.isArray(state.order)) throw new TypeError('A valid raid state is required for host transfer.');
+  if (!['voluntary', 'disconnect'].includes(reason)) throw new RangeError('Host transfer reason must be voluntary or disconnect.');
+  const next = JSON.parse(JSON.stringify(state));
+  const outgoing = next.players.find(player => player.id === oldHostId);
+  if (!outgoing) throw new RangeError('The outgoing host is not in the raid roster.');
+  outgoing.alive = false;
+  outgoing.withdrawn = reason === 'voluntary';
+  outgoing.connected = false;
+  outgoing.ready = false;
+  outgoing.fieldReady = false;
+  const living = next.players.filter(player => player.alive);
+  if (!living.length) {
+    next.phase = 'finished'; next.result = 'lose'; next.currentPlayerId = null;
+    next.bossTargetId = null; next.order = []; next.turnIndex = -1;
+    return next;
+  }
+  if (next.phase === 'player' && next.currentPlayerId === oldHostId) return advanceRaidCoopTurn(next);
+  next.order = next.order.filter(id => id !== oldHostId && next.players.some(player => player.id === id && player.alive));
+  if (next.phase === 'player') next.turnIndex = Math.max(0, next.order.indexOf(next.currentPlayerId));
+  else if (next.phase === 'order') next.turnIndex = -1;
+  else if (next.phase === 'boss') {
+    next.turnIndex = next.order.length;
+    if (next.bossTargetId === oldHostId) {
+      const normalized = Math.max(0, Math.min(0.999999999, Number(randomValue) || 0));
+      next.bossTargetId = living[Math.floor(normalized * living.length)].id;
+    }
+  } else if (next.phase === 'field-setup' && living.every(player => player.fieldReady)) {
+    next.phase = 'order'; next.round = Math.max(1, Number(next.round) || 1);
+    next.order = living.map(player => player.id); next.turnIndex = -1;
+    next.currentPlayerId = null; next.bossTargetId = null;
+  }
+  return next;
+}
+
 
 matsumotoRaidCoop.transferHostOnVoluntaryExit = function() {
   if (!matsumotoRaid.isHost || !matsumotoRaid.roomCode || matsumotoRaid.mode !== "host") return false;
@@ -126664,6 +126714,7 @@ matsumotoRaidCoop.transferHostOnVoluntaryExit = function() {
     const boss = this.serializeBoss();
     if (boss) { copy.bossState = boss; copy.bossHp = Number(boss.active.hp); }
     state = transferRaidHostState(copy, oldId, "voluntary", 0);
+    state.hostId = nextHost.id;
   }
   const players = matsumotoRaid.players
     .filter(player => player.id !== oldId)
@@ -126697,6 +126748,7 @@ matsumotoRaidCoop.receiveHostMigration = function(message) {
   const oldConnection = matsumotoRaid.conn; matsumotoRaid.conn = null;
   if (oldConnection) { try { oldConnection.close(); } catch (error) {} }
   matsumotoRaid.roomCode = String(message.roomCode);
+  matsumotoRaid.hostPlayerId = String(message.newHostId);
   matsumotoRaid.settings = {
     actionTime: [0, 30, 60, 90, 120, 180].includes(Number(message.settings?.actionTime))
       ? Number(message.settings.actionTime) : 60
@@ -126707,12 +126759,14 @@ matsumotoRaidCoop.receiveHostMigration = function(message) {
         ...player, id: String(player.id || ""),
         peerId: String(player.peerId || player.id || ""),
         connected: player.id === this.localPlayerId,
-        ready: player.ready === true
+        ready: player.ready === true,
+        isHost: player.id === message.newHostId
       }))
     : matsumotoRaid.players;
   matsumotoRaid.connections = new Map();
   if (message.state) {
     this.state = this.clone(message.state);
+    this.state.hostId = String(message.newHostId);
     this.active = true; this.finalized = false;
     this.localTurnActive = false; this.bossActionInProgress = false;
     this.hostMigrationPending = true;
@@ -126731,7 +126785,7 @@ matsumotoRaidCoop.receiveHostMigration = function(message) {
 
 matsumotoRaidCoop.openTransferredHostPeer = function(attempt) {
   if (!matsumotoRaid.isHost || matsumotoRaid.mode !== "host") return;
-  if (attempt >= 16) { ui.toast("新しいホストの通信を開始できませんでした。"); return; }
+  if (attempt >= 120) { ui.toast("新しいホストの通信を開始できませんでした。"); return; }
   const peerId = "pokepokedx-p20-raid-" + matsumotoRaid.roomCode;
   let peer;
   try { peer = new Peer(peerId); }
@@ -126767,7 +126821,7 @@ matsumotoRaidCoop.openTransferredHostPeer = function(attempt) {
 
 matsumotoRaidCoop.reconnectTransferredGuest = function(attempt) {
   if (matsumotoRaid.isHost || matsumotoRaid.mode !== "guest" || !matsumotoRaid.peer) return;
-  if (attempt >= 20) {
+  if (attempt >= 180) {
     const status = document.getElementById("raid-room-status");
     if (status) status.textContent = "新しいホストへの再接続に失敗しました。招待コードを確認してください。";
     return;
@@ -126842,6 +126896,450 @@ matsumotoRaid.closeNetwork = () => {
   matsumotoRaid.migrationPeer = null;
   if (migrationPeer) { try { migrationPeer.destroy(); } catch (error) {} }
   previousCloseNetworkForMigration();
+};
+
+
+
+function selectRaidHostSuccessor(state, oldHostId, roomPlayers = []) {
+  if (!state || !Array.isArray(state.players)) return null;
+  const roster = new Map((Array.isArray(roomPlayers) ? roomPlayers : []).map(player => [String(player.id), player]));
+  return state.players
+    .filter(player => player && player.id !== oldHostId && player.alive === true && player.withdrawn !== true)
+    .sort((a, b) => (Number(a.joinedAt) || 0) - (Number(b.joinedAt) || 0))[0] || null;
+}
+
+matsumotoRaidCoop.hostLossPaused = false;
+matsumotoRaidCoop.hostLossRole = null;
+matsumotoRaidCoop.hostLossTimer = null;
+matsumotoRaidCoop.hostLossUiTimer = null;
+matsumotoRaidCoop.hostLossDeadline = 0;
+matsumotoRaidCoop.hostLossOriginalHostId = null;
+matsumotoRaidCoop.hostLossRemainingMs = null;
+matsumotoRaidCoop.hostReconnectStarted = false;
+matsumotoRaidCoop.hostLossMigrating = false;
+matsumotoRaidCoop.bossCpuStarted = false;
+matsumotoRaidCoop.actionDeadline = null;
+
+matsumotoRaidCoop.clearHostLossTimers = function() {
+  if (this.hostLossTimer) clearTimeout(this.hostLossTimer);
+  if (this.hostLossUiTimer) clearInterval(this.hostLossUiTimer);
+  this.hostLossTimer = null;
+  this.hostLossUiTimer = null;
+  this.hostLossDeadline = 0;
+};
+
+matsumotoRaidCoop.updateHostLossUi = function() {
+  if (!this.hostLossPaused) return;
+  const remain = Math.max(0, Math.ceil((this.hostLossDeadline - Date.now()) / 1000));
+  const status = document.getElementById("raid-coop-status");
+  const timer = document.getElementById("raid-coop-timer");
+  if (status) status.textContent = "作成者の通信復帰を待っています";
+  if (timer) timer.textContent = "復帰期限まで " + remain + " 秒";
+};
+
+matsumotoRaidCoop.pauseForHostLoss = function(role, deadline) {
+  if (!this.active || !this.state || this.finalized || this.hostLossPaused) return false;
+  this.hostLossPaused = true;
+  this.hostLossRole = role === "host" ? "host" : "guest";
+  this.hostLossOriginalHostId = this.state.hostId || matsumotoRaid.hostPlayerId ||
+    matsumotoRaid.players.find(player => player.isHost)?.id || this.state.players[0]?.id || null;
+  this.hostLossDeadline = Number(deadline) > Date.now() ? Number(deadline) : Date.now() + 60000;
+  if (this.localTurnActive && Number.isFinite(Number(this.actionDeadline))) {
+    this.hostLossRemainingMs = Math.max(0, Number(this.actionDeadline) - Date.now());
+  } else {
+    this.hostLossRemainingMs = null;
+  }
+  this.stopActionTimer();
+  battle.actionLocked = true;
+  battle.currentSide = "raid-wait";
+  battle.render();
+  this.updateHostLossUi();
+  this.hostLossUiTimer = setInterval(() => this.updateHostLossUi(), 250);
+  this.hostLossTimer = setTimeout(() => this.handleHostLossExpired(), Math.max(0, this.hostLossDeadline - Date.now()));
+  return true;
+};
+
+matsumotoRaidCoop.onHostTransportLost = function() {
+  if (!this.active || this.finalized || matsumotoRaid.isHost) return false;
+  this.pauseForHostLoss("guest");
+  if (!this.hostReconnectStarted && matsumotoRaid.mode === "guest" && matsumotoRaid.peer && !matsumotoRaid.conn?.open) {
+    this.hostReconnectStarted = true;
+    this.reconnectTransferredGuest(0);
+  }
+  const status = document.getElementById("raid-room-status");
+  if (status) status.textContent = "作成者の通信切断を検知しました。60秒間、戦闘を一時停止します。";
+  return true;
+};
+
+matsumotoRaidCoop.pauseHostForSignallingLoss = function(peer) {
+  if (!matsumotoRaid.isHost || !this.active || this.finalized || this.hostLossPaused) return;
+  const deadline = Date.now() + 60000;
+  const boss = this.serializeBoss();
+  if (boss) {
+    this.state.bossState = boss;
+    this.state.bossHp = Number(boss.active.hp);
+  }
+  this.pauseForHostLoss("host", deadline);
+  this.sendToAll({ type: "RAID_COOP_HOST_PAUSE", deadline, state: this.clone(this.state) });
+  try { peer?.reconnect?.(); } catch (error) {}
+};
+
+matsumotoRaidCoop.resumeRaidActionTimer = function(remainingMs) {
+  this.stopActionTimer();
+  if (!this.actionTime()) return;
+  const ms = Math.max(0, Number(remainingMs));
+  if (ms <= 0) {
+    this.expirePlayerTurn();
+    return;
+  }
+  const deadline = Date.now() + ms;
+  this.actionDeadline = deadline;
+  this.actionTimer = setInterval(() => {
+    const remain = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    const node = document.getElementById("raid-coop-timer");
+    if (node) node.textContent = "残り " + remain + " 秒";
+    if (remain <= 0) {
+      this.stopActionTimer();
+      if (this.localTurnActive) this.expirePlayerTurn();
+    }
+  }, 250);
+};
+
+matsumotoRaidCoop.resumeAfterHostRestored = function(state, hostChanged = false) {
+  if (!this.active || !this.hostLossPaused) return false;
+  const remaining = this.hostLossRemainingMs;
+  this.clearHostLossTimers();
+  this.hostLossPaused = false;
+  this.hostLossRole = null;
+  this.hostReconnectStarted = false;
+  this.hostLossOriginalHostId = null;
+  this.hostLossRemainingMs = null;
+  battle.actionLocked = false;
+  battle.over = false;
+  if (state && this._hostLossOriginalApplyState) {
+    if (hostChanged && state.hostId) matsumotoRaid.hostPlayerId = String(state.hostId);
+    this._hostLossOriginalApplyState.call(this, state);
+  }
+  if (this.state?.phase === "player" && this.state.currentPlayerId === this.localPlayerId &&
+      this.isAlive(this.localPlayerId) && this.localTurnActive) {
+    battle.currentSide = "player";
+    battle.actionLocked = false;
+    if (Number.isFinite(Number(remaining))) this.resumeRaidActionTimer(remaining);
+  } else if (this.state?.phase === "boss" && this.state.bossTargetId === this.localPlayerId &&
+      this.isAlive(this.localPlayerId) && this.bossActionInProgress) {
+    battle.currentSide = "opp";
+    battle.actionLocked = false;
+    setTimeout(() => {
+      if (this.active && !this.hostLossPaused && this.bossActionInProgress &&
+          battle.currentSide === "opp" && !this.bossCpuStarted) battle.runCpuTurn();
+    }, 800);
+  } else {
+    if (this.localTurnActive && this.state?.currentPlayerId !== this.localPlayerId) this.localTurnActive = false;
+    if (this.bossActionInProgress && this.state?.bossTargetId !== this.localPlayerId) this.bossActionInProgress = false;
+    battle.currentSide = "raid-wait";
+    battle.actionLocked = true;
+  }
+  battle.render();
+  this.renderToolbar();
+  return true;
+};
+
+matsumotoRaidCoop.resumeHostAfterReconnect = function() {
+  if (!matsumotoRaid.isHost || !this.active || !this.hostLossPaused) return;
+  const boss = this.serializeBoss();
+  if (boss) {
+    this.state.bossState = boss;
+    this.state.bossHp = Number(boss.active.hp);
+  }
+  const state = this.clone(this.state);
+  this.resumeAfterHostRestored(state, false);
+  this.sendToAll({ type: "RAID_COOP_HOST_RESUME", state });
+  this.publishState();
+  ui.toast("作成者の通信が復帰しました。レイドを再開します。");
+};
+
+matsumotoRaidCoop.transferHostAfterUnexpectedDisconnect = function() {
+  if (!matsumotoRaid.isHost || !this.active || !this.state || this.hostLossMigrating) return;
+  const oldHostId = this.localPlayerId || matsumotoRaid.playerId;
+  const successor = selectRaidHostSuccessor(this.state, oldHostId, matsumotoRaid.players);
+  if (!successor) {
+    this.clearHostLossTimers();
+    this.finishRaid("lose");
+    return;
+  }
+  const copy = this.clone(this.state);
+  const boss = this.serializeBoss();
+  if (boss) {
+    copy.bossState = boss;
+    copy.bossHp = Number(boss.active.hp);
+  }
+  const nextState = transferRaidHostState(copy, oldHostId, "disconnect", Math.random());
+  nextState.hostId = successor.id;
+  const players = matsumotoRaid.players.map(player => ({
+    ...player,
+    connected: false,
+    ready: false,
+    isHost: player.id === successor.id
+  }));
+  const packet = {
+    type: "RAID_COOP_HOST_MIGRATE",
+    reason: "disconnect",
+    newHostId: successor.id,
+    roomCode: matsumotoRaid.roomCode,
+    state: nextState,
+    players,
+    settings: this.clone(matsumotoRaid.settings),
+    chatMessages: this.clone(matsumotoRaid.chatMessages)
+  };
+  this.hostLossMigrating = true;
+  this.clearHostLossTimers();
+  this.sendToAll(packet);
+  this.state = nextState;
+  this.localTurnActive = false;
+  this.bossActionInProgress = false;
+  this.stopActionTimer();
+  battle.actionLocked = true;
+  battle.currentSide = "raid-spectator";
+  battle.render();
+  this.hostLossPaused = false;
+  this.hostLossRole = null;
+  matsumotoRaid.isHost = false;
+  matsumotoRaid.mode = "former-host";
+  const peer = matsumotoRaid.peer;
+  matsumotoRaid.peer = null;
+  try { peer?.destroy?.(); } catch (error) {}
+  ui.toast("60秒以内に通信が復帰しなかったため、作成者権限を次のプレイヤーに引き継ぎました。観戦状態に移行します。");
+};
+
+matsumotoRaidCoop.promoteToSuccessorAfterHostLoss = function() {
+  if (!this.active || !this.state || matsumotoRaid.isHost) return false;
+  const oldHostId = this.state.hostId || matsumotoRaid.hostPlayerId ||
+    matsumotoRaid.players.find(player => player.isHost)?.id || this.hostLossOriginalHostId ||
+    this.state.players[0]?.id;
+  const successor = selectRaidHostSuccessor(this.state, oldHostId, matsumotoRaid.players);
+  if (!successor) {
+    this.clearHostLossTimers();
+    this.finishLocalResult("lose", []);
+    return false;
+  }
+  if (successor.id !== this.localPlayerId) {
+    const status = document.getElementById("raid-coop-status");
+    if (status) status.textContent = "参加順で次のプレイヤーが作成者を引き継ぐのを待っています。";
+    return false;
+  }
+  const copy = this.clone(this.state);
+  const boss = this.serializeBoss();
+  if (boss) {
+    copy.bossState = boss;
+    copy.bossHp = Number(boss.active.hp);
+  }
+  const nextState = transferRaidHostState(copy, oldHostId, "disconnect", Math.random());
+  nextState.hostId = successor.id;
+  const players = matsumotoRaid.players.map(player => ({
+    ...player,
+    connected: player.id === this.localPlayerId,
+    ready: false,
+    isHost: player.id === successor.id
+  }));
+  const message = {
+    type: "RAID_COOP_HOST_MIGRATE",
+    reason: "disconnect",
+    newHostId: successor.id,
+    roomCode: matsumotoRaid.roomCode,
+    state: nextState,
+    players,
+    settings: this.clone(matsumotoRaid.settings),
+    chatMessages: this.clone(matsumotoRaid.chatMessages)
+  };
+  this.clearHostLossTimers();
+  this.hostLossPaused = false;
+  this.hostLossRole = null;
+  this.hostReconnectStarted = false;
+  this.receiveHostMigration(message);
+  ui.toast("作成者の通信が60秒間復帰しなかったため、あなたが新しい作成者になりました。");
+  return true;
+};
+
+matsumotoRaidCoop.handleHostLossExpired = function() {
+  if (!this.hostLossPaused || !this.active || this.finalized) return;
+  this.clearHostLossTimers();
+  if (this.hostLossRole === "host" && matsumotoRaid.isHost) {
+    this.transferHostAfterUnexpectedDisconnect();
+    return;
+  }
+  this.promoteToSuccessorAfterHostLoss();
+  if (!matsumotoRaid.isHost && this.hostLossPaused && !matsumotoRaid.conn?.open) {
+    const status = document.getElementById("raid-coop-status");
+    if (status) status.textContent = "新しい作成者の通信を待っています。";
+    if (!this.hostReconnectStarted && matsumotoRaid.mode === "guest") {
+      this.hostReconnectStarted = true;
+      this.reconnectTransferredGuest(0);
+    }
+  }
+};
+
+matsumotoRaidCoop.pauseGuestForHostPacket = function(message) {
+  if (message.state?.hostId) matsumotoRaid.hostPlayerId = String(message.state.hostId);
+  if (message.state) {
+    this.state = this.clone(message.state);
+    if (message.state.bossState) this.applyBossState(message.state.bossState);
+  }
+  this.pauseForHostLoss("guest", message.deadline);
+  const oldConnection = matsumotoRaid.conn;
+  matsumotoRaid.conn = null;
+  if (oldConnection?.open) {
+    try { oldConnection.close(); } catch (error) {}
+  }
+  this.onHostTransportLost("host-pause");
+};
+
+matsumotoRaidCoop.watchRaidHostPeer = function(peer) {
+  if (!peer || peer.__matsumotoRaidHostWatch) return;
+  peer.__matsumotoRaidHostWatch = true;
+  peer.on("disconnected", () => {
+    if (matsumotoRaid.isHost && this.active && !this.hostLossMigrating) this.pauseHostForSignallingLoss(peer);
+  });
+  peer.on("open", () => {
+    if (!matsumotoRaid.isHost) return;
+    matsumotoRaid.hostPlayerId = this.localPlayerId || matsumotoRaid.playerId;
+    if (this.active && this.hostLossPaused && this.hostLossRole === "host") this.resumeHostAfterReconnect();
+  });
+  peer.on("close", () => {
+    if (matsumotoRaid.isHost && this.active && !this.hostLossMigrating) this.pauseHostForSignallingLoss(peer);
+  });
+  peer.on("error", error => {
+    if (!matsumotoRaid.isHost || !this.active || this.hostLossMigrating) return;
+    if (["network", "server-error", "socket-error", "webrtc"].includes(error?.type)) this.pauseHostForSignallingLoss(peer);
+  });
+};
+
+const originalStartRaidActionTimerForHostLoss = matsumotoRaidCoop.startActionTimer.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.startActionTimer = function() {
+  const seconds = this.actionTime();
+  this.actionDeadline = seconds ? Date.now() + seconds * 1000 : null;
+  return originalStartRaidActionTimerForHostLoss();
+};
+const originalBeginRaidBossActionForHostLoss = matsumotoRaidCoop.beginBossAction.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.beginBossAction = function() {
+  this.bossCpuStarted = false;
+  return originalBeginRaidBossActionForHostLoss();
+};
+const originalRunRaidBossCpuForHostLoss = battle.runCpuTurn.bind(battle);
+battle.runCpuTurn = function(...args) {
+  if (matsumotoRaidCoop.active && matsumotoRaidCoop.bossActionInProgress) matsumotoRaidCoop.bossCpuStarted = true;
+  return originalRunRaidBossCpuForHostLoss(...args);
+};
+
+const originalCoopApplyStateForHostLoss = matsumotoRaidCoop.applyState.bind(matsumotoRaidCoop);
+matsumotoRaidCoop._hostLossOriginalApplyState = originalCoopApplyStateForHostLoss;
+matsumotoRaidCoop.applyState = function(state) {
+  const oldHostId = this.hostLossOriginalHostId || this.state?.hostId || matsumotoRaid.hostPlayerId;
+  const hostChanged = this.hostLossPaused && state?.hostId && oldHostId && state.hostId !== oldHostId;
+  if (!hostChanged) return originalCoopApplyStateForHostLoss(state);
+
+  const remaining = this.hostLossRemainingMs;
+  this.clearHostLossTimers();
+  this.hostLossPaused = false;
+  this.hostLossRole = null;
+  this.hostReconnectStarted = false;
+  this.hostLossOriginalHostId = null;
+  this.hostLossRemainingMs = null;
+  matsumotoRaid.hostPlayerId = String(state.hostId);
+  battle.actionLocked = false;
+  if (this.localTurnActive && (state.phase !== "player" || state.currentPlayerId !== this.localPlayerId)) this.localTurnActive = false;
+  if (this.bossActionInProgress && (state.phase !== "boss" || state.bossTargetId !== this.localPlayerId)) this.bossActionInProgress = false;
+  const result = originalCoopApplyStateForHostLoss(state);
+  if (this.localTurnActive && state.phase === "player" && state.currentPlayerId === this.localPlayerId) {
+    battle.currentSide = "player";
+    battle.actionLocked = false;
+    if (Number.isFinite(Number(remaining))) this.resumeRaidActionTimer(remaining);
+  } else if (this.bossActionInProgress && state.phase === "boss" && state.bossTargetId === this.localPlayerId) {
+    battle.currentSide = "opp";
+    battle.actionLocked = false;
+    setTimeout(() => {
+      if (this.active && !this.hostLossPaused && this.bossActionInProgress &&
+          battle.currentSide === "opp" && !this.bossCpuStarted) battle.runCpuTurn();
+    }, 800);
+  }
+  return result;
+};
+
+const originalCoopGuestPacketForHostLoss = matsumotoRaidCoop.handleGuestPacket.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.handleGuestPacket = function(message) {
+  if (message?.type === "RAID_COOP_HOST_PAUSE") {
+    this.pauseGuestForHostPacket(message);
+    return;
+  }
+  if (message?.type === "RAID_COOP_HOST_RESUME") {
+    this.resumeAfterHostRestored(message.state, false);
+    return;
+  }
+  if (message?.type === "RAID_COOP_HOST_MIGRATE") {
+    this.clearHostLossTimers();
+    this.hostLossPaused = false;
+    this.hostLossRole = null;
+    this.hostReconnectStarted = false;
+  }
+  return originalCoopGuestPacketForHostLoss(message);
+};
+
+const originalReceiveHostMigrationForHostLoss = matsumotoRaidCoop.receiveHostMigration.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.receiveHostMigration = function(message) {
+  this.clearHostLossTimers();
+  this.hostLossPaused = false;
+  this.hostLossRole = null;
+  this.hostReconnectStarted = false;
+  matsumotoRaid.hostPlayerId = String(message?.newHostId || "");
+  if (message?.state && message.newHostId) message.state.hostId = String(message.newHostId);
+  return originalReceiveHostMigrationForHostLoss(message);
+};
+
+const originalLobbyGuestMessageForHostLoss = matsumotoRaid.handleGuestMessage.bind(matsumotoRaid);
+matsumotoRaid.handleGuestMessage = message => {
+  originalLobbyGuestMessageForHostLoss(message);
+  if (message?.type === "RAID_STATE") {
+    const host = matsumotoRaid.players.find(player => player.isHost);
+    if (host) matsumotoRaid.hostPlayerId = host.id;
+  }
+};
+
+const originalLobbyHostMessageForHostLoss = matsumotoRaid.handleHostMessage.bind(matsumotoRaid);
+matsumotoRaid.handleHostMessage = (connection, message) => {
+  originalLobbyHostMessageForHostLoss(connection, message);
+  if (message?.type === "RAID_HELLO" && matsumotoRaidCoop.active && matsumotoRaid.isHost) {
+    const player = matsumotoRaidCoop.findPlayer(connection?.peer);
+    if (player) player.connected = true;
+    if (matsumotoRaidCoop.hostLossPaused && matsumotoRaidCoop.hostLossRole === "host") {
+      matsumotoRaidCoop.resumeHostAfterReconnect();
+    } else {
+      try {
+        connection.send({ type: "RAID_COOP_HOST_RESUME", state: matsumotoRaidCoop.clone(matsumotoRaidCoop.state) });
+      } catch (error) {}
+      matsumotoRaidCoop.publishState();
+    }
+  }
+};
+
+const originalReceiveHostMigrationForHostPeerWatch = matsumotoRaid.openHostPeer.bind(matsumotoRaid);
+matsumotoRaid.openHostPeer = function() {
+  originalReceiveHostMigrationForHostPeerWatch();
+  matsumotoRaidCoop.watchRaidHostPeer(this.peer);
+};
+const originalOpenTransferredHostPeerForHostWatch = matsumotoRaidCoop.openTransferredHostPeer.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.openTransferredHostPeer = function(attempt) {
+  originalOpenTransferredHostPeerForHostWatch(attempt);
+  matsumotoRaidCoop.watchRaidHostPeer(matsumotoRaid.migrationPeer);
+};
+
+const originalStartHostRaidForHostIdentity = matsumotoRaidCoop.startHostBattle.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.startHostBattle = function() {
+  const result = originalStartHostRaidForHostIdentity();
+  if (this.active && this.state && matsumotoRaid.isHost) {
+    this.state.hostId = this.localPlayerId || matsumotoRaid.playerId;
+    matsumotoRaid.hostPlayerId = this.state.hostId;
+    this.publishState();
+  }
+  return result;
 };
 
 
