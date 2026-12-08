@@ -19,7 +19,7 @@ const assert = require('node:assert/strict');
   assert.match(patched, /startButton\.disabled = self\?\.ready !== true/, 'solo combat must require the player to mark ready');
   assert.match(patched, /協力レイド戦闘（準備中）/, 'coop combat must remain disabled until the multiplayer engine is ready');
   assert.match(patched, /raidBossHP: bossHp/, 'the solo launcher must pass the computed boss HP to the battle engine');
-  assert.match(patched, /Number\(bossCard\.hp\) \* 0\.5/, 'solo boss HP must use the agreed 0.5x multiplier');
+  assert.match(patched, /Math\.floor\(Number\(bossCard\.hp\)\)/, 'solo boss HP must use 1x the normal card HP after the global doubling change');
   assert.match(patched, /playerCustomDeck: deck\.cards/, 'solo battle must use the deck selected in the raid room');
   assert.match(patched, /playerEnergyTypes: deck\.energies/, 'solo battle must use the selected deck energy configuration');
   assert.match(patched, /custom_matsumoto_hitotoshii/, 'solo raid must use the existing Matsumoto card');
