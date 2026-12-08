@@ -490,26 +490,14 @@ export function patchMatsumotoHitotoshiiCard(html) {
   );
   patched = replaceExactlyOnce(
     patched,
+    '        // Single-target and bench-target attacks: the player chooses the target; CPU prefers a likely KO.',
     [
-      '        if (isGenomeHack) {',
-      '          atk = (CARD_MAP[opp.active.cardId].attacks || [])[copiedAttackIdx];',
-      "          if (!atk || atk.fx === 'genome') return;",
-      '        }',
-      '',
-      '        // Single-target and bench-target attacks: the player chooses the target; CPU prefers a likely KO.'
-    ].join('\n'),
-    [
-      '        if (isGenomeHack) {',
-      '          atk = (CARD_MAP[opp.active.cardId].attacks || [])[copiedAttackIdx];',
-      "          if (!atk || atk.fx === 'genome') return;",
-      '        }',
-      '',
       '        const activationResult = this.resolveAttackActivationChance(side, atk, choice);',
       '        if (!activationResult.activated) return;',
       '        choice = activationResult.choice;',
       '',
       '        // Single-target and bench-target attacks: the player chooses the target; CPU prefers a likely KO.'
-    ].join('\n'),
+    ].join('\\n'),
     'Matsumoto attack-level activation check'
   );
   return patched;
