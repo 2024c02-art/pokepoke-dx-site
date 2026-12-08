@@ -296,7 +296,7 @@ const RUNTIME = [
   '  markLocalEliminated(reason, voluntary = false) {',
   '    if (!this.active || battle.over) return; this.localTurnActive = false; this.bossActionInProgress = false; this.stopActionTimer();',
   '    battle.over = true; battle.sessionId++; battle.actionLocked = false; battle.pendingSelfKO = false; battle.currentSide = "raid-spectator";',
-  '    const player = this.findPlayer(this.localPlayerId); if (player) { player.alive = false; player.withdrawn = voluntary; }',
+  '    const player = this.findPlayer(this.localPlayerId); if (player && !matsumotoRaid.isHost) { player.alive = false; player.withdrawn = voluntary; }',
   '    this.sendToHost({ type: "RAID_COOP_ELIMINATED", reason: String(reason || "脱落").slice(0, 120), voluntary, bossState: this.serializeBoss() });',
   '    battle.render(); this.renderToolbar(); ui.toast(voluntary ? "レイドから退出しました。報酬対象外です。" : "脱落しました。観戦モードに移行します。");',
   '  },',
