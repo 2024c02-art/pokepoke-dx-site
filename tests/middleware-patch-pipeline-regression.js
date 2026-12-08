@@ -85,28 +85,46 @@ const assert = require('node:assert/strict');
 
   assert.ok(html.includes('randomOpponentPokemonDamageCount: 8'),
     'the first attack must select opponent Pokémon eight times');
-  assert.ok(html.includes('randomOpponentBenchDamageChance: 0.25'),
-    'the second attack must use an independent 25-percent roll for each opposing Bench Pokémon');
+  assert.ok(html.includes('randomOpponentBenchDamageChance: 0.7'),
+    'the second attack must use an independent 70-percent roll for each opposing Bench Pokémon');
+  assert.ok(html.includes('相手のベンチポケモンそれぞれについて70%の確率で100ダメージ。'),
+    'the O-matsuri Otoko card text must describe the 70-percent Bench damage chance');
   assert.ok(html.includes("const maxHitCount = attackingInst.cardId === 'custom_matsumoto_hitotoshii' ? 8 : 4"),
     'the existing random-damage runtime must allow eight hits only for the special card');
   assert.ok(html.includes('victoryTargetIncrease = clean.victoryTargetIncrease'),
-    'the +5 victory threshold must survive online board synchronization');
+    'the +3 victory threshold must survive online board synchronization');
   assert.ok(html.includes('getVictoryTarget(\'player\')'),
     'the increased victory target must be used by the win condition');
-  assert.ok(html.includes('Math.random() < 0.5'), 'the Active-entry ability must activate at exactly 50 percent');
+  const matsumotoEntryStart = html.indexOf('      matsumotoCheckActiveEntry(side) {');
+  const matsumotoEntryEnd = html.indexOf('\n      },', matsumotoEntryStart);
+  assert.ok(matsumotoEntryStart >= 0 && matsumotoEntryEnd > matsumotoEntryStart,
+    'the Matsumoto Active-entry ability must be present as a complete battle method');
+  const matsumotoEntryMethod = html.slice(matsumotoEntryStart, matsumotoEntryEnd);
+  assert.ok(matsumotoEntryMethod.includes('board.victoryTargetIncrease = 3;'),
+    'the Active-entry ability must increase the victory requirement by exactly three points');
+  assert.ok(matsumotoEntryMethod.includes('return true;') && !matsumotoEntryMethod.includes('Math.random()'),
+    'the Active-entry ability must trigger deterministically without a probability roll');
+  assert.ok(matsumotoEntryMethod.includes('確定発動') && !matsumotoEntryMethod.includes('不発'),
+    'the Active-entry ability must always report its guaranteed activation');
+  assert.ok(html.includes("Math.min(3, Number(board?.victoryTargetIncrease) || 0)"),
+    'the victory-target calculation must cap this card\'s increase at three');
+  assert.ok(html.includes('![0, 3].includes(victoryTargetIncrease)'),
+    'online synchronization must accept the new three-point increase');
+  assert.ok(html.includes('このポケモンをバトル場に出したとき、必ず発動する。このポケモンはにげられず、自分が勝利するために必要なポイント数が3増える。'),
+    'the card text must describe the guaranteed trigger and +3 victory requirement');
   assert.ok(html.includes('matsumotoRetreatLocked'),
-    'a successful 50-percent trigger must prevent retreat');
+    'the guaranteed trigger must prevent retreat');
   assert.ok(html.includes('reflectMatsumotoDamage'),
     'damage reflection must be integrated into attack damage resolution');
-  assert.ok(html.includes('コインを1回投げ、オモテなら受けたダメージの2倍を与えたポケモンに返す（発動確率50%）。ウラなら何も起こらない。'),
-    'the card text must explain the 50-percent coin-gated reflection');
+  assert.ok(html.includes('コインを1回投げ、オモテなら受けたダメージの2倍を与えたポケモンに返す（発動確率30%）。ウラなら何も起こらない。'),
+    'the card text must explain the 30-percent coin-gated reflection');
   const matsumotoReflectionStart = html.indexOf('      reflectMatsumotoDamage(side, target, attacker, amount) {');
   const matsumotoReflectionEnd = html.indexOf('\n      },', matsumotoReflectionStart);
   assert.ok(matsumotoReflectionStart >= 0 && matsumotoReflectionEnd > matsumotoReflectionStart,
     'the Matsumoto reflection method must be present as a complete battle method');
   const matsumotoReflectionMethod = html.slice(matsumotoReflectionStart, matsumotoReflectionEnd);
-  assert.ok(matsumotoReflectionMethod.includes('const activated = Math.random() < 0.5;'),
-    'the 古田敦也じゃねえよ ability must roll a separate 50-percent chance');
+  assert.ok(matsumotoReflectionMethod.includes('const activated = Math.random() < 0.3;'),
+    'the 古田敦也じゃねえよ ability must roll a separate 30-percent chance');
   assert.ok(matsumotoReflectionMethod.includes('this.playCoinTossSequence('),
     'the reflection roll must display the shared 3D coin-toss animation');
   assert.ok(matsumotoReflectionMethod.includes('if (!activated) {') && matsumotoReflectionMethod.includes('return 0;'),
