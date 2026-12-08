@@ -165,8 +165,7 @@ const RUNTIME = [
   '    const deck = matsumotoRaid.validateLocalDeck(); const bossCard = CARD_MAP[RAID_CARD_ID];',
   '    if (!deck || !bossCard || !Number.isInteger(Number(bossCard.hp))) { ui.toast("デッキまたは松本等しいのカードデータを確認できません。"); return; }',
   '    let bossHp; try { bossHp = calculateRaidBossHp(Number(bossCard.hp), players.length); } catch (error) { ui.toast(error.message); return; }',
-  '    const state = createRaidCoopState(players, bossHp, matsumotoRaid.settings.actionTime);
-    state.hostId = matsumotoRaid.playerId;',
+  '    const state = createRaidCoopState(players, bossHp, matsumotoRaid.settings.actionTime);\\n    state.hostId = matsumotoRaid.playerId;',
   '    const payload = { type: "RAID_COOP_START", state, hostId: matsumotoRaid.playerId };',
   '    this.startLocalBattle(payload); this.sendToAll(payload);',
   '    ui.toast("協力レイドを開始しました。全員の初期配置を待っています。");',
