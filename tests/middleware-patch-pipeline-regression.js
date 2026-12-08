@@ -129,7 +129,6 @@ const assert = require('node:assert/strict');
   const originalRandom = Math.random;
   try {
     let endTurnCount = 0;
-    let turn = 7;
     const startedSides = [];
     const activationLogs = [];
     const activationBattle = {
