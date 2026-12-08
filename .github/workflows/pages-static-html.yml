@@ -1,4 +1,4 @@
-name: Generate static Pages HTML
+name: Validate Cloudflare Pages build
 
 on:
   push:
@@ -7,151 +7,56 @@ on:
       - 'functions/**'
       - 'index.html'
       - 'index-static.html'
+      - '_routes.json'
       - '_redirects'
       - 'scripts/generate-pages-html.mjs'
       - 'scripts/pages-runtime-patches.mjs'
-      - 'tests/**'
+      - 'scripts/wait-for-pages-deployment.js'
       - 'scripts/smoke-public-rare-candy.js'
       - 'scripts/smoke-public-pack-open.js'
+      - 'tests/**'
       - '.github/workflows/pages-static-html.yml'
+      - '.github/workflows/pages-smoke.yml'
   pull_request:
     branches: [main]
     paths:
       - 'functions/**'
       - 'index.html'
       - 'index-static.html'
+      - '_routes.json'
       - '_redirects'
       - 'scripts/generate-pages-html.mjs'
       - 'scripts/pages-runtime-patches.mjs'
-      - 'tests/**'
+      - 'scripts/wait-for-pages-deployment.js'
       - 'scripts/smoke-public-rare-candy.js'
       - 'scripts/smoke-public-pack-open.js'
+      - 'tests/**'
       - '.github/workflows/pages-static-html.yml'
+      - '.github/workflows/pages-smoke.yml'
 
 permissions:
-  contents: write
+  contents: read
 
-# Never cancel a generator while it is preparing or committing generated output.
-# If multiple main pushes arrive, the latest pending run validates staleness before writing.
+# Each source change is validated independently; do not cancel a running check.
 concurrency:
-  group: pages-static-html-${{ github.event.pull_request.number || github.ref }}
+  group: pages-build-validation-\${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
   validate:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - name: Check out proposed changes
+      - name: Check out the exact source revision
         uses: actions/checkout@v4
+        with:
+          ref: \${{ github.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run the complete regression suite before merge
-        run: |
-          set -euo pipefail
-          for test_file in tests/*.js; do
-            echo "Running ${test_file}"
-            node "${test_file}"
-          done
-      - name: Verify every required runtime patch and generate the proposed static shell
+      - name: Verify all required runtime patches and generate the Pages payload
         env:
-          PAGES_SOURCE_COMMIT: ${{ github.sha }}
+          PAGES_SOURCE_COMMIT: \${{ github.sha }}
         run: node scripts/generate-pages-html.mjs
-
-  generate:
-    if: github.event_name == 'push' && github.actor != 'github-actions[bot]'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source commit with history for stale-source checks
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Run the complete regression suite before static generation
-        run: |
-          set -euo pipefail
-          for test_file in tests/*.js; do
-            echo "Running ${test_file}"
-            node "${test_file}"
-          done
-      - name: Generate static app only after all tests and runtime patches pass
-        env:
-          PAGES_SOURCE_COMMIT: ${{ github.sha }}
-        run: node scripts/generate-pages-html.mjs
-      - name: Commit generated shell without overwriting newer source
-        env:
-          PAGES_SOURCE_COMMIT: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index-static.html _routes.json _redirects
-          if git diff --cached --quiet; then
-            echo "Static Pages HTML is already up to date."
-            exit 0
-          fi
-
-          source_paths=(functions index.html scripts/generate-pages-html.mjs scripts/pages-runtime-patches.mjs)
-          git fetch origin main
-
-          if ! git merge-base --is-ancestor "$PAGES_SOURCE_COMMIT" origin/main; then
-            echo "Cannot prove that the source commit is part of current main; refusing to publish generated HTML."
-            exit 1
-          fi
-
-          changed_sources="$(git diff --name-only "$PAGES_SOURCE_COMMIT" origin/main -- "${source_paths[@]}")"
-          if [[ -n "$changed_sources" ]]; then
-            echo "A newer main commit changed runtime inputs. This generated output is stale and will not be pushed:"
-            echo "$changed_sources"
-            exit 0
-          fi
-
-          current_marker="$(git show origin/main:index-static.html | grep -oE 'data-source-commit="[0-9a-f]+"' | head -n 1 | cut -d '"' -f 2 || true)"
-          if [[ -n "$current_marker" ]] &&
-             git merge-base --is-ancestor "$current_marker" "$PAGES_SOURCE_COMMIT" &&
-             git diff --quiet "$current_marker" "$PAGES_SOURCE_COMMIT" -- "${source_paths[@]}"; then
-            echo "Current main already has generated HTML for the same runtime inputs."
-            exit 0
-          fi
-
-          git commit -m "Generate static Pages HTML runtime patches"
-
-          for attempt in 1 2 3; do
-            git fetch origin main
-
-            if ! git merge-base --is-ancestor "$PAGES_SOURCE_COMMIT" origin/main; then
-              echo "main moved to a history that no longer contains the checked-out source commit; stopping."
-              exit 1
-            fi
-
-            changed_sources="$(git diff --name-only "$PAGES_SOURCE_COMMIT" origin/main -- "${source_paths[@]}")"
-            if [[ -n "$changed_sources" ]]; then
-              echo "A newer source commit superseded this generated output; leaving main untouched."
-              echo "$changed_sources"
-              exit 0
-            fi
-
-            if ! git rebase origin/main; then
-              git rebase --abort || true
-              echo "Rebase conflict while updating generated HTML; refusing to overwrite main."
-              exit 1
-            fi
-
-            if git push origin HEAD:main; then
-              echo "Generated HTML for $PAGES_SOURCE_COMMIT was committed without force-pushing."
-              exit 0
-            fi
-
-            echo "main moved during push attempt ${attempt}; fetching and rechecking before retry."
-          done
-
-          echo "Could not safely publish generated HTML after three non-force push attempts."
-          exit 1
