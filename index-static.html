@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="9332deb9b4f16431622c825d6016b65a4bdf3b03">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="d28a3fecb137dee714604d4ad0555dee1cf35a67">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -930,7 +930,7 @@
             <div id="raid-chat-messages" aria-live="polite" class="h-40 overflow-y-auto rounded-xl bg-slate-50 border border-slate-100 p-3 space-y-2 text-xs"><div class="text-slate-400">まだメッセージはありません。</div></div>
             <div class="flex gap-2"><input id="raid-chat-input" type="text" maxlength="200" placeholder="メッセージを入力（最大200文字）" class="min-w-0 flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs"><button onclick="matsumotoRaid.sendChat()" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-black text-xs">送信</button></div>
           </div>
-          <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 space-y-2"><div class="font-black text-amber-900 text-sm">レイド戦闘は次の実装工程で接続</div><p id="raid-battle-readiness" class="text-[11px] text-amber-800">ルーム・デッキ・チャットを準備できます。共有ボスHPと複数プレイヤーの独立バトル場は未接続のため、まだ戦闘は開始できません。</p><button id="raid-start-button" onclick="matsumotoRaid.startSoloBattle()" disabled class="w-full py-3 rounded-xl bg-slate-300 text-slate-500 font-black text-xs cursor-not-allowed">ソロレイドを開始</button></div>
+          <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 space-y-2"><div class="font-black text-amber-900 text-sm">レイド戦闘の開始</div><p id="raid-battle-readiness" class="text-[11px] text-amber-800">ソロは自分が準備完了になると開始できます。協力は2〜4人が参加して全員準備完了になると、ルーム作成者が開始できます。</p><button id="raid-start-button" onclick="matsumotoRaid.startSoloBattle()" disabled class="w-full py-3 rounded-xl bg-slate-300 text-slate-500 font-black text-xs cursor-not-allowed">ソロレイドを開始</button></div>
           <div class="flex justify-end"><button onclick="matsumotoRaid.leaveRoom()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-black">ルームを離れる</button></div>
         </div>
       </div>
@@ -126418,7 +126418,36 @@ const matsumotoRaidCoop = {
     const previousGuestHandler = matsumotoRaid.handleGuestMessage.bind(matsumotoRaid);
     matsumotoRaid.handleGuestMessage = message => { if (typeof message?.type === "string" && message.type.startsWith("RAID_COOP_")) { this.handleGuestPacket(message); return; } return previousGuestHandler(message); };
     const previousLobbyRender = matsumotoRaid.render.bind(matsumotoRaid);
-    matsumotoRaid.render = () => { previousLobbyRender(); const button = document.getElementById("raid-start-button"); if (button && matsumotoRaid.mode !== "solo") { const ready = matsumotoRaid.isHost && matsumotoRaid.players.length >= 2 && matsumotoRaid.players.length <= 4 && matsumotoRaid.players.every(player => player.connected && player.ready); button.disabled = !ready; button.textContent = "協力レイドを開始"; button.onclick = () => this.startHostBattle(); button.className = "w-full py-3 rounded-xl " + (ready ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-slate-300 text-slate-500 cursor-not-allowed") + " font-black text-xs"; } };
+    matsumotoRaid.render = () => {
+      previousLobbyRender();
+      const button = document.getElementById("raid-start-button");
+      if (!button) return;
+      const readiness = document.getElementById("raid-battle-readiness");
+      if (matsumotoRaid.mode === "solo") {
+        const self = matsumotoRaid.players.find(player => player.id === matsumotoRaid.playerId);
+        const ready = self?.connected === true && self?.ready === true;
+        if (readiness) readiness.textContent = ready ? "ソロ挑戦の準備が完了しました。松本等しいに挑戦できます。" : "デッキを選んで準備完了にすると、ソロレイドを開始できます。";
+        button.disabled = !ready;
+        button.textContent = "ソロレイドを開始";
+        button.onclick = () => matsumotoRaid.startSoloBattle();
+        button.className = "w-full py-3 rounded-xl " + (ready ? "bg-violet-700 hover:bg-violet-800 text-white" : "bg-slate-300 text-slate-500 cursor-not-allowed") + " font-black text-xs";
+        return;
+      }
+      if (matsumotoRaid.mode === "host") {
+        const ready = matsumotoRaid.isHost && matsumotoRaid.players.length >= 2 && matsumotoRaid.players.length <= 4 && matsumotoRaid.players.every(player => player.connected && player.ready);
+        if (readiness) readiness.textContent = ready ? "協力レイドの準備が完了しました。開始できます。" : matsumotoRaid.players.length < 2 ? "協力レイドは2〜4人が参加し、全員が準備完了になると開始できます。" : "参加者全員が準備完了になると、ルーム作成者が協力レイドを開始できます。";
+        button.disabled = !ready;
+        button.textContent = ready ? "協力レイドを開始" : "協力レイド（参加・準備待ち）";
+        button.onclick = () => this.startHostBattle();
+        button.className = "w-full py-3 rounded-xl " + (ready ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-slate-300 text-slate-500 cursor-not-allowed") + " font-black text-xs";
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "ホストの開始を待っています";
+      button.onclick = null;
+      button.className = "w-full py-3 rounded-xl bg-slate-300 text-slate-500 font-black text-xs cursor-not-allowed";
+      if (readiness) readiness.textContent = "ホストが参加者全員の準備完了を確認すると、協力レイドを開始します。";
+    };
   },
   handleHostPacket(senderId, message) {
     if (!matsumotoRaid.isHost || !this.active || !this.state || !message || typeof message !== "object") return;
