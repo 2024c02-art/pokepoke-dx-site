@@ -14,7 +14,7 @@ export function calculateRaidBossHp(baseHp, playerCount) {
   const hp = Number(baseHp);
   if (!Number.isInteger(hp) || hp <= 0) throw new TypeError('Boss HP must be a positive integer.');
   if (![2, 3, 4].includes(Number(playerCount))) throw new RangeError('Co-op raids require 2 to 4 players.');
-  const scaled = hp * Number(playerCount) * 1;
+  const scaled = hp * Number(playerCount);
   if (!Number.isInteger(scaled)) throw new RangeError('The configured boss HP does not produce an integer.');
   return scaled;
 }
