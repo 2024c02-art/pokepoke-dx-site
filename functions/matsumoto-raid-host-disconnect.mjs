@@ -461,7 +461,7 @@ export function patchMatsumotoRaidHostDisconnect(html) {
   const second = first < 0 ? -1 : html.indexOf(anchor, first + anchor.length);
   const count = first < 0 ? 0 : second < 0 ? 1 : 2;
   if (count !== 1) throw new Error('Expected one host disconnect runtime anchor; found ' + count + '.');
-  const patched = html.replace(anchor, HOST_DISCONNECT_RUNTIME + '\\n\\n' + anchor);
+  const patched = html.replace(anchor, HOST_DISCONNECT_RUNTIME + '\n\n' + anchor);
   return patched.replace('</head>', '<meta name="matsumoto-raid-host-disconnect" content="' + PATCH_MARKER + '"></head>');
 }
 
