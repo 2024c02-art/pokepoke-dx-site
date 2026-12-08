@@ -18,8 +18,10 @@ const assert = require('node:assert/strict');
   assert.equal(calculateRaidBossHp(500, 4), 2000, 'four players use 4x HP after the global doubling change');
   assert.throws(() => calculateRaidBossHp(500, 1), /2 to 4 players/,
     'the co-op HP calculator must reject solo mode');
-  assert.throws(() => calculateRaidBossHp(501, 3), /integer/,
-    'the HP calculator must not silently round an unsupported fractional HP');
+  assert.equal(calculateRaidBossHp(501, 3), 1503,
+    'integer base HP must scale exactly by the doubled three-player multiplier');
+  assert.throws(() => calculateRaidBossHp(500.5, 3), /positive integer/,
+    'the HP calculator must reject a fractional base-card HP value');
 
   const players = [
     { id: 'p3', name: 'Player 3', joinedAt: 30 },
