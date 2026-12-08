@@ -5,7 +5,6 @@ export function selectRaidHostSuccessor(state, oldHostId, roomPlayers = []) {
   const roster = new Map((Array.isArray(roomPlayers) ? roomPlayers : []).map(player => [String(player.id), player]));
   const candidates = state.players
     .filter(player => player && player.id !== oldHostId && player.alive === true && player.withdrawn !== true)
-    .filter(player => !roster.has(player.id) || roster.get(player.id)?.connected !== false)
     .sort((a, b) => (Number(a.joinedAt) || 0) - (Number(b.joinedAt) || 0));
   return candidates[0] || null;
 }
@@ -16,7 +15,6 @@ function selectRaidHostSuccessor(state, oldHostId, roomPlayers = []) {
   const roster = new Map((Array.isArray(roomPlayers) ? roomPlayers : []).map(player => [String(player.id), player]));
   return state.players
     .filter(player => player && player.id !== oldHostId && player.alive === true && player.withdrawn !== true)
-    .filter(player => !roster.has(player.id) || roster.get(player.id)?.connected !== false)
     .sort((a, b) => (Number(a.joinedAt) || 0) - (Number(b.joinedAt) || 0))[0] || null;
 }
 
@@ -213,6 +211,8 @@ matsumotoRaidCoop.transferHostAfterUnexpectedDisconnect = function() {
   battle.actionLocked = true;
   battle.currentSide = "raid-spectator";
   battle.render();
+  this.hostLossPaused = false;
+  this.hostLossRole = null;
   matsumotoRaid.isHost = false;
   matsumotoRaid.mode = "former-host";
   const peer = matsumotoRaid.peer;
@@ -419,10 +419,14 @@ matsumotoRaid.handleHostMessage = (connection, message) => {
   if (message?.type === "RAID_HELLO" && matsumotoRaidCoop.active && matsumotoRaid.isHost) {
     const player = matsumotoRaidCoop.findPlayer(connection?.peer);
     if (player) player.connected = true;
-    try {
-      connection.send({ type: "RAID_COOP_HOST_RESUME", state: matsumotoRaidCoop.clone(matsumotoRaidCoop.state) });
-    } catch (error) {}
-    matsumotoRaidCoop.publishState();
+    if (matsumotoRaidCoop.hostLossPaused && matsumotoRaidCoop.hostLossRole === "host") {
+      matsumotoRaidCoop.resumeHostAfterReconnect();
+    } else {
+      try {
+        connection.send({ type: "RAID_COOP_HOST_RESUME", state: matsumotoRaidCoop.clone(matsumotoRaidCoop.state) });
+      } catch (error) {}
+      matsumotoRaidCoop.publishState();
+    }
   }
 };
 
