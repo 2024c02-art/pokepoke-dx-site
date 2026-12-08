@@ -51,7 +51,7 @@ export function patchMatsumotoRaidSoloBattle(html) {
       '    if (!deck) return;',
       '    const bossCard = CARD_MAP["custom_matsumoto_hitotoshii"];',
       '    if (!bossCard || !Number.isFinite(Number(bossCard.hp)) || Number(bossCard.hp) <= 0) { ui.toast("松本等しいのカードデータを読み込めませんでした。"); return; }',
-      '    const bossHp = Math.max(1, Math.floor(Number(bossCard.hp) * 0.5));',
+      '    const bossHp = Math.max(1, Math.floor(Number(bossCard.hp)));',
       '    battle.startBattle({ mode: "raid", playerCustomDeck: deck.cards, playerEnergyTypes: deck.energies, playerDeckName: deck.name, raidBossHP: bossHp, raidPlayerCount: 1, oppCustomDeck: [], oppEnergies: ["Colorless"], oppName: "松本等しい", cpuDifficulty: "expert", isOnlineP2P: false });',
       '  },',
       '  leaveRoom() { if (this.isHost && this.players.some(item => item.id !== this.playerId && item.connected)) {'
