@@ -48,8 +48,8 @@ const CARD_DEFINITION = [
   '        },',
   '        {',
   "          name: 'お祭り男', cost: ['Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless'], damage: 999,",
-  "          text: '相手のバトルポケモンに999ダメージ。さらに、相手のベンチポケモンそれぞれについて70%の確率で100ダメージ。',",
-  '          genericEffect: { randomOpponentBenchDamage: 100, randomOpponentBenchDamageChance: 0.7 }',
+  "          text: '70%の確率でワザが発動する。発動した場合、相手のバトルポケモンに999ダメージ。さらに、相手のベンチポケモンそれぞれについて25%の確率で100ダメージ。',",
+  '          genericEffect: { attackActivationChance: 0.7, randomOpponentBenchDamage: 100, randomOpponentBenchDamageChance: 0.25 }',
   '        }',
   '      ]',
   '    });',
@@ -124,6 +124,19 @@ const BATTLE_HELPERS = [
   '        return true;',
   '      },',
   '',
+  '      resolveAttackActivationChance(side, attack, choice = null) {',
+  "        const chance = Number(attack?.genericEffect?.attackActivationChance);",
+  "        if (!Number.isFinite(chance) || chance <= 0 || chance >= 1 || choice?.attackActivationResolved) return { activated: true, choice };",
+  "        const activated = Math.random() < chance;",
+  "        this.log('ワザ「' + String(attack.name || 'ワザ') + '」の発動判定（' + Math.round(chance * 100) + '%）：' + (activated ? '成功！' : '失敗！'));",
+  "        const resolvedChoice = { ...(choice || {}), attackActivationResolved: true };",
+  '        if (!activated) {',
+  "          if (side === 'player') this.endTurn();",
+  "          else { this.turn++; this.startTurn('player'); }",
+  '        }',
+  '        return { activated, choice: resolvedChoice };',
+  '      },',
+  ''
   '      reflectMatsumotoDamage(side, target, attacker, amount) {',
   "        if (!target || target.cardId !== '" + CARD_ID + "' || !attacker || !Number.isFinite(Number(amount)) || Number(amount) <= 0) return 0;",
   '        const receivedDamage = Math.floor(Number(amount));',
@@ -474,6 +487,30 @@ export function patchMatsumotoHitotoshiiCard(html) {
     "<button onclick=\"deckBuilder.craftCard('${c.id}')\" class=\"px-2 py-0.5 rounded bg-fuchsia-600 text-white text-[10px] font-black\">交換 ${c.rarityEstimated ? 100 : (costMap[c.rarity] || 100)}P</button>",
     "<button ${c.id === '" + CARD_ID + "' ? 'disabled aria-disabled=\"true\"' : `onclick=\"deckBuilder.craftCard('${c.id}')\"`} class=\"px-2 py-0.5 rounded ${c.id === '" + CARD_ID + "' ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-fuchsia-600 text-white'} text-[10px] font-black\">${c.id === '" + CARD_ID + "' ? 'コード入力限定' : `交換 ${c.rarityEstimated ? 100 : (costMap[c.rarity] || 100)}P`}</button>",
     'private card pack-point redemption button'
+  );
+  patched = replaceExactlyOnce(
+    patched,
+    [
+      '        if (isGenomeHack) {',
+      '          atk = (CARD_MAP[opp.active.cardId].attacks || [])[copiedAttackIdx];',
+      "          if (!atk || atk.fx === 'genome') return;",
+      '        }',
+      '',
+      '        // Single-target and bench-target attacks: the player chooses the target; CPU prefers a likely KO.'
+    ].join('\\n'),
+    [
+      '        if (isGenomeHack) {',
+      '          atk = (CARD_MAP[opp.active.cardId].attacks || [])[copiedAttackIdx];',
+      "          if (!atk || atk.fx === 'genome') return;",
+      '        }',
+      '',
+      '        const activationResult = this.resolveAttackActivationChance(side, atk, choice);',
+      '        if (!activationResult.activated) return;',
+      '        choice = activationResult.choice;',
+      '',
+      '        // Single-target and bench-target attacks: the player chooses the target; CPU prefers a likely KO.'
+    ].join('\\n'),
+    'Matsumoto attack-level activation check'
   );
   return patched;
 }
