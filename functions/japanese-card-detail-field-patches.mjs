@@ -6365,6 +6365,18 @@ const japaneseCardDetailFieldPatches = {
     replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"],
     attacks: [{ name: "れんぞくずつき", cost: { "無": 3 }, damage: "70×", effect: "ウラが出るまでコインを投げ、オモテの数×70ダメージ。" }]
   },
+  "A4-151": {
+    nameJa: "エレメンタルつけかえ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分のベンチポケモンから炎または水または雷エネルギーを1個選び、バトルポケモンにつけ替える。"
+  },
+  "A4-152": {
+    nameJa: "ゼニガメじょうろ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "相手のバトルポケモンから炎エネルギーを1個トラッシュ。"
+  },
 
 };
 
