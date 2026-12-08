@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
   const { patchMatsumotoHitotoshiiCard } = await import('../functions/matsumoto-hitotoshii-card.mjs');
   const { patchMatsumotoRaidLobby } = await import('../functions/matsumoto-raid-lobby.mjs');
   const { patchMatsumotoRaidSoloBattle } = await import('../functions/matsumoto-raid-solo-battle.mjs');
+  const { patchMatsumotoRaidCoopBattle } = await import('../functions/matsumoto-raid-coop-battle.mjs');
   const source = fs.readFileSync('index.html', 'utf8');
   const withMatsumotoCard = patchMatsumotoHitotoshiiCard(source);
   const withLobby = patchMatsumotoRaidLobby(withMatsumotoCard);
@@ -36,6 +37,18 @@ const assert = require('node:assert/strict');
   assert.match(patched, /classList\.toggle\('hidden', !!this\.raidConfig\)/, 'normal three-point UI must be hidden during raids');
   assert.match(patched, /Matsumoto Raid solo battle patch v1/, 'the solo patch marker must be present');
   assert.equal(patchMatsumotoRaidSoloBattle(patched), patched, 'solo raid patch must be idempotent');
+  const withCoopRuntime = patchMatsumotoRaidCoopBattle(patched);
+  assert.match(withCoopRuntime, /if \(matsumotoRaid\.mode === "solo"\)/,
+    'the final co-op render wrapper must preserve a dedicated solo mode branch');
+  assert.match(withCoopRuntime, /button\.onclick = \(\) => matsumotoRaid\.startSoloBattle\(\)/,
+    'the solo branch must always reset the start-button handler to the solo launcher');
+  assert.match(withCoopRuntime, /button\.onclick = \(\) => this\.startHostBattle\(\)/,
+    'only co-op host mode may bind the co-op battle launcher');
+  assert.match(withCoopRuntime, /協力レイドは2〜4人が参加し/,
+    'the co-op lobby must explain its participant requirement rather than claim the engine is unimplemented');
+  assert.equal(patchMatsumotoRaidCoopBattle(withCoopRuntime), withCoopRuntime,
+    'co-op patch must remain idempotent after the solo integration patch');
+
 
   console.log('Matsumoto Raid solo battle regression passed.');
 })().catch(error => {
