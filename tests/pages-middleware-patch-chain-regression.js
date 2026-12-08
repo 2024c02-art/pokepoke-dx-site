@@ -120,13 +120,15 @@ const assert=require('node:assert/strict');
     'the static patch registry must retain the Time Recall patch module');
   assert.ok(registry.includes('patchAttackEffectInitializationOrder'),
     'the static patch registry must include the generic attack effect initialization fix');
+  assert.ok(registry.includes('patchMatsumotoRaidLobby'),
+    'the static patch registry must include the Matsumoto Raid lobby foundation');
   assert.ok(registry.includes('patchMatsumotoHitotoshiiCard'),
     'the static patch registry must include the private Matsumoto Hitoshii special card');
   assert.ok(registry.includes('patchAttackTargetChoicePrompt'),
     'the static patch registry must preserve attack target selection when attack status is guarded');
   assert.ok(registry.includes('patchBenchDamageFormula'),
     'the static patch registry must retain the exclusive Bench damage formula correction');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,51,
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,52,
     'the static patch registry must retain all 51 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
