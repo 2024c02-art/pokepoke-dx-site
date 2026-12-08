@@ -467,6 +467,19 @@ export function patchMatsumotoHitotoshiiCard(html) {
     throw new Error('Expected one battle object marker anchor.');
   }
   patched = patched.replace(battleAnchor, battleAnchor + '\n      ' + PATCH_MARKER);
+  patched = replaceExactlyOnce(
+    patched,
+    "      craftCard(id) {\n        const c = CARD_MAP[id];",
+    "      craftCard(id) {\n        const c = CARD_MAP[id];\n        if (!c) { ui.toast('カードデータを読み込めませんでした。図鑑を再読み込みしてください'); return; }\n        if (c.id === '" + CARD_ID + "') {\n          ui.toast('松本等しいは専用コード入力限定のため、パックポイントでは交換できません');\n          return;\n        }",
+    'private card pack-point redemption guard'
+  );
+
+  patched = replaceExactlyOnce(
+    patched,
+    "<button onclick=\"deckBuilder.craftCard('${c.id}')\" class=\"px-2 py-0.5 rounded bg-fuchsia-600 text-white text-[10px] font-black\">交換 ${c.rarityEstimated ? 100 : (costMap[c.rarity] || 100)}P</button>",
+    "<button ${c.id === '" + CARD_ID + "' ? 'disabled aria-disabled=\"true\"' : `onclick=\"deckBuilder.craftCard('${c.id}')\"`} class=\"px-2 py-0.5 rounded ${c.id === '" + CARD_ID + "' ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-fuchsia-600 text-white'} text-[10px] font-black\">${c.id === '" + CARD_ID + "' ? 'コード入力限定' : `交換 ${c.rarityEstimated ? 100 : (costMap[c.rarity] || 100)}P`}</button>",
+    'private card pack-point redemption button'
+  );
   return patched;
 }
 
