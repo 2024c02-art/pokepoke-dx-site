@@ -249,7 +249,7 @@ export function patchMatsumotoHitotoshiiCard(html) {
   patched = replaceExactlyOnce(
     patched,
     '        if (!Number.isInteger(points) || points < 0 || points > 3) return null;',
-    "        const victoryTargetIncrease = Number(board.victoryTargetIncrease || 0);\n        if (!Number.isInteger(points) || points < 0 || points > 8 || ![0, 3].includes(victoryTargetIncrease)) return null;",
+    "        const victoryTargetIncrease = Number(board.victoryTargetIncrease || 0);\n        if (!Number.isInteger(points) || points < 0 || points > 6 || ![0, 3].includes(victoryTargetIncrease)) return null;",
     'remote point and victory-target validation'
   );
 
