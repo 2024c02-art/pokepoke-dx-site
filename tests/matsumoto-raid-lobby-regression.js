@@ -35,7 +35,7 @@ const assert = require('node:assert/strict');
   assert.match(runtime, /RAID_READY/, 'ready-state updates must be synchronized');
   assert.match(runtime, /RAID_CHAT/, 'room chat messages must be synchronized');
   assert.match(runtime, /slice\(0, 200\)/, 'chat messages must be length-limited');
-  assert.match(runtime, /Matsumoto Raid lobby runtime patch v1/, 'the patch marker must be present for idempotent application');
+  assert.match(patched, /Matsumoto Raid lobby runtime patch v1/, 'the patch marker must be present for idempotent application');
 
   assert.equal(patchMatsumotoRaidLobby(patched), patched, 'applying the raid patch twice must be idempotent');
 
