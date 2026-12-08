@@ -13,9 +13,9 @@ const assert = require('node:assert/strict');
     patchMatsumotoRaidCoopBattle
   } = await import('../functions/matsumoto-raid-coop-battle.mjs');
 
-  assert.equal(calculateRaidBossHp(500, 2), 500, 'two players use the normal 500 HP');
-  assert.equal(calculateRaidBossHp(500, 3), 750, 'three players use 1.5x HP');
-  assert.equal(calculateRaidBossHp(500, 4), 1000, 'four players use 2x HP');
+  assert.equal(calculateRaidBossHp(500, 2), 1000, 'two players use 2x the normal 500 HP after the global doubling change');
+  assert.equal(calculateRaidBossHp(500, 3), 1500, 'three players use 3x HP after the global doubling change');
+  assert.equal(calculateRaidBossHp(500, 4), 2000, 'four players use 4x HP after the global doubling change');
   assert.throws(() => calculateRaidBossHp(500, 1), /2 to 4 players/,
     'the co-op HP calculator must reject solo mode');
   assert.throws(() => calculateRaidBossHp(501, 3), /integer/,
