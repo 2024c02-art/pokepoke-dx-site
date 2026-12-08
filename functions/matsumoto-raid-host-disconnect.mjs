@@ -272,6 +272,7 @@ matsumotoRaidCoop.promoteToSuccessorAfterHostLoss = function() {
 
 matsumotoRaidCoop.handleHostLossExpired = function() {
   if (!this.hostLossPaused || !this.active || this.finalized) return;
+  this.clearHostLossTimers();
   if (this.hostLossRole === "host" && matsumotoRaid.isHost) {
     this.transferHostAfterUnexpectedDisconnect();
     return;
@@ -299,6 +300,7 @@ matsumotoRaidCoop.pauseGuestForHostPacket = function(message) {
   if (oldConnection?.open) {
     try { oldConnection.close(); } catch (error) {}
   }
+  this.onHostTransportLost("host-pause");
 };
 
 matsumotoRaidCoop.watchRaidHostPeer = function(peer) {
