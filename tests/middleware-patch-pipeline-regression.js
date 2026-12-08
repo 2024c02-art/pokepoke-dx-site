@@ -62,6 +62,21 @@ const assert = require('node:assert/strict');
     'card image loader must prioritize the supplied private artwork');
   assert.ok(fs.existsSync('images/matsumoto-hitotoshii.jpg'),
     'the static Matsumoto artwork file must be present');
+  const craftCardStart = html.indexOf('      craftCard(id) {');
+  const craftCardEnd = html.indexOf('\n      },', craftCardStart);
+  assert.ok(craftCardStart >= 0 && craftCardEnd > craftCardStart,
+    'the point-exchange action must remain available for ordinary cards');
+  const craftCardMethod = html.slice(craftCardStart, craftCardEnd);
+  const privateCardGuard = craftCardMethod.indexOf("if (c.id === 'custom_matsumoto_hitotoshii')");
+  const pointDeduction = craftCardMethod.indexOf('const useSetPoints');
+  assert.ok(privateCardGuard >= 0 && pointDeduction > privateCardGuard,
+    'Matsumoto must be rejected before any pack points are deducted');
+  assert.match(craftCardMethod, /パックポイントでは交換できません/,
+    'the direct exchange path must explain why the private card cannot be redeemed');
+  assert.match(html, /c\.id === 'custom_matsumoto_hitotoshii' \? 'disabled aria-disabled="true"'/,
+    'the Matsumoto exchange button must be disabled in the Pokédex');
+  assert.match(html, /コード入力限定/,
+    'the disabled exchange control must explain that Matsumoto is code-only');
 
   assert.ok(html.includes("name: '良かったこの距離で', cost: ['Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless', 'Colorless'], damage: 0"),
     'Yokatta Kono Kyori de must require exactly six Colorless Energy');
