@@ -646,6 +646,15 @@ matsumotoRaid.closeNetwork = () => {
 };
 `;
 
+const RUNTIME_HELPERS =
+  "const RAID_CARD_ID = " + JSON.stringify(RAID_CARD_ID) + ";\n" +
+  "const VALID_ACTION_TIMES = " + JSON.stringify(VALID_ACTION_TIMES) + ";\n\n" +
+  calculateRaidBossHp.toString() + "\n\n" +
+  createRaidCoopState.toString() + "\n\n" +
+  advanceRaidCoopTurn.toString() + "\n\n" +
+  advanceRaidCoopRound.toString() + "\n\n" +
+  transferRaidHostState.toString();
+
 export function patchMatsumotoRaidCoopBattle(html) {
   if (typeof html !== 'string') throw new TypeError('Expected HTML source text.');
   if (html.includes(PATCH_MARKER)) return html;
@@ -658,7 +667,7 @@ export function patchMatsumotoRaidCoopBattle(html) {
   patched = replaceExactlyOnce(
     patched,
     "    window.addEventListener('DOMContentLoaded', () => {",
-    RUNTIME + "\n\n" + advanceRaidCoopTurn.toString() + "\n\n" + transferRaidHostState.toString() + "\n\n" + HOST_MIGRATION_RUNTIME + "\n\n    window.addEventListener('DOMContentLoaded', () => {",
+    RUNTIME_HELPERS + "\n\n" + RUNTIME + "\n\n" + HOST_MIGRATION_RUNTIME + "\n\n    window.addEventListener('DOMContentLoaded', () => {",
     'co-op raid battle runtime'
   );
   return patched.replace('</head>', '<meta name="matsumoto-raid-coop" content="' + PATCH_MARKER + '"></head>');
