@@ -167,14 +167,15 @@ const assert=require('node:assert/strict');
 
   {
     const player={hand:['A4-151'],discard:[],active:{energies:[]},bench:[{cardId:'test',energies:['Fire']}]};
+    player.itemBlockedUntilTurn=4;
     const battle={p:player,o:{},turn:4,over:false,actionLocked:false,isOnlineP2P:false,
       log(){},render(){},syncToPeer(){}};
     assert.equal(moveEnergy.call(battle,'player',0,'Fire',0),false,
       'the transfer helper must obey the current Item lock');
+    player.itemBlockedUntilTurn=0;
     battle.actionLocked=true;
-    player.itemBlockedUntilTurn=4;
     assert.equal(moveEnergy.call(battle,'player',0,'Fire',0),false,
-      'the transfer helper must not bypass an Item lock');
+      'the transfer helper must also reject an action-locked board');
     assert.deepEqual(player.hand,['A4-151'],'a blocked transfer must leave the Item in hand');
   }
 
