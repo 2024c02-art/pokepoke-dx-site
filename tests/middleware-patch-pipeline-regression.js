@@ -110,6 +110,8 @@ const assert = require('node:assert/strict');
     'the victory-target calculation must cap this card\'s increase at three');
   assert.ok(html.includes('![0, 3].includes(victoryTargetIncrease)'),
     'online synchronization must accept the new three-point increase');
+  assert.ok(html.includes('points > 6'),
+    'online synchronization must reject point totals above the new six-point victory limit');
   assert.ok(html.includes('このポケモンをバトル場に出したとき、必ず発動する。このポケモンはにげられず、自分が勝利するために必要なポイント数が3増える。'),
     'the card text must describe the guaranteed trigger and +3 victory requirement');
   assert.ok(html.includes('matsumotoRetreatLocked'),
