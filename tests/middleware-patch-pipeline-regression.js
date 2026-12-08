@@ -6,8 +6,8 @@ const assert = require('node:assert/strict');
 (async () => {
   const { HTML_RUNTIME_PATCHES } = await import('../scripts/pages-runtime-patches.mjs');
 
-  assert.equal(HTML_RUNTIME_PATCHES.length, 53,
-    'the production runtime registry must contain the expected 53 registered patches');
+  assert.equal(HTML_RUNTIME_PATCHES.length, 54,
+    'the production runtime registry must contain the expected 54 registered patches');
   assert.equal(new Set(HTML_RUNTIME_PATCHES.map(([name]) => name)).size, HTML_RUNTIME_PATCHES.length,
     'every registered runtime patch must have a unique name');
   let html = fs.readFileSync('index.html', 'utf8');
@@ -24,7 +24,7 @@ const assert = require('node:assert/strict');
   }
 
   assert.deepEqual(failures, [],
-    'All 53 registered Pages runtime patches must apply in the exact production order');
+    'All 54 registered Pages runtime patches must apply in the exact production order');
 
   assert.match(html, /card verification and playability separation v1/,
     'the card verification fix must be present after the full middleware patch chain');
@@ -54,7 +54,7 @@ const assert = require('node:assert/strict');
 
 
   assert.ok(html.includes('custom_matsumoto_hitotoshii'), 'the private special card must be included in the card catalogue');
-  assert.ok(html.includes('5554dd98ba57c48ac9b8ee353a8e8644e84d45736b914119aaff975b1a387a79'),
+  assert.ok(html.includes('5554dd98ba57c48ac9b8ee354a8e8644e84d45736b914119aaff975b1a387a79'),
     'only the SHA-256 digest of the private redemption code may be embedded');
   assert.ok(html.includes("customImageUrl: '/images/matsumoto-hitotoshii.jpg'"),
     'Matsumoto must reference the supplied image');
