@@ -33,7 +33,6 @@ import { patchRareCandyCrossSetPreload } from '../functions/rare-candy-cross-set
 import { patchGiratinaExCardData } from '../functions/giratina-ex-card-data.mjs';
 import { patchCardVerificationPlayability } from '../functions/card-verification-playability.mjs';
 import { patchIlimaKaiIonoTrainers } from '../functions/ilima-kai-iono-trainers.mjs';
-// Keep attack effect and defending-protection snapshots initialized before their first runtime reads.
 import { patchAttackEffectInitializationOrder } from '../functions/attack-effect-initialization-order.mjs';
 import { patchBenchDamageFormula } from '../functions/bench-damage-formula.mjs';
 import { patchBattleAttackAvailability } from '../functions/battle-attack-availability.mjs';
@@ -55,6 +54,7 @@ import { patchMatsumotoRaidSoloBattle } from '../functions/matsumoto-raid-solo-b
 import { patchMatsumotoRaidCoopBattle } from '../functions/matsumoto-raid-coop-battle.mjs';
 import { patchMatsumotoRaidBerryItems } from '../functions/matsumoto-raid-berry-items.mjs';
 import { patchMatsumotoRaidHostDisconnect } from '../functions/matsumoto-raid-host-disconnect.mjs';
+import { patchMatsumotoRaidParticipantDisconnect } from '../functions/matsumoto-raid-player-disconnect.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -106,12 +106,12 @@ export const HTML_RUNTIME_PATCHES = [
     ['coin-gated Energy Zone attachment', patchCoinEnergyAttachment],
     ['Moltres ex three-coin Bench Energy distribution', patchMoltresThreeCoinEnergyDistribution],
     ['attack target choice prompt preservation', patchAttackTargetChoicePrompt],
-    // Apply filter memoization last so earlier runtime patches can still replace the original render filter.
     ['cached deck-builder card filtering', patchDeckBuilderFilterCache],
     ['private Matsumoto Hitoshii special card', patchMatsumotoHitotoshiiCard],
     ['Matsumoto Raid lobby', patchMatsumotoRaidLobby],
     ['Matsumoto Raid solo battle', patchMatsumotoRaidSoloBattle],
     ['Matsumoto Raid co-op battle', patchMatsumotoRaidCoopBattle],
     ['Matsumoto Raid dual berry equipment', patchMatsumotoRaidBerryItems],
-    ['Matsumoto Raid host disconnect recovery', patchMatsumotoRaidHostDisconnect]
+    ['Matsumoto Raid host disconnect recovery', patchMatsumotoRaidHostDisconnect],
+    ['Matsumoto Raid participant disconnect recovery', patchMatsumotoRaidParticipantDisconnect]
   ];
