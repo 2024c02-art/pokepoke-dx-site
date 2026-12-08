@@ -69,6 +69,7 @@ const RAID_PANEL = [
 ].join('\n');
 
 const RUNTIME = [
+  '/* Matsumoto Raid lobby runtime patch v1 */',
   'const matsumotoRaid = {',
   '  peer: null, conn: null, isHost: false, mode: "idle", roomCode: "", playerId: "", players: [], connections: new Map(), settings: { actionTime: 60 }, chatMessages: [],',
   '  open() { app.switchScreen("lobby"); onlineLobby.setTab("raid"); this.populateDeckSelect(); this.render(); const input = document.getElementById("raid-chat-input"); if (input) input.onkeydown = event => { if (event.key === "Enter") this.sendChat(); }; },',
