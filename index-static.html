@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="92c53a16393f3dcc829f0e7a57af0e4398051a46">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="9332deb9b4f16431622c825d6016b65a4bdf3b03">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -657,7 +657,7 @@
     @media (max-width: 640px) { .pack-reveal-single-stage { min-height: 21rem; } .pack-reveal-card-face .pk-card { transform: scale(1.38); } .pack-reveal-bulk-grid:not(.hidden) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .42rem; padding: .45rem; max-height: 58vh; } #pack-opening-results-grid { gap: .42rem; } }
     @media (prefers-reduced-motion: reduce) { #swipe-pack-box, #swipe-pack-box.pack-ripping, .pack-reveal-back, .pack-reveal-card-face, .pack-reveal-bulk-card, #pack-ten-stage .anim-pack-pop { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
   </style>
-<meta name="matsumoto-raid-lobby" content="v1"><meta name="matsumoto-raid-solo" content="Matsumoto Raid solo battle patch v1"><meta name="matsumoto-raid-coop" content="Matsumoto Raid coop battle patch v1"><meta name="matsumoto-raid-berries" content="Matsumoto Raid dual berry equipment patch v1"><meta name="matsumoto-raid-host-disconnect" content="Matsumoto Raid 60-second host recovery patch v1"></head>
+<meta name="matsumoto-raid-lobby" content="v1"><meta name="matsumoto-raid-solo" content="Matsumoto Raid solo battle patch v1"><meta name="matsumoto-raid-coop" content="Matsumoto Raid coop battle patch v1"><meta name="matsumoto-raid-berries" content="Matsumoto Raid dual berry equipment patch v1"><meta name="matsumoto-raid-host-disconnect" content="Matsumoto Raid 60-second host recovery patch v1"><meta name="matsumoto-raid-participant-disconnect" content="Matsumoto Raid participant 60-second reconnect patch v1"></head>
 <body class="flex flex-col min-h-screen">
 
   <!-- トップナビゲーション -->
@@ -126821,7 +126821,7 @@ matsumotoRaidCoop.openTransferredHostPeer = function(attempt) {
 
 matsumotoRaidCoop.reconnectTransferredGuest = function(attempt) {
   if (matsumotoRaid.isHost || matsumotoRaid.mode !== "guest" || !matsumotoRaid.peer) return;
-  if (attempt >= 180) {
+  if (attempt >= 120) {
     const status = document.getElementById("raid-room-status");
     if (status) status.textContent = "新しいホストへの再接続に失敗しました。招待コードを確認してください。";
     return;
@@ -127342,6 +127342,184 @@ matsumotoRaidCoop.startHostBattle = function() {
   return result;
 };
 
+
+/* Matsumoto Raid participant 60-second reconnect patch v1 */
+matsumotoRaidCoop.participantDisconnectTimers = new Map();
+matsumotoRaidCoop.clearParticipantDisconnectTimer = function(playerId) {
+  const id = String(playerId || ""); const timer = this.participantDisconnectTimers.get(id);
+  if (timer) clearTimeout(timer); this.participantDisconnectTimers.delete(id);
+};
+matsumotoRaidCoop.clearParticipantDisconnectTimers = function() {
+  for (const timer of this.participantDisconnectTimers.values()) clearTimeout(timer);
+  this.participantDisconnectTimers.clear();
+};
+matsumotoRaidCoop.handleParticipantTransportLost = function(playerId) {
+  const id = String(playerId || "");
+  if (!matsumotoRaid.isHost || !this.active || !this.state || this.finalized) return false;
+  const player = this.findPlayer(id); if (!player || !player.alive) return false;
+  player.connected = false;
+  const lobbyPlayer = matsumotoRaid.players.find(item => item.id === id || item.peerId === id);
+  if (lobbyPlayer) { lobbyPlayer.connected = false; lobbyPlayer.ready = false; }
+  if (this.participantDisconnectTimers.has(id)) return true;
+  const deadline = Date.now() + 60000;
+  const timer = setTimeout(() => this.expireParticipantTransportLoss(id, deadline), 60000);
+  this.participantDisconnectTimers.set(id, timer);
+  this.publishState(); matsumotoRaid.render();
+  return true;
+};
+matsumotoRaidCoop.expireParticipantTransportLoss = function(playerId, deadline) {
+  const id = String(playerId || "");
+  this.clearParticipantDisconnectTimer(id);
+  if (!matsumotoRaid.isHost || !this.active || !this.state || this.finalized) return false;
+  const player = this.findPlayer(id);
+  if (!player || !player.alive || player.connected === true) return false;
+  this.state = expireRaidParticipantState(this.state, id, Math.random());
+  const lobbyPlayer = matsumotoRaid.players.find(item => item.id === id || item.peerId === id);
+  if (lobbyPlayer) { lobbyPlayer.connected = false; lobbyPlayer.ready = false; }
+  if (this.state.phase === "finished" && this.state.result === "lose") { this.finishRaid("lose"); return true; }
+  if (previousPhase === "player" && this.state.phase === "boss" && !this.state.bossTargetId) { this.startBossTurn(); return true; }
+  this.publishState(); matsumotoRaid.render();
+  return true;
+};
+matsumotoRaidCoop.restoreParticipantTransport = function(playerId) {
+  const id = String(playerId || ""); this.clearParticipantDisconnectTimer(id);
+  const player = this.findPlayer(id);
+  if (player) player.connected = true;
+};
+
+const originalBindRaidHostConnectionForParticipantRecovery = matsumotoRaid.bindHostConnection.bind(matsumotoRaid);
+matsumotoRaid.bindHostConnection = function(connection) {
+  if (connection && typeof connection.on === "function") {
+    connection.on("close", () => {
+      if (this.connections.get(connection.peer) === connection) matsumotoRaidCoop.handleParticipantTransportLost(connection.peer);
+    });
+    connection.on("error", () => {
+      if (this.connections.get(connection.peer) === connection) matsumotoRaidCoop.handleParticipantTransportLost(connection.peer);
+    });
+  }
+  return originalBindRaidHostConnectionForParticipantRecovery(connection);
+};
+
+const originalRaidHostMessageForParticipantRecovery = matsumotoRaid.handleHostMessage.bind(matsumotoRaid);
+matsumotoRaid.handleHostMessage = (connection, message) => {
+  const playerId = String(connection?.peer || message?.playerId || "");
+  if (message?.type === "RAID_HELLO" && matsumotoRaid.isHost && matsumotoRaidCoop.active) {
+    matsumotoRaidCoop.restoreParticipantTransport(playerId);
+  }
+  const result = originalRaidHostMessageForParticipantRecovery(connection, message);
+  if (message?.type === "RAID_HELLO" && matsumotoRaid.isHost && matsumotoRaidCoop.active) {
+    matsumotoRaidCoop.publishState();
+  }
+  return result;
+};
+
+const originalRaidApplyStateForParticipantRecovery = matsumotoRaidCoop.applyState.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.applyState = function(state) {
+  const result = originalRaidApplyStateForParticipantRecovery(state);
+  const local = this.findPlayer(this.localPlayerId);
+  if (this.active && local && !local.alive) {
+    this.localTurnActive = false; this.bossActionInProgress = false; this.stopActionTimer();
+    battle.over = false; battle.actionLocked = true; battle.currentSide = "raid-spectator"; battle.render();
+  }
+  return result;
+};
+
+const originalRaidFinishForParticipantRecovery = matsumotoRaidCoop.finishRaid.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.finishRaid = function(result) { this.clearParticipantDisconnectTimers(); return originalRaidFinishForParticipantRecovery(result); };
+const originalRaidLocalResultForParticipantRecovery = matsumotoRaidCoop.finishLocalResult.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.finishLocalResult = function(result, eligibleIds) { this.clearParticipantDisconnectTimers(); return originalRaidLocalResultForParticipantRecovery(result, eligibleIds); };
+const originalRaidResetRoomForParticipantRecovery = matsumotoRaid.resetRoom.bind(matsumotoRaid);
+matsumotoRaid.resetRoom = function() { matsumotoRaidCoop.clearParticipantDisconnectTimers(); return originalRaidResetRoomForParticipantRecovery(); };
+
+matsumotoRaidCoop.localPeerLossActive = false;
+matsumotoRaidCoop.localPeerExpired = false;
+matsumotoRaidCoop.localPeerLossRemainingMs = null;
+matsumotoRaidCoop.localPeerLossTimer = null;
+matsumotoRaidCoop.pauseForLocalPeerLoss = function(peer) {
+  if (!this.active || this.finalized || matsumotoRaid.isHost || this.localPeerLossActive) return false;
+  this.localPeerLossActive = true;
+  this.localPeerLossRemainingMs = this.localTurnActive && Number.isFinite(Number(this.actionDeadline)) ? Math.max(0, Number(this.actionDeadline) - Date.now()) : null;
+  this.stopActionTimer(); battle.actionLocked = true; battle.currentSide = "raid-wait"; battle.render();
+  const status = document.getElementById("raid-coop-status"); if (status) status.textContent = "自分の通信復帰を待っています";
+  this.localPeerLossTimer = setTimeout(() => this.expireLocalPeerLoss(), 60000);
+  try { if (peer?.disconnected) peer.reconnect(); } catch (error) {}
+  return true;
+};
+matsumotoRaidCoop.expireLocalPeerLoss = function() {
+  if (!this.localPeerLossActive) return false;
+  if (this.localPeerLossTimer) clearTimeout(this.localPeerLossTimer);
+  this.localPeerLossTimer = null; this.localPeerLossActive = false; this.localPeerLossRemainingMs = null; this.localPeerExpired = true;
+  const player = this.findPlayer(this.localPlayerId);
+  if (player) { player.alive = false; player.connected = false; player.withdrawn = false; }
+  this.localTurnActive = false; this.bossActionInProgress = false; this.stopActionTimer();
+  battle.over = false; battle.actionLocked = true; battle.currentSide = "raid-spectator"; battle.render(); this.renderToolbar();
+  return true;
+};
+matsumotoRaidCoop.resumeAfterLocalPeerRestored = function(state) {
+  if (!this.localPeerLossActive) return false;
+  const remaining = this.localPeerLossRemainingMs;
+  if (this.localPeerLossTimer) clearTimeout(this.localPeerLossTimer);
+  this.localPeerLossTimer = null; this.localPeerLossActive = false; this.localPeerLossRemainingMs = null;
+  if (state) this.applyState(state);
+  const player = this.findPlayer(this.localPlayerId);
+  if (!player || !player.alive) { this.localTurnActive = false; this.bossActionInProgress = false; this.stopActionTimer(); battle.over = false; battle.actionLocked = true; battle.currentSide = "raid-spectator"; battle.render(); this.renderToolbar(); return true; }
+  if (this.state?.phase === "player" && this.state.currentPlayerId === this.localPlayerId && this.localTurnActive) {
+    battle.currentSide = "player"; battle.actionLocked = false;
+    if (Number.isFinite(Number(remaining))) this.resumeRaidActionTimer(remaining);
+  } else if (this.state?.phase === "boss" && this.state.bossTargetId === this.localPlayerId && this.bossActionInProgress) {
+    battle.currentSide = "opp"; battle.actionLocked = false;
+    setTimeout(() => { if (this.active && !this.localPeerLossActive && this.bossActionInProgress && battle.currentSide === "opp" && !this.bossCpuStarted) battle.runCpuTurn(); }, 800);
+  } else {
+    this.localTurnActive = false; this.bossActionInProgress = false; battle.currentSide = "raid-wait"; battle.actionLocked = true;
+  }
+  battle.render(); this.renderToolbar();
+  return true;
+};
+const originalHostTransportLostForLocalPeerRecovery = matsumotoRaidCoop.onHostTransportLost.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.onHostTransportLost = function(reason) {
+  if (reason === "guest-connection" && this.localPeerLossActive) return true;
+  if (reason === "guest-connection" && matsumotoRaid.peer?.disconnected === true) return this.pauseForLocalPeerLoss(matsumotoRaid.peer);
+  return originalHostTransportLostForLocalPeerRecovery(reason);
+};
+matsumotoRaidCoop.watchRaidGuestPeer = function(peer) {
+  if (!peer || peer.__matsumotoRaidParticipantWatch) return;
+  peer.__matsumotoRaidParticipantWatch = true;
+  peer.on("disconnected", () => { if (!matsumotoRaid.isHost && matsumotoRaid.mode === "guest" && this.active) this.pauseForLocalPeerLoss(peer); });
+  peer.on("open", () => {
+    if (matsumotoRaid.isHost || matsumotoRaid.mode !== "guest" || !this.active) return;
+    const deck = matsumotoRaid.validateLocalDeck();
+    if (matsumotoRaid.conn?.open && deck) {
+      try { matsumotoRaid.conn.send({ type: "RAID_HELLO", playerId: matsumotoRaid.playerId, name: accountMgr.data?.name || "トレーナー", deckName: deck.name, cards: deck.cards, energies: deck.energies }); } catch (error) {}
+      return;
+    }
+    if (matsumotoRaid.conn && !matsumotoRaid.conn.open) matsumotoRaid.conn = null;
+    this.reconnectTransferredGuest(0);
+  });
+  peer.on("close", () => { if (this.localPeerLossActive) this.expireLocalPeerLoss(); });
+};
+const originalJoinRaidRoomForLocalPeerRecovery = matsumotoRaid.joinRoom.bind(matsumotoRaid);
+matsumotoRaid.joinRoom = function(...args) {
+  const result = originalJoinRaidRoomForLocalPeerRecovery(...args);
+  if (!this.isHost && this.mode === "guest") matsumotoRaidCoop.watchRaidGuestPeer(this.peer);
+  return result;
+};
+const originalGuestPacketForLocalPeerRecovery = matsumotoRaidCoop.handleGuestPacket.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.handleGuestPacket = function(message) {
+  if (message?.type === "RAID_COOP_HOST_RESUME" && this.localPeerExpired) {
+    const result = originalGuestPacketForLocalPeerRecovery(message);
+    const player = this.findPlayer(this.localPlayerId); if (player) { player.alive = false; player.connected = true; player.withdrawn = false; }
+    if (matsumotoRaid.conn?.open) this.sendToHost({ type: "RAID_COOP_ELIMINATED", voluntary: false, bossState: this.serializeBoss() });
+    this.localTurnActive = false; this.bossActionInProgress = false; this.stopActionTimer(); battle.over = false; battle.actionLocked = true; battle.currentSide = "raid-spectator"; battle.render(); this.renderToolbar();
+    return result;
+  }
+  if (message?.type === "RAID_COOP_HOST_RESUME" && this.hostLossPaused) {
+    const result = originalGuestPacketForLocalPeerRecovery(message);
+    if (this.localPeerLossTimer) clearTimeout(this.localPeerLossTimer); this.localPeerLossTimer = null; this.localPeerLossActive = false; this.localPeerLossRemainingMs = null;
+    return result;
+  }
+  if (message?.type === "RAID_COOP_HOST_RESUME" && this.localPeerLossActive) { this.resumeAfterLocalPeerRestored(message.state); return; }
+  return originalGuestPacketForLocalPeerRecovery(message);
+};
 
     window.addEventListener('DOMContentLoaded', () => {
       accountMgr.init();
