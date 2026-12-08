@@ -105,7 +105,7 @@ export function patchMatsumotoRaidBerryItems(html) {
   patched = replaceExactlyOnce(
     patched,
     '<span class="text-xs font-black text-rose-600" id="opp-name">対戦相手</span>',
-    '<span class="text-xs font-black text-rose-600" id="opp-name">対戦相手</span>\\n              <span id="raid-boss-berries" class="hidden text-[9px] font-black text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-full px-2 py-0.5"></span>',
+    '<span class="text-xs font-black text-rose-600" id="opp-name">対戦相手</span>\n              <span id="raid-boss-berries" class="hidden text-[9px] font-black text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-full px-2 py-0.5"></span>',
     'raid boss equipped berry display label'
   );
   patched = replaceExactlyOnce(
@@ -124,7 +124,7 @@ export function patchMatsumotoRaidBerryItems(html) {
       "          raidBerryLabel.textContent = berryNames.length ? '装備中：' + berryNames.join('・') : '';",
       "          raidBerryLabel.classList.toggle('hidden', berryNames.length === 0);",
       "        }"
-    ].join('\\n'),
+    ].join('\n'),
     'synchronize visible raid berry status with boss instance'
   );
   return patched.replace('</head>', '<meta name="matsumoto-raid-berries" content="' + PATCH_MARKER + '"></head>');
