@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="946b031108b72d10208944fb3cdcec225ea97059">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="968abf1064db094302ddf8cf720324c62b76ffce">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -121051,6 +121051,11 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
 
       craftCard(id) {
         const c = CARD_MAP[id];
+        if (!c) { ui.toast('カードデータを読み込めませんでした。図鑑を再読み込みしてください'); return; }
+        if (c.id === 'custom_matsumoto_hitotoshii') {
+          ui.toast('松本等しいは専用コード入力限定のため、パックポイントでは交換できません');
+          return;
+        }
         const rarity=c.catalogRarity||c.rarity||'C';
         const cost = c.rarityEstimated ? 100 : ({ C: 35, U: 70, R: 150, RR: 500, AR: 400, SR: 1250, SAR: 1250, IM: 1500, S: 1000, SSR: 1350, UR: 2500 }[rarity] || 100);
         const setCode=String(c.setCode||c.sourceSet||'').toLowerCase();
@@ -121267,7 +121272,7 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           const owned = accountMgr.data.collection[c.id] || 0;
           const inD = countDeckCardIdentity(this.tempDeck, c);
           if (this.viewMode === 'dex') {
-            return `<div class="flex flex-col items-center bg-white/85 p-2 rounded-2xl border border-slate-200">${ui.renderMiniCard(c.id, { unowned: owned === 0, onClick: `ui.openCardModal(CARD_MAP['${c.id}'])` })}<div class="flex justify-between w-full mt-1.5 px-1"><span class="text-[10px] font-bold">所持:${owned}</span><button onclick="deckBuilder.craftCard('${c.id}')" class="px-2 py-0.5 rounded bg-fuchsia-600 text-white text-[10px] font-black">交換 ${c.rarityEstimated ? 100 : (costMap[c.rarity] || 100)}P</button></div></div>`;
+            return `<div class="flex flex-col items-center bg-white/85 p-2 rounded-2xl border border-slate-200">${ui.renderMiniCard(c.id, { unowned: owned === 0, onClick: `ui.openCardModal(CARD_MAP['${c.id}'])` })}<div class="flex justify-between w-full mt-1.5 px-1"><span class="text-[10px] font-bold">所持:${owned}</span><button ${c.id === 'custom_matsumoto_hitotoshii' ? 'disabled aria-disabled="true"' : `onclick="deckBuilder.craftCard('${c.id}')"`} class="px-2 py-0.5 rounded ${c.id === 'custom_matsumoto_hitotoshii' ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-fuchsia-600 text-white'} text-[10px] font-black">${c.id === 'custom_matsumoto_hitotoshii' ? 'コード入力限定' : `交換 ${c.rarityEstimated ? 100 : (costMap[c.rarity] || 100)}P`}</button></div></div>`;
           }
           return `<div class="flex flex-col items-center bg-white/85 p-2 rounded-2xl border border-slate-200">${ui.renderMiniCard(c.id, { unowned: owned === 0, onClick: `ui.openCardModal(CARD_MAP['${c.id}'])` })}<div class="flex justify-between w-full mt-1.5 px-1"><span class="text-[10px] font-bold">${inD}/2 (所持:${owned})</span><div class="flex gap-1"><button onclick="deckBuilder.removeCard('${c.id}')" class="w-6 h-6 rounded bg-slate-200 font-black">-</button><button onclick="deckBuilder.addCard('${c.id}')" class="w-6 h-6 rounded bg-emerald-500 text-white font-black">+</button></div></div></div>`;
         }).join('') + (visibleCards.length < filtered.length ? `<button onclick="deckBuilder.${this.viewMode === 'dex' ? 'showMoreDex' : 'showMoreBuild'}()" class="col-span-full py-3 rounded-xl bg-sky-100 text-sky-800 text-xs font-black">さらに72枚表示（残り${filtered.length - visibleCards.length}枚）</button>` : '');
