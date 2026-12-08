@@ -128,7 +128,7 @@ const assert=require('node:assert/strict');
     'the static patch registry must preserve attack target selection when attack status is guarded');
   assert.ok(registry.includes('patchBenchDamageFormula'),
     'the static patch registry must retain the exclusive Bench damage formula correction');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,52,
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,53,
     'the static patch registry must retain all 53 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
