@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="90ce5c1ded2f4664fcc1bc5a5bcd29ae0707efbf">
+  <meta name="pages-runtime-patches" content="static-v1" data-source-commit="28e26c6579ead44c79eba5a44b74f16bdc7a5a54">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ポケポケDX v53 ワザ・にげるコスト増加効果対応版 | ぽきもんかーどばとる</title>
@@ -657,7 +657,7 @@
     @media (max-width: 640px) { .pack-reveal-single-stage { min-height: 21rem; } .pack-reveal-card-face .pk-card { transform: scale(1.38); } .pack-reveal-bulk-grid:not(.hidden) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .42rem; padding: .45rem; max-height: 58vh; } #pack-opening-results-grid { gap: .42rem; } }
     @media (prefers-reduced-motion: reduce) { #swipe-pack-box, #swipe-pack-box.pack-ripping, .pack-reveal-back, .pack-reveal-card-face, .pack-reveal-bulk-card, #pack-ten-stage .anim-pack-pop { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
   </style>
-<meta name="matsumoto-raid-lobby" content="v1"><meta name="matsumoto-raid-solo" content="Matsumoto Raid solo battle patch v1"><meta name="matsumoto-raid-coop" content="Matsumoto Raid coop battle patch v1"></head>
+<meta name="matsumoto-raid-lobby" content="v1"><meta name="matsumoto-raid-solo" content="Matsumoto Raid solo battle patch v1"><meta name="matsumoto-raid-coop" content="Matsumoto Raid coop battle patch v1"><meta name="matsumoto-raid-berries" content="Matsumoto Raid dual berry equipment patch v1"></head>
 <body class="flex flex-col min-h-screen">
 
   <!-- トップナビゲーション -->
@@ -121864,6 +121864,8 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
           this.o.active = this.createInst('custom_matsumoto_hitotoshii', 0);
           this.o.active.hp = this.raidConfig.bossHp;
           this.o.active.maxHp = this.raidConfig.bossHp;
+          // Raid-only stacked berries: normal one-Tool-per-Pokémon rules remain unchanged.
+          this.o.active.raidItems = ['A2-149', 'B1-218'];
           this.o.bench = [];
           this.o.hand = [];
           this.o.deck = [];
@@ -122440,6 +122442,23 @@ if(gameplay) this.gameplayLoaded.add(code); if(collection) this.collectionLoaded
             }
           }
           if(!inst)continue;
+          if(this.raidConfig && inst.cardId === "custom_matsumoto_hitotoshii" && Array.isArray(inst.raidItems)){
+            const berries=inst.raidItems;
+            if(berries.includes("A2-149")&&(inst.status||(Array.isArray(inst.statusEffects)&&inst.statusEffects.length))){
+              this.clearSpecialConditions(inst);
+              inst.raidItems=berries.filter(id=>id!=="A2-149");
+              this.log("ラムのみの効果！松本等しいの特殊状態をすべて回復！");
+              this.log("ラムのみをトラッシュ！");
+            }
+            const maxHp=Number(inst.maxHp),currentHp=Number(inst.hp);
+            if(Array.isArray(inst.raidItems)&&inst.raidItems.includes("B1-218")&&Number.isFinite(maxHp)&&maxHp>0&&Number.isFinite(currentHp)&&currentHp<=maxHp/2){
+              const healed=Math.max(0,Math.min(maxHp,currentHp+30)-currentHp);
+              inst.hp=Math.min(maxHp,currentHp+30);
+              inst.raidItems=inst.raidItems.filter(id=>id!=="B1-218");
+              this.log("オボンのみの効果！松本等しいのHPを"+healed+"回復！");
+              this.log("オボンのみをトラッシュ！");
+            }
+          }
           const effects=Array.isArray(inst.statusEffects)?inst.statusEffects:[];
           if(effects.includes('Poisoned')){
             const poisonSourceBoard=owner==='player'?this.o:this.p;
@@ -126198,6 +126217,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
         const conditionLabels={Poisoned:'どく',Burned:'やけど',Asleep:'ねむり',Paralyzed:'マヒ',Confused:'こんらん'};
         const conditionHtml=[...(inst.statusEffects||[]),...(inst.status?[inst.status]:[])].map(status=>conditionLabels[status]?'<span class="px-1 py-0.5 rounded bg-slate-900/90 text-white text-[7px] font-black">'+conditionLabels[status]+'</span>':'').join('');
         const toolHtml=inst.tool?`<div class="mt-0.5 px-1 rounded bg-amber-100 border border-amber-300 text-amber-900 text-[7px] font-black truncate max-w-full">どうぐ：${escapeHtml(getCardDisplayName(CARD_MAP[inst.tool]))}</div>`:'';
+        const raidItemsHtml=Array.isArray(inst.raidItems)?inst.raidItems.map(id=>({ 'A2-149':'ラムのみ', 'B1-218':'オボンのみ' }[id])).filter(Boolean).map(name=>`<div class="mt-0.5 px-1 rounded bg-emerald-100 border border-emerald-300 text-emerald-900 text-[7px] font-black truncate max-w-full">レイドどうぐ：${escapeHtml(name)}</div>`).join(''):'';
 
         return `
           <div ${dropAttr} onclick="battle.inspectFieldPokemon('${side}','${z}',${i})" class="pk-card border-${c.rarity} card-bg-${c.type} ${canAtk ? 'playable-glow' : ''} ${dropHighlight} ${isActive ? 'w-28 h-36 sm:w-32 sm:h-40 p-2' : 'w-20 h-28 sm:w-24 sm:h-32 p-1.5'} flex flex-col justify-between cursor-pointer relative">
@@ -126215,6 +126235,7 @@ if (copiesOpponentActiveAttack && copiedAttackIdx === null) {
             </div>
             <div class="flex flex-wrap gap-0.5 mt-0.5 justify-center">${inst.energies.map(e => renderTypeBadgeSvg(e, 13)).join('')}</div>
             ${toolHtml}
+            ${raidItemsHtml}
           </div>
         `;
       },
@@ -126457,6 +126478,7 @@ const matsumotoRaidCoop = {
     const source = snapshot.active; const current = battle.o?.active || {}; const clean = { ...current };
     for (const [key, value] of Object.entries(source)) { if (value === null || ["string", "number", "boolean"].includes(typeof value) || (Array.isArray(value) && value.every(item => ["string", "number", "boolean"].includes(typeof item)))) clean[key] = this.clone(value); }
     clean.cardId = RAID_CARD_ID; clean.hp = Number(source.hp); clean.maxHp = Number(source.maxHp);
+    clean.raidItems = Array.isArray(source.raidItems) && source.raidItems.length <= 2 && source.raidItems.every(id => ['A2-149','B1-218'].includes(id)) ? [...new Set(source.raidItems)] : [];
     clean.energies = Array.isArray(source.energies) && source.energies.length <= 50 && source.energies.every(type => ["Grass","Fire","Water","Lightning","Psychic","Fighting","Darkness","Metal","Colorless","Dragon"].includes(type)) ? [...source.energies] : [];
     if (source.status && ["Asleep","Burned","Confused","Paralyzed","Poisoned"].includes(source.status)) clean.status = source.status; else clean.status = null;
     clean.statusEffects = Array.isArray(source.statusEffects) ? source.statusEffects.filter(item => ["Asleep","Burned","Confused","Paralyzed","Poisoned"].includes(item)) : [];
@@ -126623,6 +126645,205 @@ battle.render = function() { const result = matsumotoRaidCoop.originalRender.cal
 
 const previousRaidGuestChat = matsumotoRaidCoop.handleGuestPacket.bind(matsumotoRaidCoop);
 matsumotoRaidCoop.handleGuestPacket = function(message) { if (message?.type === "RAID_COOP_CHAT") { this.appendChat(message.message); return; } return previousRaidGuestChat(message); };
+
+
+matsumotoRaidCoop.transferHostOnVoluntaryExit = function() {
+  if (!matsumotoRaid.isHost || !matsumotoRaid.roomCode || matsumotoRaid.mode !== "host") return false;
+  const oldId = this.localPlayerId || matsumotoRaid.playerId;
+  const nextHost = matsumotoRaid.players
+    .filter(player => player.id !== oldId && player.connected)
+    .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0))[0];
+  if (!nextHost) {
+    if (this.active) this.markLocalEliminated("自主退出", true);
+    matsumotoRaid.resetRoom();
+    return true;
+  }
+  let state = null;
+  if (this.active && this.state) {
+    const copy = this.clone(this.state);
+    const boss = this.serializeBoss();
+    if (boss) { copy.bossState = boss; copy.bossHp = Number(boss.active.hp); }
+    state = transferRaidHostState(copy, oldId, "voluntary", 0);
+  }
+  const players = matsumotoRaid.players
+    .filter(player => player.id !== oldId)
+    .map(player => ({ ...player, connected: false, peerId: player.peerId || player.id }));
+  const packet = {
+    type: "RAID_COOP_HOST_MIGRATE",
+    reason: "voluntary",
+    newHostId: nextHost.id,
+    roomCode: matsumotoRaid.roomCode,
+    state,
+    players,
+    settings: this.clone(matsumotoRaid.settings),
+    chatMessages: this.clone(matsumotoRaid.chatMessages)
+  };
+  for (const connection of matsumotoRaid.connections.values()) {
+    if (connection?.open) { try { connection.send(packet); } catch (error) {} }
+  }
+  this.stopActionTimer();
+  this.localTurnActive = false; this.bossActionInProgress = false;
+  this.active = false; this.finalized = true;
+  battle.over = true; battle.sessionId++; battle.actionLocked = false;
+  battle.currentSide = "raid-spectator";
+  matsumotoRaid.isHost = false; matsumotoRaid.mode = "leaving";
+  ui.toast("作成者権限を次のプレイヤーに引き継いで退出します。");
+  setTimeout(() => { if (matsumotoRaid.mode === "leaving") matsumotoRaid.resetRoom(); }, 1600);
+  return true;
+};
+
+matsumotoRaidCoop.receiveHostMigration = function(message) {
+  if (!message || message.type !== "RAID_COOP_HOST_MIGRATE" || !message.newHostId || !message.roomCode) return;
+  const oldConnection = matsumotoRaid.conn; matsumotoRaid.conn = null;
+  if (oldConnection) { try { oldConnection.close(); } catch (error) {} }
+  matsumotoRaid.roomCode = String(message.roomCode);
+  matsumotoRaid.settings = {
+    actionTime: [0, 30, 60, 90, 120, 180].includes(Number(message.settings?.actionTime))
+      ? Number(message.settings.actionTime) : 60
+  };
+  matsumotoRaid.chatMessages = Array.isArray(message.chatMessages) ? message.chatMessages.slice(-100) : matsumotoRaid.chatMessages;
+  matsumotoRaid.players = Array.isArray(message.players)
+    ? message.players.slice(0, 4).map(player => ({
+        ...player, id: String(player.id || ""),
+        peerId: String(player.peerId || player.id || ""),
+        connected: player.id === this.localPlayerId,
+        ready: player.ready === true
+      }))
+    : matsumotoRaid.players;
+  matsumotoRaid.connections = new Map();
+  if (message.state) {
+    this.state = this.clone(message.state);
+    this.active = true; this.finalized = false;
+    this.localTurnActive = false; this.bossActionInProgress = false;
+    this.hostMigrationPending = true;
+    for (const player of this.state.players) player.connected = player.id === this.localPlayerId;
+  } else { this.active = false; this.state = null; this.hostMigrationPending = false; }
+  if (this.localPlayerId === message.newHostId) {
+    matsumotoRaid.isHost = true; matsumotoRaid.mode = "host";
+    this.openTransferredHostPeer(0);
+  } else {
+    matsumotoRaid.isHost = false; matsumotoRaid.mode = "guest";
+    this.reconnectTransferredGuest(0);
+  }
+  this.stopActionTimer(); battle.actionLocked = true; battle.currentSide = "raid-wait";
+  matsumotoRaid.render(); this.renderToolbar();
+};
+
+matsumotoRaidCoop.openTransferredHostPeer = function(attempt) {
+  if (!matsumotoRaid.isHost || matsumotoRaid.mode !== "host") return;
+  if (attempt >= 16) { ui.toast("新しいホストの通信を開始できませんでした。"); return; }
+  const peerId = "pokepokedx-p20-raid-" + matsumotoRaid.roomCode;
+  let peer;
+  try { peer = new Peer(peerId); }
+  catch (error) { setTimeout(() => this.openTransferredHostPeer(attempt + 1), 500); return; }
+  matsumotoRaid.migrationPeer = peer;
+  peer.on("open", () => {
+    if (matsumotoRaid.migrationPeer !== peer || !matsumotoRaid.isHost) {
+      try { peer.destroy(); } catch (error) {}
+      return;
+    }
+    peer.on("connection", connection => {
+      if (matsumotoRaid.isHost) matsumotoRaid.bindHostConnection(connection);
+      else { try { connection.close(); } catch (error) {} }
+    });
+    if (this.active && this.state) {
+      this.hostMigrationPending = false; battle.actionLocked = false;
+      if (this.state.bossState) this.applyBossState(this.state.bossState);
+      if (this.state.phase === "boss" && !this.state.bossTargetId) this.startBossTurn();
+      else { this.applyState(this.state); this.publishState(); }
+    } else matsumotoRaid.broadcastState();
+    matsumotoRaid.render(); this.renderToolbar();
+    ui.toast("作成者権限を引き継ぎました。");
+  });
+  peer.on("error", error => {
+    if (matsumotoRaid.migrationPeer !== peer) return;
+    if (error?.type === "unavailable-id") {
+      try { peer.destroy(); } catch (closeError) {}
+      matsumotoRaid.migrationPeer = null;
+      setTimeout(() => this.openTransferredHostPeer(attempt + 1), 500);
+    } else ui.toast("新しいホストの通信に失敗しました。");
+  });
+};
+
+matsumotoRaidCoop.reconnectTransferredGuest = function(attempt) {
+  if (matsumotoRaid.isHost || matsumotoRaid.mode !== "guest" || !matsumotoRaid.peer) return;
+  if (attempt >= 20) {
+    const status = document.getElementById("raid-room-status");
+    if (status) status.textContent = "新しいホストへの再接続に失敗しました。招待コードを確認してください。";
+    return;
+  }
+  const targetId = "pokepokedx-p20-raid-" + matsumotoRaid.roomCode;
+  let connection;
+  try { connection = matsumotoRaid.peer.connect(targetId, { reliable: true }); }
+  catch (error) { setTimeout(() => this.reconnectTransferredGuest(attempt + 1), 500); return; }
+  let retried = false;
+  const retry = () => {
+    if (retried || matsumotoRaid.isHost || matsumotoRaid.conn === connection) return;
+    retried = true;
+    try { connection.close(); } catch (error) {}
+    setTimeout(() => this.reconnectTransferredGuest(attempt + 1), 500);
+  };
+  connection.on("open", () => {
+    if (matsumotoRaid.isHost || matsumotoRaid.mode !== "guest") { try { connection.close(); } catch (error) {} return; }
+    matsumotoRaid.conn = connection;
+    const deck = matsumotoRaid.validateLocalDeck();
+    if (!deck) return;
+    connection.send({
+      type: "RAID_HELLO", playerId: matsumotoRaid.playerId,
+      name: accountMgr.data?.name || "トレーナー",
+      deckName: deck.name, cards: deck.cards, energies: deck.energies
+    });
+  });
+  connection.on("data", packet => matsumotoRaid.handleGuestMessage(packet));
+  connection.on("close", () => {
+    if (matsumotoRaid.conn === connection) matsumotoRaid.conn = null;
+    retry();
+  });
+  connection.on("error", () => retry());
+};
+
+const previousCoopGuestPacketForMigration = matsumotoRaidCoop.handleGuestPacket.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.handleGuestPacket = function(message) {
+  if (message?.type === "RAID_COOP_HOST_MIGRATE") { this.receiveHostMigration(message); return; }
+  return previousCoopGuestPacketForMigration(message);
+};
+const previousCoopApplyStateForMigration = matsumotoRaidCoop.applyState.bind(matsumotoRaidCoop);
+matsumotoRaidCoop.applyState = function(state) {
+  if (this.hostMigrationPending) {
+    this.hostMigrationPending = false; battle.actionLocked = false;
+    if (state?.phase !== "player" || state?.currentPlayerId !== this.localPlayerId) battle.currentSide = "raid-wait";
+  }
+  return previousCoopApplyStateForMigration(state);
+};
+const previousHostMessageForMigration = matsumotoRaid.handleHostMessage.bind(matsumotoRaid);
+matsumotoRaid.handleHostMessage = (connection, message) => {
+  previousHostMessageForMigration(connection, message);
+  if (message?.type === "RAID_HELLO" && matsumotoRaidCoop.active && matsumotoRaid.isHost) {
+    const player = matsumotoRaidCoop.findPlayer(connection?.peer);
+    if (player) player.connected = true;
+    matsumotoRaidCoop.publishState();
+  }
+};
+const previousLeaveRoomForMigration = matsumotoRaid.leaveRoom.bind(matsumotoRaid);
+matsumotoRaid.leaveRoom = () => {
+  if (matsumotoRaid.isHost && matsumotoRaid.mode === "host" &&
+      matsumotoRaid.players.some(player => player.id !== matsumotoRaid.playerId && player.connected)) {
+    matsumotoRaidCoop.transferHostOnVoluntaryExit();
+    return;
+  }
+  if (matsumotoRaidCoop.active && matsumotoRaid.isHost && matsumotoRaid.mode === "host") {
+    matsumotoRaidCoop.markLocalEliminated("自主退出", true);
+  }
+  previousLeaveRoomForMigration();
+};
+const previousCloseNetworkForMigration = matsumotoRaid.closeNetwork.bind(matsumotoRaid);
+matsumotoRaid.closeNetwork = () => {
+  const migrationPeer = matsumotoRaid.migrationPeer;
+  matsumotoRaid.migrationPeer = null;
+  if (migrationPeer) { try { migrationPeer.destroy(); } catch (error) {} }
+  previousCloseNetworkForMigration();
+};
+
 
     window.addEventListener('DOMContentLoaded', () => {
       accountMgr.init();
