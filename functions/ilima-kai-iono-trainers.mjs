@@ -58,7 +58,7 @@ function patchIlimaKaiIonoTrainers(html) {
     [
       [
         "        if(c.subType==='Tool'){",
-        "        if(effectId==='t_elemental_switch'){\n          const energyNames={Fire:'炎',Water:'水',Lightning:'雷'};\n          const options=(s.bench||[]).flatMap((inst,i)=>(inst?.energies||[])\n            .filter(type=>Object.prototype.hasOwnProperty.call(energyNames,type))\n            .map(type=>({i,type,inst})));\n          if(!s.active||!options.length){\n            if(side==='player')ui.toast('エレメンタルつけかえを使えるベンチポケモンがいません');\n            return false;\n          }\n          if(side==='player'){\n            const html=options.map(option=>'<div onclick=\"battle.resolveA4ElementalSwitch(\\\\'player\\\\','+option.i+',\\\\''+option.type+'\\\\','+hIdx+');ui.closeSelectModal();\" class=\"p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center\">'+ui.renderMiniCard(option.inst.cardId)+'<span class=\"text-xs font-black text-sky-700 mt-1\">'+escapeHtml(energyNames[option.type])+'エネルギーをバトル場につけ替える</span></div>').join('');\n            ui.openSelectModal('エレメンタルつけかえ：移動するエネルギーを選択',html,false);\n          }else{\n            const option=options[0];\n            this.resolveA4ElementalSwitch(side,option.i,option.type,hIdx);\n          }\n          return;\n        }\n        if(c.subType==='Tool'){",
+        "        if(effectId==='t_elemental_switch'){\n          const energyNames={Fire:'炎',Water:'水',Lightning:'雷'};\n          const options=(s.bench||[]).flatMap((inst,i)=>(inst?.energies||[])\n            .filter(type=>Object.prototype.hasOwnProperty.call(energyNames,type))\n            .map(type=>({i,type,inst})));\n          if(!s.active||!options.length){\n            if(side==='player')ui.toast('エレメンタルつけかえを使えるベンチポケモンがいません');\n            return false;\n          }\n          if(side==='player'){\n            const html=options.map(option=>'<div onclick=\"battle.resolveA4ElementalSwitch(\\'player\\','+option.i+',\\''+option.type+'\\','+hIdx+');ui.closeSelectModal();\" class=\"p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center\">'+ui.renderMiniCard(option.inst.cardId)+'<span class=\"text-xs font-black text-sky-700 mt-1\">'+escapeHtml(energyNames[option.type])+'エネルギーをバトル場につけ替える</span></div>').join('');\n            ui.openSelectModal('エレメンタルつけかえ：移動するエネルギーを選択',html,false);\n          }else{\n            const option=options[0];\n            this.resolveA4ElementalSwitch(side,option.i,option.type,hIdx);\n          }\n          return;\n        }\n        if(c.subType==='Tool'){",
         "preflight A4-151 and offer an exact Bench Energy selection before consuming the Item"
       ]
     ],
@@ -99,46 +99,7 @@ function patchIlimaKaiIonoTrainers(html) {
     "\n      resolveSabrina(",
     [[
       "      resolveOpponentActiveSwitch(",
-      "      resolveA4ElementalSwitch(side, benchIndex, energyType, handIndex) {
-        const board=side==='player'?this.p:this.o;
-        const itemId=board?.hand?.[handIndex];
-        const item=itemId&&CARD_MAP[itemId];
-        if(this.over||this.actionLocked||!board||!item||item.category!=='Trainer'||
-          item.playableEffectCardId!=='t_elemental_switch'||
-          Number(board.trainerBlockedUntilTurn||0)>=this.turn||
-          Number(board.itemBlockedUntilTurn||0)>=this.turn)return false;
-        if(!['Fire','Water','Lightning'].includes(energyType)||!board.active||
-          !Array.isArray(board.active.energies))return false;
-        const bench=board.bench?.[benchIndex];
-        const energyIndex=Array.isArray(bench?.energies)?bench.energies.indexOf(energyType):-1;
-        if(!bench||energyIndex<0)return false;
-        const energyNames={Fire:'炎',Water:'水',Lightning:'雷'};
-        board.hand.splice(handIndex,1);
-        board.discard.push(itemId);
-        const movedEnergy=bench.energies.splice(energyIndex,1)[0];
-        board.active.energies.push(movedEnergy);
-        this.log('エレメンタルつけかえの効果で、ベンチポケモンから'+energyNames[movedEnergy]+'エネルギーをバトルポケモンにつけ替えた！');
-        sound.draw();
-        this.render();
-        if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);
-        return true;
-      },
-
-      resolveA4SquirtBottle(side) {
-        const opponent=side==='player'?this.o:this.p;
-        const active=opponent?.active;
-        const energies=Array.isArray(active?.energies)?active.energies:[];
-        const energyIndex=energies.indexOf('Fire');
-        if(energyIndex<0){
-          this.log('ゼニガメじょうろを使ったが、相手のバトルポケモンに炎エネルギーがなかった。');
-          return false;
-        }
-        energies.splice(energyIndex,1);
-        this.log('ゼニガメじょうろの効果で、相手のバトルポケモンから炎エネルギーを1個トラッシュ！');
-        return true;
-      },
-
-      resolveIlima(side,z,i,hIdx,promotionIndex=null) {\n        const board=side==='player'?this.p:this.o;\n        const id=board?.hand?.[hIdx],trainer=id&&CARD_MAP[id];\n        if(this.over||!trainer||trainer.playableEffectCardId!=='t_ilima'||trainer.subType!=='Supporter'||!this.canUseSupporter(side))return false;\n        const target=z==='active'?board.active:board.bench?.[i];\n        const targetCard=target&&CARD_MAP[target.cardId];\n        if(!target||targetCard?.type!=='Colorless'||target.hp>=target.maxHp||board.hand.length-1+1+(target.under||[]).length>10)return false;\n        if(z==='active'){\n          if(!board.bench.length)return false;\n          if(promotionIndex==null){\n            if(board.bench.length===1)promotionIndex=0;\n            else if(side==='player'){\n              const html=board.bench.map((inst,bi)=>'<div onclick=\"ui.closeSelectModal();battle.resolveIlima(\\'player\\',\\'active\\',0,'+hIdx+','+bi+');\" class=\"p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center\">'+ui.renderMiniCard(inst.cardId)+'<span class=\"text-xs font-black text-sky-700 mt-1\">バトル場に出す</span></div>').join('');\n              ui.openSelectModal('イリマ：次のバトルポケモンを選択',html,true);\n              return false;\n            }else promotionIndex=0;\n          }\n          if(!board.bench[promotionIndex])return false;\n        }\n        board.hand.splice(hIdx,1);board.discard.push(id);board.supporterUsed=true;\n        const returned=[target.cardId,...(Array.isArray(target.under)?target.under:[])].filter(cardId=>CARD_MAP[cardId]);\n        board.hand.push(...returned);\n        if(target.tool)board.discard.push(target.tool);\n        if(z==='active'){board.active=board.bench.splice(promotionIndex,1)[0];board.active.movedToActiveTurn=this.turn;}\n        else board.bench.splice(i,1);\n        this.log('イリマの効果でダメージを受けた無色ポケモンを手札にもどした！（エネルギーとどうぐはトラッシュ）');\n        sound.draw();\n        this.render();\n        if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);\n        return true;\n      },\n\n      resolveOpponentActiveSwitch(",
+      "      resolveA4ElementalSwitch(side, benchIndex, energyType, handIndex) {\n        const board=side==='player'?this.p:this.o;\n        const itemId=board?.hand?.[handIndex];\n        const item=itemId&&CARD_MAP[itemId];\n        if(this.over||this.actionLocked||!board||!item||item.category!=='Trainer'||\n          item.playableEffectCardId!=='t_elemental_switch'||\n          Number(board.trainerBlockedUntilTurn||0)>=this.turn||\n          Number(board.itemBlockedUntilTurn||0)>=this.turn)return false;\n        if(!['Fire','Water','Lightning'].includes(energyType)||!board.active||\n          !Array.isArray(board.active.energies))return false;\n        const bench=board.bench?.[benchIndex];\n        const energyIndex=Array.isArray(bench?.energies)?bench.energies.indexOf(energyType):-1;\n        if(!bench||energyIndex<0)return false;\n        const energyNames={Fire:'炎',Water:'水',Lightning:'雷'};\n        board.hand.splice(handIndex,1);\n        board.discard.push(itemId);\n        const movedEnergy=bench.energies.splice(energyIndex,1)[0];\n        board.active.energies.push(movedEnergy);\n        this.log('エレメンタルつけかえの効果で、ベンチポケモンから'+energyNames[movedEnergy]+'エネルギーをバトルポケモンにつけ替えた！');\n        sound.draw();\n        this.render();\n        if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);\n        return true;\n      },\n\n      resolveA4SquirtBottle(side) {\n        const opponent=side==='player'?this.o:this.p;\n        const active=opponent?.active;\n        const energies=Array.isArray(active?.energies)?active.energies:[];\n        const energyIndex=energies.indexOf('Fire');\n        if(energyIndex<0){\n          this.log('ゼニガメじょうろを使ったが、相手のバトルポケモンに炎エネルギーがなかった。');\n          return false;\n        }\n        energies.splice(energyIndex,1);\n        this.log('ゼニガメじょうろの効果で、相手のバトルポケモンから炎エネルギーを1個トラッシュ！');\n        return true;\n      },\n\n      resolveIlima(side,z,i,hIdx,promotionIndex=null) {\n        const board=side==='player'?this.p:this.o;\n        const id=board?.hand?.[hIdx],trainer=id&&CARD_MAP[id];\n        if(this.over||!trainer||trainer.playableEffectCardId!=='t_ilima'||trainer.subType!=='Supporter'||!this.canUseSupporter(side))return false;\n        const target=z==='active'?board.active:board.bench?.[i];\n        const targetCard=target&&CARD_MAP[target.cardId];\n        if(!target||targetCard?.type!=='Colorless'||target.hp>=target.maxHp||board.hand.length-1+1+(target.under||[]).length>10)return false;\n        if(z==='active'){\n          if(!board.bench.length)return false;\n          if(promotionIndex==null){\n            if(board.bench.length===1)promotionIndex=0;\n            else if(side==='player'){\n              const html=board.bench.map((inst,bi)=>'<div onclick=\"ui.closeSelectModal();battle.resolveIlima(\\'player\\',\\'active\\',0,'+hIdx+','+bi+');\" class=\"p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center\">'+ui.renderMiniCard(inst.cardId)+'<span class=\"text-xs font-black text-sky-700 mt-1\">バトル場に出す</span></div>').join('');\n              ui.openSelectModal('イリマ：次のバトルポケモンを選択',html,true);\n              return false;\n            }else promotionIndex=0;\n          }\n          if(!board.bench[promotionIndex])return false;\n        }\n        board.hand.splice(hIdx,1);board.discard.push(id);board.supporterUsed=true;\n        const returned=[target.cardId,...(Array.isArray(target.under)?target.under:[])].filter(cardId=>CARD_MAP[cardId]);\n        board.hand.push(...returned);\n        if(target.tool)board.discard.push(target.tool);\n        if(z==='active'){board.active=board.bench.splice(promotionIndex,1)[0];board.active.movedToActiveTurn=this.turn;}\n        else board.bench.splice(i,1);\n        this.log('イリマの効果でダメージを受けた無色ポケモンを手札にもどした！（エネルギーとどうぐはトラッシュ）');\n        sound.draw();\n        this.render();\n        if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);\n        return true;\n      },\n\n      resolveOpponentActiveSwitch(",
       "add Ilima's target validation, hand return, attached-card discard and Active replacement"
     ]],
     "Ilima resolution helper");
