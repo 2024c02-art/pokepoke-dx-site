@@ -6,8 +6,8 @@ const assert = require('node:assert/strict');
 (async () => {
   const { HTML_RUNTIME_PATCHES } = await import('../scripts/pages-runtime-patches.mjs');
 
-  assert.equal(HTML_RUNTIME_PATCHES.length, 53,
-    'the production runtime registry must contain the expected 53 registered patches');
+  assert.equal(HTML_RUNTIME_PATCHES.length, 54,
+    'the production runtime registry must contain the expected 54 registered patches');
   assert.equal(new Set(HTML_RUNTIME_PATCHES.map(([name]) => name)).size, HTML_RUNTIME_PATCHES.length,
     'every registered runtime patch must have a unique name');
   let html = fs.readFileSync('index.html', 'utf8');
@@ -24,7 +24,7 @@ const assert = require('node:assert/strict');
   }
 
   assert.deepEqual(failures, [],
-    'All 53 registered Pages runtime patches must apply in the exact production order');
+    'All 54 registered Pages runtime patches must apply in the exact production order');
 
   assert.match(html, /card verification and playability separation v1/,
     'the card verification fix must be present after the full middleware patch chain');
