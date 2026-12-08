@@ -499,7 +499,7 @@ matsumotoRaidCoop.receiveHostMigration = function(message) {
 
 matsumotoRaidCoop.openTransferredHostPeer = function(attempt) {
   if (!matsumotoRaid.isHost || matsumotoRaid.mode !== "host") return;
-  if (attempt >= 16) { ui.toast("新しいホストの通信を開始できませんでした。"); return; }
+  if (attempt >= 120) { ui.toast("新しいホストの通信を開始できませんでした。"); return; }
   const peerId = "pokepokedx-p20-raid-" + matsumotoRaid.roomCode;
   let peer;
   try { peer = new Peer(peerId); }
@@ -535,7 +535,7 @@ matsumotoRaidCoop.openTransferredHostPeer = function(attempt) {
 
 matsumotoRaidCoop.reconnectTransferredGuest = function(attempt) {
   if (matsumotoRaid.isHost || matsumotoRaid.mode !== "guest" || !matsumotoRaid.peer) return;
-  if (attempt >= 20) {
+  if (attempt >= 180) {
     const status = document.getElementById("raid-room-status");
     if (status) status.textContent = "新しいホストへの再接続に失敗しました。招待コードを確認してください。";
     return;
@@ -625,7 +625,7 @@ export function patchMatsumotoRaidCoopBattle(html) {
   patched = replaceExactlyOnce(
     patched,
     "    window.addEventListener('DOMContentLoaded', () => {",
-    RUNTIME + "\n\n" + HOST_MIGRATION_RUNTIME + "\n\n    window.addEventListener('DOMContentLoaded', () => {",
+    RUNTIME + "\n\n" + advanceRaidCoopTurn.toString() + "\n\n" + transferRaidHostState.toString() + "\n\n" + HOST_MIGRATION_RUNTIME + "\n\n    window.addEventListener('DOMContentLoaded', () => {",
     'co-op raid battle runtime'
   );
   return patched.replace('</head>', '<meta name="matsumoto-raid-coop" content="' + PATCH_MARKER + '"></head>');
