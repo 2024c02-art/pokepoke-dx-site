@@ -6353,6 +6353,19 @@ const japaneseCardDetailFieldPatches = {
     attacks: [{ name: "ぬりたくる", cost: { "無": 2 }, damage: "50", effect: "相手のバトルポケモンについているエネルギーをランダムに1個、草・炎・水・雷・超・闘・悪・鋼の中からランダムなタイプに変える。" }]
   },
 
+  // A4-149 and A4-150: exact Japanese print fields cross-checked against
+  // the matching Japanese card records and independent card-face references.
+  "A4-149": {
+    nameJa: "ルギアex", nationalDexNumber: 249, weaknessText: "雷", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"],
+    attacks: [{ name: "エレメンタルブラスト", cost: { "炎": 1, "水": 1, "雷": 1 }, damage: "180", effect: "このポケモンから炎・水・雷エネルギーを1個ずつトラッシュ。" }]
+  },
+  "A4-150": {
+    nameJa: "バッフロン", nationalDexNumber: 626, weaknessText: "闘", weaknessValue: "+20",
+    replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"],
+    attacks: [{ name: "れんぞくずつき", cost: { "無": 3 }, damage: "70×", effect: "ウラが出るまでコインを投げ、オモテの数×70ダメージ。" }]
+  },
+
 };
 
 function applyOneCardPatch(card, patch, id, runtime = false) {
