@@ -102,6 +102,17 @@ const assert = require('node:assert/strict');
     'the battle screen must contain the co-op status and order toolbar');
   assert.match(patched, /matsumotoRaidCoop\.confirmTurnOrder/,
     'the room creator must be able to confirm the action order');
+  assert.match(patched, /const RAID_CARD_ID = "custom_matsumoto_hitotoshii"/,
+    'the browser runtime must declare the raid boss card ID used by co-op state sync');
+  assert.match(patched, /const VALID_ACTION_TIMES = \[0,30,60,90,120,180\]/,
+    'the browser runtime must include the allowed per-player timer values');
+  assert.match(patched, /function calculateRaidBossHp\(baseHp, playerCount\)/,
+    'the browser runtime must include the doubled shared boss HP calculator');
+  assert.match(patched, /function createRaidCoopState\(players, bossHp, actionTime = 60\)/,
+    'the browser runtime must include the co-op shared state initializer');
+  assert.match(patched, /function advanceRaidCoopRound\(state\)/,
+    'the browser runtime must include the co-op round transition helper');
+
   assert.match(patched, /matsumotoRaidCoop\.moveOrder/,
     'the room creator must be able to change the action order');
   assert.match(patched, /RAID_COOP_PLAYER_DONE/,
