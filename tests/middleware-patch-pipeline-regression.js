@@ -133,6 +133,7 @@ const assert = require('node:assert/strict');
     const startedSides = [];
     const activationLogs = [];
     const activationBattle = {
+      turn: 7,
       log: message => activationLogs.push(message),
       endTurn: () => { endTurnCount++; },
       startTurn: side => { startedSides.push(side); }
@@ -157,7 +158,7 @@ const assert = require('node:assert/strict');
     Math.random = () => 0.99;
     matsumotoActivationMethod.resolveAttackActivationChance.call(
       activationBattle, 'opp', { name: 'お祭り男', genericEffect: { attackActivationChance: 0.7 } }, null);
-    assert.equal(turn, 7, 'the attack resolver must not mutate the caller turn value directly');
+    assert.equal(activationBattle.turn, 8, 'a failed CPU attack activation must advance the turn once');
     assert.deepEqual(startedSides, ['player'], 'a failed CPU attack activation must pass play to the player');
     const noChance = matsumotoActivationMethod.resolveAttackActivationChance.call(
       activationBattle, 'player', { name: '通常ワザ', genericEffect: {} }, null);
