@@ -3595,6 +3595,63 @@
         "ciRun": "47823172474",
         "ciCommit": "0dd59305f58492926c9146a3e277783a3cd5d7ae"
       }
+    },
+    {
+      "printId": "A4-149",
+      "reviewed": true,
+      "reviewedAt": "2026-12-08",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ルギアex A4-149 / 無色 / HP150 / たね / No.0249 / 雷弱点+20 / にげる2",
+        "attack:エレメンタルブラスト",
+        "energy:requires exactly one Fire, one Water, and one Lightning Energy",
+        "energy:after resolution, discards exactly one attached Fire, one Water, and one Lightning Energy; unrelated Energy types are preserved"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-149-150-regression.js",
+        "tests/a4-149-150-runtime-regression.js",
+        "tests/battle-typed-energy-discard-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/149/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-149",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/149-149-lugia-ex",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0249",
+        "gameplayAudit": "Per-print gameplay audit in run 47958883279: A4-149 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. Its exact-print implementation is exercised directly by the cited regression tests; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 exact A4 print data plus the production battle resolver. The production typed-Energy discard resolver is exercised directly.",
+        "ciRun": "47958883279",
+        "ciCommit": "6a3880dc3d4220d8d8f8fc0dbd893aca4eaabbd5"
+      }
+    },
+    {
+      "printId": "A4-150",
+      "reviewed": true,
+      "reviewedAt": "2026-12-08",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:バッフロン A4-150 / 無色 / HP100 / たね / No.0626 / 闘弱点+20 / にげる2",
+        "attack:れんぞくずつき",
+        "damage:70 damage per heads from repeated coin flips until the first tails",
+        "runtime:does not stop at an artificial ten-flip limit; a regression covers twelve heads followed by tails and immediate tails"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-149-150-regression.js",
+        "tests/a4-149-150-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/150/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-150",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/150-150-bouffalant",
+        "officialNationalPokedex": "https://www.pokemon.com/us/pokedex/0626",
+        "gameplayAudit": "Per-print gameplay audit in run 47958883279: A4-150 is eligibleUpperBound=true, parserCandidateCount=0, blockingReasons=[]. Its exact-print implementation is exercised directly by the cited regression tests; no same-name reprint inheritance was used.",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 exact A4 print data plus the production battle resolver. The A4-150-specific unbounded coin-until-tails runtime patch is included.",
+        "ciRun": "47958883279",
+        "ciCommit": "6a3880dc3d4220d8d8f8fc0dbd893aca4eaabbd5"
+      }
     }
   ]
 }
