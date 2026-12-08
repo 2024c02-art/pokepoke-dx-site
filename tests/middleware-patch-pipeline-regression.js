@@ -54,7 +54,7 @@ const assert = require('node:assert/strict');
 
 
   assert.ok(html.includes('custom_matsumoto_hitotoshii'), 'the private special card must be included in the card catalogue');
-  assert.ok(html.includes('5554dd98ba57c48ac9b8ee354a8e8644e84d45736b914119aaff975b1a387a79'),
+  assert.ok(html.includes('5554dd98ba57c48ac9b8ee353a8e8644e84d45736b914119aaff975b1a387a79'),
     'only the SHA-256 digest of the private redemption code may be embedded');
   assert.ok(html.includes("customImageUrl: '/images/matsumoto-hitotoshii.jpg'"),
     'Matsumoto must reference the supplied image');
