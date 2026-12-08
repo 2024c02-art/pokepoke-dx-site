@@ -165,7 +165,8 @@ const RUNTIME = [
   '    const deck = matsumotoRaid.validateLocalDeck(); const bossCard = CARD_MAP[RAID_CARD_ID];',
   '    if (!deck || !bossCard || !Number.isInteger(Number(bossCard.hp))) { ui.toast("デッキまたは松本等しいのカードデータを確認できません。"); return; }',
   '    let bossHp; try { bossHp = calculateRaidBossHp(Number(bossCard.hp), players.length); } catch (error) { ui.toast(error.message); return; }',
-  '    const state = createRaidCoopState(players, bossHp, matsumotoRaid.settings.actionTime);',
+  '    const state = createRaidCoopState(players, bossHp, matsumotoRaid.settings.actionTime);
+    state.hostId = matsumotoRaid.playerId;',
   '    const payload = { type: "RAID_COOP_START", state, hostId: matsumotoRaid.playerId };',
   '    this.startLocalBattle(payload); this.sendToAll(payload);',
   '    ui.toast("協力レイドを開始しました。全員の初期配置を待っています。");',
@@ -432,6 +433,7 @@ matsumotoRaidCoop.transferHostOnVoluntaryExit = function() {
     const boss = this.serializeBoss();
     if (boss) { copy.bossState = boss; copy.bossHp = Number(boss.active.hp); }
     state = transferRaidHostState(copy, oldId, "voluntary", 0);
+    state.hostId = nextHost.id;
   }
   const players = matsumotoRaid.players
     .filter(player => player.id !== oldId)
@@ -465,6 +467,7 @@ matsumotoRaidCoop.receiveHostMigration = function(message) {
   const oldConnection = matsumotoRaid.conn; matsumotoRaid.conn = null;
   if (oldConnection) { try { oldConnection.close(); } catch (error) {} }
   matsumotoRaid.roomCode = String(message.roomCode);
+  matsumotoRaid.hostPlayerId = String(message.newHostId);
   matsumotoRaid.settings = {
     actionTime: [0, 30, 60, 90, 120, 180].includes(Number(message.settings?.actionTime))
       ? Number(message.settings.actionTime) : 60
@@ -475,12 +478,14 @@ matsumotoRaidCoop.receiveHostMigration = function(message) {
         ...player, id: String(player.id || ""),
         peerId: String(player.peerId || player.id || ""),
         connected: player.id === this.localPlayerId,
-        ready: player.ready === true
+        ready: player.ready === true,
+        isHost: player.id === message.newHostId
       }))
     : matsumotoRaid.players;
   matsumotoRaid.connections = new Map();
   if (message.state) {
     this.state = this.clone(message.state);
+    this.state.hostId = String(message.newHostId);
     this.active = true; this.finalized = false;
     this.localTurnActive = false; this.bossActionInProgress = false;
     this.hostMigrationPending = true;
