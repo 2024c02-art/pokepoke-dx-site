@@ -81,6 +81,44 @@ const assert=require('node:assert/strict');
     'A4-152 must call the production Squirt Bottle resolver');
   assert.ok(exec.indexOf("if(effectId==='t_elemental_switch')")<exec.indexOf('s.hand.splice(hIdx, 1)'),
     'Elemental Switch must keep the card in hand until a valid target is selected');
+  const execEndForMethod=html.indexOf('\n      resolveA4ElementalSwitch(',execStart);
+  assert.ok(execStart>=0&&execEndForMethod>execStart,'production Trainer executor can be isolated');
+  const execMethod=html.slice(execStart,execEndForMethod);
+  const CARD_MAP={
+    'A4-151':{id:'A4-151',category:'Trainer',subType:'Item',playableEffectCardId:'t_elemental_switch'},
+    'A4-152':{id:'A4-152',category:'Trainer',subType:'Item',playableEffectCardId:'t_squirt_bottle'}
+  };
+  const methodUi={
+    opened:null,
+    toast(){},
+    renderMiniCard(){return '<mini-card></mini-card>';},
+    openSelectModal(title,html,wide){this.opened={title,html,wide};},
+    closeSelectModal(){}
+  };
+  const methodSound={draw(){}};
+  const execTrainer=new Function('CARD_MAP','sound','ui','escapeHtml',
+    'return ({'+execMethod+'}).execTrainer;'
+  )(CARD_MAP,methodSound,methodUi,value=>String(value));
+  const selectionBoard={
+    hand:['A4-151'],discard:[],
+    active:{energies:[]},
+    bench:[{cardId:'test-benched-pokemon',energies:['Fire','Water','Metal']}]
+  };
+  const selectionBattle={
+    p:selectionBoard,o:{hand:[],active:null,bench:[]},turn:3,over:false,actionLocked:false,
+    canUseSupporter(){return true;},log(){},render(){},syncToPeer(){},
+    resolveA4ElementalSwitch(){}
+  };
+  await execTrainer.call(selectionBattle,'player',0);
+  assert.equal(methodUi.opened?.title,'エレメンタルつけかえ：移動するエネルギーを選択',
+    'the production Trainer executor must ask the player to select one eligible Energy');
+  assert.match(methodUi.opened.html,/resolveA4ElementalSwitch\\('player',0,'Fire',0\\)/,
+    'the selection UI must pass the selected Bench Pokémon and Fire Energy to the production helper');
+  assert.match(methodUi.opened.html,/resolveA4ElementalSwitch\\('player',0,'Water',0\\)/,
+    'the selection UI must also offer eligible Water Energy');
+  assert.deepEqual(selectionBoard.hand,['A4-151'],
+    'the Item must remain in hand while the player is choosing');
+
 
   const CARD_MAP={
     'A4-151':{id:'A4-151',category:'Trainer',subType:'Item',playableEffectCardId:'t_elemental_switch'}
@@ -156,6 +194,27 @@ const assert=require('node:assert/strict');
       'the Squirt Bottle discard is logged');
     assert.equal(discardFire.call(battle,'player'),false,'no Fire Energy means no additional discard');
     assert.deepEqual(opponent.active.energies,['Psychic'],'other Energy types must remain attached');
+  {
+    const player={hand:['A4-152'],discard:[]};
+    const opponent={active:{energies:['Water','Fire','Lightning']}};
+    let sounds=0,renders=0,syncs=0;
+    const logs=[];
+    const battle={
+      p:player,o:opponent,turn:3,over:false,actionLocked:false,isOnlineP2P:false,
+      resolveA4SquirtBottle:discardFire.call.bind(discardFire),
+      log(message){logs.push(message);},render(){renders++;},syncToPeer(){syncs++;}
+    };
+    await execTrainer.call(battle,'player',0);
+    assert.deepEqual(player.hand,[],'the used Squirt Bottle leaves the hand');
+    assert.deepEqual(player.discard,['A4-152'],'the used Squirt Bottle enters the discard pile');
+    assert.deepEqual(opponent.active.energies,['Water','Lightning'],
+      'the production Trainer executor must trigger the exact opponent Active Fire Energy discard');
+    assert.equal(renders,1,'the production Trainer executor refreshes the board after use');
+    assert.equal(syncs,0,'offline use does not invoke online synchronization');
+    assert.ok(logs.some(message=>message.includes('炎エネルギーを1個トラッシュ')),
+      'the production Trainer executor and helper log the Squirt Bottle effect');
+  }
+
     player.active.energies=['Fire','Water'];
     assert.equal(discardFire.call(battle,'opp'),true,'CPU use must target the human player Active Pokémon');
     assert.deepEqual(player.active.energies,['Water'],'CPU-side Squirt Bottle must remove Fire from the opposite Active');
