@@ -201,7 +201,7 @@ const assert=require('node:assert/strict');
     const logs=[];
     const battle={
       p:player,o:opponent,turn:3,over:false,actionLocked:false,isOnlineP2P:false,
-      resolveA4SquirtBottle:discardFire.call.bind(discardFire),
+      resolveA4SquirtBottle(side){return discardFire.call(this,side);},
       log(message){logs.push(message);},render(){renders++;},syncToPeer(){syncs++;}
     };
     await execTrainer.call(battle,'player',0);
