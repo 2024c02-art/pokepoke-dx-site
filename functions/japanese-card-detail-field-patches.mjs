@@ -6402,7 +6402,7 @@ const japaneseCardDetailFieldPatches = {
   "A1-137": {"nameJa":"サンド","nationalDexNumber":27},
   "A1-138": {"nameJa":"サンドパン","nationalDexNumber":28,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
   "A1-139": {"nameJa":"ディグダ","nationalDexNumber":50},
-  "A1-140": {"nameJa":"ダグトリオ","nationalDexNumber":51},
+  "A1-140": {"nameJa":"ダグトリオ","nationalDexNumber":51,"replaceAttackListFrom":[{"name":"あなをほる","damage":"40","effect":"コインを1回投げオモテなら、次の相手の番、このポケモンはワザのダメージを受けない。","cost":{"闘":2}}],"attackList":[{"name":"あなをほる","damage":"40","effect":"コインを1回投げオモテなら、次の相手の番、このポケモンはワザのダメージや効果を受けない。","cost":{"闘":1}}]},
   "A1-141": {"nameJa":"マンキー","nationalDexNumber":56,"weaknessText":"超","replaceWeaknessText":["草"]},
   "A1-142": {"nameJa":"オコリザル","nationalDexNumber":57},
   "A1-143": {"nameJa":"ワンリキー","nationalDexNumber":66,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"],"retreatCost":2,"replaceRetreatCostFrom":[1]},
