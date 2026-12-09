@@ -6439,7 +6439,7 @@ const japaneseCardDetailFieldPatches = {
   "A1-174": {"nameJa":"ベトベター","nationalDexNumber":88,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
   "A1-175": {"nameJa":"ベトベトン","nationalDexNumber":89,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
   "A1-176": {"nameJa":"ドガース","nationalDexNumber":109},
-  "A1-177": {"nameJa":"マタドガス","nationalDexNumber":110,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-177": {"nameJa":"マタドガス","nationalDexNumber":110,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"],"replaceAttackListFrom":[{"name":"たいあたり","damage":"30","effect":"","cost":{"無":1}}],"attackList":[{"name":"たいあたり","damage":"30","effect":"","cost":{"悪":1}}]},
   "A1-178": {"nameJa":"クチート","nationalDexNumber":303},
   "A1-179": {"nameJa":"コマタナ","nationalDexNumber":624},
   "A1-180": {"nameJa":"キリキザン","nationalDexNumber":625},
