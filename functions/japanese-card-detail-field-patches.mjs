@@ -6365,6 +6365,136 @@ const japaneseCardDetailFieldPatches = {
     replaceWeaknessText: ["+20"], retreatCost: 2, retreatEnergyIcons: ["無", "無"],
     attacks: [{ name: "れんぞくずつき", cost: { "無": 3 }, damage: "70×", effect: "ウラが出るまでコインを投げ、オモテの数×70ダメージ。" }]
   },
+  // Reviewed 128-print batch: A1-104 onward plus A1a-001–019.
+  "A1-104": {"nameJa":"サンダーex","nationalDexNumber":145},
+  "A1-105": {"nameJa":"シママ","nationalDexNumber":522},
+  "A1-106": {"nameJa":"ゼブライカ","nationalDexNumber":523},
+  "A1-107": {"nameJa":"シビシラス","nationalDexNumber":602},
+  "A1-108": {"nameJa":"シビビール","nationalDexNumber":603,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-109": {"nameJa":"シビルドン","nationalDexNumber":604,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-110": {"nameJa":"エリキテル","nationalDexNumber":694},
+  "A1-111": {"nameJa":"エレザード","nationalDexNumber":695},
+  "A1-112": {"nameJa":"バチンウニ","nationalDexNumber":871},
+  "A1-113": {"nameJa":"ピッピ","nationalDexNumber":35},
+  "A1-114": {"nameJa":"ピクシー","nationalDexNumber":36},
+  "A1-115": {"nameJa":"ケーシィ","nationalDexNumber":63},
+  "A1-116": {"nameJa":"ユンゲラー","nationalDexNumber":64},
+  "A1-117": {"nameJa":"フーディン","nationalDexNumber":65,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-118": {"nameJa":"ヤドン","nationalDexNumber":79,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-119": {"nameJa":"ヤドラン","nationalDexNumber":80,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-120": {"nameJa":"ゴース","nationalDexNumber":92},
+  "A1-121": {"nameJa":"ゴースト","nationalDexNumber":93},
+  "A1-122": {"nameJa":"ゲンガー","nationalDexNumber":94,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-123": {"nameJa":"ゲンガーex","nationalDexNumber":94,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-124": {"nameJa":"スリープ","nationalDexNumber":96,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-125": {"nameJa":"スリーパー","nationalDexNumber":97,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-126": {"nameJa":"バリヤード","nationalDexNumber":122},
+  "A1-127": {"nameJa":"ルージュラ","nationalDexNumber":124},
+  "A1-128": {"nameJa":"ミュウツー","nationalDexNumber":150,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-129": {"nameJa":"ミュウツーex","nationalDexNumber":150,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-130": {"nameJa":"ラルトス","nationalDexNumber":280},
+  "A1-131": {"nameJa":"キルリア","nationalDexNumber":281},
+  "A1-132": {"nameJa":"サーナイト","nationalDexNumber":282,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-133": {"nameJa":"コロモリ","nationalDexNumber":527},
+  "A1-134": {"nameJa":"ココロモリ","nationalDexNumber":528},
+  "A1-135": {"nameJa":"ゴビット","nationalDexNumber":622,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-136": {"nameJa":"ゴルーグ","nationalDexNumber":623,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無","無"]},
+  "A1-137": {"nameJa":"サンド","nationalDexNumber":27},
+  "A1-138": {"nameJa":"サンドパン","nationalDexNumber":28,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-139": {"nameJa":"ディグダ","nationalDexNumber":50},
+  "A1-140": {"nameJa":"ダグトリオ","nationalDexNumber":51},
+  "A1-141": {"nameJa":"マンキー","nationalDexNumber":56,"weaknessText":"超","replaceWeaknessText":["草"]},
+  "A1-142": {"nameJa":"オコリザル","nationalDexNumber":57},
+  "A1-143": {"nameJa":"ワンリキー","nationalDexNumber":66,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"],"retreatCost":2,"replaceRetreatCostFrom":[1]},
+  "A1-144": {"nameJa":"ゴーリキー","nationalDexNumber":67,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-145": {"nameJa":"カイリキー","nationalDexNumber":68,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-146": {"nameJa":"カイリキーex","nationalDexNumber":68,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-147": {"nameJa":"イシツブテ","nationalDexNumber":74,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-148": {"nameJa":"ゴローン","nationalDexNumber":75,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-149": {"nameJa":"ゴローニャ","nationalDexNumber":76,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無","無"]},
+  "A1-150": {"nameJa":"イワーク","nationalDexNumber":95,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無","無"]},
+  "A1-151": {"nameJa":"カラカラ","nationalDexNumber":104},
+  "A1-152": {"nameJa":"ガラガラ","nationalDexNumber":105},
+  "A1-153": {"nameJa":"ガラガラex","nationalDexNumber":105},
+  "A1-154": {"nameJa":"サワムラー","nationalDexNumber":106},
+  "A1-155": {"nameJa":"エビワラー","nationalDexNumber":107},
+  "A1-156": {"nameJa":"サイホーン","nationalDexNumber":111,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-157": {"nameJa":"サイドン","nationalDexNumber":112,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無","無"]},
+  "A1-158": {"nameJa":"カブト","nationalDexNumber":140},
+  "A1-159": {"nameJa":"カブトプス","nationalDexNumber":141},
+  "A1-160": {"nameJa":"コジョフー","nationalDexNumber":619},
+  "A1-161": {"nameJa":"コジョンド","nationalDexNumber":620},
+  "A1-162": {"nameJa":"タタッコ","nationalDexNumber":852,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-163": {"nameJa":"オトスパス","nationalDexNumber":853,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"],"hp":130,"replaceHpFrom":[80]},
+  "A1-164": {"nameJa":"アーボ","nationalDexNumber":23},
+  "A1-165": {"nameJa":"アーボック","nationalDexNumber":24,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-166": {"nameJa":"ニドラン♀","nationalDexNumber":29},
+  "A1-167": {"nameJa":"ニドリーナ","nationalDexNumber":30},
+  "A1-168": {"nameJa":"ニドクイン","nationalDexNumber":31,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-169": {"nameJa":"ニドラン♂","nationalDexNumber":32},
+  "A1-170": {"nameJa":"ニドリーノ","nationalDexNumber":33,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-171": {"nameJa":"ニドキング","nationalDexNumber":34,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-172": {"nameJa":"ズバット","nationalDexNumber":41},
+  "A1-173": {"nameJa":"ゴルバット","nationalDexNumber":42},
+  "A1-174": {"nameJa":"ベトベター","nationalDexNumber":88,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-175": {"nameJa":"ベトベトン","nationalDexNumber":89,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-176": {"nameJa":"ドガース","nationalDexNumber":109},
+  "A1-177": {"nameJa":"マタドガス","nationalDexNumber":110,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-178": {"nameJa":"クチート","nationalDexNumber":303},
+  "A1-179": {"nameJa":"コマタナ","nationalDexNumber":624},
+  "A1-180": {"nameJa":"キリキザン","nationalDexNumber":625},
+  "A1-181": {"nameJa":"メルタン","nationalDexNumber":808},
+  "A1-182": {"nameJa":"メルメタル","nationalDexNumber":809,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-183": {"nameJa":"ミニリュウ","nationalDexNumber":147},
+  "A1-184": {"nameJa":"ハクリュー","nationalDexNumber":148},
+  "A1-186": {"nameJa":"ポッポ","nationalDexNumber":16},
+  "A1-187": {"nameJa":"ピジョン","nationalDexNumber":17},
+  "A1-188": {"nameJa":"ピジョット","nationalDexNumber":18},
+  "A1-189": {"nameJa":"コラッタ","nationalDexNumber":19},
+  "A1-190": {"nameJa":"ラッタ","nationalDexNumber":20},
+  "A1-191": {"nameJa":"オニスズメ","nationalDexNumber":21},
+  "A1-192": {"nameJa":"オニドリル","nationalDexNumber":22},
+  "A1-193": {"nameJa":"プリン","nationalDexNumber":39},
+  "A1-194": {"nameJa":"プクリン","nationalDexNumber":40,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-195": {"nameJa":"プクリンex","nationalDexNumber":40,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-196": {"nameJa":"ニャース","nationalDexNumber":52},
+  "A1-197": {"nameJa":"ペルシアン","nationalDexNumber":53},
+  "A1-198": {"nameJa":"カモネギ","nationalDexNumber":83},
+  "A1-199": {"nameJa":"ドードー","nationalDexNumber":84},
+  "A1-200": {"nameJa":"ドードリオ","nationalDexNumber":85},
+  "A1-201": {"nameJa":"ベロリンガ","nationalDexNumber":108,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"],"hp":90,"replaceHpFrom":[60]},
+  "A1-202": {"nameJa":"ラッキー","nationalDexNumber":113,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-203": {"nameJa":"ガルーラ","nationalDexNumber":115,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
+  "A1-204": {"nameJa":"ケンタロス","nationalDexNumber":128,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-206": {"nameJa":"イーブイ","nationalDexNumber":133},
+  "A1-207": {"nameJa":"イーブイ","nationalDexNumber":133},
+  "A1-208": {"nameJa":"イーブイ","nationalDexNumber":133},
+  "A1-209": {"nameJa":"ポリゴン","nationalDexNumber":137},
+  "A1-211": {"nameJa":"カビゴン","nationalDexNumber":143,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無","無"]},
+  "A1-212": {"nameJa":"チラーミィ","nationalDexNumber":572},
+  "A1-213": {"nameJa":"チラチーノ","nationalDexNumber":573},
+  "A1-214": {"nameJa":"ウールー","nationalDexNumber":831},
+  "A1-215": {"nameJa":"バイウールー","nationalDexNumber":832,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1A-001": {"nameJa":"タマタマ","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無"]},
+  "A1A-002": {"nameJa":"ナッシー","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無","無","無"]},
+  "A1A-003": {"nameJa":"セレビィex","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無"]},
+  "A1A-004": {"nameJa":"ツタージャ","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無"]},
+  "A1A-005": {"nameJa":"ジャノビー","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無"]},
+  "A1A-006": {"nameJa":"ジャローダ","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無","無"]},
+  "A1A-007": {"nameJa":"ネマシュ","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無"]},
+  "A1A-008": {"nameJa":"マシェード","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無","無"]},
+  "A1A-009": {"nameJa":"ダダリン","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無","無"]},
+  "A1A-010": {"nameJa":"ポニータ","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無"]},
+  "A1A-011": {"nameJa":"ギャロップ","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無"]},
+  "A1A-012": {"nameJa":"ブーバー","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無","無"]},
+  "A1A-013": {"nameJa":"メラルバ","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無","無"]},
+  "A1A-014": {"nameJa":"ウルガモス","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無","無"]},
+  "A1A-015": {"nameJa":"ヤトウモリ","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無"]},
+  "A1A-016": {"nameJa":"エンニュート","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無"]},
+  "A1A-017": {"nameJa":"コイキング","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無"]},
+  "A1A-018": {"nameJa":"ギャラドスex","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無","無","無"]},
+  "A1A-019": {"nameJa":"シャワーズ","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無","無"]},
+
 
 };
 
@@ -6482,10 +6612,12 @@ function applyOneCardPatch(card, patch, id, runtime = false) {
     card.nationalDexNumber = Number(patch.nationalDexNumber);
   }
   if (Object.prototype.hasOwnProperty.call(patch, "retreatCost")) {
-    if (card.retreatCost != null && card.retreatCost !== patch.retreatCost) {
+    const canReplace = Array.isArray(patch.replaceRetreatCostFrom) &&
+      patch.replaceRetreatCostFrom.some(previous => Number(previous) === Number(card.retreatCost));
+    if (card.retreatCost != null && Number(card.retreatCost) !== Number(patch.retreatCost) && !canReplace) {
       throw new Error("Refusing to overwrite a conflicting Retreat Cost for " + id + ".");
     }
-    card.retreatCost = patch.retreatCost;
+    card.retreatCost = Number(patch.retreatCost);
   }
   if (Object.prototype.hasOwnProperty.call(patch, "retreatEnergyIcons")) {
     const current = Array.isArray(card.retreatEnergyIcons) ? card.retreatEnergyIcons : [];
@@ -6666,10 +6798,12 @@ export function patchJapaneseCardDetailFields(html) {
           card.nationalDexNumber = Number(patch.nationalDexNumber);
         }
         if (Object.prototype.hasOwnProperty.call(patch, 'retreatCost')) {
-          if (card.retreatCost != null && card.retreatCost !== patch.retreatCost) {
+          const canReplace = Array.isArray(patch.replaceRetreatCostFrom) &&
+            patch.replaceRetreatCostFrom.some(previous => Number(previous) === Number(card.retreatCost));
+          if (card.retreatCost != null && Number(card.retreatCost) !== Number(patch.retreatCost) && !canReplace) {
             throw new Error('Conflicting Retreat Cost for ' + id + '.');
           }
-          card.retreatCost = patch.retreatCost;
+          card.retreatCost = Number(patch.retreatCost);
         }
         if (Object.prototype.hasOwnProperty.call(patch, 'retreatEnergyIcons')) {
           const current = Array.isArray(card.retreatEnergyIcons) ? card.retreatEnergyIcons : [];
