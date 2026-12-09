@@ -6376,7 +6376,23 @@ const japaneseCardDetailFieldPatches = {
   "A1-112": {"nameJa":"バチンウニ","nationalDexNumber":871},
   "A1-113": {"nameJa":"ピッピ","nationalDexNumber":35},
   "A1-114": {"nameJa":"ピクシー","nationalDexNumber":36},
-  "A1-115": {"nameJa":"ケーシィ","nationalDexNumber":63},
+  // The exact A1-115 Japanese print has effect-only Teleport; no numeric damage is printed.
+  "A1-115": {
+    nameJa: "ケーシィ",
+    nationalDexNumber: 63,
+    replaceAttackListFrom: [{
+      name: "テレポート",
+      damage: "0",
+      effect: "このポケモンをベンチポケモンと入れ替える。",
+      cost: { "無": 1 }
+    }],
+    attackList: [{
+      name: "テレポート",
+      damage: "",
+      effect: "このポケモンをベンチポケモンと入れ替える。",
+      cost: { "無": 1 }
+    }]
+  },
   "A1-116": {"nameJa":"ユンゲラー","nationalDexNumber":64},
   "A1-117": {"nameJa":"フーディン","nationalDexNumber":65,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
   "A1-118": {"nameJa":"ヤドン","nationalDexNumber":79,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
