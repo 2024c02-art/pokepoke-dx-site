@@ -173,6 +173,8 @@ const battle = {
   resolveAttackChoice(...args) { return resolveAttackChoice.apply(this, args); },
   resolveKnockoutBatch(...args) { return resolveKnockoutBatch.apply(this, args); },
   energyEffectType(value) { return parserContext.energyEffectType(value); },
+  getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || null; },
+  hasPokemonNamed() { return false; },
   applySpecialCondition(inst, status) {
     if (!Array.isArray(inst.statusEffects)) inst.statusEffects = [];
     if (!inst.statusEffects.includes(status)) inst.statusEffects.push(status);
