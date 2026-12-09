@@ -201,14 +201,14 @@ function reset(playerActiveId, opponentActiveId, player = {}, opponent = {}) {
 reset('A1-113', 'A1-123');
 assert.equal(canUseSupporter.call(battle, 'player'), false,
   'A1-123 Gengar ex must lock the opponent Supporter while Active');
-battle.o.active = pokemon('A1-123');
-battle.o.bench.push(pokemon('A1-113'));
+const gengar = battle.o.active;
+battle.o.active = pokemon('A1-113');
+battle.o.bench.push(gengar);
+assert.equal(canUseSupporter.call(battle, 'player'), true,
+  'the Supporter lock must end when Gengar ex moves to the Bench');
 battle.o.active = battle.o.bench.pop();
 assert.equal(canUseSupporter.call(battle, 'player'), false,
-  'moving Gengar ex back into the Active Spot keeps the Supporter lock');
-battle.o.active = pokemon('A1-113');
-assert.equal(canUseSupporter.call(battle, 'player'), true,
-  'the Supporter lock must end when Gengar ex is no longer Active');
+  'moving Gengar ex back into the Active Spot restores the Supporter lock');
 
 // A1-125 Hypno — coin-heads puts the opponent Active Pokémon to Sleep; tails does not.
 reset('A1-125', 'A1A-017');
