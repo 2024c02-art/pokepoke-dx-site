@@ -204,7 +204,9 @@ const battle = {
   attack
 };
 
-function runCoinAttack({ id, attackIndex = 0, rolls, extraEnergy = [], expectedDamage, label }) {
+function runCoinAttack({ id, attackIndex = 0, rolls, extraEnergy = [], expectedDamage,
+  opponentEnergies = [], opponentHand = [], expectedOpponentEnergies = null,
+  expectedOpponentHand = null, expectedStatus = null, label }) {
   const card = CARD_MAP[id];
   assert.ok(card, label + ': card must exist in the frozen 128-print fixture');
   const selectedAttack = card.attacks[attackIndex];
@@ -228,7 +230,7 @@ function runCoinAttack({ id, attackIndex = 0, rolls, extraEnergy = [], expectedD
     cardId: '__COIN_TEST_DEFENDER__',
     hp: 5000,
     maxHp: 5000,
-    energies: [],
+    energies: [...opponentEnergies],
     status: null,
     statusEffects: [],
     under: [],
@@ -240,7 +242,7 @@ function runCoinAttack({ id, attackIndex = 0, rolls, extraEnergy = [], expectedD
     lastKOByOpponentAttack: null, supporterUsed: false, name: 'Player'
   };
   const other = {
-    active: defender, bench: [], hand: [], deck: [], discard: [],
+    active: defender, bench: [], hand: [...opponentHand], deck: [], discard: [],
     points: 0, dmgBonus: 0, energyTypes: Object.values(ENERGY_MAP),
     lastKOByOpponentAttack: null, supporterUsed: false, name: 'Opponent'
   };
@@ -272,7 +274,23 @@ function runCoinAttack({ id, attackIndex = 0, rolls, extraEnergy = [], expectedD
     label + ': resolving a normal attack must preserve attached Energy');
   assert.ok(logs.some(message => message.includes('コイントス！')),
     label + ': the actual coin result must be recorded in the battle log');
-  return { attacker, defender, logs: [...logs], attack: selectedAttack, coinsConsumed: index };
+  if (expectedStatus) {
+    assert.equal(defender.status, expectedStatus,
+      label + ': production attack resolution must apply the conditional status');
+    assert.ok(defender.statusEffects.includes(expectedStatus),
+      label + ': the status must be retained in the target status list');
+  } else {
+    assert.equal(defender.status, null, label + ': no conditional status should be applied');
+  }
+  if (expectedOpponentEnergies) {
+    assert.deepEqual(defender.energies, expectedOpponentEnergies,
+      label + ': the opponent Active Energy effect must resolve exactly');
+  }
+  if (expectedOpponentHand) {
+    assert.deepEqual(other.hand, expectedOpponentHand,
+      label + ': the opponent hand effect must resolve exactly');
+  }
+  return { attacker, defender, other, logs: [...logs], attack: selectedAttack, coinsConsumed: index };
 }
 
 // Fixed coin sequences cover each variable-damage coin family represented in this batch.
@@ -308,5 +326,35 @@ const celebi = runCoinAttack({
 });
 assert.equal(celebi.coinsConsumed, 3,
   'A1A-003 must flip exactly once for each of its three attached Energy');
+
+// Coin-gated effects that alter status or the opponent's resources.
+runCoinAttack({
+  id: 'A1-109', rolls: [0.1], expectedDamage: 80, expectedStatus: 'Paralyzed',
+  label: 'A1-109 Eelektross: heads applies Paralysis to the opponent Active Pokémon'
+});
+runCoinAttack({
+  id: 'A1-112', rolls: [0.9], expectedDamage: 30,
+  label: 'A1-112 Pinchurchin: tails leaves the opponent Active Pokémon without Paralysis'
+});
+runCoinAttack({
+  id: 'A1-178', rolls: [0.1], expectedDamage: 20,
+  opponentEnergies: ['Water', 'Fire', 'Psychic'], expectedOpponentEnergies: ['Water', 'Fire'],
+  label: 'A1-178 Mawile: heads discards exactly one random Energy from the opponent Active Pokémon'
+});
+runCoinAttack({
+  id: 'A1-192', rolls: [0.9], expectedDamage: 50,
+  opponentEnergies: ['Water', 'Fire'], expectedOpponentEnergies: ['Water', 'Fire'],
+  label: 'A1-192 Fearow: tails preserves all opponent Active Energy'
+});
+runCoinAttack({
+  id: 'A1-197', rolls: [0.1], expectedDamage: 40,
+  opponentHand: ['A1-001', 'A1-002'], expectedOpponentHand: ['A1-001'],
+  label: 'A1-197 Persian: heads discards exactly one random card from the opponent hand'
+});
+runCoinAttack({
+  id: 'A1-197', rolls: [0.9], expectedDamage: 40,
+  opponentHand: ['A1-001', 'A1-002'], expectedOpponentHand: ['A1-001', 'A1-002'],
+  label: 'A1-197 Persian: tails leaves the opponent hand unchanged'
+});
 
 console.log('A1/A1a variable-damage coin runtime regressions passed through production battle.attack.');
