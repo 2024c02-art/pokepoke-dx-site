@@ -5758,7 +5758,7 @@ const japaneseCardDetailFieldPatches = {
     nationalDexNumber: 758,
     weaknessValue: "+20"
   },
-  "A1-184": { nameJa: "ハクリュー", weaknessText: "—" },
+  "A1-184": { nameJa: "ハクリュー", nationalDexNumber: 148, weaknessText: "—" },
   "A1-185": {
     nameJa: "カイリュー",
     nationalDexNumber: 149,
@@ -6444,8 +6444,7 @@ const japaneseCardDetailFieldPatches = {
   "A1-180": {"nameJa":"キリキザン","nationalDexNumber":625},
   "A1-181": {"nameJa":"メルタン","nationalDexNumber":808},
   "A1-182": {"nameJa":"メルメタル","nationalDexNumber":809,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
-  "A1-183": {"nameJa":"ミニリュウ","nationalDexNumber":147},
-  "A1-184": {"nameJa":"ハクリュー","nationalDexNumber":148},
+  "A1-183": {"nameJa":"ミニリュウ","nationalDexNumber":147,"weaknessText":"—"},
   "A1-186": {"nameJa":"ポッポ","nationalDexNumber":16},
   "A1-187": {"nameJa":"ピジョン","nationalDexNumber":17},
   "A1-188": {"nameJa":"ピジョット","nationalDexNumber":18},
