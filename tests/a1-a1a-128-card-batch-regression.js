@@ -338,6 +338,14 @@ function damagePreview(cardId, attackIndex, options = {}) {
     getPokemonAbilityEffect(inst){return CARD_MAP[inst?.cardId]?.ability?.genericEffect||null;},
     energyEffectType(value){return parserContext.energyEffectType(value);},
     attackDamageAfterDefenses(_inst,amount){return Math.max(0,Number(amount)||0);},
+    attackDamageWithActiveWeakness(target,amount,attackerType,_attackerIsEx,ignoreWeakness){
+      const defenderCard=CARD_MAP[target?.cardId]||{};
+      const isActive=target===this.p?.active||target===this.o?.active;
+      const isWeak=isActive&&!ignoreWeakness&&!!defenderCard.weakness&&
+        defenderCard.weakness!=='None'&&defenderCard.weakness===attackerType&&Number(amount)>0;
+      const final=this.attackDamageAfterDefenses(target,Number(amount)+(isWeak?20:0),attackerType,_attackerIsEx);
+      return {final,isWeak:isWeak&&final>0};
+    },
     isAttackProtected(){return false;}
   };
   const result=calcDamagePreview.call(context,attacker,attack,defender,'player');
