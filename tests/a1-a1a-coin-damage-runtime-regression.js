@@ -130,6 +130,9 @@ const resolveAttackChoice = new Function(
 const resolveAttackActivationChance = new Function(
   'return ({' + method('resolveAttackActivationChance') + '}).resolveAttackActivationChance;'
 )();
+const reflectMatsumotoDamage = new Function(
+  'CARD_MAP', 'getCardDisplayName', 'return ({' + method('reflectMatsumotoDamage') + '}).reflectMatsumotoDamage;'
+)(CARD_MAP, getCardDisplayName);
 const resolveKnockoutBatch = new Function('CARD_MAP', 'getCardDisplayName',
   'return ({' + method('resolveKnockoutBatch') + '}).resolveKnockoutBatch;'
 )(CARD_MAP, getCardDisplayName);
@@ -175,6 +178,7 @@ const battle = {
   preventFirstAttackDamage(...args) { return preventFirstAttackDamage.call(this, ...args); },
   resolveAttackChoice(...args) { return resolveAttackChoice.apply(this, args); },
   resolveAttackActivationChance(...args) { return resolveAttackActivationChance.apply(this, args); },
+  reflectMatsumotoDamage(...args) { return reflectMatsumotoDamage.apply(this, args); },
   resolveKnockoutBatch(...args) { return resolveKnockoutBatch.apply(this, args); },
   energyEffectType(value) { return parserContext.energyEffectType(value); },
   getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || null; },
