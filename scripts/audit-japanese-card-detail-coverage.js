@@ -152,10 +152,12 @@ function audit(html, fieldPatches = {}) {
       }
     }
     if (Object.prototype.hasOwnProperty.call(patch, 'retreatCost')) {
-      if (card.retreatCost != null && card.retreatCost !== patch.retreatCost) {
+      const canReplace = Array.isArray(patch.replaceRetreatCostFrom) &&
+        patch.replaceRetreatCostFrom.some(previous => Number(previous) === Number(card.retreatCost));
+      if (card.retreatCost != null && Number(card.retreatCost) !== Number(patch.retreatCost) && !canReplace) {
         throw new Error('Japanese card detail audit found conflicting Retreat Cost for ' + id);
       }
-      card.retreatCost = patch.retreatCost;
+      card.retreatCost = Number(patch.retreatCost);
     }
   }
   const detailIds = Object.keys(details).map(id => id.toUpperCase());
