@@ -6434,7 +6434,7 @@ const japaneseCardDetailFieldPatches = {
   "A1-169": {"nameJa":"ニドラン♂","nationalDexNumber":32},
   "A1-170": {"nameJa":"ニドリーノ","nationalDexNumber":33,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
   "A1-171": {"nameJa":"ニドキング","nationalDexNumber":34,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
-  "A1-172": {"nameJa":"ズバット","nationalDexNumber":41},
+  "A1-172": {"nameJa":"ズバット","nationalDexNumber":41,"replaceAttackListFrom":[{"name":"かっくう","damage":"20","effect":"","cost":{"無":1}}],"attackList":[{"name":"かっくう","damage":"10","effect":"","cost":{"無":1}}]},
   "A1-173": {"nameJa":"ゴルバット","nationalDexNumber":42},
   "A1-174": {"nameJa":"ベトベター","nationalDexNumber":88,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
   "A1-175": {"nameJa":"ベトベトン","nationalDexNumber":89,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
