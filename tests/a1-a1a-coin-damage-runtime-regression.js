@@ -230,8 +230,9 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
   opponentEnergies = [], opponentHand = [], expectedOpponentEnergies = null,
   expectedOpponentHand = null, expectedStatus = null, ownBench = [], opponentBench = [],
   choice = null, expectedOpponentActiveHp = null, expectedOpponentBenchHps = null,
-  expectedOwnBenchEnergies = null, expectedAttackerEnergies = null,
-  expectedOpponentActiveCardId = null, expectedOpponentBenchCardIds = null,
+  expectedOwnBenchEnergies = null, expectedOpponentBenchEnergies = null,
+  expectedAttackerEnergies = null, expectedOpponentActiveCardId = null,
+  expectedOpponentBenchCardIds = null,
   expectCoinLog = rolls.length > 0, label }) {
   const card = CARD_MAP[id];
   assert.ok(card, label + ': card must exist in the frozen 128-print fixture');
@@ -322,6 +323,8 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
     label + ': opponent Bench damage must affect the selected Pokémon only');
   if (expectedOwnBenchEnergies) assert.deepEqual(own.bench.map(inst => inst.energies), expectedOwnBenchEnergies,
     label + ': own Bench Energy must match the expected state');
+  if (expectedOpponentBenchEnergies) assert.deepEqual(other.bench.map(inst => inst.energies), expectedOpponentBenchEnergies,
+    label + ': opponent Bench Energy must match the expected state');
   if (expectedOpponentBenchCardIds) assert.deepEqual(other.bench.map(inst => inst.cardId), expectedOpponentBenchCardIds,
     label + ': opponent Bench order must match the expected state');
   if (expectedStatus) {
@@ -410,14 +413,14 @@ runRuntimeAttack({
 // Selected-target, Bench, switch, Energy Zone, and shared Energy-discard effects.
 runRuntimeAttack({
   id: 'A1-106', rolls: [], expectCoinLog: false,
-  opponentBench: [{ cardId: 'A1-001', hp: 50 }],
+  opponentBench: [{ cardId: 'A1-111', hp: 50 }],
   choice: { targetZone: 'bench', targetIndex: 0 },
   expectedOpponentBenchHps: [20],
   label: 'A1-106 Zebstrika: direct attack choice applies 30 damage to exactly the selected opposing Pokémon'
 });
 runRuntimeAttack({
   id: 'A1-154', rolls: [], expectCoinLog: false,
-  opponentBench: [{ cardId: 'A1-001', hp: 50 }, { cardId: 'A1-002', hp: 80 }],
+  opponentBench: [{ cardId: 'A1-001', hp: 50 }, { cardId: 'A1-112', hp: 80 }],
   choice: { bench: 1 },
   expectedOpponentBenchHps: [50, 50],
   label: 'A1-154 Hitmonlee: Bench-only attack applies 30 damage to only the selected opposing Bench'
@@ -439,7 +442,7 @@ runRuntimeAttack({
 });
 runRuntimeAttack({
   id: 'A1-213', rolls: [], expectCoinLog: false,
-  ownBench: ['A1-001', 'A1-002', 'A1-003'],
+  ownBench: ['A1-111', 'A1-112', 'A1-113'],
   expectedDamage: 90,
   label: 'A1-213 Cinccino: 30 damage for each of three own Benched Pokémon'
 });
@@ -456,13 +459,13 @@ runRuntimeAttack({
 runRuntimeAttack({
   id: 'A1A-018', rolls: [], expectCoinLog: false,
   extraEnergy: [],
-  ownBench: [{ cardId: 'A1-001', energies: ['Grass'] }],
+  ownBench: [{ cardId: 'A1-111', energies: ['Grass'] }],
   opponentEnergies: ['Fire'],
-  opponentBench: [{ cardId: 'A1-002', energies: ['Metal'] }],
+  opponentBench: [{ cardId: 'A1-112', energies: ['Metal'] }],
   expectedAttackerEnergies: ['Water', 'Water', 'Water', 'Colorless'],
   expectedOpponentEnergies: ['Fire'],
   expectedOwnBenchEnergies: [['Grass']],
-  expectedOpponentBenchHps: [80],
+  expectedOpponentBenchEnergies: [[]],
   expectedOpponentActiveHp: 4860,
   label: 'A1A-018 Gyarados ex: discard one random Energy from all Pokémon in play after dealing 140 Active damage'
 });
