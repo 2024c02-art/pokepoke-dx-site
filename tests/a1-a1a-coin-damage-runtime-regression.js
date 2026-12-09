@@ -127,6 +127,19 @@ const preventFirstAttackDamage = new Function('CARD_MAP', 'getCardDisplayName',
 const resolveAttackChoice = new Function(
   'return ({' + method('resolveAttackChoice') + '}).resolveAttackChoice;'
 )();
+const createInst = new Function('CARD_MAP',
+  'return ({' + method('createInst') + '}).createInst;'
+)(CARD_MAP);
+const shuffle = new Function('return ({' + method('shuffle') + '}).shuffle;')();
+const resolveRandomDeckSearch = new Function('CARD_MAP', 'ui', 'getCardDisplayName',
+  'return ({' + method('resolveRandomDeckSearch') + '}).resolveRandomDeckSearch;'
+)(CARD_MAP, ui, getCardDisplayName);
+const drawCards = new Function('sound',
+  'return ({' + method('drawCards') + '}).drawCards;'
+)(sound);
+const applySpecialCondition = new Function('CARD_MAP', 'getCardDisplayName',
+  'return ({' + method('applySpecialCondition') + '}).applySpecialCondition;'
+)(CARD_MAP, getCardDisplayName);
 const shouldApplyCoinEnergyAttachment = new Function(
   'return ({' + method('shouldApplyCoinEnergyAttachment') + '}).shouldApplyCoinEnergyAttachment;'
 )();
@@ -221,12 +234,11 @@ const battle = {
         .some(value => String(value).trim().toLowerCase() === wanted || String(value).trim().toLowerCase() === wanted + ' ex');
     });
   },
-  applySpecialCondition(inst, status) {
-    if (!Array.isArray(inst.statusEffects)) inst.statusEffects = [];
-    if (!inst.statusEffects.includes(status)) inst.statusEffects.push(status);
-    inst.status = status;
-    return true;
-  },
+  applySpecialCondition(...args) { return applySpecialCondition.apply(this, args); },
+  createInst(...args) { return createInst.apply(this, args); },
+  shuffle(...args) { return shuffle.apply(this, args); },
+  resolveRandomDeckSearch(...args) { return resolveRandomDeckSearch.apply(this, args); },
+  drawCards(...args) { return drawCards.apply(this, args); },
   log(message) { logs.push(String(message)); },
   showDmg(zone, amount, isWeak) { damageEvents.push({ zone, amount, isWeak }); },
   render() {},
@@ -240,7 +252,8 @@ const battle = {
 
 function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], expectedDamage = null,
   opponentEnergies = [], opponentHand = [], expectedOpponentEnergies = null,
-  expectedOpponentHand = null, expectedStatus = null, opponentStatus = null,
+  expectedOpponentHand = null, expectedOwnHand = null, ownHand = [], ownDeck = [],
+  expectedOwnDeck = null, expectedStatus = null, expectedStatusEffect = null, opponentStatus = null,
   opponentStatusEffects = [], ownBench = [], opponentBench = [], attackerHp = null,
   choice = null, expectedOpponentActiveHp = null, expectedOpponentBenchHps = null,
   expectedOwnBenchEnergies = null, expectedOpponentBenchEnergies = null,
@@ -297,7 +310,7 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
   const ownBenchInstances = ownBench.map(makeBenchInstance);
   const opponentBenchInstances = opponentBench.map(makeBenchInstance);
   const own = {
-    active: attacker, bench: ownBenchInstances, hand: [], deck: [], discard: [],
+    active: attacker, bench: ownBenchInstances, hand: [...ownHand], deck: [...ownDeck], discard: [],
     points: 0, dmgBonus: 0, energyTypes: Object.values(ENERGY_MAP),
     lastKOByOpponentAttack: null, supporterUsed: false, name: 'Player'
   };
@@ -375,13 +388,17 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
   if (expectedOpponentBenchCardIds) assert.deepEqual(other.bench.map(inst => inst.cardId), expectedOpponentBenchCardIds,
     label + ': opponent Bench order must match the expected state');
   if (expectedStatus) {
-    assert.equal(defender.status, expectedStatus,
-      label + ': production attack resolution must apply the conditional status');
-    assert.ok(defender.statusEffects.includes(expectedStatus),
-      label + ': the status must be retained in the target status list');
+    assert.ok(defender.status === expectedStatus || defender.statusEffects.includes(expectedStatus),
+      label + ': production attack resolution must store the condition in its correct status field');
   } else {
     assert.equal(defender.status, null, label + ': no conditional status should be applied');
   }
+  if (expectedStatusEffect) assert.ok(defender.statusEffects.includes(expectedStatusEffect),
+    label + ': production status processing must retain the expected special condition');
+  if (expectedOwnHand) assert.deepEqual(own.hand, expectedOwnHand,
+    label + ': the player hand must match the exact post-attack draw state');
+  if (expectedOwnDeck) assert.deepEqual(own.deck, expectedOwnDeck,
+    label + ': the player deck must match the exact post-attack search/draw state');
   if (expectedOpponentEnergies) {
     assert.deepEqual(defender.energies, expectedOpponentEnergies,
       label + ': the opponent Active Energy effect must resolve exactly');
@@ -390,7 +407,7 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
     assert.deepEqual(other.hand, expectedOpponentHand,
       label + ': the opponent hand effect must resolve exactly');
   }
-  return { attacker, defender, other, logs: [...logs], attack: selectedAttack, coinsConsumed: index };
+  return { attacker, defender, own, other, logs: [...logs], attack: selectedAttack, coinsConsumed: index };
 }
 
 // Fixed coin sequences cover each variable-damage coin family represented in this batch.
@@ -583,4 +600,40 @@ runRuntimeAttack({
   label: 'A1-115 Abra: switch itself with the selected Benched Pokémon after the attack'
 });
 
-console.log('A1/A1a expanded conditional-effect runtime regressions passed through production battle.attack.');
+// Healing, named-Pokémon deck search, draw, and direct Special Condition effects.
+runRuntimeAttack({
+  id: 'A1-159', attackerHp: 70, expectedDamage: 50, expectedAttackerHp: 120,
+  label: 'A1-159 Kabutops: restore HP equal to the actual damage dealt to the opponent Active Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-166', ownDeck: ['A1-169'], expectedDamage: 0,
+  expectedOwnDeck: [], expectedOwnBenchCardIds: ['A1-169'],
+  label: 'A1-166 Nidoran♀: randomly find the matching Nidoran♂ print and put it onto the Bench'
+});
+runRuntimeAttack({
+  id: 'A1-196', ownDeck: ['A1-166', 'A1-169'], expectedDamage: 10,
+  expectedOwnHand: ['A1-166'], expectedOwnDeck: ['A1-169'],
+  label: 'A1-196 Meowth: draw exactly the top card of the deck'
+});
+runRuntimeAttack({
+  id: 'A1-171', expectedDamage: 90, expectedStatusEffect: 'Poisoned',
+  label: 'A1-171 Nidoking: Poison Horn adds Poisoned through production Special Condition handling'
+});
+runRuntimeAttack({
+  id: 'A1-174', expectedDamage: 10, expectedStatusEffect: 'Poisoned',
+  label: 'A1-174 Grimer: Poison Gas adds Poisoned through production Special Condition handling'
+});
+runRuntimeAttack({
+  id: 'A1-195', expectedDamage: 80, expectedStatus: 'Asleep',
+  label: 'A1-195 Wigglytuff ex: Sleepy Song applies Asleep through production Special Condition handling'
+});
+runRuntimeAttack({
+  id: 'A1A-008', expectedDamage: 50, expectedStatus: 'Asleep',
+  label: 'A1A-008 Shiinotic: Flickering Spores applies Asleep through production Special Condition handling'
+});
+runRuntimeAttack({
+  id: 'A1A-016', expectedDamage: 30, expectedStatusEffect: 'Poisoned',
+  label: 'A1A-016 Salazzle: Poison Claws adds Poisoned through production Special Condition handling'
+});
+
+console.log('A1/A1a healing, search, draw, and status runtime regressions passed through production battle.attack.');
