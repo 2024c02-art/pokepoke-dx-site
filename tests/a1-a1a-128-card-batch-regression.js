@@ -220,7 +220,7 @@ function japaneseCostToEnglish(cost) {
 }
 function normalizeWeakness(value) {
   const raw = String(value || '').trim();
-  return !raw || raw.toLowerCase() === 'none' ? 'None' : (TYPE_MAP[raw] || raw);
+  return !raw || raw === '—' || raw === '－' || raw.toLowerCase() === 'none' ? 'None' : (TYPE_MAP[raw] || raw);
 }
 
 assert.equal(fixture.length, 128, 'the single work unit must contain exactly 128 prints');
