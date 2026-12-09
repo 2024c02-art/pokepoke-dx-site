@@ -470,6 +470,7 @@ assert.equal(japaneseDetails['A1-201'].hp,90,'A1-201 Lickitung HP correction');
     promotionModalOpen:false, actionLocked:false, pendingRemotePassTurn:false,
     p:{ active:exPokemon, bench:[backup], discard:[], points:0, name:'Player' },
     o:{ active:cpuAttacker, bench:[], discard:[], points:0, name:'CPU' },
+    getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || null; },
     log(){}, render(){}, showDmg(){},
     openPromotionSelector(){ this.promotionOpened=true; },
     endMatch(winner,reason){ this.over=true; this.winner=winner; this.reason=reason; },
