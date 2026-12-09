@@ -197,6 +197,7 @@ const attack = new Function(
 
 const logs = [];
 const damageEvents = [];
+const testedEffectAttackKeys = new Set();
 const battle = {
   p: null, o: null, turn: 4, sessionId: 1,
   over: false, actionLocked: false, phase: 'play', currentSide: 'player',
@@ -269,6 +270,7 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
   assert.ok(card, label + ': card must exist in the frozen 128-print fixture');
   const selectedAttack = card.attacks[attackIndex];
   assert.ok(selectedAttack, label + ': selected attack must exist');
+  testedEffectAttackKeys.add(id + '#' + attackIndex);
   assert.equal(selectedAttack.unsupportedEffect, false, label + ': effect must be supported by parser');
   assert.ok(selectedAttack.genericEffect, label + ': effect parser result must be present');
 
@@ -636,4 +638,70 @@ runRuntimeAttack({
   label: 'A1A-016 Salazzle: Poison Claws adds Poisoned through production Special Condition handling'
 });
 
-console.log('A1/A1a healing, search, draw, and status runtime regressions passed through production battle.attack.');
+
+// Remaining eight effect-bearing attacks: condition damage, self-Energy discard,
+// coin bonus damage, and switching the Active Pokémon after an attack.
+runRuntimeAttack({
+  id: 'A1-127', opponentEnergies: ['Fire', 'Water'], expectedDamage: 70,
+  label: 'A1-127 Jynx: add 20 damage for each Energy attached to the opponent Active Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-128', expectedDamage: 120,
+  expectedAttackerEnergies: ['Colorless', 'Colorless'],
+  label: 'A1-128 Mewtwo: discard exactly two Psychic Energy after Power Blast'
+});
+runRuntimeAttack({
+  id: 'A1-129', attackIndex: 1, expectedDamage: 150,
+  expectedAttackerEnergies: ['Colorless', 'Colorless'],
+  label: 'A1-129 Mewtwo ex: discard exactly two Psychic Energy after Psydrive'
+});
+runRuntimeAttack({
+  id: 'A1A-010', rolls: [0.1], expectedDamage: 40,
+  label: 'A1A-010 Ponyta: Stomp adds 30 damage on heads'
+});
+runRuntimeAttack({
+  id: 'A1A-010', rolls: [0.9], expectedDamage: 10,
+  label: 'A1A-010 Ponyta: Stomp keeps base damage on tails'
+});
+runRuntimeAttack({
+  id: 'A1A-011', rolls: [0.1], expectedDamage: 100,
+  label: 'A1A-011 Rapidash: Rising Lunge adds 60 damage on heads'
+});
+runRuntimeAttack({
+  id: 'A1A-011', rolls: [0.9], expectedDamage: 40,
+  label: 'A1A-011 Rapidash: Rising Lunge keeps base damage on tails'
+});
+runRuntimeAttack({
+  id: 'A1A-012', expectedDamage: 80, expectedAttackerEnergies: [],
+  label: 'A1A-012 Magmar: Fire Blast discards exactly two Fire Energy'
+});
+runRuntimeAttack({
+  id: 'A1A-015', opponentStatusEffects: ['Poisoned'], expectedDamage: 50,
+  label: 'A1A-015 Salandit: Venoshock adds 40 damage while the opponent is Poisoned'
+});
+runRuntimeAttack({
+  id: 'A1A-015', expectedDamage: 10,
+  label: 'A1A-015 Salandit: Venoshock deals only base damage when the opponent is not Poisoned'
+});
+runRuntimeAttack({
+  id: 'A1A-017', ownBench: ['A1A-010'], expectedDamage: 0,
+  choice: { bench: 0 },
+  expectedOwnActiveCardId: 'A1A-010',
+  expectedOwnBenchCardIds: ['A1A-017'],
+  label: 'A1A-017 Magikarp: Leap Out switches itself with the selected Benched Pokémon'
+});
+
+// Keep the 128-print batch honest: every effect-bearing attack in the frozen
+// fixture must execute through production battle.attack at least once.
+const expectedEffectAttackKeys = fixture.flatMap(card =>
+  (card.attacks || [])
+    .map((attack, index) => ({ attack, index }))
+    .filter(({ attack }) => String(attack.effect || '').trim())
+    .map(({ index }) => card.id + '#' + index)
+).sort();
+assert.equal(expectedEffectAttackKeys.length, 49,
+  'the frozen A1/A1a batch must contain exactly 49 effect-bearing attack entries');
+assert.deepEqual([...testedEffectAttackKeys].sort(), expectedEffectAttackKeys,
+  'every effect-bearing attack in the frozen 128-print batch must have a production battle.attack regression');
+
+console.log('A1/A1a all 49 effect-bearing attacks passed production battle.attack runtime regressions.');
