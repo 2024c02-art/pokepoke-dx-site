@@ -84,6 +84,12 @@ const sound = { energy() {}, coin() {}, draw() {} };
 const battleVfx = { triggerBurst() {}, triggerAttackVfx() {} };
 const RULES = { SUPPORTER_ALLOWED_ON_FIRST_TURN: true };
 
+const getPokemonAbility = new Function('CARD_MAP',
+  'return ({' + method('getPokemonAbility') + '}).getPokemonAbility;'
+)(CARD_MAP);
+const getPokemonAbilityEffect = new Function('CARD_MAP',
+  'return ({' + method('getPokemonAbilityEffect') + '}).getPokemonAbilityEffect;'
+)(CARD_MAP);
 const canUseSupporter = new Function('CARD_MAP', 'RULES',
   'return ({' + method('canUseSupporter') + '}).canUseSupporter;'
 )(CARD_MAP, RULES);
@@ -158,7 +164,8 @@ const battle = {
   p: null, o: null, turn: 5, sessionId: 1,
   currentSide: 'player', isOnlineP2P: false,
   over: false, actionLocked: false, phase: 'play',
-  getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || null; },
+  getPokemonAbility(...args) { return getPokemonAbility.apply(this, args); },
+  getPokemonAbilityEffect(...args) { return getPokemonAbilityEffect.apply(this, args); },
   hasPokemonNamed() { return false; },
   isFirstTurnFor() { return false; },
   log(message) { this.logs.push(String(message)); },
