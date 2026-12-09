@@ -6387,7 +6387,7 @@ const japaneseCardDetailFieldPatches = {
   "A1-122": {"nameJa":"ゲンガー","nationalDexNumber":94,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
   "A1-123": {"nameJa":"ゲンガーex","nationalDexNumber":94,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
   "A1-124": {"nameJa":"スリープ","nationalDexNumber":96,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
-  "A1-125": {"nameJa":"スリーパー","nationalDexNumber":97,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
+  "A1-125": {"nameJa":"スリーパー","nationalDexNumber":97,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"],"replaceAttackListFrom":[{"name":"サイコパンチ","damage":"50","effect":"","cost":{"無":2,"超":1}}],"attackList":[{"name":"サイコパンチ","damage":"50","effect":"","cost":{"超":2,"無":1}}]},
   "A1-126": {"nameJa":"バリヤード","nationalDexNumber":122},
   "A1-127": {"nameJa":"ルージュラ","nationalDexNumber":124},
   "A1-128": {"nameJa":"ミュウツー","nationalDexNumber":150,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
