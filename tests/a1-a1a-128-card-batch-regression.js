@@ -255,7 +255,11 @@ for (const gameCard of fixture) {
   auditEqual(STAGE_MAP[jp.stageJa], gameCard.stage, id + ' evolution stage');
   auditEqual(normalizeWeakness(jp.weaknessText), normalizeWeakness(gameCard.weakness), id + ' printed Weakness');
   auditEqual(Number(jp.retreatCost), gameCard.retreat, id + ' printed Retreat Cost');
-  auditEqual(Number(jp.nationalDexNumber), gameCard.nationalDexNumber, id + ' National Pokédex number');
+  if (gameCard.nationalDexNumber == null) {
+    auditEqual(jp.nationalDexNumber ?? null, null, id + ' intentionally unverified National Pokédex field must remain unset');
+  } else {
+    auditEqual(Number(jp.nationalDexNumber), gameCard.nationalDexNumber, id + ' National Pokédex number');
+  }
   auditEqual((jp.retreatEnergyIcons || []).length, gameCard.retreat, id + ' displayed Colorless Retreat icons must match the printed cost');
   auditEqual((jp.attacks || []).length, gameCard.attacks.length, id + ' attack count');
   auditEqual((jp.abilities || []).length, gameCard.ability?.exists ? 1 : 0, id + ' Ability count');
