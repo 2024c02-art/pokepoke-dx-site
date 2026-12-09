@@ -827,6 +827,52 @@ runRuntimeAttack({
   label: 'CPU A1-119 Slowbro: Psychic deals its printed 80 damage'
 });
 
+// Boundary and alternate-target branches for the exact-print-reviewed A1 subgroup.
+runRuntimeAttack({
+  id: 'A1-104', attackIndex: 1, rolls: [0.9, 0.9, 0.9, 0.9],
+  expectedDamage: 0,
+  label: 'A1-104 Zapdos ex: zero heads from all four coins deals zero damage'
+});
+runRuntimeAttack({
+  id: 'A1-104', attackIndex: 1, rolls: [0.1, 0.1, 0.1, 0.1],
+  expectedDamage: 200, side: 'opp',
+  label: 'CPU A1-104 Zapdos ex: four heads from all four coins deal 200 damage'
+});
+runRuntimeAttack({
+  id: 'A1-106', choice: { targetZone: 'active', targetIndex: 0 },
+  expectedDamage: 30, expectCoinLog: false,
+  label: 'A1-106 Zebstrika: target choice can select the opponent Active Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-106', choice: { targetZone: 'active', targetIndex: 0 },
+  expectedDamage: 30, expectCoinLog: false, side: 'opp',
+  label: 'CPU A1-106 Zebstrika: target choice can select the player Active Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-109', rolls: [0.9], expectedDamage: 80,
+  label: 'A1-109 Eelektross: tails does not Paralyze the opponent Active Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-109', rolls: [0.9], expectedDamage: 80, side: 'opp',
+  label: 'CPU A1-109 Eelektross: tails does not Paralyze the player Active Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-111', rolls: [0.9], expectedDamage: 40,
+  label: 'A1-111 Heliolisk: tails leaves Quick Attack at its printed 40 damage'
+});
+runRuntimeAttack({
+  id: 'A1-111', rolls: [0.9], expectedDamage: 40, side: 'opp',
+  label: 'CPU A1-111 Heliolisk: tails leaves Quick Attack at its printed 40 damage'
+});
+runRuntimeAttack({
+  id: 'A1-117', expectedDamage: 60,
+  label: 'A1-117 Alakazam: Psychic has no Energy bonus when the opposing Active has none'
+});
+runRuntimeAttack({
+  id: 'A1-117', expectedDamage: 60, side: 'opp',
+  label: 'CPU A1-117 Alakazam: Psychic has no Energy bonus when the player Active has none'
+});
+
 // Keep the 128-print batch honest: every effect-bearing attack in the frozen
 // fixture must execute through production battle.attack at least once.
 const expectedEffectAttackKeys = fixture.flatMap(card =>
