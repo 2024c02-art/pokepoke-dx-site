@@ -45,7 +45,6 @@ import { patchCopyOpponentActiveAttack } from '../functions/copy-opponent-active
 import { patchBasicPokemonAbilitySuppression } from '../functions/basic-pokemon-ability-suppression.mjs';
 import { patchTwoTypeEnergyDiscard } from '../functions/two-type-energy-discard.mjs';
 import { patchA4_150UnboundedCoinUntilTails } from '../functions/a4-150-unbounded-coin-until-tails.mjs';
-import { patchDugtrioCoinDamagePrevention } from '../functions/dugtrio-coin-damage-prevention.mjs';
 import { patchCoinEnergyAttachment } from '../functions/coin-energy-attachment.mjs';
 import { patchMoltresThreeCoinEnergyDistribution } from '../functions/moltres-three-coin-energy-distribution.mjs';
 import { patchAttackTargetChoicePrompt } from '../functions/attack-target-choice-prompt.mjs';
@@ -104,7 +103,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['Alolan Muk Basic Pokémon Ability suppression', patchBasicPokemonAbilitySuppression],
     ['two-type Energy discard', patchTwoTypeEnergyDiscard],
     ['A4-150 continuous coin-until-tails resolution', patchA4_150UnboundedCoinUntilTails],
-    ['Dugtrio Dig coin damage-prevention activation', patchDugtrioCoinDamagePrevention],
     ['coin-gated Energy Zone attachment', patchCoinEnergyAttachment],
     ['Moltres ex three-coin Bench Energy distribution', patchMoltresThreeCoinEnergyDistribution],
     ['attack target choice prompt preservation', patchAttackTargetChoicePrompt],
