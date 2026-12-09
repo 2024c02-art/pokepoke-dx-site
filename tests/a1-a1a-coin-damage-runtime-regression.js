@@ -127,6 +127,9 @@ const preventFirstAttackDamage = new Function('CARD_MAP', 'getCardDisplayName',
 const resolveAttackChoice = new Function(
   'return ({' + method('resolveAttackChoice') + '}).resolveAttackChoice;'
 )();
+const shouldApplyCoinEnergyAttachment = new Function(
+  'return ({' + method('shouldApplyCoinEnergyAttachment') + '}).shouldApplyCoinEnergyAttachment;'
+)();
 const resolveAttackActivationChance = new Function(
   'return ({' + method('resolveAttackActivationChance') + '}).resolveAttackActivationChance;'
 )();
@@ -196,6 +199,7 @@ const battle = {
   isAttackProtected(...args) { return isAttackProtected.call(this, ...args); },
   preventFirstAttackDamage(...args) { return preventFirstAttackDamage.call(this, ...args); },
   resolveAttackChoice(...args) { return resolveAttackChoice.apply(this, args); },
+  shouldApplyCoinEnergyAttachment(...args) { return shouldApplyCoinEnergyAttachment.apply(this, args); },
   resolveAttackActivationChance(...args) { return resolveAttackActivationChance.apply(this, args); },
   reflectMatsumotoDamage(...args) { return reflectMatsumotoDamage.apply(this, args); },
   getVictoryTarget(...args) { return getVictoryTarget.apply(this, args); },
