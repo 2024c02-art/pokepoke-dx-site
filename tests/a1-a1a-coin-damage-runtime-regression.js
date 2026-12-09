@@ -202,6 +202,7 @@ const logs = [];
 const damageEvents = [];
 const testedEffectAttackKeys = new Set();
 const testedRuntimeAttackKeys = new Set();
+const testedCpuRuntimeAttackKeys = new Set();
 const battle = {
   p: null, o: null, turn: 4, sessionId: 1,
   over: false, actionLocked: false, phase: 'play', currentSide: 'player',
@@ -270,7 +271,7 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
   expectedAttackerDamageReductionUntilTurn = null, expectedOpponentAttackDamagePenalty = null,
   expectedOpponentAttackDamagePenaltyUntilTurn = null, expectedOpponentRetreatBlockedUntilTurn = null,
   expectedOpponentSupporterBlockedUntilTurn = null,
-  expectCoinLog = rolls.length > 0, label }) {
+  expectCoinLog = rolls.length > 0, side = 'player', label }) {
   const card = CARD_MAP[id];
   assert.ok(card, label + ': card must exist in the frozen 128-print fixture');
   const selectedAttack = card.attacks[attackIndex];
@@ -279,6 +280,7 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
   const frozenAttack = frozenCard?.attacks?.[attackIndex];
   assert.ok(frozenAttack, label + ': frozen print must contain the selected attack');
   testedRuntimeAttackKeys.add(id + '#' + attackIndex);
+  if (side === 'opp') testedCpuRuntimeAttackKeys.add(id + '#' + attackIndex);
   assert.equal(selectedAttack.unsupportedEffect, false, label + ': effect must be supported by parser');
   if (String(frozenAttack.effect || '').trim()) {
     testedEffectAttackKeys.add(id + '#' + attackIndex);
@@ -325,17 +327,17 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
   const own = {
     active: attacker, bench: ownBenchInstances, hand: [...ownHand], deck: [...ownDeck], discard: [],
     points: 0, dmgBonus: 0, energyTypes: Object.values(ENERGY_MAP),
-    lastKOByOpponentAttack: null, supporterUsed: false, name: 'Player'
+    lastKOByOpponentAttack: null, supporterUsed: false, name: side === 'player' ? 'Player' : 'Opponent'
   };
   const other = {
     active: defender, bench: opponentBenchInstances, hand: [...opponentHand], deck: [], discard: [],
     points: 0, dmgBonus: 0, energyTypes: Object.values(ENERGY_MAP),
-    lastKOByOpponentAttack: null, supporterUsed: false, name: 'Opponent'
+    lastKOByOpponentAttack: null, supporterUsed: false, name: side === 'player' ? 'Opponent' : 'Player'
   };
-  battle.p = own;
-  battle.o = other;
+  battle.p = side === 'player' ? own : other;
+  battle.o = side === 'player' ? other : own;
   battle.turn = 4;
-  battle.currentSide = 'player';
+  battle.currentSide = side;
   battle.actionLocked = false;
   battle.over = false;
   battle.phase = 'play';
@@ -350,7 +352,7 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
   const previousRandom = Math.random;
   Math.random = () => (index < rolls.length ? rolls[index++] : 0.99);
   try {
-    battle.attack('player', attackIndex, null, choice);
+    battle.attack(side, attackIndex, null, choice);
   } finally {
     Math.random = previousRandom;
   }
@@ -744,6 +746,87 @@ runRuntimeAttack({
   label: 'A1-119 Slowbro: Psychic deals its printed 80 damage'
 });
 
+// CPU-side production attack resolution for every attack on A1-104 through A1-119.
+// The attacking board is switched into battle.o and the defender into battle.p, matching
+// the real battle.attack('opp') resolver and its reversed Active/Bench target semantics.
+runRuntimeAttack({
+  id: 'A1-104', attackIndex: 0, expectedDamage: 20, side: 'opp',
+  label: 'CPU A1-104 Zapdos ex: Peck deals its printed 20 damage'
+});
+runRuntimeAttack({
+  id: 'A1-104', attackIndex: 1, rolls: [0.1, 0.1, 0.9, 0.9],
+  expectedDamage: 100, side: 'opp',
+  label: 'CPU A1-104 Zapdos ex: Thundering Hurricane applies two heads from four coins'
+});
+runRuntimeAttack({
+  id: 'A1-105', expectedDamage: 20, side: 'opp',
+  label: 'CPU A1-105 Blitzle: Elekick deals its printed 20 damage'
+});
+runRuntimeAttack({
+  id: 'A1-106', side: 'opp', expectCoinLog: false,
+  opponentBench: [{ cardId: 'A1-110', hp: 50 }],
+  choice: { targetZone: 'bench', targetIndex: 0 },
+  expectedOpponentBenchHps: [20],
+  label: 'CPU A1-106 Zebstrika: Thunder Spear damages only the selected player Bench Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-107', expectedDamage: 30, side: 'opp',
+  label: 'CPU A1-107 Tynamo: Tiny Charge deals its printed 30 damage'
+});
+runRuntimeAttack({
+  id: 'A1-108', expectedDamage: 40, side: 'opp',
+  label: 'CPU A1-108 Eelektrik: Head Bolt deals its printed 40 damage'
+});
+runRuntimeAttack({
+  id: 'A1-109', rolls: [0.1], expectedDamage: 80,
+  expectedStatus: 'Paralyzed', side: 'opp',
+  label: 'CPU A1-109 Eelektross: Thunder Fang applies Paralysis on heads'
+});
+runRuntimeAttack({
+  id: 'A1-110', expectedDamage: 20, side: 'opp',
+  label: 'CPU A1-110 Helioptile: Tail Whap deals its printed 20 damage'
+});
+runRuntimeAttack({
+  id: 'A1-111', rolls: [0.1], expectedDamage: 80, side: 'opp',
+  label: 'CPU A1-111 Heliolisk: Quick Attack adds 40 on heads'
+});
+runRuntimeAttack({
+  id: 'A1-112', rolls: [0.1], expectedDamage: 30,
+  expectedStatus: 'Paralyzed', side: 'opp',
+  label: 'CPU A1-112 Pincurchin: Thunder Shock applies Paralysis on heads'
+});
+runRuntimeAttack({
+  id: 'A1-113', expectedDamage: 20, side: 'opp',
+  label: 'CPU A1-113 Clefairy: Slap deals its printed 20 damage'
+});
+runRuntimeAttack({
+  id: 'A1-114', expectedDamage: 40, side: 'opp',
+  label: 'CPU A1-114 Clefable: Magical Shot deals its printed 40 damage'
+});
+runRuntimeAttack({
+  id: 'A1-115', side: 'opp', expectedDamage: 0, ownBench: ['A1-110'],
+  choice: { bench: 0 },
+  expectedOwnActiveCardId: 'A1-110',
+  expectedOwnBenchCardIds: ['A1-115'],
+  label: 'CPU A1-115 Abra: Teleport switches the CPU Active Pokémon with its selected Bench Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-116', expectedDamage: 60, side: 'opp',
+  label: 'CPU A1-116 Kadabra: Psychic deals its printed 60 damage'
+});
+runRuntimeAttack({
+  id: 'A1-117', opponentEnergies: ['Water', 'Fire'], expectedDamage: 120, side: 'opp',
+  label: 'CPU A1-117 Alakazam: Psychic adds 30 for each Energy on the player Active Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-118', expectedDamage: 30, side: 'opp',
+  label: 'CPU A1-118 Slowpoke: Tail Whap deals its printed 30 damage'
+});
+runRuntimeAttack({
+  id: 'A1-119', expectedDamage: 80, side: 'opp',
+  label: 'CPU A1-119 Slowbro: Psychic deals its printed 80 damage'
+});
+
 // Keep the 128-print batch honest: every effect-bearing attack in the frozen
 // fixture must execute through production battle.attack at least once.
 const expectedEffectAttackKeys = fixture.flatMap(card =>
@@ -767,7 +850,12 @@ assert.equal(expectedReviewedA1AttackKeys.length, 17,
 assert.deepEqual(
   [...testedRuntimeAttackKeys].filter(key => reviewedA1PrintIds.has(key.split('#')[0])).sort(),
   expectedReviewedA1AttackKeys,
-  'every attack on the exact-print-reviewed A1-104 through A1-119 cards must execute through production battle.attack'
+  'every attack on the exact-print-reviewed A1-104 through A1-119 cards must execute through player-side production battle.attack'
+);
+assert.deepEqual(
+  [...testedCpuRuntimeAttackKeys].filter(key => reviewedA1PrintIds.has(key.split('#')[0])).sort(),
+  expectedReviewedA1AttackKeys,
+  'every attack on the exact-print-reviewed A1-104 through A1-119 cards must execute through CPU-side production battle.attack'
 );
 
-console.log('A1/A1a effect coverage and A1-104–A1-119 exact-print runtime regressions passed through production battle.attack.');
+console.log('A1/A1a effect coverage and A1-104–A1-119 player/CPU exact-print runtime regressions passed through production battle.attack.');
