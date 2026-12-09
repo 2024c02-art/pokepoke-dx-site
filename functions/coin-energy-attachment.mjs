@@ -27,7 +27,7 @@ export function patchCoinEnergyAttachment(html) {
 
   const coinGateAnchor="||coinEffect.preventOnlyAttackDamageNextTurnIfHeads){";
   patched=replaceExactlyOnce(patched,coinGateAnchor,
-    "||coinEffect.preventOnlyAttackDamageNextTurnIfHeads||coinEffect.coinAttachEnergyFromZoneOnHeads){",
+    "||coinEffect.preventOnlyAttackDamageNextTurnIfHeads||coinEffect.preventAttackDamageNextTurnIfHeads||coinEffect.coinAttachEnergyFromZoneOnHeads){",
     "coin resolution trigger");
 
   const helper=[
