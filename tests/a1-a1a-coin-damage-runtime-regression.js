@@ -238,9 +238,12 @@ const battle = {
   attack
 };
 
+const runtimeEffectCases = new Set();
+
 function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], expectedDamage = null,
   opponentEnergies = [], opponentHand = [], expectedOpponentEnergies = null,
-  expectedOpponentHand = null, expectedStatus = null, opponentStatus = null,
+  expectedOpponentHand = null, expectedOwnHand = null, ownHand = [], ownDeck = [],
+  expectedOwnDeck = null, expectedStatus = null, opponentStatus = null,
   opponentStatusEffects = [], ownBench = [], opponentBench = [], attackerHp = null,
   choice = null, expectedOpponentActiveHp = null, expectedOpponentBenchHps = null,
   expectedOwnBenchEnergies = null, expectedOpponentBenchEnergies = null,
@@ -258,6 +261,7 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
   assert.ok(selectedAttack, label + ': selected attack must exist');
   assert.equal(selectedAttack.unsupportedEffect, false, label + ': effect must be supported by parser');
   assert.ok(selectedAttack.genericEffect, label + ': effect parser result must be present');
+  runtimeEffectCases.add(`${id}:${attackIndex}`);
 
   const attacker = {
     cardId: id,
@@ -297,7 +301,7 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
   const ownBenchInstances = ownBench.map(makeBenchInstance);
   const opponentBenchInstances = opponentBench.map(makeBenchInstance);
   const own = {
-    active: attacker, bench: ownBenchInstances, hand: [], deck: [], discard: [],
+    active: attacker, bench: ownBenchInstances, hand: [...ownHand], deck: [...ownDeck], discard: [],
     points: 0, dmgBonus: 0, energyTypes: Object.values(ENERGY_MAP),
     lastKOByOpponentAttack: null, supporterUsed: false, name: 'Player'
   };
@@ -390,7 +394,15 @@ function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], e
     assert.deepEqual(other.hand, expectedOpponentHand,
       label + ': the opponent hand effect must resolve exactly');
   }
-  return { attacker, defender, other, logs: [...logs], attack: selectedAttack, coinsConsumed: index };
+  if (expectedOwnHand) {
+    assert.deepEqual(own.hand, expectedOwnHand,
+      label + ': the player hand must match the exact post-attack draw state');
+  }
+  if (expectedOwnDeck) {
+    assert.deepEqual(own.deck, expectedOwnDeck,
+      label + ': the player deck must match the exact post-attack search/draw state');
+  }
+  return { attacker, defender, own, other, logs: [...logs], attack: selectedAttack, coinsConsumed: index };
 }
 
 // Fixed coin sequences cover each variable-damage coin family represented in this batch.
@@ -582,5 +594,102 @@ runRuntimeAttack({
   expectedOwnBenchCardIds: ['A1-115'],
   label: 'A1-115 Abra: switch itself with the selected Benched Pokémon after the attack'
 });
+
+// Remaining effect-bearing prints: conditional damage, self-Energy discard, healing,
+// deck search, draw, Special Conditions, and self-switch. All go through production battle.attack.
+runRuntimeAttack({
+  id: 'A1-127', opponentEnergies: ['Water', 'Fire'], expectedDamage: 70,
+  label: 'A1-127 Jynx: add 20 damage for each Energy on the opponent Active Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-128', expectedDamage: 120,
+  expectedAttackerEnergies: ['Colorless', 'Colorless'],
+  label: 'A1-128 Mewtwo: discard exactly two Psychic Energy after Power Blast'
+});
+runRuntimeAttack({
+  id: 'A1-129', attackIndex: 1, expectedDamage: 150,
+  expectedAttackerEnergies: ['Colorless', 'Colorless'],
+  label: 'A1-129 Mewtwo ex: discard exactly two Psychic Energy after Psydrive'
+});
+runRuntimeAttack({
+  id: 'A1-159', attackerHp: 70, expectedDamage: 50, expectedAttackerHp: 120,
+  label: 'A1-159 Kabutops: restore HP equal to the actual damage dealt to the opponent Active Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-166', ownDeck: ['A1-169'], expectedDamage: 0,
+  expectedOwnDeck: [], expectedOwnBenchCardIds: ['A1-169'],
+  label: 'A1-166 Nidoran♀: find the matching Nidoran♂ from the deck and put it onto the Bench'
+});
+runRuntimeAttack({
+  id: 'A1-171', expectedDamage: 90, expectedStatus: 'Poisoned',
+  label: 'A1-171 Nidoking: Poison Horn applies Poisoned through production Special Condition handling'
+});
+runRuntimeAttack({
+  id: 'A1-174', expectedDamage: 10, expectedStatus: 'Poisoned',
+  label: 'A1-174 Grimer: Poison Gas applies Poisoned through production Special Condition handling'
+});
+runRuntimeAttack({
+  id: 'A1-195', expectedDamage: 80, expectedStatus: 'Asleep',
+  label: 'A1-195 Wigglytuff ex: Sleepy Song applies Asleep through production Special Condition handling'
+});
+runRuntimeAttack({
+  id: 'A1-196', ownDeck: ['A1-166', 'A1-169'], expectedDamage: 10,
+  expectedOwnHand: ['A1-166'], expectedOwnDeck: ['A1-169'],
+  label: 'A1-196 Meowth: draw exactly the top card of the deck'
+});
+runRuntimeAttack({
+  id: 'A1A-008', expectedDamage: 50, expectedStatus: 'Asleep',
+  label: 'A1A-008 Shiinotic: Flickering Spores applies Asleep through production Special Condition handling'
+});
+runRuntimeAttack({
+  id: 'A1A-010', rolls: [0.1], expectedDamage: 40,
+  label: 'A1A-010 Ponyta: Stomp adds 30 damage on heads'
+});
+runRuntimeAttack({
+  id: 'A1A-010', rolls: [0.9], expectedDamage: 10,
+  label: 'A1A-010 Ponyta: Stomp keeps its base damage on tails'
+});
+runRuntimeAttack({
+  id: 'A1A-011', rolls: [0.1], expectedDamage: 100,
+  label: 'A1A-011 Rapidash: Rising Lunge adds 60 damage on heads'
+});
+runRuntimeAttack({
+  id: 'A1A-011', rolls: [0.9], expectedDamage: 40,
+  label: 'A1A-011 Rapidash: Rising Lunge keeps its base damage on tails'
+});
+runRuntimeAttack({
+  id: 'A1A-012', expectedDamage: 80, expectedAttackerEnergies: [],
+  label: 'A1A-012 Magmar: Fire Blast discards exactly two Fire Energy'
+});
+runRuntimeAttack({
+  id: 'A1A-015', opponentStatusEffects: ['Poisoned'], expectedDamage: 50,
+  label: 'A1A-015 Salandit: Venoshock adds 40 damage while the opponent Active Pokémon is Poisoned'
+});
+runRuntimeAttack({
+  id: 'A1A-015', expectedDamage: 10,
+  label: 'A1A-015 Salandit: Venoshock keeps its base damage when the opponent is not Poisoned'
+});
+runRuntimeAttack({
+  id: 'A1A-016', expectedDamage: 30, expectedStatus: 'Poisoned',
+  label: 'A1A-016 Salazzle: Poison Claws applies Poisoned through production Special Condition handling'
+});
+runRuntimeAttack({
+  id: 'A1A-017', expectedDamage: 0, ownBench: ['A1-113'],
+  choice: { bench: 0 },
+  expectedOwnActiveCardId: 'A1-113',
+  expectedOwnBenchCardIds: ['A1A-017'],
+  label: 'A1A-017 Magikarp: Leap Out switches itself with the selected Benched Pokémon'
+});
+
+// Keep runtime coverage synchronized with every non-empty attack effect in the frozen fixture.
+const expectedRuntimeEffectCases = fixture.flatMap(card =>
+  card.attacks.map((attack, index) =>
+    String(attack.effect || '').trim() ? `${card.id}:${index}` : null
+  ).filter(Boolean)
+).sort();
+assert.equal(expectedRuntimeEffectCases.length, 49,
+  'the frozen A1/A1a 128-print batch must contain exactly 49 effect-bearing attack entries');
+assert.deepEqual([...runtimeEffectCases].sort(), expectedRuntimeEffectCases,
+  'every effect-bearing attack must execute through the production battle.attack method');
 
 console.log('A1/A1a expanded conditional-effect runtime regressions passed through production battle.attack.');
