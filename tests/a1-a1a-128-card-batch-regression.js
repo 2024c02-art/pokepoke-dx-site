@@ -335,6 +335,7 @@ function damagePreview(cardId, attackIndex, options = {}) {
   const context = {
     p:own, o:other, turn:10,
     hasPokemonNamed(){return false;},
+    getPokemonAbilityEffect(inst){return CARD_MAP[inst?.cardId]?.ability?.genericEffect||null;},
     energyEffectType(value){return parserContext.energyEffectType(value);},
     attackDamageAfterDefenses(_inst,amount){return Math.max(0,Number(amount)||0);},
     isAttackProtected(){return false;}
