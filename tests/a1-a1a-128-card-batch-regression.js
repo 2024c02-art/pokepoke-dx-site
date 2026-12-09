@@ -365,8 +365,8 @@ assert.equal(damagePreview('A1-168',0,{benchIds:['A1-171']}),130,
   'Nidoqueen: +50 for each Benched Nidoking');
 assert.equal(damagePreview('A1-175',0,{defenderStatuses:['Poisoned']}),120,
   'Muk: +50 while the opposing Active Pokémon is Poisoned');
-assert.equal(damagePreview('A1-213',0,{benchIds:['A1-171','A1-132']}),90,
-  'Cinccino: +30 for each of your Benched Pokémon');
+assert.equal(damagePreview('A1-213',0,{benchIds:['A1-171','A1-132']}),60,
+  'Cinccino: 30 damage for each of your 2 Benched Pokémon');
 assert.equal(damagePreview('A1A-009',0,{
   energies:['Grass','Grass','Grass','Grass']
 }),90,'Dhelmise: +70 with at least 3 extra Grass Energy');
