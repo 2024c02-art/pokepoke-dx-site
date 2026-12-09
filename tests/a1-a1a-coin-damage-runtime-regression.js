@@ -136,6 +136,22 @@ const reflectMatsumotoDamage = new Function(
 const getVictoryTarget = new Function(
   'return ({' + method('getVictoryTarget') + '}).getVictoryTarget;'
 )();
+const applyOpponentBenchDamage = new Function('CARD_MAP', 'getCardDisplayName',
+  'return ({' + method('applyOpponentBenchDamage') + '}).applyOpponentBenchDamage;'
+)(CARD_MAP, getCardDisplayName);
+const clearSpecialConditions = new Function('return ({' + method('clearSpecialConditions') + '}).clearSpecialConditions;')();
+const nightmareAura = new Function('CARD_MAP', 'getCardDisplayName',
+  'return ({' + method('nightmareAura') + '}).nightmareAura;'
+)(CARD_MAP, getCardDisplayName);
+const chooseOwnActiveIndex = new Function('CARD_MAP',
+  'return ({' + method('chooseOwnActiveIndex') + '}).chooseOwnActiveIndex;'
+)(CARD_MAP);
+const resolveSabrina = new Function('CARD_MAP', 'getCardDisplayName',
+  'return ({' + method('resolveSabrina') + '}).resolveSabrina;'
+)(CARD_MAP, getCardDisplayName);
+const resolveOpponentActiveSwitch = new Function('ui',
+  'return ({' + method('resolveOpponentActiveSwitch') + '}).resolveOpponentActiveSwitch;'
+)(ui);
 const resolveKnockoutBatch = new Function('CARD_MAP', 'getCardDisplayName',
   'return ({' + method('resolveKnockoutBatch') + '}).resolveKnockoutBatch;'
 )(CARD_MAP, getCardDisplayName);
@@ -183,6 +199,12 @@ const battle = {
   resolveAttackActivationChance(...args) { return resolveAttackActivationChance.apply(this, args); },
   reflectMatsumotoDamage(...args) { return reflectMatsumotoDamage.apply(this, args); },
   getVictoryTarget(...args) { return getVictoryTarget.apply(this, args); },
+  applyOpponentBenchDamage(...args) { return applyOpponentBenchDamage.apply(this, args); },
+  clearSpecialConditions(...args) { return clearSpecialConditions.apply(this, args); },
+  nightmareAura(...args) { return nightmareAura.apply(this, args); },
+  chooseOwnActiveIndex(...args) { return chooseOwnActiveIndex.apply(this, args); },
+  resolveSabrina(...args) { return resolveSabrina.apply(this, args); },
+  resolveOpponentActiveSwitch(...args) { return resolveOpponentActiveSwitch.apply(this, args); },
   resolveKnockoutBatch(...args) { return resolveKnockoutBatch.apply(this, args); },
   energyEffectType(value) { return parserContext.energyEffectType(value); },
   getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || null; },
@@ -204,9 +226,13 @@ const battle = {
   attack
 };
 
-function runCoinAttack({ id, attackIndex = 0, rolls, extraEnergy = [], expectedDamage,
+function runRuntimeAttack({ id, attackIndex = 0, rolls = [], extraEnergy = [], expectedDamage = null,
   opponentEnergies = [], opponentHand = [], expectedOpponentEnergies = null,
-  expectedOpponentHand = null, expectedStatus = null, label }) {
+  expectedOpponentHand = null, expectedStatus = null, ownBench = [], opponentBench = [],
+  choice = null, expectedOpponentActiveHp = null, expectedOpponentBenchHps = null,
+  expectedOwnBenchEnergies = null, expectedAttackerEnergies = null,
+  expectedOpponentActiveCardId = null, expectedOpponentBenchCardIds = null,
+  expectCoinLog = rolls.length > 0, label }) {
   const card = CARD_MAP[id];
   assert.ok(card, label + ': card must exist in the frozen 128-print fixture');
   const selectedAttack = card.attacks[attackIndex];
@@ -236,13 +262,28 @@ function runCoinAttack({ id, attackIndex = 0, rolls, extraEnergy = [], expectedD
     under: [],
     tool: null
   };
+  const makeBenchInstance = spec => {
+    const cardId = typeof spec === 'string' ? spec : spec.cardId;
+    const cardData = CARD_MAP[cardId] || CARD_MAP.__COIN_TEST_DEFENDER__;
+    const maxHp = Number(typeof spec === 'string' ? cardData.hp : (spec.maxHp ?? cardData.hp)) || 100;
+    return {
+      cardId,
+      hp: Number(typeof spec === 'string' ? maxHp : (spec.hp ?? maxHp)),
+      maxHp,
+      energies: [...(typeof spec === 'string' ? [] : (spec.energies || []))],
+      status: null, statusEffects: [], under: [], tool: null,
+      turnPlayed: 1, attackBlockedUntilTurn: 0
+    };
+  };
+  const ownBenchInstances = ownBench.map(makeBenchInstance);
+  const opponentBenchInstances = opponentBench.map(makeBenchInstance);
   const own = {
-    active: attacker, bench: [], hand: [], deck: [], discard: [],
+    active: attacker, bench: ownBenchInstances, hand: [], deck: [], discard: [],
     points: 0, dmgBonus: 0, energyTypes: Object.values(ENERGY_MAP),
     lastKOByOpponentAttack: null, supporterUsed: false, name: 'Player'
   };
   const other = {
-    active: defender, bench: [], hand: [...opponentHand], deck: [], discard: [],
+    active: defender, bench: opponentBenchInstances, hand: [...opponentHand], deck: [], discard: [],
     points: 0, dmgBonus: 0, energyTypes: Object.values(ENERGY_MAP),
     lastKOByOpponentAttack: null, supporterUsed: false, name: 'Opponent'
   };
@@ -264,16 +305,25 @@ function runCoinAttack({ id, attackIndex = 0, rolls, extraEnergy = [], expectedD
   const previousRandom = Math.random;
   Math.random = () => (index < rolls.length ? rolls[index++] : 0.99);
   try {
-    battle.attack('player', attackIndex);
+    battle.attack('player', attackIndex, null, choice);
   } finally {
     Math.random = previousRandom;
   }
-  assert.equal(defender.hp, 5000 - expectedDamage,
-    label + ': production battle.attack must apply the exact coin-adjusted damage');
-  assert.deepEqual(attacker.energies, [...selectedAttack.cost, ...extraEnergy],
-    label + ': resolving a normal attack must preserve attached Energy');
-  assert.ok(logs.some(message => message.includes('コイントス！')),
+  const expectedActiveHp = expectedOpponentActiveHp ?? (expectedDamage === null ? 5000 : 5000 - expectedDamage);
+  assert.equal(defender.hp, expectedActiveHp,
+    label + ': production battle.attack must apply the expected Active damage');
+  assert.deepEqual(attacker.energies, expectedAttackerEnergies ?? [...selectedAttack.cost, ...extraEnergy],
+    label + ': production attack must leave the expected attacker Energy');
+  if (expectCoinLog) assert.ok(logs.some(message => message.includes('コイントス！')),
     label + ': the actual coin result must be recorded in the battle log');
+  if (expectedOpponentActiveCardId) assert.equal(other.active.cardId, expectedOpponentActiveCardId,
+    label + ': the expected Pokémon must occupy the opponent Active Spot');
+  if (expectedOpponentBenchHps) assert.deepEqual(other.bench.map(inst => inst.hp), expectedOpponentBenchHps,
+    label + ': opponent Bench damage must affect the selected Pokémon only');
+  if (expectedOwnBenchEnergies) assert.deepEqual(own.bench.map(inst => inst.energies), expectedOwnBenchEnergies,
+    label + ': own Bench Energy must match the expected state');
+  if (expectedOpponentBenchCardIds) assert.deepEqual(other.bench.map(inst => inst.cardId), expectedOpponentBenchCardIds,
+    label + ': opponent Bench order must match the expected state');
   if (expectedStatus) {
     assert.equal(defender.status, expectedStatus,
       label + ': production attack resolution must apply the conditional status');
@@ -294,33 +344,33 @@ function runCoinAttack({ id, attackIndex = 0, rolls, extraEnergy = [], expectedD
 }
 
 // Fixed coin sequences cover each variable-damage coin family represented in this batch.
-runCoinAttack({
+runRuntimeAttack({
   id: 'A1-104', attackIndex: 1, rolls: [0.1, 0.1, 0.9, 0.9],
   expectedDamage: 100, label: 'A1-104 Zapdos ex: 2 heads out of 4, 50 damage per heads'
 });
-runCoinAttack({
+runRuntimeAttack({
   id: 'A1-111', rolls: [0.1],
   expectedDamage: 80, label: 'A1-111 Heliolisk: printed 40 plus 40 on heads'
 });
-runCoinAttack({
+runRuntimeAttack({
   id: 'A1-136', rolls: [0.1, 0.9],
   expectedDamage: 100, label: 'A1-136 Golurk: one heads out of 2, 100 damage per heads'
 });
-runCoinAttack({
+runRuntimeAttack({
   id: 'A1-153', rolls: [0.9, 0.9],
   expectedDamage: 0, label: 'A1-153 Marowak ex: zero heads out of 2 means zero damage'
 });
-const continuous = runCoinAttack({
+const continuous = runRuntimeAttack({
   id: 'A1-201', rolls: [0.1, 0.1, 0.9],
   expectedDamage: 120, label: 'A1-201 Lickitung: two heads then stop on tails'
 });
 assert.equal(continuous.coinsConsumed, 3,
   'A1-201 must stop flipping immediately after the first tails');
-runCoinAttack({
+runRuntimeAttack({
   id: 'A1-203', rolls: [0.1, 0.1],
   expectedDamage: 60, label: 'A1-203 Kangaskhan: 30 damage for each of 2 heads'
 });
-const celebi = runCoinAttack({
+const celebi = runRuntimeAttack({
   id: 'A1A-003', rolls: [0.1, 0.9, 0.1], extraEnergy: ['Grass'],
   expectedDamage: 100, label: 'A1A-003 Celebi ex: one coin per attached Energy'
 });
@@ -328,33 +378,93 @@ assert.equal(celebi.coinsConsumed, 3,
   'A1A-003 must flip exactly once for each of its three attached Energy');
 
 // Coin-gated effects that alter status or the opponent's resources.
-runCoinAttack({
+runRuntimeAttack({
   id: 'A1-109', rolls: [0.1], expectedDamage: 80, expectedStatus: 'Paralyzed',
   label: 'A1-109 Eelektross: heads applies Paralysis to the opponent Active Pokémon'
 });
-runCoinAttack({
+runRuntimeAttack({
   id: 'A1-112', rolls: [0.9], expectedDamage: 30,
   label: 'A1-112 Pinchurchin: tails leaves the opponent Active Pokémon without Paralysis'
 });
-runCoinAttack({
+runRuntimeAttack({
   id: 'A1-178', rolls: [0.1], expectedDamage: 20,
   opponentEnergies: ['Water', 'Fire', 'Psychic'], expectedOpponentEnergies: ['Water', 'Fire'],
   label: 'A1-178 Mawile: heads discards exactly one random Energy from the opponent Active Pokémon'
 });
-runCoinAttack({
+runRuntimeAttack({
   id: 'A1-192', rolls: [0.9], expectedDamage: 50,
   opponentEnergies: ['Water', 'Fire'], expectedOpponentEnergies: ['Water', 'Fire'],
   label: 'A1-192 Fearow: tails preserves all opponent Active Energy'
 });
-runCoinAttack({
+runRuntimeAttack({
   id: 'A1-197', rolls: [0.1], expectedDamage: 40,
   opponentHand: ['A1-001', 'A1-002'], expectedOpponentHand: ['A1-001'],
   label: 'A1-197 Persian: heads discards exactly one random card from the opponent hand'
 });
-runCoinAttack({
+runRuntimeAttack({
   id: 'A1-197', rolls: [0.9], expectedDamage: 40,
   opponentHand: ['A1-001', 'A1-002'], expectedOpponentHand: ['A1-001', 'A1-002'],
   label: 'A1-197 Persian: tails leaves the opponent hand unchanged'
 });
 
-console.log('A1/A1a variable-damage coin runtime regressions passed through production battle.attack.');
+// Selected-target, Bench, switch, Energy Zone, and shared Energy-discard effects.
+runRuntimeAttack({
+  id: 'A1-106', rolls: [], expectCoinLog: false,
+  opponentBench: [{ cardId: 'A1-001', hp: 50 }],
+  choice: { targetZone: 'bench', targetIndex: 0 },
+  expectedOpponentBenchHps: [20],
+  label: 'A1-106 Zebstrika: direct attack choice applies 30 damage to exactly the selected opposing Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-154', rolls: [], expectCoinLog: false,
+  opponentBench: [{ cardId: 'A1-001', hp: 50 }, { cardId: 'A1-002', hp: 80 }],
+  choice: { bench: 1 },
+  expectedOpponentBenchHps: [50, 50],
+  label: 'A1-154 Hitmonlee: Bench-only attack applies 30 damage to only the selected opposing Bench'
+});
+runRuntimeAttack({
+  id: 'A1A-014', rolls: [], expectCoinLog: false,
+  opponentBench: [{ cardId: 'A1-001', hp: 150 }],
+  choice: { targetZone: 'bench', targetIndex: 0 },
+  expectedOpponentBenchHps: [70],
+  expectedAttackerEnergies: ['Colorless'],
+  label: 'A1A-014 Volcarona: discard exactly two Fire Energy, then deal 80 to the selected opposing Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-163', rolls: [], expectCoinLog: false,
+  opponentBench: [{ cardId: 'A1-001', hp: 60 }],
+  expectedDamage: 70, expectedOpponentActiveCardId: 'A1-001',
+  expectedOpponentBenchCardIds: ['__COIN_TEST_DEFENDER__'],
+  label: 'A1-163 Grapploct: deal 70 to the opponent Active and resolve the forced opponent switch'
+});
+runRuntimeAttack({
+  id: 'A1-213', rolls: [], expectCoinLog: false,
+  ownBench: ['A1-001', 'A1-002', 'A1-003'],
+  expectedDamage: 90,
+  label: 'A1-213 Cinccino: 30 damage for each of three own Benched Pokémon'
+});
+runRuntimeAttack({
+  id: 'A1-181', rolls: [], expectCoinLog: false,
+  expectedAttackerEnergies: ['Metal', 'Metal'],
+  label: 'A1-181 Meltan: attach one Metal Energy from the Energy Zone to itself'
+});
+runRuntimeAttack({
+  id: 'A1A-001', rolls: [], expectCoinLog: false,
+  expectedAttackerEnergies: ['Colorless', 'Grass'],
+  label: 'A1A-001 Exeggcute: attach one Grass Energy from the Energy Zone to itself'
+});
+runRuntimeAttack({
+  id: 'A1A-018', rolls: [], expectCoinLog: false,
+  extraEnergy: [],
+  ownBench: [{ cardId: 'A1-001', energies: ['Grass'] }],
+  opponentEnergies: ['Fire'],
+  opponentBench: [{ cardId: 'A1-002', energies: ['Metal'] }],
+  expectedAttackerEnergies: ['Water', 'Water', 'Water', 'Colorless'],
+  expectedOpponentEnergies: ['Fire'],
+  expectedOwnBenchEnergies: [['Grass']],
+  expectedOpponentBenchHps: [80],
+  expectedOpponentActiveHp: 4860,
+  label: 'A1A-018 Gyarados ex: discard one random Energy from all Pokémon in play after dealing 140 Active damage'
+});
+
+console.log('A1/A1a selected card-effect runtime regressions passed through production battle.attack.');
