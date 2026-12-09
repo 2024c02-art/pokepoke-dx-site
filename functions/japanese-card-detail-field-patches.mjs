@@ -6409,7 +6409,15 @@ const japaneseCardDetailFieldPatches = {
       cost: { "無": 1 }
     }]
   },
-  "A1-116": {"nameJa":"ユンゲラー","nationalDexNumber":64},
+  // A1-116 prints a two-Energy Retreat Cost; the cached detail record had only one icon.
+  "A1-116": {
+    nameJa: "ユンゲラー",
+    nationalDexNumber: 64,
+    replaceRetreatCostFrom: [1],
+    retreatCost: 2,
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
   "A1-117": {"nameJa":"フーディン","nationalDexNumber":65,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
   "A1-118": {"nameJa":"ヤドン","nationalDexNumber":79,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
   "A1-119": {"nameJa":"ヤドラン","nationalDexNumber":80,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
