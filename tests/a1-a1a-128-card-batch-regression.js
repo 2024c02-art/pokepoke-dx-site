@@ -460,6 +460,9 @@ assert.equal(japaneseDetails['A1-201'].hp,90,'A1-201 Lickitung HP correction');
   const resolveKnockoutBatch = new Function('CARD_MAP', 'getCardDisplayName',
     'return ({' + extractMethod(productionHtml, 'resolveKnockoutBatch') + '}).resolveKnockoutBatch;'
   )(CARD_MAP, getCardDisplayName);
+  const getPokemonAbility = new Function('CARD_MAP',
+    'return ({' + extractMethod(productionHtml, 'getPokemonAbility') + '}).getPokemonAbility;'
+  )(CARD_MAP);
   const getPokemonAbilityEffect = new Function('CARD_MAP',
     'return ({' + extractMethod(productionHtml, 'getPokemonAbilityEffect') + '}).getPokemonAbilityEffect;'
   )(CARD_MAP);
@@ -476,6 +479,7 @@ assert.equal(japaneseDetails['A1-201'].hp,90,'A1-201 Lickitung HP correction');
     promotionModalOpen:false, actionLocked:false, pendingRemotePassTurn:false,
     p:{ active:exPokemon, bench:[backup], discard:[], points:0, name:'Player' },
     o:{ active:cpuAttacker, bench:[], discard:[], points:0, name:'CPU' },
+    getPokemonAbility(...args) { return getPokemonAbility.apply(this, args); },
     getPokemonAbilityEffect(...args) { return getPokemonAbilityEffect.apply(this, args); },
     getVictoryTarget(...args) { return getVictoryTarget.apply(this, args); },
     log(){}, render(){}, showDmg(){},
