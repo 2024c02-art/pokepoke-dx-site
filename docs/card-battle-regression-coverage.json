@@ -3,246 +3,6 @@
   "policy": "Add an entry only after a human has checked the exact Japanese print, production runtime path, and cited regression assertions. A test-file name or ID text match alone never qualifies.",
   "entries": [
     {
-      "printId": "A4-031",
-      "reviewed": true,
-      "reviewedAt": "2026-12-04",
-      "exactPrintVerified": true,
-      "gameplayImplemented": true,
-      "battleRegressionCovered": true,
-      "coveredEffects": [
-        "attack:ぶちまけファイヤー",
-        "targeting:自分と相手の全ポケモンから攻撃元以外をランダム選択",
-        "damage:同一対象への複数ヒット加算",
-        "weakness:相手のバトル場だけ弱点+20",
-        "knockout:きぜつ済み対象を後続抽選から除外",
-        "runtime:プレイヤー側・CPU側の処理"
-      ],
-      "testFiles": [
-        "tests/card-verification-playability-regression.js",
-        "tests/battle-random-both-pokemon-regression.js"
-      ],
-      "evidence": {
-        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/031/high.webp",
-        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/031-magcargo",
-        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A4-031 audited with complete fields, cost, supported effect, and no parser candidate",
-        "ciRun": "47275953816",
-        "ciCommit": "fc4e469e084f56fc4754609696cbf1d47546b5ff"
-      }
-    },
-    {
-      "printId": "C1-088",
-      "reviewed": true,
-      "reviewedAt": "2026-12-04",
-      "exactPrintVerified": true,
-      "gameplayImplemented": true,
-      "battleRegressionCovered": true,
-      "coveredEffects": [
-        "attack:イカサマ",
-        "targeting:相手のバトルポケモンのワザを選択",
-        "runtime:選択したワザを共通攻撃解決へ引き渡す",
-        "copy-filter:再帰的なワザコピーを選択候補から除外",
-        "cpu:CPUがコピー可能なワザのうち最大ダメージの候補を選択"
-      ],
-      "testFiles": [
-        "tests/card-verification-playability-regression.js",
-        "tests/copy-opponent-active-attack-regression.js"
-      ],
-      "evidence": {
-        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/C1/088/high.webp",
-        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/839184",
-        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; C1-088 audited with complete fields, Colorless x2 cost, supported copy effect, and no parser candidate",
-        "ciRun": "47276419228",
-        "ciCommit": "cfc5a81e6ec874fcb3005b7916a52bc578ea3a5b"
-      }
-    },
-    {
-      "printId": "A4-050",
-      "reviewed": true,
-      "reviewedAt": "2026-12-04",
-      "exactPrintVerified": true,
-      "gameplayImplemented": true,
-      "battleRegressionCovered": true,
-      "coveredEffects": [
-        "ability:あついしぼう",
-        "parser:被ダメージ-30と対象タイプ炎・水を解析",
-        "damage:炎ポケモンから受けるワザのダメージを30軽減",
-        "damage:水ポケモンから受けるワザのダメージを30軽減",
-        "scope:バトル場・ベンチのどちらでも適用",
-        "scope:雷・超など炎水以外のタイプには適用しない",
-        "damage-floor:軽減後ダメージは0未満にならない"
-      ],
-      "testFiles": [
-        "tests/card-verification-playability-regression.js",
-        "tests/battle-bench-defense-regression.js",
-        "tests/japanese-ability-details-a1-batch-regression.js"
-      ],
-      "evidence": {
-        "printImage": "https://tfi.gamepedia.jp/image/w%3D1200%2Ch%3D630%2Cfit%3Dpad%2Cf%3Dwebp/images.gamepedia.jp/pokemon/pokeca/cards/png/%E3%83%9E%E3%83%AA%E3%83%AB%E3%83%AA%28%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D%29_1.png",
-        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-050",
-        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/050-azumarill",
-        "secondReference": "https://game8.jp/pokemon-tcg-pocket/708392",
-        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A4-050 audited with complete HP/type/stage/Weakness/Retreat/attack/Ability fields, exact typed passive reduction, and no parser candidate",
-        "ciRun": "47284624569",
-        "ciCommit": "fe5d05fab35f1e609aa35a8388f4bb92d7e95cc2"
-      }
-    },
-    {
-      "printId": "A2-032",
-      "reviewed": true,
-      "reviewedAt": "2026-12-04",
-      "exactPrintVerified": true,
-      "gameplayImplemented": true,
-      "battleRegressionCovered": true,
-      "coveredEffects": [
-        "ability:あついしぼう",
-        "parser:被ダメージ-20と対象タイプ炎・水を解析",
-        "damage:炎ポケモンから受けるワザのダメージを20軽減",
-        "damage:水ポケモンから受けるワザのダメージを20軽減",
-        "scope:バトル場・ベンチのどちらでも適用",
-        "scope:雷・超など炎水以外のタイプには適用しない",
-        "damage-floor:軽減後ダメージは0未満にならない"
-      ],
-      "testFiles": [
-        "tests/card-verification-playability-regression.js",
-        "tests/battle-bench-defense-regression.js",
-        "tests/card-japanese-detail-a2-029-034-regression.js"
-      ],
-      "evidence": {
-        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A2/032/high.webp",
-        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A2-032",
-        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A2-032 audited with HP/type/stage/Weakness/Retreat, Hammer In Water x2 + Colorless x1, and Thick Fat -20",
-        "ciRun": "47285978179",
-        "ciCommit": "931fb595ca175144140859103f665d47c698a931"
-      }
-    },
-    {
-      "printId": "A2-033",
-      "reviewed": true,
-      "reviewedAt": "2026-12-04",
-      "exactPrintVerified": true,
-      "gameplayImplemented": true,
-      "battleRegressionCovered": true,
-      "coveredEffects": [
-        "ability:あついしぼう",
-        "parser:被ダメージ-30と対象タイプ炎・水を解析",
-        "damage:炎ポケモンから受けるワザのダメージを30軽減",
-        "damage:水ポケモンから受けるワザのダメージを30軽減",
-        "scope:バトル場・ベンチのどちらでも適用",
-        "scope:雷・超など炎水以外のタイプには適用しない",
-        "damage-floor:軽減後ダメージは0未満にならない",
-        "print-correction:フロストダンプの正確なコスト水2+無色2"
-      ],
-      "testFiles": [
-        "tests/card-verification-playability-regression.js",
-        "tests/battle-bench-defense-regression.js",
-        "tests/japanese-card-detail-field-patches-regression.js",
-        "tests/card-japanese-detail-a2-029-034-regression.js"
-      ],
-      "evidence": {
-        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A2/033/high.webp",
-        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A2-033",
-        "independentJapaneseReference": "https://gamepedia.jp/pokemon-tcgp/card/3470",
-        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A2-033 Frosty Flattening WWCC matches the Japanese print image after correcting the embedded Japanese cost from Water x3 + Colorless x1 to Water x2 + Colorless x2",
-        "ciRun": "47285978179",
-        "ciCommit": "931fb595ca175144140859103f665d47c698a931"
-      }
-    },
-    {
-      "printId": "A2-031",
-      "reviewed": true,
-      "reviewedAt": "2026-12-04",
-      "exactPrintVerified": true,
-      "gameplayImplemented": true,
-      "battleRegressionCovered": true,
-      "coveredEffects": [
-        "attack:ずつき",
-        "energy-cost:水エネルギー1個＋無色エネルギー1個",
-        "energy-gate:水1個のみでは攻撃不可",
-        "damage:基本40ダメージ",
-        "weakness:相手のバトル場が水弱点なら+20",
-        "runtime:本番battle.attackが最終60ダメージを適用",
-        "energy-retention:通常攻撃では装着エネルギーをトラッシュしない"
-      ],
-      "testFiles": [
-        "tests/a2-031-basic-attack-runtime-regression.js",
-        "tests/card-japanese-detail-a2-029-034-regression.js"
-      ],
-      "evidence": {
-        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A2/031/high.webp",
-        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A2-031",
-        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/666775",
-        "secondJapaneseReference": "https://gamepedia.jp/pokemon-tcgp/card/3468",
-        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A2-031 audited as Water Basic 60 HP, Metal Weakness, Retreat 2, Headbutt 40 at Water x1 + Colorless x1, no Ability/effect",
-        "ciRun": "47288502916",
-        "ciCommit": "bcc5e6592d56b1cb714592f7b25690d6767b881a",
-        "pagesGenerationRun": "47288502987",
-        "pagesSmokeRun": "47288548513",
-        "pagesCommit": "feabab27144ffadbbe703587a29437055a46df7f"
-      }
-    },
-    {
-      "printId": "A1-185",
-      "reviewed": true,
-      "reviewedAt": "2026-12-04",
-      "exactPrintVerified": true,
-      "gameplayImplemented": true,
-      "battleRegressionCovered": true,
-      "coveredEffects": [
-        "attack:りゅうせいぐん",
-        "attack-cost:水1 + 雷1 + 無色2",
-        "damage:effect-only attack with no base damage label or extra 50",
-        "targeting:opponent Active and Bench can be selected at random four times",
-        "damage:repeated 50-damage hits accumulate on a previously selected Pokémon",
-        "weakness:Active-only +20 Weakness; Bench targets receive no Weakness",
-        "knockout:remove a Knocked Out Active target from later selections and continue on the remaining Bench",
-        "cpu:the same production attack resolver and reverse Active HUD work for CPU attacks"
-      ],
-      "testFiles": [
-        "tests/dragonite-regression.js",
-        "tests/japanese-card-detail-field-patches-regression.js"
-      ],
-      "evidence": {
-        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/185/high.webp",
-        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-185",
-        "independentJapaneseReference": "https://www.serebii.net/tcgpocket/geneticapex/185.shtml",
-        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 A1-185; parsed WLCC and effect-only random 4 × 50 damage; current gameplay audit reports eligible=true and parserCandidates=[]",
-        "ciRun": "47336073669",
-        "ciCommit": "4d427e22419f20d35dd76735456eecd86e92ec76"
-      }
-    },
-    {
-      "printId": "A1-244",
-      "reviewed": true,
-      "reviewedAt": "2026-12-05",
-      "exactPrintVerified": true,
-      "gameplayImplemented": true,
-      "gameplayInheritedFromPrint": "A1-185",
-      "battleRegressionCovered": true,
-      "coveredEffects": [
-        "reprint:日本語カード印刷項目をA1-185と独立照合",
-        "reprint-fingerprint:HP・タイプ・進化・弱点・逃げる・ワザ・コスト・効果の一致を確認",
-        "attack:りゅうせいぐん",
-        "attack-cost:水1 + 雷1 + 無色2",
-        "damage:効果のみで基本ダメージなし",
-        "targeting:相手のバトル場とベンチからランダム4回",
-        "weakness:相手バトル場のみ弱点+20",
-        "runtime:別印刷ID A1-244で本番battle.attackを実行"
-      ],
-      "testFiles": [
-        "tests/japanese-card-detail-field-patches-regression.js",
-        "tests/verified-japanese-reprint-playability-regression.js",
-        "tests/dragonite-regression.js"
-      ],
-      "evidence": {
-        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/244/high.webp",
-        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-244",
-        "gameplayPeerPrint": "A1-185",
-        "gameplayReuse": "Exact Japanese print fingerprint equality plus alternate-print production-runtime regression; inheritance allowed only from directly audited A1-185",
-        "ciRun": "47450344625",
-        "ciCommit": "59bf8ee2283560c54901db6f1922bc8acb0b192e"
-      }
-    },
-    {
       "printId": "A1-001",
       "reviewed": true,
       "reviewedAt": "2026-12-05",
@@ -433,6 +193,40 @@
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-006 トランセル is a Grass Pokémon, Stage 1, HP 80, Fire Weakness, Retreat 2, むしくい (Colorless ×2) for 30, with no Ability. Japanese card-face, Japanese card record, Grass card-list entry, and official National Pokédex number were cross-checked.",
         "ciRun": "47615840593",
         "ciCommit": "ea6b52123f852d2e8f34b4f84ef5453f391c6935"
+      }
+    },
+    {
+      "printId": "A1-007",
+      "reviewed": true,
+      "reviewedAt": "2026-12-06",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:バタフリー A1-007 / 草 / HP120 / 2進化 / No.0012 / 炎弱点+20 / にげる1",
+        "attack:かぜおこし",
+        "attack-cost:草1 + 無色2",
+        "damage:60",
+        "ability:パウダーヒール",
+        "ability-parser:20 HP healing from each of your Pokémon",
+        "healing:all damaged own Active and Bench Pokémon across types",
+        "healing-cap:healing does not exceed printed max HP",
+        "scope:opponent Active and Bench remain unchanged",
+        "cpu:production useAbility and resolveGenericAbility path from the Bench",
+        "timing:one use per Butterfree per turn",
+        "no-op:no damaged own Pokémon does not consume the Ability"
+      ],
+      "testFiles": [
+        "tests/a1-007-butterfree-ability-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/007/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/007",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/007-butterfree",
+        "secondJapaneseReference": "https://pocketdb.net/ja/cards/10/PK_10_000070_00",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-007 was eligible with no parser candidates. The new regression exercises the production parseGenericAbility, useAbility, and resolveGenericAbility paths, including player and CPU healing.",
+        "ciRun": "47648240956",
+        "ciCommit": "a71444f996bbb3a8e1298d5120bc67d90b25b897"
       }
     },
     {
@@ -3017,40 +2811,6 @@
       }
     },
     {
-      "printId": "A1-007",
-      "reviewed": true,
-      "reviewedAt": "2026-12-06",
-      "exactPrintVerified": true,
-      "gameplayImplemented": true,
-      "battleRegressionCovered": true,
-      "coveredEffects": [
-        "exact-print:バタフリー A1-007 / 草 / HP120 / 2進化 / No.0012 / 炎弱点+20 / にげる1",
-        "attack:かぜおこし",
-        "attack-cost:草1 + 無色2",
-        "damage:60",
-        "ability:パウダーヒール",
-        "ability-parser:20 HP healing from each of your Pokémon",
-        "healing:all damaged own Active and Bench Pokémon across types",
-        "healing-cap:healing does not exceed printed max HP",
-        "scope:opponent Active and Bench remain unchanged",
-        "cpu:production useAbility and resolveGenericAbility path from the Bench",
-        "timing:one use per Butterfree per turn",
-        "no-op:no damaged own Pokémon does not consume the Ability"
-      ],
-      "testFiles": [
-        "tests/a1-007-butterfree-ability-runtime-regression.js"
-      ],
-      "evidence": {
-        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/007/high.webp",
-        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/007",
-        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/007-butterfree",
-        "secondJapaneseReference": "https://pocketdb.net/ja/cards/10/PK_10_000070_00",
-        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A1-007 was eligible with no parser candidates. The new regression exercises the production parseGenericAbility, useAbility, and resolveGenericAbility paths, including player and CPU healing.",
-        "ciRun": "47648240956",
-        "ciCommit": "a71444f996bbb3a8e1298d5120bc67d90b25b897"
-      }
-    },
-    {
       "printId": "A1-101",
       "reviewed": true,
       "reviewedAt": "2026-12-06",
@@ -3152,6 +2912,693 @@
         "targetSelectionFix": "functions/attack-target-choice-prompt.mjs; registered in scripts/pages-runtime-patches.mjs and exercised by tests/pages-middleware-patch-chain-regression.js with all 46 deployed runtime patches.",
         "ciRun": "47651181757",
         "ciCommit": "87a71f516323cd9b042b1a1cce5fb56e4e69c88b"
+      }
+    },
+    {
+      "printId": "A1-104",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:サンダーex; HP130; タイプ雷; たね; 全国図鑑No.0145; 弱点雷; にげる1",
+        "retreat-icons:1個",
+        "ability-count:0",
+        "attack:つつく / energy:雷1 / printed-damage:20 / effect:追加効果なし",
+        "attack:ハリケーンサンダー / energy:雷3 / printed-damage:50 / effect:コインを4回投げ、オモテの数×50ダメージ。",
+        "runtime:この印刷カードの全2ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行",
+        "coin:4回投げの0/4・2/4・4/4表裏境界をプレイヤー/CPU経路で検証",
+        "ex-rule:きぜつ時に相手へ2ポイント。production resolveKnockoutBatchで検証"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/104/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-104",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/104-zapdos-ex",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0145",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-105",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:シママ; HP60; タイプ雷; たね; 全国図鑑No.0522; 弱点闘; にげる1",
+        "retreat-icons:1個",
+        "ability-count:0",
+        "attack:エレキック / energy:雷1 / printed-damage:20 / effect:追加効果なし",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/105/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-105",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/105-blitzle",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0522",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-106",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ゼブライカ; HP90; タイプ雷; 1進化; 全国図鑑No.0523; 弱点闘; にげる1",
+        "retreat-icons:1個",
+        "ability-count:0",
+        "attack:サンダーアロー / energy:雷1 / printed-damage:数値印字なし / effect:相手のポケモン1匹に30ダメージ。",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行",
+        "target-selection:相手のバトルポケモンまたはベンチを選択して30ダメージ。プレイヤー/CPU双方を検証"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/106/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-106",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/106-zebstrika",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0523",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-107",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:シビシラス; HP30; タイプ雷; たね; 全国図鑑No.0602; 弱点闘; にげる1",
+        "retreat-icons:1個",
+        "ability-count:0",
+        "attack:プチでんき / energy:雷1 / printed-damage:30 / effect:追加効果なし",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/107/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-107",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/107-tynamo",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0602",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-108",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:シビビール; HP80; タイプ雷; 1進化; 全国図鑑No.0603; 弱点闘; にげる2",
+        "retreat-icons:2個",
+        "ability-count:0",
+        "attack:ヘッドボルト / energy:雷1 / printed-damage:40 / effect:追加効果なし",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/108/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-108",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/108-eelektrik",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0603",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-109",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:シビルドン; HP140; タイプ雷; 2進化; 全国図鑑No.0604; 弱点闘; にげる3",
+        "retreat-icons:3個",
+        "ability-count:0",
+        "attack:かみなりのキバ / energy:雷2+無1 / printed-damage:80 / effect:コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行",
+        "coin-status:オモテでマヒ、ウラでマヒなし。プレイヤー/CPU双方を検証"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/109/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-109",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/109-eelektross",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0604",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-110",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:エリキテル; HP60; タイプ雷; たね; 全国図鑑No.0694; 弱点闘; にげる1",
+        "retreat-icons:1個",
+        "ability-count:0",
+        "attack:しっぽではたく / energy:雷1 / printed-damage:20 / effect:追加効果なし",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/110/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-110",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/110-helioptile",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0694",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-111",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:エレザード; HP90; タイプ雷; 1進化; 全国図鑑No.0695; 弱点闘; にげる1",
+        "retreat-icons:1個",
+        "ability-count:0",
+        "attack:でんこうせっか / energy:無2 / printed-damage:40 / effect:コインを1回投げオモテなら、40ダメージ追加。",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行",
+        "coin-damage:オモテで40追加、ウラは印字40のまま。プレイヤー/CPU双方を検証"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/111/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-111",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/111-heliolisk",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0695",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-112",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:バチンウニ; HP70; タイプ雷; たね; 全国図鑑No.0871; 弱点闘; にげる1",
+        "retreat-icons:1個",
+        "ability-count:0",
+        "attack:でんきショック / energy:雷2 / printed-damage:30 / effect:コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行",
+        "coin-status:オモテでマヒ、ウラでマヒなし。プレイヤー/CPU経路で検証"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/112/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-112",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/112-pincurchin",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0871",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-113",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ピッピ; HP60; タイプ超; たね; 全国図鑑No.0035; 弱点鋼; にげる1",
+        "retreat-icons:1個",
+        "ability-count:0",
+        "attack:ビンタ / energy:超1 / printed-damage:20 / effect:追加効果なし",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/113/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-113",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/113-clefairy",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0035",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-114",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ピクシー; HP100; タイプ超; 1進化; 全国図鑑No.0036; 弱点鋼; にげる1",
+        "retreat-icons:1個",
+        "ability-count:0",
+        "attack:マジカルショット / energy:超1 / printed-damage:40 / effect:追加効果なし",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/114/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-114",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/114-clefable",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0036",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-115",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ケーシィ; HP60; タイプ超; たね; 全国図鑑No.0063; 弱点悪; にげる1",
+        "retreat-icons:1個",
+        "ability-count:0",
+        "attack:テレポート / energy:無1 / printed-damage:数値印字なし / effect:このポケモンをベンチポケモンと入れ替える。",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行",
+        "self-switch:テレポートで自分のバトルポケモンを選択ベンチと交代。プレイヤー/CPU双方を検証"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/115/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-115",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/115-abra",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0063",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-116",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ユンゲラー; HP80; タイプ超; 1進化; 全国図鑑No.0064; 弱点悪; にげる2",
+        "retreat-icons:2個",
+        "ability-count:0",
+        "attack:ちょうねんりき / energy:超1+無2 / printed-damage:60 / effect:追加効果なし",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/116/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-116",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/116-kadabra",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0064",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-117",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:フーディン; HP130; タイプ超; 2進化; 全国図鑑No.0065; 弱点悪; にげる2",
+        "retreat-icons:2個",
+        "ability-count:0",
+        "attack:サイコキネシス / energy:超1+無2 / printed-damage:60 / effect:相手のバトルポケモンのエネルギーの数×30ダメージ追加。",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行",
+        "conditional-damage:相手バトルポケモンのエネルギー1個につき30追加。エネルギー0/2個をプレイヤー/CPU双方で検証"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/117/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-117",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/117-alakazam",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0065",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-118",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ヤドン; HP70; タイプ超; たね; 全国図鑑No.0079; 弱点悪; にげる2",
+        "retreat-icons:2個",
+        "ability-count:0",
+        "attack:しっぽではたく / energy:超1+無1 / printed-damage:30 / effect:追加効果なし",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/118/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-118",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/118-slowpoke",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0079",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-119",
+      "reviewed": true,
+      "reviewedAt": "2026-12-10",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "exact-print:ヤドラン; HP130; タイプ超; 1進化; 全国図鑑No.0080; 弱点悪; にげる3",
+        "retreat-icons:3個",
+        "ability-count:0",
+        "attack:ちょうねんりき / energy:超2+無1 / printed-damage:80 / effect:追加効果なし",
+        "runtime:この印刷カードの全1ワザをproduction battle.attackでプレイヤー側・CPU側の両方から実行"
+      ],
+      "testFiles": [
+        "tests/a1-a1a-128-card-batch-regression.js",
+        "tests/a1-a1a-coin-damage-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/119/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-119",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a1/119-slowbro",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0080",
+        "gameplaySource": "同一CIのカード別対戦実装監査でeligibleUpperBound=true、parserCandidateCount=0、blockingReasons=[]を確認。",
+        "runtimeSource": "本番battle.attackのプレイヤー側・CPU側実行。A1-104は本番resolveKnockoutBatchでexの2ポイントも検証。",
+        "ciRun": "48419136481",
+        "ciCommit": "cdaf78bc2ba1acd80035f85517e29648119de877"
+      }
+    },
+    {
+      "printId": "A1-185",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:りゅうせいぐん",
+        "attack-cost:水1 + 雷1 + 無色2",
+        "damage:effect-only attack with no base damage label or extra 50",
+        "targeting:opponent Active and Bench can be selected at random four times",
+        "damage:repeated 50-damage hits accumulate on a previously selected Pokémon",
+        "weakness:Active-only +20 Weakness; Bench targets receive no Weakness",
+        "knockout:remove a Knocked Out Active target from later selections and continue on the remaining Bench",
+        "cpu:the same production attack resolver and reverse Active HUD work for CPU attacks"
+      ],
+      "testFiles": [
+        "tests/dragonite-regression.js",
+        "tests/japanese-card-detail-field-patches-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/185/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-185",
+        "independentJapaneseReference": "https://www.serebii.net/tcgpocket/geneticapex/185.shtml",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 A1-185; parsed WLCC and effect-only random 4 × 50 damage; current gameplay audit reports eligible=true and parserCandidates=[]",
+        "ciRun": "47336073669",
+        "ciCommit": "4d427e22419f20d35dd76735456eecd86e92ec76"
+      }
+    },
+    {
+      "printId": "A1-244",
+      "reviewed": true,
+      "reviewedAt": "2026-12-05",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "gameplayInheritedFromPrint": "A1-185",
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "reprint:日本語カード印刷項目をA1-185と独立照合",
+        "reprint-fingerprint:HP・タイプ・進化・弱点・逃げる・ワザ・コスト・効果の一致を確認",
+        "attack:りゅうせいぐん",
+        "attack-cost:水1 + 雷1 + 無色2",
+        "damage:効果のみで基本ダメージなし",
+        "targeting:相手のバトル場とベンチからランダム4回",
+        "weakness:相手バトル場のみ弱点+20",
+        "runtime:別印刷ID A1-244で本番battle.attackを実行"
+      ],
+      "testFiles": [
+        "tests/japanese-card-detail-field-patches-regression.js",
+        "tests/verified-japanese-reprint-playability-regression.js",
+        "tests/dragonite-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A1/244/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A1-244",
+        "gameplayPeerPrint": "A1-185",
+        "gameplayReuse": "Exact Japanese print fingerprint equality plus alternate-print production-runtime regression; inheritance allowed only from directly audited A1-185",
+        "ciRun": "47450344625",
+        "ciCommit": "59bf8ee2283560c54901db6f1922bc8acb0b192e"
+      }
+    },
+    {
+      "printId": "A2-031",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:ずつき",
+        "energy-cost:水エネルギー1個＋無色エネルギー1個",
+        "energy-gate:水1個のみでは攻撃不可",
+        "damage:基本40ダメージ",
+        "weakness:相手のバトル場が水弱点なら+20",
+        "runtime:本番battle.attackが最終60ダメージを適用",
+        "energy-retention:通常攻撃では装着エネルギーをトラッシュしない"
+      ],
+      "testFiles": [
+        "tests/a2-031-basic-attack-runtime-regression.js",
+        "tests/card-japanese-detail-a2-029-034-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A2/031/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A2-031",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/666775",
+        "secondJapaneseReference": "https://gamepedia.jp/pokemon-tcgp/card/3468",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A2-031 audited as Water Basic 60 HP, Metal Weakness, Retreat 2, Headbutt 40 at Water x1 + Colorless x1, no Ability/effect",
+        "ciRun": "47288502916",
+        "ciCommit": "bcc5e6592d56b1cb714592f7b25690d6767b881a",
+        "pagesGenerationRun": "47288502987",
+        "pagesSmokeRun": "47288548513",
+        "pagesCommit": "feabab27144ffadbbe703587a29437055a46df7f"
+      }
+    },
+    {
+      "printId": "A2-032",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "ability:あついしぼう",
+        "parser:被ダメージ-20と対象タイプ炎・水を解析",
+        "damage:炎ポケモンから受けるワザのダメージを20軽減",
+        "damage:水ポケモンから受けるワザのダメージを20軽減",
+        "scope:バトル場・ベンチのどちらでも適用",
+        "scope:雷・超など炎水以外のタイプには適用しない",
+        "damage-floor:軽減後ダメージは0未満にならない"
+      ],
+      "testFiles": [
+        "tests/card-verification-playability-regression.js",
+        "tests/battle-bench-defense-regression.js",
+        "tests/card-japanese-detail-a2-029-034-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A2/032/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A2-032",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A2-032 audited with HP/type/stage/Weakness/Retreat, Hammer In Water x2 + Colorless x1, and Thick Fat -20",
+        "ciRun": "47285978179",
+        "ciCommit": "931fb595ca175144140859103f665d47c698a931"
+      }
+    },
+    {
+      "printId": "A2-033",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "ability:あついしぼう",
+        "parser:被ダメージ-30と対象タイプ炎・水を解析",
+        "damage:炎ポケモンから受けるワザのダメージを30軽減",
+        "damage:水ポケモンから受けるワザのダメージを30軽減",
+        "scope:バトル場・ベンチのどちらでも適用",
+        "scope:雷・超など炎水以外のタイプには適用しない",
+        "damage-floor:軽減後ダメージは0未満にならない",
+        "print-correction:フロストダンプの正確なコスト水2+無色2"
+      ],
+      "testFiles": [
+        "tests/card-verification-playability-regression.js",
+        "tests/battle-bench-defense-regression.js",
+        "tests/japanese-card-detail-field-patches-regression.js",
+        "tests/card-japanese-detail-a2-029-034-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A2/033/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A2-033",
+        "independentJapaneseReference": "https://gamepedia.jp/pokemon-tcgp/card/3470",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A2-033 Frosty Flattening WWCC matches the Japanese print image after correcting the embedded Japanese cost from Water x3 + Colorless x1 to Water x2 + Colorless x2",
+        "ciRun": "47285978179",
+        "ciCommit": "931fb595ca175144140859103f665d47c698a931"
+      }
+    },
+    {
+      "printId": "A4-031",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:ぶちまけファイヤー",
+        "targeting:自分と相手の全ポケモンから攻撃元以外をランダム選択",
+        "damage:同一対象への複数ヒット加算",
+        "weakness:相手のバトル場だけ弱点+20",
+        "knockout:きぜつ済み対象を後続抽選から除外",
+        "runtime:プレイヤー側・CPU側の処理"
+      ],
+      "testFiles": [
+        "tests/card-verification-playability-regression.js",
+        "tests/battle-random-both-pokemon-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/031/high.webp",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/031-magcargo",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A4-031 audited with complete fields, cost, supported effect, and no parser candidate",
+        "ciRun": "47275953816",
+        "ciCommit": "fc4e469e084f56fc4754609696cbf1d47546b5ff"
+      }
+    },
+    {
+      "printId": "A4-050",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "ability:あついしぼう",
+        "parser:被ダメージ-30と対象タイプ炎・水を解析",
+        "damage:炎ポケモンから受けるワザのダメージを30軽減",
+        "damage:水ポケモンから受けるワザのダメージを30軽減",
+        "scope:バトル場・ベンチのどちらでも適用",
+        "scope:雷・超など炎水以外のタイプには適用しない",
+        "damage-floor:軽減後ダメージは0未満にならない"
+      ],
+      "testFiles": [
+        "tests/card-verification-playability-regression.js",
+        "tests/battle-bench-defense-regression.js",
+        "tests/japanese-ability-details-a1-batch-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://tfi.gamepedia.jp/image/w%3D1200%2Ch%3D630%2Cfit%3Dpad%2Cf%3Dwebp/images.gamepedia.jp/pokemon/pokeca/cards/png/%E3%83%9E%E3%83%AA%E3%83%AB%E3%83%AA%28%E7%A9%BA%E3%81%A8%E6%B5%B7%E3%81%AE%E5%B0%8E%E3%81%8D%29_1.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-050",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/050-azumarill",
+        "secondReference": "https://game8.jp/pokemon-tcg-pocket/708392",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; A4-050 audited with complete HP/type/stage/Weakness/Retreat/attack/Ability fields, exact typed passive reduction, and no parser candidate",
+        "ciRun": "47284624569",
+        "ciCommit": "fe5d05fab35f1e609aa35a8388f4bb92d7e95cc2"
       }
     },
     {
@@ -3651,6 +4098,32 @@
         "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5 exact A4 print data plus the production battle resolver. The A4-150-specific unbounded coin-until-tails runtime patch is included.",
         "ciRun": "47958883279",
         "ciCommit": "6a3880dc3d4220d8d8f8fc0dbd893aca4eaabbd5"
+      }
+    },
+    {
+      "printId": "C1-088",
+      "reviewed": true,
+      "reviewedAt": "2026-12-04",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:イカサマ",
+        "targeting:相手のバトルポケモンのワザを選択",
+        "runtime:選択したワザを共通攻撃解決へ引き渡す",
+        "copy-filter:再帰的なワザコピーを選択候補から除外",
+        "cpu:CPUがコピー可能なワザのうち最大ダメージの候補を選択"
+      ],
+      "testFiles": [
+        "tests/card-verification-playability-regression.js",
+        "tests/copy-opponent-active-attack-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/C1/088/high.webp",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/839184",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5; C1-088 audited with complete fields, Colorless x2 cost, supported copy effect, and no parser candidate",
+        "ciRun": "47276419228",
+        "ciCommit": "cfc5a81e6ec874fcb3005b7916a52bc578ea3a5b"
       }
     }
   ]

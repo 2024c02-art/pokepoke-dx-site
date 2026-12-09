@@ -1,5 +1,19 @@
 # Card Data and Gameplay Coverage Work Queue
 
+## Latest strict three-gate audit — 2026-12-10 (145 complete passes)
+
+- Audited PR source commit: `fea3274aea0c8adb9f4f0f1ab0b1acb0aa2d624b`; audit report commit: `53e6e70457dc18d70348605bd81eaf78b76e04ff`.
+- GitHub Actions: [Regression tests, Pages generation, Japanese detail audit, effect-support audit, and strict three-gate audit run 48421043504](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/48421043504) — **success**. All regression tests, runtime patch/static HTML generation, both source audits, and strict audit passed on this PR snapshot. Cloudflare Pages validation run [48421043514](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/48421043514) — **success**.
+- Catalogue prints classified: **3,882 / 3,882**; unclassified: **0**.
+- Strict complete passes: **145**; strict complete-pass percentage: **3.74%** (145 / 3,882). This review added exactly **16** independently reviewed print IDs: **A1-104–A1-119**.
+- Gate 1 — exact Japanese print data: **145 strict passes**; **1,481** additional field-complete candidates still await exact-print review; **2,256** prints remain missing required fields or unclassified. Field presence alone is not proof of exact-print identity.
+- Gate 2 — production gameplay: **2,353** upper-bound eligible prints, including the 145 strict passes; this is not a strict implementation-pass count. The effect-support audit still reports **215 parser-effect candidates** globally; these require card-specific runtime review and are not confirmed unsupported effects.
+- Gate 3 — battle regression: **145 strict passes**; **1,582** prints have test-file ID references (discovery hints only); **3,737** do not yet have reviewed per-print regression evidence. Reviewed manifest entries: **145**; test files scanned: **261**; gameplay audit records: **3,072**.
+- Japanese Pokémon detail audit: **1,497 complete / 2,061 incomplete**; missing Retreat Cost records: **2,045**; Pokémon without attack entries: **197**; attack entries: **3,467**; missing attack Energy-cost fields: **1,891**; missing attack effect-text fields: **1,885**; Ability entries still missing detail fields: **284**. These field totals do not prove exact-print identity or gameplay support.
+- A1-104–A1-119 pass all three gates individually: exact Japanese print snapshot, eligible production gameplay with zero parser candidates per print, and card-specific player/CPU production attack regressions. The work added player/CPU execution coverage for all **17 printed attack entries**, coin outcome boundaries, Active/Bench target selection, self-switching, and A1-104 サンダーex's two-point Knock Out rule.
+- Exact Japanese print corrections: A1-106 ゼブライカ「サンダーアロー」 and A1-115 ケーシィ「テレポート」 have no printed numeric damage; their damage is carried by effect/switch text, so their cached numeric damage fields were cleared. A1-116 ユンゲラー's Retreat Cost and displayed icons were corrected from one to two, including the frozen gameplay fixture. All changes are guarded against the previous cached values.
+- The 16 new exact print IDs are present in the reviewed manifest with their card-face evidence, per-print gameplay evidence, covered effects, and regression test files. No card is counted solely because its ID appears in a test file.
+
 Generated from the GitHub Actions audits; latest strict baseline refreshed on 2026-12-07 (main).
 
 ## Strict complete-pass standard — adopted 2026-12-04

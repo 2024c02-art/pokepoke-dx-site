@@ -6367,7 +6367,23 @@ const japaneseCardDetailFieldPatches = {
   // Reviewed 128-print batch: A1-104 onward plus A1a-001–019.
   "A1-104": {"nameJa":"サンダーex","nationalDexNumber":145},
   "A1-105": {"nameJa":"シママ","nationalDexNumber":522},
-  "A1-106": {"nameJa":"ゼブライカ","nationalDexNumber":523},
+  // A1-106's attack has no printed number; its 30 damage exists only in the effect text.
+  "A1-106": {
+    nameJa: "ゼブライカ",
+    nationalDexNumber: 523,
+    replaceAttackListFrom: [{
+      name: "サンダーアロー",
+      damage: "30",
+      effect: "相手のポケモン1匹に30ダメージ。",
+      cost: { "雷": 1 }
+    }],
+    attackList: [{
+      name: "サンダーアロー",
+      damage: "",
+      effect: "相手のポケモン1匹に30ダメージ。",
+      cost: { "雷": 1 }
+    }]
+  },
   "A1-107": {"nameJa":"シビシラス","nationalDexNumber":602},
   "A1-108": {"nameJa":"シビビール","nationalDexNumber":603,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
   "A1-109": {"nameJa":"シビルドン","nationalDexNumber":604,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
@@ -6376,8 +6392,32 @@ const japaneseCardDetailFieldPatches = {
   "A1-112": {"nameJa":"バチンウニ","nationalDexNumber":871},
   "A1-113": {"nameJa":"ピッピ","nationalDexNumber":35},
   "A1-114": {"nameJa":"ピクシー","nationalDexNumber":36},
-  "A1-115": {"nameJa":"ケーシィ","nationalDexNumber":63},
-  "A1-116": {"nameJa":"ユンゲラー","nationalDexNumber":64},
+  // The exact A1-115 Japanese print has effect-only Teleport; no numeric damage is printed.
+  "A1-115": {
+    nameJa: "ケーシィ",
+    nationalDexNumber: 63,
+    replaceAttackListFrom: [{
+      name: "テレポート",
+      damage: "0",
+      effect: "このポケモンをベンチポケモンと入れ替える。",
+      cost: { "無": 1 }
+    }],
+    attackList: [{
+      name: "テレポート",
+      damage: "",
+      effect: "このポケモンをベンチポケモンと入れ替える。",
+      cost: { "無": 1 }
+    }]
+  },
+  // A1-116 prints a two-Energy Retreat Cost; the cached detail record had only one icon.
+  "A1-116": {
+    nameJa: "ユンゲラー",
+    nationalDexNumber: 64,
+    replaceRetreatCostFrom: [1],
+    retreatCost: 2,
+    replaceRetreatEnergyIconsFrom: [["無"]],
+    retreatEnergyIcons: ["無", "無"]
+  },
   "A1-117": {"nameJa":"フーディン","nationalDexNumber":65,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
   "A1-118": {"nameJa":"ヤドン","nationalDexNumber":79,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
   "A1-119": {"nameJa":"ヤドラン","nationalDexNumber":80,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
