@@ -420,14 +420,14 @@ runRuntimeAttack({
 });
 runRuntimeAttack({
   id: 'A1-154', rolls: [], expectCoinLog: false,
-  opponentBench: [{ cardId: 'A1-001', hp: 50 }, { cardId: 'A1-112', hp: 80 }],
+  opponentBench: [{ cardId: 'A1-111', hp: 50 }, { cardId: 'A1-112', hp: 80 }],
   choice: { bench: 1 },
   expectedOpponentBenchHps: [50, 50],
   label: 'A1-154 Hitmonlee: Bench-only attack applies 30 damage to only the selected opposing Bench'
 });
 runRuntimeAttack({
   id: 'A1A-014', rolls: [], expectCoinLog: false,
-  opponentBench: [{ cardId: 'A1-001', hp: 150 }],
+  opponentBench: [{ cardId: 'A1-111', hp: 150 }],
   choice: { targetZone: 'bench', targetIndex: 0 },
   expectedOpponentBenchHps: [70],
   expectedAttackerEnergies: ['Colorless'],
@@ -435,8 +435,8 @@ runRuntimeAttack({
 });
 runRuntimeAttack({
   id: 'A1-163', rolls: [], expectCoinLog: false,
-  opponentBench: [{ cardId: 'A1-001', hp: 60 }],
-  expectedDamage: 70, expectedOpponentActiveCardId: 'A1-001',
+  opponentBench: [{ cardId: 'A1-111', hp: 60 }],
+  expectedDamage: 70, expectedOpponentActiveCardId: 'A1-111',
   expectedOpponentBenchCardIds: ['__COIN_TEST_DEFENDER__'],
   label: 'A1-163 Grapploct: deal 70 to the opponent Active and resolve the forced opponent switch'
 });
