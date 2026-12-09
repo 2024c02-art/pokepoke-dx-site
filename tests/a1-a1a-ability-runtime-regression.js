@@ -158,6 +158,7 @@ const battle = {
   p: null, o: null, turn: 5, sessionId: 1,
   currentSide: 'player', isOnlineP2P: false,
   over: false, actionLocked: false, phase: 'play',
+  getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || null; },
   hasPokemonNamed() { return false; },
   isFirstTurnFor() { return false; },
   log(message) { this.logs.push(String(message)); },
