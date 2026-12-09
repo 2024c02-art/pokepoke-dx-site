@@ -229,52 +229,62 @@ assert.deepEqual(fixture.map(card => card.id), BATCH_PRINT_IDS,
 assert.equal(new Set(BATCH_PRINT_IDS).size, 128, 'no duplicate print IDs are allowed');
 
 const CARD_MAP = {};
+const auditIssues = [];
+function auditEqual(actual, expected, label) {
+  try { assert.equal(actual, expected, label); }
+  catch (error) { auditIssues.push(label + ': ' + JSON.stringify(actual) + ' !== ' + JSON.stringify(expected)); }
+}
+function auditDeepEqual(actual, expected, label) {
+  try { assert.deepEqual(actual, expected, label); }
+  catch (error) { auditIssues.push(label + ': ' + JSON.stringify(actual) + ' !== ' + JSON.stringify(expected)); }
+}
+function auditOk(value, label) {
+  if (!value) auditIssues.push(label + ': missing / unsupported');
+}
+
 for (const gameCard of fixture) {
   const id = gameCard.id;
   const jp = japaneseDetails[id];
-  assert.ok(jp, id + ' Japanese print record must exist');
-  assert.equal(jp.detailAvailable, true, id + ' Japanese details must be available');
-  assert.equal(jp.identityVerified, true, id + ' exact print identity flag must be retained');
-  assert.equal(jp.nameJa, gameCard.nameJa, id + ' exact Japanese card name');
-  assert.equal(Number(jp.hp), gameCard.health, id + ' printed HP must agree with the independently checked card record');
-  assert.equal(TYPE_MAP[jp.typeJa], gameCard.type, id + ' Pokémon type');
-  assert.equal(STAGE_MAP[jp.stageJa], gameCard.stage, id + ' evolution stage');
-  assert.equal(normalizeWeakness(jp.weaknessText), normalizeWeakness(gameCard.weakness),
-    id + ' printed Weakness');
-  assert.equal(Number(jp.retreatCost), gameCard.retreat, id + ' printed Retreat Cost');
-  assert.equal(Number(jp.nationalDexNumber), gameCard.nationalDexNumber, id + ' National Pokédex number');
-  assert.equal((jp.retreatEnergyIcons || []).length, gameCard.retreat,
-    id + ' displayed Colorless Retreat icons must match the printed cost');
-  assert.equal((jp.attacks || []).length, gameCard.attacks.length, id + ' attack count');
-  assert.equal((jp.abilities || []).length, gameCard.ability?.exists ? 1 : 0, id + ' Ability count');
+  auditOk(jp, id + ' Japanese print record must exist');
+  if (!jp) continue;
+  auditEqual(jp.detailAvailable, true, id + ' Japanese details must be available');
+  auditEqual(jp.identityVerified, true, id + ' exact print identity flag must be retained');
+  auditEqual(jp.nameJa, gameCard.nameJa, id + ' exact Japanese card name');
+  auditEqual(Number(jp.hp), gameCard.health, id + ' printed HP must agree with the independently checked card record');
+  auditEqual(TYPE_MAP[jp.typeJa], gameCard.type, id + ' Pokémon type');
+  auditEqual(STAGE_MAP[jp.stageJa], gameCard.stage, id + ' evolution stage');
+  auditEqual(normalizeWeakness(jp.weaknessText), normalizeWeakness(gameCard.weakness), id + ' printed Weakness');
+  auditEqual(Number(jp.retreatCost), gameCard.retreat, id + ' printed Retreat Cost');
+  auditEqual(Number(jp.nationalDexNumber), gameCard.nationalDexNumber, id + ' National Pokédex number');
+  auditEqual((jp.retreatEnergyIcons || []).length, gameCard.retreat, id + ' displayed Colorless Retreat icons must match the printed cost');
+  auditEqual((jp.attacks || []).length, gameCard.attacks.length, id + ' attack count');
+  auditEqual((jp.abilities || []).length, gameCard.ability?.exists ? 1 : 0, id + ' Ability count');
 
   const parsedAttacks = attacksFrom.call(parserContext, {
     attacks: Object.fromEntries(gameCard.attacks.map((attack, index) => [String(index + 1), attack]))
   });
-  assert.equal(parsedAttacks.length, gameCard.attacks.length, id + ' production parser attack count');
+  auditEqual(parsedAttacks.length, gameCard.attacks.length, id + ' production parser attack count');
   for (let i = 0; i < gameCard.attacks.length; i++) {
     const gameAttack = gameCard.attacks[i];
     const jpAttack = jp.attacks[i];
     const parsed = parsedAttacks[i];
-    assert.ok(jpAttack, id + ' Japanese attack ' + (i + 1) + ' must exist');
-    assert.deepEqual(japaneseCostToEnglish(jpAttack.cost), sorted(parsed.cost),
-      id + ' ' + gameAttack.name + ' exact Energy cost');
-    assert.equal(parsed.unsupportedEffect, false,
-      id + ' ' + gameAttack.name + ' must be supported by the production parser');
+    auditOk(jpAttack, id + ' Japanese attack ' + (i + 1) + ' must exist');
+    if (!jpAttack) continue;
+    auditDeepEqual(japaneseCostToEnglish(jpAttack.cost), sorted(parsed.cost), id + ' ' + gameAttack.name + ' exact Energy cost');
+    auditEqual(parsed.unsupportedEffect, false, id + ' ' + gameAttack.name + ' must be supported by the production parser');
     if (String(gameAttack.effect || '').trim()) {
-      assert.ok(parsed.genericEffect, id + ' ' + gameAttack.name + ' effect must map to a production handler');
+      auditOk(parsed.genericEffect, id + ' ' + gameAttack.name + ' effect must map to a production handler');
     }
     if (gameAttack.damage != null) {
       const japaneseDamage = Number(String(jpAttack.damage || '').match(/\d+/)?.[0] || 0);
-      assert.equal(japaneseDamage, Number(gameAttack.damage),
-        id + ' ' + gameAttack.name + ' base printed damage');
+      auditEqual(japaneseDamage, Number(gameAttack.damage), id + ' ' + gameAttack.name + ' base printed damage');
     }
   }
 
   let ability = null;
   if (gameCard.ability?.exists) {
     ability = parseGenericAbility.call(parserContext, gameCard.ability.effect);
-    assert.ok(ability, id + ' Ability must map to a production handler');
+    auditOk(ability, id + ' Ability must map to a production handler');
   }
   const type = gameCard.type;
   CARD_MAP[id] = {
@@ -286,6 +296,12 @@ for (const gameCard of fixture) {
     ability:ability ? { name:gameCard.ability.name, text:gameCard.ability.effect, genericEffect:ability } : null
   };
 }
+
+if (auditIssues.length) {
+  console.error('128-print aggregated audit found ' + auditIssues.length + ' mismatches:');
+  console.error(auditIssues.map((issue, index) => (index + 1) + '. ' + issue).join('\n'));
+}
+assert.deepEqual(auditIssues, [], 'all 128 print-detail and production parser checks must pass together');
 
 const calcDamagePreview = new Function('CARD_MAP',
   'return ({' + extractMethod(productionHtml, 'calcDamagePreview') + '}).calcDamagePreview;'
