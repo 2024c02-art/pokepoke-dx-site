@@ -6367,7 +6367,23 @@ const japaneseCardDetailFieldPatches = {
   // Reviewed 128-print batch: A1-104 onward plus A1a-001–019.
   "A1-104": {"nameJa":"サンダーex","nationalDexNumber":145},
   "A1-105": {"nameJa":"シママ","nationalDexNumber":522},
-  "A1-106": {"nameJa":"ゼブライカ","nationalDexNumber":523},
+  // A1-106's attack has no printed number; its 30 damage exists only in the effect text.
+  "A1-106": {
+    nameJa: "ゼブライカ",
+    nationalDexNumber: 523,
+    replaceAttackListFrom: [{
+      name: "サンダーアロー",
+      damage: "30",
+      effect: "相手のポケモン1匹に30ダメージ。",
+      cost: { "雷": 1 }
+    }],
+    attackList: [{
+      name: "サンダーアロー",
+      damage: "",
+      effect: "相手のポケモン1匹に30ダメージ。",
+      cost: { "雷": 1 }
+    }]
+  },
   "A1-107": {"nameJa":"シビシラス","nationalDexNumber":602},
   "A1-108": {"nameJa":"シビビール","nationalDexNumber":603,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無"]},
   "A1-109": {"nameJa":"シビルドン","nationalDexNumber":604,"replaceRetreatEnergyIconsFrom":[["無"]],"retreatEnergyIcons":["無","無","無"]},
