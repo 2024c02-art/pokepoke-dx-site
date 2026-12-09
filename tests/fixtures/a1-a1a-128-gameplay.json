@@ -1,0 +1,3342 @@
+[
+  {
+    "id": "A1-104",
+    "nameJa": "サンダーex",
+    "nationalDexNumber": 145,
+    "name": "Zapdos ex",
+    "type": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 130,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ex": true,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "L",
+        "damage": 20,
+        "effect": ""
+      },
+      {
+        "name": "Thundering Hurricane",
+        "cost": "LLL",
+        "damage": 50,
+        "effect": "Flip 4 coins. This attack does 50 damage for each heads."
+      }
+    ]
+  },
+  {
+    "id": "A1-105",
+    "nameJa": "シママ",
+    "nationalDexNumber": 522,
+    "name": "Blitzle",
+    "type": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Zap Kick",
+        "cost": "L",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-106",
+    "nameJa": "ゼブライカ",
+    "nationalDexNumber": 523,
+    "name": "Zebstrika",
+    "type": "Lightning",
+    "stage": "Stage 1",
+    "evolvesFrom": "Blitzle",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Thunder Spear",
+        "cost": "L",
+        "damage": null,
+        "effect": "This attack does 30 damage to 1 of your opponent's Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-107",
+    "nameJa": "シビシラス",
+    "nationalDexNumber": 602,
+    "name": "Tynamo",
+    "type": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 30,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Tiny Charge",
+        "cost": "L",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-108",
+    "nameJa": "シビビール",
+    "nationalDexNumber": 603,
+    "name": "Eelektrik",
+    "type": "Lightning",
+    "stage": "Stage 1",
+    "evolvesFrom": "Tynamo",
+    "health": 80,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Head Bolt",
+        "cost": "L",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-109",
+    "nameJa": "シビルドン",
+    "nationalDexNumber": 604,
+    "name": "Eelektross",
+    "type": "Lightning",
+    "stage": "Stage 2",
+    "evolvesFrom": "Eelektrik",
+    "health": 140,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Thunder Fang",
+        "cost": "LLC",
+        "damage": 80,
+        "effect": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ]
+  },
+  {
+    "id": "A1-110",
+    "nameJa": "エリキテル",
+    "nationalDexNumber": 694,
+    "name": "Helioptile",
+    "type": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Tail Whap",
+        "cost": "L",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-111",
+    "nameJa": "エレザード",
+    "nationalDexNumber": 695,
+    "name": "Heliolisk",
+    "type": "Lightning",
+    "stage": "Stage 1",
+    "evolvesFrom": "Helioptile",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 40,
+        "effect": "Flip a coin. If heads, this attack does 40 more damage."
+      }
+    ]
+  },
+  {
+    "id": "A1-112",
+    "nameJa": "バチンウニ",
+    "nationalDexNumber": 871,
+    "name": "Pincurchin",
+    "type": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Thunder Shock",
+        "cost": "LL",
+        "damage": 30,
+        "effect": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ]
+  },
+  {
+    "id": "A1-113",
+    "nameJa": "ピッピ",
+    "nationalDexNumber": 35,
+    "name": "Clefairy",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Metal",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Slap",
+        "cost": "P",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-114",
+    "nameJa": "ピクシー",
+    "nationalDexNumber": 36,
+    "name": "Clefable",
+    "type": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Clefairy",
+    "health": 100,
+    "retreat": 1,
+    "weakness": "Metal",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Magical Shot",
+        "cost": "P",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-115",
+    "nameJa": "ケーシィ",
+    "nationalDexNumber": 63,
+    "name": "Abra",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Teleport",
+        "cost": "C",
+        "damage": null,
+        "effect": "Switch this Pokémon with 1 of your Benched Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-116",
+    "nameJa": "ユンゲラー",
+    "nationalDexNumber": 64,
+    "name": "Kadabra",
+    "type": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Abra",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Super Psy Bolt",
+        "cost": "PCC",
+        "damage": 60,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-117",
+    "nameJa": "フーディン",
+    "nationalDexNumber": 65,
+    "name": "Alakazam",
+    "type": "Psychic",
+    "stage": "Stage 2",
+    "evolvesFrom": "Kadabra",
+    "health": 130,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Psychic",
+        "cost": "PCC",
+        "damage": 60,
+        "effect": "This attack does 30 more damage for each Energy attached to your opponent's Active Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-118",
+    "nameJa": "ヤドン",
+    "nationalDexNumber": 79,
+    "name": "Slowpoke",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Tail Whap",
+        "cost": "PC",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-119",
+    "nameJa": "ヤドラン",
+    "nationalDexNumber": 80,
+    "name": "Slowbro",
+    "type": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Slowpoke",
+    "health": 130,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Super Psy Bolt",
+        "cost": "PPC",
+        "damage": 80,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-120",
+    "nameJa": "ゴース",
+    "nationalDexNumber": 92,
+    "name": "Gastly",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Suffocating Gas",
+        "cost": "P",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-121",
+    "nameJa": "ゴースト",
+    "nationalDexNumber": 93,
+    "name": "Haunter",
+    "type": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Gastly",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Will-O-Wisp",
+        "cost": "P",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-122",
+    "nameJa": "ゲンガー",
+    "nationalDexNumber": 94,
+    "name": "Gengar",
+    "type": "Psychic",
+    "stage": "Stage 2",
+    "evolvesFrom": "Haunter",
+    "health": 130,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Bother",
+        "cost": "P",
+        "damage": 50,
+        "effect": "Your opponent can't use any Supporter cards from their hand during their next turn."
+      }
+    ]
+  },
+  {
+    "id": "A1-123",
+    "nameJa": "ゲンガーex",
+    "nationalDexNumber": 94,
+    "name": "Gengar ex",
+    "type": "Psychic",
+    "stage": "Stage 2",
+    "evolvesFrom": "Haunter",
+    "health": 170,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "ex": true,
+    "ability": {
+      "exists": true,
+      "name": "Shadowy Spellbind",
+      "effect": "As long as this Pokémon is in the Active Spot, your opponent can't use any Supporter cards from their hand."
+    },
+    "attacks": [
+      {
+        "name": "Spooky Shot",
+        "cost": "PPP",
+        "damage": 100,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-124",
+    "nameJa": "スリープ",
+    "nationalDexNumber": 96,
+    "name": "Drowzee",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Mumble",
+        "cost": "PC",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-125",
+    "nameJa": "スリーパー",
+    "nationalDexNumber": 97,
+    "name": "Hypno",
+    "type": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Drowzee",
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": true,
+      "name": "Sleep Pendulum",
+      "effect": "Once during your turn, you may flip a coin. If heads, your opponent's Active Pokémon is now Asleep."
+    },
+    "attacks": [
+      {
+        "name": "Psypunch",
+        "cost": "PPC",
+        "damage": 50,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-126",
+    "nameJa": "バリヤード",
+    "nationalDexNumber": 122,
+    "name": "Mr. Mime",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Barrier Attack",
+        "cost": "PC",
+        "damage": 30,
+        "effect": "During your opponent's next turn, this Pokémon takes -20 damage from attacks."
+      }
+    ]
+  },
+  {
+    "id": "A1-127",
+    "nameJa": "ルージュラ",
+    "nationalDexNumber": 124,
+    "name": "Jynx",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Psychic",
+        "cost": "PC",
+        "damage": 30,
+        "effect": "This attack does 20 more damage for each Energy attached to your opponent's Active Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-128",
+    "nameJa": "ミュウツー",
+    "nationalDexNumber": 150,
+    "name": "Mewtwo",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 120,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Power Blast",
+        "cost": "PPCC",
+        "damage": 120,
+        "effect": "Discard 2 [P] Energy from this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-129",
+    "nameJa": "ミュウツーex",
+    "nationalDexNumber": 150,
+    "name": "Mewtwo ex",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 150,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "ex": true,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Psychic Sphere",
+        "cost": "PC",
+        "damage": 50,
+        "effect": ""
+      },
+      {
+        "name": "Psydrive",
+        "cost": "PPCC",
+        "damage": 150,
+        "effect": "Discard 2 [P] Energy from this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-130",
+    "nameJa": "ラルトス",
+    "nationalDexNumber": 280,
+    "name": "Ralts",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "C",
+        "damage": 10,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-131",
+    "nameJa": "キルリア",
+    "nationalDexNumber": 281,
+    "name": "Kirlia",
+    "type": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Ralts",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Smack",
+        "cost": "PC",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-132",
+    "nameJa": "サーナイト",
+    "nationalDexNumber": 282,
+    "name": "Gardevoir",
+    "type": "Psychic",
+    "stage": "Stage 2",
+    "evolvesFrom": "Kirlia",
+    "health": 110,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": true,
+      "name": "Psy Shadow",
+      "effect": "Once during your turn, you may take 1 [P] Energy from your Energy Zone and attach it to the [P] Pokémon in the Active Spot."
+    },
+    "attacks": [
+      {
+        "name": "Psyshot",
+        "cost": "PPC",
+        "damage": 60,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-133",
+    "nameJa": "コロモリ",
+    "nationalDexNumber": 527,
+    "name": "Woobat",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "C",
+        "damage": 10,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-134",
+    "nameJa": "ココロモリ",
+    "nationalDexNumber": 528,
+    "name": "Swoobat",
+    "type": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Woobat",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Heart Stamp",
+        "cost": "PC",
+        "damage": 60,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-135",
+    "nameJa": "ゴビット",
+    "nationalDexNumber": 622,
+    "name": "Golett",
+    "type": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 90,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Mega Punch",
+        "cost": "PCC",
+        "damage": 50,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-136",
+    "nameJa": "ゴルーグ",
+    "nationalDexNumber": 623,
+    "name": "Golurk",
+    "type": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Golett",
+    "health": 140,
+    "retreat": 4,
+    "weakness": "Darkness",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Double Lariat",
+        "cost": "PPCC",
+        "damage": 100,
+        "effect": "Flip 2 coins. This attack does 100 damage for each heads."
+      }
+    ]
+  },
+  {
+    "id": "A1-137",
+    "nameJa": "サンド",
+    "nationalDexNumber": 27,
+    "name": "Sandshrew",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "F",
+        "damage": 10,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-138",
+    "nameJa": "サンドパン",
+    "nationalDexNumber": 28,
+    "name": "Sandslash",
+    "type": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Sandshrew",
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": "FF",
+        "damage": 70,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-139",
+    "nameJa": "ディグダ",
+    "nationalDexNumber": 50,
+    "name": "Diglett",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Mud-Slap",
+        "cost": "F",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-140",
+    "nameJa": "ダグトリオ",
+    "nationalDexNumber": 51,
+    "name": "Dugtrio",
+    "type": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Diglett",
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Dig",
+        "cost": "F",
+        "damage": 40,
+        "effect": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from—and effects of—attacks done to this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-141",
+    "nameJa": "マンキー",
+    "nationalDexNumber": 56,
+    "name": "Mankey",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Low Kick",
+        "cost": "F",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-142",
+    "nameJa": "オコリザル",
+    "nationalDexNumber": 57,
+    "name": "Primeape",
+    "type": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Mankey",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Fight Back",
+        "cost": "FF",
+        "damage": 40,
+        "effect": "If this Pokémon has damage on it, this attack does 60 more damage."
+      }
+    ]
+  },
+  {
+    "id": "A1-143",
+    "nameJa": "ワンリキー",
+    "nationalDexNumber": 66,
+    "name": "Machop",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Knuckle Punch",
+        "cost": "F",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-144",
+    "nameJa": "ゴーリキー",
+    "nationalDexNumber": 67,
+    "name": "Machoke",
+    "type": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Machop",
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Strength",
+        "cost": "FF",
+        "damage": 50,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-145",
+    "nameJa": "カイリキー",
+    "nationalDexNumber": 68,
+    "name": "Machamp",
+    "type": "Fighting",
+    "stage": "Stage 2",
+    "evolvesFrom": "Machoke",
+    "health": 150,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Seismic Toss",
+        "cost": "FFF",
+        "damage": 100,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-146",
+    "nameJa": "カイリキーex",
+    "nationalDexNumber": 68,
+    "name": "Machamp ex",
+    "type": "Fighting",
+    "stage": "Stage 2",
+    "evolvesFrom": "Machoke",
+    "health": 180,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "ex": true,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Mega Punch",
+        "cost": "FFF",
+        "damage": 120,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-147",
+    "nameJa": "イシツブテ",
+    "nationalDexNumber": 74,
+    "name": "Geodude",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "F",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-148",
+    "nameJa": "ゴローン",
+    "nationalDexNumber": 75,
+    "name": "Graveler",
+    "type": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Geodude",
+    "health": 100,
+    "retreat": 3,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Rollout",
+        "cost": "FCC",
+        "damage": 70,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-149",
+    "nameJa": "ゴローニャ",
+    "nationalDexNumber": 76,
+    "name": "Golem",
+    "type": "Fighting",
+    "stage": "Stage 2",
+    "evolvesFrom": "Graveler",
+    "health": 160,
+    "retreat": 4,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Double-Edge",
+        "cost": "FCCC",
+        "damage": 150,
+        "effect": "This Pokémon also does 50 damage to itself."
+      }
+    ]
+  },
+  {
+    "id": "A1-150",
+    "nameJa": "イワーク",
+    "nationalDexNumber": 95,
+    "name": "Onix",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 110,
+    "retreat": 4,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Land Crush",
+        "cost": "FFF",
+        "damage": 70,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-151",
+    "nameJa": "カラカラ",
+    "nationalDexNumber": 104,
+    "name": "Cubone",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Growl",
+        "cost": "C",
+        "damage": null,
+        "effect": "During your opponent's next turn, attacks used by the Defending Pokémon do -20 damage."
+      }
+    ]
+  },
+  {
+    "id": "A1-152",
+    "nameJa": "ガラガラ",
+    "nationalDexNumber": 105,
+    "name": "Marowak",
+    "type": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Cubone",
+    "health": 100,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Bone Beatdown",
+        "cost": "F",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-153",
+    "nameJa": "ガラガラex",
+    "nationalDexNumber": 105,
+    "name": "Marowak ex",
+    "type": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Cubone",
+    "health": 140,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ex": true,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Bonemerang",
+        "cost": "FF",
+        "damage": 80,
+        "effect": "Flip 2 coins. This attack does 80 damage for each heads."
+      }
+    ]
+  },
+  {
+    "id": "A1-154",
+    "nameJa": "サワムラー",
+    "nationalDexNumber": 106,
+    "name": "Hitmonlee",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Stretch Kick",
+        "cost": "F",
+        "damage": null,
+        "effect": "This attack does 30 damage to 1 of your opponent's Benched Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-155",
+    "nameJa": "エビワラー",
+    "nationalDexNumber": 107,
+    "name": "Hitmonchan",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Jab",
+        "cost": "F",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-156",
+    "nameJa": "サイホーン",
+    "nationalDexNumber": 111,
+    "name": "Rhyhorn",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 80,
+    "retreat": 3,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "FFC",
+        "damage": 60,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-157",
+    "nameJa": "サイドン",
+    "nationalDexNumber": 112,
+    "name": "Rhydon",
+    "type": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Rhyhorn",
+    "health": 120,
+    "retreat": 4,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Horn Drill",
+        "cost": "FFFC",
+        "damage": 100,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-158",
+    "nameJa": "カブト",
+    "nationalDexNumber": 140,
+    "name": "Kabuto",
+    "type": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Dome Fossil",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Shell Attack",
+        "cost": "F",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-159",
+    "nameJa": "カブトプス",
+    "nationalDexNumber": 141,
+    "name": "Kabutops",
+    "type": "Fighting",
+    "stage": "Stage 2",
+    "evolvesFrom": "Kabuto",
+    "health": 140,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Leech Life",
+        "cost": "F",
+        "damage": 50,
+        "effect": "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-160",
+    "nameJa": "コジョフー",
+    "nationalDexNumber": 619,
+    "name": "Mienfoo",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "C",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-161",
+    "nameJa": "コジョンド",
+    "nationalDexNumber": 620,
+    "name": "Mienshao",
+    "type": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Mienfoo",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Spiral Kick",
+        "cost": "C",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-162",
+    "nameJa": "タタッコ",
+    "nationalDexNumber": 852,
+    "name": "Clobbopus",
+    "type": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 80,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Knuckle Punch",
+        "cost": "FC",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-163",
+    "nameJa": "オトスパス",
+    "nationalDexNumber": 853,
+    "name": "Grapploct",
+    "type": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Clobbopus",
+    "health": 130,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Knock Back",
+        "cost": "FFC",
+        "damage": 70,
+        "effect": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+      }
+    ]
+  },
+  {
+    "id": "A1-164",
+    "nameJa": "アーボ",
+    "nationalDexNumber": 23,
+    "name": "Ekans",
+    "type": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "D",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-165",
+    "nameJa": "アーボック",
+    "nationalDexNumber": 24,
+    "name": "Arbok",
+    "type": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Ekans",
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Corner",
+        "cost": "DC",
+        "damage": 60,
+        "effect": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ]
+  },
+  {
+    "id": "A1-166",
+    "nameJa": "ニドラン♀",
+    "nationalDexNumber": 29,
+    "name": "Nidoran♀",
+    "type": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "D",
+        "damage": null,
+        "effect": "Put 1 random Nidoran♂ from your deck onto your Bench."
+      }
+    ]
+  },
+  {
+    "id": "A1-167",
+    "nameJa": "ニドリーナ",
+    "nationalDexNumber": 30,
+    "name": "Nidorina",
+    "type": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Nidoran♀",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "D",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-168",
+    "nameJa": "ニドクイン",
+    "nationalDexNumber": 31,
+    "name": "Nidoqueen",
+    "type": "Darkness",
+    "stage": "Stage 2",
+    "evolvesFrom": "Nidorina",
+    "health": 140,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Lovestrike",
+        "cost": "DDC",
+        "damage": 80,
+        "effect": "This attack does 50 more damage for each of your Benched Nidoking."
+      }
+    ]
+  },
+  {
+    "id": "A1-169",
+    "nameJa": "ニドラン♂",
+    "nationalDexNumber": 32,
+    "name": "Nidoran♂",
+    "type": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "D",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-170",
+    "nameJa": "ニドリーノ",
+    "nationalDexNumber": 33,
+    "name": "Nidorino",
+    "type": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Nidoran♂",
+    "health": 90,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Horn Attack",
+        "cost": "DC",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-171",
+    "nameJa": "ニドキング",
+    "nationalDexNumber": 34,
+    "name": "Nidoking",
+    "type": "Darkness",
+    "stage": "Stage 2",
+    "evolvesFrom": "Nidorino",
+    "health": 150,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Poison Horn",
+        "cost": "DDC",
+        "damage": 90,
+        "effect": "Your opponent's Active Pokémon is now Poisoned."
+      }
+    ]
+  },
+  {
+    "id": "A1-172",
+    "nameJa": "ズバット",
+    "nationalDexNumber": 41,
+    "name": "Zubat",
+    "type": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Glide",
+        "cost": "C",
+        "damage": 10,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-173",
+    "nameJa": "ゴルバット",
+    "nationalDexNumber": 42,
+    "name": "Golbat",
+    "type": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Zubat",
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Wing Attack",
+        "cost": "C",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-174",
+    "nameJa": "ベトベター",
+    "nationalDexNumber": 88,
+    "name": "Grimer",
+    "type": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Poison Gas",
+        "cost": "D",
+        "damage": 10,
+        "effect": "Your opponent's Active Pokémon is now Poisoned."
+      }
+    ]
+  },
+  {
+    "id": "A1-175",
+    "nameJa": "ベトベトン",
+    "nationalDexNumber": 89,
+    "name": "Muk",
+    "type": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Grimer",
+    "health": 130,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Venoshock",
+        "cost": "DDC",
+        "damage": 70,
+        "effect": "If your opponent's Active Pokémon is Poisoned, this attack does 50 more damage."
+      }
+    ]
+  },
+  {
+    "id": "A1-176",
+    "nameJa": "ドガース",
+    "nationalDexNumber": 109,
+    "name": "Koffing",
+    "type": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Suffocating Gas",
+        "cost": "D",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-177",
+    "nameJa": "マタドガス",
+    "nationalDexNumber": 110,
+    "name": "Weezing",
+    "type": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Koffing",
+    "health": 110,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": true,
+      "name": "Gas Leak",
+      "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may make your opponent's Active Pokémon Poisoned."
+    },
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "D",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-178",
+    "nameJa": "クチート",
+    "nationalDexNumber": 303,
+    "name": "Mawile",
+    "type": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Crunch",
+        "cost": "M",
+        "damage": 20,
+        "effect": "Flip a coin. If heads, discard a random Energy from your opponent's Active Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-179",
+    "nameJa": "コマタナ",
+    "nationalDexNumber": 624,
+    "name": "Pawniard",
+    "type": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Pierce",
+        "cost": "M",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-180",
+    "nameJa": "キリキザン",
+    "nationalDexNumber": 625,
+    "name": "Bisharp",
+    "type": "Metal",
+    "stage": "Stage 1",
+    "evolvesFrom": "Pawniard",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Metal Claw",
+        "cost": "MM",
+        "damage": 70,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-181",
+    "nameJa": "メルタン",
+    "nationalDexNumber": 808,
+    "name": "Meltan",
+    "type": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Amass",
+        "cost": "M",
+        "damage": null,
+        "effect": "Take 1 [M] Energy from your Energy Zone and attach it to this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-182",
+    "nameJa": "メルメタル",
+    "nationalDexNumber": 809,
+    "name": "Melmetal",
+    "type": "Metal",
+    "stage": "Stage 1",
+    "evolvesFrom": "Meltan",
+    "health": 130,
+    "retreat": 3,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": true,
+      "name": "Hard Coat",
+      "effect": "This Pokémon takes -20 damage from attacks."
+    },
+    "attacks": [
+      {
+        "name": "Heavy Impact",
+        "cost": "MMMC",
+        "damage": 120,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-183",
+    "nameJa": "ミニリュウ",
+    "nationalDexNumber": 147,
+    "name": "Dratini",
+    "type": "Dragon",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 1,
+    "weakness": "none",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "WL",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-184",
+    "nameJa": "ハクリュー",
+    "nationalDexNumber": 148,
+    "name": "Dragonair",
+    "type": "Dragon",
+    "stage": "Stage 1",
+    "evolvesFrom": "Dratini",
+    "health": 100,
+    "retreat": 1,
+    "weakness": "none",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Tail Smack",
+        "cost": "WLC",
+        "damage": 80,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-186",
+    "nameJa": "ポッポ",
+    "nationalDexNumber": 16,
+    "name": "Pidgey",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Gust",
+        "cost": "C",
+        "damage": 10,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-187",
+    "nameJa": "ピジョン",
+    "nationalDexNumber": 17,
+    "name": "Pidgeotto",
+    "type": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Pidgey",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Gust",
+        "cost": "C",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-188",
+    "nameJa": "ピジョット",
+    "nationalDexNumber": 18,
+    "name": "Pidgeot",
+    "type": "Colorless",
+    "stage": "Stage 2",
+    "evolvesFrom": "Pidgeotto",
+    "health": 130,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ex": false,
+    "ability": {
+      "exists": true,
+      "name": "Drive Off",
+      "effect": "Once during your turn, you may switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+    },
+    "attacks": [
+      {
+        "name": "Wing Attack",
+        "cost": "CC",
+        "damage": 70,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-189",
+    "nameJa": "コラッタ",
+    "nationalDexNumber": 19,
+    "name": "Rattata",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "C",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-190",
+    "nameJa": "ラッタ",
+    "nationalDexNumber": 20,
+    "name": "Raticate",
+    "type": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Rattata",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "C",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-191",
+    "nameJa": "オニスズメ",
+    "nationalDexNumber": 21,
+    "name": "Spearow",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "C",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-192",
+    "nameJa": "オニドリル",
+    "nationalDexNumber": 22,
+    "name": "Fearow",
+    "type": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Spearow",
+    "health": 100,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Drill Run",
+        "cost": "CC",
+        "damage": 50,
+        "effect": "Flip a coin. If heads, discard a random Energy from your opponent's Active Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-193",
+    "nameJa": "プリン",
+    "nationalDexNumber": 39,
+    "name": "Jigglypuff",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "CC",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-194",
+    "nameJa": "プクリン",
+    "nationalDexNumber": 40,
+    "name": "Wigglytuff",
+    "type": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Jigglypuff",
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Hyper Voice",
+        "cost": "CC",
+        "damage": 60,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-195",
+    "nameJa": "プクリンex",
+    "nationalDexNumber": 40,
+    "name": "Wigglytuff ex",
+    "type": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Jigglypuff",
+    "health": 140,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ex": true,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Sleepy Song",
+        "cost": "CCC",
+        "damage": 80,
+        "effect": "Your opponent's Active Pokémon is now Asleep."
+      }
+    ]
+  },
+  {
+    "id": "A1-196",
+    "nameJa": "ニャース",
+    "nationalDexNumber": 52,
+    "name": "Meowth",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Pay Day",
+        "cost": "C",
+        "damage": 10,
+        "effect": "Draw 1 card."
+      }
+    ]
+  },
+  {
+    "id": "A1-197",
+    "nameJa": "ペルシアン",
+    "nationalDexNumber": 53,
+    "name": "Persian",
+    "type": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Meowth",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Shadow Claw",
+        "cost": "CC",
+        "damage": 40,
+        "effect": "Flip a coin. If heads, discard a random card from your opponent's hand."
+      }
+    ]
+  },
+  {
+    "id": "A1-198",
+    "nameJa": "カモネギ",
+    "nationalDexNumber": 83,
+    "name": "Farfetch'd",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Leek Slap",
+        "cost": "C",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-199",
+    "nameJa": "ドードー",
+    "nationalDexNumber": 84,
+    "name": "Doduo",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "C",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-200",
+    "nameJa": "ドードリオ",
+    "nationalDexNumber": 85,
+    "name": "Dodrio",
+    "type": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Doduo",
+    "health": 80,
+    "retreat": 0,
+    "weakness": "Lightning",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Drill Peck",
+        "cost": "C",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-201",
+    "nameJa": "ベロリンガ",
+    "nationalDexNumber": 108,
+    "name": "Lickitung",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 90,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Continuous Lick",
+        "cost": "CCC",
+        "damage": 60,
+        "effect": "Flip a coin until you get tails. This attack does 60 damage for each heads."
+      }
+    ]
+  },
+  {
+    "id": "A1-202",
+    "nameJa": "ラッキー",
+    "nationalDexNumber": 113,
+    "name": "Chansey",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 120,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": "CCC",
+        "damage": 60,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-203",
+    "nameJa": "ガルーラ",
+    "nationalDexNumber": 115,
+    "name": "Kangaskhan",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 100,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Dizzy Punch",
+        "cost": "C",
+        "damage": 30,
+        "effect": "Flip 2 coins. This attack does 30 damage for each heads."
+      }
+    ]
+  },
+  {
+    "id": "A1-204",
+    "nameJa": "ケンタロス",
+    "nationalDexNumber": 128,
+    "name": "Tauros",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Horn Attack",
+        "cost": "CC",
+        "damage": 50,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-206",
+    "nameJa": "イーブイ",
+    "nationalDexNumber": 133,
+    "name": "Eevee",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-207",
+    "nameJa": "イーブイ",
+    "nationalDexNumber": 133,
+    "name": "Eevee",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-208",
+    "nameJa": "イーブイ",
+    "nationalDexNumber": 133,
+    "name": "Eevee",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-209",
+    "nameJa": "ポリゴン",
+    "nationalDexNumber": 137,
+    "name": "Porygon",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": true,
+      "name": "Data Scan",
+      "effect": "Once during your turn, you may look at the top card of your deck."
+    },
+    "attacks": [
+      {
+        "name": "Sharpen",
+        "cost": "C",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-211",
+    "nameJa": "カビゴン",
+    "nationalDexNumber": 143,
+    "name": "Snorlax",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 150,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Rollout",
+        "cost": "CCCC",
+        "damage": 70,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-212",
+    "nameJa": "チラーミィ",
+    "nationalDexNumber": 572,
+    "name": "Minccino",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Tail Smack",
+        "cost": "C",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-213",
+    "nameJa": "チラチーノ",
+    "nationalDexNumber": 573,
+    "name": "Cinccino",
+    "type": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Minccino",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Do the Wave",
+        "cost": "CCC",
+        "damage": 30,
+        "effect": "This attack does 30 damage for each of your Benched Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1-214",
+    "nameJa": "ウールー",
+    "nationalDexNumber": 831,
+    "name": "Wooloo",
+    "type": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1-215",
+    "nameJa": "バイウールー",
+    "nationalDexNumber": 832,
+    "name": "Dubwool",
+    "type": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Wooloo",
+    "health": 120,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Rolling Tackle",
+        "cost": "CCC",
+        "damage": 80,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1A-001",
+    "nameJa": "タマタマ",
+    "nationalDexNumber": 102,
+    "name": "Exeggcute",
+    "type": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Growth Spurt",
+        "cost": "C",
+        "damage": null,
+        "effect": "Take a [G] Energy from your Energy Zone and attach it to this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1A-002",
+    "nameJa": "ナッシー",
+    "nationalDexNumber": 103,
+    "name": "Exeggutor",
+    "type": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Exeggcute",
+    "health": 130,
+    "retreat": 3,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Psychic",
+        "cost": "GCCC",
+        "damage": 80,
+        "effect": "This attack does 20 more damage for each Energy attached to your opponent's Active Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1A-003",
+    "nameJa": "セレビィex",
+    "nationalDexNumber": 251,
+    "name": "Celebi ex",
+    "type": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 130,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ex": true,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Powerful Bloom",
+        "cost": "GC",
+        "damage": 50,
+        "effect": "Flip a coin for each Energy attached to this Pokémon. This attack does 50 damage for each heads."
+      }
+    ]
+  },
+  {
+    "id": "A1A-004",
+    "nameJa": "ツタージャ",
+    "nationalDexNumber": 495,
+    "name": "Snivy",
+    "type": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Vine Whip",
+        "cost": "GC",
+        "damage": 40,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1A-005",
+    "nameJa": "ジャノビー",
+    "nationalDexNumber": 496,
+    "name": "Servine",
+    "type": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Snivy",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Vine Whip",
+        "cost": "GC",
+        "damage": 50,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1A-006",
+    "nameJa": "ジャローダ",
+    "nationalDexNumber": 497,
+    "name": "Serperior",
+    "type": "Grass",
+    "stage": "Stage 2",
+    "evolvesFrom": "Servine",
+    "health": 110,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": true,
+      "name": "Jungle Totem",
+      "effect": "Each [G] Energy attached to your [G] Pokémon provides 2 [G] Energy. This effect doesn't stack."
+    },
+    "attacks": [
+      {
+        "name": "Solar Beam",
+        "cost": "GCCC",
+        "damage": 70,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1A-007",
+    "nameJa": "ネマシュ",
+    "nationalDexNumber": 755,
+    "name": "Morelull",
+    "type": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "G",
+        "damage": 20,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1A-008",
+    "nameJa": "マシェード",
+    "nationalDexNumber": 756,
+    "name": "Shiinotic",
+    "type": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Morelull",
+    "health": 90,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Flickering Spores",
+        "cost": "GG",
+        "damage": 50,
+        "effect": "Your opponent's Active Pokémon is now Asleep."
+      }
+    ]
+  },
+  {
+    "id": "A1A-009",
+    "nameJa": "ダダリン",
+    "nationalDexNumber": 781,
+    "name": "Dhelmise",
+    "type": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Energy Whip",
+        "cost": "G",
+        "damage": 20,
+        "effect": "If this Pokémon has at least 3 extra [G] Energy attached, this attack does 70 more damage."
+      }
+    ]
+  },
+  {
+    "id": "A1A-010",
+    "nameJa": "ポニータ",
+    "nationalDexNumber": 77,
+    "name": "Ponyta",
+    "type": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Water",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Stomp",
+        "cost": "R",
+        "damage": 10,
+        "effect": "Flip a coin. If heads, this attack does 30 more damage."
+      }
+    ]
+  },
+  {
+    "id": "A1A-011",
+    "nameJa": "ギャロップ",
+    "nationalDexNumber": 78,
+    "name": "Rapidash",
+    "type": "Fire",
+    "stage": "Stage 1",
+    "evolvesFrom": "Ponyta",
+    "health": 100,
+    "retreat": 1,
+    "weakness": "Water",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Rising Lunge",
+        "cost": "RC",
+        "damage": 40,
+        "effect": "Flip a coin. If heads, this attack does 60 more damage."
+      }
+    ]
+  },
+  {
+    "id": "A1A-012",
+    "nameJa": "ブーバー",
+    "nationalDexNumber": 126,
+    "name": "Magmar",
+    "type": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 80,
+    "retreat": 2,
+    "weakness": "Water",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Fire Blast",
+        "cost": "RR",
+        "damage": 80,
+        "effect": "Discard 2 [R] Energy from this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1A-013",
+    "nameJa": "メラルバ",
+    "nationalDexNumber": 636,
+    "name": "Larvesta",
+    "type": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 80,
+    "retreat": 2,
+    "weakness": "Water",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": "RC",
+        "damage": 30,
+        "effect": ""
+      }
+    ]
+  },
+  {
+    "id": "A1A-014",
+    "nameJa": "ウルガモス",
+    "nationalDexNumber": 637,
+    "name": "Volcarona",
+    "type": "Fire",
+    "stage": "Stage 1",
+    "evolvesFrom": "Larvesta",
+    "health": 120,
+    "retreat": 2,
+    "weakness": "Water",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Volcanic Ash",
+        "cost": "RRC",
+        "damage": null,
+        "effect": "Discard 2 [R] Energy from this Pokémon. This attack does 80 damage to 1 of your opponent's Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1A-015",
+    "nameJa": "ヤトウモリ",
+    "nationalDexNumber": 757,
+    "name": "Salandit",
+    "type": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Water",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Venoshock",
+        "cost": "C",
+        "damage": 10,
+        "effect": "If your opponent's Active Pokémon is Poisoned, this attack does 40 more damage."
+      }
+    ]
+  },
+  {
+    "id": "A1A-016",
+    "nameJa": "エンニュート",
+    "nationalDexNumber": 758,
+    "name": "Salazzle",
+    "type": "Fire",
+    "stage": "Stage 1",
+    "evolvesFrom": "Salandit",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Water",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Poison Claws",
+        "cost": "R",
+        "damage": 30,
+        "effect": "Your opponent's Active Pokémon is now Poisoned."
+      }
+    ]
+  },
+  {
+    "id": "A1A-017",
+    "nameJa": "コイキング",
+    "nationalDexNumber": 129,
+    "name": "Magikarp",
+    "type": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "health": 30,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ex": false,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Leap Out",
+        "cost": "W",
+        "damage": null,
+        "effect": "Switch this Pokémon with 1 of your Benched Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "A1A-018",
+    "nameJa": "ギャラドスex",
+    "nationalDexNumber": 130,
+    "name": "Gyarados ex",
+    "type": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Magikarp",
+    "health": 180,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "ex": true,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": [
+      {
+        "name": "Rampaging Whirlpool",
+        "cost": "WWWC",
+        "damage": 140,
+        "effect": "Discard a random Energy from among the Energy attached to all Pokémon (both yours and your opponent's)."
+      }
+    ]
+  },
+  {
+    "id": "A1A-019",
+    "nameJa": "シャワーズ",
+    "nationalDexNumber": 134,
+    "name": "Vaporeon",
+    "type": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Eevee",
+    "health": 120,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "ex": false,
+    "ability": {
+      "exists": true,
+      "name": "Wash Out",
+      "effect": "As often as you like during your turn, you may move a [W] Energy from 1 of your Benched [W] Pokémon to your Active [W] Pokémon."
+    },
+    "attacks": [
+      {
+        "name": "Wave Splash",
+        "cost": "WCC",
+        "damage": 60,
+        "effect": ""
+      }
+    ]
+  }
+]
