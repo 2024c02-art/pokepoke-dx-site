@@ -168,6 +168,9 @@ const resolveSabrina = new Function('CARD_MAP', 'getCardDisplayName',
 const resolveOpponentActiveSwitch = new Function('ui',
   'return ({' + method('resolveOpponentActiveSwitch') + '}).resolveOpponentActiveSwitch;'
 )(ui);
+const hasAvailableVictoryStar = new Function('CARD_MAP',
+  'return ({' + method('hasAvailableVictoryStar') + '}).hasAvailableVictoryStar;'
+)(CARD_MAP);
 const resolveKnockoutBatch = new Function('CARD_MAP', 'getCardDisplayName',
   'return ({' + method('resolveKnockoutBatch') + '}).resolveKnockoutBatch;'
 )(CARD_MAP, getCardDisplayName);
@@ -223,6 +226,7 @@ const battle = {
   chooseOwnActiveIndex(...args) { return chooseOwnActiveIndex.apply(this, args); },
   resolveSabrina(...args) { return resolveSabrina.apply(this, args); },
   resolveOpponentActiveSwitch(...args) { return resolveOpponentActiveSwitch.apply(this, args); },
+  hasAvailableVictoryStar(...args) { return hasAvailableVictoryStar.apply(this, args); },
   resolveKnockoutBatch(...args) { return resolveKnockoutBatch.apply(this, args); },
   energyEffectType(value) { return parserContext.energyEffectType(value); },
   getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || null; },
