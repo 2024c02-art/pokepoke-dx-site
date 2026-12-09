@@ -176,6 +176,83 @@ for (const [patchName, applyPatch] of HTML_RUNTIME_PATCHES) {
 const japaneseDetails = parseObjectAfter(productionHtml, 'const JAPANESE_CARD_DETAILS = ');
 applyJapaneseCardDetailFieldPatches(japaneseDetails);
 
+// Directly reviewed against the exact Japanese A1 card faces and their Japanese card records.
+// This independent snapshot prevents a same-ID data fixture from silently certifying itself.
+const EXACT_A1_104_TO_119 = {
+  "A1-104": { nameJa:"サンダーex", hp:130, typeJa:"雷", stageJa:"たね", nationalDexNumber:145, weaknessText:"雷", retreatCost:1, retreatEnergyIcons:["無"], abilities:0, attacks:[
+    {name:"つつく",damage:"20",effect:"",cost:{"雷":1}},
+    {name:"ハリケーンサンダー",damage:"50",effect:"コインを4回投げ、オモテの数×50ダメージ。",cost:{"雷":3}}
+  ]},
+  "A1-105": { nameJa:"シママ", hp:60, typeJa:"雷", stageJa:"たね", nationalDexNumber:522, weaknessText:"闘", retreatCost:1, retreatEnergyIcons:["無"], abilities:0, attacks:[
+    {name:"エレキック",damage:"20",effect:"",cost:{"雷":1}}
+  ]},
+  "A1-106": { nameJa:"ゼブライカ", hp:90, typeJa:"雷", stageJa:"1進化", nationalDexNumber:523, weaknessText:"闘", retreatCost:1, retreatEnergyIcons:["無"], abilities:0, attacks:[
+    {name:"サンダーアロー",damage:"",effect:"相手のポケモン1匹に30ダメージ。",cost:{"雷":1}}
+  ]},
+  "A1-107": { nameJa:"シビシラス", hp:30, typeJa:"雷", stageJa:"たね", nationalDexNumber:602, weaknessText:"闘", retreatCost:1, retreatEnergyIcons:["無"], abilities:0, attacks:[
+    {name:"プチでんき",damage:"30",effect:"",cost:{"雷":1}}
+  ]},
+  "A1-108": { nameJa:"シビビール", hp:80, typeJa:"雷", stageJa:"1進化", nationalDexNumber:603, weaknessText:"闘", retreatCost:2, retreatEnergyIcons:["無","無"], abilities:0, attacks:[
+    {name:"ヘッドボルト",damage:"40",effect:"",cost:{"雷":1}}
+  ]},
+  "A1-109": { nameJa:"シビルドン", hp:140, typeJa:"雷", stageJa:"2進化", nationalDexNumber:604, weaknessText:"闘", retreatCost:3, retreatEnergyIcons:["無","無","無"], abilities:0, attacks:[
+    {name:"かみなりのキバ",damage:"80",effect:"コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。",cost:{"雷":2,"無":1}}
+  ]},
+  "A1-110": { nameJa:"エリキテル", hp:60, typeJa:"雷", stageJa:"たね", nationalDexNumber:694, weaknessText:"闘", retreatCost:1, retreatEnergyIcons:["無"], abilities:0, attacks:[
+    {name:"しっぽではたく",damage:"20",effect:"",cost:{"雷":1}}
+  ]},
+  "A1-111": { nameJa:"エレザード", hp:90, typeJa:"雷", stageJa:"1進化", nationalDexNumber:695, weaknessText:"闘", retreatCost:1, retreatEnergyIcons:["無"], abilities:0, attacks:[
+    {name:"でんこうせっか",damage:"40",effect:"コインを1回投げオモテなら、40ダメージ追加。",cost:{"無":2}}
+  ]},
+  "A1-112": { nameJa:"バチンウニ", hp:70, typeJa:"雷", stageJa:"たね", nationalDexNumber:871, weaknessText:"闘", retreatCost:1, retreatEnergyIcons:["無"], abilities:0, attacks:[
+    {name:"でんきショック",damage:"30",effect:"コインを1回投げオモテなら、相手のバトルポケモンをマヒにする。",cost:{"雷":2}}
+  ]},
+  "A1-113": { nameJa:"ピッピ", hp:60, typeJa:"超", stageJa:"たね", nationalDexNumber:35, weaknessText:"鋼", retreatCost:1, retreatEnergyIcons:["無"], abilities:0, attacks:[
+    {name:"ビンタ",damage:"20",effect:"",cost:{"超":1}}
+  ]},
+  "A1-114": { nameJa:"ピクシー", hp:100, typeJa:"超", stageJa:"1進化", nationalDexNumber:36, weaknessText:"鋼", retreatCost:1, retreatEnergyIcons:["無"], abilities:0, attacks:[
+    {name:"マジカルショット",damage:"40",effect:"",cost:{"超":1}}
+  ]},
+  "A1-115": { nameJa:"ケーシィ", hp:60, typeJa:"超", stageJa:"たね", nationalDexNumber:63, weaknessText:"悪", retreatCost:1, retreatEnergyIcons:["無"], abilities:0, attacks:[
+    {name:"テレポート",damage:"",effect:"このポケモンをベンチポケモンと入れ替える。",cost:{"無":1}}
+  ]},
+  "A1-116": { nameJa:"ユンゲラー", hp:80, typeJa:"超", stageJa:"1進化", nationalDexNumber:64, weaknessText:"悪", retreatCost:2, retreatEnergyIcons:["無","無"], abilities:0, attacks:[
+    {name:"ちょうねんりき",damage:"60",effect:"",cost:{"超":1,"無":2}}
+  ]},
+  "A1-117": { nameJa:"フーディン", hp:130, typeJa:"超", stageJa:"2進化", nationalDexNumber:65, weaknessText:"悪", retreatCost:2, retreatEnergyIcons:["無","無"], abilities:0, attacks:[
+    {name:"サイコキネシス",damage:"60",effect:"相手のバトルポケモンのエネルギーの数×30ダメージ追加。",cost:{"超":1,"無":2}}
+  ]},
+  "A1-118": { nameJa:"ヤドン", hp:70, typeJa:"超", stageJa:"たね", nationalDexNumber:79, weaknessText:"悪", retreatCost:2, retreatEnergyIcons:["無","無"], abilities:0, attacks:[
+    {name:"しっぽではたく",damage:"30",effect:"",cost:{"超":1,"無":1}}
+  ]},
+  "A1-119": { nameJa:"ヤドラン", hp:130, typeJa:"超", stageJa:"1進化", nationalDexNumber:80, weaknessText:"悪", retreatCost:3, retreatEnergyIcons:["無","無","無"], abilities:0, attacks:[
+    {name:"ちょうねんりき",damage:"80",effect:"",cost:{"超":2,"無":1}}
+  ]}
+};
+for (const [id, expected] of Object.entries(EXACT_A1_104_TO_119)) {
+  const actual = japaneseDetails[id];
+  assert.ok(actual, id + ' exact Japanese print record must exist');
+  const projection = {
+    nameJa: actual.nameJa,
+    hp: Number(actual.hp),
+    typeJa: actual.typeJa,
+    stageJa: actual.stageJa,
+    nationalDexNumber: Number(actual.nationalDexNumber),
+    weaknessText: actual.weaknessText,
+    retreatCost: Number(actual.retreatCost),
+    retreatEnergyIcons: actual.retreatEnergyIcons || [],
+    abilities: (actual.abilities || []).length,
+    attacks: (actual.attacks || []).map(attack => ({
+      name: attack.name,
+      damage: String(attack.damage ?? ''),
+      effect: attack.effect || '',
+      cost: attack.cost || {}
+    }))
+  };
+  assert.deepEqual(projection, expected, id + ' must match the independently reviewed Japanese card face');
+}
+
+
 const supplementStart = productionHtml.indexOf('const CARD_DATA_SUPPLEMENT = {');
 const supplementEnd = productionHtml.indexOf('\n    };', supplementStart);
 assert.ok(supplementStart >= 0 && supplementEnd > supplementStart, 'production CARD_DATA_SUPPLEMENT must exist');
