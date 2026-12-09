@@ -64,7 +64,7 @@ if (applied !== EXPECTED_RUNTIME_PATCH_COUNT) {
   );
 }
 
-const sourceCommit = String(process.env.PAGES_SOURCE_COMMIT || process.env.GITHUB_SHA || 'local').trim();
+const sourceCommit = String(process.env.PAGES_SOURCE_COMMIT || process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || 'local').trim();
 if (sourceCommit !== 'local' && !/^[a-f0-9]{40}$/i.test(sourceCommit)) {
   throw new Error('[static Pages HTML] PAGES_SOURCE_COMMIT must be a full 40-character commit SHA.');
 }
