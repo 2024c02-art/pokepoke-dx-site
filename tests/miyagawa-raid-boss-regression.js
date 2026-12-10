@@ -64,13 +64,13 @@ const vm = require('node:vm');
     'the Miyagawa card must remain excluded from normal booster acquisition');
   assert.match(html, /pack: null/,
     'the Miyagawa card must not be assigned to a normal booster pack');
-  assert.match(html, /7169f06389159586e3d7ad2650265eb99a1a102eda231314240dff6b3a086f30': \\{ key: 'DX_MIYAGAWA_DAIKOU', type: 'card', cardId: 'custom_miyagawa_daikou', amount: 1, name: '宮川大好' \\}/,
+  assert.ok(html.includes("'7169f06389159586e3d7ad2650265eb99a1a102eda231314240dff6b3a086f30': { key: 'DX_MIYAGAWA_DAIKOU', type: 'card', cardId: 'custom_miyagawa_daikou', amount: 1, name: '宮川大好' }"),
     'the Miyagawa-only secret code must grant exactly one Miyagawa card');
-  assert.match(html, /DX_MIYAGAWA_DAIKOU/,
+  assert.ok(html.includes("DX_MIYAGAWA_DAIKOU"),
     'Miyagawa code redemption must have a per-account one-time reward key');
-  assert.match(html, /特別カード「' \\+ rewardDefinition\\.name \\+ '」を獲得しました！/,
+  assert.ok(html.includes("ui.toast('特別カード「' + rewardDefinition.name + '」を獲得しました！')"),
     'the redemption confirmation must name the card that was granted');
-  assert.match(html, /\\['custom_matsumoto_hitotoshii', 'custom_miyagawa_daikou'\\]\\.includes\\(c\\.id\\)/,
+  assert.ok(html.includes("if (['custom_matsumoto_hitotoshii', 'custom_miyagawa_daikou'].includes(c.id))"),
     'both private cards must be excluded from pack-point crafting and marked code-only in the catalogue');
   assert.match(html, /name: '宮川大好'/,
     'the raid boss card must display its requested name');
