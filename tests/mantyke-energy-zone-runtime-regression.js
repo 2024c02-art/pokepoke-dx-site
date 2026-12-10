@@ -66,7 +66,7 @@ const assert=require('node:assert/strict');
     const active={cardId:id,energies:[]};
     const game={over:false,actionLocked:false,phase:'play',currentSide:'player',pendingSelfKO:false,
       turn:2,p:{active,bench:[]},o:{active:{cardId:'opponent',energies:[]},bench:[]},
-      hasPokemonNamed:()=>false,isFirstTurnFor:()=>false};
+      hasPokemonNamed:()=>false,isFirstTurnFor:()=>false,getPokemonAbilityEffect:()=>null};
     game.canPay=(inst,cost)=>canPay.call(game,inst,cost);
     return {game,active};
   }
