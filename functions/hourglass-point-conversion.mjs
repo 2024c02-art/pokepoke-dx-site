@@ -19,7 +19,7 @@ export function convertHourglassToPackPoints(accountData, targetSet, units, vali
     throw new Error('交換先の拡張パックを選択してください');
   }
   if (!Number.isSafeInteger(units) || units <= 0) {
-    throw new Error('交換回数は1以上の整数で入力してください');
+    throw new Error('交換する砂時計数は1以上の整数で入力してください');
   }
   const hourglass = accountData.hourglass;
   if (!Number.isSafeInteger(hourglass) || hourglass < 0) {
@@ -56,7 +56,7 @@ const PANEL_MARKUP = `      <div id="hourglass-point-conversion-panel" class="hi
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h3 class="text-sm font-black text-slate-900">砂時計をパックポイントに交換</h3>
-            <p class="text-[10px] font-bold text-slate-500 mt-1">パック開封と同じレート：砂時計1個 → パックポイント1P</p>
+            <p class="text-[10px] font-bold text-slate-500 mt-1">交換レート：砂時計1個 → パックポイント1P</p>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-fuchsia-100 text-fuchsia-800 text-[10px] font-black">拡張パック別ポイント</span>
         </div>
@@ -75,7 +75,7 @@ const PANEL_MARKUP = `      <div id="hourglass-point-conversion-panel" class="hi
           <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2"><div class="text-[9px] font-bold text-emerald-700">獲得ポイント</div><div id="hourglass-point-gain" class="text-sm font-black text-emerald-900">0P</div></div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <p id="hourglass-point-conversion-note" class="text-[10px] font-bold text-slate-500">交換回数を入力してください。</p>
+          <p id="hourglass-point-conversion-note" class="text-[10px] font-bold text-slate-500">交換する砂時計数を入力してください。</p>
           <div class="flex gap-2">
             <button id="hourglass-point-convert-button" onclick="window.hourglassPointConverter.exchange()" class="px-4 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-black shadow disabled:opacity-40 disabled:cursor-not-allowed">この回数を交換</button>
             <button id="hourglass-point-convert-max-button" onclick="window.hourglassPointConverter.exchangeMax()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-black shadow disabled:opacity-40 disabled:cursor-not-allowed">最大交換</button>
@@ -134,8 +134,8 @@ function buildRuntimeSource() {
     '    byId("hourglass-point-convert-max-button").disabled = maxUnits <= 0 || busy;',
     '    const note = byId("hourglass-point-conversion-note");',
     '    if (maxUnits <= 0) note.textContent = hourglass < 1 ? "交換には砂時計が1個以上必要です。" : "この拡張パックのポイント所持上限に達しています。";',
-    '    else if (!Number.isSafeInteger(units) || units <= 0) note.textContent = "1以上の整数を入力してください。最大 " + format(maxUnits) + " 回まで交換できます。";',
-    '    else if (units > maxUnits) note.textContent = "最大交換回数は " + format(maxUnits) + " 回です。";',
+    '    else if (!Number.isSafeInteger(units) || units <= 0) note.textContent = "1以上の整数を入力してください。最大 " + format(maxUnits) + " 個まで交換できます。";',
+    '    else if (units > maxUnits) note.textContent = "最大交換数は " + format(maxUnits) + " 個です。";',
     '    else note.textContent = format(units) + "個分：砂時計 " + format(units) + "個を消費し、" + format(units) + "Pを " + setCode.toUpperCase() + " に加算します。残り最大 " + format(maxUnits) + " 個まで交換できます。";',
     '  }',
     '  function performExchange(units) {',
@@ -158,7 +158,7 @@ function buildRuntimeSource() {
     '  function exchange() {',
     '    const input = byId("hourglass-point-units");',
     '    const units = input && input.value !== "" ? Number(input.value) : NaN;',
-    '    if (!Number.isSafeInteger(units) || units <= 0) { ui.toast("交換回数は1以上の整数で入力してください"); return; }',
+    '    if (!Number.isSafeInteger(units) || units <= 0) { ui.toast("交換する砂時計数は1以上の整数で入力してください"); return; }',
     '    performExchange(units);',
     '  }',
     '  function exchangeMax() {',
