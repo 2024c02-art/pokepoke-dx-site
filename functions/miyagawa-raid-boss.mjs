@@ -183,6 +183,20 @@ export function patchMiyagawaRaidBoss(html) {
   patched = replaceExactlyOnce(patched, abilityCoinNeedle,
     "if(ge.action==='applyOpponentStatusIfHeads'&&typeof this.queueMiyagawaCoinToss==='function')this.queueMiyagawaCoinToss('特性の状態付与判定','オモテなら特殊状態になる！',[heads],[heads?'オモテ！効果が発動！':'ウラ！効果は発動しない！']);",
     'coin animation availability in isolated ability tests');
+  patched = replaceExactlyOnce(patched,
+    "        if(!victim.active||victim.bench.length===0||victim.active.hp<=0)return false;",
+    "        if(!victim.active||CARD_MAP[victim.active.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true||victim.bench.length===0||victim.active.hp<=0){if(victim.active&&CARD_MAP[victim.active.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true)this.log('ということでVTRいきましょか！交代の特殊効果を無効にした！');return false;}",
+    'Miyagawa Sabrina-style switch immunity');
+
+  patched = replaceExactlyOnce(patched,
+    "        if (!source || source.cardId !== 'c_umbreon_vmax' || source.abilityUsed || !opp.active || !target) return;",
+    "        if (!source || source.cardId !== 'c_umbreon_vmax' || source.abilityUsed || !opp.active || CARD_MAP[opp.active.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true || !target || CARD_MAP[target.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true) return;",
+    'Miyagawa Dark Signal switch immunity');
+
+  patched = replaceExactlyOnce(patched,
+    "        else if(ge.action==='gustOpponent'&&chosen&&opp.active){",
+    "        else if(ge.action==='gustOpponent'&&chosen&&opp.active&&CARD_MAP[opp.active.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects!==true){",
+    'Miyagawa generic Ability gust immunity');
   const burnNeedle = "if(Math.random()<0.5){\n              inst.statusEffects=inst.statusEffects.filter(x=>x!=='Burned');";
   patched = replaceExactlyOnce(patched, burnNeedle,
     "const burnHeads=Math.random()<0.5;\n            this.queueMiyagawaCoinToss('やけど回復判定','オモテならやけどが治る！',[burnHeads],[burnHeads?'オモテ！やけどが治った！':'ウラ！やけどは続く！']);\n            if(burnHeads){\n              inst.statusEffects=inst.statusEffects.filter(x=>x!=='Burned');",
