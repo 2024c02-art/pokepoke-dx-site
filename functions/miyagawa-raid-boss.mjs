@@ -137,11 +137,10 @@ export function patchMiyagawaRaidBoss(html) {
     "const heads=Math.random()<0.5;\n          this.queueMiyagawaCoinToss('こんらん判定','オモテならワザを使える！',[heads],[heads?'オモテ！ワザを使える！':'ウラ！ワザは失敗！']);\n          this.log(`${getCardDisplayName(attC)}はこんらん状態！コイントス：${heads?'オモテ。ワザを使える！':'ウラ。ワザは失敗！'}`);",
     'Confused attack coin toss animation');
 
-  const conditionHtmlNeedle = "const conditionHtml=[...(inst.statusEffects||[]),...(inst.status?[inst.status]:[])].map(x=>conditionLabels[x]?'<span class=\"px-1 py-0.5 rounded bg-slate-900/90 text-white text-[7px] font-black\">'+conditionLabels[x]+'</span>':'').join('');";
+  const conditionHtmlNeedle = "const conditionHtml=[...(inst.statusEffects||[]),...(inst.status?[inst.status]:[])].map(status=>conditionLabels[status]?'<span class=\"px-1 py-0.5 rounded bg-slate-900/90 text-white text-[7px] font-black\">'+conditionLabels[status]+'</span>':'').join('');";
   patched = replaceExactlyOnce(patched, conditionHtmlNeedle,
-    "let conditionHtml=[...(inst.statusEffects||[]),...(inst.status?[inst.status]:[])].map(x=>conditionLabels[x]?'<span class=\"px-1 py-0.5 rounded bg-slate-900/90 text-white text-[7px] font-black\">'+conditionLabels[x]+'</span>':'').join('');\n        if(Number(inst.miyagawaAkannUntilTurn||0)>=this.turn)conditionHtml+='<span class=\"px-1 py-0.5 rounded bg-amber-500 text-white text-[7px] font-black\">あかーん</span>';",
+    "let conditionHtml=[...(inst.statusEffects||[]),...(inst.status?[inst.status]:[])].map(status=>conditionLabels[status]?'<span class=\"px-1 py-0.5 rounded bg-slate-900/90 text-white text-[7px] font-black\">'+conditionLabels[status]+'</span>':'').join('');\n        if(Number(inst.miyagawaAkannUntilTurn||0)>=this.turn)conditionHtml+='<span class=\"px-1 py-0.5 rounded bg-amber-500 text-white text-[7px] font-black\">あかーん</span>';",
     'Akann field badge');
-
   const scriptClose = patched.lastIndexOf('</script>');
   if (scriptClose < 0 || patched.indexOf('</script>') !== scriptClose) throw new Error('Expected one final inline app script closing tag.');
   patched = patched.slice(0, scriptClose) + RUNTIME_SCRIPT + '\n' + PATCH_MARKER + '\n' + patched.slice(scriptClose);
