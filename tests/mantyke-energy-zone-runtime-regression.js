@@ -22,7 +22,7 @@ const assert=require('node:assert/strict');
   const sup=html.slice(supStart,supEnd);
   const parser=new Function('return ({'+[
     method(sup,'parseCost'),method(sup,'parseGenericEffect'),method(sup,'attacksFrom')
-  ].join('\n')+'});')();
+  ].join(',\n')+'});')();
   const parserContext={
     energyMap:{G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'},
     energyEffectType(v){return this.energyMap[String(v||'').trim().toUpperCase()]||null;}
