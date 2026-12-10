@@ -57,7 +57,9 @@ const assert = require('node:assert/strict');
     'the final production HTML must guard attack execution with the shared availability check');
 
 
-  assert.ok(html.includes('custom_matsumoto_hitotoshii'), 'the private special card must be included in the card catalogue');
+  assert.ok(html.includes('custom_matsumoto_hitotoshii'), 'the private Matsumoto card must be included in the card catalogue');
+  assert.ok(html.includes('custom_miyagawa_daikou'), 'the private Miyagawa card must be included in the card catalogue');
+  assert.ok(html.includes('7169f06389159586e3d7ad2650265eb99a1a102eda231314240dff6b3a086f30'), 'only the SHA-256 digest of the Miyagawa redemption code may be embedded');
   assert.ok(html.includes('5554dd98ba57c48ac9b8ee353a8e8644e84d45736b914119aaff975b1a387a79'),
     'only the SHA-256 digest of the private redemption code may be embedded');
   assert.ok(html.includes("customImageUrl: '/images/matsumoto-hitotoshii.jpg'"),
@@ -71,14 +73,14 @@ const assert = require('node:assert/strict');
   assert.ok(craftCardStart >= 0 && craftCardEnd > craftCardStart,
     'the point-exchange action must remain available for ordinary cards');
   const craftCardMethod = html.slice(craftCardStart, craftCardEnd);
-  const privateCardGuard = craftCardMethod.indexOf("if (c.id === 'custom_matsumoto_hitotoshii')");
+  const privateCardGuard = craftCardMethod.indexOf("if (['custom_matsumoto_hitotoshii', 'custom_miyagawa_daikou'].includes(c.id))");
   const pointDeduction = craftCardMethod.indexOf('const useSetPoints');
   assert.ok(privateCardGuard >= 0 && pointDeduction > privateCardGuard,
-    'Matsumoto must be rejected before any pack points are deducted');
+    'Matsumoto and Miyagawa must be rejected before any pack points are deducted');
   assert.match(craftCardMethod, /パックポイントでは交換できません/,
     'the direct exchange path must explain why the private card cannot be redeemed');
-  assert.match(html, /c\.id === 'custom_matsumoto_hitotoshii' \? 'disabled aria-disabled="true"'/,
-    'the Matsumoto exchange button must be disabled in the Pokédex');
+  assert.ok(html.includes("['custom_matsumoto_hitotoshii', 'custom_miyagawa_daikou'].includes(c.id) ? 'disabled aria-disabled=\\\"true\\\"'"),
+    'both private-card exchange buttons must be disabled in the Pokédex');
   assert.match(html, /コード入力限定/,
     'the disabled exchange control must explain that Matsumoto is code-only');
 
