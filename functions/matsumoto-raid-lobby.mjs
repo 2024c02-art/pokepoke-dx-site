@@ -10,19 +10,19 @@ function replaceExactlyOnce(source, needle, replacement, label) {
 
 const HOME_BUTTON = [
   '              <button onclick="app.switchScreen(\'lobby\'); matsumotoRaid.open();" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 hover:brightness-110 text-white font-black text-xs sm:text-sm shadow-lg transition active:scale-95">',
-  '                松本レイド戦',
+  '                レイド戦',
   '              </button>'
 ].join('\n');
 
-const TAB_BUTTON = '        <button onclick="matsumotoRaid.open()" class="lobby-tab px-5 py-2.5 rounded-2xl bg-white text-slate-700 border border-slate-200 text-xs sm:text-sm font-black" data-tab="raid">松本レイド戦</button>';
+const TAB_BUTTON = '        <button onclick="matsumotoRaid.open()" class="lobby-tab px-5 py-2.5 rounded-2xl bg-white text-slate-700 border border-slate-200 text-xs sm:text-sm font-black" data-tab="raid">レイド戦</button>';
 
 const RAID_PANEL = [
-  '      <!-- 松本レイド戦：ルームロビー -->',
+  '      <!-- レイド戦：ルームロビー -->',
   '      <div id="lobby-panel-raid" class="hidden w-full pocket-glass rounded-3xl p-5 sm:p-6 space-y-5">',
   '        <div class="rounded-2xl bg-gradient-to-r from-violet-950 via-purple-900 to-fuchsia-900 text-white p-5 space-y-2">',
   '          <span class="text-[10px] font-black tracking-widest text-fuchsia-200">CO-OP RAID BATTLE</span>',
-  '          <h3 class="text-2xl font-black">松本レイド戦</h3>',
-  '          <p class="text-xs text-purple-100">最強カード「松本等しい」に挑むモード。ソロ、または2〜4人で参加できます。</p>',
+  '          <h3 class="text-2xl font-black">レイド戦</h3>',
+  '          <p class="text-xs text-purple-100">選択したレイドボスに挑戦するモード。ソロ、または2〜4人で参加できます。</p>',
   '        </div>',
   '        <div id="raid-entry-view" class="grid grid-cols-1 md:grid-cols-2 gap-4">',
   '          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">',
