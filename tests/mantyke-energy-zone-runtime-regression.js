@@ -81,10 +81,19 @@ const assert=require('node:assert/strict');
   // Read from the exact class method start. A nested object-method terminator can
   // occur before the attack resolver branches, so do not truncate on indentation.
   const attackMethod=html.slice(attackStart);
-  const selectionStart=attackMethod.indexOf('        const genericBenchDamage=');
-  const selectionEnd=attackMethod.indexOf('        if(atk.genericEffect?.discardHandCardOrFail)',selectionStart);
-  assert.ok(selectionStart>=0&&selectionEnd>selectionStart,'production attack target-selection code exists');
-  const selectionSource=attackMethod.slice(selectionStart,selectionEnd);
+  const pickKindStart=attackMethod.indexOf('const pickKind =');
+  const discardGate=attackMethod.indexOf('discardHandCardOrFail',pickKindStart);
+  assert.ok(pickKindStart>=0&&discardGate>pickKindStart,
+    'production attack target-selection code exists');
+  // Keep the production target-selection branches verbatim, while defining the
+  // damage variables that precede pickKind in attack() explicitly.
+  const selectionSource=[
+    'const genericBenchDamage=Number(atk.genericEffect?.benchDamage||0);',
+    'const genericOpponentPokemonDamage=Number(atk.genericEffect?.opponentPokemonDamage||atk.genericEffect?.opponentPokemonDamagePerEnergy||0);',
+    'const genericSelfPokemonDamageTarget=Number(atk.genericEffect?.selfPokemonDamageTarget||0);',
+    'const genericBenchAllDamage=Number(atk.genericEffect?.benchAllDamage||0);',
+    attackMethod.slice(pickKindStart,discardGate)
+  ].join('\\n');
   const uiState={title:'',body:'',toasts:[]};
   const ui={
     renderMiniCard(id){return '['+id+']';},
@@ -96,8 +105,8 @@ const assert=require('node:assert/strict');
     'const copiedAttackIdx=null;const isGenomeHack=false;const attackingInst=s.active;\n'+
     selectionSource+'\nreturn choice;\n};'
   )(CARD_MAP,ui,()=> 'ざぶざぶトス');
-  const effectStart=attackMethod.indexOf('        if(ge.attachEnergyFromZone>0){');
-  const effectEnd=attackMethod.indexOf('\n        if(ge.moveEnergyToBench',effectStart);
+  const effectStart=attackMethod.indexOf('if(ge.attachEnergyFromZone>0){');
+  const effectEnd=attackMethod.indexOf('if(ge.moveEnergyToBench',effectStart);
   assert.ok(effectStart>=0&&effectEnd>effectStart,'production Energy Zone resolver exists');
   const effectSource=attackMethod.slice(effectStart,effectEnd);
   function resolveEffect(board,choice,side){
