@@ -9,6 +9,7 @@ const assert = require('node:assert/strict');
     createRaidCoopState,
     advanceRaidCoopTurn,
     advanceRaidCoopRound,
+    activateRaidLocalBattleState,
     transferRaidHostState,
     patchMatsumotoRaidCoopBattle
   } = await import('../functions/matsumoto-raid-coop-battle.mjs');
@@ -61,6 +62,26 @@ const assert = require('node:assert/strict');
   assert.deepEqual(state.order, ['p1', 'p3', 'p4'],
     'the next round order must omit eliminated players');
 
+  const hostBattleAfterSetup = {
+    phase: 'setup', setupStarted: false, localSetupReady: false, currentSide: 'player'
+  };
+  assert.equal(activateRaidLocalBattleState(hostBattleAfterSetup, {
+    phase: 'order'
+  }), true, 'all-player field readiness must release each local battle from setup');
+  assert.deepEqual(hostBattleAfterSetup, {
+    phase: 'play', setupStarted: true, localSetupReady: true, currentSide: 'raid-wait'
+  }, 'the local battle must enter play while waiting for the host to confirm action order');
+  assert.equal(activateRaidLocalBattleState(hostBattleAfterSetup, {
+    phase: 'order'
+  }), false, 'duplicate shared-state updates must not restart the local setup transition');
+
+  const stillSettingUp = { phase: 'setup', setupStarted: false, localSetupReady: false, currentSide: 'player' };
+  assert.equal(activateRaidLocalBattleState(stillSettingUp, {
+    phase: 'field-setup'
+  }), false, 'a client must remain in setup until all living players report field readiness');
+  assert.equal(stillSettingUp.phase, 'setup',
+    'a premature or incomplete readiness packet must not unlock the battle');
+
   const hostTurnState = createRaidCoopState(players.slice(0, 3), 500, 60);
   hostTurnState.phase = 'player';
   hostTurnState.order = ['p1', 'p2', 'p3'];
@@ -112,6 +133,10 @@ const assert = require('node:assert/strict');
     'the browser runtime must include the co-op shared state initializer');
   assert.match(patched, /function advanceRaidCoopRound\(state\)/,
     'the browser runtime must include the co-op round transition helper');
+  assert.match(patched, /function activateRaidLocalBattleState\(battleState, raidState\)/,
+    'the browser runtime must include the local setup-to-play transition helper');
+  assert.match(patched, /activateRaidLocalBattleState\(battle, this\.state\)/,
+    'each client must switch its local battle to play when the host publishes completed field setup');
 
   assert.match(patched, /matsumotoRaidCoop\.moveOrder/,
     'the room creator must be able to change the action order');
