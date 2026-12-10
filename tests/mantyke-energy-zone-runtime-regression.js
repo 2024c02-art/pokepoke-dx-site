@@ -102,7 +102,8 @@ const assert=require('node:assert/strict');
   };
   const selectTarget=new Function('CARD_MAP','ui','getCardDisplayAttackName',
     'return function(side,atk,attC,s,opp,atkIdx,choice){'+
-    'const copiedAttackIdx=null;const isGenomeHack=false;const attackingInst=s.active;'+\n    'const hasExplicitAttackChoice=!!choice&&Object.keys(choice).some(key=>key!==\'attackStatusResolved\');\n'+
+    'const copiedAttackIdx=null;const isGenomeHack=false;const attackingInst=s.active;\n'+
+    'const hasExplicitAttackChoice=!!choice&&Object.keys(choice).some(key=>key!==\'attackStatusResolved\');\n'+
     selectionSource+'\nreturn choice;\n};'
   )(CARD_MAP,ui,()=> 'ざぶざぶトス');
   const effectStart=attackMethod.indexOf('if(ge.attachEnergyFromZone>0){');
