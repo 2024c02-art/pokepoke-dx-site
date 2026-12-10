@@ -76,7 +76,7 @@ const REWARD_ANCHOR =
 const REWARD_REPLACEMENT = [
   "        const rewardDefinitions = {",
   "          '9a31c0dec6edb78edb216ce81dd45daaeb28a5c232b38caccabfe51a084dc70e': { key: 'DX_MIRACLE_2026', type: 'hourglass', amount: 100000 },",
-  "          '5554dd98ba57c48ac9b8ee353a8e8644e84d45736b914119aaff975b1a387a79': { key: 'DX_MATSUMOTO_HITOTOSHII', type: 'card', cardId: '" + CARD_ID + "', amount: 1, name: '松本等しい' }",
+  "          '5554dd98ba57c48ac9b8ee353a8e8644e84d45736b914119aaff975b1a387a79': { key: 'DX_MATSUMOTO_HITOTOSHII', type: 'card', cardId: '" + CARD_ID + "', amount: 1, name: '松本等しい' },",
 "          '7169f06389159586e3d7ad2650265eb99a1a102eda231314240dff6b3a086f30': { key: 'DX_MIYAGAWA_DAIKOU', type: 'card', cardId: 'custom_miyagawa_daikou', amount: 1, name: '宮川大好' }",
   "        };",
   "        const rewardDefinition = rewardDefinitions[digest];",
