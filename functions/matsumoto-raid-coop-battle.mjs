@@ -94,6 +94,18 @@ export function advanceRaidCoopRound(state) {
   };
 }
 
+export function activateRaidLocalBattleState(battleState, raidState) {
+  if (!battleState || !raidState || !['order', 'player', 'boss'].includes(raidState.phase)) {
+    return false;
+  }
+  if (battleState.phase !== 'setup' || battleState.setupStarted === true) return false;
+  battleState.localSetupReady = true;
+  battleState.setupStarted = true;
+  battleState.phase = 'play';
+  battleState.currentSide = 'raid-wait';
+  return true;
+}
+
 
 export function transferRaidHostState(state, oldHostId, reason = 'voluntary', randomValue = 0) {
   if (!state || !Array.isArray(state.players) || !Array.isArray(state.order)) throw new TypeError('A valid raid state is required for host transfer.');
@@ -260,6 +272,7 @@ const RUNTIME = [
   '  applyState(state) {',
   '    if (!this.active || !state || state.version !== 1 || !Array.isArray(state.players) || !Array.isArray(state.order)) return;',
   '    this.state = this.clone(state); if (state.bossState) this.applyBossState(state.bossState);',
+  '    if (activateRaidLocalBattleState(battle, this.state)) { sound.rarePull(); battle.showCutin("BATTLE START!", "ポケモンオープン！バトル開始！"); battle.render(); }',
   '    if (this.state.phase !== "player" && this.state.phase !== "boss") { this.localTurnActive = false; this.bossActionInProgress = false; this.stopActionTimer(); }',
   '    this.renderToolbar();',
   '    if (this.state.phase === "player" && this.state.currentPlayerId === this.localPlayerId && !this.localTurnActive && this.isAlive(this.localPlayerId)) this.beginPlayerTurn();',
@@ -653,6 +666,7 @@ const RUNTIME_HELPERS =
   createRaidCoopState.toString() + "\n\n" +
   advanceRaidCoopTurn.toString() + "\n\n" +
   advanceRaidCoopRound.toString() + "\n\n" +
+  activateRaidLocalBattleState.toString() + "\n\n" +
   transferRaidHostState.toString();
 
 export function patchMatsumotoRaidCoopBattle(html) {
