@@ -98,7 +98,7 @@ export function patchMiyagawaRaidBoss(html) {
       'const reduction = Math.max(0, Number(opp.active.miyagawaNextDamageReduction) || 0);',
       'const adjustedDamage = Math.max(0, dmg - reduction);',
       'if (reduction > 0 && dmg > 0) { opp.active.miyagawaNextDamageReduction = 0; this.log("「兄さん…」の効果で受けるダメージを" + Math.min(reduction, dmg) + "軽減した！"); }'
-    ].join('\\n'),
+    ].join('\n'),
     'Miyagawa stacking damage and one-hit shield');
 
   patched = replaceExactlyOnce(patched,
