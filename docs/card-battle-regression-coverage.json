@@ -3652,6 +3652,93 @@
         "ciRun": "47958883279",
         "ciCommit": "6a3880dc3d4220d8d8f8fc0dbd893aca4eaabbd5"
       }
+    },
+    {
+      "printId": "A4A-023",
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:ざぶざぶトス",
+        "energy-cost:zero Energy; no printed base damage",
+        "effect:attach 1 Water Energy from the Energy Zone to 1 Benched Basic Pokémon",
+        "targeting:exclude the Active Pokémon and evolved Benched Pokémon",
+        "energy-zone:do not invent Water Energy when none is available",
+        "runtime:player target selection and CPU resolution"
+      ],
+      "testFiles": [
+        "tests/mantyke-three-prints-regression.js",
+        "tests/mantyke-energy-zone-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4a/023/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4a-023",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/713427",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0458",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5: HP30, Water Basic, 0 Retreat, no Weakness; Splashy Toss cost code 0, no base damage, and Energy Zone Water attachment to a Benched Basic. Exact Japanese fields and print identity are checked separately for this print ID."
+      }
+    },
+    {
+      "printId": "A4A-105",
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:ざぶざぶトス",
+        "energy-cost:zero Energy; no printed base damage",
+        "effect:attach 1 Water Energy from the Energy Zone to 1 Benched Basic Pokémon",
+        "targeting:exclude the Active Pokémon and evolved Benched Pokémon",
+        "energy-zone:do not invent Water Energy when none is available",
+        "runtime:player target selection and CPU resolution"
+      ],
+      "testFiles": [
+        "tests/mantyke-three-prints-regression.js",
+        "tests/mantyke-energy-zone-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4a/105/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4a-105",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/713543",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0458",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5: HP30, Water Basic, 0 Retreat, no Weakness; Splashy Toss cost code 0, no base damage, and Energy Zone Water attachment to a Benched Basic. Exact Japanese fields and print identity are checked separately for this print ID.",
+        "gameplayPeerPrint": "A4A-023",
+        "gameplayReuse": "Complete Japanese gameplay fingerprint matches A4A-023; production attack tests execute using this print's own catalogue/runtime ID."
+      },
+      "gameplayInheritedFromPrint": "A4A-023"
+    },
+    {
+      "printId": "B2-210",
+      "reviewed": true,
+      "reviewedAt": "2026-12-11",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "coveredEffects": [
+        "attack:ざぶざぶトス",
+        "energy-cost:zero Energy; no printed base damage",
+        "effect:attach 1 Water Energy from the Energy Zone to 1 Benched Basic Pokémon",
+        "targeting:exclude the Active Pokémon and evolved Benched Pokémon",
+        "energy-zone:do not invent Water Energy when none is available",
+        "runtime:player target selection and CPU resolution"
+      ],
+      "testFiles": [
+        "tests/mantyke-three-prints-regression.js",
+        "tests/mantyke-energy-zone-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/B2/210/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/B2-210",
+        "independentJapaneseReference": "https://pokemontcgpocket.app/ja/card/B2-210",
+        "officialNationalPokedex": "https://zukan.pokemon.co.jp/detail/0458",
+        "gameplaySource": "PocketDecks Pokémon TCG Pocket Cards v5: HP30, Water Basic, 0 Retreat, no Weakness; Splashy Toss cost code 0, no base damage, and Energy Zone Water attachment to a Benched Basic. Exact Japanese fields and print identity are checked separately for this print ID.",
+        "gameplayPeerPrint": "A4A-023",
+        "gameplayReuse": "Complete Japanese gameplay fingerprint matches A4A-023; production attack tests execute using this print's own catalogue/runtime ID."
+      },
+      "gameplayInheritedFromPrint": "A4A-023"
     }
   ]
 }
