@@ -118,7 +118,7 @@ const assert=require('node:assert/strict');
   function resolveEffect(board,choice,side){
     const logs=[];
     const run=new Function('ge','s','choice','side','CARD_MAP','TYPE_META','getCardDisplayName','ui','coinHeads',
-      'return function(){'+effectSource+'\\n};')(
+      'return function(){'+effectSource+'\n};')(
       atk.genericEffect,board,choice,side,CARD_MAP,{Water:{code:'水'}},
       card=>card?.name||'ポケモン',ui,null
     );
