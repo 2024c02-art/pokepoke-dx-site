@@ -62,6 +62,12 @@ const vm = require('node:vm');
     'the custom Miyagawa boss card must be registered in the card catalogue');
   assert.match(html, /customOnly: true/,
     'the Miyagawa card must remain excluded from normal booster acquisition');
+  assert.ok(fs.existsSync('images/miyagawa-daikou.webp'),
+    'the attached Miyagawa artwork must be present in the production assets');
+  assert.ok(html.includes('"customImageUrl":"/images/miyagawa-daikou.webp"'),
+    'the Pokédex card catalogue must reference the attached Miyagawa artwork');
+  assert.ok(html.includes("customImageUrl: '/images/miyagawa-daikou.webp'"),
+    'the raid runtime boss card must reference the same Miyagawa artwork');
   assert.match(html, /pack: null/,
     'the Miyagawa card must not be assigned to a normal booster pack');
   assert.ok(html.includes("'7169f06389159586e3d7ad2650265eb99a1a102eda231314240dff6b3a086f30': { key: 'DX_MIYAGAWA_DAIKOU', type: 'card', cardId: 'custom_miyagawa_daikou', amount: 1, name: '宮川大好' }"),
