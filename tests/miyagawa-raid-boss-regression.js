@@ -62,6 +62,16 @@ const vm = require('node:vm');
     'the Miyagawa card must contain Niisan');
   assert.match(html, /name: 'あかーん'/,
     'the Miyagawa card must contain the Akann Ability');
+  assert.match(html, /ということでVTRいきましょか/,
+    'the Miyagawa card must display the VTR special-effect immunity Ability');
+  assert.match(html, /ignoreAllSpecialEffects/,
+    'the VTR Ability must enable full special-effect immunity');
+  assert.match(html, /opponentActiveSpecialEffectsIgnored/,
+    'the attack resolver must suppress effects aimed at Miyagawa while preserving normal attack damage');
+  assert.match(html, /this\\.ignoresMiyagawaSpecialEffects\\(opp\\.active\\)/,
+    'targeting Abilities must respect Miyagawa special-effect immunity');
+  assert.match(html, /ワザのダメージは通常どおり受ける/,
+    'the Ability text must make clear that ordinary attack damage still applies');
   assert.match(html, /let RAID_CARD_ID = "custom_matsumoto_hitotoshii"/,
     'the raid boss selection must support changing the shared boss ID');
   assert.match(html, /raidBossCardId: this\.state\.bossCardId \|\| RAID_CARD_ID/,
