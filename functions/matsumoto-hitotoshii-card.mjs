@@ -76,7 +76,8 @@ const REWARD_ANCHOR =
 const REWARD_REPLACEMENT = [
   "        const rewardDefinitions = {",
   "          '9a31c0dec6edb78edb216ce81dd45daaeb28a5c232b38caccabfe51a084dc70e': { key: 'DX_MIRACLE_2026', type: 'hourglass', amount: 100000 },",
-  "          '5554dd98ba57c48ac9b8ee353a8e8644e84d45736b914119aaff975b1a387a79': { key: 'DX_MATSUMOTO_HITOTOSHII', type: 'card', cardId: '" + CARD_ID + "', amount: 1 }",
+  "          '5554dd98ba57c48ac9b8ee353a8e8644e84d45736b914119aaff975b1a387a79': { key: 'DX_MATSUMOTO_HITOTOSHII', type: 'card', cardId: '" + CARD_ID + "', amount: 1, name: '松本等しい' }",
+"          '7169f06389159586e3d7ad2650265eb99a1a102eda231314240dff6b3a086f30': { key: 'DX_MIYAGAWA_DAIKOU', type: 'card', cardId: 'custom_miyagawa_daikou', amount: 1, name: '宮川大好' }",
   "        };",
   "        const rewardDefinition = rewardDefinitions[digest];",
   "        if (!rewardDefinition) { ui.toast('コードが違います'); return false; }",
@@ -96,7 +97,7 @@ const REWARD_REPLACEMENT = [
   "        this.data.secretCodesRedeemed = [...redeemed].slice(0, 100);",
   "        this.saveCurrent();",
   "        if (input) input.value = '';",
-  "        if (rewardDefinition.type === 'card') ui.toast('特別カード「松本等しい」を獲得しました！');",
+  "        if (rewardDefinition.type === 'card') ui.toast('特別カード「' + rewardDefinition.name + '」を獲得しました！');",
   "        else ui.toast('特別報酬！砂時計を' + rewardDefinition.amount.toLocaleString() + '個受け取りました！');",
   "        return true;"
 ].join('\n');
@@ -478,14 +479,14 @@ export function patchMatsumotoHitotoshiiCard(html) {
   patched = replaceExactlyOnce(
     patched,
     "      craftCard(id) {\n        const c = CARD_MAP[id];",
-    "      craftCard(id) {\n        const c = CARD_MAP[id];\n        if (!c) { ui.toast('カードデータを読み込めませんでした。図鑑を再読み込みしてください'); return; }\n        if (c.id === '" + CARD_ID + "') {\n          ui.toast('松本等しいは専用コード入力限定のため、パックポイントでは交換できません');\n          return;\n        }",
+    "      craftCard(id) {\n        const c = CARD_MAP[id];\n        if (!c) { ui.toast('カードデータを読み込めませんでした。図鑑を再読み込みしてください'); return; }\n        if (['" + CARD_ID + "', 'custom_miyagawa_daikou'].includes(c.id)) {\n          ui.toast(c.name + 'は専用コード入力限定のため、パックポイントでは交換できません');\n          return;\n        }",
     'private card pack-point redemption guard'
   );
 
   patched = replaceExactlyOnce(
     patched,
     "<button onclick=\"deckBuilder.craftCard('${c.id}')\" class=\"px-2 py-0.5 rounded bg-fuchsia-600 text-white text-[10px] font-black\">交換 ${c.rarityEstimated ? 100 : (costMap[c.rarity] || 100)}P</button>",
-    "<button ${c.id === '" + CARD_ID + "' ? 'disabled aria-disabled=\"true\"' : `onclick=\"deckBuilder.craftCard('${c.id}')\"`} class=\"px-2 py-0.5 rounded ${c.id === '" + CARD_ID + "' ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-fuchsia-600 text-white'} text-[10px] font-black\">${c.id === '" + CARD_ID + "' ? 'コード入力限定' : `交換 ${c.rarityEstimated ? 100 : (costMap[c.rarity] || 100)}P`}</button>",
+    "<button ${['" + CARD_ID + "', 'custom_miyagawa_daikou'].includes(c.id) ? 'disabled aria-disabled=\"true\"' : `onclick=\"deckBuilder.craftCard('${c.id}')\"`} class=\"px-2 py-0.5 rounded ${['" + CARD_ID + "', 'custom_miyagawa_daikou'].includes(c.id) ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-fuchsia-600 text-white'} text-[10px] font-black\">${['" + CARD_ID + "', 'custom_miyagawa_daikou'].includes(c.id) ? 'コード入力限定' : `交換 ${c.rarityEstimated ? 100 : (costMap[c.rarity] || 100)}P`}</button>",
     'private card pack-point redemption button'
   );
   patched = replaceExactlyOnce(
