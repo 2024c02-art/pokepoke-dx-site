@@ -89,7 +89,7 @@ export function patchMiyagawaRaidBoss(html) {
     'solo dynamic boss instance');
 
   patched = replaceExactlyOnce(patched,
-    'const dmg = prev.final;\n        const damageToApply=this.preventFirstAttackDamage(opp.active,dmg,opponentActiveProtected);',
+    'const dmg = prev.final;',
     [
       'const isMiyagawaWasshoi = attC.id === "custom_miyagawa_daikou" && atk.name === "わっしょーい";',
       'const wasshoiUses = Math.max(0, Math.min(20, Math.floor(Number(attackingInst.miyagawaWasshoiUses) || 0)));',
@@ -97,11 +97,14 @@ export function patchMiyagawaRaidBoss(html) {
       'if (isMiyagawaWasshoi) { attackingInst.miyagawaWasshoiUses = Math.min(20, wasshoiUses + 1); this.log("わっしょーい！次に使うダメージが2倍になった！"); }',
       'const reduction = Math.max(0, Number(opp.active.miyagawaNextDamageReduction) || 0);',
       'const adjustedDamage = Math.max(0, dmg - reduction);',
-      'if (reduction > 0 && dmg > 0) { opp.active.miyagawaNextDamageReduction = 0; this.log("「兄さん…」の効果で受けるダメージを" + Math.min(reduction, dmg) + "軽減した！"); }',
-      'const damageToApply=this.preventFirstAttackDamage(opp.active,adjustedDamage,opponentActiveProtected);'
-    ].join('\n'),
+      'if (reduction > 0 && dmg > 0) { opp.active.miyagawaNextDamageReduction = 0; this.log("「兄さん…」の効果で受けるダメージを" + Math.min(reduction, dmg) + "軽減した！"); }'
+    ].join('\\n'),
     'Miyagawa stacking damage and one-hit shield');
 
+  patched = replaceExactlyOnce(patched,
+    'const damageToApply=this.preventFirstAttackDamage(opp.active,dmg,opponentActiveProtected||!!ge.ignoreOpponentActiveEffects);',
+    'const damageToApply=this.preventFirstAttackDamage(opp.active,adjustedDamage,opponentActiveProtected||!!ge.ignoreOpponentActiveEffects);',
+    'Miyagawa one-hit damage reduction');
   patched = replaceExactlyOnce(patched,
     'const ge=atk.genericEffect||{};',
     [
