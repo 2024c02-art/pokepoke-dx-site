@@ -137,6 +137,16 @@ const assert = require('node:assert/strict');
     'the browser runtime must include the local setup-to-play transition helper');
   assert.match(patched, /activateRaidLocalBattleState\(battle, this\.state\)/,
     'each client must switch its local battle to play when the host publishes completed field setup');
+  assert.match(patched, /updateWaitBanner\(\)/,
+    'the battle banner must refresh when the shared raid phase changes');
+  assert.match(patched, /ポケモンを配置して「準備完了」を押してください。/,
+    'a player who has not completed setup must see the required setup action');
+  assert.match(patched, /行動順を決めて「この順番で確定」を押してください。/,
+    'the host must be told to confirm the initial action order');
+  assert.match(patched, /ホストが行動順を確定するのを待っています。/,
+    'guests must be told that the host is confirming the action order');
+  assert.match(patched, /他の参加者の初期配置を待っています。/,
+    'a ready player must see that other players are still setting up');
 
   assert.match(patched, /matsumotoRaidCoop\.moveOrder/,
     'the room creator must be able to change the action order');
