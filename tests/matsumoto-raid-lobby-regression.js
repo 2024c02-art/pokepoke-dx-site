@@ -9,7 +9,8 @@ const assert = require('node:assert/strict');
   const patched = patchMatsumotoRaidLobby(source);
 
   assert.notEqual(patched, source, 'the raid lobby patch must modify the source HTML');
-  assert.match(patched, /松本レイド戦/, 'the home screen must expose the Matsumoto Raid entry');
+  assert.match(patched, /レイド戦/, 'the home screen must expose the generic Raid entry');
+  assert.doesNotMatch(patched, /松本レイド戦/, 'the raid mode must no longer be named after Matsumoto');
   assert.match(patched, /data-tab="raid"/, 'the battle lobby must expose a Matsumoto Raid tab');
   assert.match(patched, /id="lobby-panel-raid"/, 'the Matsumoto Raid panel must be inserted');
   assert.match(patched, /id="raid-join-code"/, 'the room join code input must be present');
