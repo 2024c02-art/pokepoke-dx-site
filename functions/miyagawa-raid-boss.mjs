@@ -141,7 +141,7 @@ export function patchMiyagawaRaidBoss(html) {
   }
   patched = replaceExactlyOnce(patched,
     'const opponentActiveProtected=this.isAttackProtected(opp.active);',
-    'const opponentActiveProtected=this.isAttackProtected(opp.active);\\n        const opponentActiveSpecialEffectsIgnored=opponentActiveProtected||this.ignoresMiyagawaSpecialEffects(opp.active);',
+    'const opponentActiveProtected=this.isAttackProtected(opp.active);\\n        const opponentActiveSpecialEffectsIgnored=opponentActiveProtected||CARD_MAP[opp.active?.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true;',
     'Miyagawa universal special-effect immunity gate');
 
   const specialGateCount = patched.split('!opponentActiveProtected&&').length - 1;
@@ -151,32 +151,32 @@ export function patchMiyagawaRaidBoss(html) {
 
   patched = replaceExactlyOnce(patched,
     'if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool){',
-    'if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool&&!this.ignoresMiyagawaSpecialEffects(opp.active)){',
+    'if(ge.discardOpponentActiveToolsBeforeDamage&&opp.active?.tool&&CARD_MAP[opp.active?.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects!==true){',
     'Miyagawa Tool-discard effect immunity');
 
   patched = replaceExactlyOnce(patched,
     "if(ge.action==='damageOpponentActive'&&!opp.active){if(side==='player')ui.toast('相手のバトルポケモンがいません');return false;}",
-    "if(ge.action==='damageOpponentActive'&&(!opp.active||this.ignoresMiyagawaSpecialEffects(opp.active))){if(side==='player')ui.toast('相手のバトルポケモンがいないか、特殊効果を受けない状態です');return false;}",
+    "if(ge.action==='damageOpponentActive'&&(!opp.active||CARD_MAP[opp.active?.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true)){if(side==='player')ui.toast('相手のバトルポケモンがいないか、特殊効果を受けない状態です');return false;}",
     'Miyagawa generic Ability direct-damage immunity');
 
   patched = replaceExactlyOnce(patched,
     "        if(ge.action==='damageOpponentOne')candidates=enemy.filter(x=>x.inst.hp>0);",
-    "        if(ge.action==='damageOpponentOne')candidates=enemy.filter(x=>x.inst.hp>0&&!this.ignoresMiyagawaSpecialEffects(x.inst));",
+    "        if(ge.action==='damageOpponentOne')candidates=enemy.filter(x=>x.inst.hp>0&&CARD_MAP[x.inst.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects!==true);",
     'Miyagawa selected Ability damage immunity');
 
   patched = replaceExactlyOnce(patched,
     "        else if(ge.action==='applyOpponentStatus'||ge.action==='applyOpponentStatusIfHeads'){if(!opp.active){if(side==='player')ui.toast('相手のバトルポケモンがいません');return false;}const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;",
-    "        else if(ge.action==='applyOpponentStatus'||ge.action==='applyOpponentStatusIfHeads'){if(!opp.active||this.ignoresMiyagawaSpecialEffects(opp.active)){if(side==='player')ui.toast('相手のバトルポケモンがいないか、特殊効果を受けない状態です');return false;}const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;",
+    "        else if(ge.action==='applyOpponentStatus'||ge.action==='applyOpponentStatusIfHeads'){if(!opp.active||CARD_MAP[opp.active?.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true){if(side==='player')ui.toast('相手のバトルポケモンがいないか、特殊効果を受けない状態です');return false;}const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;",
     'Miyagawa generic Ability status immunity');
 
   patched = replaceExactlyOnce(patched,
     "          if(!opp.active||opp.bench.length===0||(ge.requireBasic&&CARD_MAP[opp.active.cardId]?.stage!=='Basic')){",
-    "          if(!opp.active||this.ignoresMiyagawaSpecialEffects(opp.active)||opp.bench.length===0||(ge.requireBasic&&CARD_MAP[opp.active.cardId]?.stage!=='Basic')){",
+    "          if(!opp.active||CARD_MAP[opp.active?.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true||opp.bench.length===0||(ge.requireBasic&&CARD_MAP[opp.active.cardId]?.stage!=='Basic')){",
     'Miyagawa generic Ability switch immunity');
 
   patched = replaceExactlyOnce(patched,
     "        if (this.over || !source || source.cardId !== 'c_greninja_ex' || source.abilityUsed || !target) return;",
-    "        if (this.over || !source || source.cardId !== 'c_greninja_ex' || source.abilityUsed || !target || this.ignoresMiyagawaSpecialEffects(target)) return;",
+    "        if (this.over || !source || source.cardId !== 'c_greninja_ex' || source.abilityUsed || !target || CARD_MAP[target.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true) return;",
     'Miyagawa targeted Ability damage immunity');
 
   const abilityCoinNeedle = "if(ge.action==='applyOpponentStatusIfHeads')this.queueMiyagawaCoinToss('特性の状態付与判定','オモテなら特殊状態になる！',[heads],[heads?'オモテ！効果が発動！':'ウラ！効果は発動しない！']);";
