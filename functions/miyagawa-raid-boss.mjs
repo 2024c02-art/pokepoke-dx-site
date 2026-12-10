@@ -176,7 +176,7 @@ export function patchMiyagawaRaidBoss(html) {
 
   patched = replaceExactlyOnce(patched,
     "        if (this.over || !source || source.cardId !== 'c_greninja_ex' || source.abilityUsed || !target) return;",
-    "        if (this.over || !source || source.cardId !== 'c_greninja_ex' || source.abilityUsed || !target || CARD_MAP[target.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true) return;",
+    "        if (this.over || !source || source.cardId !== 'c_greninja_ex' || source.abilityUsed || !target || target.cardId==='custom_miyagawa_daikou') return;",
     'Miyagawa targeted Ability damage immunity');
 
   const abilityCoinNeedle = "if(ge.action==='applyOpponentStatusIfHeads')this.queueMiyagawaCoinToss('特性の状態付与判定','オモテなら特殊状態になる！',[heads],[heads?'オモテ！効果が発動！':'ウラ！効果は発動しない！']);";
@@ -185,12 +185,12 @@ export function patchMiyagawaRaidBoss(html) {
     'coin animation availability in isolated ability tests');
   patched = replaceExactlyOnce(patched,
     "        if(!victim.active||victim.bench.length===0||victim.active.hp<=0)return false;",
-    "        if(!victim.active||CARD_MAP[victim.active.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true||victim.bench.length===0||victim.active.hp<=0){if(victim.active&&CARD_MAP[victim.active.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true)this.log('ということでVTRいきましょか！交代の特殊効果を無効にした！');return false;}",
+    "        if(!victim.active||victim.active.cardId==='custom_miyagawa_daikou'||victim.bench.length===0||victim.active.hp<=0){if(victim.active&&victim.active.cardId==='custom_miyagawa_daikou')this.log('ということでVTRいきましょか！交代の特殊効果を無効にした！');return false;}",
     'Miyagawa Sabrina-style switch immunity');
 
   patched = replaceExactlyOnce(patched,
     "        if (!source || source.cardId !== 'c_umbreon_vmax' || source.abilityUsed || !opp.active || !target) return;",
-    "        if (!source || source.cardId !== 'c_umbreon_vmax' || source.abilityUsed || !opp.active || CARD_MAP[opp.active.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true || !target || CARD_MAP[target.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true) return;",
+    "        if (!source || source.cardId !== 'c_umbreon_vmax' || source.abilityUsed || !opp.active || opp.active.cardId==='custom_miyagawa_daikou' || !target || target.cardId==='custom_miyagawa_daikou') return;",
     'Miyagawa Dark Signal switch immunity');
 
   patched = replaceExactlyOnce(patched,
