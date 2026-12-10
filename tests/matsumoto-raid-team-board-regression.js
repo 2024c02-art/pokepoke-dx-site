@@ -59,7 +59,7 @@ const assert = require('node:assert/strict');
   assert.match(patched, /matsumotoRaidCoop\.toggleTeamBoard/, 'the teammate-board panel must be user-toggleable');
   assert.match(patched, /id="raid-coop-team-board"/, 'the teammate-board cards must have a stable render target');
   assert.match(patched, /RAID_COOP_FIELD_UPDATE/, 'players must publish live public-board snapshots to the host');
-  assert.match(patched, /this\.publishLocalTeamField\(\)/, 'the raid battle render must detect field changes and send snapshots');
+  assert.match(patched, /matsumotoRaidCoop\.publishLocalTeamField\(\)/, 'the raid battle render must detect field changes and send snapshots');
   assert.match(patched, /renderTeamPokemon/, 'the board display must render Active and Bench Pokémon details');
   assert.match(patched, /field\.bench\.forEach/, 'the board display must include Bench Pokémon');
   assert.match(patched, /ui\.renderMiniCard\(cardId/, 'teammate board cards must use the existing card renderer');
