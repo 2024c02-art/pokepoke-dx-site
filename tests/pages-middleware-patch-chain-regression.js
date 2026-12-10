@@ -30,7 +30,8 @@ const assert=require('node:assert/strict');
     ['supplemental card data parser method binding',(await import('../functions/supplemental-card-data-binding.mjs')).patchSupplementalCardDataParserBinding],
     ['Giratina ex A2b-035 exact card gameplay data',(await import('../functions/giratina-ex-card-data.mjs')).patchGiratinaExCardData],
     ['card verification/playability separation',(await import('../functions/card-verification-playability.mjs')).patchCardVerificationPlayability],
-    ['Octillery persistent Active attack-failure effect',(await import('../functions/octillery-attack-failure.mjs')).patchOctilleryAttackFailure]
+    ['Octillery persistent Active attack-failure effect',(await import('../functions/octillery-attack-failure.mjs')).patchOctilleryAttackFailure],
+    ['hourglass to pack-points conversion',(await import('../functions/hourglass-point-conversion.mjs')).patchHourglassPointConversion]
   ];
 
   let html=fs.readFileSync('index.html','utf8');
@@ -130,13 +131,15 @@ const assert=require('node:assert/strict');
     'the static patch registry must include both raid berries for solo and co-op battles');
   assert.ok(registry.includes('patchMatsumotoRaidHostDisconnect'),
     'the static patch registry must include the 60-second host disconnect recovery runtime');
+  assert.ok(registry.includes('patchHourglassPointConversion'),
+    'the static patch registry must include hourglass-to-pack-points conversion');
   assert.ok(registry.includes('patchMatsumotoRaidParticipantDisconnect'),
     'the static patch registry must include the 60-second participant reconnect and elimination runtime');
   assert.ok(registry.includes('patchAttackTargetChoicePrompt'),
     'the static patch registry must preserve attack target selection when attack status is guarded');
   assert.ok(registry.includes('patchBenchDamageFormula'),
     'the static patch registry must retain the exclusive Bench damage formula correction');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,57,
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,58,
     'the static patch registry must retain all 57 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
@@ -175,7 +178,7 @@ const assert=require('node:assert/strict');
   }
   assert.deepEqual(skippedRuntimePatches, [],
     'all runtime patches must apply in the exact deployed Pages order');
-  assert.equal(HTML_RUNTIME_PATCHES.length, 57,
+  assert.equal(HTML_RUNTIME_PATCHES.length, 58,
     'the regression suite must exercise all 57 deployed runtime patches');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
     'the full registry must include working previous-evolution attack selection');
