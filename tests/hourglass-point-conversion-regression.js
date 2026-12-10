@@ -15,9 +15,13 @@ const fs = require('node:fs');
   assert.equal(account.packPointsByExpansion.b1, 7, 'points for other expansions must remain untouched');
   assert.equal(account.packPoints, 19, 'legacy universal points must remain untouched');
 
+  const single = { hourglass: 1, packPointsByExpansion: {} };
+  const singleResult = convertHourglassToPackPoints(single, 'a1', 1, validSets);
+  assert.deepEqual(singleResult, { setCode: 'a1', units: 1, hourglassSpent: 1, pointsGained: 1, hourglassRemaining: 0, pointsBalance: 1 }, 'one hourglass must produce exactly one point');
+
   const insufficient = { hourglass: 0, packPoints: 3, packPointsByExpansion: { a1: 4 } };
   assert.throws(() => convertHourglassToPackPoints(insufficient, 'a1', 1, validSets), /砂時計が足りません/);
-  assert.deepEqual(insufficient, { hourglass: 11, packPoints: 3, packPointsByExpansion: { a1: 4 } }, 'failed conversion must not mutate account state');
+  assert.deepEqual(insufficient, { hourglass: 0, packPoints: 3, packPointsByExpansion: { a1: 4 } }, 'failed conversion must not mutate account state');
   for (const invalidUnits of [0, -1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER]) {
     const state = { hourglass: 100, packPointsByExpansion: {} };
     assert.throws(() => convertHourglassToPackPoints(state, 'a1', invalidUnits, validSets));
@@ -27,9 +31,9 @@ const fs = require('node:fs');
   const invalidSet = { hourglass: 100, packPointsByExpansion: {} };
   assert.throws(() => convertHourglassToPackPoints(invalidSet, 'unknown', 1, validSets), /交換先/);
   assert.equal(invalidSet.hourglass, 100);
-  const capped = { hourglass: 24, packPointsByExpansion: { a1: 9999996 } };
-  assert.throws(() => convertHourglassToPackPoints(capped, 'a1', 1, validSets), /上限/);
-  assert.equal(capped.hourglass, 24, 'point-cap failure must not consume hourglass');
+  const capped = { hourglass: 5, packPointsByExpansion: { a1: 9999996 } };
+  assert.throws(() => convertHourglassToPackPoints(capped, 'a1', 5, validSets), /上限/);
+  assert.equal(capped.hourglass, 5, 'point-cap failure must not consume hourglass');
 
   const html = fs.readFileSync('index.html', 'utf8');
   const patched = patchHourglassPointConversion(html);
@@ -37,6 +41,7 @@ const fs = require('node:fs');
   assert.match(patched, /hourglass-point-conversion-panel/, 'the conversion panel must be inserted into the deck screen');
   assert.match(patched, /window\.hourglassPointConverter\.init\(\)/, 'the converter must initialize after account data loads');
   assert.match(patched, /1個 → パックポイント1P/, 'the UI must clearly show the conversion rate');
+  assert.doesNotMatch(patched, /砂時計12個|パックポイント5P/, 'the old conversion rate must not remain in the UI');
   assert.match(patched, /packPointsByExpansion/, 'conversion must use expansion-specific point balances');
   assert.match(patched, /exchangeMax/, 'the UI must provide a maximum conversion action');
   assert.match(patched, /this\.viewMode !== 'dex'/, 'the conversion panel must be limited to the collection and exchange view');
