@@ -107,10 +107,15 @@ const assert=require('node:assert/strict');
     'const hasExplicitAttackChoice=!!choice&&Object.keys(choice).some(key=>key!==\'attackStatusResolved\');\n'+
     selectionSource+'\nreturn choice;\n};'
   )(CARD_MAP,ui,()=> 'ざぶざぶトス');
-  const effectStart=attackMethod.indexOf('if(ge.attachEnergyFromZone>0){');
-  const effectEnd=attackMethod.indexOf('if(ge.moveEnergyToBench',effectStart);
+  const resolverAttackStart=source.indexOf('\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
+  assert.ok(resolverAttackStart>=0,'raw production attack method exists');
+  const resolverMethod=source.slice(resolverAttackStart);
+  const effectStart=resolverMethod.indexOf('if(ge.attachEnergyFromZone>0){');
+  const effectEnd=resolverMethod.indexOf('if(ge.moveEnergyToBench',effectStart);
   assert.ok(effectStart>=0&&effectEnd>effectStart,'production Energy Zone resolver exists');
-  const effectSource=attackMethod.slice(effectStart,effectEnd);
+  const effectSource=resolverMethod.slice(effectStart,effectEnd);
+  assert.ok(html.includes(effectSource),
+    'the Pages runtime patches must preserve the production Energy Zone resolver');
   function resolveEffect(board,choice,side){
     const logs=[];
     const run=new Function('ge','s','choice','side','CARD_MAP','TYPE_META','getCardDisplayName','ui',
