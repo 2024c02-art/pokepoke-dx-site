@@ -60,7 +60,7 @@ const vm = require('node:vm');
     'the Miyagawa card must contain Wasshoi');
   assert.match(html, /name: '兄さん…'/,
     'the Miyagawa card must contain Niisan');
-  assert.match(html, /name: 'あかーん'/,
+  assert.match(html, /name: 'あかーん／ということでVTRいきましょか'/,
     'the Miyagawa card must contain the Akann Ability');
   assert.match(html, /ということでVTRいきましょか/,
     'the Miyagawa card must display the VTR special-effect immunity Ability');
