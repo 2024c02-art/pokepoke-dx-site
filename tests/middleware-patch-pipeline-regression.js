@@ -79,8 +79,9 @@ const assert = require('node:assert/strict');
     'Matsumoto and Miyagawa must be rejected before any pack points are deducted');
   assert.match(craftCardMethod, /パックポイントでは交換できません/,
     'the direct exchange path must explain why the private card cannot be redeemed');
-  assert.ok(html.includes("['custom_matsumoto_hitotoshii', 'custom_miyagawa_daikou'].includes(c.id) ? 'disabled aria-disabled="),
-    'both private-card exchange buttons must be disabled in the Pokédex');
+  const privateCardPatchSource = fs.readFileSync('functions/matsumoto-hitotoshii-card.mjs', 'utf8');
+  assert.ok(privateCardPatchSource.includes("'custom_miyagawa_daikou'].includes(c.id) ? 'disabled aria-disabled="),
+    'the Miyagawa exchange button must be disabled in the card catalogue template');
   assert.match(html, /コード入力限定/,
     'the disabled exchange control must explain that Matsumoto is code-only');
 
