@@ -93,7 +93,7 @@ const assert=require('node:assert/strict');
     'const genericSelfPokemonDamageTarget=Number(atk.genericEffect?.selfPokemonDamageTarget||0);',
     'const genericBenchAllDamage=Number(atk.genericEffect?.benchAllDamage||0);',
     attackMethod.slice(pickKindStart,discardGate)
-  ].join('\\n');
+  ].join('\n');
   const uiState={title:'',body:'',toasts:[]};
   const ui={
     renderMiniCard(id){return '['+id+']';},
