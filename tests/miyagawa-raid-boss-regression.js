@@ -52,15 +52,15 @@ const vm = require('node:vm');
     'the production runtime registry must contain all 60 required patches');
   assert.match(html, /custom_miyagawa_daikou/,
     'the custom Miyagawa boss card must be registered in the card catalogue');
-  assert.match(html, /name: "宮川大好"/,
+  assert.match(html, /name: '宮川大好'/,
     'the raid boss card must display its requested name');
   assert.match(html, /hp: 300/,
     'the raid boss card must have 300 base HP');
-  assert.match(html, /name: "わっしょーい"/,
+  assert.match(html, /name: 'わっしょーい'/,
     'the Miyagawa card must contain Wasshoi');
-  assert.match(html, /name: "兄さん…"/,
+  assert.match(html, /name: '兄さん…'/,
     'the Miyagawa card must contain Niisan');
-  assert.match(html, /name: "あかーん"/,
+  assert.match(html, /name: 'あかーん'/,
     'the Miyagawa card must contain the Akann Ability');
   assert.match(html, /let RAID_CARD_ID = "custom_matsumoto_hitotoshii"/,
     'the raid boss selection must support changing the shared boss ID');
