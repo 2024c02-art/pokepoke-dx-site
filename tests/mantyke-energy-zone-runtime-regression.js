@@ -82,8 +82,9 @@ const assert=require('node:assert/strict');
   // occur before the attack resolver branches, so do not truncate on indentation.
   const attackMethod=html.slice(attackStart);
   const pickKindStart=attackMethod.indexOf('const pickKind =');
-  const discardGate=attackMethod.indexOf('discardHandCardOrFail',pickKindStart);
-  assert.ok(pickKindStart>=0&&discardGate>pickKindStart,
+  const discardToken=attackMethod.indexOf('discardHandCardOrFail',pickKindStart);
+  const discardGate=attackMethod.lastIndexOf('if(',discardToken);
+  assert.ok(pickKindStart>=0&&discardToken>pickKindStart&&discardGate>pickKindStart,
     'production attack target-selection code exists');
   // Keep the production target-selection branches verbatim, while defining the
   // damage variables that precede pickKind in attack() explicitly.
