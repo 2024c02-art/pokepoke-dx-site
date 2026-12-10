@@ -68,8 +68,8 @@ const vm = require('node:vm');
     'the VTR Ability must enable full special-effect immunity');
   assert.match(html, /opponentActiveSpecialEffectsIgnored/,
     'the attack resolver must suppress effects aimed at Miyagawa while preserving normal attack damage');
-  assert.match(html, /this\\.ignoresMiyagawaSpecialEffects\\(opp\\.active\\)/,
-    'targeting Abilities must respect Miyagawa special-effect immunity');
+  assert.match(html, /ignoreAllSpecialEffects===true/,
+    'attack and Ability resolution must respect Miyagawa special-effect immunity');
   assert.match(html, /ワザのダメージは通常どおり受ける/,
     'the Ability text must make clear that ordinary attack damage still applies');
   assert.match(html, /let RAID_CARD_ID = "custom_matsumoto_hitotoshii"/,
