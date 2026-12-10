@@ -1,0 +1,105 @@
+'use strict';
+
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+
+(async () => {
+  const {
+    calculateMiyagawaWasshoiDamage,
+    shouldMiyagawaAkannBlock,
+    specialConditionCoinSucceeded,
+    patchMiyagawaRaidBoss
+  } = await import('../functions/miyagawa-raid-boss.mjs');
+  const { HTML_RUNTIME_PATCHES } = await import('../scripts/pages-runtime-patches.mjs');
+
+  assert.equal(calculateMiyagawaWasshoiDamage(50, 0), 50,
+    'the first Wasshoi use must deal 50 damage');
+  assert.equal(calculateMiyagawaWasshoiDamage(50, 1), 100,
+    'the second Wasshoi use must double to 100 damage');
+  assert.equal(calculateMiyagawaWasshoiDamage(50, 2), 200,
+    'the third Wasshoi use must stack again to 200 damage');
+  assert.equal(calculateMiyagawaWasshoiDamage(50, 3), 400,
+    'Wasshoi damage doubling must continue to stack');
+  assert.throws(() => calculateMiyagawaWasshoiDamage(-1, 0), /non-negative/,
+    'negative base damage must be rejected');
+  assert.throws(() => calculateMiyagawaWasshoiDamage(50, 1.5), /integer/,
+    'fractional use counts must be rejected');
+
+  assert.equal(shouldMiyagawaAkannBlock([false, false]), true,
+    'Akann must block attacks only when both coin tosses are tails');
+  assert.equal(shouldMiyagawaAkannBlock([true, false]), false,
+    'one heads result must prevent the attack lock');
+  assert.equal(shouldMiyagawaAkannBlock([false, true]), false,
+    'a heads result on the second toss must prevent the attack lock');
+  assert.equal(shouldMiyagawaAkannBlock([true, true]), false,
+    'two heads results must prevent the attack lock');
+  assert.throws(() => shouldMiyagawaAkannBlock([false]), /exactly two/,
+    'Akann must require exactly two coin results');
+  assert.equal(specialConditionCoinSucceeded(true), true);
+  assert.equal(specialConditionCoinSucceeded(false), false);
+
+  const source = fs.readFileSync('index.html', 'utf8');
+  let html = source;
+  for (const [name, applyPatch] of HTML_RUNTIME_PATCHES) {
+    const next = applyPatch(html);
+    assert.equal(typeof next, 'string', name + ' must return HTML text');
+    assert.notEqual(next, html, name + ' must apply its registered runtime patch');
+    html = next;
+  }
+
+  assert.equal(HTML_RUNTIME_PATCHES.length, 60,
+    'the production runtime registry must contain all 60 required patches');
+  assert.match(html, /custom_miyagawa_daikou/,
+    'the custom Miyagawa boss card must be registered in the card catalogue');
+  assert.match(html, /name: "宮川大好"/,
+    'the raid boss card must display its requested name');
+  assert.match(html, /hp: 300/,
+    'the raid boss card must have 300 base HP');
+  assert.match(html, /name: "わっしょーい"/,
+    'the Miyagawa card must contain Wasshoi');
+  assert.match(html, /name: "兄さん…"/,
+    'the Miyagawa card must contain Niisan');
+  assert.match(html, /name: "あかーん"/,
+    'the Miyagawa card must contain the Akann Ability');
+  assert.match(html, /let RAID_CARD_ID = "custom_matsumoto_hitotoshii"/,
+    'the raid boss selection must support changing the shared boss ID');
+  assert.match(html, /raidBossCardId: this\.state\.bossCardId \|\| RAID_CARD_ID/,
+    'the co-op battle must pass the selected boss ID into each client battle');
+  assert.match(html, /state\.bossCardId = RAID_CARD_ID/,
+    'the selected boss ID must be synchronized from the host');
+  assert.match(html, /this\.raidConfig\.bossCardId/,
+    'the solo raid battle must instantiate the selected boss card');
+  assert.match(html, /miyagawaWasshoiUses/,
+    'Wasshoi use count must persist on the boss instance for stacking');
+  assert.match(html, /miyagawaNextDamageReduction/,
+    'Niisan must store a one-hit damage reduction on the boss');
+  assert.match(html, /miyagawaAkannUntilTurn/,
+    'Akann must be represented as a visible temporary special condition');
+  assert.match(html, /applyMiyagawaAkann/,
+    'the Miyagawa Ability must resolve during solo and co-op boss turns');
+  assert.match(html, /const heads = Math\.random\(\) < 0\.5/,
+    'all recognized Special Conditions must use a 50-percent application toss');
+  assert.match(html, /playCoinTossSequence/,
+    'coin toss results must use the animated coin sequence');
+  assert.match(html, /ねむり回復判定/,
+    'Asleep recovery must show the coin animation');
+  assert.match(html, /やけど回復判定/,
+    'Burned recovery must show the coin animation');
+  assert.match(html, /こんらん判定/,
+    'Confused attack checks must show the coin animation');
+  assert.equal(patchMiyagawaRaidBoss(html), html,
+    'the Miyagawa raid patch must be idempotent after the production chain');
+
+  const scriptStart = html.indexOf('<script>') + '<script>'.length;
+  const scriptEnd = html.lastIndexOf('</script>');
+  assert.ok(scriptStart >= '<script>'.length && scriptEnd > scriptStart,
+    'the final app script must remain present');
+  assert.doesNotThrow(() => new vm.Script(html.slice(scriptStart, scriptEnd)),
+    'the final ordered Pages app script must remain syntactically valid');
+
+  console.log('Miyagawa Daikou raid boss and special-condition coin regressions passed.');
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
