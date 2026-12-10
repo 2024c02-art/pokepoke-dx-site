@@ -55,6 +55,7 @@ import { patchMatsumotoRaidCoopBattle } from '../functions/matsumoto-raid-coop-b
 import { patchMatsumotoRaidBerryItems } from '../functions/matsumoto-raid-berry-items.mjs';
 import { patchMatsumotoRaidHostDisconnect } from '../functions/matsumoto-raid-host-disconnect.mjs';
 import { patchMatsumotoRaidParticipantDisconnect } from '../functions/matsumoto-raid-player-disconnect.mjs';
+import { patchHourglassPointConversion } from '../functions/hourglass-point-conversion.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -113,5 +114,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['Matsumoto Raid co-op battle', patchMatsumotoRaidCoopBattle],
     ['Matsumoto Raid dual berry equipment', patchMatsumotoRaidBerryItems],
     ['Matsumoto Raid host disconnect recovery', patchMatsumotoRaidHostDisconnect],
-    ['Matsumoto Raid participant disconnect recovery', patchMatsumotoRaidParticipantDisconnect]
+    ['Matsumoto Raid participant disconnect recovery', patchMatsumotoRaidParticipantDisconnect],
+    ['hourglass to pack-points conversion', patchHourglassPointConversion]
   ];
