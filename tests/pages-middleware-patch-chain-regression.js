@@ -144,8 +144,8 @@ const vm=require('node:vm');
     'the static patch registry must preserve attack target selection when attack status is guarded');
   assert.ok(registry.includes('patchBenchDamageFormula'),
     'the static patch registry must retain the exclusive Bench damage formula correction');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,59,
-    'the static patch registry must retain all 59 runtime patches');
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,60,
+    'the static patch registry must retain all 60 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
   assert.ok(generator.includes('HTML_RUNTIME_PATCHES'),
@@ -192,7 +192,7 @@ const vm=require('node:vm');
     () => new vm.Script(fullyPatchedHtml.slice(appScriptStart, appScriptEnd), { filename: 'fully-patched-pages-app.js' }),
     'the exact production runtime patch chain must generate syntactically valid application JavaScript'
   );
-  assert.equal(HTML_RUNTIME_PATCHES.length, 59,
+  assert.equal(HTML_RUNTIME_PATCHES.length, 60,
     'the regression suite must exercise all 59 deployed runtime patches');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
     'the full registry must include working previous-evolution attack selection');

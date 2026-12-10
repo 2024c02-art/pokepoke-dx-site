@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { HTML_RUNTIME_PATCHES } from './pages-runtime-patches.mjs';
 
-const EXPECTED_RUNTIME_PATCH_COUNT = 59;
+const EXPECTED_RUNTIME_PATCH_COUNT = 60;
 const sourceHtmlPath = new URL('../index.html', import.meta.url);
 const htmlPath = new URL('../index-static.html', import.meta.url);
 const routesPath = new URL('../_routes.json', import.meta.url);
