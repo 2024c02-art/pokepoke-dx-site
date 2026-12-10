@@ -76,8 +76,11 @@ const assert=require('node:assert/strict');
     assert.equal(availability.call(game,'player',active,atk).ok,true,id+' production availability gate allows attack');
   }
 
-  const attackMethod=method(html,'attack',
-    '\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
+  const attackStart=html.indexOf('\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
+  assert.ok(attackStart>=0,'production attack method exists');
+  // Read from the exact class method start. A nested object-method terminator can
+  // occur before the attack resolver branches, so do not truncate on indentation.
+  const attackMethod=html.slice(attackStart);
   const selectionStart=attackMethod.indexOf('        const genericBenchDamage=');
   const selectionEnd=attackMethod.indexOf('        if(atk.genericEffect?.discardHandCardOrFail)',selectionStart);
   assert.ok(selectionStart>=0&&selectionEnd>selectionStart,'production attack target-selection code exists');
