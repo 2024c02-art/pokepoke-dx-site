@@ -127,7 +127,7 @@ export function patchMiyagawaRaidBoss(html) {
 
   const coinPatches = [
     ['let coinHeads=0, coinRolls=0;', 'let coinHeads=0, coinRolls=0, coinResults=[];', 'attack coin outcome tracking'],
-    ['while(coinRolls<10&&!tails){coinRolls++;if(Math.random()<0.5)coinHeads++;else tails=true;}', 'while(coinRolls<10&&!tails){coinRolls++;const heads=Math.random()<0.5;coinResults.push(heads);if(heads)coinHeads++;else tails=true;}', 'coin-until-tails result tracking'],
+    ['while(!tails){coinRolls++;if(Math.random()<0.5)coinHeads++;else tails=true;}', 'while(!tails){coinRolls++;const heads=Math.random()<0.5;coinResults.push(heads);if(heads)coinHeads++;else tails=true;}', 'coin-until-tails result tracking'],
     ['for(let coin=0;coin<coinRolls;coin++) if(Math.random()<0.5) coinHeads++;', 'for(let coin=0;coin<coinRolls;coin++){const heads=Math.random()<0.5;coinResults.push(heads);if(heads)coinHeads++;}', 'fixed coin-count result tracking'],
     ["if(heads)this.applySpecialCondition(opp.active,'Paralyzed');", "this.queueMiyagawaCoinToss('マヒ付与判定','オモテならマヒ状態になる！',[heads],[heads?'オモテ！マヒ状態になった！':'ウラ！マヒ状態にならない！']);if(heads)this.applySpecialCondition(opp.active,'Paralyzed',true);", 'evolution Paralyzed coin animation without duplicate chance'],
     ["const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;if(heads){this.applySpecialCondition(opp.active,ge.status);", "const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;if(ge.action==='applyOpponentStatusIfHeads')this.queueMiyagawaCoinToss('特性の状態付与判定','オモテなら特殊状態になる！',[heads],[heads?'オモテ！効果が発動！':'ウラ！効果は発動しない！']);if(heads){this.applySpecialCondition(opp.active,ge.status,ge.action==='applyOpponentStatusIfHeads');", 'coin-gated Ability status application'],
