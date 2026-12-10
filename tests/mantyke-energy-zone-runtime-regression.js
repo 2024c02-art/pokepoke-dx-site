@@ -3,7 +3,8 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 (async()=>{
   const {HTML_RUNTIME_PATCHES}=await import('../scripts/pages-runtime-patches.mjs');
-  let html=fs.readFileSync('index.html','utf8');
+  const source=fs.readFileSync('index.html','utf8');
+  let html=source;
   for(const [name,apply] of HTML_RUNTIME_PATCHES){
     const next=apply(html);
     assert.equal(typeof next,'string',name+' returns HTML');
