@@ -108,23 +108,27 @@ const assert=require('node:assert/strict');
     'const hasExplicitAttackChoice=!!choice&&Object.keys(choice).some(key=>key!==\'attackStatusResolved\');\n'+
     selectionSource+'\nreturn choice;\n};'
   )(CARD_MAP,ui,()=> 'ざぶざぶトス');
-  const resolverAttackStart=source.indexOf('\n      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
-  assert.ok(resolverAttackStart>=0,'raw production attack method exists');
-  const resolverMethod=source.slice(resolverAttackStart);
-  const effectStart=resolverMethod.indexOf('if(ge.attachEnergyFromZone>0){');
-  const effectEnd=resolverMethod.indexOf('if(ge.moveEnergyToBench',effectStart);
-  assert.ok(effectStart>=0&&effectEnd>effectStart,'production Energy Zone resolver exists');
-  const effectSource=resolverMethod.slice(effectStart,effectEnd);
-  assert.ok(html.includes(effectSource),
-    'the Pages runtime patches must preserve the production Energy Zone resolver');
+  const effectStart=html.indexOf(
+    'if(ge.attachEnergyFromZone>0&&this.shouldApplyCoinEnergyAttachment(ge,coinHeads)){'
+  );
+  const effectEnd=html.indexOf('if(ge.moveEnergyToBench',effectStart);
+  assert.ok(effectStart>=0&&effectEnd>effectStart,
+    'production Energy Zone resolver exists after all Pages runtime patches');
+  const effectSource=html.slice(effectStart,effectEnd);
   function resolveEffect(board,choice,side){
     const logs=[];
-    const run=new Function('ge','s','choice','side','CARD_MAP','TYPE_META','getCardDisplayName','ui',
-      'return function(){'+effectSource+'\n};')(
+    const run=new Function('ge','s','choice','side','CARD_MAP','TYPE_META','getCardDisplayName','ui','coinHeads',
+      'return function(){'+effectSource+'\\n};')(
       atk.genericEffect,board,choice,side,CARD_MAP,{Water:{code:'水'}},
-      card=>card?.name||'ポケモン',ui
+      card=>card?.name||'ポケモン',ui,null
     );
-    run.call({nightmareAura(){},log(message){logs.push(message);}});
+    run.call({
+      nightmareAura(){},
+      shouldApplyCoinEnergyAttachment(effect,heads){
+        return effect?.coinAttachEnergyFromZoneOnHeads!==true||Number(heads)>0;
+      },
+      log(message){logs.push(message);}
+    });
     return logs;
   }
   function createBattle(side,id,board){
