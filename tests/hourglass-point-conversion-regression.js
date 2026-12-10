@@ -27,7 +27,7 @@ const fs = require('node:fs');
   const invalidSet = { hourglass: 100, packPointsByExpansion: {} };
   assert.throws(() => convertHourglassToPackPoints(invalidSet, 'unknown', 1, validSets), /交換先/);
   assert.equal(invalidSet.hourglass, 100);
-  const capped = { hourglass: 24, packPointsByExpansion: { a1: 9999995 } };
+  const capped = { hourglass: 24, packPointsByExpansion: { a1: 9999996 } };
   assert.throws(() => convertHourglassToPackPoints(capped, 'a1', 1, validSets), /上限/);
   assert.equal(capped.hourglass, 24, 'point-cap failure must not consume hourglass');
 
