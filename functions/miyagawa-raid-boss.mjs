@@ -141,7 +141,7 @@ export function patchMiyagawaRaidBoss(html) {
   }
   patched = replaceExactlyOnce(patched,
     'const opponentActiveProtected=this.isAttackProtected(opp.active);',
-    'const opponentActiveProtected=this.isAttackProtected(opp.active);\\n        const opponentActiveSpecialEffectsIgnored=opponentActiveProtected||CARD_MAP[opp.active?.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true;',
+    'const opponentActiveProtected=this.isAttackProtected(opp.active);\n        const opponentActiveSpecialEffectsIgnored=opponentActiveProtected||CARD_MAP[opp.active?.cardId]?.ability?.genericEffect?.ignoreAllSpecialEffects===true;',
     'Miyagawa universal special-effect immunity gate');
 
   const specialGateCount = patched.split('!opponentActiveProtected&&').length - 1;
