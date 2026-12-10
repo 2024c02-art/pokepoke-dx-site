@@ -9,6 +9,7 @@ const vm = require('node:vm');
     calculateMiyagawaWasshoiDamage,
     shouldMiyagawaAkannBlock,
     specialConditionCoinSucceeded,
+    miyagawaIgnoresSpecialCondition,
     patchMiyagawaRaidBoss
   } = await import('../functions/miyagawa-raid-boss.mjs');
   const { HTML_RUNTIME_PATCHES } = await import('../scripts/pages-runtime-patches.mjs');
@@ -39,6 +40,13 @@ const vm = require('node:vm');
   assert.equal(specialConditionCoinSucceeded(true), true);
   assert.equal(specialConditionCoinSucceeded(false), false);
 
+  for (const condition of ['Poisoned', 'Burned', 'Asleep', 'Paralyzed', 'Confused']) {
+    assert.equal(miyagawaIgnoresSpecialCondition(condition), true,
+      condition + ' must be ignored by Miyagawa VTR Ability');
+  }
+  assert.equal(miyagawaIgnoresSpecialCondition('Healthy'), false,
+    'non-special-condition values must not be classified as Special Conditions');
+
   const source = fs.readFileSync('index.html', 'utf8');
   let html = source;
   for (const [name, applyPatch] of HTML_RUNTIME_PATCHES) {
@@ -65,7 +73,17 @@ const vm = require('node:vm');
   assert.match(html, /ということでVTRいきましょか/,
     'the Miyagawa card must display the VTR special-effect immunity Ability');
   assert.match(html, /ignoreAllSpecialEffects/,
-    'the VTR Ability must enable full special-effect immunity');
+    'the existing VTR Ability must continue to suppress special effects');
+  assert.match(html, /name: 'ということで次のVTRいきましょか…'/,
+    'the Miyagawa card must include the new separately named VTR Ability');
+  assert.match(html, /preventSpecialConditions: true/,
+    'the new VTR Ability must enable explicit Special Condition immunity');
+  assert.match(html, /ownEffect\.ignoreAllSpecialEffects \|\| ownEffect\.preventSpecialConditions/,
+    'the Special Condition resolver must enforce the explicit immunity flag');
+  assert.match(html, /どく・やけど・ねむり・マヒ・こんらんのすべての特殊状態を無視し、受けない/,
+    'the new Ability text must list all five Special Conditions');
+  assert.match(html, /ということで次のVTRいきましょか…/,
+    'the runtime must log the new VTR Ability when a condition is blocked');
   assert.match(html, /opponentActiveSpecialEffectsIgnored/,
     'the attack resolver must suppress effects aimed at Miyagawa while preserving normal attack damage');
   assert.match(html, /ignoreAllSpecialEffects===true/,
