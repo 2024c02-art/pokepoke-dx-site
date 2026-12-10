@@ -90,6 +90,7 @@ const assert=require('node:assert/strict');
   // Keep the production target-selection branches verbatim, while defining the
   // damage variables that precede pickKind in attack() explicitly.
   const selectionSource=[
+    'const genericHealOwnPokemonTarget=Number(atk.genericEffect?.healOwnPokemonTarget||0);',
     'const genericBenchDamage=Number(atk.genericEffect?.benchDamage||0);',
     'const genericOpponentPokemonDamage=Number(atk.genericEffect?.opponentPokemonDamage||atk.genericEffect?.opponentPokemonDamagePerEnergy||0);',
     'const genericSelfPokemonDamageTarget=Number(atk.genericEffect?.selfPokemonDamageTarget||0);',
