@@ -146,7 +146,7 @@ export function patchMiyagawaRaidBoss(html) {
     'Akann field badge');
   const scriptClose = patched.lastIndexOf('</script>');
   if (scriptClose < 0) throw new Error('Could not find the final inline app script closing tag.');
-  patched = patched.slice(0, scriptClose) + RUNTIME_SCRIPT + '\n' + PATCH_MARKER + '\n' + patched.slice(scriptClose);
+  patched = patched.slice(0, scriptClose) + RUNTIME_SCRIPT + '\n/* ' + PATCH_MARKER + ' */\n' + patched.slice(scriptClose);
   return patched;
 }
 
