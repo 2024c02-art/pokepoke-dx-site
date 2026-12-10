@@ -28,7 +28,7 @@ export function patchMatsumotoRaidSoloBattle(html) {
       '    const allReady = this.players.length >= (this.mode === "solo" ? 1 : 2) && this.players.length <= 4 && this.players.every(item => item.connected && item.ready);',
       '    const startButton = document.getElementById("raid-start-button");',
       '    if (this.mode === "solo") {',
-      '      if (readiness) readiness.textContent = self?.ready ? "ソロ挑戦の準備が完了しました。松本等しいに挑戦できます。" : "デッキを選んで準備完了にすると、ソロレイドを開始できます。";',
+      '      if (readiness) readiness.textContent = self?.ready ? "ソロ挑戦の準備が完了しました。選択したレイドボスに挑戦できます。" : "デッキを選んで準備完了にすると、ソロレイドを開始できます。";',
       '      if (startButton) { startButton.disabled = self?.ready !== true; startButton.textContent = "ソロレイドを開始"; startButton.className = "w-full py-3 rounded-xl " + (self?.ready ? "bg-violet-700 hover:bg-violet-800 text-white" : "bg-slate-300 text-slate-500 cursor-not-allowed") + " font-black text-xs"; }',
       '    } else {',
       '      if (readiness) readiness.textContent = allReady ? "全員の準備が完了しました。協力レイドの戦闘エンジンは次工程で接続します。" : "全員が準備完了になると開始条件を満たします。協力レイド戦闘は次工程で実装します。";',
@@ -123,7 +123,7 @@ export function patchMatsumotoRaidSoloBattle(html) {
     patched,
     "        if (this.mode === 'ranked') { mb.textContent = 'オンラインレート戦'; mb.className = 'px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-black shrink-0'; }",
     [
-      "        if (this.mode === 'raid') { mb.textContent = '松本レイド戦（ソロ）'; mb.className = 'px-2.5 py-0.5 rounded-full bg-violet-700 text-white font-black shrink-0'; }",
+      "        if (this.mode === 'raid') { mb.textContent = 'レイド戦（ソロ）'; mb.className = 'px-2.5 py-0.5 rounded-full bg-violet-700 text-white font-black shrink-0'; }",
       "        else if (this.mode === 'ranked') { mb.textContent = 'オンラインレート戦'; mb.className = 'px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-black shrink-0'; }"
     ].join('\n'),
     'raid battle mode badge'
@@ -172,7 +172,7 @@ export function patchMatsumotoRaidSoloBattle(html) {
   patched = replaceExactlyOnce(
     patched,
     "            this.endMatch('player',this.p.points>=playerVictoryTarget?playerVictoryTarget+'ポイント先取しました！':'相手の場にポケモンがいなくなりました！');",
-    "            this.endMatch('player',this.raidConfig ? '松本等しいを倒した！レイド成功！' : this.p.points>=playerVictoryTarget?playerVictoryTarget+'ポイント先取しました！':'相手の場にポケモンがいなくなりました！');",
+    "            this.endMatch('player',this.raidConfig ? 'レイドボスを倒した！レイド成功！' : this.p.points>=playerVictoryTarget?playerVictoryTarget+'ポイント先取しました！':'相手の場にポケモンがいなくなりました！');",
     'raid boss knockout win reason'
   );
   patched = replaceExactlyOnce(

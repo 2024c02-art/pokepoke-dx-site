@@ -119,6 +119,11 @@ const assert = require('node:assert/strict');
   const source = fs.readFileSync('index.html', 'utf8');
   const patched = patchMatsumotoRaidCoopBattle(source);
   assert.notEqual(patched, source, 'the co-op battle patch must modify the source HTML');
+  assert.match(patched, /レイド協力戦/, 'the co-op toolbar must use a generic raid title');
+  assert.match(patched, /レイド戦（協力）/, 'the co-op battle badge must use the generic raid mode name');
+  assert.match(patched, /選択したレイドボスに挑戦できます。/, 'co-op readiness copy must refer to the selected boss');
+  assert.match(patched, /レイドボスを倒した！協力レイド成功！/, 'co-op success copy must be boss-neutral');
+  assert.doesNotMatch(patched, /松本レイド協力戦|松本レイド戦（協力）|松本等しいに挑戦できます。|松本等しいを倒した！協力レイド成功！/, 'co-op UI must not use Matsumoto as the raid mode name');
   assert.match(patched, /id="raid-coop-toolbar"/,
     'the battle screen must contain the co-op status and order toolbar');
   assert.match(patched, /matsumotoRaidCoop\.confirmTurnOrder/,

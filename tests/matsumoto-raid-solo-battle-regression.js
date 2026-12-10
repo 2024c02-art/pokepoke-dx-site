@@ -14,6 +14,10 @@ const assert = require('node:assert/strict');
   const patched = patchMatsumotoRaidSoloBattle(withLobby);
 
   assert.notEqual(patched, withLobby, 'solo raid patch must modify the lobby and battle runtime');
+  assert.match(patched, /レイド戦（ソロ）/, 'the solo battle badge must use the generic raid mode name');
+  assert.match(patched, /選択したレイドボスに挑戦できます。/, 'solo readiness text must refer to the selected boss, not Matsumoto specifically');
+  assert.match(patched, /レイドボスを倒した！レイド成功！/, 'solo success text must be boss-neutral');
+  assert.doesNotMatch(patched, /松本レイド戦（ソロ）|松本等しいに挑戦できます。|松本等しいを倒した！レイド成功！/, 'solo UI must not retain Matsumoto-specific mode copy');
   assert.match(patched, /matsumotoRaid\.startSoloBattle\(\)/, 'solo start button must call the solo battle launcher');
   assert.match(patched, /ソロレイドを開始/, 'solo start control must be labeled clearly');
   assert.match(patched, /startButton\.disabled = self\?\.ready !== true/, 'solo combat must require the player to mark ready');
