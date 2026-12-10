@@ -145,7 +145,7 @@ export function patchMiyagawaRaidBoss(html) {
     "let conditionHtml=[...(inst.statusEffects||[]),...(inst.status?[inst.status]:[])].map(status=>conditionLabels[status]?'<span class=\"px-1 py-0.5 rounded bg-slate-900/90 text-white text-[7px] font-black\">'+conditionLabels[status]+'</span>':'').join('');\n        if(Number(inst.miyagawaAkannUntilTurn||0)>=this.turn)conditionHtml+='<span class=\"px-1 py-0.5 rounded bg-amber-500 text-white text-[7px] font-black\">あかーん</span>';",
     'Akann field badge');
   const scriptClose = patched.lastIndexOf('</script>');
-  if (scriptClose < 0 || patched.indexOf('</script>') !== scriptClose) throw new Error('Expected one final inline app script closing tag.');
+  if (scriptClose < 0) throw new Error('Could not find the final inline app script closing tag.');
   patched = patched.slice(0, scriptClose) + RUNTIME_SCRIPT + '\n' + PATCH_MARKER + '\n' + patched.slice(scriptClose);
   return patched;
 }
