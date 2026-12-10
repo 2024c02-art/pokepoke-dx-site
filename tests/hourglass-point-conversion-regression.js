@@ -2,6 +2,7 @@
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const vm = require('node:vm');
 
 (async () => {
   const { convertHourglassToPackPoints, patchHourglassPointConversion } = await import('../functions/hourglass-point-conversion.mjs');
@@ -37,6 +38,11 @@ const fs = require('node:fs');
 
   const html = fs.readFileSync('index.html', 'utf8');
   const patched = patchHourglassPointConversion(html);
+  const scriptStart = patched.indexOf('<script>') + '<script>'.length;
+  const scriptEnd = patched.lastIndexOf('</script>');
+  assert.ok(scriptStart >= '<script>'.length && scriptEnd > scriptStart, 'the inline app script must exist');
+  assert.doesNotThrow(() => new vm.Script(patched.slice(scriptStart, scriptEnd), { filename: 'patched-hourglass-app.js' }),
+    'the complete patched app script must parse before deployment');
   assert.equal(patchHourglassPointConversion(patched), patched, 'the patch must be idempotent');
   assert.match(patched, /hourglass-point-conversion-panel/, 'the conversion panel must be inserted into the deck screen');
   assert.match(patched, /window\.hourglassPointConverter\.init\(\)/, 'the converter must initialize after account data loads');

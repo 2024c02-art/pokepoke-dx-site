@@ -2,6 +2,7 @@
 
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
+const vm=require('node:vm');
 
 (async()=>{
   const patches=[
@@ -182,6 +183,15 @@ const assert=require('node:assert/strict');
   }
   assert.deepEqual(skippedRuntimePatches, [],
     'all runtime patches must apply in the exact deployed Pages order');
+
+  const appScriptStart = fullyPatchedHtml.indexOf('<script>') + '<script>'.length;
+  const appScriptEnd = fullyPatchedHtml.lastIndexOf('</script>');
+  assert.ok(appScriptStart >= '<script>'.length && appScriptEnd > appScriptStart,
+    'the fully patched app must contain its inline application script');
+  assert.doesNotThrow(
+    () => new vm.Script(fullyPatchedHtml.slice(appScriptStart, appScriptEnd), { filename: 'fully-patched-pages-app.js' }),
+    'the exact production runtime patch chain must generate syntactically valid application JavaScript'
+  );
   assert.equal(HTML_RUNTIME_PATCHES.length, 59,
     'the regression suite must exercise all 59 deployed runtime patches');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
