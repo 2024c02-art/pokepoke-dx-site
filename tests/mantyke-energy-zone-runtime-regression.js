@@ -109,6 +109,7 @@ const assert=require('node:assert/strict');
     'const hasExplicitAttackChoice=!!choice&&Object.keys(choice).some(key=>key!==\'attackStatusResolved\');\n'+
     selectionSource+'\nreturn choice;\n};'
   )(CARD_MAP,ui,()=> 'ざぶざぶトス');
+  const resolveSingleTarget=new Function('return ({'+method(html,'resolveAttackChoice')+'}).resolveAttackChoice;')();
   const effectStart=html.indexOf(
     'if(ge.attachEnergyFromZone>0&&this.shouldApplyCoinEnergyAttachment(ge,coinHeads)){'
   );
@@ -134,6 +135,7 @@ const assert=require('node:assert/strict');
   }
   function createBattle(side,id,board){
     return {sessionId:1,pendingAttackChoice:null,actionLocked:false,render(){},
+      resolveTarget(target,targetIndex=null){return resolveSingleTarget.call(this,target,targetIndex);},
       attack(requestSide,index,copied=null,choice=null){
         assert.equal(requestSide,side);
         assert.equal(index,0);
@@ -156,7 +158,11 @@ const assert=require('node:assert/strict');
     const board={active,bench:[evolved,basic],energyTypes:['Water']};
     const battle=createBattle('player',runtimeId,board);
     const choice=battle.attack('player',0);
-    assert.deepEqual(choice,{bench:1},id+' selects the Benched Basic, not the evolved target');
+    assert.equal(choice,undefined,id+' opens a single-Bench target prompt');
+    assert.ok(battle.pendingAttackChoice,id+' waits for player target choice');
+    assert.match(uiState.body,/\\[basic_fire\\]/,id+' offers the eligible Benched Basic');
+    assert.doesNotMatch(uiState.body,/\\[stage_one\\]/,id+' excludes evolved Bench Pokémon');
+    battle.resolveTarget(1);
     assert.deepEqual(basic.energies,['Water'],id+' attaches one Water Energy to a non-Water Basic');
     assert.deepEqual(evolved.energies,[],id+' does not target an evolved Pokémon');
     assert.deepEqual(active.energies,[],id+' never attaches to the Active Pokémon');
@@ -201,7 +207,8 @@ const assert=require('node:assert/strict');
       'missing Water in Energy Zone is not an attack-cost restriction');
     const board={active,bench:[{cardId:'basic_fire',energies:[]}],energyTypes:['Fire']};
     const battle=createBattle('player','a4a-023',board);
-    assert.deepEqual(battle.attack('player',0),{bench:0});
+    assert.equal(battle.attack('player',0),undefined);
+    battle.resolveTarget(0);
     assert.deepEqual(board.bench[0].energies,[]);
     assert.equal(uiState.toasts.length,1,'missing Water reports a no-attachment message');
   }
