@@ -171,7 +171,7 @@ function patchKnockoutPointsCoin(source){
   const blockStart="if(card.ability?.genericEffect?.preventOpponentPointsOnKnockoutIfHeads){";
   const blockEnd="            if(attackingSide&&owner===defenderSide){";
   const a=method.indexOf(blockStart),b=method.indexOf(blockEnd,a+blockStart.length);
-  if(a<0||b<0)throw new Error("Could not locate the Knock Out points-prevention effect.");
+  if(a<0||b<0)return source;
   const block=method.slice(a,b);
   if(block.includes("this.rollCoin(owner)"))return source;
   const pattern=/const heads=Math\.random\(\)<0\.5;/;
