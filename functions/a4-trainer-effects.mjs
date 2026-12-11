@@ -176,9 +176,16 @@ export function patchA4TrainerEffects(html) {
 
   patched=replaceExactlyOnce(
     patched,
-    "          opp.active.hp -= damageToApply;\n          this.showDmg(side === 'player' ? 'opp-active' : 'player-active', damageToApply, prev.isWeak);",
-    "          opp.active.hp -= damageToApply;\n          this.resolveA4DarkPendant(side,opp.active);\n          this.showDmg(side === 'player' ? 'opp-active' : 'player-active', damageToApply, prev.isWeak);",
-    "Dark Pendant attack-damage trigger"
+    "        const defendingInst = opp.active;",
+    "        const defendingInst = opp.active;\n        const defendingHpBeforeAttack = Number(defendingInst?.hp||0);",
+    "Dark Pendant pre-attack Active HP snapshot"
+  );
+
+  patched=replaceExactlyOnce(
+    patched,
+    "        this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});",
+    "        if(defendingInst && Number(defendingInst.hp)<defendingHpBeforeAttack) this.resolveA4DarkPendant(side,defendingInst);\n        this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});",
+    "Dark Pendant post-attack damage trigger"
   );
 
   return patched.replace("</body>", PATCH_MARKER+"\n</body>");
