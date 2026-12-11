@@ -253,7 +253,7 @@ export function patchA4TrainerEffects(html){
     ["        if(ownEffect.preventSpecialConditions||teamConditionGuard||(condition==='Asleep'&&ownEffect.cannotBeAsleep))return false;","        if(ownEffect.preventSpecialConditions||teamConditionGuard||(condition==='Asleep'&&ownEffect.cannotBeAsleep))return false;\n        if(CARD_MAP[inst.tool]?.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')return false;","Steel Apron immunity"]
   ],"Special Condition application");
   patched=patchMethod(patched,"      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {","\n      showDmg(",[
-    ["          opp.active.hp -= damageToApply;","          opp.active.hp -= damageToApply;\n          if(opp.active===defendingInst)this.resolveA4DarkPendant(side,defendingInst);","Dark Pendant attack-damage trigger"]
+    ["          opp.active.hp -= damageToApply;","          opp.active.hp -= damageToApply;\n          if(opp.active===defendingInst&&typeof this.resolveA4DarkPendant==='function')this.resolveA4DarkPendant(side,defendingInst);","Dark Pendant attack-damage trigger"]
   ],"attack damage application");
 
   patched=patchMethod(patched,"      resolveKnockoutBatch({","\n      checkKO(",[
