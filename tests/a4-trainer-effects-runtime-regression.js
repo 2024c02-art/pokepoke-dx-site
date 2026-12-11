@@ -2,6 +2,7 @@
 const fs=require('node:fs');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
+(async()=>{
 const {HTML_RUNTIME_PATCHES}=await import('../scripts/pages-runtime-patches.mjs');
 const {patchCardVerificationPlayability}=require('../functions/card-verification-playability.mjs');
 const source=fs.readFileSync('index.html','utf8');
@@ -204,3 +205,4 @@ mountainBattle.finishA4MountainMan();
 assert.deepEqual(mountainP.deck,['two','one','three'],'Mountain Man must allow the player to reorder the inspected top cards');
 
 console.log('A4 Trainer runtime and all six A4 alternate Trainer print regressions passed.');
+})().catch(error=>{console.error(error);process.exitCode=1;});
