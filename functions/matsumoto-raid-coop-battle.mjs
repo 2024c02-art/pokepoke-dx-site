@@ -19,7 +19,7 @@ export function calculateRaidBossHp(baseHp, playerCount) {
   return scaled;
 }
 
-export function createRaidCoopState(players, bossHp, actionTime = 60) {
+export function createRaidCoopState(players, bossHp, actionTime = 60, openingRoll = Math.random()) {
   if (!Array.isArray(players) || players.length < 2 || players.length > 4) {
     throw new RangeError('A co-op raid requires 2 to 4 players.');
   }
@@ -28,6 +28,9 @@ export function createRaidCoopState(players, bossHp, actionTime = 60) {
   }
   if (!VALID_ACTION_TIMES.includes(Number(actionTime))) {
     throw new RangeError('Unsupported per-player action time.');
+  }
+  if (!Number.isFinite(Number(openingRoll)) || Number(openingRoll) < 0 || Number(openingRoll) >= 1) {
+    throw new RangeError('Opening turn random value must be in [0, 1).');
   }
   const ordered = players
     .map((player, index) => ({
@@ -50,6 +53,7 @@ export function createRaidCoopState(players, bossHp, actionTime = 60) {
   return {
     version: 1,
     phase: 'field-setup',
+    firstTurnSide: Number(openingRoll) < 0.5 ? 'players' : 'boss',
     round: 1,
     bossHp: Number(bossHp),
     bossMaxHp: Number(bossHp),
@@ -135,9 +139,16 @@ export function transferRaidHostState(state, oldHostId, reason = 'voluntary', ra
       next.bossTargetId = living[Math.floor(normalized * living.length)].id;
     }
   } else if (next.phase === 'field-setup' && living.every(player => player.fieldReady)) {
-    next.phase = 'order'; next.round = Math.max(1, Number(next.round) || 1);
-    next.order = living.map(player => player.id); next.turnIndex = -1;
-    next.currentPlayerId = null; next.bossTargetId = null;
+    next.round = Math.max(1, Number(next.round) || 1);
+    next.order = living.map(player => player.id);
+    next.currentPlayerId = null;
+    if (next.firstTurnSide === 'boss') {
+      const normalized = Math.max(0, Math.min(0.999999999, Number(randomValue) || 0));
+      next.phase = 'boss'; next.turnIndex = next.order.length;
+      next.bossTargetId = living[Math.floor(normalized * living.length)].id;
+    } else {
+      next.phase = 'order'; next.turnIndex = -1; next.bossTargetId = null;
+    }
   }
   return next;
 }
@@ -160,7 +171,7 @@ const TOOLBAR = [
 const RUNTIME = [
   '/* Matsumoto Raid coop battle patch v1 */',
   'const matsumotoRaidCoop = {',
-  '  active: false, state: null, localPlayerId: "", localTurnActive: false, bossActionInProgress: false, finalized: false,',
+  '  active: false, state: null, localPlayerId: "", localTurnActive: false, bossActionInProgress: false, finalized: false, openingCoinTossDone: false, openingCoinTossPromise: null,',
   '  actionTimer: null, chat: [], originalStartTurn: battle.startTurn.bind(battle), originalConfirmSetup: battle.confirmSetup.bind(battle), originalEndTurn: battle.endTurn.bind(battle), originalEndMatch: battle.endMatch.bind(battle), originalRender: battle.render.bind(battle),',
   '  clone(value) { return value == null ? value : JSON.parse(JSON.stringify(value)); },',
   '  findPlayer(id) { return this.state?.players?.find(player => player.id === id) || null; },',
@@ -187,9 +198,10 @@ const RUNTIME = [
   '    const deck = matsumotoRaid.validateLocalDeck(); if (!deck) { ui.toast("選択中のデッキを確認してください。"); return; }',
   '    this.state = this.clone(payload.state); this.localPlayerId = matsumotoRaid.playerId; this.active = true; this.finalized = false; this.localTurnActive = false; this.bossActionInProgress = false; this.chat = [];',
   '    battle.startBattle({ mode: "raid", playerCustomDeck: deck.cards, playerEnergyTypes: deck.energies, playerDeckName: deck.name, raidBossHP: this.state.bossMaxHp, raidPlayerCount: this.state.players.length, oppCustomDeck: [], oppEnergies: ["Colorless"], oppName: "松本等しい", cpuDifficulty: "expert", isOnlineP2P: false });',
+  '    this.openingCoinTossDone = false; this.openingCoinTossPromise = playOpeningTurnCoinToss(this.state.firstTurnSide === "players", "松本等しい").catch(error => { console.warn("[Raid opening coin toss] animation failed:", error); }).then(() => { this.openingCoinTossDone = true; if (this.active && this.state && (this.state.phase === "player" || this.state.phase === "boss")) this.applyState(this.state); });',
   '    if (battle.raidConfig) { battle.raidConfig.cooperative = true; battle.raidConfig.playerCount = this.state.players.length; battle.raidConfig.bossHp = this.state.bossMaxHp; }',
   '    const modeBadge = document.getElementById("battle-mode-badge"); if (modeBadge) { modeBadge.textContent = "レイド戦（協力）"; modeBadge.className = "px-2.5 py-0.5 rounded-full bg-violet-700 text-white font-black shrink-0"; }',
-  '    battle.isFirstTurnPlayer = true; battle.currentSide = "raid-wait"; battle.render(); this.renderToolbar();',
+  '    battle.isFirstTurnPlayer = this.state.firstTurnSide === "players"; battle.currentSide = "raid-wait"; battle.render(); this.renderToolbar();',
   '  },',
   '  bindNetworkHandlers() {',
   '    const previousHostHandler = matsumotoRaid.handleHostMessage.bind(matsumotoRaid);',
@@ -233,7 +245,7 @@ const RUNTIME = [
   '    const player = this.findPlayer(senderId); if (!player || (!player.alive && message.type !== "RAID_COOP_ELIMINATED")) return;',
   '    if (message.type === "RAID_COOP_FIELD_READY") {',
   '      player.fieldReady = true;',
-  '      if (this.alivePlayers().every(item => item.fieldReady)) { this.state.phase = "order"; this.state.round = 1; this.state.order = this.alivePlayers().map(item => item.id); this.state.turnIndex = -1; this.state.currentPlayerId = null; }',
+  '      if (this.alivePlayers().every(item => item.fieldReady)) { this.state.round = 1; this.state.order = this.alivePlayers().map(item => item.id); this.state.turnIndex = -1; this.state.currentPlayerId = null; if (this.state.firstTurnSide === "boss") { this.startBossTurn(); return; } this.state.phase = "order"; }',
   '      this.publishState(); return;',
   '    }',
   '    if (message.type === "RAID_COOP_PLAYER_DONE") {',
@@ -275,6 +287,7 @@ const RUNTIME = [
   '    if (activateRaidLocalBattleState(battle, this.state)) { sound.rarePull(); battle.showCutin("BATTLE START!", "ポケモンオープン！バトル開始！"); battle.render(); }',
   '    if (this.state.phase !== "player" && this.state.phase !== "boss") { this.localTurnActive = false; this.bossActionInProgress = false; this.stopActionTimer(); }',
   '    this.renderToolbar(); this.updateWaitBanner();',
+  '    if ((this.state.phase === "player" || this.state.phase === "boss") && this.openingCoinTossDone !== true) return;',
   '    if (this.state.phase === "player" && this.state.currentPlayerId === this.localPlayerId && !this.localTurnActive && this.isAlive(this.localPlayerId)) this.beginPlayerTurn();',
   '    if (this.state.phase === "boss" && this.state.bossTargetId === this.localPlayerId && !this.bossActionInProgress && this.isAlive(this.localPlayerId)) this.beginBossAction();',
   '  },',

@@ -34,6 +34,14 @@ const assert = require('node:assert/strict');
   assert.deepEqual(state.order, ['p1', 'p2', 'p3', 'p4'],
     'initial order must follow the room join order');
   assert.equal(state.phase, 'field-setup');
+  assert.equal(createRaidCoopState(players, 1000, 60, 0.25).firstTurnSide, 'players',
+    'a coin result below 0.5 gives the player team the first turn');
+  assert.equal(createRaidCoopState(players, 1000, 60, 0.5).firstTurnSide, 'boss',
+    'a coin result at the 0.5 boundary gives the boss the first turn');
+  assert.equal(createRaidCoopState(players, 1000, 60, 0.999).firstTurnSide, 'boss',
+    'a coin result above 0.5 gives the boss the first turn');
+  assert.throws(() => createRaidCoopState(players, 1000, 60, 1), /Opening turn random value/,
+    'the shared opening coin result must be in the valid half-open random range');
   assert.equal(state.bossHp, 1000);
   assert.equal(state.actionTime, 60);
 
@@ -102,7 +110,16 @@ const assert = require('node:assert/strict');
   assert.equal(afterHostTargetExit.bossTargetId, 'p3',
     'if the departing host was selected for the boss action, a living player must be selected instead');
 
-  const disconnectedHostState = transferRaidHostState(hostTurnState, 'p1', 'disconnect', 0);
+  const initialBossFirstState = createRaidCoopState(players.slice(0, 3), 500, 60, 0.75);
+  initialBossFirstState.players.forEach(player => { player.fieldReady = true; });
+  const migratedBossFirstState = transferRaidHostState(initialBossFirstState, 'p1', 'disconnect', 0.99);
+  assert.equal(migratedBossFirstState.firstTurnSide, 'boss');
+  assert.equal(migratedBossFirstState.phase, 'boss',
+    'a host disconnect during completed field setup must preserve the shared boss-first coin result');
+  assert.ok(['p2', 'p3'].includes(migratedBossFirstState.bossTargetId),
+    'the boss-first opening action must target a remaining living player after host migration');
+
+    const disconnectedHostState = transferRaidHostState(hostTurnState, 'p1', 'disconnect', 0);
   assert.equal(disconnectedHostState.players.find(player => player.id === 'p1').withdrawn, false,
     'a disconnected host must not be treated as a voluntary withdrawal for reward eligibility');
 
@@ -134,12 +151,20 @@ const assert = require('node:assert/strict');
     'the browser runtime must include the allowed per-player timer values');
   assert.match(patched, /function calculateRaidBossHp\(baseHp, playerCount\)/,
     'the browser runtime must include the doubled shared boss HP calculator');
-  assert.match(patched, /function createRaidCoopState\(players, bossHp, actionTime = 60\)/,
+  assert.match(patched, /function createRaidCoopState\(players, bossHp, actionTime = 60, openingRoll = Math\.random\(\)\)/,
     'the browser runtime must include the co-op shared state initializer');
   assert.match(patched, /function advanceRaidCoopRound\(state\)/,
     'the browser runtime must include the co-op round transition helper');
   assert.match(patched, /function activateRaidLocalBattleState\(battleState, raidState\)/,
     'the browser runtime must include the local setup-to-play transition helper');
+  assert.match(patched, /firstTurnSide: Number\(openingRoll\) < 0\.5 \? 'players' : 'boss'/,
+    'the host must store one shared 50/50 opening-side result');
+  assert.match(patched, /playOpeningTurnCoinToss\(this\.state\.firstTurnSide === "players"/,
+    'every co-op participant must see the same opening coin-toss result');
+  assert.match(patched, /battle\.isFirstTurnPlayer = this\.state\.firstTurnSide === "players"/,
+    'the first-turn energy rule must match the shared coin result');
+  assert.match(patched, /this\.state\.firstTurnSide === "boss"\) \{ this\.startBossTurn\(\); return; \}/,
+    'a boss-first coin result must start with the raid boss action');
   assert.match(patched, /activateRaidLocalBattleState\(battle, this\.state\)/,
     'each client must switch its local battle to play when the host publishes completed field setup');
   assert.match(patched, /updateWaitBanner\(\)/,
