@@ -2,12 +2,14 @@
 
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
+const vm = require('node:vm');
 
 const smokeWorkflow = fs.readFileSync('.github/workflows/pages-smoke.yml', 'utf8');
 const buildWorkflow = fs.readFileSync('.github/workflows/pages-static-html.yml', 'utf8');
 const generator = fs.readFileSync('scripts/generate-pages-html.mjs', 'utf8');
 const deploymentWait = fs.readFileSync('scripts/wait-for-pages-deployment.js', 'utf8');
 const setupGuide = fs.readFileSync('docs/cloudflare-pages-build-setup.md', 'utf8');
+const mantykeSmoke = fs.readFileSync('scripts/smoke-public-mantyke-attack.js', 'utf8');
 
 assert.match(smokeWorkflow, /workflows:\s*\["Validate Cloudflare Pages build"\]/,
   'the public smoke suite must run after the Pages build-validation workflow on main');
@@ -15,9 +17,22 @@ assert.match(smokeWorkflow, /PAGES_EXPECTED_COMMIT: \$\{\{ github\.event\.workfl
   'the smoke workflow must validate the exact source revision that triggered the deployment');
 assert.equal(
   (smokeWorkflow.match(/PAGES_EXPECTED_COMMIT: \$\{\{ github\.event\.workflow_run\.head_sha \}\}/g) || []).length,
-  4,
-  'the deployment wait and all three live browser/API checks must use the same source commit'
+  5,
+  'the deployment wait and all live browser/API checks must use the same source commit'
 );
+assert.ok(
+  smokeWorkflow.includes('Use Splashy Toss in a real Mantyke battle for all three prints') &&
+  smokeWorkflow.includes('run: node scripts/smoke-public-mantyke-attack.js'),
+  'the public Pages smoke workflow must run the Mantyke attack test against the exact deployed commit'
+);
+assert.doesNotThrow(() => new vm.Script(mantykeSmoke, { filename: 'smoke-public-mantyke-attack.js' }),
+  'the deployed Mantyke Playwright smoke script must be valid JavaScript');
+assert.match(mantykeSmoke, /game\.attack\('player', 0\)/,
+  'the Mantyke browser smoke must invoke the real production battle.attack method');
+assert.match(mantykeSmoke, /resolveAttackChoice/,
+  'the Mantyke browser smoke must select a target through the real attack target UI');
+assert.match(mantykeSmoke, /A4a-023[\s\S]*A4a-105[\s\S]*B2-210/,
+  'the Mantyke browser smoke must cover all three exact card prints');
 assert.match(smokeWorkflow, /node scripts\/wait-for-pages-deployment\.js/,
   'live smoke checks must wait for Cloudflare Pages to serve the exact generated commit');
 assert.match(smokeWorkflow, /group: cloudflare-pages-smoke-\$\{\{ github\.event\.workflow_run\.id \}\}/,
