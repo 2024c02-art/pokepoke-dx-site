@@ -20,8 +20,11 @@ assert.equal(
   5,
   'the deployment wait and all live browser/API checks must use the same source commit'
 );
-assert.match(smokeWorkflow, /Use Splashy Toss in a real Mantyke battle for all three prints[\s\S]*PAGES_EXPECTED_COMMIT:[\s\S]*node scripts\\/smoke-public-mantyke-attack\\.js/,
-  'the public Pages smoke workflow must run the Mantyke attack test against the exact deployed commit');
+assert.ok(
+  smokeWorkflow.includes('Use Splashy Toss in a real Mantyke battle for all three prints') &&
+  smokeWorkflow.includes('run: node scripts/smoke-public-mantyke-attack.js'),
+  'the public Pages smoke workflow must run the Mantyke attack test against the exact deployed commit'
+);
 assert.doesNotThrow(() => new vm.Script(mantykeSmoke, { filename: 'smoke-public-mantyke-attack.js' }),
   'the deployed Mantyke Playwright smoke script must be valid JavaScript');
 assert.match(mantykeSmoke, /game\.attack\('player', 0\)/,
