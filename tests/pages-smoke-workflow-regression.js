@@ -17,8 +17,8 @@ assert.match(smokeWorkflow, /PAGES_EXPECTED_COMMIT: \$\{\{ github\.event\.workfl
   'the smoke workflow must validate the exact source revision that triggered the deployment');
 assert.equal(
   (smokeWorkflow.match(/PAGES_EXPECTED_COMMIT: \$\{\{ github\.event\.workflow_run\.head_sha \}\}/g) || []).length,
-  4,
-  'the deployment wait and all three live browser/API checks must use the same source commit'
+  5,
+  'the deployment wait and all live browser/API checks must use the same source commit'
 );
 assert.match(smokeWorkflow, /Use Splashy Toss in a real Mantyke battle for all three prints[\\s\\S]*PAGES_EXPECTED_COMMIT:[\\s\\S]*node scripts\\/smoke-public-mantyke-attack\\.js/,
   'the public Pages smoke workflow must run the Mantyke attack test against the exact deployed commit');
