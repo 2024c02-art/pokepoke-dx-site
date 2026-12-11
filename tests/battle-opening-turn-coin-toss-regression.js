@@ -51,8 +51,8 @@ const assert = require('node:assert/strict');
   assert.equal(patchBattleOpeningTurnCoinToss(patched), patched,
     'the opening coin-toss patch must be idempotent');
 
-  const methodStart = patched.indexOf('\\n      beginBattleAfterSetup() {');
-  const methodEnd = patched.indexOf('\\n      },', methodStart);
+  const methodStart = patched.indexOf('\n      beginBattleAfterSetup() {');
+  const methodEnd = patched.indexOf('\n      },', methodStart);
   assert.ok(methodStart >= 0 && methodEnd > methodStart,
     'the production battle-start method must be present for the integration checks');
   const productionStartMethod = new Function(
