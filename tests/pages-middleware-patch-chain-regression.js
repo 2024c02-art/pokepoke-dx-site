@@ -198,6 +198,8 @@ const vm=require('node:vm');
     'the regression suite must exercise all 61 deployed runtime patches');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
     'the full registry must include working previous-evolution attack selection');
+  assert.ok(fullyPatchedHtml.includes('CPU and raid opening coin toss patch v1'),
+    'the deployed runtime must contain the fair CPU and raid opening coin toss');
   assert.ok(fullyPatchedHtml.includes('attack target choice prompt preservation patch v1'),
     'the full registry must preserve player target prompts after attack-status guards');
   assert.ok(fullyPatchedHtml.includes('Moltres ex three-coin Bench Energy distribution patch v1'),
