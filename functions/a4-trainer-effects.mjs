@@ -120,6 +120,22 @@ const A4_HELPERS=[
 "      },"
 ].join("\n");
 
+function patchAttackCoinCounterFlips(source){
+  const startMarker="      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {";
+  const endMarker="\n      showDmg(";
+  const start=source.indexOf(startMarker),end=source.indexOf(endMarker,start+startMarker.length);
+  if(start<0||end<0)throw new Error("Could not locate the production attack resolver.");
+  const method=source.slice(start,end);
+  const pattern=/if\s*\(\s*Math\.random\(\)\s*<\s*0\.5\s*\)\s*coinHeads\+\+\s*;/g;
+  const matches=[...method.matchAll(pattern)];
+  if(!matches.length){
+    if(method.includes("this.rollCoin(side))coinHeads++"))return source;
+    throw new Error("Could not locate coin-head counter roll expressions in the attack resolver.");
+  }
+  const patchedMethod=method.replace(pattern,"if(this.rollCoin(side))coinHeads++;");
+  return source.slice(0,start)+patchedMethod+source.slice(end);
+}
+
 function patchCheckupCoinFlips(source){
   const startMarker="      resolvePokemonCheckup(nextSide) {";
   const endMarker="\n      startTurn(side) {";
@@ -184,9 +200,8 @@ export function patchA4TrainerEffects(html){
   patched=replaceExactlyOnce(patched,"const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;","const heads=ge.action!=='applyOpponentStatusIfHeads'||this.rollCoin(side);","generic Ability coin");
   patched=patchMethod(patched,"      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {","\n      showDmg(",[
     ["const heads=Math.random()<0.5;","const heads=this.rollCoin(side);","attack state coin",4],
-    ["if(Math.random()<0.5)coinHeads++;","if(this.rollCoin(side))coinHeads++;","continuous-loop coin",1],
-    ["if(Math.random()<0.5) coinHeads++;","if(this.rollCoin(side)) coinHeads++;","fixed-count coin",1],
   ],"attack resolver");
+  patched=patchAttackCoinCounterFlips(patched);
   patched=patchMethod(patched,"      resolveKnockoutBatch({","\n      checkKO(",[
     ["const heads=Math.random()<0.5;","const heads=this.rollCoin(defenderSide);","defender coin",2],
     ["const heads=Math.random()<0.5;","const heads=this.rollCoin(owner);","points coin",1]
