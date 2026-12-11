@@ -152,6 +152,8 @@ const assert = require('node:assert/strict');
     'the host must store one shared 50/50 opening-side result');
   assert.match(patched, /playOpeningTurnCoinToss\(this\.state\.firstTurnSide === "players"/,
     'every co-op participant must see the same opening coin-toss result');
+  assert.match(patched, /battle\.isFirstTurnPlayer = this\.state\.firstTurnSide === "players"/,
+    'the first-turn energy rule must match the shared coin result');
   assert.match(patched, /this\.state\.firstTurnSide === "boss"\) \{ this\.startBossTurn\(\); return; \}/,
     'a boss-first coin result must start with the raid boss action');
   assert.match(patched, /activateRaidLocalBattleState\(battle, this\.state\)/,
