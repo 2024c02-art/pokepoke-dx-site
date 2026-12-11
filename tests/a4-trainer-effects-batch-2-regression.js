@@ -70,7 +70,7 @@ const execTrainer = extractMethod(
     Math.random = () => randomValues[randomIndex++] ?? 0.1;
 
     const fishermanBoard = {
-      hand: ['fisherman'], discard: ['waterA', 'firePokemon', 'waterB', 'waterC'],
+      hand: ['fisherman', 'trainerA'], discard: ['waterA', 'firePokemon', 'waterB', 'waterC'],
       active: { cardId: 'waterA', hp: 60, maxHp: 60, energies: [] }, bench: [],
       deck: [], supporterUsed: false
     };
