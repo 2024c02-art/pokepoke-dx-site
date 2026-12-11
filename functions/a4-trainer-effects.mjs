@@ -230,7 +230,7 @@ export function patchA4TrainerEffects(html){
   ],"single Knock Out resolver");
   patched=addSnapshotCoinState(patched);
 
-  patched=patchMethod(patched,"      async execTrainer(side, hIdx) {","\n      resolveOpponentActiveSwitch(",[
+  patched=patchMethod(patched,"      async execTrainer(side, hIdx) {","\n      resolveIlima(",[
     ["        if(c.subType==='Tool'){","        if(effectId==='t_a4_elemental_switch'){this.beginA4ElementalSwitch(side,hIdx);return;}\n        if(effectId==='t_a4_squirtle_sprinkler'){this.resolveA4SquirtleSprinkler(side,hIdx);return;}\n        if(c.subType==='Tool'){","A4 Item pre-resolution"],
     ["const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool);","const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool&&(effectId!=='t_a4_steel_apron'||CARD_MAP[t.inst.cardId]?.type==='Metal')&&(effectId!=='t_a4_dark_pendant'||CARD_MAP[t.inst.cardId]?.type==='Darkness'));","type restricted A4 Tools"],
     ["        sound.draw();","        sound.draw();\n        if(effectId==='t_a4_silver'&&this.isOnlineP2P&&side==='player'){\n          this.render();this.syncToPeer(false);\n          try{onlineLobby.conn?.send({type:'REMOTE_EFFECT',effect:'a4_silver'});this.beginRemoteChoiceWait('a4_silver');}\n          catch(error){ui.toast('シルバーの効果送信に失敗しました');this.endRemoteChoiceWait();}\n          return;\n        }\n        if(c.subType==='Supporter'&&effectId.startsWith('t_a4_')){await this.resolveA4TrainerSupporter(side,effectId);this.render();if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);return;}","A4 Supporter pre-dispatch"]
