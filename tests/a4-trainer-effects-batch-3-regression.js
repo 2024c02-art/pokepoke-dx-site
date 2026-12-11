@@ -53,7 +53,7 @@ const effectText={
   'A4-201':'自分の場の{F}ポケモンの数ぶん、自分の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。'
 };
 const detailModule=require('../functions/japanese-card-detail-field-patches.mjs');
-const verificationModule=require('../functions/card-verification-playability.mjs');
+const verificationSource=fs.readFileSync('functions/card-verification-playability.mjs','utf8');
 for(const [id,name] of Object.entries(names)){
   assert.ok(source.includes('"'+id+'": {'),id+' must have a distinct Japanese print record');
   assert.ok(source.includes('https://www.pokemontcgpocket.app/ja/card/'+id),
@@ -61,7 +61,7 @@ for(const [id,name] of Object.entries(names)){
   assert.equal(japaneseCardDetailFieldPatches[id]?.nameJa,name,id+' must preserve its exact print name');
   assert.equal(japaneseCardDetailFieldPatches[id]?.cardEffectText,effectText[id],
     id+' must store its Japanese effect text separately');
-  assert.ok(verificationModule.patchCardVerificationPlayability.toString().includes(runtimeIds[id]),
+  assert.ok(verificationSource.includes("'"+id+"':'"+runtimeIds[id]+"'"),
     id+' must have an explicit playable effect ID');
 }
 assert.equal(Object.keys(names).length,17,'all eleven base Trainers and six alternate prints must be checked');
