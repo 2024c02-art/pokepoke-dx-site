@@ -111,6 +111,11 @@ export function patchCardVerificationPlayability(html) {
           "normalize random-hit attack target count separately from hit count"
         ],
         [
+          "if(/エネルギーを1個/.test(jpText)&&/\\b(?:a|an)\\s+\\[[A-Za-z]+\\]\\s*Energy\\b/i.test(enText))enNumbers.unshift('1');",
+          "if(/エネルギーを1個/.test(jpText)&&/\\b(?:a|an)\\s+\\[[A-Za-z]+\\]\\s*Energy\\b/i.test(enText))enNumbers.unshift('1'); if(/ベンチのたねポケモン/.test(jpText)&&/\\b1 of your Benched Basic (?:Pokémon|Pokemon)\\b/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);}",
+          "treat the Japanese singular Bench noun as the same single target stated explicitly in English"
+        ],
+        [
           "if(hasJapaneseAttackList||canCheckJapaneseEffects){",
           "if(hasJapaneseAttackList){",
           "Japanese attack-list completeness must be checked only when a Japanese attack list exists"
