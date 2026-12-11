@@ -86,15 +86,23 @@ function patchA4TrainerEffectsBatch1(html) {
     ],
     "Active Weakness damage calculation");
 
-  patched = patchMethod(patched,
-    "      calcDamagePreview(attInst, atk, defInst, side) {",
-    "\n      resolveMoltresAbility(",
-    [[
-      "            defInst,dmg,attC.type,attC.isEx,!!atk.genericEffect?.ignoreWeakness\n          );",
+  const unifiedPreviewCall="            defInst,dmg,attC.type,attC.isEx,!!atk.genericEffect?.ignoreWeakness\n          );";
+  const directPreviewCall="        const final=this.attackDamageAfterDefenses(defInst,dmg,attC.type,attC.isEx);";
+  if(patched.includes(unifiedPreviewCall)){
+    patched=replaceExactlyOnce(
+      patched,unifiedPreviewCall,
       "            defInst,dmg,attC.type,attC.isEx,!!atk.genericEffect?.ignoreWeakness,side\n          );",
-      "ensure Active damage previews know which side is attacking"
-    ]],
-    "attack damage preview");
+      "Active damage preview attacking-side context"
+    );
+  }else if(patched.includes(directPreviewCall)){
+    patched=replaceExactlyOnce(
+      patched,directPreviewCall,
+      "        const final=this.attackDamageAfterDefenses(defInst,dmg,attC.type,attC.isEx,side);",
+      "direct damage preview attacking-side context"
+    );
+  }else{
+    throw new Error("Could not find a supported damage preview call for Steel Apron.");
+  }
 
   patched = patchMethod(patched,
     "      async execTrainer(side, hIdx) {",
