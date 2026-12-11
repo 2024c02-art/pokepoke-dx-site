@@ -183,8 +183,8 @@ export function patchA4TrainerEffects(html) {
 
   patched=replaceExactlyOnce(
     patched,
-    "        this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});",
-    "        if(defendingInst && Number(defendingInst.hp)<defendingHpBeforeAttack) this.resolveA4DarkPendant(side,defendingInst);\n        this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});",
+    "        this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});\n        if(ge.revealOpponentHand)this.revealOpponentHandForSide(side,opp);",
+    "        if(defendingInst && Number(defendingInst.hp)<defendingHpBeforeAttack) this.resolveA4DarkPendant(side,defendingInst);\n        this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});\n        if(ge.revealOpponentHand)this.revealOpponentHandForSide(side,opp);",
     "Dark Pendant post-attack damage trigger"
   );
 
