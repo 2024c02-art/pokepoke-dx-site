@@ -43,6 +43,7 @@ const vm = require('node:vm');
     assert.equal(resolved.damage, 0, 'Splashy Toss must remain a no-damage attack');
     assert.equal(resolved.damageLabel, '', 'Splashy Toss must not gain a damage label');
     assert.equal(resolved.unsupportedEffect, false, 'Splashy Toss must not be treated as unsupported');
+    assert.equal(resolved.mantykeSplashyTossRuntime, true, 'Splashy Toss must carry its exact-print runtime dispatch tag');
     assert.deepEqual(resolved.cost, [], 'Splashy Toss must remain zero-cost');
   }
 
@@ -88,10 +89,14 @@ const vm = require('node:vm');
     'the actual production attack() path must normalize Mantyke before selecting a Bench target');
   assert.ok(energyResolverAt > targetSelectionAt,
     'the production attack() path must reach the shared Energy Zone resolver after target selection');
-  assert.ok(html.includes("atk.genericEffect?.attachEnergyTarget==='bench'&&!hasExplicitAttackChoice"),
-    'the production player target picker must select a Benched target for Mantyke');
-  assert.ok(html.includes("CARD_MAP[item.inst.cardId]?.stage===atk.genericEffect.attachEnergyPokemonStage"),
-    'the production picker must exclude evolved Pokémon');
+  assert.ok(html.includes("atk.mantykeSplashyTossRuntime===true&&!Object.prototype.hasOwnProperty.call(choice||{},'bench')"),
+    'the production attack dispatcher must explicitly enter Mantyke Bench target selection before resolving damage');
+  assert.ok(html.includes("CARD_MAP[item.inst.cardId]?.stage==='Basic'"),
+    'the direct Mantyke target picker must exclude evolved Pokémon');
+  assert.ok(html.includes("ui.openSelectModal('ざぶざぶトス：エネルギーをつけるベンチのたねポケモンを選択'"),
+    'the production dispatcher must open the Mantyke target modal');
+  assert.ok(html.includes("choice={...(choice||{}),bench:eligibleMantykeTargets[0].index}"),
+    'the CPU path must choose an eligible Basic Bench target before Energy resolution');
   assert.ok(html.includes("s.energyTypes.filter(type=>ge.attachEnergyRandomType"),
     'the shared Energy Zone resolver must check the available Energy type before attaching');
 

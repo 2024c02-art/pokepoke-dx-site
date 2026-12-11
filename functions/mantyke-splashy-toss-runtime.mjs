@@ -1,4 +1,4 @@
-const MARKER = "/* Mantyke Splashy Toss runtime fallback patch v1 */";
+const MARKER = "/* Mantyke Splashy Toss runtime fallback patch v2 */";
 
 export function resolveMantykeSplashyTossAttack(card, attack, attackIndex) {
   if (!card || !attack || Number(attackIndex) !== 0) return attack;
@@ -24,6 +24,7 @@ export function resolveMantykeSplashyTossAttack(card, attack, attackIndex) {
     damage: 0,
     damageLabel: '',
     unsupportedEffect: false,
+    mantykeSplashyTossRuntime: true,
     genericEffect: {
       ...(attack.genericEffect || {}),
       attachEnergyFromZone: 1,
@@ -55,12 +56,41 @@ export function patchMantykeSplashyTossRuntime(html) {
     resolveMantykeSplashyTossAttack.toString() + ';\n' +
     '        let atk = resolveMantykeSplashyTossAttack(attC, declaredAtk, atkIdx);';
 
-  return replaceExactlyOnce(
+  let patched = replaceExactlyOnce(
     html,
     'let atk = declaredAtk;',
     inlineHelper,
     'Mantyke Splashy Toss attack normalization'
   );
+
+  const targetCountLine = "        const multiBenchTargetCount=Math.max(1,Math.min(3,Number(atk.genericEffect?.benchDamageCount||atk.genericEffect?.attachEnergyTargetCount)||1));";
+  const mantykeTargetDispatch = [
+    targetCountLine,
+    "        if(atk.mantykeSplashyTossRuntime===true&&!Object.prototype.hasOwnProperty.call(choice||{},'bench')){",
+    "          const eligibleMantykeTargets=s.bench.map((inst,index)=>({inst,index})).filter(item=>CARD_MAP[item.inst.cardId]?.stage==='Basic');",
+    "          if(!eligibleMantykeTargets.length){",
+    "            choice={...(choice||{}),bench:-1};",
+    "            if(side==='player')ui.toast('ベンチに対象となるたねポケモンがいません');",
+    "          }else if(side==='player'){",
+    "            this.pendingAttackChoice={session:this.sessionId,side,atkIdx,copiedAttackIdx,choice};",
+    "            this.actionLocked=true;",
+    "            const mantykeTargetHtml=eligibleMantykeTargets.map(({inst,index})=>'<div onclick=\"battle.resolveAttackChoice('+index+');ui.closeSelectModal();\" class=\"p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center\">'+ui.renderMiniCard(inst.cardId)+'<span class=\"text-xs font-black text-slate-700 mt-1\">HP '+inst.hp+'/'+inst.maxHp+'・エネ'+inst.energies.length+'</span></div>').join('');",
+    "            this.render();",
+    "            ui.openSelectModal('ざぶざぶトス：エネルギーをつけるベンチのたねポケモンを選択',mantykeTargetHtml,true);",
+    "            return;",
+    "          }else{",
+    "            choice={...(choice||{}),bench:eligibleMantykeTargets[0].index};",
+    "          }",
+    "        }"
+  ].join("\n");
+  patched = replaceExactlyOnce(
+    patched,
+    targetCountLine,
+    mantykeTargetDispatch,
+    'Mantyke Basic Bench target dispatch'
+  );
+
+  return patched;
 }
 
 export { MARKER };
