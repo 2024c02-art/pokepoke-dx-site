@@ -154,5 +154,32 @@ const assert=require('node:assert/strict');
   assert.equal(canUnlock(mismatchCard,'Pokemon',enDetail,attacks,null,'',null),false,
     'a genuine target-side mismatch must remain collection-only');
 
+  // Exercise the actual production Deck Builder Add action, not just the
+  // playability predicate. Each print is tested in its own deck with ownership.
+  const addStart=html.indexOf('      async addCard(id) {');
+  const addEnd=html.indexOf('\\n      removeCard(id)',addStart);
+  assert.ok(addStart>=0&&addEnd>addStart,'production deckBuilder.addCard method exists');
+  const addCard=new Function(
+    'CARD_MAP','CARD_DATA_SUPPLEMENT','ui','countDeckCardIdentity','accountMgr','sound',
+    'return ({'+html.slice(addStart,addEnd)+'\\n}).addCard;'
+  )(
+    Object.fromEntries(registered.map(card=>[card.id,card])),
+    {gameplayLoaded:new Set(['a4a','b2'])},
+    {toast:message=>notices.push(String(message))},
+    (deck,card)=>deck.filter(id=>registered.find(item=>item.id===id)?.deckBuilderNr===card.deckBuilderNr).length,
+    {data:{collection:Object.fromEntries(registered.map(card=>[card.id,1]))}},
+    {draw(){draws++;}}
+  );
+  let draws=0;
+  const notices=[];
+  for(const print of registered){
+    const deck={tempDeck:[],render(){this.renderCount=(this.renderCount||0)+1;}};
+    await addCard.call(deck,print.id);
+    assert.deepEqual(deck.tempDeck,[print.id],print.catalogKey+' actual Add action inserts the card');
+    assert.ok(!notices.some(message=>message.includes('対戦用データ未登録')),
+      print.catalogKey+' must not show the unsupported-card warning');
+  }
+  assert.equal(draws,3,'the real Add action confirms all three supported prints');
+
   console.log('Mantyke A4A-023, A4A-105 and B2-210 now pass production verification and deck-registration gates.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
