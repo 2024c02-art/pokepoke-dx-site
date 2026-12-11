@@ -105,6 +105,7 @@ async function waitForExactDeployment(page) {
           b2: supplement.gameplayLoaded.has('b2'),
           a1: supplement.gameplayLoaded.has('a1')
         },
+        mantykeRuntimePatchIncluded: document.documentElement.innerHTML.includes('Mantyke Splashy Toss runtime fallback patch v1'),
         runtimeAttackSource: String(game.attack).slice(0, 1200)
       };
     }, PRINTS);
@@ -118,6 +119,8 @@ async function waitForExactDeployment(page) {
     }
     assert.deepEqual(initial.loaded, { a4a: true, b2: true, a1: true },
       'the live gameplay shards must be loaded before the real attack is invoked');
+    assert.equal(initial.mantykeRuntimePatchIncluded, true,
+      'the served static HTML must include the Mantyke attack-time fallback in the deployed runtime');
 
     for (const printId of PRINTS) {
       const opened = await page.evaluate(({ printId, basicId, evolvedId, opponentId }) => {
