@@ -3,6 +3,7 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 (async()=>{
   const {HTML_RUNTIME_PATCHES}=await import('../scripts/pages-runtime-patches.mjs');
+  const {resolveMantykeSplashyTossAttack}=await import('../functions/mantyke-splashy-toss-runtime.mjs');
   const source=fs.readFileSync('index.html','utf8');
   let html=source;
   for(const [name,apply] of HTML_RUNTIME_PATCHES){
@@ -39,7 +40,7 @@ const assert=require('node:assert/strict');
   };
   const parsed=parser.attacksFrom.call(parserContext,sourceCard);
   assert.equal(parsed.length,1);
-  const atk=parsed[0];
+  const atk=resolveMantykeSplashyTossAttack({catalogKey:'A4A-023'},parsed[0],0);
   assert.equal(atk.name,'Splashy Toss');
   assert.deepEqual(atk.cost,[]);
   assert.equal(atk.costComplete,true);
