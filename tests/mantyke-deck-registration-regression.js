@@ -159,11 +159,11 @@ const assert=require('node:assert/strict');
   // playability predicate. Each print is tested in its own deck with ownership.
   const deckBuilderHtml=patchCardVerificationPlayability(source);
   const addStart=deckBuilderHtml.indexOf('      async addCard(id) {');
-  const addEnd=deckBuilderHtml.indexOf('\\n      removeCard(id)',addStart);
+  const addEnd=deckBuilderHtml.indexOf('\n      removeCard(id)',addStart);
   assert.ok(addStart>=0&&addEnd>addStart,'production deckBuilder.addCard method exists');
   const addCard=new Function(
     'CARD_MAP','CARD_DATA_SUPPLEMENT','ui','countDeckCardIdentity','accountMgr','sound',
-    'return ({'+deckBuilderHtml.slice(addStart,addEnd)+'\\n}).addCard;'
+    'return ({'+deckBuilderHtml.slice(addStart,addEnd)+'\n}).addCard;'
   )(
     Object.fromEntries(registered.map(card=>[card.id,card])),
     {gameplayLoaded:new Set(['a4a','b2'])},
