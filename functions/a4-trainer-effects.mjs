@@ -85,7 +85,7 @@ const A4_HELPERS=[
 "        this.localBoardRevision++;this.render();this.sendBoardAck({effectDone:'a4_silver'});return true;",
 "      },",
 "      resolveA4Fisherman(side){",
-"        const board=side==='player'?this.p:this.o,session=this.sessionId,wasLocked=this.actionLocked,results=[this.rollCoin(side),this.rollCoin(side),this.rollCoin(side)];",
+"        const board=side==='player'?this.p:this.o,session=this.sessionId,wasLocked=this.actionLocked,results=[this.rollCoin?this.rollCoin(side):Math.random()<0.5,this.rollCoin?this.rollCoin(side):Math.random()<0.5,this.rollCoin?this.rollCoin(side):Math.random()<0.5];",
 "        const messages=results.map((heads,index)=>(index+1)+'回目：'+(heads?'オモテ！水ポケモン回収の対象！':'ウラ。'));this.actionLocked=true;this.render();",
 "        const toss=Promise.resolve(this.a4FishermanCoinTossQueue).catch(()=>{}).then(()=>this.playCoinTossSequence('釣り人のコイントス！','オモテの数だけ水ポケモンを回収する！',results,messages));",
 "        this.a4FishermanCoinTossQueue=toss.catch(error=>{console.warn('[Pokepoke DX] Fisherman coin animation failed:',error);});",
@@ -129,10 +129,13 @@ function patchAttackCoinCounterFlips(source){
   const pattern=/if\s*\(\s*Math\.random\(\)\s*<\s*0\.5\s*\)\s*coinHeads\+\+\s*;/g;
   const matches=[...method.matchAll(pattern)];
   if(!matches.length){
-    if(method.includes("this.rollCoin(side)"))return source;
+    if(method.includes("this.rollCoin(side)")){
+      const compatible=method.replaceAll("this.rollCoin(side)","(this.rollCoin?this.rollCoin(side):Math.random()<0.5)");
+      return source.slice(0,start)+compatible+source.slice(end);
+    }
     throw new Error("Could not locate coin-head counter roll expressions in the attack resolver.");
   }
-  const patchedMethod=method.replace(pattern,"if(this.rollCoin(side))coinHeads++;");
+  const patchedMethod=method.replace(pattern,"if(this.rollCoin?this.rollCoin(side):Math.random()<0.5)coinHeads++;");
   return source.slice(0,start)+patchedMethod+source.slice(end);
 }
 
@@ -146,16 +149,19 @@ function patchCheckupCoinFlips(source){
     const a=method.indexOf(blockStart),b=method.indexOf(blockEnd,a+blockStart.length);
     if(a<0||b<0)throw new Error("Could not locate "+label+" coin-flip block.");
     const body=method.slice(a,b);
-    if(body.includes("this.rollCoin(owner)"))return;
+    if(body.includes("this.rollCoin(owner)")){
+      method=method.slice(0,a)+body.replaceAll("this.rollCoin(owner)","(this.rollCoin?this.rollCoin(owner):Math.random()<0.5)")+method.slice(b);
+      return;
+    }
     const declaration=label==="Burned recovery"?"const burnHeads=Math.random()<0.5;":"const sleepHeads=Math.random()<0.5;";
-    const forcedDeclaration=label==="Burned recovery"?"const burnHeads=this.rollCoin(owner);":"const sleepHeads=this.rollCoin(owner);";
+    const forcedDeclaration=label==="Burned recovery"?"const burnHeads=this.rollCoin?this.rollCoin(owner):Math.random()<0.5;":"const sleepHeads=this.rollCoin?this.rollCoin(owner):Math.random()<0.5;";
     if(body.includes(declaration)){
       method=method.slice(0,a)+body.replace(declaration,forcedDeclaration)+method.slice(b);
       return;
     }
     const pattern=/if\s*\(\s*Math\.random\(\)\s*<\s*0\.5\s*\)\s*\{/;
     if(!pattern.test(body))throw new Error("Could not locate "+label+" coin-flip expression.");
-    method=method.slice(0,a)+body.replace(pattern,"if(this.rollCoin(owner)){")+method.slice(b);
+    method=method.slice(0,a)+body.replace(pattern,"if(this.rollCoin?this.rollCoin(owner):Math.random()<0.5){")+method.slice(b);
   }
   patchBlock("if(effects.includes('Burned')){","if(inst.status==='Asleep')","Burned recovery");
   patchBlock("if(inst.status==='Asleep'){","const abilityEffect=","Asleep recovery");
@@ -173,10 +179,13 @@ function patchKnockoutPointsCoin(source){
   const a=method.indexOf(blockStart),b=method.indexOf(blockEnd,a+blockStart.length);
   if(a<0||b<0)return source;
   const block=method.slice(a,b);
-  if(block.includes("this.rollCoin(owner)"))return source;
+  if(block.includes("this.rollCoin(owner)")){
+    method=method.slice(0,a)+block.replaceAll("this.rollCoin(owner)","(this.rollCoin?this.rollCoin(owner):Math.random()<0.5)")+method.slice(b);
+    return source.slice(0,start)+method+source.slice(end);
+  }
   const pattern=/const heads=Math\.random\(\)<0\.5;/;
   if(!pattern.test(block))throw new Error("Knock Out points-prevention effect has no recognized coin resolver.");
-  method=method.slice(0,a)+block.replace(pattern,"const heads=this.rollCoin(owner);")+method.slice(b);
+  method=method.slice(0,a)+block.replace(pattern,"const heads=this.rollCoin?this.rollCoin(owner):Math.random()<0.5;")+method.slice(b);
   return source.slice(0,start)+method+source.slice(end);
 }
 
@@ -210,23 +219,23 @@ export function patchA4TrainerEffects(html){
   ].join("\n"),"shared coin resolver");
 
   patched=patchCheckupCoinFlips(patched);
-  patched=replaceExactlyOnce(patched,"else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=Math.random()<0.5;","else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=this.rollCoin(side);","Evolved Ability coin");
+  patched=replaceExactlyOnce(patched,"else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=Math.random()<0.5;","else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=this.rollCoin?this.rollCoin(side):Math.random()<0.5;","Evolved Ability coin");
   patched=patchMethod(patched,"      async resolveMisty(side, z, i) {","\n      resolveErika(",[
-    ["const heads = Math.random() < 0.5;","const heads = this.rollCoin(side);","Misty coin"]
+    ["const heads = Math.random() < 0.5;","const heads = this.rollCoin?this.rollCoin(side):Math.random()<0.5;","Misty coin"]
   ],"Misty coin resolver");
-  patched=replaceExactlyOnce(patched,"if(effect?.flipCoinToPreventAttackDamage&&damage>0&&Math.random()<0.5)return 0;","if(effect?.flipCoinToPreventAttackDamage&&damage>0&&this.rollCoin(defendingSide))return 0;","defensive coin");
+  patched=replaceExactlyOnce(patched,"if(effect?.flipCoinToPreventAttackDamage&&damage>0&&Math.random()<0.5)return 0;","if(effect?.flipCoinToPreventAttackDamage&&damage>0&&(this.rollCoin?this.rollCoin(defendingSide):Math.random()<0.5))return 0;","defensive coin");
   patched=replaceExactlyOnce(patched,"const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;","const heads=ge.action!=='applyOpponentStatusIfHeads'||this.rollCoin(side);","generic Ability coin");
   patched=patchMethod(patched,"      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {","\n      showDmg(",[
-    ["const heads=Math.random()<0.5;","const heads=this.rollCoin(side);","attack state coin",4],
+    ["const heads=Math.random()<0.5;","const heads=this.rollCoin?this.rollCoin(side):Math.random()<0.5;","attack state coin",4],
   ],"attack resolver");
   patched=patchAttackCoinCounterFlips(patched);
   patched=patchMethod(patched,"      resolveKnockoutBatch({","\n      checkKO(",[
-    ["const remainingHp=Number(effect?.preventKnockoutIfHeadsSetHp||0);\n            if(remainingHp>0){\n              const heads=Math.random()<0.5;","const remainingHp=Number(effect?.preventKnockoutIfHeadsSetHp||0);\n            if(remainingHp>0){\n              const heads=this.rollCoin(defenderSide);","Knock Out prevention coin"],
-    ["if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=Math.random()<0.5;","if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=this.rollCoin(defenderSide);","Knock Out counter coin"]
+    ["const remainingHp=Number(effect?.preventKnockoutIfHeadsSetHp||0);\n            if(remainingHp>0){\n              const heads=Math.random()<0.5;","const remainingHp=Number(effect?.preventKnockoutIfHeadsSetHp||0);\n            if(remainingHp>0){\n              const heads=this.rollCoin?this.rollCoin(defenderSide):Math.random()<0.5;","Knock Out prevention coin"],
+    ["if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=Math.random()<0.5;","if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=this.rollCoin?this.rollCoin(defenderSide):Math.random()<0.5;","Knock Out counter coin"]
   ],"Knock Out batch");
   patched=patchKnockoutPointsCoin(patched);
   patched=patchMethod(patched,"      checkKO(defSide, z, i, isBench = false) {","\n      promote(side, bi) {",[
-    ["const heads=Math.random()<0.5;","const heads=this.rollCoin(defSide);","single KO coin"]
+    ["const heads=Math.random()<0.5;","const heads=this.rollCoin?this.rollCoin(defSide):Math.random()<0.5;","single KO coin"]
   ],"single Knock Out resolver");
   patched=addSnapshotCoinState(patched);
 
