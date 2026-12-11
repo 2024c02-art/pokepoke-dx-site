@@ -110,7 +110,16 @@ const assert = require('node:assert/strict');
   assert.equal(afterHostTargetExit.bossTargetId, 'p3',
     'if the departing host was selected for the boss action, a living player must be selected instead');
 
-  const disconnectedHostState = transferRaidHostState(hostTurnState, 'p1', 'disconnect', 0);
+  const initialBossFirstState = createRaidCoopState(players.slice(0, 3), 500, 60, 0.75);
+  initialBossFirstState.players.forEach(player => { player.fieldReady = true; });
+  const migratedBossFirstState = transferRaidHostState(initialBossFirstState, 'p1', 'disconnect', 0.99);
+  assert.equal(migratedBossFirstState.firstTurnSide, 'boss');
+  assert.equal(migratedBossFirstState.phase, 'boss',
+    'a host disconnect during completed field setup must preserve the shared boss-first coin result');
+  assert.ok(['p2', 'p3'].includes(migratedBossFirstState.bossTargetId),
+    'the boss-first opening action must target a remaining living player after host migration');
+
+    const disconnectedHostState = transferRaidHostState(hostTurnState, 'p1', 'disconnect', 0);
   assert.equal(disconnectedHostState.players.find(player => player.id === 'p1').withdrawn, false,
     'a disconnected host must not be treated as a voluntary withdrawal for reward eligibility');
 
