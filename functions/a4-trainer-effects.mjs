@@ -131,6 +131,12 @@ function patchCheckupCoinFlips(source){
     if(a<0||b<0)throw new Error("Could not locate "+label+" coin-flip block.");
     const body=method.slice(a,b);
     if(body.includes("this.rollCoin(owner)"))return;
+    const declaration=label==="Burned recovery"?"const burnHeads=Math.random()<0.5;":"const sleepHeads=Math.random()<0.5;";
+    const forcedDeclaration=label==="Burned recovery"?"const burnHeads=this.rollCoin(owner);":"const sleepHeads=this.rollCoin(owner);";
+    if(body.includes(declaration)){
+      method=method.slice(0,a)+body.replace(declaration,forcedDeclaration)+method.slice(b);
+      return;
+    }
     const pattern=/if\s*\(\s*Math\.random\(\)\s*<\s*0\.5\s*\)\s*\{/;
     if(!pattern.test(body))throw new Error("Could not locate "+label+" coin-flip expression.");
     method=method.slice(0,a)+body.replace(pattern,"if(this.rollCoin(owner)){")+method.slice(b);
