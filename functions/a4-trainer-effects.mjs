@@ -120,6 +120,25 @@ const A4_HELPERS=[
 "      },"
 ].join("\n");
 
+function patchCheckupCoinFlips(source){
+  const startMarker="      resolvePokemonCheckup(nextSide) {";
+  const endMarker="\\n      startTurn(side) {";
+  const start=source.indexOf(startMarker),end=source.indexOf(endMarker,start+startMarker.length);
+  if(start<0||end<0)throw new Error("Could not locate the Pokémon Checkup method.");
+  let method=source.slice(start,end);
+  function patchBlock(blockStart,blockEnd,label){
+    const a=method.indexOf(blockStart),b=method.indexOf(blockEnd,a+blockStart.length);
+    if(a<0||b<0)throw new Error("Could not locate "+label+" coin-flip block.");
+    const body=method.slice(a,b);
+    if(body.includes("this.rollCoin(owner)"))return;
+    const pattern=/if\\s*\\(\\s*Math\\.random\\(\\)\\s*<\\s*0\\.5\\s*\\)\\s*\\{/;
+    if(!pattern.test(body))throw new Error("Could not locate "+label+" coin-flip expression.");
+    method=method.slice(0,a)+body.replace(pattern,"if(this.rollCoin(owner)){" )+method.slice(b);
+  }
+  patchBlock("if(effects.includes('Burned')){","if(inst.status==='Asleep')","Burned recovery");
+  patchBlock("if(inst.status==='Asleep'){","const abilityEffect=","Asleep recovery");
+  return source.slice(0,start)+method+source.slice(end);
+}
 function addSnapshotCoinState(source){
   let patched=source;
   patched=replaceExactlyOnce(patched,"          handCount: this.p.hand.length,","          handCount: this.p.hand.length,\n          itsukiNextCoinHeads: !!this.p.itsukiNextCoinHeads,\n          itsukiNextCoinHeadsTurn: Number(this.p.itsukiNextCoinHeadsTurn ?? -1),","local Itsuki coin snapshot");
@@ -149,10 +168,7 @@ export function patchA4TrainerEffects(html){
     "        return Math.random()<0.5;","      },","","      pickRandomEnergy(types) {"
   ].join("\n"),"shared coin resolver");
 
-  patched=patchMethod(patched,"      resolvePokemonCheckup(nextSide) {","\n      startTurn(side) {",[
-    ["if(Math.random()<0.5){\n              inst.statusEffects=inst.statusEffects.filter(x=>x!=='Burned');","if(this.rollCoin(owner)){\n              inst.statusEffects=inst.statusEffects.filter(x=>x!=='Burned');","burn recovery"],
-    ["if(Math.random()<0.5){\n              inst.status=null;inst.statusUntilTurn=0;","if(this.rollCoin(owner)){\n              inst.status=null;inst.statusUntilTurn=0;","sleep recovery"]
-  ],"Pokémon checkup");
+  patched=patchCheckupCoinFlips(patched);
   patched=replaceExactlyOnce(patched,"else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=Math.random()<0.5;","else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=this.rollCoin(side);","Evolved Ability coin");
   patched=replaceExactlyOnce(patched,"const heads = Math.random() < 0.5;","const heads = this.rollCoin(side);","Misty coin");
   patched=replaceExactlyOnce(patched,"if(effect?.flipCoinToPreventAttackDamage&&damage>0&&Math.random()<0.5)return 0;","if(effect?.flipCoinToPreventAttackDamage&&damage>0&&this.rollCoin(defendingSide))return 0;","defensive coin");
