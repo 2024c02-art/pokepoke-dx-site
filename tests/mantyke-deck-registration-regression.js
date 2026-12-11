@@ -9,7 +9,7 @@ const assert=require('node:assert/strict');
   const source=fs.readFileSync('index.html','utf8');
 
   const detailStart=source.indexOf('const JAPANESE_CARD_DETAILS = ');
-  const detailEnd=source.indexOf(';\\n    const japaneseCardDetail',detailStart);
+  const detailEnd=source.indexOf(';\n    const japaneseCardDetail',detailStart);
   assert.ok(detailStart>=0&&detailEnd>detailStart,'embedded Japanese print details exist');
   const rawDetails=JSON.parse(source.slice(source.indexOf('{',detailStart),detailEnd));
   const details=JSON.parse(JSON.stringify(rawDetails));
@@ -24,21 +24,21 @@ const assert=require('node:assert/strict');
   }
 
   function method(src,name,signature){
-    const start=src.indexOf(signature||('\\n      '+name+'('));
-    const end=src.indexOf('\\n      },',start);
+    const start=src.indexOf(signature||('\n      '+name+'('));
+    const end=src.indexOf('\n      },',start);
     assert.ok(start>=0&&end>start,'production method exists: '+name);
     return src.slice(start+7,end+8);
   }
 
   const supplementStart=html.indexOf('const CARD_DATA_SUPPLEMENT = {');
-  const supplementEnd=html.indexOf('\\n    };',supplementStart);
+  const supplementEnd=html.indexOf('\n    };',supplementStart);
   assert.ok(supplementStart>=0&&supplementEnd>supplementStart,'production supplemental card parser exists');
   const supplement=html.slice(supplementStart,supplementEnd);
   const parser=new Function('return ({'+[
     method(supplement,'parseCost'),
     method(supplement,'parseGenericEffect'),
     method(supplement,'attacksFrom')
-  ].join(',\\n')+'});')();
+  ].join(',\n')+'});')();
   const energyMap={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'};
   const typeMap={Grass:'Grass',Fire:'Fire',Water:'Water',Lightning:'Lightning',Psychic:'Psychic',Fighting:'Fighting',Darkness:'Darkness',Metal:'Metal',Colorless:'Colorless',Dragon:'Dragon'};
   const parserContext={
@@ -54,7 +54,7 @@ const assert=require('node:assert/strict');
   };
 
   const applyStart=html.indexOf('function applySupplementalCardData(');
-  const applyEnd=html.indexOf('\\n    // Only unlock supplemental Pokémon',applyStart);
+  const applyEnd=html.indexOf('\n    // Only unlock supplemental Pokémon',applyStart);
   assert.ok(applyStart>=0&&applyEnd>applyStart,'production Japanese/gameplay comparison function exists');
   const hasJapaneseText=value=>/[ぁ-んァ-ン一-龯]/.test(String(value||''));
   const applySupplementalCardData=new Function('hasJapaneseText',
@@ -62,7 +62,7 @@ const assert=require('node:assert/strict');
   )(hasJapaneseText);
 
   const gateStart=html.indexOf('function canUnlockSupplementalPokemon(');
-  const gateEnd=html.indexOf('\\n    // Reuse an already-implemented Trainer effect',gateStart);
+  const gateEnd=html.indexOf('\n    // Reuse an already-implemented Trainer effect',gateStart);
   assert.ok(gateStart>=0&&gateEnd>gateStart,'production battle eligibility gate exists');
   const canUnlock=new Function(html.slice(gateStart,gateEnd)+';return canUnlockSupplementalPokemon;')();
 
