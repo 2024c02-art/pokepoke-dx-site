@@ -177,7 +177,9 @@ export function patchA4TrainerEffects(html){
 
   patched=patchCheckupCoinFlips(patched);
   patched=replaceExactlyOnce(patched,"else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=Math.random()<0.5;","else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=this.rollCoin(side);","Evolved Ability coin");
-  patched=replaceExactlyOnce(patched,"const heads = Math.random() < 0.5;","const heads = this.rollCoin(side);","Misty coin");
+  patched=patchMethod(patched,"      async resolveMisty(side, z, i) {","\n      resolveErika(",[
+    ["const heads = Math.random() < 0.5;","const heads = this.rollCoin(side);","Misty coin"]
+  ],"Misty coin resolver");
   patched=replaceExactlyOnce(patched,"if(effect?.flipCoinToPreventAttackDamage&&damage>0&&Math.random()<0.5)return 0;","if(effect?.flipCoinToPreventAttackDamage&&damage>0&&this.rollCoin(defendingSide))return 0;","defensive coin");
   patched=replaceExactlyOnce(patched,"const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;","const heads=ge.action!=='applyOpponentStatusIfHeads'||this.rollCoin(side);","generic Ability coin");
   patched=patchMethod(patched,"      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {","\n      showDmg(",[
