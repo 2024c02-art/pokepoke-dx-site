@@ -46,14 +46,14 @@ function extractMethod(startMarker,endMarker,name,bindings={}){
   return new Function(...args,'return ({'+method+'}).'+name+';')(...values);
 }
 const methods={
-  finishA4TrainerPlay:extractMethod('      finishA4TrainerPlay(','\\n      resolveA4ElementalSwitch(','finishA4TrainerPlay'),
-  resolveA4ElementalSwitch:extractMethod('      resolveA4ElementalSwitch(','\\n      resolveA4SquirtBottle(','resolveA4ElementalSwitch'),
-  resolveA4SquirtBottle:extractMethod('      resolveA4SquirtBottle(','\\n      resolveA4DarkPendant(','resolveA4SquirtBottle'),
-  resolveA4DarkPendant:extractMethod('      resolveA4DarkPendant(','\\n      async execTrainer(','resolveA4DarkPendant'),
-  playPokemonTool:extractMethod('      playPokemonTool(side,hIdx,z,i) {','\\n      async execTrainer(','playPokemonTool'),
-  applySpecialCondition:extractMethod('      applySpecialCondition(inst, condition) {','\\n      clearSpecialConditions(','applySpecialCondition'),
-  attackDamageAfterDefenses:extractMethod('      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {','\\n      preventFirstAttackDamage(','attackDamageAfterDefenses'),
-  resolveKnockoutBatch:extractMethod('      resolveKnockoutBatch({','\\n      getEffectiveRetreatCost(','resolveKnockoutBatch')
+  finishA4TrainerPlay:extractMethod('      finishA4TrainerPlay(','\n      resolveA4ElementalSwitch(','finishA4TrainerPlay'),
+  resolveA4ElementalSwitch:extractMethod('      resolveA4ElementalSwitch(','\n      resolveA4SquirtBottle(','resolveA4ElementalSwitch'),
+  resolveA4SquirtBottle:extractMethod('      resolveA4SquirtBottle(','\n      resolveA4DarkPendant(','resolveA4SquirtBottle'),
+  resolveA4DarkPendant:extractMethod('      resolveA4DarkPendant(','\n      async execTrainer(','resolveA4DarkPendant'),
+  playPokemonTool:extractMethod('      playPokemonTool(side,hIdx,z,i) {','\n      async execTrainer(','playPokemonTool'),
+  applySpecialCondition:extractMethod('      applySpecialCondition(inst, condition) {','\n      clearSpecialConditions(','applySpecialCondition'),
+  attackDamageAfterDefenses:extractMethod('      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {','\n      preventFirstAttackDamage(','attackDamageAfterDefenses'),
+  resolveKnockoutBatch:extractMethod('      resolveKnockoutBatch({','\n      getEffectiveRetreatCost(','resolveKnockoutBatch')
 };
 
 function makeBoard({hand=[],active=null,bench=[],energies=[],deck=[],discard=[]}={}){
