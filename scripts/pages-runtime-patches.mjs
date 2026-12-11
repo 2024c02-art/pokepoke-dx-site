@@ -33,6 +33,7 @@ import { patchRareCandyCrossSetPreload } from '../functions/rare-candy-cross-set
 import { patchGiratinaExCardData } from '../functions/giratina-ex-card-data.mjs';
 import { patchCardVerificationPlayability } from '../functions/card-verification-playability.mjs';
 import { patchIlimaKaiIonoTrainers } from '../functions/ilima-kai-iono-trainers.mjs';
+import { patchA4TrainerEffects } from '../functions/a4-trainer-effects.mjs';
 import { patchAttackEffectInitializationOrder } from '../functions/attack-effect-initialization-order.mjs';
 import { patchBenchDamageFormula } from '../functions/bench-damage-formula.mjs';
 import { patchBattleAttackAvailability } from '../functions/battle-attack-availability.mjs';
@@ -96,6 +97,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['Giratina ex A2b-035 exact card gameplay data', patchGiratinaExCardData],
     ['card verification/playability separation', patchCardVerificationPlayability],
     ['Ilima, Kai, Iono and Giant Cape Trainer effects', patchIlimaKaiIonoTrainers],
+    ['A4 Trainer Item and Tool effects', patchA4TrainerEffects],
     ['generic attack effect initialization order', patchAttackEffectInitializationOrder],
     ['exclusive per-Bench damage formulas', patchBenchDamageFormula],
     ['battle attack availability', patchBattleAttackAvailability],
