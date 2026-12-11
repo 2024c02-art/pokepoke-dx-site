@@ -77,7 +77,7 @@ function extract(name,start,end,globals=['CARD_MAP','getCardDisplayName','sound'
 function commonBattle(p,o){
  return {p,o,turn:4,phase:'play',currentSide:'player',over:false,actionLocked:false,isOnlineP2P:false,
   log(){},render(){},syncToPeer(){},showCutin(){},clearSpecialConditions(inst){inst.status=null;inst.statusEffects=[];inst.statusUntilTurn=0;},
-  isAttackProtected(){return false;},hasPokemonNamed(){return false;},showDmg(){},endMatch(){},openPromotionSelector(){},
+  isAttackProtected(){return false;},hasPokemonNamed(){return false;},getPokemonAbilityEffect(inst){return CARD_MAP[inst?.cardId]?.ability?.genericEffect||{};},showDmg(){},endMatch(){},openPromotionSelector(){},
   shuffle(cards){return [...cards];},drawCards(){},sendBoardAck(){},chooseOwnActiveIndex(){return 0;},playCoinTossSequence:async()=>{}};
 }
 const elemental=extract('resolveA4ElementalSwitch','      resolveA4ElementalSwitch(','\n      resolveA4SquirtleSprinkler(');
