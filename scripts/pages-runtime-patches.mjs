@@ -60,6 +60,7 @@ import { patchMatsumotoRaidTeamBoard } from '../functions/matsumoto-raid-team-bo
 import { patchMiyagawaRaidBoss } from '../functions/miyagawa-raid-boss.mjs';
 import { patchBattleOpeningTurnCoinToss } from '../functions/battle-opening-turn-coin-toss.mjs';
 import { patchMantykeSplashyTossRuntime } from '../functions/mantyke-splashy-toss-runtime.mjs';
+import { patchA4TrainerEffects } from '../functions/a4-trainer-effects.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -123,5 +124,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['Matsumoto Raid teammate board visibility', patchMatsumotoRaidTeamBoard],
     ['Miyagawa Daikou raid boss and special-condition coins', patchMiyagawaRaidBoss],
     ['CPU and raid opening coin toss', patchBattleOpeningTurnCoinToss],
-    ['Mantyke Splashy Toss attack-time effect fallback', patchMantykeSplashyTossRuntime]
+    ['Mantyke Splashy Toss attack-time effect fallback', patchMantykeSplashyTossRuntime],
+    ['A4 Trainer effects', patchA4TrainerEffects]
   ];

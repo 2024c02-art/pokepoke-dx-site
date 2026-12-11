@@ -1,0 +1,208 @@
+'use strict';
+const fs=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+(async()=>{
+const {HTML_RUNTIME_PATCHES}=await import('../scripts/pages-runtime-patches.mjs');
+const {patchCardVerificationPlayability}=require('../functions/card-verification-playability.mjs');
+const source=fs.readFileSync('index.html','utf8');
+const unlockHtml=patchCardVerificationPlayability(source);
+const trainerPrints=[
+ ['A4-151','t_a4_elemental_switch'],['A4-152','t_a4_squirtle_sprinkler'],['A4-153','t_a4_steel_apron'],
+ ['A4-154','t_a4_dark_pendant'],['A4-155','t_a4_rescue_scarf'],['A4-156','t_a4_itsuki'],
+ ['A4-157','t_a4_kotone'],['A4-158','t_a4_silver'],['A4-159','t_a4_fisherman'],['A4-160','t_a4_mikan'],
+ ['A4-161','t_a4_mountain_man'],['A4-196','t_a4_itsuki'],['A4-197','t_a4_kotone'],
+ ['A4-198','t_a4_silver'],['A4-199','t_a4_fisherman'],['A4-200','t_a4_mikan'],['A4-201','t_a4_mountain_man']
+];
+for(const [id,handler] of trainerPrints){
+ assert.ok(unlockHtml.includes("'" + id + "':'" + handler + "'"),id+' must unlock only through its exact A4 handler');
+}
+assert.equal(HTML_RUNTIME_PATCHES.length,63,'the full deployed runtime must include the A4 Trainer patch');
+let html=source;
+for(const [name,apply] of HTML_RUNTIME_PATCHES)html=apply(html);
+assert.ok(html.includes('A4 Trainer effects runtime v1'),'A4 Trainer handlers must be in the fully patched production source');
+const scriptStart=html.indexOf('<script>')+'<script>'.length;
+const scriptEnd=html.lastIndexOf('</script>');
+assert.ok(scriptStart>0&&scriptEnd>scriptStart);
+assert.doesNotThrow(()=>new vm.Script(html.slice(scriptStart,scriptEnd),{filename:'a4-trainer-production.js'}),
+ 'all production patches must still generate valid application JavaScript');
+
+const CARD_MAP={
+ 'A4-151':{id:'A4-151',name:'エレメンタルつけかえ',category:'Trainer',subType:'Item',playableEffectCardId:'t_a4_elemental_switch'},
+ 'A4-152':{id:'A4-152',name:'ゼニガメじょうろ',category:'Trainer',subType:'Item',playableEffectCardId:'t_a4_squirtle_sprinkler'},
+ 'A4-153':{id:'A4-153',name:'鋼鉄のまえかけ',category:'Trainer',subType:'Tool',playableEffectCardId:'t_a4_steel_apron'},
+ 'A4-154':{id:'A4-154',name:'ダークペンダント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_a4_dark_pendant'},
+ 'A4-155':{id:'A4-155',name:'レスキュースカーフ',category:'Trainer',subType:'Tool',playableEffectCardId:'t_a4_rescue_scarf'},
+ 'A4-156':{id:'A4-156',name:'イツキ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_itsuki'},
+ 'A4-157':{id:'A4-157',name:'コトネ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_kotone'},
+ 'A4-158':{id:'A4-158',name:'シルバー',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_silver'},
+ 'A4-159':{id:'A4-159',name:'釣り人',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_fisherman'},
+ 'A4-160':{id:'A4-160',name:'ミカン',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_mikan'},
+ 'A4-161':{id:'A4-161',name:'やまおとこ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_mountain_man'},
+ 'A4-196':{id:'A4-196',name:'イツキ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_itsuki'},
+ 'A4-197':{id:'A4-197',name:'コトネ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_kotone'},
+ 'A4-198':{id:'A4-198',name:'シルバー',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_silver'},
+ 'A4-199':{id:'A4-199',name:'釣り人',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_fisherman'},
+ 'A4-200':{id:'A4-200',name:'ミカン',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_mikan'},
+ 'A4-201':{id:'A4-201',name:'やまおとこ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_mountain_man'},
+ 'firemon':{id:'firemon',name:'ファイヤー',category:'Pokemon',type:'Fire',stage:'Basic',hp:100},
+ 'watermon':{id:'watermon',name:'ゼニガメ',category:'Pokemon',type:'Water',stage:'Basic',hp:60},
+ 'watermon2':{id:'watermon2',name:'シャワーズ',category:'Pokemon',type:'Water',stage:'Stage1',hp:100},
+ 'metalmon':{id:'metalmon',name:'ハガネール',category:'Pokemon',type:'Metal',stage:'Stage2',hp:160},
+ 'darkmon':{id:'darkmon',name:'ブラッキー',category:'Pokemon',type:'Darkness',stage:'Stage1',hp:100},
+ 'steelix':{id:'steelix',name:'Steelix',jpName:'ハガネール',category:'Pokemon',type:'Metal',stage:'Stage2',hp:160},
+ 'skarmoryex':{id:'skarmoryex',name:'Skarmory ex',jpName:'エアームドex',category:'Pokemon',type:'Metal',stage:'Basic',hp:150,isEx:true},
+ 'fighting1':{id:'fighting1',name:'ゴローニャ',category:'Pokemon',type:'Fighting',stage:'Stage2',hp:160},
+ 'fighting2':{id:'fighting2',name:'イシツブテ',category:'Pokemon',type:'Fighting',stage:'Basic',hp:70},
+ 'othermon':{id:'othermon',name:'ピカチュウ',category:'Pokemon',type:'Lightning',stage:'Basic',hp:60},
+ 'rescueTarget':{id:'rescueTarget',name:'カメックス',category:'Pokemon',type:'Water',stage:'Stage2',hp:160},
+ 'rescueEvolution':{id:'rescueEvolution',name:'カメール',category:'Pokemon',type:'Water',stage:'Stage1',hp:100},
+ 'backup':{id:'backup',name:'ゼニガメ',category:'Pokemon',type:'Water',stage:'Basic',hp:60},
+ 'attacker':{id:'attacker',name:'フシギダネ',category:'Pokemon',type:'Grass',stage:'Basic',hp:60,pointValue:1},
+ 'supportInHand':{id:'supportInHand',name:'博士の研究',category:'Trainer',subType:'Supporter'},
+ 'otherSupport':{id:'otherSupport',name:'カスミ',category:'Trainer',subType:'Supporter'}
+};
+const getName=card=>card?.name||card?.id||'カード';
+const sound={draw(){},energy(){},attack(){},superEffective(){}};
+const ui={lastModal:null,toast(){},openSelectModal(title,body,required){this.lastModal={title,body,required};},renderMiniCard(id){return '<span>'+String(id)+'</span>';},closeSelectModal(){}};
+const escapeHtml=value=>String(value??'');
+const onlineLobby={conn:{send(){}}};
+function extract(name,start,end,globals=['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby']){
+ const a=html.indexOf(start);assert.ok(a>=0,'missing method '+name);
+ const b=html.indexOf(end,a+start.length);assert.ok(b>a,'missing end for '+name);
+ const method=html.slice(a,b).trim();
+ const values={CARD_MAP,getCardDisplayName:getName,sound,ui,escapeHtml,onlineLobby};
+ return new Function(...globals,'return ({'+method+'}).'+name+';')(...globals.map(key=>values[key]));
+}
+function commonBattle(p,o){
+ return {p,o,turn:4,phase:'play',currentSide:'player',over:false,actionLocked:false,isOnlineP2P:false,
+  log(){},render(){},syncToPeer(){},showCutin(){},clearSpecialConditions(inst){inst.status=null;inst.statusEffects=[];inst.statusUntilTurn=0;},
+  isAttackProtected(){return false;},hasPokemonNamed(){return false;},getPokemonAbilityEffect(inst){return CARD_MAP[inst?.cardId]?.ability?.genericEffect||{};},showDmg(){},endMatch(){},openPromotionSelector(){},
+  shuffle(cards){return [...cards];},drawCards(){},sendBoardAck(){},chooseOwnActiveIndex(){return 0;},playCoinTossSequence:async()=>{}};
+}
+const elemental=extract('resolveA4ElementalSwitch','      resolveA4ElementalSwitch(','\n      resolveA4SquirtleSprinkler(');
+const switchBoard={hand:['A4-151'],discard:[],active:{cardId:'firemon',energies:['Colorless']},bench:[{cardId:'watermon',energies:['Fire','Water']}]};
+const switchBattle=commonBattle(switchBoard,{});
+assert.equal(elemental.call(switchBattle,'player',0,0,0),true);
+assert.deepEqual(switchBoard.active.energies,['Colorless','Fire']);
+assert.deepEqual(switchBoard.bench[0].energies,['Water']);
+assert.deepEqual(switchBoard.discard,['A4-151']);
+const sprinkler=extract('resolveA4SquirtleSprinkler','      resolveA4SquirtleSprinkler(','\n      resolveA4TrainerSupporter(');
+const sprinklerBoard={hand:['A4-152'],discard:[],active:{cardId:'firemon',energies:[]},bench:[]};
+const sprinklerBattle=commonBattle(sprinklerBoard,{active:{cardId:'firemon',energies:['Fire','Water']},bench:[],hand:[],deck:[],discard:[]});
+assert.equal(sprinkler.call(sprinklerBattle,'player',0),true);
+assert.deepEqual(sprinklerBattle.o.active.energies,['Water']);
+assert.deepEqual(sprinklerBoard.discard,['A4-152']);
+
+const playTool=extract('playPokemonTool','      playPokemonTool(side,hIdx,z,i) {','\n      async execTrainer(side, hIdx) {');
+const metal={cardId:'metalmon',hp:100,maxHp:160,energies:[],tool:null,status:'Asleep',statusEffects:['Burned']};
+const toolBoard={hand:['A4-153'],discard:[],active:metal,bench:[]};
+const toolBattle=commonBattle(toolBoard,{});
+assert.equal(playTool.call(toolBattle,'player',0,'active',0),true);
+assert.equal(metal.tool,'A4-153');
+assert.equal(metal.status,null);
+assert.deepEqual(metal.statusEffects,[]);
+const damageDefenses=extract('attackDamageAfterDefenses','      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {','\n      preventFirstAttackDamage(');
+assert.equal(damageDefenses.call(commonBattle({active:metal,bench:[]},{active:null,bench:[]}),metal,60,'Fire',false),50,
+ 'Steel Apron must reduce incoming attack damage by 10');
+const applyCondition=extract('applySpecialCondition','      applySpecialCondition(inst, condition) {','\n      clearSpecialConditions(');
+assert.equal(applyCondition.call(commonBattle({active:metal,bench:[]},{}),metal,'Poisoned'),false,
+ 'Steel Apron must block new Special Conditions on Metal Pokémon');
+
+const darkPendant=extract('resolveA4DarkPendant','      resolveA4DarkPendant(attackingSide,defendingInst){','\n      resolveOpponentActiveSwitch(');
+const darkTarget={cardId:'darkmon',tool:'A4-154'};
+const darkBattle=commonBattle({hand:['otherSupport','supportInHand'],deck:[]},{});
+const savedRandom=Math.random;
+try{Math.random=()=>0;assert.equal(darkPendant.call(darkBattle,'player',darkTarget),true);}
+finally{Math.random=savedRandom;}
+assert.equal(darkBattle.p.hand.length,1);
+assert.equal(darkBattle.p.deck.length,1);
+assert.ok(['otherSupport','supportInHand'].includes(darkBattle.p.deck[0]));
+
+const knockout=extract('resolveKnockoutBatch','      resolveKnockoutBatch({','\n      checkKO(');
+const defeated={cardId:'rescueTarget',hp:0,maxHp:160,tool:'A4-155',under:['rescueEvolution'],energies:[]};
+const rescueOwn={active:{cardId:'attacker',hp:60,maxHp:60,energies:[]},bench:[],hand:[],deck:[],discard:[],points:0,name:'Player'};
+const rescueEnemy={active:defeated,bench:[{cardId:'backup',hp:60,maxHp:60,energies:[],under:[]}],hand:[],deck:[],discard:[],points:0,name:'CPU'};
+const rescueBattle=commonBattle(rescueOwn,rescueEnemy);
+assert.equal(knockout.call(rescueBattle,{attackingSide:'player',attackingInst:rescueOwn.active,defendingInst:defeated,afterAttack:true}),true);
+assert.deepEqual(rescueEnemy.hand,['rescueEvolution','rescueTarget']);
+assert.deepEqual(rescueEnemy.discard,['A4-155']);
+assert.equal(rescueOwn.points,1);
+assert.equal(rescueEnemy.active.cardId,'backup');
+
+const rollCoin=extract('rollCoin','      rollCoin(side){','\n      pickRandomEnergy(');
+const itsukiBoard={itsukiNextCoinHeads:true,itsukiNextCoinHeadsTurn:4};
+const itsukiBattle=commonBattle(itsukiBoard,{});
+itsukiBattle.rollCoin=rollCoin;
+try{
+ Math.random=()=>0.99;
+ assert.equal(rollCoin.call(itsukiBattle,'player'),true,'Itsuki should force the next coin to heads');
+ assert.equal(itsukiBoard.itsukiNextCoinHeads,false,'Itsuki should be consumed after one coin');
+ assert.equal(rollCoin.call(itsukiBattle,'player'),false,'the following coin should be random');
+ itsukiBoard.itsukiNextCoinHeads=true;itsukiBoard.itsukiNextCoinHeadsTurn=3;
+ assert.equal(rollCoin.call(itsukiBattle,'player'),false,'Itsuki must expire after the current turn');
+ assert.equal(itsukiBoard.itsukiNextCoinHeads,false);
+}finally{Math.random=savedRandom;}
+
+const supporterResolver=extract('resolveA4TrainerSupporter','      resolveA4TrainerSupporter(side,effectId){','\n      resolveA4Kotone(');
+const kotone=extract('resolveA4Kotone','      resolveA4Kotone(side,benchIndex){','\n      resolveA4SilverChoice(');
+const silver=extract('resolveA4SilverChoice','      resolveA4SilverChoice(side,handIndex){','\n      openA4SilverRemoteChoice(');
+const fisherman=extract('resolveA4Fisherman','      resolveA4Fisherman(side){','\n      resolveA4Mikan(');
+const mikan=extract('resolveA4Mikan','      resolveA4Mikan(side){','\n      beginA4MountainMan(');
+const mountain=extract('beginA4MountainMan','      beginA4MountainMan(side){','\n      openA4MountainMan(');
+const openMountain=extract('openA4MountainMan','      openA4MountainMan(){','\n      moveA4MountainManCard(');
+const moveMountain=extract('moveA4MountainManCard','      moveA4MountainManCard(index,delta){','\n      finishA4MountainMan(');
+const finishMountain=extract('finishA4MountainMan','      finishA4MountainMan(){','\n      resolveA4DarkPendant(');
+const helperContext={
+ CARD_MAP,getCardDisplayName:getName,sound,ui,escapeHtml,onlineLobby,
+ resolveA4Kotone:kotone,resolveA4SilverChoice:silver,resolveA4Fisherman:fisherman,resolveA4Mikan:mikan,
+ beginA4MountainMan:mountain,openA4MountainMan:openMountain,moveA4MountainManCard:moveMountain,finishA4MountainMan:finishMountain,
+ showCutin(){},log(){},render(){},syncToPeer(){},clearSpecialConditions(inst){inst.status=null;inst.statusEffects=[];},chooseOwnActiveIndex(){return 0;},
+ rollCoin(){return [true,false,true].shift();},playCoinTossSequence:async()=>{},shuffle(cards){return [...cards];},turn:4,sessionId:2,actionLocked:false,over:false,isOnlineP2P:false
+};
+helperContext.rollResults=[true,false,true];
+helperContext.rollCoin=function(){return this.rollResults.shift();};
+helperContext.resolveA4Kotone=kotone;helperContext.resolveA4SilverChoice=silver;helperContext.resolveA4Fisherman=fisherman;helperContext.resolveA4Mikan=mikan;
+helperContext.beginA4MountainMan=mountain;helperContext.openA4MountainMan=openMountain;helperContext.moveA4MountainManCard=moveMountain;helperContext.finishA4MountainMan=finishMountain;
+const itsukiP={itsukiNextCoinHeads:false,itsukiNextCoinHeadsTurn:-1,active:{cardId:'firemon'},bench:[],hand:[],deck:[],discard:[]};
+supporterResolver.call({...helperContext,p:itsukiP,o:{}},'player','t_a4_itsuki');
+assert.equal(itsukiP.itsukiNextCoinHeads,true,'A4-196 Itsuki reprint must set the next-heads effect');
+
+const kotoneP={active:{cardId:'watermon',hp:30,maxHp:60,energies:[],status:'Burned'},bench:[{cardId:'watermon2',hp:100,maxHp:100,energies:[]}],hand:[],discard:[],deck:[]};
+const kotoneBattle={...helperContext,p:kotoneP,o:{}};
+supporterResolver.call(kotoneBattle,'player','t_a4_kotone');
+assert.equal(kotoneP.active.cardId,'watermon2','A4-197 Kotone must promote the selected Benched Pokémon');
+assert.equal(kotoneP.bench[0].cardId,'watermon');
+
+const silverP={active:{cardId:'firemon'},bench:[],hand:['supportInHand','otherSupport'],deck:[],discard:[]};
+const silverO={active:{cardId:'firemon'},bench:[],hand:[],deck:[],discard:[]};
+const silverBattle={...helperContext,p:silverP,o:silverO};
+supporterResolver.call(silverBattle,'opp','t_a4_silver');
+assert.equal(silverP.hand.length,1,'A4-198 Silver must remove one opposing Supporter');
+assert.equal(silverP.deck.length,1,'the chosen Supporter must be shuffled into its owner deck');
+
+const fisherP={active:{cardId:'watermon'},bench:[],hand:[],deck:[],discard:['watermon','watermon2','othermon']};
+const fishermanBattle={...helperContext,p:fisherP,o:{}};
+await supporterResolver.call(fishermanBattle,'player','t_a4_fisherman');
+assert.equal(fisherP.hand.length,2,'A4-199 Fisherman must recover one Water Pokémon per heads');
+assert.equal(fisherP.discard.length,1,'only recovered Water Pokémon leave the discard pile');
+
+const mikanP={active:{cardId:'steelix',hp:100,maxHp:160},bench:[{cardId:'skarmoryex',hp:100,maxHp:150},{cardId:'othermon',hp:60,maxHp:60}]};
+const mikanBattle={...helperContext,p:mikanP,o:{}};
+supporterResolver.call(mikanBattle,'player','t_a4_mikan');
+assert.equal(mikanP.active.attackDamageReduction,50,'A4-200 Mikan must reduce Steelix attack damage by 50');
+assert.equal(mikanP.active.attackDamageReductionUntilTurn,5);
+assert.equal(mikanP.bench[0].attackDamageReduction,50,'Mikan must also cover Skarmory ex');
+assert.equal(mikanP.bench[1].attackDamageReduction,undefined,'Mikan must not affect unrelated Pokémon');
+
+const mountainP={active:{cardId:'fighting1'},bench:[{cardId:'fighting2'},{cardId:'othermon'}],deck:['one','two','three'],hand:[],discard:[]};
+const mountainBattle={...helperContext,p:mountainP,o:{}};
+supporterResolver.call(mountainBattle,'player','t_a4_mountain_man');
+assert.equal(mountainP.deck.length,1,'A4-201 Mountain Man inspects one card per Fighting Pokémon in play');
+assert.equal(mountainBattle.pendingA4MountainMan.cards.length,2);
+mountainBattle.moveA4MountainManCard(0,1);
+mountainBattle.finishA4MountainMan();
+assert.deepEqual(mountainP.deck,['two','one','three'],'Mountain Man must allow the player to reorder the inspected top cards');
+
+console.log('A4 Trainer runtime and all six A4 alternate Trainer print regressions passed.');
+})().catch(error=>{console.error(error);process.exitCode=1;});
