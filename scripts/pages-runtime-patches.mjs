@@ -33,6 +33,8 @@ import { patchRareCandyCrossSetPreload } from '../functions/rare-candy-cross-set
 import { patchGiratinaExCardData } from '../functions/giratina-ex-card-data.mjs';
 import { patchCardVerificationPlayability } from '../functions/card-verification-playability.mjs';
 import { patchIlimaKaiIonoTrainers } from '../functions/ilima-kai-iono-trainers.mjs';
+import { patchA4TrainerEffectsBatch1 } from '../functions/a4-trainer-effects-batch-1.mjs';
+import { patchA4TrainerEffectsBatch2 } from '../functions/a4-trainer-effects-batch-2.mjs';
 import { patchAttackEffectInitializationOrder } from '../functions/attack-effect-initialization-order.mjs';
 import { patchBenchDamageFormula } from '../functions/bench-damage-formula.mjs';
 import { patchBattleAttackAvailability } from '../functions/battle-attack-availability.mjs';
@@ -60,6 +62,7 @@ import { patchMatsumotoRaidTeamBoard } from '../functions/matsumoto-raid-team-bo
 import { patchMiyagawaRaidBoss } from '../functions/miyagawa-raid-boss.mjs';
 import { patchBattleOpeningTurnCoinToss } from '../functions/battle-opening-turn-coin-toss.mjs';
 import { patchMantykeSplashyTossRuntime } from '../functions/mantyke-splashy-toss-runtime.mjs';
+import { patchA4TrainerEffectsBatch3 } from '../functions/a4-trainer-effects-batch-3.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -96,6 +99,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['Giratina ex A2b-035 exact card gameplay data', patchGiratinaExCardData],
     ['card verification/playability separation', patchCardVerificationPlayability],
     ['Ilima, Kai, Iono and Giant Cape Trainer effects', patchIlimaKaiIonoTrainers],
+    ['A4 Trainer effects batch 1', patchA4TrainerEffectsBatch1],
     ['generic attack effect initialization order', patchAttackEffectInitializationOrder],
     ['exclusive per-Bench damage formulas', patchBenchDamageFormula],
     ['battle attack availability', patchBattleAttackAvailability],
@@ -113,6 +117,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['attack target choice prompt preservation', patchAttackTargetChoicePrompt],
     ['cached deck-builder card filtering', patchDeckBuilderFilterCache],
     ['private Matsumoto Hitoshii special card', patchMatsumotoHitotoshiiCard],
+    ['A4 Trainer effects batch 2', patchA4TrainerEffectsBatch2],
     ['Matsumoto Raid lobby', patchMatsumotoRaidLobby],
     ['Matsumoto Raid solo battle', patchMatsumotoRaidSoloBattle],
     ['Matsumoto Raid co-op battle', patchMatsumotoRaidCoopBattle],
@@ -123,5 +128,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['Matsumoto Raid teammate board visibility', patchMatsumotoRaidTeamBoard],
     ['Miyagawa Daikou raid boss and special-condition coins', patchMiyagawaRaidBoss],
     ['CPU and raid opening coin toss', patchBattleOpeningTurnCoinToss],
-    ['Mantyke Splashy Toss attack-time effect fallback', patchMantykeSplashyTossRuntime]
+    ['Mantyke Splashy Toss attack-time effect fallback', patchMantykeSplashyTossRuntime],
+    ['A4 Trainer effects batch 3', patchA4TrainerEffectsBatch3]
   ];
