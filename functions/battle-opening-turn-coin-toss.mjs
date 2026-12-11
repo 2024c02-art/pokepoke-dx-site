@@ -44,7 +44,7 @@ const OPENING_COIN_HELPER = [
   '  disc.style.background = "";',
   '}',
   ''
-].join('\\n');
+].join('\n');
 
 export function patchBattleOpeningTurnCoinToss(html) {
   if (typeof html !== 'string') throw new TypeError('Expected HTML source text.');
@@ -60,13 +60,13 @@ export function patchBattleOpeningTurnCoinToss(html) {
   patched = replaceExactlyOnce(
     patched,
     "        this.mode = cfg.mode || 'cpu';",
-    "        this.mode = cfg.mode || 'cpu';\\n        this.openingFirstTurnDecided = false;\\n        this.openingCoinTossPending = false;",
+    "        this.mode = cfg.mode || 'cpu';\n        this.openingFirstTurnDecided = false;\n        this.openingCoinTossPending = false;",
     'opening coin toss session reset'
   );
 
   patched = replaceExactlyOnce(
     patched,
-    "      beginBattleAfterSetup() {\\n        if (this.setupStarted || !this.localSetupReady || (this.isOnlineP2P && !this.remoteSetupReady)) return;\\n        this.setupStarted = true;",
+    "      beginBattleAfterSetup() {\n        if (this.setupStarted || !this.localSetupReady || (this.isOnlineP2P && !this.remoteSetupReady)) return;\n        this.setupStarted = true;",
     [
       '      beginBattleAfterSetup() {',
       '        if (this.setupStarted || !this.localSetupReady || (this.isOnlineP2P && !this.remoteSetupReady)) return;',
@@ -85,13 +85,13 @@ export function patchBattleOpeningTurnCoinToss(html) {
       '          return;',
       '        }',
       '        this.setupStarted = true;'
-    ].join('\\n'),
+    ].join('\n'),
     'CPU and solo raid opening coin toss'
   );
 
   patched = replaceExactlyOnce(
     patched,
-    "        } else {\\n          // Guest waits for the host's first turn; do not create a phantom local turn.\\n          this.currentSide = 'opp';\\n          this.log('相手（先攻）のターンです...');\\n          this.render();\\n        }\\n      },",
+    "        } else {\n          // Guest waits for the host's first turn; do not create a phantom local turn.\n          this.currentSide = 'opp';\n          this.log('相手（先攻）のターンです...');\n          this.render();\n        }\n      },",
     [
       '        } else if (this.isOnlineP2P) {',
       '          // Online guest waits for the host-owned first turn.',
@@ -103,7 +103,7 @@ export function patchBattleOpeningTurnCoinToss(html) {
       "          this.startTurn('opp');",
       '        }',
       '      },'
-    ].join('\\n'),
+    ].join('\n'),
     'start local opponent first turn'
   );
 
