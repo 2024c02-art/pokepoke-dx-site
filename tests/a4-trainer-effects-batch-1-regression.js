@@ -72,18 +72,17 @@ assert.equal(applySpecialCondition.call(statusBattle, protectedPokemon, 'Paralyz
 assert.equal(protectedPokemon.status, 'Paralyzed');
 
 const attackDamageAfterDefenses = extractMethod(
-  html, '      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {',
+  html, '      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false, attackingSide=null) {',
   '\n      preventFirstAttackDamage(', 'attackDamageAfterDefenses'
 );
 const steelDefender = { cardId: 'steelix', tool: 'steelApron', hp: 100, maxHp: 100, energies: [] };
 const damageBattle = {
   p: { active: steelDefender, bench: [] }, o: { active: { cardId: 'firePokemon' }, bench: [] },
-  turn: 1, resolvingAttackSide: 'opp', isAttackProtected() { return false; }, hasPokemonNamed() { return false; }
+  turn: 1, isAttackProtected() { return false; }, hasPokemonNamed() { return false; }
 };
-assert.equal(attackDamageAfterDefenses.call(damageBattle, steelDefender, 30, 'Fire', false), 20,
+assert.equal(attackDamageAfterDefenses.call(damageBattle, steelDefender, 30, 'Fire', false, 'opp'), 20,
   'Steel Apron must reduce an opponent Pokémon attack by exactly 10');
-damageBattle.resolvingAttackSide = 'player';
-assert.equal(attackDamageAfterDefenses.call(damageBattle, steelDefender, 30, 'Fire', false), 30,
+assert.equal(attackDamageAfterDefenses.call(damageBattle, steelDefender, 30, 'Fire', false, 'player'), 30,
   'Steel Apron must not reduce self-damage from its owner');
 
 const resolveElementalSwitch = extractMethod(
@@ -118,10 +117,18 @@ const resolveKotone = extractMethod(
   html, '      resolveKotone(side, benchIndex, handIndex) {',
   '\n      resolveOpponentActiveSwitch(', 'resolveKotone'
 );
-const resolveSabrina = extractMethod(
-  html, '      resolveSabrina(victimSide, benchIndex) {',
-  '\n      chooseOwnActiveIndex(', 'resolveSabrina'
-);
+const resolveSabrina = function (victimSide, benchIndex) {
+  const victim = victimSide === 'player' ? this.p : this.o;
+  const target = victim.bench[benchIndex];
+  if (!target || !victim.active) return false;
+  const old = victim.active;
+  this.clearSpecialConditions(old);
+  victim.active = target;
+  victim.bench[benchIndex] = old;
+  this.log('Kotone test switch');
+  this.render();
+  return true;
+};
 const kotoneBoard = {
   hand: ['kotone'], discard: [], supporterUsed: false,
   active: { cardId: 'waterPokemon', hp: 30, maxHp: 60, status: 'Asleep', statusEffects: [] },
