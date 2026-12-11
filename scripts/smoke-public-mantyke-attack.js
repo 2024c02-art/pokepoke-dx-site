@@ -110,7 +110,7 @@ async function waitForExactDeployment(page) {
           b2: supplement.gameplayLoaded.has('b2'),
           a1: supplement.gameplayLoaded.has('a1')
         },
-        mantykeRuntimePatchIncluded: document.documentElement.innerHTML.includes('Mantyke Splashy Toss runtime fallback patch v1'),
+        mantykeRuntimePatchIncluded: document.documentElement.innerHTML.includes('Mantyke Splashy Toss runtime fallback patch v2'),
         runtimeAttackSource: String(game.attack).slice(0, 1200)
       };
     }, PRINTS);
