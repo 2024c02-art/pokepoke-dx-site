@@ -56,6 +56,12 @@ export function patchAttackTargetChoicePrompt(html) {
       'own multi-Bench Energy selection'
     );
   }
+  patched = replaceExactlyOnce(
+    patched,
+    "if(pickKind==='ownBench'&&atk.genericEffect?.attachEnergyTarget==='multiBench'&&!hasExplicitAttackChoice){",
+    "if(pickKind==='ownBench'&&atk.genericEffect?.attachEnergyTarget==='bench'&&!hasExplicitAttackChoice){\n          const candidates=s.bench.map((inst,index)=>({inst,index})).filter(item=>\n            (!atk.genericEffect?.attachEnergyPokemonType||CARD_MAP[item.inst.cardId]?.type===atk.genericEffect.attachEnergyPokemonType)&&\n            (!atk.genericEffect?.attachEnergyPokemonStage||CARD_MAP[item.inst.cardId]?.stage===atk.genericEffect.attachEnergyPokemonStage));\n          if(!candidates.length){\n            choice={...(choice||{}),bench:-1};\n            if(side==='player')ui.toast('ベンチに対象となるたねポケモンがいません');\n          }else if(side==='player'){\n            this.pendingAttackChoice={session:this.sessionId,side,atkIdx,copiedAttackIdx,choice};\n            this.actionLocked=true;\n            const html=candidates.map(({inst,index})=>'<div onclick=\"battle.resolveAttackChoice('+index+');ui.closeSelectModal();\" class=\"p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center\">'+ui.renderMiniCard(inst.cardId)+'<span class=\"text-xs font-black text-slate-700 mt-1\">HP '+inst.hp+'/'+inst.maxHp+'・エネ'+inst.energies.length+'</span></div>').join('');\n            const attackLabel=getCardDisplayAttackName(CARD_MAP[s.active.cardId],atk,isGenomeHack?copiedAttackIdx:atkIdx);\n            this.render();\n            ui.openSelectModal(attackLabel+'：エネルギーをつけるベンチのたねポケモンを選択',html,true);\n            return;\n          }else{\n            choice={...(choice||{}),bench:candidates[0].index};\n          }\n        }\n\n        if(pickKind==='ownBench'&&atk.genericEffect?.attachEnergyTarget==='multiBench'&&!hasExplicitAttackChoice){",
+    'single-Bench Energy Zone target selection'
+  );
   return patched;
 }
 
