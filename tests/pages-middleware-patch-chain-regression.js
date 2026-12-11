@@ -130,6 +130,8 @@ const vm=require('node:vm');
     'the static patch registry must include the private Matsumoto Hitoshii special card');
   assert.ok(registry.includes('patchMatsumotoRaidCoopBattle'),
     'the static patch registry must include the co-op Matsumoto raid battle runtime');
+  assert.ok(registry.includes('patchBattleOpeningTurnCoinToss'),
+    'the static patch registry must include fair CPU and raid opening coin toss');
   assert.ok(registry.includes('patchMatsumotoRaidBerryItems'),
     'the static patch registry must include both raid berries for solo and co-op battles');
   assert.ok(registry.includes('patchMatsumotoRaidHostDisconnect'),
@@ -145,7 +147,7 @@ const vm=require('node:vm');
   assert.ok(registry.includes('patchBenchDamageFormula'),
     'the static patch registry must retain the exclusive Bench damage formula correction');
   assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,61,
-    'the static patch registry must retain all 60 runtime patches');
+    'the static patch registry must retain all 61 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
   assert.ok(generator.includes('HTML_RUNTIME_PATCHES'),
@@ -192,7 +194,7 @@ const vm=require('node:vm');
     () => new vm.Script(fullyPatchedHtml.slice(appScriptStart, appScriptEnd), { filename: 'fully-patched-pages-app.js' }),
     'the exact production runtime patch chain must generate syntactically valid application JavaScript'
   );
-  assert.equal(HTML_RUNTIME_PATCHES.length, 60,
+  assert.equal(HTML_RUNTIME_PATCHES.length, 61,
     'the regression suite must exercise all 61 deployed runtime patches');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
     'the full registry must include working previous-evolution attack selection');
