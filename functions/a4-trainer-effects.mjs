@@ -129,8 +129,8 @@ function patchAttackCoinCounterFlips(source){
   const pattern=/if\s*\(\s*Math\.random\(\)\s*<\s*0\.5\s*\)\s*coinHeads\+\+\s*;/g;
   const matches=[...method.matchAll(pattern)];
   if(!matches.length){
-    if(method.includes("this.rollCoin(side))coinHeads++"))return source;
-    const coinStart=method.indexOf("const coinEffect="); const coinEnd=method.indexOf("if(!isGenomeHack",coinStart); throw new Error("Could not locate coin-head counter roll expressions in the attack resolver: "+method.slice(Math.max(0,coinStart),coinEnd>coinStart?coinEnd:coinStart+3200));
+    if(method.includes("this.rollCoin(side)"))return source;
+    throw new Error("Could not locate coin-head counter roll expressions in the attack resolver.");
   }
   const patchedMethod=method.replace(pattern,"if(this.rollCoin(side))coinHeads++;");
   return source.slice(0,start)+patchedMethod+source.slice(end);
