@@ -194,6 +194,46 @@ const execTrainer = extractMethod(
     assert.equal(hikerBattle.pendingHikerOrder, null, 'Hiker must clear its temporary selection state');
     assert.equal(hikerBattle.actionLocked, false, 'Hiker must unlock the battle after ordering is complete');
 
+    const cappedHandBoard = {
+      hand: ['fisherman', ...Array(9).fill('trainerA')], discard: ['waterA', 'waterB'],
+      active: { cardId: 'waterA', hp: 60, maxHp: 60, energies: [] }, bench: [],
+      deck: [], supporterUsed: false
+    };
+    const cappedHandBattle = {
+      p: cappedHandBoard, o: { hand: [], deck: [], discard: [], active: null, bench: [] },
+      over: false, actionLocked: false, phase: 'play', currentSide: 'player', turn: 4,
+      isOnlineP2P: false, canUseSupporter() { return true; },
+      playCoinTossSequence() { return Promise.resolve(); },
+      shuffle(cardsInDeck) { return cardsInDeck; }, drawCards() {}, log() {}, render() {}
+    };
+    const cappedRandomValues = [0.1, 0.1, 0.1, 0.1];
+    let cappedRandomIndex = 0;
+    Math.random = () => cappedRandomValues[cappedRandomIndex++] ?? 0.1;
+    await execTrainer.call(cappedHandBattle, 'player', 0);
+    assert.equal(cappedHandBoard.hand.length, 10,
+      'Fisherman must never exceed the ten-card hand limit');
+    assert.equal(cappedHandBoard.discard.filter(cardId => cardId === 'waterA' || cardId === 'waterB').length, 1,
+      'Fisherman must stop recovering Water Pokémon when the hand reaches ten cards');
+
+    const noFightingBoard = {
+      hand: ['hiker'], discard: [],
+      active: { cardId: 'firePokemon', hp: 60, maxHp: 60, energies: [] },
+      bench: [], deck: ['trainerA', 'trainerB'], supporterUsed: false
+    };
+    const noFightingBattle = {
+      p: noFightingBoard, o: { hand: [], deck: [], discard: [], active: null, bench: [] },
+      over: false, actionLocked: false, phase: 'play', currentSide: 'player', turn: 9,
+      sessionId: 'session-no-fighting', isOnlineP2P: false,
+      canUseSupporter() { return true; }, log() {}, render() {}
+    };
+    await execTrainer.call(noFightingBattle, 'player', 0);
+    assert.deepEqual(noFightingBoard.deck, ['trainerA', 'trainerB'],
+      'Hiker must not remove cards from the deck when no Fighting Pokémon are in play');
+    assert.equal(noFightingBattle.pendingHikerOrder, undefined,
+      'Hiker must not open a selection when no cards can be inspected');
+    assert.equal(noFightingBattle.actionLocked, false,
+      'Hiker must not leave the battle locked when there is no legal selection');
+
     console.log('A4 Trainer batch 2 Fisherman, Mikan, and Hiker regression checks passed.');
   } finally {
     Math.random = originalRandom;
