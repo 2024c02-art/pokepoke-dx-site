@@ -183,7 +183,7 @@ export function patchA4TrainerEffects(html){
   patched=replaceExactlyOnce(patched,"if(effect?.flipCoinToPreventAttackDamage&&damage>0&&Math.random()<0.5)return 0;","if(effect?.flipCoinToPreventAttackDamage&&damage>0&&this.rollCoin(defendingSide))return 0;","defensive coin");
   patched=replaceExactlyOnce(patched,"const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;","const heads=ge.action!=='applyOpponentStatusIfHeads'||this.rollCoin(side);","generic Ability coin");
   patched=patchMethod(patched,"      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {","\n      showDmg(",[
-    ["const heads=Math.random()<0.5;","const heads=this.rollCoin(side);","attack state coin",2],
+    ["const heads=Math.random()<0.5;","const heads=this.rollCoin(side);","attack state coin",4],
     ["if(Math.random()<0.5)coinHeads++;","if(this.rollCoin(side))coinHeads++;","continuous-loop coin",1],
     ["if(Math.random()<0.5) coinHeads++;","if(this.rollCoin(side)) coinHeads++;","fixed-count coin",1],
     ["while(coinRolls<10&&!tails){coinRolls++;if(Math.random()<0.5)coinHeads++;else tails=true;}","while(coinRolls<10&&!tails){coinRolls++;if(this.rollCoin(side))coinHeads++;else tails=true;}","continuous attack coin"]
