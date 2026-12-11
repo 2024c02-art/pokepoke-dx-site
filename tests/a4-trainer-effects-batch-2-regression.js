@@ -65,7 +65,7 @@ const execTrainer = extractMethod(
 (async () => {
   const originalRandom = Math.random;
   try {
-    const randomValues = [0.1, 0.4, 0.9, 0.2, 0.5];
+    const randomValues = [0.1, 0.4, 0.9, 0.2, 0.1];
     let randomIndex = 0;
     Math.random = () => randomValues[randomIndex++] ?? 0.1;
 
