@@ -166,6 +166,7 @@ async function waitForExactDeployment(page) {
 
         window.__mantykeSmokeLogs = logs;
         window.__mantykeSmokePrint = printId;
+        window.__mantykeSmokeOpponentHp = opponent.active.hp;
 
         const attack = card.attacks?.[0];
         const availability = game.getAttackAvailability('player', player.active, attack);
@@ -227,6 +228,7 @@ async function waitForExactDeployment(page) {
             energies: [...(inst.energies || [])]
           })),
           opponentHp: game.o.active?.hp ?? null,
+          opponentHpBefore: window.__mantykeSmokeOpponentHp,
           energyZone: [...game.p.energyTypes],
           pendingAttackChoice: game.pendingAttackChoice,
           actionLocked: game.actionLocked,
@@ -240,7 +242,7 @@ async function waitForExactDeployment(page) {
         printId + ' must not attach Energy to the Active Mantyke');
       assert.deepEqual(finalState.bench.map(item => item.energies), [[], ['Water']],
         printId + ' must attach exactly one Water Energy to the selected Benched Basic');
-      assert.equal(finalState.opponentHp, 120,
+      assert.equal(finalState.opponentHp, finalState.opponentHpBefore,
         printId + ' must do no attack damage while applying its effect');
       assert.equal(finalState.pendingAttackChoice, null);
       assert.equal(finalState.actionLocked, false);
