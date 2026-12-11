@@ -51,6 +51,54 @@ const assert = require('node:assert/strict');
   assert.equal(patchBattleOpeningTurnCoinToss(patched), patched,
     'the opening coin-toss patch must be idempotent');
 
+  const methodStart = patched.indexOf('\\n      beginBattleAfterSetup() {');
+  const methodEnd = patched.indexOf('\\n      },', methodStart);
+  assert.ok(methodStart >= 0 && methodEnd > methodStart,
+    'the production battle-start method must be present for the integration checks');
+  const productionStartMethod = new Function(
+    'playOpeningTurnCoinToss', 'decideOpeningPlayerFirst', 'Math', 'sound',
+    'return ({' + patched.slice(methodStart + 7, methodEnd + 8) + '}).beginBattleAfterSetup;'
+  );
+  async function simulateLocalStart(mode, randomValue, raidConfig = null) {
+    let shownResult = null;
+    const startedTurns = [];
+    const instance = {
+      setupStarted: false, localSetupReady: true, remoteSetupReady: true,
+      isOnlineP2P: false, mode, raidConfig, openingFirstTurnDecided: false,
+      openingCoinTossPending: false, isFirstTurnPlayer: true,
+      sessionId: 4, phase: 'setup', o: { name: mode === 'raid' ? 'レイドボス' : 'CPU' },
+      startTurn(side) { startedTurns.push(side); },
+      showCutin() {}, log() {}, render() {},
+      beginBattleAfterSetup: null
+    };
+    const begin = productionStartMethod(
+      (playerFirst, opponentName) => {
+        shownResult = { playerFirst, opponentName };
+        return Promise.resolve();
+      },
+      decideOpeningPlayerFirst,
+      { random: () => randomValue },
+      { rarePull() {} }
+    );
+    instance.beginBattleAfterSetup = begin;
+    begin.call(instance);
+    assert.equal(startedTurns.length, 0,
+      'the local match must wait for the coin toss animation before starting a turn');
+    assert.equal(instance.setupStarted, false);
+    await Promise.resolve();
+    assert.equal(instance.setupStarted, true,
+      'the match must begin after the opening coin toss animation finishes');
+    assert.deepEqual(startedTurns, [randomValue < 0.5 ? 'player' : 'opp'],
+      'the player or opponent first turn must follow the coin result');
+    assert.equal(shownResult.playerFirst, randomValue < 0.5);
+    assert.equal(instance.openingFirstTurnDecided, true);
+  }
+
+  await simulateLocalStart('cpu', 0.25);
+  await simulateLocalStart('cpu', 0.75);
+  await simulateLocalStart('raid', 0.25, { cooperative: false });
+  await simulateLocalStart('raid', 0.75, { cooperative: false });
+
   console.log('CPU and solo raid opening turn coin toss regressions passed.');
 })().catch(error => {
   console.error(error);
