@@ -224,7 +224,7 @@ export function patchA4TrainerEffects(html){
     ["const heads = Math.random() < 0.5;","const heads = this.rollCoin?this.rollCoin(side):Math.random()<0.5;","Misty coin"]
   ],"Misty coin resolver");
   patched=replaceExactlyOnce(patched,"if(effect?.flipCoinToPreventAttackDamage&&damage>0&&Math.random()<0.5)return 0;","if(effect?.flipCoinToPreventAttackDamage&&damage>0&&(this.rollCoin?this.rollCoin(defendingSide):Math.random()<0.5))return 0;","defensive coin");
-  patched=replaceExactlyOnce(patched,"const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;","const heads=ge.action!=='applyOpponentStatusIfHeads'||this.rollCoin(side);","generic Ability coin");
+  patched=replaceExactlyOnce(patched,"const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;","const heads=ge.action!=='applyOpponentStatusIfHeads'||(this.rollCoin?this.rollCoin(side):Math.random()<0.5);","generic Ability coin");
   patched=patchMethod(patched,"      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {","\n      showDmg(",[
     ["const heads=Math.random()<0.5;","const heads=this.rollCoin?this.rollCoin(side):Math.random()<0.5;","attack state coin",4],
   ],"attack resolver");
