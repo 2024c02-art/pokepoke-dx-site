@@ -55,12 +55,46 @@ function patchA4TrainerEffectsBatch1(html) {
   patched = patchMethod(patched,
     "      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {",
     "\n      preventFirstAttackDamage(",
-    [[
-      "        damage=Math.max(0,damage);",
-      "        const incomingOpponentAttack=!!this.resolvingAttackSide&&this.resolvingAttackSide!==defendingSide;\n        if(incomingOpponentAttack&&inst?.tool&&CARD_MAP[inst.tool]?.playableEffectCardId==='t_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')damage-=10;\n        damage=Math.max(0,damage);",
-      "reduce incoming opponent Pokémon attack damage by 10 for Steel Apron"
-    ]],
+    [
+      [
+        "      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {",
+        "      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false, attackingSide=null) {",
+        "accept the side that declared the attack during damage previews"
+      ],
+      [
+        "        damage=Math.max(0,damage);",
+        "        const incomingOpponentAttack=attackingSide?attackingSide!==defendingSide:!!this.resolvingAttackSide&&this.resolvingAttackSide!==defendingSide;\n        if(incomingOpponentAttack&&inst?.tool&&CARD_MAP[inst.tool]?.playableEffectCardId==='t_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')damage-=10;\n        damage=Math.max(0,damage);",
+        "reduce incoming opponent Pokémon attack damage by 10 for Steel Apron"
+      ]
+    ],
     "attack damage defenses");
+
+  patched = patchMethod(patched,
+    "      attackDamageWithActiveWeakness(inst, amount, attackerType=null, attackerIsEx=false, ignoreWeakness=false) {",
+    "\n      calcDamagePreview(",
+    [
+      [
+        "      attackDamageWithActiveWeakness(inst, amount, attackerType=null, attackerIsEx=false, ignoreWeakness=false) {",
+        "      attackDamageWithActiveWeakness(inst, amount, attackerType=null, attackerIsEx=false, ignoreWeakness=false, attackingSide=null) {",
+        "accept the attacking side in the unified Active Weakness calculation"
+      ],
+      [
+        "        const final=this.attackDamageAfterDefenses(inst,rawDamage,attackerType,attackerIsEx);",
+        "        const final=this.attackDamageAfterDefenses(inst,rawDamage,attackerType,attackerIsEx,attackingSide);",
+        "pass the attacking side through to attached Tool damage reductions"
+      ]
+    ],
+    "Active Weakness damage calculation");
+
+  patched = patchMethod(patched,
+    "      calcDamagePreview(attInst, atk, defInst, side) {",
+    "\n      resolveMoltresAbility(",
+    [[
+      "            defInst,dmg,attC.type,attC.isEx,!!atk.genericEffect?.ignoreWeakness\n          );",
+      "            defInst,dmg,attC.type,attC.isEx,!!atk.genericEffect?.ignoreWeakness,side\n          );",
+      "ensure Active damage previews know which side is attacking"
+    ]],
+    "attack damage preview");
 
   patched = patchMethod(patched,
     "      async execTrainer(side, hIdx) {",
