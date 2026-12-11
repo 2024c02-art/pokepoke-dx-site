@@ -85,7 +85,7 @@ const assert = require('node:assert/strict');
     assert.equal(startedTurns.length, 0,
       'the local match must wait for the coin toss animation before starting a turn');
     assert.equal(instance.setupStarted, false);
-    await Promise.resolve();
+    await new Promise(resolve => setImmediate(resolve));
     assert.equal(instance.setupStarted, true,
       'the match must begin after the opening coin toss animation finishes');
     assert.deepEqual(startedTurns, [randomValue < 0.5 ? 'player' : 'opp'],
