@@ -43,6 +43,10 @@ jobs:
         env:
           PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
         run: node scripts/smoke-public-pack-open.js
+      - name: Use Splashy Toss in a real Mantyke battle for all three prints
+        env:
+          PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+        run: node scripts/smoke-public-mantyke-attack.js
       - name: Use Rare Candy on A1-183 Dratini and evolve into A1-185 Dragonite
         env:
           PAGES_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
