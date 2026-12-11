@@ -17,6 +17,7 @@ export function decideOpeningPlayerFirst(randomValue) {
 }
 
 const OPENING_COIN_HELPER = [
+  'function decideOpeningPlayerFirst(randomValue) { const value = Number(randomValue); if (!Number.isFinite(value) || value < 0 || value >= 1) throw new RangeError("Opening turn random value must be in [0, 1)."); return value < 0.5; }',
   'async function playOpeningTurnCoinToss(playerFirst, opponentName) {',
   '  const overlay = document.getElementById("battle-coin-overlay");',
   '  const disc = document.getElementById("coin-disc");',
