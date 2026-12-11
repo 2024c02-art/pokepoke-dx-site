@@ -194,8 +194,8 @@ const vm=require('node:vm');
     () => new vm.Script(fullyPatchedHtml.slice(appScriptStart, appScriptEnd), { filename: 'fully-patched-pages-app.js' }),
     'the exact production runtime patch chain must generate syntactically valid application JavaScript'
   );
-  assert.equal(HTML_RUNTIME_PATCHES.length, 62,
-    'the regression suite must exercise all 62 deployed runtime patches');
+  assert.equal(HTML_RUNTIME_PATCHES.length, 63,
+    'the regression suite must exercise all 63 deployed runtime patches');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
     'the full registry must include working previous-evolution attack selection');
   assert.ok(fullyPatchedHtml.includes('CPU and raid opening coin toss patch v1'),
