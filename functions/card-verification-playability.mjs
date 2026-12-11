@@ -97,18 +97,33 @@ export function patchCardVerificationPlayability(html) {
       replacements: [
         [
           "const own=/\\byour\\s+(?:(?:Active|Benched)\\s+(?:\\[[A-Za-z]+\\]\\s*)?)?(?:Pokémon|Pokemon)\\b/i.test(targetText);\n          const opponent=/\\b(?:your\\s+)?opponent['’]s\\s+(?:(?:Active|Benched)\\s+(?:\\[[A-Za-z]+\\]\\s*)?)?(?:Pokémon|Pokemon)\\b/i.test(targetText);",
-          "const eitherSide=/\\beither\\s+yours\\s+or\\s+your\\s+opponent['’]s\\b/i.test(targetText);\n          const own=eitherSide||/\\byour\\s+(?:(?:Active|Benched)\\s+(?:\\[[A-Za-z]+\\]\\s*)?)?(?:Pokémon|Pokemon)\\b/i.test(targetText);\n          const opponent=eitherSide||/\\b(?:your\\s+)?opponent['’]s\\s+(?:(?:Active|Benched)\\s+(?:\\[[A-Za-z]+\\]\\s*)?)?(?:Pokémon|Pokemon)\\b/i.test(targetText);",
+          "const eitherSide=/\\beither\\s+yours\\s+or\\s+your\\s+opponent['’]s\\b/i.test(targetText);\n          const own=eitherSide||/\\byour\\s+(?:(?:Active|Benched)\\s+(?:(?:Basic|Stage [12])\\s+)?(?:\\[[A-Za-z]+\\]\\s*)?)?(?:Pokémon|Pokemon)\\b/i.test(targetText);\n          const opponent=eitherSide||/\\b(?:your\\s+)?opponent['’]s\\s+(?:(?:Active|Benched)\\s+(?:(?:Basic|Stage [12])\\s+)?(?:\\[[A-Za-z]+\\]\\s*)?)?(?:Pokémon|Pokemon)\\b/i.test(targetText);",
           "recognize English text that explicitly selects either player's Pokémon"
         ],
         [
           "const own=/自分の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);\n        const opponent=/相手の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);",
-          "if(/おたがいのポケモン/.test(targetText))return 'both';\n        const own=/自分の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);\n        const opponent=/相手の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);",
+          "if(/おたがいのポケモン/.test(targetText))return 'both';\n        const implicitOwnBench=/(?:ベンチの|ベンチにいる)[^。！？]{0,12}ポケモン/.test(targetText)&&!/(?:相手の|相手側の)ベンチ/.test(targetText);\n        const own=implicitOwnBench||/自分の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);\n        const opponent=/相手の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);",
           "recognize the Japanese wording for both players' Pokémon"
+        ],
+        [
+          "if(/\\b(?:Benched\\s+(?:\\[[A-Za-z]+\\]\\s*)?(?:Pokémon|Pokemon)|(?:Pokémon|Pokemon) on (?:your|the opponent's) Bench)\\b/i.test(text))return 'bench';",
+          "if(/\\b(?:Benched\\s+(?:(?:Basic|Stage [12])\\s+)?(?:\\[[A-Za-z]+\\]\\s*)?(?:Pokémon|Pokemon)|(?:Pokémon|Pokemon) on (?:your|the opponent's) Bench)\\b/i.test(text))return 'bench';",
+          "recognize English Basic and evolved Pokémon as Bench targets"
+        ],
+        [
+          "if(/(?:相手|自分)のベンチ(?:にいる|の)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン|ベンチの(?:相手の|自分の)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン|ベンチポケモン/.test(text))return 'bench';",
+          "if(/(?:相手|自分)のベンチ(?:にいる|の)?[^。！？]{0,12}ポケモン|ベンチの(?:相手の|自分の)?[^。！？]{0,12}ポケモン|ベンチポケモン/.test(text))return 'bench';",
+          "recognize Japanese evolution-stage words such as たね in Bench targets"
         ],
         [
           "if(/相手のポケモン1匹/.test(jpText)&&/\\b1 of your opponent['’]s Pokémon\\b/i.test(enText)){const jpTargetIndex=jpNumbers.indexOf('1');if(jpTargetIndex>=0)jpNumbers.splice(jpTargetIndex,1);const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/ランダムに1個トラッシュ/.test(jpText)&&/\\bdiscard a random Energy\\b/i.test(enText))enNumbers.unshift('1'); if(/エネルギーを1個/.test(jpText)&&/\\b(?:a|an)\\s+\\[[A-Za-z]+\\]\\s*Energy\\b/i.test(enText))enNumbers.unshift('1'); if(/コインを1回(?:投げ|なげ)/.test(jpText)&&/\\bflip a coin\\b/i.test(enText)){const coinIndex=jpNumbers.indexOf('1');if(coinIndex>=0)jpNumbers.splice(coinIndex,1);}",
           "if(/相手のポケモン1匹/.test(jpText)&&/\\b1 of your opponent['’]s Pokémon\\b/i.test(enText)){const jpTargetIndex=jpNumbers.indexOf('1');if(jpTargetIndex>=0)jpNumbers.splice(jpTargetIndex,1);const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/相手のポケモンがランダムに\\d+回選ばれ/.test(jpText)&&/\\b1 of your opponent['’]s Pokémon is chosen at random \\d+ times?\\b/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/このポケモン以外の、おたがいのポケモン/.test(jpText)&&/\\b1 other Pokémon \\(either yours or your opponent['’]s\\)/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);} if(/ランダムに1個トラッシュ/.test(jpText)&&/\\bdiscard a random Energy\\b/i.test(enText))enNumbers.unshift('1'); if(/エネルギーを1個/.test(jpText)&&/\\b(?:a|an)\\s+\\[[A-Za-z]+\\]\\s*Energy\\b/i.test(enText))enNumbers.unshift('1'); if(/コインを1回(?:投げ|なげ)/.test(jpText)&&/\\bflip a coin\\b/i.test(enText)){const coinIndex=jpNumbers.indexOf('1');if(coinIndex>=0)jpNumbers.splice(coinIndex,1);}",
           "normalize random-hit attack target count separately from hit count"
+        ],
+        [
+          "if(/エネルギーを1個/.test(jpText)&&/\\b(?:a|an)\\s+\\[[A-Za-z]+\\]\\s*Energy\\b/i.test(enText))enNumbers.unshift('1');",
+          "if(/エネルギーを1個/.test(jpText)&&/\\b(?:a|an)\\s+\\[[A-Za-z]+\\]\\s*Energy\\b/i.test(enText))enNumbers.unshift('1'); if(/ベンチのたねポケモン/.test(jpText)&&/\\b1 of your Benched Basic (?:Pokémon|Pokemon)\\b/i.test(enText)){const enTargetIndex=enNumbers.indexOf('1');if(enTargetIndex>=0)enNumbers.splice(enTargetIndex,1);}",
+          "treat the Japanese singular Bench noun as the same single target stated explicitly in English"
         ],
         [
           "if(hasJapaneseAttackList||canCheckJapaneseEffects){",
