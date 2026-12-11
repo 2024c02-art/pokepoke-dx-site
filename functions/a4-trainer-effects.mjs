@@ -122,7 +122,7 @@ const A4_HELPERS=[
 
 function patchCheckupCoinFlips(source){
   const startMarker="      resolvePokemonCheckup(nextSide) {";
-  const endMarker="\\n      startTurn(side) {";
+  const endMarker="\n      startTurn(side) {";
   const start=source.indexOf(startMarker),end=source.indexOf(endMarker,start+startMarker.length);
   if(start<0||end<0)throw new Error("Could not locate the Pokémon Checkup method.");
   let method=source.slice(start,end);
@@ -131,14 +131,15 @@ function patchCheckupCoinFlips(source){
     if(a<0||b<0)throw new Error("Could not locate "+label+" coin-flip block.");
     const body=method.slice(a,b);
     if(body.includes("this.rollCoin(owner)"))return;
-    const pattern=/if\\s*\\(\\s*Math\\.random\\(\\)\\s*<\\s*0\\.5\\s*\\)\\s*\\{/;
+    const pattern=/if\s*\(\s*Math\.random\(\)\s*<\s*0\.5\s*\)\s*\{/;
     if(!pattern.test(body))throw new Error("Could not locate "+label+" coin-flip expression.");
-    method=method.slice(0,a)+body.replace(pattern,"if(this.rollCoin(owner)){" )+method.slice(b);
+    method=method.slice(0,a)+body.replace(pattern,"if(this.rollCoin(owner)){")+method.slice(b);
   }
   patchBlock("if(effects.includes('Burned')){","if(inst.status==='Asleep')","Burned recovery");
   patchBlock("if(inst.status==='Asleep'){","const abilityEffect=","Asleep recovery");
   return source.slice(0,start)+method+source.slice(end);
 }
+
 function addSnapshotCoinState(source){
   let patched=source;
   patched=replaceExactlyOnce(patched,"          handCount: this.p.hand.length,","          handCount: this.p.hand.length,\n          itsukiNextCoinHeads: !!this.p.itsukiNextCoinHeads,\n          itsukiNextCoinHeadsTurn: Number(this.p.itsukiNextCoinHeadsTurn ?? -1),","local Itsuki coin snapshot");
