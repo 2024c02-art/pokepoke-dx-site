@@ -6,6 +6,7 @@ const assert=require('node:assert/strict');
 (async()=>{
   const {applyJapaneseCardDetailFieldPatches}=await import('../functions/japanese-card-detail-field-patches.mjs');
   const {HTML_RUNTIME_PATCHES}=await import('../scripts/pages-runtime-patches.mjs');
+  const {patchCardVerificationPlayability}=await import('../functions/card-verification-playability.mjs');
   const source=fs.readFileSync('index.html','utf8');
 
   const detailStart=source.indexOf('const JAPANESE_CARD_DETAILS = ');
@@ -156,12 +157,13 @@ const assert=require('node:assert/strict');
 
   // Exercise the actual production Deck Builder Add action, not just the
   // playability predicate. Each print is tested in its own deck with ownership.
-  const addStart=html.indexOf('      async addCard(id) {');
-  const addEnd=html.indexOf('\\n      removeCard(id)',addStart);
+  const deckBuilderHtml=patchCardVerificationPlayability(source);
+  const addStart=deckBuilderHtml.indexOf('      async addCard(id) {');
+  const addEnd=deckBuilderHtml.indexOf('\\n      removeCard(id)',addStart);
   assert.ok(addStart>=0&&addEnd>addStart,'production deckBuilder.addCard method exists');
   const addCard=new Function(
     'CARD_MAP','CARD_DATA_SUPPLEMENT','ui','countDeckCardIdentity','accountMgr','sound',
-    'return ({'+html.slice(addStart,addEnd)+'\\n}).addCard;'
+    'return ({'+deckBuilderHtml.slice(addStart,addEnd)+'\\n}).addCard;'
   )(
     Object.fromEntries(registered.map(card=>[card.id,card])),
     {gameplayLoaded:new Set(['a4a','b2'])},
