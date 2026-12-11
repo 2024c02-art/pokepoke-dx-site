@@ -15,7 +15,7 @@ assert.match(html, /effectId==='t_kotone'/, 'Kotone must require a damaged Activ
 assert.match(html, /effectId === 't_squirt_bottle'/, 'Squirt Bottle must have its own Energy-discard path');
 assert.match(html, /steelApronProtection/, 'Steel Apron must prevent Special Conditions');
 assert.match(html, /incomingOpponentAttack/, 'Steel Apron damage reduction must be restricted to opponent attacks');
-assert.match(html, /attackDamageAfterDefenses\\(defInst,dmg,attC\\.type,attC\\.isEx,side\\)/, 'damage previews must pass the attacking side into Tool damage reduction');
+assert.match(html, /attackDamageAfterDefenses\(defInst,dmg,attC\.type,attC\.isEx,side\)/, 'damage previews must pass the attacking side into Tool damage reduction');
 
 const cards = {
   elementalSwitch: { id: 'elementalSwitch', name: 'エレメンタルつけかえ', category: 'Trainer', subType: 'Item', playableEffectCardId: 't_elemental_switch' },
