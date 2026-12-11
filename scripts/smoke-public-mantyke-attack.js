@@ -65,7 +65,11 @@ async function waitForExactDeployment(page) {
       const byPrint = id => cards.find(card => String(card?.catalogKey || '').toUpperCase() === id.toUpperCase());
       const basic = byPrint('A1-001');
       const evolved = byPrint('A1-003');
-      const opponent = byPrint('A1-004');
+      const opponent = cards.find(card =>
+        card?.category === 'Pokemon' && card?.stage === 'Basic' &&
+        String(card?.catalogKey || '').toUpperCase().startsWith('A1-') &&
+        card.id !== basic?.id
+      );
       if (!basic || !evolved || !opponent) {
         throw new Error('The live smoke setup cards are missing: ' + JSON.stringify({
           basic: !!basic, evolved: !!evolved, opponent: !!opponent
@@ -73,7 +77,8 @@ async function waitForExactDeployment(page) {
       }
       if (basic.stage !== 'Basic' || evolved.stage !== 'Stage2' || opponent.stage !== 'Basic') {
         throw new Error('The smoke setup cards have unexpected stages: ' + JSON.stringify({
-          basic: basic.stage, evolved: evolved.stage, opponent: opponent.stage
+          basic: basic.stage, evolved: evolved.stage, opponent: opponent.stage,
+          opponentPrint: opponent.catalogKey
         }));
       }
 
