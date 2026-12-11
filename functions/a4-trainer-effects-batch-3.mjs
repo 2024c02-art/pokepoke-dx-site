@@ -129,7 +129,7 @@ export function patchA4TrainerEffectsBatch3(html) {
         "apply Itsuki to attack-failure coin flips"
       ],
       [
-        "while(coinRolls<10&&!tails){coinRolls++;if(Math.random()<0.5)coinHeads++;else tails=true;}",
+        "while(!tails){coinRolls++;if(Math.random()<0.5)coinHeads++;else tails=true;}",
         "while(coinRolls<10&&!tails){coinRolls++;if(this.rollA4EffectCoin(side))coinHeads++;else tails=true;}",
         "apply Itsuki to repeated attack coin flips"
       ],
