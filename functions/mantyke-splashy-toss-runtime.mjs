@@ -49,24 +49,18 @@ export function patchMantykeSplashyTossRuntime(html) {
   if (typeof html !== 'string') throw new TypeError('Expected HTML source text.');
   if (html.includes(MARKER)) return html;
 
-  const helperAnchor = '    const battle = {';
-  const helperAt = html.indexOf(helperAnchor);
-  if (helperAt < 0 || html.indexOf(helperAnchor, helperAt + helperAnchor.length) >= 0) {
-    throw new Error('Expected exactly one Battle object insertion point.');
-  }
+  const inlineHelper =
+    '        ' + MARKER + '\n' +
+    '        const resolveMantykeSplashyTossAttack = ' +
+    resolveMantykeSplashyTossAttack.toString() + ';\n' +
+    '        let atk = resolveMantykeSplashyTossAttack(attC, declaredAtk, atkIdx);';
 
-  let patched = html.slice(0, helperAt) +
-    resolveMantykeSplashyTossAttack.toString() + '\n\n' +
-    html.slice(helperAt);
-
-  patched = replaceExactlyOnce(
-    patched,
+  return replaceExactlyOnce(
+    html,
     'let atk = declaredAtk;',
-    'let atk = resolveMantykeSplashyTossAttack(attC, declaredAtk, atkIdx);',
+    inlineHelper,
     'Mantyke Splashy Toss attack normalization'
   );
-
-  return patched.replace(helperAnchor, helperAnchor + '\n      ' + MARKER);
 }
 
 export { MARKER };
