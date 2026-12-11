@@ -24,14 +24,14 @@ export function resolveMantykeSplashyTossAttack(card, attack, attackIndex) {
     damage: 0,
     damageLabel: '',
     unsupportedEffect: false,
+    mantykeSplashyTossRuntime: true,
     genericEffect: {
       ...(attack.genericEffect || {}),
       attachEnergyFromZone: 1,
       attachEnergyType: 'Water',
       attachEnergyTarget: 'bench',
       attachEnergyPokemonStage: 'Basic',
-      attachEnergyPokemonType: null,
-      mantykeSplashyTossRuntime: true
+      attachEnergyPokemonType: null
     }
   };
 }
@@ -66,7 +66,7 @@ export function patchMantykeSplashyTossRuntime(html) {
   const pickKindLine = "        const pickKind = genericOpponentPokemonDamage>0 ? 'oppPokemon' : genericSelfPokemonDamageTarget>0 ? 'ownPokemon' : (atk.fx === 'bench_snipe30' || genericBenchDamage>0) ? 'oppBench' : (atk.fx === 'metal_turbo' || atk.genericEffect?.switchSelf || atk.genericEffect?.selfBenchDamageTarget>0 || atk.genericEffect?.attachEnergyTarget==='bench' || atk.genericEffect?.attachEnergyTarget==='multiBench' || atk.genericEffect?.moveEnergyToBench) ? 'ownBench' : null;";
   const mantykeTargetDispatch = [
     pickKindLine,
-    "        if(atk.genericEffect?.mantykeSplashyTossRuntime===true&&!Object.prototype.hasOwnProperty.call(choice||{},'bench')){",
+    "        if(atk.mantykeSplashyTossRuntime===true&&!Object.prototype.hasOwnProperty.call(choice||{},'bench')){",
     "          const eligibleMantykeTargets=s.bench.map((inst,index)=>({inst,index})).filter(item=>CARD_MAP[item.inst.cardId]?.stage==='Basic');",
     "          if(!eligibleMantykeTargets.length){",
     "            choice={...(choice||{}),bench:-1};",
