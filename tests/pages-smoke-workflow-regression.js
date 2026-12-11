@@ -2,6 +2,7 @@
 
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
+const vm = require('node:vm');
 
 const smokeWorkflow = fs.readFileSync('.github/workflows/pages-smoke.yml', 'utf8');
 const buildWorkflow = fs.readFileSync('.github/workflows/pages-static-html.yml', 'utf8');
@@ -21,6 +22,8 @@ assert.equal(
 );
 assert.match(smokeWorkflow, /Use Splashy Toss in a real Mantyke battle for all three prints[\\s\\S]*PAGES_EXPECTED_COMMIT:[\\s\\S]*node scripts\\/smoke-public-mantyke-attack\\.js/,
   'the public Pages smoke workflow must run the Mantyke attack test against the exact deployed commit');
+assert.doesNotThrow(() => new vm.Script(mantykeSmoke, { filename: 'smoke-public-mantyke-attack.js' }),
+  'the deployed Mantyke Playwright smoke script must be valid JavaScript');
 assert.match(mantykeSmoke, /game\.attack\('player', 0\)/,
   'the Mantyke browser smoke must invoke the real production battle.attack method');
 assert.match(mantykeSmoke, /resolveAttackChoice/,
