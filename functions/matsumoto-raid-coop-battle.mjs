@@ -139,9 +139,16 @@ export function transferRaidHostState(state, oldHostId, reason = 'voluntary', ra
       next.bossTargetId = living[Math.floor(normalized * living.length)].id;
     }
   } else if (next.phase === 'field-setup' && living.every(player => player.fieldReady)) {
-    next.phase = 'order'; next.round = Math.max(1, Number(next.round) || 1);
-    next.order = living.map(player => player.id); next.turnIndex = -1;
-    next.currentPlayerId = null; next.bossTargetId = null;
+    next.round = Math.max(1, Number(next.round) || 1);
+    next.order = living.map(player => player.id);
+    next.currentPlayerId = null;
+    if (next.firstTurnSide === 'boss') {
+      const normalized = Math.max(0, Math.min(0.999999999, Number(randomValue) || 0));
+      next.phase = 'boss'; next.turnIndex = next.order.length;
+      next.bossTargetId = living[Math.floor(normalized * living.length)].id;
+    } else {
+      next.phase = 'order'; next.turnIndex = -1; next.bossTargetId = null;
+    }
   }
   return next;
 }
