@@ -203,8 +203,9 @@ export function patchA4TrainerEffects(html){
   ],"attack resolver");
   patched=patchAttackCoinCounterFlips(patched);
   patched=patchMethod(patched,"      resolveKnockoutBatch({","\n      checkKO(",[
-    ["const heads=Math.random()<0.5;","const heads=this.rollCoin(defenderSide);","defender coin",2],
-    ["const heads=Math.random()<0.5;","const heads=this.rollCoin(owner);","points coin",1]
+    ["const remainingHp=Number(effect?.preventKnockoutIfHeadsSetHp||0);\n            if(remainingHp>0){\n              const heads=Math.random()<0.5;","const remainingHp=Number(effect?.preventKnockoutIfHeadsSetHp||0);\n            if(remainingHp>0){\n              const heads=this.rollCoin(defenderSide);","Knock Out prevention coin"],
+    ["if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=Math.random()<0.5;","if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=this.rollCoin(defenderSide);","Knock Out counter coin"],
+    ["if(card.ability?.genericEffect?.preventOpponentPointsOnKnockoutIfHeads){\n              const heads=Math.random()<0.5;","if(card.ability?.genericEffect?.preventOpponentPointsOnKnockoutIfHeads){\n              const heads=this.rollCoin(owner);","points prevention coin"]
   ],"Knock Out batch");
   patched=patchMethod(patched,"      checkKO(defSide, z, i, isBench = false) {","\n      promote(side, bi) {",[
     ["const heads=Math.random()<0.5;","const heads=this.rollCoin(defSide);","single KO coin"]
