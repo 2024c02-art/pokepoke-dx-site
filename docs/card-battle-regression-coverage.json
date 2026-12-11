@@ -3666,11 +3666,13 @@
         "effect:attach 1 Water Energy from the Energy Zone to 1 Benched Basic Pokémon",
         "targeting:exclude the Active Pokémon and evolved Benched Pokémon",
         "energy-zone:do not invent Water Energy when none is available",
-        "runtime:player target selection and CPU resolution"
+        "runtime:player target selection and CPU resolution",
+        "deck-registration: exact print is accepted by the production simulator eligibility gate"
       ],
       "testFiles": [
         "tests/mantyke-three-prints-regression.js",
-        "tests/mantyke-energy-zone-runtime-regression.js"
+        "tests/mantyke-energy-zone-runtime-regression.js",
+        "tests/mantyke-deck-registration-regression.js"
       ],
       "evidence": {
         "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4a/023/high.webp",
@@ -3693,11 +3695,13 @@
         "effect:attach 1 Water Energy from the Energy Zone to 1 Benched Basic Pokémon",
         "targeting:exclude the Active Pokémon and evolved Benched Pokémon",
         "energy-zone:do not invent Water Energy when none is available",
-        "runtime:player target selection and CPU resolution"
+        "runtime:player target selection and CPU resolution",
+        "deck-registration: exact print is accepted by the production simulator eligibility gate"
       ],
       "testFiles": [
         "tests/mantyke-three-prints-regression.js",
-        "tests/mantyke-energy-zone-runtime-regression.js"
+        "tests/mantyke-energy-zone-runtime-regression.js",
+        "tests/mantyke-deck-registration-regression.js"
       ],
       "evidence": {
         "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4a/105/high.webp",
@@ -3723,11 +3727,13 @@
         "effect:attach 1 Water Energy from the Energy Zone to 1 Benched Basic Pokémon",
         "targeting:exclude the Active Pokémon and evolved Benched Pokémon",
         "energy-zone:do not invent Water Energy when none is available",
-        "runtime:player target selection and CPU resolution"
+        "runtime:player target selection and CPU resolution",
+        "deck-registration: exact print is accepted by the production simulator eligibility gate"
       ],
       "testFiles": [
         "tests/mantyke-three-prints-regression.js",
-        "tests/mantyke-energy-zone-runtime-regression.js"
+        "tests/mantyke-energy-zone-runtime-regression.js",
+        "tests/mantyke-deck-registration-regression.js"
       ],
       "evidence": {
         "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/B2/210/high.webp",
