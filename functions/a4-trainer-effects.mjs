@@ -93,21 +93,21 @@ const A4_TRAINER_HELPERS = [
   "        return true;",
   "      },",
   ""
-].join("\\n");
+].join("\n");
 
 function patchA4ExecTrainer(html) {
   return patchMethod(html,
     "      async execTrainer(side, hIdx) {",
-    "\\n      resolveIlima(",
+    "\n      resolveIlima(",
     [
       [
-        "        if(c.subType==='Tool'){\\n          const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool);",
-        "        if(c.subType==='Tool'){\\n          const requiredType=effectId==='t_a4_steel_apron'?'Metal':effectId==='t_a4_dark_pendant'?'Darkness':null;\\n          const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool&&(!requiredType||CARD_MAP[t.inst.cardId]?.type===requiredType));",
+        "        if(c.subType==='Tool'){\n          const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool);",
+        "        if(c.subType==='Tool'){\n          const requiredType=effectId==='t_a4_steel_apron'?'Metal':effectId==='t_a4_dark_pendant'?'Darkness':null;\n          const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool&&(!requiredType||CARD_MAP[t.inst.cardId]?.type===requiredType));",
         "restrict Steel Apron to Metal Pokémon and Dark Pendant to Darkness Pokémon"
       ],
       [
         "        // A1 cards first show their Japanese names and stages and stages; evolvesFrom is supplied by",
-        "        if(effectId==='t_a4_elemental_switch'){this.resolveA4ElementalSwitch(side,hIdx);return;}\\n        if(effectId==='t_a4_squirt_bottle'){this.resolveA4SquirtBottle(side,hIdx);return;}\\n\\n        // A1 cards first show their Japanese names and stages and stages; evolvesFrom is supplied by",
+        "        if(effectId==='t_a4_elemental_switch'){this.resolveA4ElementalSwitch(side,hIdx);return;}\n        if(effectId==='t_a4_squirt_bottle'){this.resolveA4SquirtBottle(side,hIdx);return;}\n\n        // A1 cards first show their Japanese names and stages and stages; evolvesFrom is supplied by",
         "route the two A4 Item cards to their dedicated target-aware resolvers"
       ]
     ],
@@ -129,16 +129,16 @@ export function patchA4TrainerEffects(html) {
 
   patched=patchMethod(patched,
     "      playPokemonTool(side,hIdx,z,i) {",
-    "\\n      async execTrainer(",
+    "\n      async execTrainer(",
     [
       [
-        "        const inst=z==='active'?board?.active:board?.bench?.[i];\\n        if(this.over||this.actionLocked||this.phase!=='play'||this.currentSide!==side||\\n          !tool||tool.category!=='Trainer'||tool.subType!=='Tool'||!inst||inst.tool)return false;",
-        "        const inst=z==='active'?board?.active:board?.bench?.[i];\\n        const targetType=CARD_MAP[inst?.cardId]?.type;\\n        const requiredType=tool?.playableEffectCardId==='t_a4_steel_apron'?'Metal':tool?.playableEffectCardId==='t_a4_dark_pendant'?'Darkness':null;\\n        if(this.over||this.actionLocked||this.phase!=='play'||this.currentSide!==side||\\n          !tool||tool.category!=='Trainer'||tool.subType!=='Tool'||!inst||inst.tool||(requiredType&&targetType!==requiredType)){\\n          if(side==='player'&&requiredType&&inst&&targetType!==requiredType)ui.toast(requiredType==='Metal'?'鋼鉄のまえかけは鋼ポケモンにしかつけられません':'ダークペンダントは悪ポケモンにしかつけられません');\\n          return false;\\n        }",
+        "        const inst=z==='active'?board?.active:board?.bench?.[i];\n        if(this.over||this.actionLocked||this.phase!=='play'||this.currentSide!==side||\n          !tool||tool.category!=='Trainer'||tool.subType!=='Tool'||!inst||inst.tool)return false;",
+        "        const inst=z==='active'?board?.active:board?.bench?.[i];\n        const targetType=CARD_MAP[inst?.cardId]?.type;\n        const requiredType=tool?.playableEffectCardId==='t_a4_steel_apron'?'Metal':tool?.playableEffectCardId==='t_a4_dark_pendant'?'Darkness':null;\n        if(this.over||this.actionLocked||this.phase!=='play'||this.currentSide!==side||\n          !tool||tool.category!=='Trainer'||tool.subType!=='Tool'||!inst||inst.tool||(requiredType&&targetType!==requiredType)){\n          if(side==='player'&&requiredType&&inst&&targetType!==requiredType)ui.toast(requiredType==='Metal'?'鋼鉄のまえかけは鋼ポケモンにしかつけられません':'ダークペンダントは悪ポケモンにしかつけられません');\n          return false;\n        }",
         "validate the exact eligible Pokémon type before attaching an A4 Tool"
       ],
       [
-        "        inst.tool=id;\\n        const toolHpBonus=",
-        "        inst.tool=id;\\n        if(tool.playableEffectCardId==='t_a4_steel_apron')this.clearSpecialConditions(inst);\\n        const toolHpBonus=",
+        "        inst.tool=id;\n        const toolHpBonus=",
+        "        inst.tool=id;\n        if(tool.playableEffectCardId==='t_a4_steel_apron')this.clearSpecialConditions(inst);\n        const toolHpBonus=",
         "Steel Apron cures all Special Conditions when attached"
       ]
     ],
@@ -146,40 +146,40 @@ export function patchA4TrainerEffects(html) {
 
   patched=patchMethod(patched,
     "      applySpecialCondition(inst, condition) {",
-    "\\n      clearSpecialConditions(",
+    "\n      clearSpecialConditions(",
     [[
       "        if(!inst||!allowed.includes(condition)) return false;",
-      "        if(!inst||!allowed.includes(condition)) return false;\\n        const attachedTool=CARD_MAP[inst.tool];\\n        if(attachedTool?.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')return false;",
+      "        if(!inst||!allowed.includes(condition)) return false;\n        const attachedTool=CARD_MAP[inst.tool];\n        if(attachedTool?.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')return false;",
       "Steel Apron prevents Special Conditions on its attached Metal Pokémon"
     ]],
     "A4 Special Condition protection");
 
   patched=patchMethod(patched,
     "      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {",
-    "\\n      preventFirstAttackDamage(",
+    "\n      preventFirstAttackDamage(",
     [[
-      "        damage=Math.max(0,damage);\\n        if(effect?.flipCoinToPreventAttackDamage&&damage>0&&Math.random()<0.5)return 0;",
-      "        const targetCard=CARD_MAP[inst?.cardId]||{};\\n        const attachedTool=CARD_MAP[inst?.tool];\\n        if(attackerType&&attachedTool?.playableEffectCardId==='t_a4_steel_apron'&&targetCard.type==='Metal')damage-=10;\\n        const targetNames=[targetCard.sourceNameEN,targetCard.name,targetCard.jpName,targetCard.nameJa,targetCard.enDetail?.name].filter(Boolean).map(value=>String(value).trim().toLowerCase());\\n        const isSteelix=targetNames.some(name=>name==='steelix'||name==='ハガネール');\\n        const isSkarmoryEx=!!targetCard.isEx&&targetNames.some(name=>name==='skarmory'||name==='エアームド'||name==='skarmory ex'||name==='エアームドex');\\n        const defendingBoard=defendingSide==='player'?this.p:this.o;\\n        if(attackerType&&Number(defendingBoard?.mikanDamageReductionUntilTurn||0)>=this.turn&&(isSteelix||isSkarmoryEx))damage-=50;\\n        damage=Math.max(0,damage);\\n        if(effect?.flipCoinToPreventAttackDamage&&damage>0&&Math.random()<0.5)return 0;",
+      "        damage=Math.max(0,damage);\n        if(effect?.flipCoinToPreventAttackDamage&&damage>0&&Math.random()<0.5)return 0;",
+      "        const targetCard=CARD_MAP[inst?.cardId]||{};\n        const attachedTool=CARD_MAP[inst?.tool];\n        if(attackerType&&attachedTool?.playableEffectCardId==='t_a4_steel_apron'&&targetCard.type==='Metal')damage-=10;\n        const targetNames=[targetCard.sourceNameEN,targetCard.name,targetCard.jpName,targetCard.nameJa,targetCard.enDetail?.name].filter(Boolean).map(value=>String(value).trim().toLowerCase());\n        const isSteelix=targetNames.some(name=>name==='steelix'||name==='ハガネール');\n        const isSkarmoryEx=!!targetCard.isEx&&targetNames.some(name=>name==='skarmory'||name==='エアームド'||name==='skarmory ex'||name==='エアームドex');\n        const defendingBoard=defendingSide==='player'?this.p:this.o;\n        if(attackerType&&Number(defendingBoard?.mikanDamageReductionUntilTurn||0)>=this.turn&&(isSteelix||isSkarmoryEx))damage-=50;\n        damage=Math.max(0,damage);\n        if(effect?.flipCoinToPreventAttackDamage&&damage>0&&Math.random()<0.5)return 0;",
       "apply Steel Apron -10 and the temporary Jasmine/Mikan reduction to attack damage"
     ]],
     "A4 attack damage reduction");
 
   patched=patchMethod(patched,
     "      resolveKnockoutBatch({",
-    "\\n      getEffectiveRetreatCost(",
+    "\n      getEffectiveRetreatCost(",
     [[
-      "            boards[owner].discard.push(...(inst.under||[]),inst.cardId,...(inst.tool?[inst.tool]:[]));\\n            inst.tool=null;",
-      "            const rescuedByScarf=afterAttack&&!!attackingSide&&owner===defenderSide&&CARD_MAP[inst.tool]?.playableEffectCardId==='t_a4_rescue_scarf';\\n            if(rescuedByScarf){\\n              boards[owner].hand.push(...(inst.under||[]),inst.cardId);\\n              if(inst.tool)boards[owner].discard.push(inst.tool);\\n              this.log('レスキュースカーフの効果！きぜつしたポケモンを手札にもどした！（エネルギーとどうぐはトラッシュ）');\\n            }else{\\n              boards[owner].discard.push(...(inst.under||[]),inst.cardId,...(inst.tool?[inst.tool]:[]));\\n            }\\n            inst.tool=null;",
+      "            boards[owner].discard.push(...(inst.under||[]),inst.cardId,...(inst.tool?[inst.tool]:[]));\n            inst.tool=null;",
+      "            const rescuedByScarf=afterAttack&&!!attackingSide&&owner===defenderSide&&CARD_MAP[inst.tool]?.playableEffectCardId==='t_a4_rescue_scarf';\n            if(rescuedByScarf){\n              boards[owner].hand.push(...(inst.under||[]),inst.cardId);\n              if(inst.tool)boards[owner].discard.push(inst.tool);\n              this.log('レスキュースカーフの効果！きぜつしたポケモンを手札にもどした！（エネルギーとどうぐはトラッシュ）');\n            }else{\n              boards[owner].discard.push(...(inst.under||[]),inst.cardId,...(inst.tool?[inst.tool]:[]));\n            }\n            inst.tool=null;",
       "return the Knocked Out Pokémon and evolution stack to hand only after opponent attack damage"
     ]],
     "A4 Rescue Scarf Knock Out handling");
 
   patched=replaceExactlyOnce(
     patched,
-    "          opp.active.hp -= damageToApply;\\n          this.showDmg(side === 'player' ? 'opp-active' : 'player-active', damageToApply, prev.isWeak);",
-    "          opp.active.hp -= damageToApply;\\n          this.resolveA4DarkPendant(side,opp.active);\\n          this.showDmg(side === 'player' ? 'opp-active' : 'player-active', damageToApply, prev.isWeak);",
+    "          opp.active.hp -= damageToApply;\n          this.showDmg(side === 'player' ? 'opp-active' : 'player-active', damageToApply, prev.isWeak);",
+    "          opp.active.hp -= damageToApply;\n          this.resolveA4DarkPendant(side,opp.active);\n          this.showDmg(side === 'player' ? 'opp-active' : 'player-active', damageToApply, prev.isWeak);",
     "Dark Pendant attack-damage trigger"
   );
 
-  return patched.replace("</body>", PATCH_MARKER+"\\n</body>");
+  return patched.replace("</body>", PATCH_MARKER+"\n</body>");
 }
