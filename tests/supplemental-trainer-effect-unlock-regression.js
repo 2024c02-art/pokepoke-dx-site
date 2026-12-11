@@ -15,6 +15,12 @@ assert.match(html,/A4-152':'t_squirt_bottle'/,'A4-152 Squirt Bottle must map to 
 assert.match(html,/A4-153':'t_steel_apron'/,'A4-153 Steel Apron must map to its explicit runtime handler');
 assert.match(html,/A4-157':'t_kotone'/,'A4-157 Kotone must map to its explicit runtime handler');
 assert.match(html,/A4-197':'t_kotone'/,'A4-197 Kotone reprint must map to its explicit runtime handler');
+assert.match(html,/A4-159':'t_fisherman'/,'A4-159 Fisherman must map to its explicit runtime handler');
+assert.match(html,/A4-199':'t_fisherman'/,'A4-199 Fisherman reprint must map to its explicit runtime handler');
+assert.match(html,/A4-160':'t_mikan'/,'A4-160 Mikan must map to its explicit runtime handler');
+assert.match(html,/A4-200':'t_mikan'/,'A4-200 Mikan reprint must map to its explicit runtime handler');
+assert.match(html,/A4-161':'t_hiker'/,'A4-161 Hiker must map to its explicit runtime handler');
+assert.match(html,/A4-201':'t_hiker'/,'A4-201 Hiker reprint must map to its explicit runtime handler');
 assert.match(html,/card\.playableEffectCardId=trainerEffectIds\[record\.key\]/,
   'supported Trainer print IDs must unlock only when their explicit handler is registered');
 assert.match(html,/card\.collectionOnly=false;card\.detailStatus='available'/,
