@@ -107,7 +107,7 @@ export function patchA4TrainerEffectsBatch3(html) {
   patched = patchMethod(
     patched,
     "      resolveGenericAbility(side,z,i,targetZone=null,targetIndex=0,handCardIndex=null) {",
-    "\n      useAbility(side, z, i) {,
+    "\n      useAbility(side, z, i) {",
     [
       [
         "const heads=Math.random()<0.5;",
