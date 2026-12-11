@@ -72,12 +72,18 @@ const vm = require('node:vm');
 
   assert.ok(html.includes(MARKER), 'the deployed production HTML must contain the Mantyke runtime patch');
   const attackStart = html.indexOf('      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {');
+  const helperDeclarationAt = html.indexOf(
+    'const resolveMantykeSplashyTossAttack = function resolveMantykeSplashyTossAttack',
+    attackStart
+  );
   const normalizeAt = html.indexOf(
     'let atk = resolveMantykeSplashyTossAttack(attC, declaredAtk, atkIdx);',
     attackStart
   );
   const targetSelectionAt = html.indexOf('const pickKind =', attackStart);
   const energyResolverAt = html.indexOf('if(ge.attachEnergyFromZone>0&&this.shouldApplyCoinEnergyAttachment(ge,coinHeads)){', attackStart);
+  assert.ok(helperDeclarationAt > attackStart && helperDeclarationAt < normalizeAt,
+    'the fallback helper must be scoped inside attack() so isolated production attack tests can run it');
   assert.ok(normalizeAt > attackStart && targetSelectionAt > normalizeAt,
     'the actual production attack() path must normalize Mantyke before selecting a Bench target');
   assert.ok(energyResolverAt > targetSelectionAt,
