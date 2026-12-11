@@ -226,7 +226,7 @@ export function patchCardVerificationPlayability(html) {
         ],
         [
           "const newRecords=[];",
-          "const trainerEffectIds={'A2a-072':'t_kai','A2a-087':'t_kai','A2b-069':'t_iono','A2b-088':'t_iono','B2a-089':'t_iono','B2a-106':'t_iono','A4b-340':'t_iono','A4b-341':'t_iono','A3-149':'t_ilima','A3-191':'t_ilima','A2-147':'t_giant_cape'};\n          const newRecords=[];",
+          "const trainerEffectIds={'A2a-072':'t_kai','A2a-087':'t_kai','A2b-069':'t_iono','A2b-088':'t_iono','B2a-089':'t_iono','B2a-106':'t_iono','A4b-340':'t_iono','A4b-341':'t_iono','A3-149':'t_ilima','A3-191':'t_ilima','A2-147':'t_giant_cape','A4-151':'t_elemental_switch','A4-152':'t_squirt_bottle','A4-153':'t_steel_apron','A4-157':'t_kotone','A4-197':'t_kotone'};\n          const newRecords=[];",
           "register source-verified Trainer effects and the Giant Cape Tool for exact Japanese prints"
         ],
         [
