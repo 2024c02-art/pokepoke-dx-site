@@ -58,6 +58,7 @@ import { patchMatsumotoRaidParticipantDisconnect } from '../functions/matsumoto-
 import { patchHourglassPointConversion } from '../functions/hourglass-point-conversion.mjs';
 import { patchMatsumotoRaidTeamBoard } from '../functions/matsumoto-raid-team-board.mjs';
 import { patchMiyagawaRaidBoss } from '../functions/miyagawa-raid-boss.mjs';
+import { patchBattleOpeningTurnCoinToss } from '../functions/battle-opening-turn-coin-toss.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -119,5 +120,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['Matsumoto Raid participant disconnect recovery', patchMatsumotoRaidParticipantDisconnect],
     ['hourglass to pack-points conversion', patchHourglassPointConversion],
     ['Matsumoto Raid teammate board visibility', patchMatsumotoRaidTeamBoard],
-    ['Miyagawa Daikou raid boss and special-condition coins', patchMiyagawaRaidBoss]
+    ['Miyagawa Daikou raid boss and special-condition coins', patchMiyagawaRaidBoss],
+    ['CPU and raid opening coin toss', patchBattleOpeningTurnCoinToss]
   ];
