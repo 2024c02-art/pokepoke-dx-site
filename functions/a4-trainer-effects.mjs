@@ -186,7 +186,6 @@ export function patchA4TrainerEffects(html){
     ["const heads=Math.random()<0.5;","const heads=this.rollCoin(side);","attack state coin",4],
     ["if(Math.random()<0.5)coinHeads++;","if(this.rollCoin(side))coinHeads++;","continuous-loop coin",1],
     ["if(Math.random()<0.5) coinHeads++;","if(this.rollCoin(side)) coinHeads++;","fixed-count coin",1],
-    ["while(coinRolls<10&&!tails){coinRolls++;if(Math.random()<0.5)coinHeads++;else tails=true;}","while(coinRolls<10&&!tails){coinRolls++;if(this.rollCoin(side))coinHeads++;else tails=true;}","continuous attack coin"]
   ],"attack resolver");
   patched=patchMethod(patched,"      resolveKnockoutBatch({","\n      checkKO(",[
     ["const heads=Math.random()<0.5;","const heads=this.rollCoin(defenderSide);","defender coin",2],
