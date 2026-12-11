@@ -20,7 +20,7 @@ assert.equal(
   5,
   'the deployment wait and all live browser/API checks must use the same source commit'
 );
-assert.match(smokeWorkflow, /Use Splashy Toss in a real Mantyke battle for all three prints[\\s\\S]*PAGES_EXPECTED_COMMIT:[\\s\\S]*node scripts\\/smoke-public-mantyke-attack\\.js/,
+assert.match(smokeWorkflow, /Use Splashy Toss in a real Mantyke battle for all three prints[\s\S]*PAGES_EXPECTED_COMMIT:[\s\S]*node scripts\\/smoke-public-mantyke-attack\\.js/,
   'the public Pages smoke workflow must run the Mantyke attack test against the exact deployed commit');
 assert.doesNotThrow(() => new vm.Script(mantykeSmoke, { filename: 'smoke-public-mantyke-attack.js' }),
   'the deployed Mantyke Playwright smoke script must be valid JavaScript');
@@ -28,7 +28,7 @@ assert.match(mantykeSmoke, /game\.attack\('player', 0\)/,
   'the Mantyke browser smoke must invoke the real production battle.attack method');
 assert.match(mantykeSmoke, /resolveAttackChoice/,
   'the Mantyke browser smoke must select a target through the real attack target UI');
-assert.match(mantykeSmoke, /A4a-023[\\s\\S]*A4a-105[\\s\\S]*B2-210/,
+assert.match(mantykeSmoke, /A4a-023[\s\S]*A4a-105[\s\S]*B2-210/,
   'the Mantyke browser smoke must cover all three exact card prints');
 assert.match(smokeWorkflow, /node scripts\/wait-for-pages-deployment\.js/,
   'live smoke checks must wait for Cloudflare Pages to serve the exact generated commit');
