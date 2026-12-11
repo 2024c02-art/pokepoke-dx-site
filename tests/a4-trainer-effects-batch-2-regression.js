@@ -95,7 +95,7 @@ const execTrainer = extractMethod(
     assert.equal(fishermanBoard.hand.length, 3, 'Fisherman must recover one Water Pokémon for each head');
     assert.deepEqual(fishermanBoard.hand.slice(1).sort(), ['waterA', 'waterB'],
       'Fisherman must recover Water Pokémon only, without selecting the same discard entry twice');
-    assert.deepEqual(fishermanBoard.discard.sort(), ['firePokemon', 'waterC'],
+    assert.deepEqual(fishermanBoard.discard.sort(), ['firePokemon', 'fisherman', 'waterC'],
       'Fisherman must leave non-Water Pokémon and unrecovered Water Pokémon in the discard');
     assert.equal(fishermanBoard.supporterUsed, true, 'Fisherman must consume the Supporter for the turn');
     assert.ok(fishermanLogs.some(message => message.includes('オモテ2回')),
