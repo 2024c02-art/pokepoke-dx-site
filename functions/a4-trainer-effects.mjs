@@ -243,7 +243,9 @@ export function patchA4TrainerEffects(html){
   patched=patchMethod(patched,"      applySpecialCondition(inst, condition) {","\n      clearSpecialConditions(",[
     ["        if(ownEffect.preventSpecialConditions||teamConditionGuard||(condition==='Asleep'&&ownEffect.cannotBeAsleep))return false;","        if(ownEffect.preventSpecialConditions||teamConditionGuard||(condition==='Asleep'&&ownEffect.cannotBeAsleep))return false;\n        if(CARD_MAP[inst.tool]?.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')return false;","Steel Apron immunity"]
   ],"Special Condition application");
-  patched=replaceExactlyOnce(patched,"        this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});","        if(damageToApply>0&&defendingInst&&opp.active===defendingInst)this.resolveA4DarkPendant(side,defendingInst);\n        this.resolveKnockoutBatch({attackingSide:side,attackingInst,defendingInst,afterAttack:true});","Dark Pendant trigger");
+  patched=patchMethod(patched,"      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {","\n      showDmg(",[
+    ["          opp.active.hp -= damageToApply;","          opp.active.hp -= damageToApply;\n          if(opp.active===defendingInst)this.resolveA4DarkPendant(side,defendingInst);","Dark Pendant attack-damage trigger"]
+  ],"attack damage application");
 
   patched=patchMethod(patched,"      resolveKnockoutBatch({","\n      checkKO(",[
     ["            boards[owner].discard.push(...(inst.under||[]),inst.cardId,...(inst.tool?[inst.tool]:[]));\n            inst.tool=null;",
