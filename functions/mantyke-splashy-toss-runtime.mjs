@@ -63,9 +63,9 @@ export function patchMantykeSplashyTossRuntime(html) {
     'Mantyke Splashy Toss attack normalization'
   );
 
-  const pickKindLine = "        const pickKind = genericOpponentPokemonDamage>0 ? 'oppPokemon' : genericSelfPokemonDamageTarget>0 ? 'ownPokemon' : (atk.fx === 'bench_snipe30' || genericBenchDamage>0) ? 'oppBench' : (atk.fx === 'metal_turbo' || atk.genericEffect?.switchSelf || atk.genericEffect?.selfBenchDamageTarget>0 || atk.genericEffect?.attachEnergyTarget==='bench' || atk.genericEffect?.attachEnergyTarget==='multiBench' || atk.genericEffect?.moveEnergyToBench) ? 'ownBench' : null;";
+  const targetCountLine = "        const multiBenchTargetCount=Math.max(1,Math.min(3,Number(atk.genericEffect?.benchDamageCount||atk.genericEffect?.attachEnergyTargetCount)||1));";
   const mantykeTargetDispatch = [
-    pickKindLine,
+    targetCountLine,
     "        if(atk.mantykeSplashyTossRuntime===true&&!Object.prototype.hasOwnProperty.call(choice||{},'bench')){",
     "          const eligibleMantykeTargets=s.bench.map((inst,index)=>({inst,index})).filter(item=>CARD_MAP[item.inst.cardId]?.stage==='Basic');",
     "          if(!eligibleMantykeTargets.length){",
@@ -85,7 +85,7 @@ export function patchMantykeSplashyTossRuntime(html) {
   ].join("\n");
   patched = replaceExactlyOnce(
     patched,
-    pickKindLine,
+    targetCountLine,
     mantykeTargetDispatch,
     'Mantyke Basic Bench target dispatch'
   );
