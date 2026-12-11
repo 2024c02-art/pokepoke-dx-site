@@ -56,8 +56,8 @@ const vm = require('node:vm');
     html = next;
   }
 
-  assert.equal(HTML_RUNTIME_PATCHES.length, 62,
-    'the production runtime registry must contain all 62 required patches');
+  assert.equal(HTML_RUNTIME_PATCHES.length, 63,
+    'the production runtime registry must contain all 63 required patches');
   assert.match(html, /custom_miyagawa_daikou/,
     'the custom Miyagawa boss card must be registered in the card catalogue');
   assert.match(html, /customOnly: true/,
