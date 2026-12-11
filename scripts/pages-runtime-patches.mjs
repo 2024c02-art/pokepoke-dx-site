@@ -34,6 +34,7 @@ import { patchGiratinaExCardData } from '../functions/giratina-ex-card-data.mjs'
 import { patchCardVerificationPlayability } from '../functions/card-verification-playability.mjs';
 import { patchIlimaKaiIonoTrainers } from '../functions/ilima-kai-iono-trainers.mjs';
 import { patchA4TrainerEffectsBatch1 } from '../functions/a4-trainer-effects-batch-1.mjs';
+import { patchA4TrainerEffectsBatch2 } from '../functions/a4-trainer-effects-batch-2.mjs';
 import { patchAttackEffectInitializationOrder } from '../functions/attack-effect-initialization-order.mjs';
 import { patchBenchDamageFormula } from '../functions/bench-damage-formula.mjs';
 import { patchBattleAttackAvailability } from '../functions/battle-attack-availability.mjs';
@@ -115,6 +116,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['attack target choice prompt preservation', patchAttackTargetChoicePrompt],
     ['cached deck-builder card filtering', patchDeckBuilderFilterCache],
     ['private Matsumoto Hitoshii special card', patchMatsumotoHitotoshiiCard],
+    ['A4 Trainer effects batch 2', patchA4TrainerEffectsBatch2],
     ['Matsumoto Raid lobby', patchMatsumotoRaidLobby],
     ['Matsumoto Raid solo battle', patchMatsumotoRaidSoloBattle],
     ['Matsumoto Raid co-op battle', patchMatsumotoRaidCoopBattle],
