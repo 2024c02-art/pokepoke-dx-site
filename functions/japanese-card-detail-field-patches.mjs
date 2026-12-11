@@ -6536,6 +6536,38 @@ const japaneseCardDetailFieldPatches = {
       cost: {}
     }]
   },
+
+  // A4-151–A4-155: Japanese Trainer effects checked per exact collector print.
+  "A4-151": {
+    nameJa: "エレメンタルつけかえ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分のベンチポケモンから{R}または{W}または{L}エネルギーを1個選び、バトルポケモンにつけ替える。"
+  },
+  "A4-152": {
+    nameJa: "ゼニガメじょうろ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "相手のバトルポケモンから{R}エネルギーを1個トラッシュ。"
+  },
+  "A4-153": {
+    nameJa: "鋼鉄のまえかけ",
+    trainerTypeJa: "ポケモンのどうぐ",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードをつけている{M}ポケモンが、相手のポケモンから受けるワザのダメージを-10し、特殊状態にならず、受けている特殊状態は、すべて回復。"
+  },
+  "A4-154": {
+    nameJa: "ダークペンダント",
+    trainerTypeJa: "ポケモンのどうぐ",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードをつけている{D}ポケモンがバトル場にいて、相手のポケモンからワザのダメージを受けたとき、相手の手札をランダムに1枚公開し、山札にもどす。"
+  },
+  "A4-155": {
+    nameJa: "レスキュースカーフ",
+    trainerTypeJa: "ポケモンのどうぐ",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードをつけているポケモンが、相手のポケモンからワザのダメージを受けてきぜつしたとき、トラッシュせず、手札にもどす。"
+  },
 };
 
 function applyOneCardPatch(card, patch, id, runtime = false) {
