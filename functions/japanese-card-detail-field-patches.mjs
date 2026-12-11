@@ -6494,6 +6494,48 @@ const japaneseCardDetailFieldPatches = {
   "A1A-019": {"nameJa":"シャワーズ","replaceRetreatEnergyIconsFrom":[[]],"retreatEnergyIcons":["無","無"]},
 
 
+
+  // Mantyke's three Japanese print IDs share one verified zero-cost attack.
+  // An empty Energy-cost object is deliberate; Splashy Toss has no Energy symbols.
+  "A4a-023": {
+    nameJa: "タマンタ",
+    nationalDexNumber: 458,
+    weaknessText: "—",
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    attackList: [{
+      name: "ざぶざぶトス",
+      damage: "",
+      effect: "自分のエネルギーゾーンから水エネルギーを1個出し、ベンチのたねポケモンにつける。",
+      cost: {}
+    }]
+  },
+  "A4a-105": {
+    nameJa: "タマンタ",
+    nationalDexNumber: 458,
+    weaknessText: "—",
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    attackList: [{
+      name: "ざぶざぶトス",
+      damage: "",
+      effect: "自分のエネルギーゾーンから水エネルギーを1個出し、ベンチのたねポケモンにつける。",
+      cost: {}
+    }]
+  },
+  "B2-210": {
+    nameJa: "タマンタ",
+    nationalDexNumber: 458,
+    weaknessText: "—",
+    retreatCost: 0,
+    retreatEnergyIcons: [],
+    attackList: [{
+      name: "ざぶざぶトス",
+      damage: "",
+      effect: "自分のエネルギーゾーンから水エネルギーを1個出し、ベンチのたねポケモンにつける。",
+      cost: {}
+    }]
+  },
 };
 
 function applyOneCardPatch(card, patch, id, runtime = false) {
