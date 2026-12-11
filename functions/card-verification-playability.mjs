@@ -101,7 +101,7 @@ export function patchCardVerificationPlayability(html) {
           "recognize English text that explicitly selects either player's Pokémon"
         ],
         [
-          "const own=/自分の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);\n        const opponent=/相手の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);",
+          "const implicitOwnBench=/(?:ベンチの|ベンチにいる)[^。！？]{0,12}ポケモン/.test(targetText)&&!/(?:相手の|相手側の)ベンチ/.test(targetText);\n        const own=implicitOwnBench||/自分の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);\n        const opponent=/相手の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);",
           "if(/おたがいのポケモン/.test(targetText))return 'both';\n        const own=/自分の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);\n        const opponent=/相手の(?:(?:ベンチ|バトル場|バトル)(?:にいる|の)?)?(?:草|炎|水|雷|超|闘|悪|鋼|無|竜)?ポケモン/.test(targetText);",
           "recognize the Japanese wording for both players' Pokémon"
         ],
