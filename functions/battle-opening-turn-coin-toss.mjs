@@ -78,7 +78,7 @@ export function patchBattleOpeningTurnCoinToss(html) {
       '          this.openingFirstTurnDecided = true;',
       '          this.isFirstTurnPlayer = decideOpeningPlayerFirst(Math.random());',
       '          const openingSession = this.sessionId;',
-      '          playOpeningTurnCoinToss(this.isFirstTurnPlayer, this.mode === "raid" ? (this.o?.name || "レイドボス") : (this.o?.name || "CPU")).then(() => {',
+      '          playOpeningTurnCoinToss(this.isFirstTurnPlayer, this.mode === "raid" ? (this.o?.name || "レイドボス") : (this.o?.name || "CPU")).catch(error => { console.warn("[Opening coin toss] animation failed:", error); }).then(() => {',
       '            if (openingSession !== this.sessionId || this.setupStarted || this.phase !== "setup") return;',
       '            this.openingCoinTossPending = false;',
       '            this.beginBattleAfterSetup();',
