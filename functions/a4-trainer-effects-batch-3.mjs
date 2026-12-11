@@ -107,7 +107,7 @@ export function patchA4TrainerEffectsBatch3(html) {
   patched = patchMethod(
     patched,
     "      resolveGenericAbility(side,z,i,targetZone=null,targetIndex=0,handCardIndex=null) {",
-    "\n      resolveOnBenchAbility(",
+    "\n      useAbility(side, z, i) {,
     [
       [
         "const heads=Math.random()<0.5;",
@@ -129,8 +129,8 @@ export function patchA4TrainerEffectsBatch3(html) {
     "\n      showDmg(",
     [
       [
-        "          const heads=Math.random()<0.5;\n          this.log('ワザの妨害効果：コイントスは'+(heads?'オモテ。ワザを使える！':'ウラ。ワザは失敗！'));",
-        "          const heads=this.rollA4EffectCoin(side);\n          this.log('ワザの妨害効果：コイントスは'+(heads?'オモテ。ワザを使える！':'ウラ。ワザは失敗！'));",
+        "          const heads=Math.random()<0.5;\n          this.log(`ワザの妨害効果：コイントスは${heads?'オモテ。ワザを使える！':'ウラ。ワザは失敗！'}`);",
+        "          const heads=this.rollA4EffectCoin(side);\n          this.log(`ワザの妨害効果：コイントスは${heads?'オモテ。ワザを使える！':'ウラ。ワザは失敗！'}`);",
         "apply Itsuki to attack-failure coin flips"
       ],
       [
