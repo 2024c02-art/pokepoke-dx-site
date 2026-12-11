@@ -194,7 +194,7 @@ const RUNTIME = [
   '    this.openingCoinTossDone = false; this.openingCoinTossPromise = playOpeningTurnCoinToss(this.state.firstTurnSide === "players", "松本等しい").then(() => { this.openingCoinTossDone = true; if (this.active && this.state && (this.state.phase === "player" || this.state.phase === "boss")) this.applyState(this.state); });',
   '    if (battle.raidConfig) { battle.raidConfig.cooperative = true; battle.raidConfig.playerCount = this.state.players.length; battle.raidConfig.bossHp = this.state.bossMaxHp; }',
   '    const modeBadge = document.getElementById("battle-mode-badge"); if (modeBadge) { modeBadge.textContent = "レイド戦（協力）"; modeBadge.className = "px-2.5 py-0.5 rounded-full bg-violet-700 text-white font-black shrink-0"; }',
-  '    battle.isFirstTurnPlayer = true; battle.currentSide = "raid-wait"; battle.render(); this.renderToolbar();',
+  '    battle.isFirstTurnPlayer = this.state.firstTurnSide === "players"; battle.currentSide = "raid-wait"; battle.render(); this.renderToolbar();',
   '  },',
   '  bindNetworkHandlers() {',
   '    const previousHostHandler = matsumotoRaid.handleHostMessage.bind(matsumotoRaid);',
