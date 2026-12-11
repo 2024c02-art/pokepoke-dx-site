@@ -110,11 +110,6 @@ export function patchA4TrainerEffectsBatch3(html) {
     "\n      useAbility(side, z, i) {",
     [
       [
-        "const heads=Math.random()<0.5;",
-        "const heads=this.rollA4EffectCoin(side);",
-        "apply Itsuki to Ability coin flips"
-      ],
-      [
         "const heads=ge.action!=='applyOpponentStatusIfHeads'||Math.random()<0.5;",
         "const heads=ge.action!=='applyOpponentStatusIfHeads'||this.rollA4EffectCoin(side);",
         "apply Itsuki to conditional Ability coin flips"
