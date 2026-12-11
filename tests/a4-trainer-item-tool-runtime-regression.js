@@ -12,7 +12,7 @@ assert.notEqual(html,withIlima,'the A4 Trainer runtime patch must apply after th
 assert.equal(patchA4TrainerEffects(html),html,'the A4 Trainer runtime patch must be idempotent');
 assert.match(html,/t_a4_elemental_switch/,'Elemental Switch must route to its dedicated resolver');
 assert.match(html,/t_a4_squirt_bottle/,'Squirt Bottle must route to its dedicated resolver');
-assert.match(html,/resolveA4DarkPendant\\(side,defendingInst\\)/,'Dark Pendant must resolve after Active attack damage without breaking the base damage anchor');
+assert.match(html,/resolveA4DarkPendant\\(side,defendingInst\\)/,'Dark Pendant must resolve after Active attack damage without breaking existing hand-reveal processing');
 assert.match(html,/t_a4_rescue_scarf/,'Rescue Scarf must have a Knock Out resolution path');
 assert.match(html,/Steel Apron prevents Special Conditions/,'Steel Apron must prevent Special Conditions');
 assert.match(html,/damage-=10/,'Steel Apron must reduce qualifying attack damage by 10');
