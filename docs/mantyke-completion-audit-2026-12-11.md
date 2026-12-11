@@ -24,6 +24,14 @@ The production parser already recognised Splashy Toss, and the attack resolver a
 
 The fingerprint now treats an explicit empty object as a complete zero-Energy cost, while a missing or invalid cost field is still rejected. A4A-105 and B2-210 can reuse the A4A-023 gameplay only after the full print fingerprint matches.
 
+## Deck-registration gate correction
+
+A follow-up check found that all three prints were still marked collection-only even though the attack parser and battle resolver supported the effect. The Japanese/English verifier did not recognize the Japanese implicit own-Bench wording 「ベンチのたねポケモン」 alongside the English phrase “your Benched Basic Pokémon”. This created a false target-side mismatch and prevented the production playability gate from unlocking the card.
+
+The verifier now recognizes the Bench target and its Basic stage in both languages, treats the unqualified Japanese Bench target as the player's own Bench unless the text explicitly says otherwise, and normalizes the singular English target count separately from the Energy count. Explicit opponent-Bench wording remains a mismatch.
+
+The new `tests/mantyke-deck-registration-regression.js` runs the production attack parser, Japanese/English verification function, and `canUnlockSupplementalPokemon` gate for A4A-023, A4A-105, and B2-210. It asserts all three become deck-eligible and that a genuine opponent-Bench mismatch remains blocked. The three per-print audit-manifest entries now cite this registration regression as required evidence.
+
 ## Regression coverage
 
 The new Japanese-detail test checks the three exact print IDs independently, confirms the Japanese field-completeness audit, validates zero-cost fingerprinting, rejects a missing cost or changed effect, and tests the reprint-inheritance helper.
