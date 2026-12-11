@@ -162,6 +162,24 @@ function patchCheckupCoinFlips(source){
   return source.slice(0,start)+method+source.slice(end);
 }
 
+function patchKnockoutPointsCoin(source){
+  const startMarker="      resolveKnockoutBatch({";
+  const endMarker="\n      checkKO(";
+  const start=source.indexOf(startMarker),end=source.indexOf(endMarker,start+startMarker.length);
+  if(start<0||end<0)throw new Error("Could not locate the Knock Out batch resolver.");
+  let method=source.slice(start,end);
+  const blockStart="if(card.ability?.genericEffect?.preventOpponentPointsOnKnockoutIfHeads){";
+  const blockEnd="            if(attackingSide&&owner===defenderSide){";
+  const a=method.indexOf(blockStart),b=method.indexOf(blockEnd,a+blockStart.length);
+  if(a<0||b<0)throw new Error("Could not locate the Knock Out points-prevention effect.");
+  const block=method.slice(a,b);
+  if(block.includes("this.rollCoin(owner)"))return source;
+  const pattern=/const heads=Math\.random\(\)<0\.5;/;
+  if(!pattern.test(block))throw new Error("Knock Out points-prevention effect has no recognized coin resolver.");
+  method=method.slice(0,a)+block.replace(pattern,"const heads=this.rollCoin(owner);")+method.slice(b);
+  return source.slice(0,start)+method+source.slice(end);
+}
+
 function addSnapshotCoinState(source){
   let patched=source;
   patched=replaceExactlyOnce(patched,"          handCount: this.p.hand.length,","          handCount: this.p.hand.length,\n          itsukiNextCoinHeads: !!this.p.itsukiNextCoinHeads,\n          itsukiNextCoinHeadsTurn: Number(this.p.itsukiNextCoinHeadsTurn ?? -1),","local Itsuki coin snapshot");
@@ -204,9 +222,9 @@ export function patchA4TrainerEffects(html){
   patched=patchAttackCoinCounterFlips(patched);
   patched=patchMethod(patched,"      resolveKnockoutBatch({","\n      checkKO(",[
     ["const remainingHp=Number(effect?.preventKnockoutIfHeadsSetHp||0);\n            if(remainingHp>0){\n              const heads=Math.random()<0.5;","const remainingHp=Number(effect?.preventKnockoutIfHeadsSetHp||0);\n            if(remainingHp>0){\n              const heads=this.rollCoin(defenderSide);","Knock Out prevention coin"],
-    ["if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=Math.random()<0.5;","if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=this.rollCoin(defenderSide);","Knock Out counter coin"],
-    ["if(card.ability?.genericEffect?.preventOpponentPointsOnKnockoutIfHeads){\n              const heads=Math.random()<0.5;","if(card.ability?.genericEffect?.preventOpponentPointsOnKnockoutIfHeads){\n              const heads=this.rollCoin(owner);","points prevention coin"]
+    ["if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=Math.random()<0.5;","if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=this.rollCoin(defenderSide);","Knock Out counter coin"]
   ],"Knock Out batch");
+  patched=patchKnockoutPointsCoin(patched);
   patched=patchMethod(patched,"      checkKO(defSide, z, i, isBench = false) {","\n      promote(side, bi) {",[
     ["const heads=Math.random()<0.5;","const heads=this.rollCoin(defSide);","single KO coin"]
   ],"single Knock Out resolver");
