@@ -6559,7 +6559,7 @@ const japaneseCardDetailFieldPatches = {
     nameJa: "ダークペンダント",
     trainerTypeJa: "ポケモンのどうぐ",
     cardEffectAvailable: true,
-    cardEffectText: "このカードをつけている{D}ポケモンがバトル場にいて、相手のポケモンからワザのダメージを受けたとき、相手の手札をランダムに1枚公開し、山札にもどす。"
+    cardEffectText: "このカードをつけている{D}ポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、相手の手札をランダムに1枚、オモテを見て、相手の山札にもどす。"
   },
   "A4-155": {
     nameJa: "レスキュースカーフ",
