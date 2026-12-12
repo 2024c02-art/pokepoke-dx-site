@@ -261,7 +261,7 @@ assert.deepEqual(mountainP.deck,['two','one','three'],'Mountain Man must allow t
 const execTrainerForExactPrint=extract(
  'execTrainer',
  '      async execTrainer(side, hIdx) {',
- '\\n      resolveIlima(',
+ '\n      resolveIlima(',
  ['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby','isRareCandyCard','CARD_DATA_SUPPLEMENT','TYPE_META','renderTypeBadgeSvg','battleVfx']
 );
 const exactPrintDispatchCases=[
