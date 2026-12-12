@@ -180,6 +180,41 @@ const silverBattle={...helperContext,p:silverP,o:silverO};
 supporterResolver.call(silverBattle,'opp','t_a4_silver');
 assert.equal(silverP.hand.length,1,'A4-198 Silver must remove one opposing Supporter');
 assert.equal(silverP.deck.length,1,'the chosen Supporter must be shuffled into its owner deck');
+ 
+// Online Silver: the defender reveals their hand, but the Silver player chooses the Supporter.
+const openSilverRemote=extract('openA4SilverRemoteChoice','      openA4SilverRemoteChoice(cardIds){','\n      resolveA4SilverRemoteChoice(');
+const chooseSilverRemote=extract('resolveA4SilverRemoteChoice','      resolveA4SilverRemoteChoice(cardIndex){','\n      resolveA4Fisherman(');
+const receiveRemoteEffect=extract('receiveRemoteEffect','      receiveRemoteEffect(msg) {','\n      receiveRemoteState(');
+const silverWireMessages=[];
+const originalSend=onlineLobby.conn.send;
+onlineLobby.conn.send=message=>silverWireMessages.push(message);
+try{
+ const silverSender={pendingA4SilverRemoteCards:null,endRemoteChoiceWait(){this.waitEnded=true;}};
+ assert.equal(openSilverRemote.call(silverSender,['supportInHand','watermon','otherSupport']),true);
+ assert.ok(ui.lastModal.title.includes('公開された相手の手札'),'the Silver user must receive the opponent hand reveal');
+ assert.ok(ui.lastModal.body.includes('対象外'),'non-Supporters must be visible but not selectable');
+ assert.equal(chooseSilverRemote.call(silverSender,0),true);
+ assert.deepEqual(silverWireMessages.pop(),{type:'REMOTE_EFFECT',effect:'a4_silver_discard',cardId:'supportInHand'},
+   'the Silver user must send their Supporter choice back to the card owner');
+
+ const defenderBoard={hand:['supportInHand','watermon','otherSupport'],deck:['deckCard'],discard:[],active:null,bench:[]};
+ const defender=commonBattle(defenderBoard,{});
+ defender.isOnlineP2P=true;
+ defender.localBoardRevision=0;
+ const acknowledgements=[];
+ defender.sendBoardAck=message=>acknowledgements.push(message);
+ receiveRemoteEffect.call(defender,{effect:'a4_silver'});
+ assert.deepEqual(silverWireMessages.pop(),{
+   type:'REMOTE_EFFECT',effect:'a4_silver_reveal',cardIds:['supportInHand','watermon','otherSupport']
+ },'the defender must reveal their hand to the Silver user without choosing a card');
+
+ receiveRemoteEffect.call(defender,{effect:'a4_silver_discard',cardId:'supportInHand'});
+ assert.deepEqual(defenderBoard.hand,['watermon','otherSupport'],'the chosen Supporter must leave the defender hand');
+ assert.deepEqual(defenderBoard.deck,['deckCard','supportInHand'],'the chosen Supporter must be shuffled into the defender deck');
+ assert.equal(defender.localBoardRevision,1);
+ assert.deepEqual(acknowledgements,[{effectDone:'a4_silver'}],'the card owner must acknowledge the resolved Silver choice');
+}finally{onlineLobby.conn.send=originalSend;}
+
 
 const fisherP={active:{cardId:'watermon'},bench:[],hand:[],deck:[],discard:['watermon','watermon2','othermon']};
 const fishermanBattle={...helperContext,p:fisherP,o:{}};
