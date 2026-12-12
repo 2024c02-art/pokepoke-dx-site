@@ -218,7 +218,7 @@ export function patchA4TrainerEffects(html){
     "        return Math.random()<0.5;","      },","","      pickRandomEnergy(types) {"
   ].join("\n"),"shared coin resolver");
 
-  patched=patchCheckupCoinFlips(patched);
+  // Itsuki applies to attack, Ability, and Trainer effect flips, not Pokémon Checkup recovery.
   patched=replaceExactlyOnce(patched,"else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=Math.random()<0.5;","else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=this.rollCoin?this.rollCoin(side):Math.random()<0.5;","Evolved Ability coin");
   patched=patchMethod(patched,"      async resolveMisty(side, z, i) {","\n      resolveErika(",[
     ["const heads = Math.random() < 0.5;","const heads = this.rollCoin?this.rollCoin(side):Math.random()<0.5;","Misty coin"]
