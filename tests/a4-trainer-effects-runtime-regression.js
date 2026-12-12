@@ -257,5 +257,64 @@ mountainBattle.moveA4MountainManCard(0,1);
 mountainBattle.finishA4MountainMan();
 assert.deepEqual(mountainP.deck,['two','one','three'],'Mountain Man must allow the player to reorder the inspected top cards');
 
+
+const execTrainerForExactPrint=extract(
+ 'execTrainer',
+ '      async execTrainer(side, hIdx) {',
+ '\\n      resolveIlima(',
+ ['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby','isRareCandyCard','CARD_DATA_SUPPLEMENT','TYPE_META','renderTypeBadgeSvg','battleVfx']
+);
+const exactPrintDispatchCases=[
+ ['A4-151','t_a4_elemental_switch','item'],
+ ['A4-152','t_a4_squirtle_sprinkler','item'],
+ ['A4-153','t_a4_steel_apron','tool'],
+ ['A4-154','t_a4_dark_pendant','tool'],
+ ['A4-155','t_a4_rescue_scarf','tool'],
+ ['A4-156','t_a4_itsuki','supporter'],
+ ['A4-157','t_a4_kotone','supporter'],
+ ['A4-158','t_a4_silver','supporter'],
+ ['A4-159','t_a4_fisherman','supporter'],
+ ['A4-160','t_a4_mikan','supporter'],
+ ['A4-161','t_a4_mountain_man','supporter'],
+ ['A4-196','t_a4_itsuki','supporter'],
+ ['A4-197','t_a4_kotone','supporter'],
+ ['A4-198','t_a4_silver','supporter'],
+ ['A4-199','t_a4_fisherman','supporter'],
+ ['A4-200','t_a4_mikan','supporter'],
+ ['A4-201','t_a4_mountain_man','supporter']
+];
+for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
+ const card=CARD_MAP[printId];
+ assert.equal(card?.playableEffectCardId,expectedEffectId,printId+' must keep its exact print-to-effect mapping');
+ const ownPokemon=kind==='tool'
+  ? (expectedEffectId==='t_a4_steel_apron'?{cardId:'metalmon',hp:100,maxHp:160,energies:[],tool:null}
+    :expectedEffectId==='t_a4_dark_pendant'?{cardId:'darkmon',hp:100,maxHp:100,energies:[],tool:null}
+    :{cardId:'firemon',hp:100,maxHp:100,energies:[],tool:null})
+  : {cardId:'firemon',hp:40,maxHp:100,energies:[],tool:null};
+ const dispatchP={active:ownPokemon,bench:[{cardId:'watermon',hp:60,maxHp:60,energies:['Fire'],tool:null}],hand:[printId],discard:[],deck:['one','two','three'],points:0,supporterUsed:false};
+ const dispatchO={active:{cardId:'firemon',hp:100,maxHp:100,energies:['Fire','Water'],tool:null},bench:[],hand:['supportInHand'],discard:[],deck:['oppDeck'],points:0};
+ const dispatched=[];
+ const dispatchBattle=commonBattle(dispatchP,dispatchO);
+ Object.assign(dispatchBattle,{
+  currentSide:'player',canUseSupporter(){return true;},
+  beginA4ElementalSwitch(){dispatched.push('beginA4ElementalSwitch');return true;},
+  resolveA4SquirtleSprinkler(){dispatched.push('resolveA4SquirtleSprinkler');return true;},
+  resolveA4TrainerSupporter(side,effectId){dispatched.push(effectId);return true;},
+  playPokemonTool:playTool,render(){},isOnlineP2P:false
+ });
+ await execTrainerForExactPrint.call(dispatchBattle,'player',0);
+ if(kind==='item'){
+  assert.equal(dispatched[0],expectedEffectId==='t_a4_elemental_switch'?'beginA4ElementalSwitch':'resolveA4SquirtleSprinkler',
+   printId+' must enter its production Item resolver through execTrainer');
+ }else if(kind==='tool'){
+  assert.ok(ui.lastModal?.body?.includes('playPokemonTool'),printId+' must expose the production Tool attachment selector');
+  assert.equal(dispatchBattle.playPokemonTool('player',0,'active',0),true,printId+' must attach through the production Tool resolver');
+  assert.equal(dispatchP.active.tool,printId);
+ }else{
+  assert.deepEqual(dispatched,[expectedEffectId],printId+' must enter its production Supporter effect resolver through execTrainer');
+  assert.ok(dispatchP.discard.includes(printId),printId+' must be consumed by the production Supporter dispatcher');
+ }
+}
+
 console.log('A4 Trainer runtime and all six A4 alternate Trainer print regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
