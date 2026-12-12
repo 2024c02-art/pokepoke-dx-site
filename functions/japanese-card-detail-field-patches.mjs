@@ -6567,6 +6567,19 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "このカードをつけているポケモンが、相手のポケモンからワザのダメージを受けてきぜつしたとき、トラッシュせず、手札にもどす。"
   },
+  // A4-156–A4-161 and A4-196–A4-201: exact Japanese Supporter effects for base and alternate prints.
+  "A4-156": { nameJa: "イツキ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "この番、このカードを使ったあとに、ワザ・特性・トレーナーズの効果で自分が次に投げるコインは、最初の1回だけ、必ずオモテになる。" },
+  "A4-157": { nameJa: "コトネ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。" },
+  "A4-158": { nameJa: "シルバー", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。" },
+  "A4-159": { nameJa: "釣り人", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "コインを3回投げ、オモテの数ぶん、自分のトラッシュから水ポケモンがランダムに選ばれ、そのカードを手札に加える。" },
+  "A4-160": { nameJa: "ミカン", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "次の相手の番、自分の「ハガネール」「エアームドex」全員が、相手のポケモンから受けるワザのダメージを-50する。" },
+  "A4-161": { nameJa: "やまおとこ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の場の闘ポケモンの数ぶん、自分の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。" },
+  "A4-196": { nameJa: "イツキ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "この番、このカードを使ったあとに、ワザ・特性・トレーナーズの効果で自分が次に投げるコインは、最初の1回だけ、必ずオモテになる。" },
+  "A4-197": { nameJa: "コトネ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。" },
+  "A4-198": { nameJa: "シルバー", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。" },
+  "A4-199": { nameJa: "釣り人", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "コインを3回投げ、オモテの数ぶん、自分のトラッシュから水ポケモンがランダムに選ばれ、そのカードを手札に加える。" },
+  "A4-200": { nameJa: "ミカン", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "次の相手の番、自分の「ハガネール」「エアームドex」全員が、相手のポケモンから受けるワザのダメージを-50する。" },
+  "A4-201": { nameJa: "やまおとこ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の場の闘ポケモンの数ぶん、自分の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。" }
 };
 
 function applyOneCardPatch(card, patch, id, runtime = false) {
