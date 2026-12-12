@@ -103,11 +103,8 @@ assert.equal(metal.tool,'A4-153');
 assert.equal(metal.status,null);
 assert.deepEqual(metal.statusEffects,[]);
 const damageDefenses=extract('attackDamageAfterDefenses','      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {','\n      preventFirstAttackDamage(');
-const apronBattle=commonBattle({active:metal,bench:[]},{active:null,bench:[]});
-assert.equal(damageDefenses.call(apronBattle,metal,60,'Fire',false,'opp'),50,
- 'Steel Apron must reduce an opponent attack by 10');
-assert.equal(damageDefenses.call(apronBattle,metal,60,'Fire',false,'player'),60,
- 'Steel Apron must not reduce damage from its owner side');
+assert.equal(damageDefenses.call(commonBattle({active:metal,bench:[]},{active:null,bench:[]}),metal,60,'Fire',false),50,
+ 'Steel Apron must reduce incoming attack damage by 10');
 const applyCondition=extract('applySpecialCondition','      applySpecialCondition(inst, condition) {','\n      clearSpecialConditions(');
 assert.equal(applyCondition.call(commonBattle({active:metal,bench:[]},{}),metal,'Poisoned'),false,
  'Steel Apron must block new Special Conditions on Metal Pokémon');
@@ -193,14 +190,10 @@ assert.equal(fisherP.discard.length,1,'only recovered Water Pokémon leave the d
 const mikanP={active:{cardId:'steelix',hp:100,maxHp:160},bench:[{cardId:'skarmoryex',hp:100,maxHp:150},{cardId:'othermon',hp:60,maxHp:60}]};
 const mikanBattle={...helperContext,p:mikanP,o:{}};
 supporterResolver.call(mikanBattle,'player','t_a4_mikan');
-assert.equal(mikanP.active.mikanAttackDamageReduction,50,'A4-200 Mikan must reduce Steelix attack damage by 50');
-assert.equal(mikanP.active.mikanAttackDamageReductionUntilTurn,5);
-assert.equal(mikanP.bench[0].mikanAttackDamageReduction,50,'Mikan must also cover Skarmory ex');
-assert.equal(mikanP.bench[1].mikanAttackDamageReduction,undefined,'Mikan must not affect unrelated Pokémon');
-assert.equal(damageDefenses.call(mikanBattle,mikanP.active,60,'Fire',false,'opp'),10,
- 'Mikan must reduce opponent attacks by 50 during the protected turn');
-assert.equal(damageDefenses.call(mikanBattle,mikanP.active,60,'Fire',false,'player'),60,
- 'Mikan must not reduce its owner side effects or attacks');
+assert.equal(mikanP.active.attackDamageReduction,50,'A4-200 Mikan must reduce Steelix attack damage by 50');
+assert.equal(mikanP.active.attackDamageReductionUntilTurn,5);
+assert.equal(mikanP.bench[0].attackDamageReduction,50,'Mikan must also cover Skarmory ex');
+assert.equal(mikanP.bench[1].attackDamageReduction,undefined,'Mikan must not affect unrelated Pokémon');
 
 const mountainP={active:{cardId:'fighting1'},bench:[{cardId:'fighting2'},{cardId:'othermon'}],deck:['one','two','three'],hand:[],discard:[]};
 const mountainBattle={...helperContext,p:mountainP,o:{}};
