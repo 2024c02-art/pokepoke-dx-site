@@ -163,4 +163,54 @@ const chainedPeer = buildReport(
 assert.equal(chainedPeer.summary.strictCompletePasses, 0,
   'reprint gameplay inheritance must point to a directly audited peer, never another inherited print');
 
+
+const trainerTestFiles=[
+  ...testFiles,
+  {path:'tests/a4-trainer-exact-print-regression.js',
+   content:"const exactPrintDispatchCases=[['TST-003','t_a4_test','supporter']]; execTrainer('player',0);"}
+];
+const trainerJapanese=japaneseFixture({
+  cataloguePrintIds:['TST-001','TST-002','TST-003'],
+  trainerPrintIds:['TST-003'],
+  completeTrainerEffectTextIds:['TST-003']
+});
+const trainerEffects=effectsFixture({
+  trainerEffectPrints:[{id:'TST-003',effectId:'t_a4_test',runtimeReady:true}]
+});
+const trainerManifest={
+  entries:[{
+    ...reviewedEntry,
+    printId:'TST-003',
+    trainerEffectId:'t_a4_test',
+    coveredEffects:['supporter:test'],
+    testFiles:['tests/a4-trainer-exact-print-regression.js']
+  }]
+};
+report=buildReport(trainerJapanese,trainerEffects,trainerTestFiles,trainerManifest);
+const trainerCard=report.cards.find(card=>card.id==='TST-003');
+assert.equal(trainerCard.gameplay.status,'pass',
+  'a Trainer print with an exact production resolver mapping and its exact-print dispatch regression must pass the gameplay gate');
+assert.equal(trainerCard.gameplay.implementationSource,'direct-trainer-runtime-audit');
+assert.equal(trainerCard.gameplay.trainerRuntimeReady,true);
+assert.equal(report.summary.trainerRuntimeReadyPrints,1);
+assert.equal(report.summary.strictCompletePasses,1,
+  'a Trainer print may pass only after the reviewed exact-print and battle-regression gates also pass');
+
+report=buildReport(
+ trainerJapanese,
+ effectsFixture({trainerEffectPrints:[{id:'TST-003',effectId:'t_a4_test',runtimeReady:false}]}),
+ trainerTestFiles,trainerManifest
+);
+assert.equal(report.summary.strictCompletePasses,0,
+ 'a Trainer card must not pass when its runtime handler or exact-print dispatch regression is incomplete');
+
+report=buildReport(
+ trainerJapanese,
+ trainerEffects,
+ trainerTestFiles,
+ {entries:[{...trainerManifest.entries[0],trainerEffectId:'t_a4_wrong'}]}
+);
+assert.equal(report.summary.strictCompletePasses,0,
+ 'the reviewed Trainer effect ID must exactly match the production per-print mapping');
+
 console.log('All strict card complete-pass audit regression checks passed.');
