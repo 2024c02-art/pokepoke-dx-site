@@ -21,6 +21,8 @@ assert.equal(HTML_RUNTIME_PATCHES.length,63,'the full deployed runtime must incl
 let html=source;
 for(const [name,apply] of HTML_RUNTIME_PATCHES)html=apply(html);
 assert.ok(html.includes('A4 Trainer effects runtime v1'),'A4 Trainer handlers must be in the fully patched production source');
+assert.match(html,/if\(opp\.active===defendingInst&&damageToApply>0&&typeof this\.resolveA4DarkPendant==='function'\)this\.resolveA4DarkPendant\(side,defendingInst\);/,
+ 'Dark Pendant must trigger only after positive attack damage is applied to its Active holder');
 const scriptStart=html.indexOf('<script>')+'<script>'.length;
 const scriptEnd=html.lastIndexOf('</script>');
 assert.ok(scriptStart>0&&scriptEnd>scriptStart);
