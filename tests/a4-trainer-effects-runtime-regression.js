@@ -24,6 +24,9 @@ for(const id of japaneseTrainerPrintIds){
  assert.ok(detail?.nameJa&&detail?.trainerTypeJa&&detail?.cardEffectAvailable===true&&detail?.cardEffectText,
   id+' must include exact Japanese Trainer type and effect text');
 }
+assert.equal(japaneseCardDetailFieldPatches['A4-154'].cardEffectText,
+ 'このカードをつけている{D}ポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、相手の手札をランダムに1枚、オモテを見て、相手の山札にもどす。',
+ 'A4-154 Dark Pendant must preserve the printed reveal-and-shuffle wording');
 
 const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161']];
 for(const [alternate,base] of alternatePrintPairs){
