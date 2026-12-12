@@ -231,8 +231,57 @@ try{
  assert.deepEqual(defenderBoard.deck,['deckCard','supportInHand'],'the chosen Supporter must be shuffled into the defender deck');
  assert.equal(defender.localBoardRevision,1);
  assert.deepEqual(acknowledgements,[{effectDone:'a4_silver'}],'the card owner must acknowledge the resolved Silver choice');
+
 }finally{onlineLobby.conn.send=originalSend;}
 
+// Rescue Scarf online: the attacking client holds only placeholders for the defender's hidden hand.
+const onlineRescueMessages=[];
+const rescueSender=commonBattle(
+ {active:{cardId:'attacker',hp:60,maxHp:60,energies:[]},bench:[],hand:[],deck:[],discard:[],points:0,name:'Player'},
+ {active:{cardId:'rescueTarget',hp:0,maxHp:160,tool:'A4-155',under:['rescueEvolution'],energies:[]},
+  bench:[{cardId:'backup',hp:60,maxHp:60,energies:[],under:[]}],hand:[],deck:[],discard:[],points:0,name:'CPU'}
+);
+rescueSender.isOnlineP2P=true;
+const rescueSendOriginal=onlineLobby.conn.send;
+onlineLobby.conn.send=message=>onlineRescueMessages.push(message);
+try{
+ assert.equal(knockout.call(rescueSender,{
+  attackingSide:'player',attackingInst:rescueSender.p.active,
+  defendingInst:rescueSender.o.active,afterAttack:true
+ }),true);
+ assert.deepEqual(onlineRescueMessages.pop(),{
+  type:'REMOTE_EFFECT',effect:'a4_rescue_scarf',cardIds:['rescueEvolution','rescueTarget']
+ },'the attacker must send the returned Pokémon stack to the defender');
+ assert.deepEqual(rescueSender.o.hand,[null,null],
+  'the attacker-side shadow may contain only hidden-hand placeholders');
+ const rescueReceiverBoard={hand:[],deck:['deckCard'],discard:[],active:null,bench:[]};
+ const rescueReceiver=commonBattle(rescueReceiverBoard,{});
+ rescueReceiver.isOnlineP2P=true;
+ rescueReceiver.localBoardRevision=0;
+ const rescueAcks=[];
+ rescueReceiver.sendBoardAck=message=>rescueAcks.push(message);
+ receiveRemoteEffect.call(rescueReceiver,{
+  effect:'a4_rescue_scarf',cardIds:['rescueEvolution','rescueTarget']
+ });
+ assert.deepEqual(rescueReceiverBoard.hand,['rescueEvolution','rescueTarget'],
+  'the defender must receive the rescued Pokémon stack in their own hand');
+ assert.equal(rescueReceiver.localBoardRevision,1);
+ assert.deepEqual(rescueAcks,[undefined]);
+}finally{onlineLobby.conn.send=rescueSendOriginal;}
+
+// The Tool only rescues a Knock Out caused by attack damage, not a Checkup or effect Knock Out.
+const effectKoTarget={cardId:'rescueTarget',hp:0,maxHp:160,tool:'A4-155',under:['rescueEvolution'],energies:[]};
+const effectKoBoard={active:effectKoTarget,bench:[{cardId:'backup',hp:60,maxHp:60,energies:[],under:[]}],
+ hand:[],deck:[],discard:[],points:0,name:'CPU'};
+const effectKoBattle=commonBattle(
+ {active:{cardId:'attacker',hp:60,maxHp:60},bench:[],hand:[],deck:[],discard:[],points:0},
+ effectKoBoard
+);
+knockout.call(effectKoBattle,{attackingSide:'player',attackingInst:effectKoBattle.p.active,
+ defendingInst:effectKoTarget,afterCheckup:true});
+assert.deepEqual(effectKoBoard.hand,[],'Rescue Scarf must not trigger for a non-attack Knock Out');
+assert.ok(effectKoBoard.discard.includes('rescueTarget'));
+assert.ok(effectKoBoard.discard.includes('A4-155'));
 
 const fisherP={active:{cardId:'watermon'},bench:[],hand:[],deck:[],discard:['watermon','watermon2','othermon']};
 const fishermanBattle={...helperContext,p:fisherP,o:{}};
