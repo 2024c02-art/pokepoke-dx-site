@@ -5,6 +5,7 @@ const assert=require('node:assert/strict');
 (async()=>{
 const {HTML_RUNTIME_PATCHES}=await import('../scripts/pages-runtime-patches.mjs');
 const {patchCardVerificationPlayability}=require('../functions/card-verification-playability.mjs');
+const {japaneseCardDetailFieldPatches}=await import('../functions/japanese-card-detail-field-patches.mjs');
 const source=fs.readFileSync('index.html','utf8');
 const unlockHtml=patchCardVerificationPlayability(source);
 const trainerPrints=[
@@ -16,6 +17,12 @@ const trainerPrints=[
 ];
 for(const [id,handler] of trainerPrints){
  assert.ok(unlockHtml.includes("'" + id + "':'" + handler + "'"),id+' must unlock only through its exact A4 handler');
+}
+const japaneseItemToolIds=['A4-151','A4-152','A4-153','A4-154','A4-155'];
+for(const id of japaneseItemToolIds){
+ const detail=japaneseCardDetailFieldPatches[id];
+ assert.ok(detail?.nameJa&&detail?.trainerTypeJa&&detail?.cardEffectAvailable===true&&detail?.cardEffectText,
+  id+' must include exact Japanese Trainer type and effect text');
 }
 assert.equal(HTML_RUNTIME_PATCHES.length,63,'the full deployed runtime must include the A4 Trainer patch');
 let html=source;
