@@ -234,6 +234,10 @@ export function patchA4TrainerEffects(html){
     ["if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=Math.random()<0.5;","if(effect?.knockoutAttackerIfHeadsOnActiveKnockout&&attackingInst.hp>0){\n            const heads=this.rollCoin?this.rollCoin(defenderSide):Math.random()<0.5;","Knock Out counter coin"]
   ],"Knock Out batch");
   patched=patchKnockoutPointsCoin(patched);
+  patched=replaceExactlyOnce(patched,
+    "defendingInst.hp=0;this.log('ワザの効果！コインが2回ともオモテ！相手のバトルポケモンをきぜつさせた！');",
+    "defendingInst._a4NonDamageKnockout=true;defendingInst.hp=0;this.log('ワザの効果！コインが2回ともオモテ！相手のバトルポケモンをきぜつさせた！');",
+    "mark a Knock Out caused by an attack effect rather than damage");
   patched=patchMethod(patched,"      checkKO(defSide, z, i, isBench = false) {","\n      promote(side, bi) {",[
     ["const heads=Math.random()<0.5;","const heads=this.rollCoin?this.rollCoin(defSide):Math.random()<0.5;","single KO coin"]
   ],"single Knock Out resolver");
@@ -258,7 +262,7 @@ export function patchA4TrainerEffects(html){
 
   patched=patchMethod(patched,"      resolveKnockoutBatch({","\n      checkKO(",[
     ["            boards[owner].discard.push(...(inst.under||[]),inst.cardId,...(inst.tool?[inst.tool]:[]));\n            inst.tool=null;",
-     "            const returnedStack=[...(inst.under||[]),inst.cardId].filter(cardId=>CARD_MAP[cardId]?.category==='Pokemon');\n            const rescueTool=afterAttack&&attackingSide&&owner===defenderSide&&CARD_MAP[inst.tool]?.playableEffectCardId==='t_a4_rescue_scarf';\n            const canRescue=rescueTool&&boards[owner].hand.length+returnedStack.length<=10;\n            if(canRescue){\n              if(owner==='opp'&&this.isOnlineP2P&&attackingSide==='player'){\n                boards[owner].hand.push(...returnedStack.map(()=>null));\n                try{onlineLobby.conn?.send({type:'REMOTE_EFFECT',effect:'a4_rescue_scarf',cardIds:returnedStack});}catch(error){console.warn('[Pokepoke DX] Rescue Scarf remote hand sync failed:',error);}\n              }else boards[owner].hand.push(...returnedStack);\n              if(inst.tool)boards[owner].discard.push(inst.tool);\n              this.log('レスキュースカーフの効果！きぜつしたポケモンをトラッシュせず、手札にもどした！');\n            }else boards[owner].discard.push(...(inst.under||[]),inst.cardId,...(inst.tool?[inst.tool]:[]));\n            inst.tool=null;",
+     "            const returnedStack=[...(inst.under||[]),inst.cardId].filter(cardId=>CARD_MAP[cardId]?.category==='Pokemon');\n            const rescueTool=afterAttack&&attackingSide&&owner===defenderSide&&!inst._a4NonDamageKnockout&&CARD_MAP[inst.tool]?.playableEffectCardId==='t_a4_rescue_scarf';\n            const canRescue=rescueTool&&boards[owner].hand.length+returnedStack.length<=10;\n            if(canRescue){\n              if(owner==='opp'&&this.isOnlineP2P&&attackingSide==='player'){\n                boards[owner].hand.push(...returnedStack.map(()=>null));\n                try{onlineLobby.conn?.send({type:'REMOTE_EFFECT',effect:'a4_rescue_scarf',cardIds:returnedStack});}catch(error){console.warn('[Pokepoke DX] Rescue Scarf remote hand sync failed:',error);}\n              }else boards[owner].hand.push(...returnedStack);\n              if(inst.tool)boards[owner].discard.push(inst.tool);\n              this.log('レスキュースカーフの効果！きぜつしたポケモンをトラッシュせず、手札にもどした！');\n            }else boards[owner].discard.push(...(inst.under||[]),inst.cardId,...(inst.tool?[inst.tool]:[]));\n            inst.tool=null;",
      "Rescue Scarf Knock Out handling"]
   ],"Knock Out batch");
 
