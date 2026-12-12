@@ -247,6 +247,13 @@ assert.equal(mikanP.active.attackDamageReduction,50,'A4-200 Mikan must reduce St
 assert.equal(mikanP.active.attackDamageReductionUntilTurn,5);
 assert.equal(mikanP.bench[0].attackDamageReduction,50,'Mikan must also cover Skarmory ex');
 assert.equal(mikanP.bench[1].attackDamageReduction,undefined,'Mikan must not affect unrelated Pokémon');
+const mikanTurnBattle=commonBattle({active:mikanP.active,bench:mikanP.bench},{active:{cardId:'attacker'},bench:[]});
+mikanTurnBattle.turn=5;
+assert.equal(damageDefenses.call(mikanTurnBattle,mikanP.active,80,'Fire',false),30,
+ 'Mikan must reduce damage during the opponent turn immediately after it is played');
+mikanTurnBattle.turn=6;
+assert.equal(damageDefenses.call(mikanTurnBattle,mikanP.active,80,'Fire',false),80,
+ 'Mikan must stop reducing damage after the opponent turn ends');
 
 const mountainP={active:{cardId:'fighting1'},bench:[{cardId:'fighting2'},{cardId:'othermon'}],deck:['one','two','three'],hand:[],discard:[]};
 const mountainBattle={...helperContext,p:mountainP,o:{}};
