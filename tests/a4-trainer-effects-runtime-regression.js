@@ -89,7 +89,7 @@ function extract(name,start,end,globals=['CARD_MAP','getCardDisplayName','sound'
  const a=html.indexOf(start);assert.ok(a>=0,'missing method '+name);
  const b=html.indexOf(end,a+start.length);assert.ok(b>a,'missing end for '+name);
  const method=html.slice(a,b).trim();
- const values={CARD_MAP,getCardDisplayName:getName,sound,ui,escapeHtml,onlineLobby};
+ const values={CARD_MAP,getCardDisplayName:getName,sound,ui,escapeHtml,onlineLobby,isRareCandyCard:()=>false,CARD_DATA_SUPPLEMENT:{sourceCodes:[],gameplayLoaded:new Set()},TYPE_META:{},renderTypeBadgeSvg:()=>'',battleVfx:{}};
  return new Function(...globals,'return ({'+method+'}).'+name+';')(...globals.map(key=>values[key]));
 }
 function commonBattle(p,o){
