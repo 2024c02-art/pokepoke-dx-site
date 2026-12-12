@@ -150,7 +150,7 @@ function loadPlayabilityGate(html) {
 
 
 function auditTrainerEffectPrints(html, testSource) {
-  const match = html.match(/const trainerEffectIds=\{([^}]+)\\};/);
+  const match = html.match(/const trainerEffectIds=\{([^}]+)\};/);
   if (!match) throw new Error('Exact-print Trainer effect ID registry was not found in the patched production HTML.');
   const effectIds = Object.fromEntries(
     [...match[1].matchAll(/['"]([A-Z0-9-]+)['"]\s*:\s*['"]([^'"]+)['"]/g)]
