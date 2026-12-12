@@ -39,6 +39,8 @@ for(const [name,apply] of HTML_RUNTIME_PATCHES)html=apply(html);
 assert.ok(html.includes('A4 Trainer effects runtime v1'),'A4 Trainer handlers must be in the fully patched production source');
 assert.match(html,/if\(opp\.active===defendingInst&&damageToApply>0&&typeof this\.resolveA4DarkPendant==='function'\)this\.resolveA4DarkPendant\(side,defendingInst\);/,
  'Dark Pendant must trigger only after positive attack damage is applied to its Active holder');
+assert.match(html,/defendingInst\._a4NonDamageKnockout=true;defendingInst\.hp=0;/,
+ 'the production attack resolver must identify a direct effect Knock Out separately from damage');
 const scriptStart=html.indexOf('<script>')+'<script>'.length;
 const scriptEnd=html.lastIndexOf('</script>');
 assert.ok(scriptStart>0&&scriptEnd>scriptStart);
@@ -270,7 +272,7 @@ try{
 }finally{onlineLobby.conn.send=rescueSendOriginal;}
 
 // The Tool only rescues a Knock Out caused by attack damage, not a Checkup or effect Knock Out.
-const effectKoTarget={cardId:'rescueTarget',hp:0,maxHp:160,tool:'A4-155',under:['rescueEvolution'],energies:[]};
+const effectKoTarget={cardId:'rescueTarget',hp:0,maxHp:160,tool:'A4-155',under:['rescueEvolution'],energies:[],_a4NonDamageKnockout:true};
 const effectKoBoard={active:effectKoTarget,bench:[{cardId:'backup',hp:60,maxHp:60,energies:[],under:[]}],
  hand:[],deck:[],discard:[],points:0,name:'CPU'};
 const effectKoBattle=commonBattle(
@@ -278,8 +280,8 @@ const effectKoBattle=commonBattle(
  effectKoBoard
 );
 knockout.call(effectKoBattle,{attackingSide:'player',attackingInst:effectKoBattle.p.active,
- defendingInst:effectKoTarget,afterCheckup:true});
-assert.deepEqual(effectKoBoard.hand,[],'Rescue Scarf must not trigger for a non-attack Knock Out');
+ defendingInst:effectKoTarget,afterAttack:true});
+assert.deepEqual(effectKoBoard.hand,[],'Rescue Scarf must not trigger for a direct effect Knock Out, even when it happens during an attack');
 assert.ok(effectKoBoard.discard.includes('rescueTarget'));
 assert.ok(effectKoBoard.discard.includes('A4-155'));
 
