@@ -74,16 +74,16 @@ const A4_HELPERS=[
 "        target.hand.splice(index,1);target.deck=this.shuffle([...(target.deck||[]),id]);this.log('シルバーの効果！相手の手札から'+getCardDisplayName(CARD_MAP[id])+'を選び、山札にもどした！');this.render();",
 "        if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);return true;",
 "      },",
-"      openA4SilverRemoteChoice(){",
-"        const candidates=(this.p?.hand||[]).map((id,index)=>({id,index})).filter(item=>CARD_MAP[item.id]?.category==='Trainer'&&CARD_MAP[item.id]?.subType==='Supporter');",
-"        if(!candidates.length){this.log('シルバーの効果を受けたが、手札にサポートがなかった');this.localBoardRevision++;this.render();this.sendBoardAck({effectDone:'a4_silver'});return;}",
-"        const html=candidates.map(item=>'<button class=\"p-3 rounded-xl border bg-white hover:bg-sky-50 flex items-center gap-2\" onclick=\"ui.closeSelectModal();battle.resolveA4SilverRemoteChoice('+item.index+');\">'+ui.renderMiniCard(item.id)+'<span class=\"text-xs font-bold\">山札にもどす</span></button>').join('');ui.openSelectModal('相手のシルバー：手札から山札にもどすサポートを選択',html,true);",
+"      openA4SilverRemoteChoice(cardIds){",
+"        const revealed=Array.isArray(cardIds)?cardIds.filter(id=>CARD_MAP[id]):[],candidates=revealed.filter(id=>CARD_MAP[id]?.category==='Trainer'&&CARD_MAP[id]?.subType==='Supporter');",
+"        if(!candidates.length){this.log('シルバーの効果！相手の手札にサポートがありませんでした');this.endRemoteChoiceWait();this.render();return false;}",
+"        this.pendingA4SilverRemoteCards=revealed;",
+"        const html=revealed.map((id,index)=>{const supported=CARD_MAP[id]?.category==='Trainer'&&CARD_MAP[id]?.subType==='Supporter';return supported?'<button class=\\\"p-3 rounded-xl border bg-white hover:bg-sky-50 flex items-center gap-2\\\" onclick=\\\"ui.closeSelectModal();battle.resolveA4SilverRemoteChoice('+index+');\\\">'+ui.renderMiniCard(id)+'<span class=\\\"text-xs font-bold\\\">サポートを山札にもどす</span></button>':'<div class=\\\"p-2 rounded-xl border bg-slate-50 flex items-center gap-2 opacity-60\\\">'+ui.renderMiniCard(id)+'<span class=\\\"text-xs\\\">対象外</span></div>';}).join('');ui.openSelectModal('シルバー：公開された手札からサポートを選択',html,true);return true;",
 "      },",
-"      resolveA4SilverRemoteChoice(handIndex){",
-"        const index=Number(handIndex),id=this.p?.hand?.[index];if(!id||CARD_MAP[id]?.category!=='Trainer'||CARD_MAP[id]?.subType!=='Supporter')return false;",
-"        this.p.hand.splice(index,1);this.p.deck=this.shuffle([...(this.p.deck||[]),id]);this.log('相手のシルバーの効果！'+getCardDisplayName(CARD_MAP[id])+'を山札にもどした！');",
-"        this.localBoardRevision++;this.render();this.sendBoardAck({effectDone:'a4_silver'});return true;",
-"      },",
+"      resolveA4SilverRemoteChoice(cardIndex){",
+"        const index=Number(cardIndex),id=this.pendingA4SilverRemoteCards?.[index];if(!Number.isInteger(index)||!id||CARD_MAP[id]?.category!=='Trainer'||CARD_MAP[id]?.subType!=='Supporter')return false;this.pendingA4SilverRemoteCards=null;",
+"        try{onlineLobby.conn?.send({type:'REMOTE_EFFECT',effect:'a4_silver_discard',cardId:id});return true;}catch(error){ui.toast('シルバーの選択結果を送信できませんでした');this.endRemoteChoiceWait();return false;}",
+"      },"
 "      resolveA4Fisherman(side){",
 "        const board=side==='player'?this.p:this.o,session=this.sessionId,wasLocked=this.actionLocked,results=[this.rollCoin?this.rollCoin(side):Math.random()<0.5,this.rollCoin?this.rollCoin(side):Math.random()<0.5,this.rollCoin?this.rollCoin(side):Math.random()<0.5];",
 "        const messages=results.map((heads,index)=>(index+1)+'回目：'+(heads?'オモテ！水ポケモン回収の対象！':'ウラ。'));this.actionLocked=true;this.render();",
@@ -97,7 +97,7 @@ const A4_HELPERS=[
 "      resolveA4Mikan(side){",
 "        const board=side==='player'?this.p:this.o;",
 "        const isTarget=card=>{const names=[card?.jpName,card?.name,card?.sourceNameEN,card?.enDetail?.name,getCardDisplayName(card)].filter(Boolean).map(value=>String(value).trim().toLowerCase());return names.includes('ハガネール')||names.includes('エアームドex')||names.includes('steelix')||names.includes('skarmory ex');};",
-"        let count=0;for(const inst of [board?.active,...(board?.bench||[])]){if(!inst||!isTarget(CARD_MAP[inst.cardId]))continue;inst.attackDamageReduction=Math.max(Number(inst.attackDamageReduction||0),50);inst.attackDamageReductionUntilTurn=Math.max(Number(inst.attackDamageReductionUntilTurn||0),this.turn+1);count++;}",
+"        let count=0;for(const inst of [board?.active,...(board?.bench||[])]){if(!inst||!isTarget(CARD_MAP[inst.cardId]))continue;inst.mikanAttackDamageReduction=50;inst.mikanAttackDamageReductionUntilTurn=Math.max(Number(inst.mikanAttackDamageReductionUntilTurn||0),this.turn+1);count++;}",
 "        this.log('ミカンの効果！次の相手の番、ハガネールとエアームドexが受けるワザのダメージを50軽減する！対象'+count+'匹。');this.render();if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);return count;",
 "      },",
 "      beginA4MountainMan(side){",
@@ -218,7 +218,7 @@ export function patchA4TrainerEffects(html){
     "        return Math.random()<0.5;","      },","","      pickRandomEnergy(types) {"
   ].join("\n"),"shared coin resolver");
 
-  patched=patchCheckupCoinFlips(patched);
+  // Will does not affect Pokémon Checkup recovery coin flips.
   patched=replaceExactlyOnce(patched,"else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=Math.random()<0.5;","else if(action==='paralyzeOpponentActiveOnEvolve'){\n          const heads=this.rollCoin?this.rollCoin(side):Math.random()<0.5;","Evolved Ability coin");
   patched=patchMethod(patched,"      async resolveMisty(side, z, i) {","\n      resolveErika(",[
     ["const heads = Math.random() < 0.5;","const heads = this.rollCoin?this.rollCoin(side):Math.random()<0.5;","Misty coin"]
@@ -238,17 +238,43 @@ export function patchA4TrainerEffects(html){
     ["const heads=Math.random()<0.5;","const heads=this.rollCoin?this.rollCoin(defSide):Math.random()<0.5;","single KO coin"]
   ],"single Knock Out resolver");
   patched=addSnapshotCoinState(patched);
+  patched=patchMethod(patched,"      normalizeRemotePokemon(inst) {","\n      normalizeRemoteBoard(",[
+    ["const effectTurnFields=['preventAttackDamageUntilTurn','attackDamageReductionUntilTurn','attackDamagePenaltyUntilTurn','attackFailureOnTailsUntilTurn','retreatBlockedUntilTurn','attackBlockedUntilTurn','attackNameBlockUntilTurn','attackCostIncreaseUntilTurn','retreatCostIncreaseUntilTurn','energyZoneAttachBlockedUntilTurn'];","const effectTurnFields=['preventAttackDamageUntilTurn','attackDamageReductionUntilTurn','attackDamagePenaltyUntilTurn','attackFailureOnTailsUntilTurn','retreatBlockedUntilTurn','attackBlockedUntilTurn','attackNameBlockUntilTurn','attackCostIncreaseUntilTurn','retreatCostIncreaseUntilTurn','energyZoneAttachBlockedUntilTurn','mikanAttackDamageReductionUntilTurn'];","validate Mikan expiry"],
+    ["const attackDamageReduction=Number(inst.attackDamageReduction||0);","const mikanAttackDamageReduction=Number(inst.mikanAttackDamageReduction||0);\n        if(!Number.isInteger(mikanAttackDamageReduction)||mikanAttackDamageReduction<0||mikanAttackDamageReduction>100)return null;\n        const attackDamageReduction=Number(inst.attackDamageReduction||0);","validate Mikan amount"],
+    ["abilityUsed: !!inst.abilityUsed, status, statusEffects, statusUntilTurn, ...effectTurns, attackDamageReduction, attackDamagePenalty","abilityUsed: !!inst.abilityUsed, status, statusEffects, statusUntilTurn, ...effectTurns, attackDamageReduction, mikanAttackDamageReduction, attackDamagePenalty","preserve Mikan amount"]
+  ],"remote Pokémon normalization");
 
   patched=patchMethod(patched,"      async execTrainer(side, hIdx) {","\n      resolveIlima(",[
     ["        if(c.subType==='Tool'){","        if(effectId==='t_a4_elemental_switch'){this.beginA4ElementalSwitch(side,hIdx);return;}\n        if(effectId==='t_a4_squirtle_sprinkler'){this.resolveA4SquirtleSprinkler(side,hIdx);return;}\n        if(c.subType==='Tool'){","A4 Item pre-resolution"],
-    ["const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool);","const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool&&(effectId!=='t_a4_steel_apron'||CARD_MAP[t.inst.cardId]?.type==='Metal')&&(effectId!=='t_a4_dark_pendant'||CARD_MAP[t.inst.cardId]?.type==='Darkness'));","type restricted A4 Tools"],
+    ["const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool);","const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool);","type restricted A4 Tools"],
     ["        sound.draw();","        sound.draw();\n        if(effectId==='t_a4_silver'&&this.isOnlineP2P&&side==='player'){\n          this.render();this.syncToPeer(false);\n          try{onlineLobby.conn?.send({type:'REMOTE_EFFECT',effect:'a4_silver'});this.beginRemoteChoiceWait('a4_silver');}\n          catch(error){ui.toast('シルバーの効果送信に失敗しました');this.endRemoteChoiceWait();}\n          return;\n        }\n        if(c.subType==='Supporter'&&effectId.startsWith('t_a4_')){await this.resolveA4TrainerSupporter(side,effectId);this.render();if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);return;}","A4 Supporter pre-dispatch"]
   ],"Trainer execution");
 
-  patched=replaceExactlyOnce(patched,"        inst.tool=id;\n        const toolHpBonus=tool.playableEffectCardId==='t_giant_cape'?20:0;","        if(tool.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type!=='Metal')return false;\n        if(tool.playableEffectCardId==='t_a4_dark_pendant'&&CARD_MAP[inst.cardId]?.type!=='Darkness')return false;\n        inst.tool=id;\n        if(tool.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')this.clearSpecialConditions(inst);\n        const toolHpBonus=tool.playableEffectCardId==='t_giant_cape'?20:0;","Tool attachment");
+  patched=replaceExactlyOnce(patched,"        inst.tool=id;\n        const toolHpBonus=tool.playableEffectCardId==='t_giant_cape'?20:0;","        inst.tool=id;\n        if(tool.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')this.clearSpecialConditions(inst);\n        const toolHpBonus=tool.playableEffectCardId==='t_giant_cape'?20:0;","Tool attachment");
   patched=patchMethod(patched,"      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {","\n      preventFirstAttackDamage(",[
     ["        if(inst && Number(inst.attackDamageReductionUntilTurn||0)>=this.turn) damage-=Math.max(0,Number(inst.attackDamageReduction)||0);","        if(inst && Number(inst.attackDamageReductionUntilTurn||0)>=this.turn) damage-=Math.max(0,Number(inst.attackDamageReduction)||0);\n        if(CARD_MAP[inst?.tool]?.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')damage-=10;","Steel Apron reduction"]
   ],"damage defenses");
+patched=patchMethod(patched,"      attackDamageWithActiveWeakness(inst, amount, attackerType=null, attackerIsEx=false, ignoreWeakness=false) {","\n      calcDamagePreview(",[
+    ["      attackDamageWithActiveWeakness(inst, amount, attackerType=null, attackerIsEx=false, ignoreWeakness=false) {","      attackDamageWithActiveWeakness(inst, amount, attackerType=null, attackerIsEx=false, ignoreWeakness=false, attackerSide=null) {","accept attacker side"],
+    ["const final=this.attackDamageAfterDefenses(inst,rawDamage,attackerType,attackerIsEx);","const final=this.attackDamageAfterDefenses(inst,rawDamage,attackerType,attackerIsEx,attackerSide);","pass attacker side"]
+  ],"attack damage with weakness side");
+  patched=patchMethod(patched,"      calcDamagePreview(attInst, atk, defInst, side) {","\n      resolveMoltresAbility(",[
+    ["const final=this.attackDamageAfterDefenses(defInst,dmg,attC.type,attC.isEx);","const final=this.attackDamageAfterDefenses(defInst,dmg,attC.type,attC.isEx,side);","pass side to Active attack mitigation"]
+  ],"attack damage preview side");
+  patched=patchMethod(patched,"      applyOpponentBenchDamage(side, benchIndices, amount, attackerType=null, attackerIsEx=false, sourceLabel='ワザの効果') {","\n\n\n      resolveKnockoutBatch(",[
+    ["const baseDamage=this.attackDamageAfterDefenses(target,Number(amount)||0,attackerType,attackerIsEx);","const baseDamage=this.attackDamageAfterDefenses(target,Number(amount)||0,attackerType,attackerIsEx,side);","pass side to Bench attack mitigation"]
+  ],"opponent Bench damage side");
+  patched=patchMethod(patched,"      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {","\n      showDmg(",[
+    ["this.attackDamageAfterDefenses(inst,genericBenchDamage,attC.type,attC.isEx)","this.attackDamageAfterDefenses(inst,genericBenchDamage,attC.type,attC.isEx,side)","Bench target scoring"],
+    ["this.attackDamageAfterDefenses(b,20,attC.type,attC.isEx)","this.attackDamageAfterDefenses(b,20,attC.type,attC.isEx,side)","Bench flat attack damage"],
+    ["this.attackDamageAfterDefenses(b,genericBenchAllDamage,attC.type,attC.isEx)","this.attackDamageAfterDefenses(b,genericBenchAllDamage,attC.type,attC.isEx,side)","Bench-wide attack damage"],
+    ["this.attackDamageWithActiveWeakness(target,targetRawDamage,attC.type,attC.isEx,!!ge.ignoreWeakness)","this.attackDamageWithActiveWeakness(target,targetRawDamage,attC.type,attC.isEx,!!ge.ignoreWeakness,side)","targeted attack damage"],
+    ["this.attackDamageWithActiveWeakness(target.inst,baseDamage,attC.type,attC.isEx,!!ge.ignoreWeakness)","this.attackDamageWithActiveWeakness(target.inst,baseDamage,attC.type,attC.isEx,!!ge.ignoreWeakness,side)","random attack damage"]
+  ],"attack mitigation side");
+  patched=patchMethod(patched,"      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {","\n      preventFirstAttackDamage(",[
+    ["      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {","      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false, attackerSide=null) {","accept attacker side"],
+    ["        if(CARD_MAP[inst?.tool]?.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')damage-=10;","        const sourceSide=attackerSide||this.resolvingAttackSide||null,targetSide=this.p?.active===inst||this.p?.bench?.includes(inst)?'player':'opp';\n        const opponentAttack=!!sourceSide&&sourceSide!==targetSide;\n        if(opponentAttack&&CARD_MAP[inst?.tool]?.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')damage-=10;\n        if(opponentAttack&&Number(inst?.mikanAttackDamageReductionUntilTurn||0)>=this.turn)damage-=Math.max(0,Number(inst.mikanAttackDamageReduction)||0);","limit both reductions to opponent attacks"]
+  ],"A4 opponent-attack mitigation");
   patched=patchMethod(patched,"      applySpecialCondition(inst, condition) {","\n      clearSpecialConditions(",[
     ["        if(ownEffect.preventSpecialConditions||teamConditionGuard||(condition==='Asleep'&&ownEffect.cannotBeAsleep))return false;","        if(ownEffect.preventSpecialConditions||teamConditionGuard||(condition==='Asleep'&&ownEffect.cannotBeAsleep))return false;\n        if(CARD_MAP[inst.tool]?.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')return false;","Steel Apron immunity"]
   ],"Special Condition application");
@@ -263,7 +289,7 @@ export function patchA4TrainerEffects(html){
   ],"Knock Out batch");
 
   patched=patchMethod(patched,"      receiveRemoteEffect(msg) {","\n      receiveRemoteState(",[
-    ["        }\n      },","        }\n        if(msg.effect==='a4_silver')this.openA4SilverRemoteChoice();\n        if(msg.effect==='a4_rescue_scarf'){\n          const returned=Array.isArray(msg.cardIds)?msg.cardIds.filter(id=>CARD_MAP[id]?.category==='Pokemon'):[];\n          if(returned.length&&this.p.hand.length+returned.length<=10)this.p.hand.push(...returned);\n          this.log('レスキュースカーフの効果！きぜつしたポケモンが手札にもどった！');this.localBoardRevision++;this.render();this.sendBoardAck();\n        }\n      },","remote A4 effects"]
+    ["        }\n      },","        }\n        if(msg.effect==='a4_silver'){\n          try{onlineLobby.conn?.send({type:'REMOTE_EFFECT',effect:'a4_silver_reveal',cardIds:[...this.p.hand]});}\n          catch(error){this.localBoardRevision++;this.render();this.sendBoardAck({effectDone:'a4_silver'});}\n        }\n        if(msg.effect==='a4_silver_reveal')this.openA4SilverRemoteChoice(msg.cardIds);\n        if(msg.effect==='a4_silver_discard'){\n          const id=String(msg.cardId||''),index=this.p.hand.indexOf(id);\n          if(index>=0&&CARD_MAP[id]?.category==='Trainer'&&CARD_MAP[id]?.subType==='Supporter'){this.p.hand.splice(index,1);this.p.deck=this.shuffle([...(this.p.deck||[]),id]);this.log('シルバーの効果！'+getCardDisplayName(CARD_MAP[id])+'を山札にもどした！');}\n          this.localBoardRevision++;this.render();this.sendBoardAck({effectDone:'a4_silver'});\n        }\n        if(msg.effect==='a4_rescue_scarf'){\n          const returned=Array.isArray(msg.cardIds)?msg.cardIds.filter(id=>CARD_MAP[id]?.category==='Pokemon'):[];\n          if(returned.length&&this.p.hand.length+returned.length<=10)this.p.hand.push(...returned);\n          this.log('レスキュースカーフの効果！きぜつしたポケモンが手札にもどった！');this.localBoardRevision++;this.render();this.sendBoardAck();\n        }\n      },","remote A4 effects"]
   ],"remote effect receiver");
   patched=replaceExactlyOnce(patched,"        if (msg.effectDone === 'sabrina' && this.pendingRemoteChoice === 'sabrina') this.endRemoteChoiceWait();","        if (msg.effectDone === 'sabrina' && this.pendingRemoteChoice === 'sabrina') this.endRemoteChoiceWait();\n        if (msg.effectDone === 'a4_silver' && this.pendingRemoteChoice === 'a4_silver') this.endRemoteChoiceWait();","Silver acknowledgement");
   patched=replaceExactlyOnce(patched,"      resolveOpponentActiveSwitch(",A4_HELPERS+"\n      resolveOpponentActiveSwitch(","A4 Trainer helper methods");
