@@ -83,7 +83,7 @@ const A4_HELPERS=[
 "      resolveA4SilverRemoteChoice(cardIndex){",
 "        const index=Number(cardIndex),id=this.pendingA4SilverRemoteCards?.[index];if(!Number.isInteger(index)||!id||CARD_MAP[id]?.category!=='Trainer'||CARD_MAP[id]?.subType!=='Supporter')return false;this.pendingA4SilverRemoteCards=null;",
 "        try{onlineLobby.conn?.send({type:'REMOTE_EFFECT',effect:'a4_silver_discard',cardId:id});return true;}catch(error){ui.toast('シルバーの選択結果を送信できませんでした');this.endRemoteChoiceWait();return false;}",
-"      },"
+"      },",
 "      resolveA4Fisherman(side){",
 "        const board=side==='player'?this.p:this.o,session=this.sessionId,wasLocked=this.actionLocked,results=[this.rollCoin?this.rollCoin(side):Math.random()<0.5,this.rollCoin?this.rollCoin(side):Math.random()<0.5,this.rollCoin?this.rollCoin(side):Math.random()<0.5];",
 "        const messages=results.map((heads,index)=>(index+1)+'回目：'+(heads?'オモテ！水ポケモン回収の対象！':'ウラ。'));this.actionLocked=true;this.render();",
