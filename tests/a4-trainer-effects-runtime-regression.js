@@ -18,11 +18,17 @@ const trainerPrints=[
 for(const [id,handler] of trainerPrints){
  assert.ok(unlockHtml.includes("'" + id + "':'" + handler + "'"),id+' must unlock only through its exact A4 handler');
 }
-const japaneseItemToolIds=['A4-151','A4-152','A4-153','A4-154','A4-155'];
-for(const id of japaneseItemToolIds){
+const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201'];
+for(const id of japaneseTrainerPrintIds){
  const detail=japaneseCardDetailFieldPatches[id];
  assert.ok(detail?.nameJa&&detail?.trainerTypeJa&&detail?.cardEffectAvailable===true&&detail?.cardEffectText,
   id+' must include exact Japanese Trainer type and effect text');
+}
+
+const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161']];
+for(const [alternate,base] of alternatePrintPairs){
+ assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
+  alternate+' must retain the same printed effect as its matching base Trainer');
 }
 assert.equal(HTML_RUNTIME_PATCHES.length,63,'the full deployed runtime must include the A4 Trainer patch');
 let html=source;
