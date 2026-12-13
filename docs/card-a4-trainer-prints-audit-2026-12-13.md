@@ -10,11 +10,13 @@ The Japanese effect transcription has been added to `functions/japanese-card-det
 
 The card detail pages at `pokemontcgpocket.app` explicitly identify themselves as a community-maintained card database, not an official Pokémon source. Their transcriptions were used as a cross-check, not described as official evidence.
 
-The card-face images linked from those pages resolve to the game's card-art host, `game.pokemontcgpocket.app/ja/tcgp/A4/{collector-number}/high.webp`. The following card faces were opened and visually checked in this review:
+### Card-face image inspection
 
-- A4-151, A4-152 (card-face mirror), A4-153, A4-154, A4-155, A4-156, A4-157, A4-160, A4-161, A4-196, and A4-197 (Famitsu card image).
-
-Direct visual inspection was not completed for A4-158, A4-159, A4-198, A4-199, A4-200, and A4-201. Their text transcriptions agree with the corresponding Japanese record pages, but they remain pending a direct exact-print image check. For A4-152, the card-face image itself says 炎エネルギー; an image-search caption described 水エネルギー, which was rejected because it conflicts with the visible printed text. The alternate-print text matches also remain provisional until each distinct alternate-art image has been checked directly.
+- **Japanese game-host card faces opened and read directly (9/17):** A4-151, A4-153, A4-154, A4-155, A4-156, A4-157, A4-160, A4-161, and A4-196. These resolve through the game's `game.pokemontcgpocket.app/ja/tcgp/A4/{number}/high.webp` image path.
+- **Secondary exact-print images opened (8/17):** A4-152 (Gamepedia card-face mirror), A4-158 and A4-159 (Limitless English card-face images), A4-197 (Famitsu card image), and A4-198–A4-201 (Limitless English card-face images). These support artwork / print-identity and effect-family cross-checks; they are not counted as Japanese official card-face image verification.
+- All 17 print IDs have a matching card image inspected, but only 9/17 have a directly inspected Japanese game-host card face. For the other prints, Japanese effect transcription is cross-checked against print-specific community database records; that is not an official Pokémon-hosted Japanese text source.
+- A4-152's visible printed text says 炎エネルギー. An image-search caption incorrectly described 水エネルギー; the card-face text and Japanese card record were followed instead.
+- A4-158 and A4-159 use print-specific Japanese record text plus exact-print English card images; the Japanese game-host image endpoint was not accessible during this audit. A4-197–A4-201 have their own exact-print image references; their text is cross-checked by print-specific Japanese records and the base/alternate pairing.
 
 ## Per-print transcription
 
@@ -80,10 +82,11 @@ The six alternate prints must each be exercised through their own print ID. A sh
 ## Strict complete-pass status
 
 - Japanese effect-text fields have been populated for **17 / 17** print IDs.
-- Base-print card-face visual checks: **9 / 11**; alternate-print image checks: **2 / 6** (A4-196 via the game asset host and A4-197 via a Famitsu card image), for **11 / 17 overall**.
-- Alternate-print direct visual checks still pending: **A4-197–A4-201**.
-- Gameplay implementation gate: **pending for all 17** in this batch.
+- Matching exact-print card images inspected: **17 / 17**. Directly readable Japanese game-host card faces: **9 / 17**; secondary image cross-checks: **8 / 17**.
+- Gameplay implementation gate: **pending for all 17** in this batch. The new Japanese-detail regression does not prove battle-runtime effect handling.
 - Reviewed per-print battle regression gate: **pending for all 17** in this batch.
-- Strict complete passes added by this audit: **0**.
+- Strict complete passes added by this audit: **0**. No entries were added to `docs/card-battle-regression-coverage.json`.
+- Regression / Japanese detail audit / effect-support audit / strict audit: [GitHub Actions run 49086501713](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/49086501713), commit `b42bd0da67fa8ecc2716e9a33352414a9793f79a` — **success**. The audit reports 3,882 catalogue prints and 132 strict complete passes overall; none of the 17 prints in this batch is newly certified.
+- Cloudflare Pages static HTML validation: [run 49086501687](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/49086501687) — **success**.
 
 Do not add these 17 IDs to `docs/card-battle-regression-coverage.json` until exact-print verification, production runtime behavior, and print-specific battle regression all pass on the same audited commit.
