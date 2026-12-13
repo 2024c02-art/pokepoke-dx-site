@@ -13,7 +13,7 @@ assert.equal(patchA4TrainerToolBattleEffects(html),html,'the A4 Tool patch must 
 assert.match(html,/A4 Trainer Tool battle effects patch v1/);
 assert.match(html,/t_steel_apron/);
 assert.match(html,/t_dark_pendant/);
-assert.match(html,/this\.resolveDarkPendant\(side,defendingInst\)/,
+assert.match(html,/typeof this\.resolveDarkPendant==='function'\)this\.resolveDarkPendant\(side,defendingInst\)/,
   'Dark Pendant must trigger only after actual attack damage to the defending Active');
 assert.match(html,/damageToApply>0&&!opponentActiveProtected&&opp\.active===defendingInst/,
   'Dark Pendant must not trigger on zero or prevented damage');
