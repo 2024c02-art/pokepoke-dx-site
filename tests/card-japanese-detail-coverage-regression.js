@@ -19,8 +19,8 @@ assert.equal(summary.missingJapaneseDetails, 0);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
 assert.equal(summary.trainerPrintRecords,324);
-assert.equal(summary.trainerEffectTextCompleteRecords,127);
-assert.equal(summary.trainerEffectTextGapRecords,197);
+assert.equal(summary.trainerEffectTextCompleteRecords,144);
+assert.equal(summary.trainerEffectTextGapRecords,180);
 const incompletePokemonById = new Map(report.incompletePokemonDetails.map(record => [record.id, record]));
 assert.equal(incompletePokemonById.has('A1A-001'), false,
   'Exeggcute has a non-damaging Energy-acceleration attack; missing damage is intentional');
@@ -67,6 +67,23 @@ for (const [id,name,subtype,effect] of [
   ['A3-153','マーマネ','サポート','この番、自分の「アローラゴローニャ」「クワガノン」「トゲデマル」が使うワザの、相手のバトルポケモンへのダメージを+30する。'],
   ['A3-154','マオ','サポート','自分の「マシェード」または「アマージョ」1匹のHPをすべて回復。その後、そのポケモンからエネルギーをすべてトラッシュ。'],
   ['A3-155','リーリエ','サポート','自分の2進化ポケモン1匹のHPを60回復。']
+  ['A4-151','エレメンタルつけかえ','グッズ','自分のベンチポケモンから炎または水または雷エネルギーを1個選び、バトルポケモンにつけ替える。'],
+  ['A4-152','ゼニガメじょうろ','グッズ','相手のバトルポケモンから炎エネルギーを1個トラッシュ。'],
+  ['A4-153','鋼鉄のまえかけ','ポケモンのどうぐ','このカードをつけている鋼ポケモンが、相手のポケモンから受けるワザのダメージを-10し、特殊状態にならず、受けている特殊状態は、すべて回復。'],
+  ['A4-154','ダークペンダント','ポケモンのどうぐ','このカードをつけている悪ポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、相手の手札をランダムに1枚、オモテを見て、相手の山札にもどす。'],
+  ['A4-155','レスキュースカーフ','ポケモンのどうぐ','このカードをつけているポケモンが、相手のポケモンからワザのダメージを受けてきぜつしたとき、トラッシュせず、手札にもどす。'],
+  ['A4-156','イツキ','サポート','この番、このカードを使ったあとに、ワザ・特性・トレーナーズの効果で自分が次に投げるコインは、最初の1回だけ、必ずオモテになる。'],
+  ['A4-157','コトネ','サポート','ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。'],
+  ['A4-158','シルバー','サポート','相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。'],
+  ['A4-159','釣り人','サポート','コインを3回投げ、オモテの数ぶん、自分のトラッシュから水ポケモンがランダムに選ばれ、そのカードを手札に加える。'],
+  ['A4-160','ミカン','サポート','次の相手の番、自分の「ハガネール」「エアームドex」全員が、相手のポケモンから受けるワザのダメージを-50する。'],
+  ['A4-161','やまおとこ','サポート','自分の場の闘ポケモンの数ぶん、自分の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。'],
+  ['A4-196','イツキ','サポート','この番、このカードを使ったあとに、ワザ・特性・トレーナーズの効果で自分が次に投げるコインは、最初の1回だけ、必ずオモテになる。'],
+  ['A4-197','コトネ','サポート','ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。'],
+  ['A4-198','シルバー','サポート','相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。'],
+  ['A4-199','釣り人','サポート','コインを3回投げ、オモテの数ぶん、自分のトラッシュから水ポケモンがランダムに選ばれ、そのカードを手札に加える。'],
+  ['A4-200','ミカン','サポート','次の相手の番、自分の「ハガネール」「エアームドex」全員が、相手のポケモンから受けるワザのダメージを-50する。'],
+  ['A4-201','やまおとこ','サポート','自分の場の闘ポケモンの数ぶん、自分の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす.']
 ]) {
   assert.equal(patchedTrainerDetails[id].nameJa,name,id+' Trainer print name');
   assert.equal(patchedTrainerDetails[id].trainerTypeJa,subtype,id+' Trainer subtype');
