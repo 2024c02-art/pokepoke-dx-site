@@ -13,6 +13,9 @@ assert.equal(patchA4TrainerToolBattleEffects(html),html,'the A4 Tool patch must 
 assert.match(html,/A4 Trainer Tool battle effects patch v1/);
 assert.match(html,/t_steel_apron/);
 assert.match(html,/t_dark_pendant/);
+const playabilitySource=fs.readFileSync('functions/card-verification-playability.mjs','utf8');
+assert.match(playabilitySource,/'A4-153':'t_steel_apron'/,'A4-153 must resolve to Steel Apron gameplay');
+assert.match(playabilitySource,/'A4-154':'t_dark_pendant'/,'A4-154 must resolve to Dark Pendant gameplay');
 assert.match(html,/typeof this\.resolveDarkPendant==='function'\)this\.resolveDarkPendant\(side,defendingInst\)/,
   'Dark Pendant must trigger only after actual attack damage to the defending Active');
 assert.match(html,/damageToApply>0&&!opponentActiveProtected&&opp\.active===defendingInst/,
