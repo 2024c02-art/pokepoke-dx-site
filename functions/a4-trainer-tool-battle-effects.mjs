@@ -1,4 +1,4 @@
-const MARKER = "/* A4 Trainer Tool battle effects patch v1 */";
+const MARKER = "/* A4 Trainer Tool and Item battle effects patch v2 */";
 
 function replaceExactlyOnce(source, needle, replacement, label) {
   const first = source.indexOf(needle);
@@ -71,6 +71,15 @@ export function patchA4TrainerToolBattleEffects(html) {
     "Trainer execution");
 
   patched = patchMethod(patched,
+    "      async execTrainer(side, hIdx) {",
+    "\n      resolveIlima(",
+    [[
+      "        if(c.subType==='Tool'){",
+      "        if(effectId==='t_elemental_switch'){\n          const choices=[];\n          if(s.active){\n            s.bench.forEach((inst,benchIndex)=>{\n              (inst?.energies||[]).forEach((energy,energyIndex)=>{\n                if(['Fire','Water','Lightning'].includes(energy))choices.push({benchIndex,energyIndex,energy,inst});\n              });\n            });\n          }\n          if(!choices.length){\n            if(side==='player')ui.toast('ベンチに移動できる炎・水・雷エネルギーがありません');\n            return;\n          }\n          if(side==='player'){\n            const html=choices.map(choice=>'<button class=\"p-3 rounded-xl border bg-white hover:bg-sky-50 flex flex-col items-center\" onclick=\"battle.resolveElementalSwitch(\\\\'player\\\\','+JSON.stringify(id)+','+choice.benchIndex+','+choice.energyIndex+');ui.closeSelectModal();\">'+ui.renderMiniCard(choice.inst.cardId)+'<span class=\"text-xs font-bold mt-1\">'+escapeHtml(getCardDisplayName(CARD_MAP[choice.inst.cardId]))+'から'+escapeHtml(TYPE_META[choice.energy]?.code||choice.energy)+'エネルギーを移動</span></button>').join('');\n            ui.openSelectModal('エレメンタルつけかえ：ベンチから移動するエネルギーを選択','<div class=\"grid grid-cols-2 gap-2 max-h-[60vh] overflow-auto\">'+html+'</div>',false);\n          }else{\n            const choice=choices[0];\n            this.resolveElementalSwitch(side,id,choice.benchIndex,choice.energyIndex);\n          }\n          return;\n        }\n        if(effectId==='t_squirtle_watering_can'){\n          if(!opp.active||!(opp.active.energies||[]).includes('Fire')){\n            if(side==='player')ui.toast('相手のバトルポケモンに炎エネルギーがありません');\n            return;\n          }\n          this.resolveSquirtleWateringCan(side,id);\n          return;\n        }\n"+"        if(c.subType==='Tool'){",
+      "route Elemental Switch and Squirtle Watering Can items to their battle resolvers"
+    ]],
+    "Trainer item execution");
+  patched = patchMethod(patched,
     "      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {",
     "\n      preventFirstAttackDamage(",
     [[
@@ -99,6 +108,38 @@ export function patchA4TrainerToolBattleEffects(html) {
     darkPendantAttackAnchor,
     "Dark Pendant attack-damage trigger");
 
+  const itemResolvers = [
+    "      resolveElementalSwitch(side, trainerId, benchIndex, energyIndex) {",
+    "        const board=side==='player'?this.p:side==='opp'?this.o:null;",
+    "        const handIndex=board?.hand?.indexOf(trainerId)??-1;",
+    "        const source=board?.bench?.[Number(benchIndex)];",
+    "        const energy=source?.energies?.[Number(energyIndex)];",
+    "        if(this.over||this.phase!=='play'||this.currentSide!==side||!board?.active||handIndex<0||!source||!['Fire','Water','Lightning'].includes(energy))return false;",
+    "        const [movedEnergy]=source.energies.splice(Number(energyIndex),1);",
+    "        board.active.energies.push(movedEnergy);",
+    "        board.hand.splice(handIndex,1);board.discard.push(trainerId);",
+    "        sound.draw();sound.energy();",
+    "        this.log('エレメンタルつけかえ！ベンチの'+getCardDisplayName(CARD_MAP[source.cardId])+'から'+(TYPE_META[movedEnergy]?.code||movedEnergy)+'エネルギーをバトルポケモンにつけ替えた！');",
+    "        this.render();",
+    "        if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);",
+    "        return true;",
+    "      },",
+    "      resolveSquirtleWateringCan(side, trainerId) {",
+    "        const board=side==='player'?this.p:side==='opp'?this.o:null;",
+    "        const opponent=side==='player'?this.o:this.p;",
+    "        const handIndex=board?.hand?.indexOf(trainerId)??-1;",
+    "        const energyIndex=opponent?.active?.energies?.indexOf('Fire')??-1;",
+    "        if(this.over||this.phase!=='play'||this.currentSide!==side||handIndex<0||energyIndex<0)return false;",
+    "        opponent.active.energies.splice(energyIndex,1);",
+    "        board.hand.splice(handIndex,1);board.discard.push(trainerId);",
+    "        sound.draw();sound.energy();",
+    "        this.log('ゼニガメじょうろ！相手のバトルポケモンから炎エネルギーを1個トラッシュ！');",
+    "        this.render();",
+    "        if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);",
+    "        return true;",
+    "      },",
+    ""
+  ].join("\n");
   const darkPendantResolver = [
     "      resolveDarkPendant(attackingSide, defendingInst) {",
     "        const attackingBoard=attackingSide==='player'?this.p:attackingSide==='opp'?this.o:null;",
