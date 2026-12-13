@@ -151,7 +151,7 @@ const vm=require('node:vm');
   assert.ok(registry.includes('patchA4TrainerToolBattleEffects'),
     'the static patch registry must include Steel Apron and Dark Pendant runtime effects');
   assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,63,
-    'the static patch registry must retain all 62 runtime patches');
+    'the static patch registry must retain all 63 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
   assert.ok(generator.includes('HTML_RUNTIME_PATCHES'),
