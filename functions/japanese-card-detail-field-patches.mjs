@@ -6536,6 +6536,26 @@ const japaneseCardDetailFieldPatches = {
       cost: {}
     }]
   },
+  // A4 Trainer batch (2026-12-13): Japanese card-face text transcribed per exact print ID.
+  // Text presence is data completeness only; no entry is strict-pass evidence until gameplay and per-print battle tests pass.
+  "A4-151": {"nameJa":"エレメンタルつけかえ","cardEffectAvailable":true,"cardEffectText":"自分のベンチポケモンから炎または水または雷エネルギーを1個選び、バトルポケモンにつけ替える。"},
+  "A4-152": {"nameJa":"ゼニガメじょうろ","cardEffectAvailable":true,"cardEffectText":"相手のバトルポケモンから炎エネルギーを1個トラッシュ。"},
+  "A4-153": {"nameJa":"鋼鉄のまえかけ","cardEffectAvailable":true,"cardEffectText":"このカードをつけている鋼ポケモンが、相手のポケモンから受けるワザのダメージを-10し、特殊状態にならず、受けている特殊状態は、すべて回復。"},
+  "A4-154": {"nameJa":"ダークペンダント","cardEffectAvailable":true,"cardEffectText":"このカードをつけている悪ポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、相手の手札をランダムに1枚、オモテを見て、相手の山札にもどす。"},
+  "A4-155": {"nameJa":"レスキュースカーフ","cardEffectAvailable":true,"cardEffectText":"このカードをつけているポケモンが、相手のポケモンからワザのダメージを受けてきぜつしたとき、トラッシュせず、手札にもどす。"},
+  "A4-156": {"nameJa":"イツキ","cardEffectAvailable":true,"cardEffectText":"この番、このカードを使ったあとに、ワザ・特性・トレーナーズの効果で自分が次に投げるコインは、最初の1回だけ、必ずオモテになる。"},
+  "A4-157": {"nameJa":"コトネ","cardEffectAvailable":true,"cardEffectText":"ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。"},
+  "A4-158": {"nameJa":"シルバー","cardEffectAvailable":true,"cardEffectText":"相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。"},
+  "A4-159": {"nameJa":"釣り人","cardEffectAvailable":true,"cardEffectText":"コインを3回投げ、オモテの数ぶん、自分のトラッシュから水ポケモンがランダムに選ばれ、そのカードを手札に加える。"},
+  "A4-160": {"nameJa":"ミカン","cardEffectAvailable":true,"cardEffectText":"次の相手の番、自分の「ハガネール」「エアームドex」全員が、相手のポケモンから受けるワザのダメージを-50する。"},
+  "A4-161": {"nameJa":"やまおとこ","cardEffectAvailable":true,"cardEffectText":"自分の場の闘ポケモンの数ぶん、自分の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。"},
+  "A4-196": {"nameJa":"イツキ","cardEffectAvailable":true,"cardEffectText":"この番、このカードを使ったあとに、ワザ・特性・トレーナーズの効果で自分が次に投げるコインは、最初の1回だけ、必ずオモテになる。"},
+  "A4-197": {"nameJa":"コトネ","cardEffectAvailable":true,"cardEffectText":"ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。"},
+  "A4-198": {"nameJa":"シルバー","cardEffectAvailable":true,"cardEffectText":"相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。"},
+  "A4-199": {"nameJa":"釣り人","cardEffectAvailable":true,"cardEffectText":"コインを3回投げ、オモテの数ぶん、自分のトラッシュから水ポケモンがランダムに選ばれ、そのカードを手札に加える。"},
+  "A4-200": {"nameJa":"ミカン","cardEffectAvailable":true,"cardEffectText":"次の相手の番、自分の「ハガネール」「エアームドex」全員が、相手のポケモンから受けるワザのダメージを-50する。"},
+  "A4-201": {"nameJa":"やまおとこ","cardEffectAvailable":true,"cardEffectText":"自分の場の闘ポケモンの数ぶん、自分の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。"},
+
 };
 
 function applyOneCardPatch(card, patch, id, runtime = false) {
