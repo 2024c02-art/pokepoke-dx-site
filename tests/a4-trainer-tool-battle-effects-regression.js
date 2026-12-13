@@ -27,6 +27,8 @@ const cards={
   metal:{id:'metal',name:'Metal Pokémon',category:'Pokemon',type:'Metal',hp:100,ability:{genericEffect:{}}},
   darkness:{id:'darkness',name:'Darkness Pokémon',category:'Pokemon',type:'Darkness',hp:100,ability:{genericEffect:{}}},
   water:{id:'water',name:'Water Pokémon',category:'Pokemon',type:'Water',hp:100,ability:{genericEffect:{}}},
+  elemental:{id:'elemental',name:'エレメンタルつけかえ',category:'Trainer',subType:'Item',playableEffectCardId:'t_elemental_switch'},
+  watering:{id:'watering',name:'ゼニガメじょうろ',category:'Trainer',subType:'Item',playableEffectCardId:'t_squirtle_watering_can'},
   steel:{id:'steel',name:'鋼鉄のまえかけ',category:'Trainer',subType:'Tool',playableEffectCardId:'t_steel_apron'},
   pendant:{id:'pendant',name:'ダークペンダント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_dark_pendant'},
   supporter:{id:'supporter',name:'サポート',category:'Trainer',subType:'Supporter'}
@@ -135,7 +137,7 @@ assert.equal(resolveDarkPendant.call(pendantContext,'player',defender),false,
 
 
 const resolveElementalSwitch=extractMethod(html,
-  '      resolveElementalSwitch(side, trainerId, benchIndex, energyIndex) {','\\n      resolveSquirtleWateringCan(','resolveElementalSwitch',[],
+  '      resolveElementalSwitch(side, trainerId, benchIndex, energyIndex) {','\n      resolveSquirtleWateringCan(','resolveElementalSwitch',[],
   [['CARD_MAP',cards],['TYPE_META',{Fire:{code:'炎'},Water:{code:'水'},Lightning:{code:'雷'}}],['sound',quietSound],['getCardDisplayName',getName]]);
 const switchBoard={hand:['elemental'],discard:[],active:{cardId:'metal',energies:['Metal']},bench:[
   {cardId:'water',energies:['Water','Colorless']},{cardId:'darkness',energies:['Fire','Lightning']}]};
@@ -157,7 +159,7 @@ assert.equal(resolveElementalSwitch.call({...switchBattle,p:invalidSwitchBoard},
 assert.deepEqual(invalidSwitchBoard.hand,['elemental'],'an invalid transfer must not consume Elemental Switch');
 
 const resolveSquirtleWateringCan=extractMethod(html,
-  '      resolveSquirtleWateringCan(side, trainerId) {','\\n      resolveDarkPendant(','resolveSquirtleWateringCan',[],
+  '      resolveSquirtleWateringCan(side, trainerId) {','\n      resolveDarkPendant(','resolveSquirtleWateringCan',[],
   [['CARD_MAP',cards],['TYPE_META',{Fire:{code:'炎'}}],['sound',quietSound],['getCardDisplayName',getName]]);
 const wateringPlayer={hand:['watering'],discard:[],active:{cardId:'metal',energies:['Fire','Water']}};
 const wateringOpponent={hand:[],discard:[],active:{cardId:'water',energies:['Water','Fire','Lightning']}};
