@@ -10,11 +10,13 @@ const withExistingTools=patchIlimaKaiIonoTrainers(source);
 const html=patchA4TrainerToolBattleEffects(withExistingTools);
 assert.notEqual(html,withExistingTools,'the A4 Tool runtime patch must apply');
 assert.equal(patchA4TrainerToolBattleEffects(html),html,'the A4 Tool patch must be idempotent');
-assert.match(html,/A4 Trainer Tool battle effects patch v1/);
+assert.match(html,/A4 Trainer Tool and Item battle effects patch v2/);
 assert.match(html,/t_steel_apron/);
 assert.match(html,/t_dark_pendant/);
 const playabilitySource=fs.readFileSync('functions/card-verification-playability.mjs','utf8');
 assert.match(playabilitySource,/'A4-153':'t_steel_apron'/,'A4-153 must resolve to Steel Apron gameplay');
+assert.match(playabilitySource,/'A4-151':'t_elemental_switch'/,'A4-151 must resolve to Elemental Switch gameplay');
+assert.match(playabilitySource,/'A4-152':'t_squirtle_watering_can'/,'A4-152 must resolve to Squirtle Watering Can gameplay');
 assert.match(playabilitySource,/'A4-154':'t_dark_pendant'/,'A4-154 must resolve to Dark Pendant gameplay');
 assert.match(html,/typeof this\.resolveDarkPendant==='function'\)this\.resolveDarkPendant\(side,defendingInst\)/,
   'Dark Pendant must trigger only after actual attack damage to the defending Active');
@@ -131,4 +133,49 @@ assert.deepEqual(attacker.hand,[],'the second trigger should remove the last rem
 assert.equal(resolveDarkPendant.call(pendantContext,'player',defender),false,
   'Dark Pendant does nothing when the attacking player has no cards in hand');
 
-console.log('A4 Steel Apron and Dark Pendant battle runtime regressions passed.');
+
+const resolveElementalSwitch=extractMethod(html,
+  '      resolveElementalSwitch(side, trainerId, benchIndex, energyIndex) {','\\n      resolveSquirtleWateringCan(','resolveElementalSwitch',[],
+  [['CARD_MAP',cards],['TYPE_META',{Fire:{code:'炎'},Water:{code:'水'},Lightning:{code:'雷'}}],['sound',quietSound],['getCardDisplayName',getName]]);
+const switchBoard={hand:['elemental'],discard:[],active:{cardId:'metal',energies:['Metal']},bench:[
+  {cardId:'water',energies:['Water','Colorless']},{cardId:'darkness',energies:['Fire','Lightning']}]};
+const switchLogs=[];
+const switchBattle={p:switchBoard,o:{},over:false,phase:'play',currentSide:'player',isOnlineP2P:false,
+  log(message){switchLogs.push(message);},render(){this.rendered=true;}};
+assert.equal(resolveElementalSwitch.call(switchBattle,'player','elemental',0,0),true,
+  'Elemental Switch should move a selected Water Energy from the Bench');
+assert.deepEqual(switchBoard.active.energies,['Metal','Water']);
+assert.deepEqual(switchBoard.bench[0].energies,['Colorless']);
+assert.deepEqual(switchBoard.hand,[]);
+assert.deepEqual(switchBoard.discard,['elemental']);
+assert.ok(switchLogs.some(message=>message.includes('水エネルギー')));
+
+const invalidSwitchBoard={hand:['elemental'],discard:[],active:{cardId:'metal',energies:[]},bench:[
+  {cardId:'water',energies:['Colorless','Metal']}]};
+assert.equal(resolveElementalSwitch.call({...switchBattle,p:invalidSwitchBoard},'player','elemental',0,0),false,
+  'Elemental Switch must reject Energy types outside Fire, Water, and Lightning');
+assert.deepEqual(invalidSwitchBoard.hand,['elemental'],'an invalid transfer must not consume Elemental Switch');
+
+const resolveSquirtleWateringCan=extractMethod(html,
+  '      resolveSquirtleWateringCan(side, trainerId) {','\\n      resolveDarkPendant(','resolveSquirtleWateringCan',[],
+  [['CARD_MAP',cards],['TYPE_META',{Fire:{code:'炎'}}],['sound',quietSound],['getCardDisplayName',getName]]);
+const wateringPlayer={hand:['watering'],discard:[],active:{cardId:'metal',energies:['Fire','Water']}};
+const wateringOpponent={hand:[],discard:[],active:{cardId:'water',energies:['Water','Fire','Lightning']}};
+const wateringSync=[];
+const wateringBattle={p:wateringPlayer,o:wateringOpponent,over:false,phase:'play',currentSide:'player',isOnlineP2P:true,
+  log(message){(this.logs||(this.logs=[])).push(message);},render(){},syncToPeer(pass){wateringSync.push(pass);}};
+assert.equal(resolveSquirtleWateringCan.call(wateringBattle,'player','watering'),true,
+  'Squirtle Watering Can should discard one Fire Energy from the opponent Active');
+assert.deepEqual(wateringOpponent.active.energies,['Water','Lightning'],
+  'Squirtle Watering Can must preserve Water and Lightning Energy');
+assert.deepEqual(wateringPlayer.discard,['watering']);
+assert.deepEqual(wateringSync,[false],'the P2P board change must be synchronized without passing the turn');
+
+const noFirePlayer={hand:['watering'],discard:[],active:{cardId:'metal',energies:[]}};
+const noFireOpponent={hand:[],discard:[],active:{cardId:'water',energies:['Water','Lightning']}};
+assert.equal(resolveSquirtleWateringCan.call({...wateringBattle,p:noFirePlayer,o:noFireOpponent,isOnlineP2P:false},
+  'player','watering'),false,'Watering Can must not resolve when the opponent Active has no Fire Energy');
+assert.deepEqual(noFirePlayer.hand,['watering'],'the unusable Item must remain in hand');
+assert.deepEqual(noFireOpponent.active.energies,['Water','Lightning']);
+
+console.log('A4 A151/A152/A153/A154 Trainer gameplay regressions passed.');
