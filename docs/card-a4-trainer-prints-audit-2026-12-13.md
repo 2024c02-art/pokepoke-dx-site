@@ -12,9 +12,9 @@ The card detail pages at `pokemontcgpocket.app` explicitly identify themselves a
 
 The card-face images linked from those pages resolve to the game's card-art host, `game.pokemontcgpocket.app/ja/tcgp/A4/{collector-number}/high.webp`. The following card faces were opened and visually checked in this review:
 
-- A4-151, A4-152, A4-153, A4-154, A4-155, A4-156, A4-157, A4-160, A4-161, and A4-196.
+- A4-151, A4-152 (card-face mirror), A4-153, A4-154, A4-155, A4-156, A4-157, A4-160, A4-161, A4-196, and A4-197 (Famitsu card image).
 
-Direct visual inspection was not completed for A4-158, A4-159, A4-197, A4-198, A4-199, A4-200, and A4-201. Their text transcriptions agree with the corresponding Japanese record pages, but they remain pending a direct exact-print image check. The alternate-print text matches also remain provisional until each distinct alternate-art image has been checked directly.
+Direct visual inspection was not completed for A4-158, A4-159, A4-198, A4-199, A4-200, and A4-201. Their text transcriptions agree with the corresponding Japanese record pages, but they remain pending a direct exact-print image check. For A4-152, the card-face image itself says 炎エネルギー; an image-search caption described 水エネルギー, which was rejected because it conflicts with the visible printed text. The alternate-print text matches also remain provisional until each distinct alternate-art image has been checked directly.
 
 ## Per-print transcription
 
@@ -48,6 +48,8 @@ The community-maintained Japanese record URLs are retained per print ID in the e
 The card-face image URLs used for manual visual checks follow the game-asset pattern:
 
 - `https://game.pokemontcgpocket.app/ja/tcgp/A4/151/high.webp`
+- A4-152 card-face mirror: `https://tfi.gamepedia.jp/image/w%3D1200%2Ch%3D630%2Cfit%3Dpad%2Cf%3Dwebp/images.gamepedia.jp/pokemon/pokeca/cards/png/%E3%82%BC%E3%83%8B%E3%82%AC%E3%83%A1%E3%81%98%E3%82%87%E3%81%86%E3%82%8D_1.png`
+- A4-197 Famitsu card image: `https://cimg.kgl-systems.io/camion/files/famitsu/48504/ae676170f8aaf555d9cf94c38eb01fc18.png?x=767`
 - `https://game.pokemontcgpocket.app/ja/tcgp/A4/153/high.webp`
 - `https://game.pokemontcgpocket.app/ja/tcgp/A4/154/high.webp`
 - `https://game.pokemontcgpocket.app/ja/tcgp/A4/155/high.webp`
@@ -78,7 +80,7 @@ The six alternate prints must each be exercised through their own print ID. A sh
 ## Strict complete-pass status
 
 - Japanese effect-text fields have been populated for **17 / 17** print IDs.
-- Base-print card-face visual checks: **9 / 11**; A4-196 is also visually checked as an alternate print (**10 / 17 overall**).
+- Base-print card-face visual checks: **9 / 11**; alternate-print image checks: **2 / 6** (A4-196 via the game asset host and A4-197 via a Famitsu card image), for **11 / 17 overall**.
 - Alternate-print direct visual checks still pending: **A4-197–A4-201**.
 - Gameplay implementation gate: **pending for all 17** in this batch.
 - Reviewed per-print battle regression gate: **pending for all 17** in this batch.
