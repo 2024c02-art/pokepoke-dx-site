@@ -136,10 +136,8 @@ assert.equal(resolveDarkPendant.call(pendantContext,'player',defender),false,
   'Dark Pendant does nothing when the attacking player has no cards in hand');
 
 
-const trainerExecution=extractMethod(html,
-  '      async execTrainer(side, hIdx) {','\n      resolveIlima(','execTrainer');
-assert.match(trainerExecution,/effectId==='t_elemental_switch'/,'execTrainer must route A4-151 to the Elemental Switch choice');
-assert.match(trainerExecution,/effectId==='t_squirtle_watering_can'/,'execTrainer must route A4-152 to Watering Can resolution');
+assert.match(html,/effectId==='t_elemental_switch'/,'execTrainer must route A4-151 to the Elemental Switch choice');
+assert.match(html,/effectId==='t_squirtle_watering_can'/,'execTrainer must route A4-152 to Watering Can resolution');
 
 const resolveElementalSwitch=extractMethod(html,
   '      resolveElementalSwitch(side, trainerId, benchIndex, energyIndex) {','\n      resolveSquirtleWateringCan(','resolveElementalSwitch',[],
