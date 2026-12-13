@@ -6567,6 +6567,15 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "このカードをつけているポケモンが、相手のポケモンからワザのダメージを受けてきぜつしたとき、トラッシュせず、手札にもどす。"
   },
+  // A4a-067–A4a-071 and A4a-083–A4a-085: community cross-referenced Japanese effect text; official print-image verification remains pending.
+  "A4a-067": { nameJa: "ウォーターボート", trainerTypeJa: "ポケモンのどうぐ", cardEffectAvailable: true, cardEffectText: "このカードをつけている{W}ポケモンのにげるためのエネルギーを、1個少なくする。" },
+  "A4a-068": { nameJa: "メモリーライト", trainerTypeJa: "ポケモンのどうぐ", cardEffectAvailable: true, cardEffectText: "このカードをつけているポケモンは、進化前に持っていたワザをすべて使える。（ワザを使うためのエネルギーは必要。）" },
+  "A4a-069": { nameJa: "アカネ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の「ミルタンク」1匹のHPを60回復し、ねむり・マヒ・こんらんもすべて回復。" },
+  "A4a-070": { nameJa: "旅の行商人", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の山札を上から4枚見て、その中から「ポケモンのどうぐ」をすべて手札に加える。残りのカードは山札にもどしてシャッフルする。" },
+  "A4a-071": { nameJa: "マツバ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の場の超ポケモンの数ぶん、相手の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。" },
+  "A4a-083": { nameJa: "アカネ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の「ミルタンク」1匹のHPを60回復し、ねむり・マヒ・こんらんもすべて回復。" },
+  "A4a-084": { nameJa: "旅の行商人", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の山札を上から4枚見て、その中から「ポケモンのどうぐ」をすべて手札に加える。残りのカードは山札にもどしてシャッフルする。" },
+  "A4a-085": { nameJa: "マツバ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の場の超ポケモンの数ぶん、相手の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。" },
   // A4-156–A4-161 and A4-196–A4-201: exact Japanese Supporter effects for base and alternate prints.
   "A4-156": { nameJa: "イツキ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "この番、このカードを使ったあとに、ワザ・特性・トレーナーズの効果で自分が次に投げるコインは、最初の1回だけ、必ずオモテになる。" },
   "A4-157": { nameJa: "コトネ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。" },
