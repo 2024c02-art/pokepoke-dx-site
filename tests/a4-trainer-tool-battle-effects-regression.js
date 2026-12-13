@@ -106,7 +106,7 @@ assert.deepEqual(protectedInst.statusEffects,[]);
 const resolveDarkPendant=extractMethod(html,
   '      resolveDarkPendant(attackingSide, defendingInst) {','\n      resolveIlima(','resolveDarkPendant',[],
   [['CARD_MAP',cards],['getCardDisplayName',getName]]);
-const attacker={hand:['supporter','water'],deck:['metal']};
+const attacker={hand:['supporter','water'],deck:['metal'],active:{cardId:'water',hp:100,maxHp:100,energies:[],tool:null},bench:[]};
 const defender={cardId:'darkness',tool:'pendant'};
 const logs=[];
 const pendantContext={p:{active:attacker,bench:[]},o:{active:defender,bench:[]},
