@@ -24,7 +24,7 @@ const assert = require('node:assert/strict');
   }
 
   assert.deepEqual(failures, [],
-    'All 62 registered Pages runtime patches must apply in the exact production order');
+    'All 63 registered Pages runtime patches must apply in the exact production order');
 
   assert.match(html, /card verification and playability separation v1/,
     'the card verification fix must be present after the full middleware patch chain');
