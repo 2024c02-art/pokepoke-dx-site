@@ -126,7 +126,7 @@ assert.deepEqual(twice,details,'the 17 print-scoped effect-text patches must be 
 
 const conflicting=JSON.parse(JSON.stringify(raw));
 conflicting['A4-154'].cardEffectText='相手の手札をすべてトラッシュする。';
-assert.throws(()=>applyJapaneseCardDetailFieldPatches(conflicting),/Conflicting Trainer effect text for A4-154/,
+assert.throws(()=>applyJapaneseCardDetailFieldPatches(conflicting),/conflicting Trainer effect text for A4-154/,
   'a conflicting existing effect must fail closed instead of being overwritten');
 
 console.log('A4 Trainer Japanese detail regression passed for 17 exact print IDs; strict gameplay certification remains a separate gate.');
