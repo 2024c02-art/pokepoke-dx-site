@@ -27,10 +27,10 @@ const cards={
   metal:{id:'metal',name:'Metal Pokémon',category:'Pokemon',type:'Metal',hp:100,ability:{genericEffect:{}}},
   darkness:{id:'darkness',name:'Darkness Pokémon',category:'Pokemon',type:'Darkness',hp:100,ability:{genericEffect:{}}},
   water:{id:'water',name:'Water Pokémon',category:'Pokemon',type:'Water',hp:100,ability:{genericEffect:{}}},
-  elemental:{id:'elemental',name:'エレメンタルつけかえ',category:'Trainer',subType:'Item',playableEffectCardId:'t_elemental_switch'},
-  watering:{id:'watering',name:'ゼニガメじょうろ',category:'Trainer',subType:'Item',playableEffectCardId:'t_squirtle_watering_can'},
-  steel:{id:'steel',name:'鋼鉄のまえかけ',category:'Trainer',subType:'Tool',playableEffectCardId:'t_steel_apron'},
-  pendant:{id:'pendant',name:'ダークペンダント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_dark_pendant'},
+  'A4-151':{id:'A4-151',name:'エレメンタルつけかえ',category:'Trainer',subType:'Item',playableEffectCardId:'t_elemental_switch'},
+  'A4-152':{id:'A4-152',name:'ゼニガメじょうろ',category:'Trainer',subType:'Item',playableEffectCardId:'t_squirtle_watering_can'},
+  'A4-153':{id:'A4-153',name:'鋼鉄のまえかけ',category:'Trainer',subType:'Tool',playableEffectCardId:'t_steel_apron'},
+  'A4-154':{id:'A4-154',name:'ダークペンダント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_dark_pendant'},
   supporter:{id:'supporter',name:'サポート',category:'Trainer',subType:'Supporter'}
 };
 const getName=card=>card?.name||'カード';
@@ -50,27 +50,27 @@ const playPokemonTool=extractMethod(html,
   '      playPokemonTool(side,hIdx,z,i) {','\n      async execTrainer(','playPokemonTool',[],
   [['CARD_MAP',cards],['sound',quietSound],['getCardDisplayName',getName]]);
 const metalInst={cardId:'metal',hp:60,maxHp:100,energies:[],tool:null,status:'Paralyzed',statusEffects:['Poisoned','Burned'],statusUntilTurn:4};
-const steelBoard={hand:['steel'],active:metalInst,bench:[],discard:[]};
+const steelBoard={hand:['A4-153'],active:metalInst,bench:[],discard:[]};
 const steelBattle={p:steelBoard,o:{},over:false,actionLocked:false,phase:'play',currentSide:'player',
   clearSpecialConditions(inst){inst.status=null;inst.statusEffects=[];inst.statusUntilTurn=0;},
   render(){},log(){}};
 assert.equal(playPokemonTool.call(steelBattle,'player',0,'active',0),true,
   'Steel Apron should attach to a Metal Pokémon');
-assert.equal(metalInst.tool,'steel');
+assert.equal(metalInst.tool,'A4-153');
 assert.equal(metalInst.status,null,'Steel Apron must clear the Active special condition');
 assert.deepEqual(metalInst.statusEffects,[],'Steel Apron must clear Poison and Burn too');
 assert.equal(metalInst.statusUntilTurn,0);
 assert.deepEqual(steelBoard.hand,[]);
 
-const wrongSteel={hand:['steel'],active:{cardId:'water',hp:100,maxHp:100,energies:[],tool:null},bench:[],discard:[]};
+const wrongSteel={hand:['A4-153'],active:{cardId:'water',hp:100,maxHp:100,energies:[],tool:null},bench:[],discard:[]};
 assert.equal(playPokemonTool.call({...steelBattle,p:wrongSteel},'player',0,'active',0),false,
   'Steel Apron must not attach to a non-Metal Pokémon');
-assert.deepEqual(wrongSteel.hand,['steel'],'an invalid target must not consume the Tool');
+assert.deepEqual(wrongSteel.hand,['A4-153'],'an invalid target must not consume the Tool');
 
-const validPendant={hand:['pendant'],active:{cardId:'darkness',hp:100,maxHp:100,energies:[],tool:null},bench:[],discard:[]};
+const validPendant={hand:['A4-154'],active:{cardId:'darkness',hp:100,maxHp:100,energies:[],tool:null},bench:[],discard:[]};
 assert.equal(playPokemonTool.call({...steelBattle,p:validPendant},'player',0,'active',0),true,
   'Dark Pendant should attach to a Darkness Pokémon');
-const wrongPendant={hand:['pendant'],active:{cardId:'metal',hp:100,maxHp:100,energies:[],tool:null},bench:[],discard:[]};
+const wrongPendant={hand:['A4-154'],active:{cardId:'metal',hp:100,maxHp:100,energies:[],tool:null},bench:[],discard:[]};
 assert.equal(playPokemonTool.call({...steelBattle,p:wrongPendant},'player',0,'active',0),false,
   'Dark Pendant must not attach to a non-Darkness Pokémon');
 
@@ -78,13 +78,13 @@ const normalizeRemotePokemon=extractMethod(html,
   '      normalizeRemotePokemon(inst) {','\n      normalizeRemoteBoard(','normalizeRemotePokemon',[],
   [['CARD_MAP',cards],['ENERGY_TYPES',['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Colorless']]]);
 const remoteBase={cardId:'metal',hp:80,maxHp:100,energies:[],turnPlayed:1,under:[],status:null,statusEffects:[]};
-assert.ok(normalizeRemotePokemon({...remoteBase,tool:'steel'}),
+assert.ok(normalizeRemotePokemon({...remoteBase,tool:'A4-153'}),
   'remote validation must accept Steel Apron on a Metal Pokémon');
-assert.equal(normalizeRemotePokemon({...remoteBase,tool:'pendant'}),null,
+assert.equal(normalizeRemotePokemon({...remoteBase,tool:'A4-154'}),null,
   'remote validation must reject Dark Pendant on a non-Darkness Pokémon');
-assert.equal(normalizeRemotePokemon({...remoteBase,cardId:'water',tool:'steel'}),null,
+assert.equal(normalizeRemotePokemon({...remoteBase,cardId:'water',tool:'A4-153'}),null,
   'remote validation must reject Steel Apron on Water');
-assert.ok(normalizeRemotePokemon({...remoteBase,cardId:'darkness',tool:'pendant'}),
+assert.ok(normalizeRemotePokemon({...remoteBase,cardId:'darkness',tool:'A4-154'}),
   'remote validation must accept Dark Pendant on a Darkness Pokémon');
 
 const damageAfterDefenses=extractMethod(html,
@@ -92,17 +92,17 @@ const damageAfterDefenses=extractMethod(html,
   '\n      preventFirstAttackDamage(','attackDamageAfterDefenses',[],
   [['CARD_MAP',cards]]);
 const damageContext={turn:3,p:{active:null,bench:[]},o:{active:null,bench:[]},isAttackProtected:()=>false};
-assert.equal(damageAfterDefenses.call(damageContext,{cardId:'metal',tool:'steel'},50,'Fire',false),40,
+assert.equal(damageAfterDefenses.call(damageContext,{cardId:'metal',tool:'A4-153'},50,'Fire',false),40,
   'Steel Apron must reduce incoming attack damage by 10');
 assert.equal(damageAfterDefenses.call(damageContext,{cardId:'metal',tool:null},50,'Fire',false),50,
   'Metal Pokémon without Steel Apron must take full damage');
-assert.equal(damageAfterDefenses.call(damageContext,{cardId:'water',tool:'steel'},50,'Fire',false),50,
+assert.equal(damageAfterDefenses.call(damageContext,{cardId:'water',tool:'A4-153'},50,'Fire',false),50,
   'Steel Apron must not reduce damage for a wrong-type Pokémon');
 
 const applySpecialCondition=extractMethod(html,
   '      applySpecialCondition(inst, condition) {','\n      clearSpecialConditions(','applySpecialCondition',[],
   [['CARD_MAP',cards],['getCardDisplayName',getName]]);
-const protectedInst={cardId:'metal',tool:'steel',energies:[],status:null,statusEffects:[]};
+const protectedInst={cardId:'metal',tool:'A4-153',energies:[],status:null,statusEffects:[]};
 const statusContext={p:{active:protectedInst,bench:[]},o:{active:null,bench:[]},turn:4,log(){}};
 assert.equal(applySpecialCondition.call(statusContext,protectedInst,'Poisoned'),false,
   'Steel Apron must block Poison');
@@ -114,7 +114,7 @@ const resolveDarkPendant=extractMethod(html,
   '      resolveDarkPendant(attackingSide, defendingInst) {','\n      resolveIlima(','resolveDarkPendant',[],
   [['CARD_MAP',cards],['getCardDisplayName',getName]]);
 const attacker={hand:['supporter','water'],deck:['metal'],active:{cardId:'water',hp:100,maxHp:100,energies:[],tool:null},bench:[]};
-const defender={cardId:'darkness',tool:'pendant'};
+const defender={cardId:'darkness',tool:'A4-154'};
 const logs=[];
 const pendantContext={p:attacker,o:{active:defender,bench:[]},
   over:false,shuffle(values){return [...values].reverse();},log(message){logs.push(message);}};
@@ -142,45 +142,45 @@ assert.match(html,/effectId==='t_squirtle_watering_can'/,'execTrainer must route
 const resolveElementalSwitch=extractMethod(html,
   '      resolveElementalSwitch(side, trainerId, benchIndex, energyIndex) {','\n      resolveSquirtleWateringCan(','resolveElementalSwitch',[],
   [['CARD_MAP',cards],['TYPE_META',{Fire:{code:'炎'},Water:{code:'水'},Lightning:{code:'雷'}}],['sound',quietSound],['getCardDisplayName',getName]]);
-const switchBoard={hand:['elemental'],discard:[],active:{cardId:'metal',energies:['Metal']},bench:[
+const switchBoard={hand:['A4-151'],discard:[],active:{cardId:'metal',energies:['Metal']},bench:[
   {cardId:'water',energies:['Water','Colorless']},{cardId:'darkness',energies:['Fire','Lightning']}]};
 const switchLogs=[];
 const switchBattle={p:switchBoard,o:{},over:false,phase:'play',currentSide:'player',isOnlineP2P:false,
   log(message){switchLogs.push(message);},render(){this.rendered=true;}};
-assert.equal(resolveElementalSwitch.call(switchBattle,'player','elemental',0,0),true,
+assert.equal(resolveElementalSwitch.call(switchBattle,'player','A4-151',0,0),true,
   'Elemental Switch should move a selected Water Energy from the Bench');
 assert.deepEqual(switchBoard.active.energies,['Metal','Water']);
 assert.deepEqual(switchBoard.bench[0].energies,['Colorless']);
 assert.deepEqual(switchBoard.hand,[]);
-assert.deepEqual(switchBoard.discard,['elemental']);
+assert.deepEqual(switchBoard.discard,['A4-151']);
 assert.ok(switchLogs.some(message=>message.includes('水エネルギー')));
 
-const invalidSwitchBoard={hand:['elemental'],discard:[],active:{cardId:'metal',energies:[]},bench:[
+const invalidSwitchBoard={hand:['A4-151'],discard:[],active:{cardId:'metal',energies:[]},bench:[
   {cardId:'water',energies:['Colorless','Metal']}]};
-assert.equal(resolveElementalSwitch.call({...switchBattle,p:invalidSwitchBoard},'player','elemental',0,0),false,
+assert.equal(resolveElementalSwitch.call({...switchBattle,p:invalidSwitchBoard},'player','A4-151',0,0),false,
   'Elemental Switch must reject Energy types outside Fire, Water, and Lightning');
-assert.deepEqual(invalidSwitchBoard.hand,['elemental'],'an invalid transfer must not consume Elemental Switch');
+assert.deepEqual(invalidSwitchBoard.hand,['A4-151'],'an invalid transfer must not consume Elemental Switch');
 
 const resolveSquirtleWateringCan=extractMethod(html,
   '      resolveSquirtleWateringCan(side, trainerId) {','\n      resolveDarkPendant(','resolveSquirtleWateringCan',[],
   [['CARD_MAP',cards],['TYPE_META',{Fire:{code:'炎'}}],['sound',quietSound],['getCardDisplayName',getName]]);
-const wateringPlayer={hand:['watering'],discard:[],active:{cardId:'metal',energies:['Fire','Water']}};
+const wateringPlayer={hand:['A4-152'],discard:[],active:{cardId:'metal',energies:['Fire','Water']}};
 const wateringOpponent={hand:[],discard:[],active:{cardId:'water',energies:['Water','Fire','Lightning']}};
 const wateringSync=[];
 const wateringBattle={p:wateringPlayer,o:wateringOpponent,over:false,phase:'play',currentSide:'player',isOnlineP2P:true,
   log(message){(this.logs||(this.logs=[])).push(message);},render(){},syncToPeer(pass){wateringSync.push(pass);}};
-assert.equal(resolveSquirtleWateringCan.call(wateringBattle,'player','watering'),true,
+assert.equal(resolveSquirtleWateringCan.call(wateringBattle,'player','A4-152'),true,
   'Squirtle Watering Can should discard one Fire Energy from the opponent Active');
 assert.deepEqual(wateringOpponent.active.energies,['Water','Lightning'],
   'Squirtle Watering Can must preserve Water and Lightning Energy');
-assert.deepEqual(wateringPlayer.discard,['watering']);
+assert.deepEqual(wateringPlayer.discard,['A4-152']);
 assert.deepEqual(wateringSync,[false],'the P2P board change must be synchronized without passing the turn');
 
-const noFirePlayer={hand:['watering'],discard:[],active:{cardId:'metal',energies:[]}};
+const noFirePlayer={hand:['A4-152'],discard:[],active:{cardId:'metal',energies:[]}};
 const noFireOpponent={hand:[],discard:[],active:{cardId:'water',energies:['Water','Lightning']}};
 assert.equal(resolveSquirtleWateringCan.call({...wateringBattle,p:noFirePlayer,o:noFireOpponent,isOnlineP2P:false},
-  'player','watering'),false,'Watering Can must not resolve when the opponent Active has no Fire Energy');
-assert.deepEqual(noFirePlayer.hand,['watering'],'the unusable Item must remain in hand');
+  'player','A4-152'),false,'Watering Can must not resolve when the opponent Active has no Fire Energy');
+assert.deepEqual(noFirePlayer.hand,['A4-152'],'the unusable Item must remain in hand');
 assert.deepEqual(noFireOpponent.active.energies,['Water','Lightning']);
 
 console.log('A4 A151/A152/A153/A154 Trainer gameplay regressions passed.');
