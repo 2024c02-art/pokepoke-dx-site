@@ -1,0 +1,127 @@
+const MARKER = "/* A4 Trainer Tool battle effects patch v1 */";
+
+function replaceExactlyOnce(source, needle, replacement, label) {
+  const first = source.indexOf(needle);
+  const second = first < 0 ? -1 : source.indexOf(needle, first + needle.length);
+  const count = first < 0 ? 0 : second < 0 ? 1 : 2;
+  if (count !== 1) throw new Error("Expected one " + label + " anchor; found " + count + ".");
+  return source.slice(0, first) + replacement + source.slice(first + needle.length);
+}
+
+function patchMethod(source, startMarker, endMarker, replacements, label) {
+  const start = source.indexOf(startMarker);
+  if (start < 0) throw new Error("Could not find " + label + " method.");
+  const end = source.indexOf(endMarker, start);
+  if (end < 0) throw new Error("Could not find end of " + label + " method.");
+  let method = source.slice(start, end);
+  for (const [needle, replacement, description] of replacements) {
+    method = replaceExactlyOnce(method, needle, replacement, label + ": " + description);
+  }
+  return source.slice(0, start) + method + source.slice(end);
+}
+
+export function patchA4TrainerToolBattleEffects(html) {
+  if (typeof html !== "string") throw new TypeError("Expected HTML source text.");
+  if (html.includes(MARKER)) return html;
+  let patched = html;
+
+  patched = patchMethod(patched,
+    "      normalizeRemotePokemon(inst) {",
+    "\n      normalizeRemoteBoard(",
+    [[
+      "        if (tool === undefined) return null;\n",
+      "        if (tool === undefined) return null;\n" +
+      "        const toolEffectId=tool?CARD_MAP[tool]?.playableEffectCardId:null;\n" +
+      "        if(toolEffectId==='t_steel_apron'&&card.type!=='Metal')return null;\n" +
+      "        if(toolEffectId==='t_dark_pendant'&&card.type!=='Darkness')return null;\n",
+      "validate Steel Apron and Dark Pendant eligibility in synchronized Pokémon state"
+    ]],
+    "remote Pokémon normalization");
+
+  patched = patchMethod(patched,
+    "      playPokemonTool(side,hIdx,z,i) {",
+    "\n      async execTrainer(side, hIdx) {",
+    [[
+      "        if(this.over||this.actionLocked||this.phase!=='play'||this.currentSide!==side||\n" +
+      "          !tool||tool.category!=='Trainer'||tool.subType!=='Tool'||!inst||inst.tool)return false;\n" +
+      "        board.hand.splice(hIdx,1);\n" +
+      "        inst.tool=id;",
+      "        if(this.over||this.actionLocked||this.phase!=='play'||this.currentSide!==side||\n" +
+      "          !tool||tool.category!=='Trainer'||tool.subType!=='Tool'||!inst||inst.tool)return false;\n" +
+      "        const targetType=CARD_MAP[inst.cardId]?.type;\n" +
+      "        if(tool.playableEffectCardId==='t_steel_apron'&&targetType!=='Metal')return false;\n" +
+      "        if(tool.playableEffectCardId==='t_dark_pendant'&&targetType!=='Darkness')return false;\n" +
+      "        board.hand.splice(hIdx,1);\n" +
+      "        inst.tool=id;\n" +
+      "        if(tool.playableEffectCardId==='t_steel_apron')this.clearSpecialConditions(inst);",
+      "enforce Tool type restrictions and clear existing conditions when Steel Apron attaches"
+    ]],
+    "Pokémon Tool attachment");
+
+  patched = patchMethod(patched,
+    "      async execTrainer(side, hIdx) {",
+    "\n      resolveIlima(",
+    [[
+      "          const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool);",
+      "          const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool&&\n" +
+      "            (effectId!=='t_steel_apron'||CARD_MAP[t.inst.cardId]?.type==='Metal')&&\n" +
+      "            (effectId!=='t_dark_pendant'||CARD_MAP[t.inst.cardId]?.type==='Darkness'));",
+      "show only eligible Metal or Darkness Pokémon when selecting a Tool target"
+    ]],
+    "Trainer execution");
+
+  patched = patchMethod(patched,
+    "      attackDamageAfterDefenses(inst, amount, attackerType=null, attackerIsEx=false) {",
+    "\n      preventFirstAttackDamage(",
+    [[
+      "        damage=Math.max(0,damage);",
+      "        if(inst?.tool&&CARD_MAP[inst.tool]?.playableEffectCardId==='t_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')damage-=10;\n" +
+      "        damage=Math.max(0,damage);",
+      "apply Steel Apron's -10 to attack damage after other modifiers"
+    ]],
+    "attack damage defense");
+
+  patched = patchMethod(patched,
+    "      applySpecialCondition(inst, condition) {",
+    "\n      clearSpecialConditions(",
+    [[
+      "        if(!inst||!allowed.includes(condition)) return false;",
+      "        if(!inst||!allowed.includes(condition)) return false;\n" +
+      "        if(inst.tool&&CARD_MAP[inst.tool]?.playableEffectCardId==='t_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')return false;",
+      "prevent every special condition on a Metal Pokémon wearing Steel Apron"
+    ]],
+    "special condition application");
+
+  const darkPendantAttackAnchor =
+    "        if(!opponentActiveProtected&&opp.active===defendingInst&&defendingInst.hp>0&&ge.halveOpponentActiveRemainingHp){";
+  patched = replaceExactlyOnce(patched, darkPendantAttackAnchor,
+    "        if(damageToApply>0&&!opponentActiveProtected&&opp.active===defendingInst)this.resolveDarkPendant(side,defendingInst);\n" +
+    darkPendantAttackAnchor,
+    "Dark Pendant attack-damage trigger");
+
+  const darkPendantResolver = [
+    "      resolveDarkPendant(attackingSide, defendingInst) {",
+    "        const attackingBoard=attackingSide==='player'?this.p:attackingSide==='opp'?this.o:null;",
+    "        const isActive=!!defendingInst&&(this.p?.active===defendingInst||this.o?.active===defendingInst);",
+    "        const defendingCard=CARD_MAP[defendingInst?.cardId];",
+    "        const tool=CARD_MAP[defendingInst?.tool];",
+    "        if(this.over||!attackingBoard||!isActive||defendingCard?.type!=='Darkness'||tool?.playableEffectCardId!=='t_dark_pendant')return false;",
+    "        if(!Array.isArray(attackingBoard.hand)||attackingBoard.hand.length===0)return false;",
+    "        const index=Math.min(attackingBoard.hand.length-1,Math.floor(Math.random()*attackingBoard.hand.length));",
+    "        const [returnedCardId]=attackingBoard.hand.splice(index,1);",
+    "        if(typeof returnedCardId!=='string'||!CARD_MAP[returnedCardId])return false;",
+    "        attackingBoard.deck=this.shuffle([...(Array.isArray(attackingBoard.deck)?attackingBoard.deck:[]),returnedCardId]);",
+    "        this.log('ダークペンダント！相手の手札から'+getCardDisplayName(CARD_MAP[returnedCardId])+'を公開し、山札にもどした！');",
+    "        return true;",
+    "      },",
+    ""
+  ].join("\n");
+  patched = replaceExactlyOnce(patched, "\n      resolveIlima(",
+    "\n" + darkPendantResolver + "      resolveIlima(",
+    "Dark Pendant resolver insertion");
+
+  patched += "\n" + MARKER + "\n";
+  return patched;
+}
+
+export { MARKER };
