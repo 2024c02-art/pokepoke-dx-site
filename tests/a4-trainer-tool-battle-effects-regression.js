@@ -122,7 +122,10 @@ assert.deepEqual(attacker.deck,['supporter','metal'],
   'the revealed card must be shuffled back into the attacking-side deck');
 assert.ok(logs.some(message=>message.includes('サポート')&&message.includes('山札にもどした')),
   'the returned card should be revealed in the battle log');
+assert.equal(resolveDarkPendant.call(pendantContext,'player',defender),true,
+  'a later attack should trigger Dark Pendant again while the opponent still has a card');
+assert.deepEqual(attacker.hand,[],'the second trigger should remove the last remaining card');
 assert.equal(resolveDarkPendant.call(pendantContext,'player',defender),false,
-  'Dark Pendant must not resolve again after its trigger has already exhausted the hand');
+  'Dark Pendant does nothing when the attacking player has no cards in hand');
 
 console.log('A4 Steel Apron and Dark Pendant battle runtime regressions passed.');
