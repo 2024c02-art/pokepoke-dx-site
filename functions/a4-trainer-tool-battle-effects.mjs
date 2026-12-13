@@ -158,8 +158,8 @@ export function patchA4TrainerToolBattleEffects(html) {
     ""
   ].join("\n");
   patched = replaceExactlyOnce(patched, "\n      resolveIlima(",
-    "\n" + darkPendantResolver + "      resolveIlima(",
-    "Dark Pendant resolver insertion");
+    "\n" + itemResolvers + "\n" + darkPendantResolver + "      resolveIlima(",
+    "A4 Trainer Item and Tool resolver insertion");
 
   patched += "\n" + MARKER + "\n";
   return patched;
