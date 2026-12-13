@@ -34,7 +34,7 @@ const cards={
   supporter:{id:'supporter',name:'サポート',category:'Trainer',subType:'Supporter'}
 };
 const getName=card=>card?.name||'カード';
-const quietSound={draw(){}};
+const quietSound={draw(){},energy(){}};
 
 function extractMethod(html,startMarker,endMarker,name,parameters=[],dependencies=[]){
   const start=html.indexOf(startMarker);
@@ -135,6 +135,10 @@ assert.deepEqual(attacker.hand,[],'the second trigger should remove the last rem
 assert.equal(resolveDarkPendant.call(pendantContext,'player',defender),false,
   'Dark Pendant does nothing when the attacking player has no cards in hand');
 
+
+const trainerExecution=extractMethod(html,'async execTrainer','      async execTrainer(side, hIdx) {');
+assert.match(trainerExecution,/effectId==='t_elemental_switch'/,'execTrainer must route A4-151 to the Elemental Switch choice');
+assert.match(trainerExecution,/effectId==='t_squirtle_watering_can'/,'execTrainer must route A4-152 to Watering Can resolution');
 
 const resolveElementalSwitch=extractMethod(html,
   '      resolveElementalSwitch(side, trainerId, benchIndex, energyIndex) {','\n      resolveSquirtleWateringCan(','resolveElementalSwitch',[],
