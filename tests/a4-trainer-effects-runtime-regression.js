@@ -39,6 +39,14 @@ for(const [name,apply] of HTML_RUNTIME_PATCHES)html=apply(html);
 assert.ok(html.includes('A4 Trainer effects runtime v1'),'A4 Trainer handlers must be in the fully patched production source');
 assert.match(html,/if\(opp\.active===defendingInst&&damageToApply>0&&typeof this\.resolveA4DarkPendant==='function'\)this\.resolveA4DarkPendant\(side,defendingInst\);/,
  'Dark Pendant must trigger only after positive attack damage is applied to its Active holder');
+assert.match(html,/let a4DarkPendantTriggered=false;/,
+ 'Dark Pendant must be limited to one activation per attack');
+assert.match(html,/if\(opp\.active===defendingInst&&damageToApply>0&&typeof this\.resolveA4DarkPendant==='function'&&!a4DarkPendantTriggered\)a4DarkPendantTriggered=this\.resolveA4DarkPendant\(side,defendingInst\)===true;/,
+ 'Dark Pendant must trigger on ordinary Active attack damage');
+assert.match(html,/if\(choice\.targetZone==='active'&&extraDamage>0&&typeof this\.resolveA4DarkPendant==='function'&&!a4DarkPendantTriggered\)a4DarkPendantTriggered=this\.resolveA4DarkPendant\(side,target\)===true;/,
+ 'Dark Pendant must also trigger when a selected attack-effect damage instance hits the Active Pokémon');
+assert.match(html,/if\(target\.zone==='active'&&amount>0&&typeof this\.resolveA4DarkPendant==='function'&&!a4DarkPendantTriggered\)a4DarkPendantTriggered=this\.resolveA4DarkPendant\(side,target\.inst\)===true;/,
+ 'Dark Pendant must also trigger when a random multi-hit attack damages the Active Pokémon');
 assert.match(html,/defendingInst\._a4NonDamageKnockout=true;defendingInst\.hp=0;/,
  'the production attack resolver must identify a direct effect Knock Out separately from damage');
 const scriptStart=html.indexOf('<script>')+'<script>'.length;
