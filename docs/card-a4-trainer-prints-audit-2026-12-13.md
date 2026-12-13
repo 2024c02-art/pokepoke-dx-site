@@ -52,6 +52,12 @@ The card-face image URLs used for manual visual checks follow the game-asset pat
 - `https://game.pokemontcgpocket.app/ja/tcgp/A4/151/high.webp`
 - A4-152 card-face mirror: `https://tfi.gamepedia.jp/image/w%3D1200%2Ch%3D630%2Cfit%3Dpad%2Cf%3Dwebp/images.gamepedia.jp/pokemon/pokeca/cards/png/%E3%82%BC%E3%83%8B%E3%82%AC%E3%83%A1%E3%81%98%E3%82%87%E3%81%86%E3%82%8D_1.png`
 - A4-197 Famitsu card image: `https://cimg.kgl-systems.io/camion/files/famitsu/48504/ae676170f8aaf555d9cf94c38eb01fc18.png?x=767`
+- A4-158 English exact-print face: `https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/A4/A4_158_EN.webp`
+- A4-159 English exact-print face: `https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/A4/A4_159_EN.webp`
+- A4-198 English alternate-art face: `https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/A4/A4_198_EN.webp`
+- A4-199 English alternate-art face: `https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/A4/A4_199_EN.webp`
+- A4-200 English alternate-art face: `https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/A4/A4_200_EN.webp`
+- A4-201 English alternate-art face: `https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/A4/A4_201_EN.webp`
 - `https://game.pokemontcgpocket.app/ja/tcgp/A4/153/high.webp`
 - `https://game.pokemontcgpocket.app/ja/tcgp/A4/154/high.webp`
 - `https://game.pokemontcgpocket.app/ja/tcgp/A4/155/high.webp`
@@ -82,6 +88,7 @@ The six alternate prints must each be exercised through their own print ID. A sh
 ## Strict complete-pass status
 
 - Japanese effect-text fields have been populated for **17 / 17** print IDs.
+- After this batch, the Japanese detail audit reports **144 / 324** Trainer prints with effect text complete (up from 127), and **180 / 324** effect-text gaps (down from 197). This is a text-field completeness metric only.
 - Matching exact-print card images inspected: **17 / 17**. Directly readable Japanese game-host card faces: **9 / 17**; secondary image cross-checks: **8 / 17**.
 - Gameplay implementation gate: **pending for all 17** in this batch. The new Japanese-detail regression does not prove battle-runtime effect handling.
 - Reviewed per-print battle regression gate: **pending for all 17** in this batch.
