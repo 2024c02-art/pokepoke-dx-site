@@ -95,7 +95,7 @@ export function patchA4TrainerToolBattleEffects(html) {
   const darkPendantAttackAnchor =
     "        if(!opponentActiveProtected&&opp.active===defendingInst&&defendingInst.hp>0&&ge.halveOpponentActiveRemainingHp){";
   patched = replaceExactlyOnce(patched, darkPendantAttackAnchor,
-    "        if(damageToApply>0&&!opponentActiveProtected&&opp.active===defendingInst)this.resolveDarkPendant(side,defendingInst);\n" +
+    "        if(damageToApply>0&&!opponentActiveProtected&&opp.active===defendingInst&&typeof this.resolveDarkPendant==='function')this.resolveDarkPendant(side,defendingInst);\n" +
     darkPendantAttackAnchor,
     "Dark Pendant attack-damage trigger");
 
