@@ -257,7 +257,10 @@ export function patchA4TrainerEffects(html){
     ["        if(ownEffect.preventSpecialConditions||teamConditionGuard||(condition==='Asleep'&&ownEffect.cannotBeAsleep))return false;","        if(ownEffect.preventSpecialConditions||teamConditionGuard||(condition==='Asleep'&&ownEffect.cannotBeAsleep))return false;\n        if(CARD_MAP[inst.tool]?.playableEffectCardId==='t_a4_steel_apron'&&CARD_MAP[inst.cardId]?.type==='Metal')return false;","Steel Apron immunity"]
   ],"Special Condition application");
   patched=patchMethod(patched,"      attack(side, atkIdx, copiedAttackIdx = null, choice = null) {","\n      showDmg(",[
-    ["          opp.active.hp -= damageToApply;","          opp.active.hp -= damageToApply;\n          if(opp.active===defendingInst&&damageToApply>0&&typeof this.resolveA4DarkPendant==='function')this.resolveA4DarkPendant(side,defendingInst);","Dark Pendant attack-damage trigger"]
+    ["          const defendingInst = opp.active;","          const defendingInst = opp.active;\n        let a4DarkPendantTriggered=false;","Dark Pendant per-attack trigger state"],
+    ["          opp.active.hp -= damageToApply;","          opp.active.hp -= damageToApply;\n          if(opp.active===defendingInst&&damageToApply>0&&typeof this.resolveA4DarkPendant==='function'&&!a4DarkPendantTriggered)a4DarkPendantTriggered=this.resolveA4DarkPendant(side,defendingInst)===true;","Dark Pendant primary attack-damage trigger"],
+    ["            target.hp-=extraDamage;","            target.hp-=extraDamage;\n            if(choice.targetZone==='active'&&extraDamage>0&&typeof this.resolveA4DarkPendant==='function'&&!a4DarkPendantTriggered)a4DarkPendantTriggered=this.resolveA4DarkPendant(side,target)===true;","Dark Pendant selected Active damage trigger"],
+    ["            target.inst.hp-=amount;","            target.inst.hp-=amount;\n            if(target.zone==='active'&&amount>0&&typeof this.resolveA4DarkPendant==='function'&&!a4DarkPendantTriggered)a4DarkPendantTriggered=this.resolveA4DarkPendant(side,target.inst)===true;","Dark Pendant random Active damage trigger"]
   ],"attack damage application");
 
   patched=patchMethod(patched,"      resolveKnockoutBatch({","\n      checkKO(",[
