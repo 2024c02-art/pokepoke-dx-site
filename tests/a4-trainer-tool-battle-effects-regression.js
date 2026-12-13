@@ -17,6 +17,10 @@ const playabilitySource=fs.readFileSync('functions/card-verification-playability
 assert.match(playabilitySource,/'A4-153':'t_steel_apron'/,'A4-153 must resolve to Steel Apron gameplay');
 assert.match(playabilitySource,/'A4-151':'t_elemental_switch'/,'A4-151 must resolve to Elemental Switch gameplay');
 assert.match(playabilitySource,/'A4-152':'t_squirtle_watering_can'/,'A4-152 must resolve to Squirtle Watering Can gameplay');
+assert.match(playabilitySource,/'A4-157':'t_kotone'/,'A4-157 must resolve to Kotone gameplay');
+assert.match(playabilitySource,/'A4-197':'t_kotone'/,'A4-197 alternate print must resolve to Kotone gameplay');
+assert.match(html,/effectId==='t_kotone'/,'execTrainer must route Kotone to the damaged-Active switch');
+
 assert.match(playabilitySource,/'A4-154':'t_dark_pendant'/,'A4-154 must resolve to Dark Pendant gameplay');
 assert.match(html,/typeof this\.resolveDarkPendant==='function'\)this\.resolveDarkPendant\(side,defendingInst\)/,
   'Dark Pendant must trigger only after actual attack damage to the defending Active');
@@ -29,6 +33,8 @@ const cards={
   water:{id:'water',name:'Water Pokémon',category:'Pokemon',type:'Water',hp:100,ability:{genericEffect:{}}},
   'A4-151':{id:'A4-151',name:'エレメンタルつけかえ',category:'Trainer',subType:'Item',playableEffectCardId:'t_elemental_switch'},
   'A4-152':{id:'A4-152',name:'ゼニガメじょうろ',category:'Trainer',subType:'Item',playableEffectCardId:'t_squirtle_watering_can'},
+  'A4-157':{id:'A4-157',name:'コトネ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kotone'},
+  'A4-197':{id:'A4-197',name:'コトネ（別イラスト）',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kotone'},
   'A4-153':{id:'A4-153',name:'鋼鉄のまえかけ',category:'Trainer',subType:'Tool',playableEffectCardId:'t_steel_apron'},
   'A4-154':{id:'A4-154',name:'ダークペンダント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_dark_pendant'},
   supporter:{id:'supporter',name:'サポート',category:'Trainer',subType:'Supporter'}
@@ -183,4 +189,35 @@ assert.equal(resolveSquirtleWateringCan.call({...wateringBattle,p:noFirePlayer,o
 assert.deepEqual(noFirePlayer.hand,['A4-152'],'the unusable Item must remain in hand');
 assert.deepEqual(noFireOpponent.active.energies,['Water','Lightning']);
 
-console.log('A4 A151/A152/A153/A154 Trainer gameplay regressions passed.');
+
+const resolveKotone=extractMethod(html,
+  '      resolveKotone(side, trainerId, benchIndex) {','\n      resolveElementalSwitch(','resolveKotone',[],
+  [['CARD_MAP',cards],['sound',quietSound],['getCardDisplayName',getName]]);
+for(const trainerId of ['A4-157','A4-197']){
+  const oldActive={cardId:'metal',hp:40,maxHp:100,status:'Paralyzed',statusEffects:['Poisoned'],statusUntilTurn:8,energies:['Metal']};
+  const replacement={cardId:'water',hp:90,maxHp:100,energies:['Water']};
+  const kotoneBoard={hand:[trainerId],discard:[],active:oldActive,bench:[replacement],supporterUsed:false};
+  const syncCalls=[];
+  const kotoneContext={p:kotoneBoard,o:{},over:false,phase:'play',currentSide:'player',turn:6,isOnlineP2P:true,
+    clearSpecialConditions(inst){inst.status=null;inst.statusEffects=[];inst.statusUntilTurn=0;},
+    log(message){(this.logs||(this.logs=[])).push(message);},render(){},syncToPeer(pass){syncCalls.push(pass);}};
+  assert.equal(resolveKotone.call(kotoneContext,'player',trainerId,0),true,
+    trainerId+' should switch a damaged Active Pokémon with the selected Bench Pokémon');
+  assert.equal(kotoneBoard.active,replacement);
+  assert.equal(kotoneBoard.bench[0],oldActive);
+  assert.equal(oldActive.status,null,'switching the old Active out must clear its main Special Condition');
+  assert.deepEqual(oldActive.statusEffects,[],'switching the old Active out must clear stacked conditions');
+  assert.equal(kotoneBoard.active.movedToActiveTurn,6);
+  assert.deepEqual(kotoneBoard.hand,[]);
+  assert.deepEqual(kotoneBoard.discard,[trainerId]);
+  assert.equal(kotoneBoard.supporterUsed,true);
+  assert.deepEqual(syncCalls,[false],'Kotone must synchronize the own-board switch online without ending the turn');
+}
+
+const undamagedActive={cardId:'metal',hp:100,maxHp:100,energies:[]};
+const invalidKotoneBoard={hand:['A4-157'],discard:[],active:undamagedActive,bench:[{cardId:'water',hp:90,maxHp:100,energies:[]}],supporterUsed:false};
+const invalidKotone=resolveKotone.call({p:invalidKotoneBoard,o:{},over:false,phase:'play',currentSide:'player'},'player','A4-157',0);
+assert.equal(invalidKotone,false,'Kotone must require the Active Pokémon to have taken damage');
+assert.deepEqual(invalidKotoneBoard.hand,['A4-157'],'an invalid Kotone use must not consume the Supporter');
+
+console.log('A4 A151/A152/A153/A154/A157/A197 Trainer gameplay regressions passed.');
