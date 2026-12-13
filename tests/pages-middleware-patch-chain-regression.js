@@ -31,6 +31,8 @@ const vm=require('node:vm');
     ['supplemental card data parser method binding',(await import('../functions/supplemental-card-data-binding.mjs')).patchSupplementalCardDataParserBinding],
     ['Giratina ex A2b-035 exact card gameplay data',(await import('../functions/giratina-ex-card-data.mjs')).patchGiratinaExCardData],
     ['card verification/playability separation',(await import('../functions/card-verification-playability.mjs')).patchCardVerificationPlayability],
+    ['Ilima, Kai, Iono and Giant Cape Trainer effects',(await import('../functions/ilima-kai-iono-trainers.mjs')).patchIlimaKaiIonoTrainers],
+    ['A4 Steel Apron and Dark Pendant Trainer Tool effects',(await import('../functions/a4-trainer-tool-battle-effects.mjs')).patchA4TrainerToolBattleEffects],
     ['Octillery persistent Active attack-failure effect',(await import('../functions/octillery-attack-failure.mjs')).patchOctilleryAttackFailure],
     ['Matsumoto Raid co-op battle',(await import('../functions/matsumoto-raid-coop-battle.mjs')).patchMatsumotoRaidCoopBattle],
     ['Matsumoto Raid teammate board visibility',(await import('../functions/matsumoto-raid-team-board.mjs')).patchMatsumotoRaidTeamBoard],
@@ -146,7 +148,9 @@ const vm=require('node:vm');
     'the static patch registry must preserve attack target selection when attack status is guarded');
   assert.ok(registry.includes('patchBenchDamageFormula'),
     'the static patch registry must retain the exclusive Bench damage formula correction');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,62,
+  assert.ok(registry.includes('patchA4TrainerToolBattleEffects'),
+    'the static patch registry must include Steel Apron and Dark Pendant runtime effects');
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,63,
     'the static patch registry must retain all 62 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
