@@ -13,12 +13,15 @@ const trainerPrints=[
  ['A4-154','t_a4_dark_pendant'],['A4-155','t_a4_rescue_scarf'],['A4-156','t_a4_itsuki'],
  ['A4-157','t_a4_kotone'],['A4-158','t_a4_silver'],['A4-159','t_a4_fisherman'],['A4-160','t_a4_mikan'],
  ['A4-161','t_a4_mountain_man'],['A4-196','t_a4_itsuki'],['A4-197','t_a4_kotone'],
- ['A4-198','t_a4_silver'],['A4-199','t_a4_fisherman'],['A4-200','t_a4_mikan'],['A4-201','t_a4_mountain_man']
+ ['A4-198','t_a4_silver'],['A4-199','t_a4_fisherman'],['A4-200','t_a4_mikan'],['A4-201','t_a4_mountain_man'],
+ ['A4a-067','t_a4a_water_boat'],['A4a-068','t_a4a_memory_light'],['A4a-069','t_a4a_akane'],
+ ['A4a-070','t_a4a_traveling_merchant'],['A4a-071','t_a4a_morty'],['A4a-083','t_a4a_akane'],
+ ['A4a-084','t_a4a_traveling_merchant'],['A4a-085','t_a4a_morty']
 ];
 for(const [id,handler] of trainerPrints){
  assert.ok(unlockHtml.includes("'" + id + "':'" + handler + "'"),id+' must unlock only through its exact A4 handler');
 }
-const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201'];
+const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085'];
 for(const id of japaneseTrainerPrintIds){
  const detail=japaneseCardDetailFieldPatches[id];
  assert.ok(detail?.nameJa&&detail?.trainerTypeJa&&detail?.cardEffectAvailable===true&&detail?.cardEffectText,
@@ -28,7 +31,7 @@ assert.equal(japaneseCardDetailFieldPatches['A4-154'].cardEffectText,
  'このカードをつけている{D}ポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、相手の手札をランダムに1枚、オモテを見て、相手の山札にもどす。',
  'A4-154 Dark Pendant must preserve the printed reveal-and-shuffle wording');
 
-const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161']];
+const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161'],['A4a-083','A4a-069'],['A4a-084','A4a-070'],['A4a-085','A4a-071']];
 for(const [alternate,base] of alternatePrintPairs){
  assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
   alternate+' must retain the same printed effect as its matching base Trainer');
@@ -37,6 +40,17 @@ assert.equal(HTML_RUNTIME_PATCHES.length,64,'the full deployed runtime must incl
 let html=source;
 for(const [name,apply] of HTML_RUNTIME_PATCHES)html=apply(html);
 assert.ok(html.includes('A4 Trainer effects runtime v1'),'A4 Trainer handlers must be in the fully patched production source');
+assert.ok(html.includes('A4A Trainer effects runtime v1'),'A4A Trainer handlers must be in the fully patched production source');
+assert.match(html,/t_a4a_water_boat.*type!=='Water'/s,'Water Boat must reject non-Water holders');
+assert.match(html,/t_a4a_water_boat.*cost-=1/,'Water Boat must reduce the attached Water Pokémon retreat cost by one');
+assert.match(html,/inst\.hp=Math\.min\(Number\(inst\.maxHp\),Number\(inst\.hp\)\+60\)/,'Akane must heal the selected Miltank by up to 60 HP');
+assert.match(html,/\['Asleep','Paralyzed','Confused'\]\.includes\(inst\.status\)/,'Akane must cure Sleep, Paralysis, and Confusion specifically');
+assert.match(html,/statusEffects\s*=|statusEffects\.filter/,'runtime must retain independent Poison/Burn state while curing Akane conditions');
+assert.match(html,/board\.deck\.splice\(0,Math\.min\(4,board\.deck\.length\)\)/,'Traveling Merchant must inspect at most the top four cards');
+assert.match(html,/subType==='Tool'/,'Traveling Merchant must add only Pokémon Tool cards');
+assert.match(html,/a4a_morty_request|a4a_morty_reveal|a4a_morty_order/,'Morty must use a private-deck request/reveal/order protocol online');
+assert.match(html,/sameA4aCardMultiset/,'Morty online reorder must validate the returned card multiset before changing the deck');
+assert.match(html,/CARD_MAP\[inst\?\.tool\]\?\.playableEffectCardId==='t_a4a_memory_light'/,'Memory Light must enable previous attacks for its own holder');
 assert.match(html,/if\(opp\.active===defendingInst&&damageToApply>0&&typeof this\.resolveA4DarkPendant==='function'&&!a4DarkPendantTriggered\)a4DarkPendantTriggered=this\.resolveA4DarkPendant\(side,defendingInst\)===true;/,
  'Dark Pendant must trigger only once after positive attack damage is applied to its Active holder');
 assert.match(html,/let a4DarkPendantTriggered=false;/,
