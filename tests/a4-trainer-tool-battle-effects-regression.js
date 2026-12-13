@@ -109,7 +109,7 @@ const resolveDarkPendant=extractMethod(html,
 const attacker={hand:['supporter','water'],deck:['metal'],active:{cardId:'water',hp:100,maxHp:100,energies:[],tool:null},bench:[]};
 const defender={cardId:'darkness',tool:'pendant'};
 const logs=[];
-const pendantContext={p:{active:attacker,bench:[]},o:{active:defender,bench:[]},
+const pendantContext={p:attacker,o:{active:defender,bench:[]},
   over:false,shuffle(values){return [...values].reverse();},log(message){logs.push(message);}};
 const oldRandom=Math.random;
 Math.random=()=>0;
