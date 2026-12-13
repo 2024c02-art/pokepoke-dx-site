@@ -12,9 +12,9 @@ The card detail pages at `pokemontcgpocket.app` explicitly identify themselves a
 
 The card-face images linked from those pages resolve to the game's card-art host, `game.pokemontcgpocket.app/ja/tcgp/A4/{collector-number}/high.webp`. The following card faces were opened and visually checked in this review:
 
-- A4-151, A4-153, A4-154, A4-155, A4-156, A4-157, A4-160, A4-161, and A4-196.
+- A4-151, A4-152, A4-153, A4-154, A4-155, A4-156, A4-157, A4-160, A4-161, and A4-196.
 
-Direct visual inspection was not completed for A4-152, A4-158, A4-159, A4-197, A4-198, A4-199, A4-200, and A4-201. Their text transcriptions agree with the corresponding Japanese record pages, but they remain pending a direct exact-print image check. The alternate-print text matches also remain provisional until each distinct alternate-art image has been checked directly.
+Direct visual inspection was not completed for A4-158, A4-159, A4-197, A4-198, A4-199, A4-200, and A4-201. Their text transcriptions agree with the corresponding Japanese record pages, but they remain pending a direct exact-print image check. The alternate-print text matches also remain provisional until each distinct alternate-art image has been checked directly.
 
 ## Per-print transcription
 
@@ -78,7 +78,7 @@ The six alternate prints must each be exercised through their own print ID. A sh
 ## Strict complete-pass status
 
 - Japanese effect-text fields have been populated for **17 / 17** print IDs.
-- Base-print card-face visual checks: **8 / 11**; A4-196 is also visually checked as an alternate print (**9 / 17 overall**).
+- Base-print card-face visual checks: **9 / 11**; A4-196 is also visually checked as an alternate print (**10 / 17 overall**).
 - Alternate-print direct visual checks still pending: **A4-197–A4-201**.
 - Gameplay implementation gate: **pending for all 17** in this batch.
 - Reviewed per-print battle regression gate: **pending for all 17** in this batch.
