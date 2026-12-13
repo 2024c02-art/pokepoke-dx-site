@@ -33,7 +33,7 @@ for(const [alternate,base] of alternatePrintPairs){
  assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
   alternate+' must retain the same printed effect as its matching base Trainer');
 }
-assert.equal(HTML_RUNTIME_PATCHES.length,63,'the full deployed runtime must include the A4 Trainer patch');
+assert.equal(HTML_RUNTIME_PATCHES.length,64,'the full deployed runtime must include the A4 and A4A Trainer patches');
 let html=source;
 for(const [name,apply] of HTML_RUNTIME_PATCHES)html=apply(html);
 assert.ok(html.includes('A4 Trainer effects runtime v1'),'A4 Trainer handlers must be in the fully patched production source');
