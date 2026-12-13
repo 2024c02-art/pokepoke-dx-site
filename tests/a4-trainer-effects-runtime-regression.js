@@ -37,8 +37,8 @@ assert.equal(HTML_RUNTIME_PATCHES.length,63,'the full deployed runtime must incl
 let html=source;
 for(const [name,apply] of HTML_RUNTIME_PATCHES)html=apply(html);
 assert.ok(html.includes('A4 Trainer effects runtime v1'),'A4 Trainer handlers must be in the fully patched production source');
-assert.match(html,/if\(opp\.active===defendingInst&&damageToApply>0&&typeof this\.resolveA4DarkPendant==='function'\)this\.resolveA4DarkPendant\(side,defendingInst\);/,
- 'Dark Pendant must trigger only after positive attack damage is applied to its Active holder');
+assert.match(html,/if\(opp\.active===defendingInst&&damageToApply>0&&typeof this\.resolveA4DarkPendant==='function'&&!a4DarkPendantTriggered\)a4DarkPendantTriggered=this\.resolveA4DarkPendant\(side,defendingInst\)===true;/,
+ 'Dark Pendant must trigger only once after positive attack damage is applied to its Active holder');
 assert.match(html,/let a4DarkPendantTriggered=false;/,
  'Dark Pendant must be limited to one activation per attack');
 assert.match(html,/if\(opp\.active===defendingInst&&damageToApply>0&&typeof this\.resolveA4DarkPendant==='function'&&!a4DarkPendantTriggered\)a4DarkPendantTriggered=this\.resolveA4DarkPendant\(side,defendingInst\)===true;/,
