@@ -263,8 +263,8 @@ export function patchA4TrainerSupporterEffects(html) {
         "validate the remote one-coin flag"
       ],
       [
+        "        const clean = { active, bench, discard: [...board.discard], points,",
         "        const clean = { active, bench, discard: [...board.discard], points, nextCoinFlipGuaranteedHeads,",
-        "          lastKOByOpponentAttack:{turn:koTurn,types:[...new Set(koTypes)]}, sweetsRelayUsedTurn, sweetsRelayUses, nextCoinFlipGuaranteedHeads };",
         "preserve the validated Itsuki flag in normalized boards"
       ]
     ],
