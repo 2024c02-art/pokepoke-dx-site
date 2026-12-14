@@ -114,6 +114,31 @@ export async function verifySupportPassword(password, user) {
   return !!user && matches;
 }
 
+export async function issueSupportAccessToken(env, user) {
+  if (!validSessionSecret(env)) throw new Error("support_auth_not_configured");
+  const issuedAt = Math.floor(Date.now() / 1000);
+  const claims = {
+    iss: "pokepoke-dx-site",
+    aud: "pokepoke-dx-support",
+    sub: user.id,
+    role: user.role,
+    iat: issuedAt,
+    exp: issuedAt + ACCESS_TOKEN_LIFETIME_SECONDS
+  };
+  const header = bytesToBase64Url(encoder.encode(JSON.stringify({ alg: "HS256", typ: "JWT" })));
+  const payload = bytesToBase64Url(encoder.encode(JSON.stringify(claims)));
+  const unsigned = header + "." + payload;
+  const key = await crypto.subtle.importKey(
+    "raw", encoder.encode(env.SUPPORT_SESSION_SECRET),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const signature = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(unsigned)));
+  return {
+    token: unsigned + "." + bytesToBase64Url(signature),
+    expiresAt: (issuedAt + ACCESS_TOKEN_LIFETIME_SECONDS) * 1000
+  };
+}
+
 export async function issueSupportSessionResponse(db, env, user) {
   if (!validSessionSecret(env)) {
     return fail("support_auth_not_configured", "お問い合わせ認証の署名設定が完了していません。", 503);
@@ -127,31 +152,11 @@ export async function issueSupportSessionResponse(db, env, user) {
     "INSERT INTO support_auth_sessions (id, user_id, token_hash, created_at, expires_at, last_seen_at) VALUES (?, ?, ?, ?, ?, ?)"
   ).bind(sessionId, user.id, tokenHash, now, expiresAt, now).run();
 
-  const issuedAt = Math.floor(now / 1000);
-  const claims = {
-    iss: "pokepoke-dx-site",
-    aud: "pokepoke-dx-support",
-    sub: user.id,
-    role: user.role,
-    iat: issuedAt,
-    exp: issuedAt + ACCESS_TOKEN_LIFETIME_SECONDS
-  };
-  const header = bytesToBase64Url(encoder.encode(JSON.stringify({ alg: "HS256", typ: "JWT" })));
-  const payload = bytesToBase64Url(encoder.encode(JSON.stringify(claims)));
-  const unsigned = header + "." + payload;
-  const key = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(env.SUPPORT_SESSION_SECRET),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  const signature = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(unsigned)));
-  const accessToken = unsigned + "." + bytesToBase64Url(signature);
+  const access = await issueSupportAccessToken(env, user);
   return json({
     authenticated: true,
-    token: accessToken,
-    expiresAt: (issuedAt + ACCESS_TOKEN_LIFETIME_SECONDS) * 1000,
+    token: access.token,
+    expiresAt: access.expiresAt,
     user: { id: user.id, username: user.username, role: user.role }
   }, 200, { "Set-Cookie": cookieHeader(rawSession, Math.floor(SESSION_LIFETIME_MS / 1000)) });
 }
