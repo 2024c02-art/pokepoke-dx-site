@@ -98,7 +98,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   ];
   for (const relativePath of functionFiles) {
     const source = fs.readFileSync(path.join(root, relativePath), "utf8");
-    const imports = [...source.matchAll(/from\\s+["']([^"']+)["']/g)];
+    const imports = [...source.matchAll(/from\s+["']([^"']+)["']/g)];
     for (const match of imports) {
       if (match[1].startsWith(".")) {
         const resolved = path.resolve(path.dirname(path.join(root, relativePath)), match[1]);
@@ -106,8 +106,8 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
       }
     }
     const parseable = source
-      .replace(/^import[\\s\\S]*?from\\s+["'][^"']+["'];?\\s*$/gm, "")
-      .replace(/\\bexport\\s+(?=async\\s+function)/g, "");
+      .replace(/^import[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
+      .replace(/\bexport\s+(?=async\s+function)/g, "");
     assert.doesNotThrow(() => new Function(parseable), relativePath + " syntax");
   }
 
