@@ -247,8 +247,8 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   const ticketDetailSource = fs.readFileSync(
     path.join(__dirname, "../functions/api/support/tickets/[ticketId].js"), "utf8"
   )
-    .replace(/^import[\\s\\S]*?from\\s+["'][^"']+["'];?\\s*$/gm, "")
-    .replace("export async function onRequestGet", "async function onRequestGet") + "\\nreturn onRequestGet;";
+    .replace(/^import[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
+    .replace("export async function onRequestGet", "async function onRequestGet") + "\nreturn onRequestGet;";
   let authenticatedUserId = "user-123";
   let ticketLookupCount = 0;
   const ownershipDb = {
