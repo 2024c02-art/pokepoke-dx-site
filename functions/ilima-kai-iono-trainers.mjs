@@ -65,6 +65,15 @@ function patchIlimaKaiIonoTrainers(html) {
     "Trainer card execution");
 
   patched = patchMethod(patched,
+    "      async execTrainer(side, hIdx) {",
+    "\n      resolveOpponentActiveSwitch(",
+    [[
+      "        s.hand.splice(hIdx, 1); s.discard.push(id);\n        if (c.subType === 'Supporter') s.supporterUsed = true;\n        sound.draw();\n\n        if (effectId === 't_kai') {",
+      "        if(effectId==='t_kotone'){\n          const active=s.active;\n          if(!active||Number(active.hp)>=Number(active.maxHp)||!s.bench.length){if(side==='player')ui.toast('コトネを使える、ダメージを受けたバトルポケモンがいないか、ベンチが空です');return;}\n          if(side==='player'){\n            const html=s.bench.map((inst,bi)=>'<div onclick=\\\"ui.closeSelectModal();battle.resolveKotone(\\\\'player\\\\','+bi+','+hIdx+');\\\" class=\\\"p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center\\\">'+ui.renderMiniCard(inst.cardId)+'<span class=\\\"text-xs font-black text-sky-700 mt-1\\\">バトル場に出す</span></div>').join('');\n            ui.openSelectModal('コトネ：バトル場に出すポケモンを選択',html,false);\n          }else{\n            this.resolveKotone(side,this.chooseOwnActiveIndex(side),hIdx);\n          }\n          return;\n        }\n        s.hand.splice(hIdx, 1); s.discard.push(id);\n        if (c.subType === 'Supporter') s.supporterUsed = true;\n        sound.draw();\n\n        if (effectId === 't_kai') {",
+      "dispatch Kotone only when the Active Pokémon is damaged and a Bench replacement exists"
+    ]],
+    "Kotone Trainer execution");
+  patched = patchMethod(patched,
     "      receiveRemoteEffect(msg) {",
     "\n      receiveRemoteState(",
     [[
@@ -84,6 +93,15 @@ function patchIlimaKaiIonoTrainers(html) {
     ]],
     "Ilima resolution helper");
 
+  patched = patchMethod(patched,
+    "      resolveOpponentActiveSwitch(",
+    "\n      resolveSabrina(",
+    [[
+      "      resolveOpponentActiveSwitch(",
+      "      resolveKotone(side,benchIndex,hIdx) {\n        const board=side==='player'?this.p:this.o;\n        const id=board?.hand?.[hIdx],trainer=id&&CARD_MAP[id];\n        if(this.over||!trainer||trainer.playableEffectCardId!=='t_kotone'||trainer.subType!=='Supporter'||!this.canUseSupporter(side)||\n          !board.active||Number(board.active.hp)>=Number(board.active.maxHp)||!Number.isInteger(benchIndex)||!board.bench?.[benchIndex])return false;\n        if(!this.resolveSabrina(side,benchIndex))return false;\n        board.hand.splice(hIdx,1);board.discard.push(id);board.supporterUsed=true;\n        this.log('コトネの効果で、ダメージを受けていたバトルポケモンをベンチと入れ替えた！');\n        this.render();\n        if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);\n        return true;\n      },\n\n      resolveOpponentActiveSwitch(",
+      "validate the damaged Active, swap in the chosen Bench Pokémon, and consume Kotone only on success"
+    ]],
+    "Kotone resolution helper");
   patched += "\n" + PATCH_MARKER + "\n";
   return patched;
 }
