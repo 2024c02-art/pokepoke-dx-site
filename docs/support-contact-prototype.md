@@ -13,7 +13,7 @@
 - 問い合わせ履歴、会話表示、追加メッセージ
 - 最初に送信した問い合わせ本文は編集不可
 - 添付はJPEG・PNG・WebPのみ、1枚450KB以下
-- `window.PDX_SUPPORT_AUTH.getAccessToken()` が提供されればサーバーAPIを利用し、未提供なら試作のローカル保存モードとなる
+- サポート専用アカウントでログインし、サーバーAPIを利用する（ゲーム本体のローカルプロフィールとは別アカウント）
 - 静的Pages HTMLのランタイムパッチで、ヘッダーとホーム画面に `/support/` へのリンクを追加
 - ローカル保存モードの問い合わせはこのブラウザにしか保存されず、運営には届かないことをUIに表示する
 
@@ -31,8 +31,9 @@ Cloudflare Pages Functions に次のAPIを用意した。
 | POST | `/api/support/admin/tickets/:ticketId/messages` | 管理者返信 |
 
 - D1 binding名：`SUPPORT_DB`
-- スキーマ：`migrations/0001_support.sql`
+- スキーマ：`migrations/0001_support.sql`（問い合わせ）と `migrations/0002_support_auth.sql`（認証ユーザー／セッション）
 - APIルーティング：`_routes.json` の `/api/support/*`
+- 認証API：`POST /api/support/auth/register`、`POST /api/support/auth/login`、`GET /api/support/auth/session`、`POST /api/support/auth/logout`、`POST /api/support/auth/bootstrap-admin`
 
 ### AI返信・管理者への引き継ぎ
 
@@ -53,12 +54,15 @@ Cloudflare Pages Functions に次のAPIを用意した。
 
 ### 安全設計
 
-- APIはブラウザのプロフィールIDを本人確認として使わない
-- `Authorization: Bearer <JWT>` をサーバー側で検証する
-- JWTはHS256、環境変数 `SUPPORT_SESSION_SECRET`（32バイト以上）で署名検証する
+- ゲーム本体の `localStorage` プロフィールID・PIN・平文パスワードは本人確認に一切使用しない。問い合わせ専用のサーバーアカウントを別に作成する
+- パスワードはユーザーごとに生成した16バイトsaltとPBKDF2-HMAC-SHA256（600,000反復）でハッシュ化し、平文は保存しない
+- ログイン後の不透明なセッション値はHttpOnly・Secure・SameSite=Lax Cookieで保持し、D1にはそのハッシュのみを保存。セッション有効期間は7日、ログアウト時はサーバー側で失効させる
+- API用JWTはHS256、環境変数 `SUPPORT_SESSION_SECRET`（32バイト以上）で署名検証し、有効期間は15分。ブラウザ側はアクセストークンをメモリ内にだけ保持し、localStorageには保存しない
+- ユーザー登録は環境変数 `SUPPORT_AUTH_REGISTRATION_ENABLED=true` の場合のみ許可し、登録・ログイン・初回管理者登録をIP／アカウント単位でレート制限する
 - issuer：`pokepoke-dx-site`、audience：`pokepoke-dx-support`
 - `sub` はサーバー側で検証したユーザーIDでなければならない
-- 管理者APIは `role: "admin"` のトークンのみ許可する
+- 管理者APIはD1のユーザー行に保存された `role: "admin"` を含むトークンのみ許可する。一般ユーザー登録から管理者roleは指定できない
+- 初回管理者は一時Secret `SUPPORT_ADMIN_BOOTSTRAP_SECRET`（32バイト以上）を使い、初回管理者作成APIで一度だけ作成する。D1は有効な管理者を1アカウントに制限する
 - POST/PATCHは同一Originを要求する
 - 問い合わせ作成はユーザーごとに10件/時、追加メッセージは30件/時に制限する
 - 添付画像はMIMEとJPEG/PNG/WebPのファイルシグネチャを照合する
@@ -99,32 +103,35 @@ Cloudflare Dashboard → Workers & Pages → `pokepoke-dx-site` → Settings →
 
 Pages の Production と Preview の対象環境それぞれに Secret `SUPPORT_SESSION_SECRET` を設定する。32バイト以上のランダムな秘密値を使い、ソースコードやブラウザへ公開しない。
 
-### 4. サーバー認証の統合（未完了・必須）
+### 4. サポートアカウントの設定
 
-現行ポケポケDXのアカウントは `localStorage` 保存の端末内プロフィールであり、サーバー認証ではない。プロフィールID、表示名、PINをそのままJWTの `sub` や `role` に流用してはいけない。
+既存ゲームアカウントのPINやプロフィールIDを使わず、問い合わせ画面で新しいサポート用ユーザー名・パスワードを登録する。ユーザー名は半角英数字とアンダースコアの3〜24文字、パスワードは12〜128文字。ゲームのカード所持・砂時計・デッキ等のデータは移行・変更しない。
 
-信頼できるサーバーログイン機能が、少なくとも次のclaimを含むJWTを発行する必要がある。
+PagesのProductionとPreviewの対象環境に以下を設定する。
 
-```json
-{
-  "iss": "pokepoke-dx-site",
-  "aud": "pokepoke-dx-support",
-  "sub": "<server-verified-user-id>",
-  "role": "user",
-  "iat": 0,
-  "exp": 0
-}
-```
+- Secret `SUPPORT_SESSION_SECRET`：32バイト以上のランダム値
+- Variable `SUPPORT_AUTH_REGISTRATION_ENABLED`：新規登録を開く場合だけ `true`。未設定・falseなら登録停止（既存ユーザーはログイン可能）
 
-管理者にはサーバー側で検証した管理者資格に基づいて `role: "admin"` を付与する。利用者の入力やlocalStorage値でroleを決めてはならない。認証プロバイダーは `window.PDX_SUPPORT_AUTH.getAccessToken()` を提供し、JWTをlocalStorageに保存しない。
+### 5. 初回管理者アカウントの作成
+
+1. D1の2つのマイグレーションを適用する。
+2. PagesのProductionに一時Secret `SUPPORT_ADMIN_BOOTSTRAP_SECRET` を設定する。32バイト以上のランダムな値にし、チャット・ソースコード・ブラウザへ貼り付けない。
+3. `/support/admin/` を開き、「初回管理者アカウント作成」にセットアップキー、管理者ユーザー名、12文字以上のパスワードを入力する。
+4. 作成成功後、Cloudflare Pagesから `SUPPORT_ADMIN_BOOTSTRAP_SECRET` を直ちに削除し、再デプロイする。D1側でも有効な管理者は1人までに制限され、2人目の初回管理者は作成できない。
+
+初回管理者セットアップを終えた後は、管理者ログインフォームからログインする。一般ユーザーとして登録したアカウントでは管理者受信箱を閲覧できない。
+
+パスワード再設定メールは未実装。利用者がパスワードを忘れた場合のセルフサービス復旧も未実装のため、リリース前に運営側の安全な復旧手順を別途用意する。
 
 ## 本番化前に残る作業
 
-- サーバー側ログイン／セッション発行の実装と既存ローカルプロフィールとの移行方針
-- ユーザー画面と管理者画面で認証プロバイダーを接続
-- Cloudflare D1 binding・migration・JWT secretの本番設定
+- Cloudflare本番D1 binding `SUPPORT_DB` と2つのmigrationの適用
+- `SUPPORT_SESSION_SECRET` の本番設定
+- 新規登録を受け付ける場合のみ `SUPPORT_AUTH_REGISTRATION_ENABLED=true` を設定
+- 初回管理者作成後に `SUPPORT_ADMIN_BOOTSTRAP_SECRET` をCloudflareから削除
+- パスワード再設定／アカウント復旧の運用を用意（現時点では未実装）
 - CloudflareアカウントがWorkers Freeプランであることの確認（未確認ならAIを無効のまま維持）
-- ヘッダーの未読返信数バッジは認証プロバイダー接続後に表示される。通知一覧・トースト通知は未実装
+- ヘッダーの未読返信数バッジは認証済みユーザー向けに表示。通知一覧・トースト通知は未実装
 - 過去の問い合わせに対する運営返信通知のフロント連携
 - カード公式テキスト・効果、既知の不具合、修正履歴、メンテナンス情報の検証済み検索データ
 - AIの誤回答率を測る評価データと定期テスト
@@ -133,4 +140,4 @@ Pages の Production と Preview の対象環境それぞれに Secret `SUPPORT_
 
 ## 回帰テスト
 
-`tests/support-api-regression.js` でJWT署名・期限・audience・role、Origin、サイズ上限、画像形式とシグネチャ、カテゴリ分類、AI引き継ぎ判定、AI応答JSONの検証を確認する。
+`tests/support-api-regression.js` で問い合わせAPIのJWT署名・期限・audience・role、Origin、サイズ上限、画像形式、AI引き継ぎ判定を確認する。`tests/support-auth-regression.js` でPBKDF2パスワードハッシュ、Cookie、短期JWT、セッション照会・失効、管理者セットアップキー、認証APIの構文・画面接続を確認する。
