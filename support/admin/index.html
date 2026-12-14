@@ -100,7 +100,6 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
   const $ = id => document.getElementById(id);
   let tickets = [];
   let selectedId = '';
-  let selectedTicketStatus = '';
   let aiReady = false;
   let aiQuotaText = 'AIの利用状況を確認しています…';
   let selectedTicketAiExecution = { allowed: false, message: 'お問い合わせを選択してください。' };
@@ -211,7 +210,6 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
       $('ticket-title').textContent=data.ticket.subject;
       $('ticket-meta').textContent='作成 '+date(data.ticket.createdAt)+' ・ 更新 '+date(data.ticket.updatedAt);
       $('status').value=data.ticket.status;
-      selectedTicketStatus=data.ticket.status;
       selectedTicketAiExecution = data.aiExecution || {
         allowed: false,
         message: 'AI実行の可否を確認できませんでした。ページを再読み込みしてください。'
@@ -232,7 +230,6 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
       if(selectedId && tickets.some(t=>t.id===selectedId)) await openTicket(selectedId);
       else {
         selectedId='';
-        selectedTicketStatus='';
         selectedTicketAiExecution = { allowed: false, message: 'お問い合わせを選択してください。' };
         updateAiButton();
         renderList();$('detail').hidden=true;$('empty').hidden=false;
@@ -380,7 +377,7 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
 
   $('admin-logout').addEventListener('click', async () => {
     try { await window.PDX_SUPPORT_AUTH.logout(); } catch (_) {}
-    tickets = []; selectedId = ''; selectedTicketStatus = ''; aiReady = false;
+    tickets = []; selectedId = ''; aiReady = false;
     aiQuotaText = 'AIの利用状況を確認しています…';
     selectedTicketAiExecution = { allowed: false, message: 'お問い合わせを選択してください。' };
     updateAiButton();
