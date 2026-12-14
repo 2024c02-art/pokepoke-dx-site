@@ -132,7 +132,7 @@ export function validateAttachment(value) {
   if (typeof value !== "string" || value.length > Math.ceil(MAX_ATTACHMENT_BYTES * 4 / 3) + 128) {
     throw new Error("attachment_too_large");
   }
-  const match = value.match(/^data:(image\\/(?:jpeg|png|webp));base64,((?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?)$/);
+  const match = value.match(/^data:(image\/(?:jpeg|png|webp));base64,((?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?)$/);
   if (!match || !match[2]) throw new Error("invalid_attachment");
   const mime = match[1];
   const encoded = match[2];
