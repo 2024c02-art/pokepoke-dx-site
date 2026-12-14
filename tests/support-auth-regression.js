@@ -201,6 +201,145 @@ globalThis.btoa = globalThis.btoa || (value => Buffer.from(value, "binary").toSt
     adminBootstrapAvailable: false
   });
 
+  // Exercise registration and first-admin handlers with a D1-shaped test double.
+  const registerSource = fs.readFileSync(path.join(root, "functions/api/support/auth/register.js"), "utf8")
+    .replace(/^import[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
+    .replace(/\bexport\s+(?=(?:async\s+)?function\b)/g, "") + "\nreturn onRequestPost;";
+  const runRegister = new Function(
+    "getDatabase", "isSameOrigin", "authFail", "checkSupportAuthRateLimit",
+    "createSupportPasswordRecord", "isSupportAuthConfigured", "issueSupportSessionResponse",
+    "normalizeSupportUsername", "readAuthJson", "validateSupportPassword",
+    registerSource
+  )(
+    support.getDatabase, support.isSameOrigin, auth.authFail, auth.checkSupportAuthRateLimit,
+    async () => ({ salt: "test-salt", hash: "test-hash", iterations: 600000 }),
+    auth.isSupportAuthConfigured,
+    async (_db, _env, user) => new Response(JSON.stringify({ authenticated: true, user }), { status: 201 }),
+    auth.normalizeSupportUsername, auth.readAuthJson, auth.validateSupportPassword
+  );
+
+  let existingUsername = false;
+  const registrationWrites = [];
+  const registrationDb = {
+    prepare(sql) {
+      const statement = { sql, args: [] };
+      statement.bind = (...args) => { statement.args = args; return statement; };
+      statement.first = async () => {
+        if (sql.includes("INSERT INTO support_rate_limits")) return { request_count: 1 };
+        if (sql.includes("SELECT id FROM support_auth_users WHERE username_normalized")) {
+          return existingUsername ? { id: "existing-user" } : null;
+        }
+        return null;
+      };
+      statement.run = async () => {
+        registrationWrites.push({ sql, args: statement.args });
+        return { meta: { changes: 1 } };
+      };
+      return statement;
+    }
+  };
+  const registrationEnv = {
+    SUPPORT_DB: registrationDb,
+    SUPPORT_SESSION_SECRET: secret,
+    SUPPORT_AUTH_REGISTRATION_ENABLED: "true"
+  };
+  const registerRequest = body => new Request("https://site.example/api/support/auth/register", {
+    method: "POST",
+    headers: { Origin: "https://site.example", "CF-Connecting-IP": "192.0.2.10" },
+    body: JSON.stringify(body)
+  });
+  const closedRegistration = await runRegister({
+    request: registerRequest({ username: "new_user", password }),
+    env: { ...registrationEnv, SUPPORT_AUTH_REGISTRATION_ENABLED: "false" }
+  });
+  assert.equal(closedRegistration.status, 403);
+  const registered = await runRegister({
+    request: registerRequest({ username: "new_user", password, role: "admin" }),
+    env: registrationEnv
+  });
+  assert.equal(registered.status, 201);
+  const registrationInsert = registrationWrites.find(write => write.sql.includes("INSERT INTO support_auth_users"));
+  assert.ok(registrationInsert);
+  assert.match(registrationInsert.sql, /VALUES \(\?, \?, \?, \?, \?, \?, 'user', \?, \?\)/);
+  assert.equal(registrationInsert.args[1], "new_user");
+  existingUsername = true;
+  const duplicateRegistration = await runRegister({
+    request: registerRequest({ username: "new_user", password }),
+    env: registrationEnv
+  });
+  assert.equal(duplicateRegistration.status, 409);
+
+  const bootstrapSource = fs.readFileSync(path.join(root, "functions/api/support/auth/bootstrap-admin.js"), "utf8")
+    .replace(/^import[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
+    .replace(/\bexport\s+(?=(?:async\s+)?function\b)/g, "") + "\nreturn onRequestPost;";
+  const runBootstrapAdmin = new Function(
+    "getDatabase", "isSameOrigin", "authFail", "checkSupportAuthRateLimit",
+    "createSupportPasswordRecord", "isSupportAuthConfigured", "issueSupportSessionResponse",
+    "normalizeSupportUsername", "readAuthJson", "validateAdminBootstrapSecret",
+    "validateSupportPassword",
+    bootstrapSource
+  )(
+    support.getDatabase, support.isSameOrigin, auth.authFail, auth.checkSupportAuthRateLimit,
+    async () => ({ salt: "admin-test-salt", hash: "admin-test-hash", iterations: 600000 }),
+    auth.isSupportAuthConfigured,
+    async (_db, _env, user) => new Response(JSON.stringify({ authenticated: true, user }), { status: 201 }),
+    auth.normalizeSupportUsername, auth.readAuthJson, auth.validateAdminBootstrapSecret,
+    auth.validateSupportPassword
+  );
+
+  let activeAdmin = false;
+  const adminWrites = [];
+  const adminDb = {
+    prepare(sql) {
+      const statement = { sql, args: [] };
+      statement.bind = (...args) => { statement.args = args; return statement; };
+      statement.first = async () => {
+        if (sql.includes("INSERT INTO support_rate_limits")) return { request_count: 1 };
+        if (sql.includes("WHERE role = 'admin' AND disabled_at IS NULL")) {
+          return activeAdmin ? { id: "existing-admin" } : null;
+        }
+        if (sql.includes("WHERE username_normalized = ?")) return null;
+        return null;
+      };
+      statement.run = async () => {
+        adminWrites.push({ sql, args: statement.args });
+        if (sql.includes("INSERT INTO support_auth_users")) activeAdmin = true;
+        return { meta: { changes: 1 } };
+      };
+      return statement;
+    }
+  };
+  const bootstrapSecret = "temporary-bootstrap-secret-which-is-at-least-32-bytes";
+  const adminEnv = {
+    SUPPORT_DB: adminDb,
+    SUPPORT_SESSION_SECRET: secret,
+    SUPPORT_ADMIN_BOOTSTRAP_SECRET: bootstrapSecret
+  };
+  const bootstrapRequest = body => new Request("https://site.example/api/support/auth/bootstrap-admin", {
+    method: "POST",
+    headers: { Origin: "https://site.example", "CF-Connecting-IP": "192.0.2.11" },
+    body: JSON.stringify(body)
+  });
+  const rejectedBootstrap = await runBootstrapAdmin({
+    request: bootstrapRequest({ username: "first_admin", password, bootstrapSecret: "wrong" }),
+    env: adminEnv
+  });
+  assert.equal(rejectedBootstrap.status, 403);
+  assert.equal(activeAdmin, false);
+  const bootstrapped = await runBootstrapAdmin({
+    request: bootstrapRequest({ username: "first_admin", password, bootstrapSecret, role: "user" }),
+    env: adminEnv
+  });
+  assert.equal(bootstrapped.status, 201);
+  const adminInsert = adminWrites.find(write => write.sql.includes("INSERT INTO support_auth_users"));
+  assert.ok(adminInsert);
+  assert.match(adminInsert.sql, /VALUES \(\?, \?, \?, \?, \?, \?, 'admin', \?, \?\)/);
+  const secondBootstrap = await runBootstrapAdmin({
+    request: bootstrapRequest({ username: "second_admin", password, bootstrapSecret }),
+    env: adminEnv
+  });
+  assert.equal(secondBootstrap.status, 409);
+
   console.log("support auth regression: PASS");
 })().catch(error => {
   console.error(error);
