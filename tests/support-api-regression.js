@@ -190,7 +190,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
     );
   }
   const exchangeKnowledge = supportKnowledge.buildSupportKnowledgeText();
-  for (const fact of ["C=35P", "RR=500P", "SR=1250P", "SAR=1250P", "IM=1500P", "SSR=1350P", "UR=2500P", "rarityEstimated=true", "100P"]) {
+  for (const fact of ["C=35P", "U=70P", "R=150P", "RR=500P", "AR=400P", "SR=1250P", "SAR=1250P", "IM=1500P", "S=1000P", "SSR=1350P", "UR=2500P", "rarityEstimated=true", "100P"]) {
     assert.ok(exchangeKnowledge.includes(fact), "the verified point-exchange knowledge must include " + fact);
   }
   assert.equal(supportAI.shouldHandoffBeforeAI({ category: "質問", messages: [{ body: "ログインできずデータが消えた" }] }), "specialist_review");
