@@ -149,6 +149,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
     messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
     env: {
       SUPPORT_AI_ENABLED: "true",
+      SUPPORT_AI_FREE_TIER_ONLY: "true",
       AI: { run: async () => ({ response: { canAnswer: true, reply: "20枚です。", detailCategory: "その他" } }) }
     }
   });
@@ -165,6 +166,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
     messages: [{ authorType: "user", body: "このカードのワザは何ダメージですか？", attachment: null, createdAt: now }],
     env: {
       SUPPORT_AI_ENABLED: "true",
+      SUPPORT_AI_FREE_TIER_ONLY: "true",
       AI: { run: async () => { throw new Error("should not be called for unknown topics"); } }
     }
   });
