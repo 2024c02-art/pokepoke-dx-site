@@ -1,7 +1,8 @@
 {
   "version": 1,
   "include": [
-    "/api/card-data/*"
+    "/api/card-data/*",
+    "/api/support/*"
   ],
   "exclude": []
 }
