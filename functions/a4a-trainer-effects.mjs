@@ -1,3 +1,6 @@
+import { patchTimeRecallAttacks } from './time-recall.mjs';
+import { patchA4TrainerEffects } from './a4-trainer-effects.mjs';
+
 const MARKER = "/* A4A Trainer effects runtime v1 */";
 
 function replaceExactlyOnce(source, needle, replacement, label) {
@@ -123,6 +126,10 @@ export function patchA4aTrainerEffects(html) {
   if (typeof html !== "string") throw new TypeError("Expected HTML source text.");
   if (html.includes(MARKER)) return html;
   let patched = html;
+  // Keep this patch safe when invoked directly by isolated regression tests as well as
+  // from the complete Pages registry. The normal pipeline already contains both markers.
+  if (!patched.includes("Time Recall previous-evolution attack patch v1")) patched = patchTimeRecallAttacks(patched);
+  if (!patched.includes("A4 Trainer effects runtime v1")) patched = patchA4TrainerEffects(patched);
 
   patched = replaceExactlyOnce(
     patched,
@@ -190,7 +197,12 @@ export function patchA4aTrainerEffects(html) {
     "Memory Light previous-attack execution validation"
   );
 
-  patched = patched.replace("</script>", "\n" + MARKER + "\n</script>");
+  patched = replaceExactlyOnce(
+    patched,
+    "      isA4aMiltank(inst){",
+    "      " + MARKER + "\\n      isA4aMiltank(inst){",
+    "A4A runtime idempotence marker"
+  );
   return patched;
 }
 
