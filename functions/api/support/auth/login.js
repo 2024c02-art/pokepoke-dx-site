@@ -1,11 +1,12 @@
 import { getDatabase, isSameOrigin } from "../../../_shared/support-api.mjs";
 import {
-  authFail, checkSupportAuthRateLimit, issueSupportSessionResponse, normalizeSupportUsername,
+  authFail, checkSupportAuthRateLimit, isSupportAuthConfigured, issueSupportSessionResponse, normalizeSupportUsername,
   readAuthJson, verifySupportPassword
 } from "../../../_shared/support-auth.mjs";
 
 export async function onRequestPost({ request, env }) {
   if (!isSameOrigin(request)) return authFail("origin_rejected", "この送信元からは受け付けられません。", 403);
+  if (!isSupportAuthConfigured(env)) return authFail("support_auth_not_configured", "認証の署名設定が完了していません。", 503);
   const db = getDatabase(env);
   if (!db) return authFail("support_storage_not_configured", "お問い合わせ保存先の設定が完了していません。", 503);
 
