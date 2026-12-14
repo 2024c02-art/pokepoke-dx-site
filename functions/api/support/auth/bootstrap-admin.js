@@ -1,11 +1,12 @@
 import { getDatabase, isSameOrigin } from "../../../_shared/support-api.mjs";
 import {
-  authFail, checkSupportAuthRateLimit, createSupportPasswordRecord, issueSupportSessionResponse,
+  authFail, checkSupportAuthRateLimit, createSupportPasswordRecord, isSupportAuthConfigured, issueSupportSessionResponse,
   normalizeSupportUsername, readAuthJson, validateAdminBootstrapSecret, validateSupportPassword
 } from "../../../_shared/support-auth.mjs";
 
 export async function onRequestPost({ request, env }) {
   if (!isSameOrigin(request)) return authFail("origin_rejected", "この送信元からは受け付けられません。", 403);
+  if (!isSupportAuthConfigured(env)) return authFail("support_auth_not_configured", "認証の署名設定が完了していません。", 503);
   const db = getDatabase(env);
   if (!db) return authFail("support_storage_not_configured", "お問い合わせ保存先の設定が完了していません。", 503);
   if (!env?.SUPPORT_ADMIN_BOOTSTRAP_SECRET) {
@@ -17,6 +18,12 @@ export async function onRequestPost({ request, env }) {
   catch (_) { return authFail("invalid_auth_payload", "入力内容を読み取れませんでした。"); }
   const username = normalizeSupportUsername(input.username);
   const password = input.password;
+  try {
+    const allowed = await checkSupportAuthRateLimit(db, request, "admin-bootstrap", "", 5, 60 * 60 * 1000);
+    if (!allowed) return authFail("rate_limited", "初回管理者登録の試行回数が上限に達しました。", 429);
+  } catch (error) {
+    return authFail("support_auth_error", "初回管理者登録の制限を確認できませんでした。", 503);
+  }
   if (!await validateAdminBootstrapSecret(input.bootstrapSecret, env)) {
     return authFail("invalid_bootstrap_secret", "初回管理者用のセットアップキーが正しくありません。", 403);
   }
@@ -24,8 +31,6 @@ export async function onRequestPost({ request, env }) {
   if (!validateSupportPassword(password)) return authFail("invalid_password", "パスワードは12〜128文字で設定してください。");
 
   try {
-    const allowed = await checkSupportAuthRateLimit(db, request, "admin-bootstrap", username, 5, 60 * 60 * 1000);
-    if (!allowed) return authFail("rate_limited", "初回管理者登録の試行回数が上限に達しました。", 429);
     const existingAdmin = await db.prepare(
       "SELECT id FROM support_auth_users WHERE role = 'admin' AND disabled_at IS NULL LIMIT 1"
     ).first();
