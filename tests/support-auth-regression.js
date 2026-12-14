@@ -138,6 +138,7 @@ globalThis.btoa = globalThis.btoa || (value => Buffer.from(value, "binary").toSt
     }
     const parseable = source
       .replace(/^import[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
+      .replace(/^export\s+\{[^}]+\};?\s*$/gm, "")
       .replace(/\bexport\s+(?=(?:async\s+)?(?:function|const|let|class)\b)/g, "");
     assert.doesNotThrow(() => new Function(parseable), relativePath + " syntax");
   }
