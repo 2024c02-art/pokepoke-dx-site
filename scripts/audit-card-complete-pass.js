@@ -76,9 +76,59 @@ function hasDirectGameplayEvidence(id, gameplayById, candidatesById) {
   const parserCandidates = candidatesById.get(normalizeId(id)) || gameplay?.parserCandidates || [];
   return !!gameplay && gameplay.eligible === true && parserCandidates.length === 0;
 }
+function readRepositoryText(relativePath) {
+  const root = path.resolve(__dirname, '..');
+  const resolved = path.resolve(root, relativePath);
+  if (!resolved.startsWith(root + path.sep) || !fs.existsSync(resolved)) return '';
+  return fs.readFileSync(resolved, 'utf8');
+}
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^$()|[\]\\]/g, '\\function resolveGameplayEvidence(entry, id, context) {');
+}
+function hasDirectTrainerGameplayEvidence(entry, id, context) {
+  const evidence = entry?.trainerRuntimeEvidence;
+  if (!evidence || typeof evidence.effectId !== 'string' ||
+      typeof evidence.patchFile !== 'string' || typeof evidence.patchFunction !== 'string') return false;
+  if (!/^t_[a-z0-9_]+$/.test(evidence.effectId) ||
+      !/^functions\/[A-Za-z0-9._-]+\.mjs$/.test(evidence.patchFile) ||
+      !/^patch[A-Za-z0-9_]+$/.test(evidence.patchFunction)) return false;
+
+  const moduleSource = readRepositoryText(evidence.patchFile);
+  const registrySource = readRepositoryText('scripts/pages-runtime-patches.mjs');
+  const playabilitySource = readRepositoryText('functions/card-verification-playability.mjs');
+  if (!moduleSource || !registrySource || !playabilitySource) return false;
+  if (!new RegExp('\\bfunction\\s+' + escapeRegExp(evidence.patchFunction) + '\\s*\\(').test(moduleSource) ||
+      !moduleSource.includes(evidence.effectId) ||
+      !registrySource.includes("from '../" + evidence.patchFile + "'") ||
+      !registrySource.includes(evidence.patchFunction)) return false;
+
+  const aliasPattern = new RegExp(
+    "['\"]" + escapeRegExp(id) + "['\"]\\s*:\\s*['\"]" + escapeRegExp(evidence.effectId) + "['\"]"
+  );
+  if (!aliasPattern.test(playabilitySource)) return false;
+
+  return (entry.testFiles || []).some(file => {
+    const test = context.testByPath.get(file);
+    return !!test &&
+      test.content.includes(evidence.patchFunction) &&
+      test.content.includes(evidence.effectId) &&
+      /\bexecTrainer\b/.test(test.content) &&
+      /\bresolveKotone\b/.test(test.content);
+  });
+}
+
 function resolveGameplayEvidence(entry, id, context) {
   if (!entry) return { ready: false, source: null, inheritedFrom: null, reason: null };
   if (!entry.gameplayInheritedFromPrint) {
+    if (context.trainerIds?.has(id)) {
+      const direct = hasDirectTrainerGameplayEvidence(entry, id, context);
+      return {
+        ready: direct,
+        source: direct ? 'reviewed-trainer-runtime' : null,
+        inheritedFrom: null,
+        reason: direct ? null : 'trainer-runtime-evidence-not-verified'
+      };
+    }
     const direct = hasDirectGameplayEvidence(id, context.gameplayById, context.candidatesById);
     return {
       ready: direct,
@@ -207,6 +257,7 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
     const gameplayEvidence = resolveGameplayEvidence(manifestEntry, id, {
       catalogueIds: catalogueIdSet,
       pokemonIds,
+      trainerIds,
       completePokemonIds,
       missingDetails,
       incompletePokemon,
