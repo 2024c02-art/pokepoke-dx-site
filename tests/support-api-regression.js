@@ -122,14 +122,14 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   assert.equal(aiCall.model, supportAI.SUPPORT_AI_MODEL);
   assert.equal(aiCall.input.response_format.type, "json_schema");
 
-  async function runSupportReply({ category = "質問", messages, env = {}, rateLimitCount = 1 }) {
+  async function runSupportReply({ category = "質問", messages, env = {}, rateLimitCount = 1, rateLimitFailure = false }) {
     const batchCalls = [];
     const db = {
       prepare(sql) {
         const statement = { sql, args: [] };
         statement.bind = (...args) => { statement.args = args; return statement; };
         statement.first = async () => {
-          if (sql.includes("INSERT INTO support_rate_limits")) return { request_count: rateLimitCount };
+          if (sql.includes("INSERT INTO support_rate_limits")) { if (rateLimitFailure) throw new Error("rate limit storage unavailable"); return { request_count: rateLimitCount }; }
           return {
             id: "f2f4e0f1-1234-4567-89ab-0123456789ab",
             category,
@@ -184,6 +184,17 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
     }
   });
   assert.deepEqual(freeTierDailyCapReached.result, { status: "awaiting_admin", answeredByAI: false });
+
+  const freeTierLimitStoreFailure = await runSupportReply({
+    messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
+    rateLimitFailure: true,
+    env: {
+      SUPPORT_AI_ENABLED: "true",
+      SUPPORT_AI_FREE_TIER_ONLY: "true",
+      AI: { run: async () => { throw new Error("AI must not run when free-tier budget tracking fails"); } }
+    }
+  });
+  assert.deepEqual(freeTierLimitStoreFailure.result, { status: "awaiting_admin", answeredByAI: false });
 
   const unknownQuestion = await runSupportReply({
     messages: [{ authorType: "user", body: "このカードのワザは何ダメージですか？", attachment: null, createdAt: now }],
