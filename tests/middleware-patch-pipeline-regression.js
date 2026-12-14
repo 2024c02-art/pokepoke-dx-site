@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 (async () => {
   const { HTML_RUNTIME_PATCHES } = await import('../scripts/pages-runtime-patches.mjs');
 
-  assert.equal(HTML_RUNTIME_PATCHES.length, 64,
+  assert.equal(HTML_RUNTIME_PATCHES.length, 65,
     'the production runtime registry must contain all 64 registered patches');
   assert.equal(new Set(HTML_RUNTIME_PATCHES.map(([name]) => name)).size, HTML_RUNTIME_PATCHES.length,
     'every registered runtime patch must have a unique name');
