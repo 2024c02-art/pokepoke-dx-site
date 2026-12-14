@@ -87,12 +87,12 @@ Cloudflare Dashboard → Workers & Pages → `pokepoke-dx-site` → Settings →
 
 - Variable name：`AI`
 
-その後、Variables and Secrets に次を追加する。
+その後、FreeプランであることをDashboardで確認できた場合に限り、Variables and Secrets に次の2つを両方追加する。
 
-- Variable：`SUPPORT_AI_ENABLED`
-- Value：`true`
+- Variable：`SUPPORT_AI_ENABLED` / Value：`true`
+- Variable：`SUPPORT_AI_FREE_TIER_ONLY` / Value：`true`
 
-初期状態ではこの環境変数を設定せず、AIは無効のままにする。Workers AIの呼び出しはアカウントの利用量・料金に影響する。AI bindingを設定した環境でのみAIを有効にする。Binding追加後は再デプロイする。
+**Freeプランであることを確認できない場合は、どちらも設定しないでください。** Paidプランでは無料割当量を超えた分が請求されるため、このサイトのコード設定だけでアカウントのプランや他のWorkers AI利用量を判定することはできません。初期状態はAI無効です。
 
 ### 3. JWT署名シークレット
 
