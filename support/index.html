@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef2ff">
+<title>お問い合わせ | ポケポケDX</title>
+<style>
+:root{font-family:Inter,"Noto Sans JP",system-ui,-apple-system,sans-serif;color:#172033;background:#f1f5f9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 0,#dbeafe 0,transparent 35%),radial-gradient(circle at 95% 5%,#fef3c7 0,transparent 30%),#f1f5f9}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:22px 16px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#38bdf8,#4f46e5);display:grid;place-items:center;color:#fff;font-weight:950;box-shadow:0 7px 18px #1d4ed833}.brand-title{font-size:17px;font-weight:950}.brand-sub{font-size:11px;color:#64748b;margin-top:2px}.link{border:1px solid #cbd5e1;border-radius:12px;background:#fff;padding:10px 14px;color:#334155;text-decoration:none;font-size:12px;font-weight:850}
+h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64748b;font-size:12px;margin-top:5px}.warning{background:#fffbeb;border:1px solid #fcd34d;color:#78350f;border-radius:17px;padding:13px 15px;margin:18px 0;font-size:11px;line-height:1.7}.warning strong{display:block;font-size:12px;margin-bottom:3px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:stretch}.panel{background:#ffffffed;border:1px solid #fff;border-radius:22px;box-shadow:0 12px 28px #0f172a0c;padding:16px;min-width:0}
+.primary{width:100%;border:0;border-radius:13px;padding:13px 14px;background:linear-gradient(110deg,#4f46e5,#2563eb);color:#fff;font-size:13px;font-weight:900;box-shadow:0 6px 16px #4f46e533}.primary:disabled{opacity:.45;cursor:not-allowed}
+.section-title{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:950;color:#334155;margin:16px 0 10px}.count{font-size:10px;color:#94a3b8;font-weight:700}
+.ticket-list{display:flex;flex-direction:column;gap:8px}.ticket{width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:11px;transition:.15s}.ticket:hover{border-color:#a5b4fc;background:#f8faff}.ticket.active{border-color:#818cf8;background:#eef2ff}.ticket-head{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:#94a3b8}.ticket-title{font-size:12px;font-weight:900;margin:6px 0;color:#1e293b;overflow-wrap:anywhere}.ticket-meta{font-size:10px;color:#94a3b8}.tag{display:inline-flex;align-items:center;border-radius:99px;padding:3px 8px;background:#fef3c7;color:#92400e;font-size:9px;font-weight:900}
+.small-note{font-size:10px;line-height:1.6;color:#94a3b8;margin-top:14px}
+.work{min-height:560px;display:flex;flex-direction:column}.empty{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:12px;min-height:500px}.avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 7px 20px #0f172a22;background:#e0e7ff}.assistant-name{font-size:15px;font-weight:950}.muted{color:#64748b;font-size:12px;line-height:1.7;max-width:390px}
+.form-view,.detail{display:none;flex-direction:column;gap:13px;flex:1}.view-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:12px;gap:12px}.eyebrow{font-size:9px;letter-spacing:.14em;color:#4f46e5;font-weight:950}.view-title{font-size:18px;font-weight:950;margin-top:2px}.close{border:0;background:#f1f5f9;border-radius:50%;width:34px;height:34px;font-weight:900;color:#64748b}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:900;color:#334155}.field input,.field select,.field textarea,.reply textarea{width:100%;border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:11px 12px;font-size:13px;color:#172033;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.reply textarea:focus{border-color:#818cf8;box-shadow:0 0 0 3px #818cf822}.field textarea,.reply textarea{resize:vertical;min-height:115px}.helper{font-size:10px;color:#94a3b8;line-height:1.6}.actions{display:flex;gap:8px}.secondary{border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:11px 14px;color:#475569;font-size:12px;font-weight:900}.actions .primary{flex:1}
+.detail-head{border-bottom:1px solid #e2e8f0;padding-bottom:12px}.detail-kicker{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:10px;color:#94a3b8}.detail-title{font-size:18px;font-weight:950;margin-top:6px;overflow-wrap:anywhere}.messages{display:flex;flex-direction:column;gap:14px;max-height:430px;overflow-y:auto;padding:6px 2px 12px}.message{display:flex;align-items:flex-start;gap:9px}.message.user{flex-direction:row-reverse}.msg-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:0 0 36px;border:1px solid #e2e8f0}.msg-content{max-width:88%;min-width:0}.msg-name{font-size:10px;font-weight:950;color:#64748b;margin-bottom:5px}.message.user .msg-name,.message.user .msg-time{text-align:right}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:15px;padding:11px 13px;font-size:12px;line-height:1.75;background:#eef2ff;border:1px solid #e0e7ff}.message.user .bubble{background:#2563eb;color:#fff;border-color:#2563eb}.bubble img{display:block;max-width:100%;max-height:250px;border-radius:10px;margin-top:8px}.msg-time{font-size:9px;color:#94a3b8;margin-top:4px}.reply{border-top:1px solid #e2e8f0;padding-top:12px;display:flex;flex-direction:column;gap:8px}.reply textarea{min-height:78px}.reply-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.reply-bottom label{font-size:10px;color:#64748b}.reply-bottom input{display:block;font-size:10px;margin-top:4px;max-width:220px}
+.locked{padding:20px;text-align:center;border:1px dashed #cbd5e1;border-radius:14px;color:#64748b;font-size:12px;line-height:1.8}\n.auth-panel{max-width:520px;margin:18px 0}.auth-panel h2{font-size:16px;font-weight:950;margin:0 0 7px}.auth-panel p{font-size:11px;line-height:1.7;color:#64748b;margin:0 0 12px}.auth-panel label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:900;color:#334155;margin:10px 0}.auth-panel input{border:1px solid #cbd5e1;border-radius:11px;padding:10px 12px;background:#fff;font-size:13px}.auth-actions{display:flex;gap:8px;margin-top:12px}.auth-actions button{flex:1}.auth-message{font-size:11px;line-height:1.6;color:#b91c1c;min-height:18px;margin-top:8px}
+@media(max-width:780px){.shell{padding:14px 11px 30px}.layout{grid-template-columns:1fr}.work{min-height:480px}.empty{min-height:390px}.top{align-items:flex-start}.brand-title{font-size:15px}h1{font-size:23px}.messages{max-height:48vh}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top">
+    <div class="brand"><div class="brand-mark">DX</div><div><div class="brand-title">ポケポケDX</div><div class="brand-sub">POKEPOKE DX SUPPORT</div></div></div>
+    <div style="display:flex;gap:8px;align-items:center"><button id="support-logout" class="link" type="button" hidden>ログアウト</button><a class="link" href="../">サイトへ戻る</a></div>
+  </div>
+  <div><h1>お問い合わせ</h1><div class="lead">ポケポケDX専属サポートAI「三年間補欠でした」</div></div>
+
+  <div id="support-mode-warning" class="warning">
+    <strong>お問い合わせサポート</strong>
+    サーバーアカウントでログインすると、問い合わせ履歴と返信をこの画面で確認できます。
+    <div id="profile-label" style="margin-top:7px;font-weight:800"></div>
+  </div>
+
+  <section id="support-auth-panel" class="panel auth-panel">
+    <h2>サポート用アカウントでログイン</h2>
+    <p>お問い合わせの履歴を複数端末で確認するためのサーバーアカウントです。ゲーム本体の端末内プロフィールやPINとは別のアカウントで、既存プロフィールのID・PIN・データは移行しません。</p>
+    <label>ユーザー名（半角英数字・_、3〜24文字）
+      <input id="support-auth-username" autocomplete="username" maxlength="24" placeholder="例：trainer_dx">
+    </label>
+    <label>パスワード（12〜128文字）
+      <input id="support-auth-password" type="password" autocomplete="current-password" maxlength="128" placeholder="12文字以上">
+    </label>
+    <div class="auth-actions">
+      <button id="support-auth-login" class="primary" type="button">ログイン</button>
+      <button id="support-auth-register" class="secondary" type="button">新規登録</button>
+    </div>
+    <div id="support-auth-message" class="auth-message" role="status" aria-live="polite"></div>
+    <p style="margin-top:8px">登録にはサーバー側の登録設定が必要です。メールアドレスを使ったパスワード再設定は未対応のため、パスワードは安全な場所に保管してください。</p>
+  </section>
+
+  <div id="support-layout" class="layout" style="display:none">
+    <aside class="panel">
+      <button id="new-button" class="primary">＋ 新しいお問い合わせ</button>
+      <div class="section-title"><span>お問い合わせ履歴</span><span id="support-ticket-count" class="count">0件</span></div>
+      <div id="support-ticket-list" class="ticket-list"><div class="helper">履歴を読み込み中...</div></div>
+      <div class="small-note">送信後、最初の問い合わせ本文は編集できません。補足や追加質問は各問い合わせの会話欄から送信できます。</div>
+    </aside>
+
+    <main class="panel work">
+      <div id="account-lock" class="locked" hidden></div>
+      <div id="support-empty" class="empty">
+        <img id="main-avatar" class="avatar" alt="三年間補欠でした">
+        <div class="assistant-name">三年間補欠でした</div>
+        <div class="muted">困っていることや改善してほしいことを送ってください。送信した内容は左側の履歴から確認できます。</div>
+        <button id="empty-new-button" class="primary" style="max-width:260px">お問い合わせを始める</button>
+      </div>
+
+      <form id="support-new-ticket" class="form-view">
+        <div class="view-head"><div><div class="eyebrow">NEW INQUIRY</div><div class="view-title">新しいお問い合わせ</div></div><button class="close" id="cancel-new" type="button">×</button></div>
+        <label class="field">お問い合わせの種類
+          <select id="support-new-category"><option>不具合報告</option><option>改善要望</option><option>質問</option><option>その他</option></select>
+        </label>
+        <label class="field">件名<input id="support-new-title" maxlength="80" required placeholder="例：対戦画面でエラーが出る"></label>
+        <label class="field">お問い合わせ内容<textarea id="support-new-body" maxlength="2000" required placeholder="発生した状況や、試したことを詳しく書いてください。"></textarea></label>
+        <label class="field">画像添付（任意・1枚・450KBまで）<input id="support-new-image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="helper">送信後は本文を編集できません。必要な補足は送信後に追加できます。画像以外のファイルは添付できません。</div>
+        <div class="actions"><button class="secondary" id="cancel-new-bottom" type="button">キャンセル</button><button class="primary" type="submit">お問い合わせを送信</button></div>
+      </form>
+
+      <section id="support-detail" class="detail">
+        <div class="detail-head">
+          <div class="detail-kicker"><span id="support-detail-id"></span><span id="support-detail-status" class="tag">試作受付</span><span id="support-detail-category"></span></div>
+          <div id="support-detail-title" class="detail-title"></div>
+          <div id="support-detail-subcategory" class="helper" style="margin-top:5px"></div>
+        </div>
+        <div id="messages" class="messages"></div>
+        <div class="helper">送信したメッセージは変更できません。追加情報は続けて送信できます。</div>
+        <form id="reply-form" class="reply">
+          <label for="reply-body" class="field">追加メッセージ</label>
+          <textarea id="support-reply-body" maxlength="2000" placeholder="追加の説明や質問を入力してください。" required></textarea>
+          <div class="reply-bottom"><label>画像添付（任意・450KBまで）<input id="support-reply-image" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary" type="submit" style="width:auto">追加メッセージを送信</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/support-auth.js"></script>
+<script>
+(() => {
+  'use strict';
+  const IDX_KEY = 'pokepokedx_pocket20_idx_v2';
+  const DATA_PREFIX = 'pokepokedx_pocket20_acc_v2_';
+  const SUPPORT_PREFIX = 'pokepokedx_support_preview_v1_';
+  const $ = id => document.getElementById(id);
+  let userId = '';
+  let profileName = '';
+  let tickets = [];
+  let selectedId = '';
+  let avatarSrc = '';
+  const authProvider = window.PDX_SUPPORT_AUTH;
+  const serverMode = !!(authProvider && typeof authProvider.getAccessToken === 'function');
+  let serverBusy = false;
+
+  function getProfile() {
+    try {
+      const index = JSON.parse(localStorage.getItem(IDX_KEY) || 'null');
+      if (!index || !index.currentId || !Array.isArray(index.accounts)) return null;
+      const account = index.accounts.find(item => item && item.id === index.currentId);
+      if (!account) return null;
+      const data = JSON.parse(localStorage.getItem(DATA_PREFIX + index.currentId) || 'null');
+      if (!data || typeof data !== 'object') return null;
+      return { id: index.currentId, name: String(data.name || account.name || 'トレーナー'), avatar: String(data.avatar || 'TR') };
+    } catch (error) { return null; }
+  }
+
+  async function api(path, options = {}) {
+    const token = await authProvider.getAccessToken();
+    if (typeof token !== 'string' || !token) throw new Error('ログインセッションを確認できません。再ログインしてください。');
+    const headers = new Headers(options.headers || {});
+    headers.set('Authorization', 'Bearer ' + token);
+    if (options.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+    const response = await fetch(path, { ...options, headers, credentials: 'same-origin', cache: 'no-store' });
+    let payload = {};
+    try { payload = await response.json(); } catch (_) {}
+    if (!response.ok) throw new Error(payload?.error?.message || 'お問い合わせを処理できませんでした（' + response.status + '）。');
+    return payload;
+  }
+
+  function formatDate(value) {
+    try { return new Date(value).toLocaleString('ja-JP', { dateStyle: 'short', timeStyle: 'short' }); }
+    catch (error) { return ''; }
+  }
+  function storageKey() { return SUPPORT_PREFIX + userId; }
+  function save() {
+    try { localStorage.setItem(storageKey(), JSON.stringify(tickets)); return true; }
+    catch (error) { alert('ブラウザの保存容量が不足しています。添付画像を減らして再度お試しください。'); return false; }
+  }
+  function load() {
+    try {
+      const value = JSON.parse(localStorage.getItem(storageKey()) || '[]');
+      tickets = Array.isArray(value) ? value.filter(item => item && typeof item.id === 'string' && Array.isArray(item.messages)) : [];
+    } catch (error) { tickets = []; }
+  }
+  function classify(text) {
+    const rules = [
+      ['アカウント', /アカウント|ログイン|ログアウト|PIN|データ|復元|消えた|消失|引き継ぎ/i],
+      ['対戦', /対戦|バトル|CPU|先行|後攻|コイントス|マッチング/i],
+      ['カード', /カード|ワザ|技|特性|効果|ダメージ|エネルギー/i],
+      ['パック', /パック|開封|砂時計|排出|ポイント/i],
+      ['交換', /交換|トレード/i],
+      ['レイド', /レイド|協力戦|ボス|松本|宮川/i]
+    ];
+    return rules.find(rule => rule[1].test(text))?.[0] || 'その他';
+  }
+  function statusLabel(status) {
+    return ({ awaiting_ai: 'AI処理待ち', awaiting_admin: '管理者確認待ち', answered: '返信済み', resolved: '対応済み' })[status] || status || '試作受付';
+  }
+  function readImage(input) {
+    return new Promise((resolve, reject) => {
+      const file = input.files && input.files[0];
+      if (!file) return resolve('');
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return reject(new Error('JPEG・PNG・WebP画像を選択してください。'));
+      if (file.size > 450 * 1024) return reject(new Error('画像は450KB以下にしてください。'));
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('画像を読み込めませんでした。'));
+      reader.readAsDataURL(file);
+    });
+  }
+  function getSelected() { return tickets.find(ticket => ticket.id === selectedId) || null; }
+
+  async function refreshServerTickets() {
+    const data = await api('/api/support/tickets');
+    tickets = (Array.isArray(data.tickets) ? data.tickets : []).map(row => ({
+      id: row.id, category: row.category, detailCategory: row.detailCategory || 'その他',
+      title: row.subject, status: row.status, createdAt: row.createdAt, updatedAt: row.updatedAt,
+      unread: !!row.unread, messages: []
+    }));
+    render();
+  }
+
+  async function loadServerTicket(id) {
+    const ticket = tickets.find(row => row.id === id);
+    if (!ticket) throw new Error('お問い合わせが見つかりません。');
+    const data = await api('/api/support/tickets/' + encodeURIComponent(id));
+    ticket.category = data.ticket.category;
+    ticket.detailCategory = data.ticket.detailCategory || 'その他';
+    ticket.title = data.ticket.subject;
+    ticket.status = data.ticket.status;
+    ticket.createdAt = data.ticket.createdAt;
+    ticket.updatedAt = data.ticket.updatedAt;
+    ticket.unread = false;
+    ticket.messages = (data.messages || []).map(message => ({
+      role: message.authorType === 'assistant' ? 'ai' : message.authorType === 'admin' ? 'admin' : 'user',
+      text: message.body || '', attachment: message.attachment || '', createdAt: message.createdAt,
+      authorId: message.authorId || ''
+    }));
+    render();
+  }
+
+  function makeMessage(message) {
+    const row = document.createElement('div');
+    const isAI = message.role === 'ai';
+    const isAdmin = message.role === 'admin';
+    const isSupport = isAI || isAdmin;
+    row.className = 'message' + (isSupport ? '' : ' user');
+    const avatar = document.createElement(isAI ? 'img' : 'div');
+    if (isAI) {
+      avatar.src = avatarSrc;
+      avatar.alt = '三年間補欠でした';
+      avatar.className = 'msg-avatar';
+    } else {
+      avatar.className = 'msg-avatar';
+      avatar.style.display = 'grid';
+      avatar.style.placeItems = 'center';
+      avatar.style.background = isAdmin ? '#ede9fe' : '#dbeafe';
+      avatar.style.color = isAdmin ? '#6d28d9' : '#1d4ed8';
+      avatar.style.fontSize = '9px';
+      avatar.style.fontWeight = '900';
+      avatar.textContent = isAdmin ? '運営' : (profileName.slice(0, 3) || 'YOU');
+    }
+    const content = document.createElement('div');
+    content.className = 'msg-content';
+    const name = document.createElement('div');
+    name.className = 'msg-name';
+    name.textContent = isAI ? '三年間補欠でした' : isAdmin ? 'ポケポケDX運営' : 'あなた';
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = message.text || '';
+    if (message.attachment && /^data:image\/(jpeg|png|webp);base64,/.test(message.attachment)) {
+      const image = document.createElement('img');
+      image.src = message.attachment;
+      image.alt = '添付画像';
+      bubble.appendChild(image);
+    }
+    const time = document.createElement('div');
+    time.className = 'msg-time';
+    time.textContent = formatDate(message.createdAt);
+    content.append(name, bubble, time);
+    row.append(avatar, content);
+    return row;
+  }
+
+  function renderList() {
+    const list = $('support-ticket-list');
+    $('support-ticket-count').textContent = tickets.length + '件';
+    list.replaceChildren();
+    if (!tickets.length) {
+      const empty = document.createElement('div');
+      empty.className = 'text-xs text-slate-400 text-center py-8';
+      empty.textContent = 'お問い合わせはまだありません。';
+      list.append(empty);
+      const badge = $('support-nav-unread');
+      if (badge) badge.classList.add('hidden');
+      return;
+    }
+    [...tickets].sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt)).forEach(ticket => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'w-full text-left rounded-xl border p-3 transition ' +
+        (ticket.id === selectedId ? 'border-indigo-400 bg-indigo-50' : 'border-slate-200 bg-white hover:bg-slate-50');
+      const head = document.createElement('div'); head.className = 'flex items-center justify-between gap-2';
+      const id = document.createElement('span'); id.className = 'text-[9px] font-mono text-slate-400'; id.textContent = ticket.id;
+      const status = document.createElement('span'); status.className = 'text-[9px] font-black text-amber-700'; status.textContent = statusLabel(ticket.status);
+      head.append(id, status);
+      const title = document.createElement('div'); title.className = 'mt-1 text-xs font-black text-slate-800 break-words'; title.textContent = ticket.title || '（件名なし）';
+      const meta = document.createElement('div'); meta.className = 'mt-1 text-[10px] text-slate-400'; meta.textContent = (ticket.category || '') + ' ・ ' + formatDate(ticket.updatedAt || ticket.createdAt);
+      button.append(head, title, meta);
+      if (ticket.unread) {
+        const unread = document.createElement('span'); unread.className = 'inline-block mt-1 px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[9px] font-black'; unread.textContent = '未読'; button.append(unread);
+      }
+      button.addEventListener('click', () => selectTicket(ticket.id));
+      list.append(button);
+    });
+    const unread = tickets.filter(ticket => ticket.unread).length;
+    const badge = $('support-nav-unread');
+    if (badge) { badge.textContent = String(unread); badge.classList.toggle('hidden', unread === 0); }
+  }
+
+  function renderDetail() {
+    const empty = $('support-empty');
+    const detail = $('support-detail');
+    const ticket = getSelected();
+    if (!ticket) {
+      empty.classList.remove('hidden');
+      detail.classList.add('hidden');
+      return;
+    }
+    empty.classList.add('hidden');
+    detail.classList.remove('hidden');
+    detail.classList.add('flex');
+    $('support-detail-id').textContent = ticket.id;
+    $('support-detail-status').textContent = statusLabel(ticket.status);
+    $('support-detail-category').textContent = ticket.category || '';
+    $('support-detail-title').textContent = ticket.title || '';
+    $('support-detail-subcategory').textContent = (serverMode ? '詳細カテゴリ：' : 'AI自動分類（試作）：') +
+      (ticket.detailCategory || '未分類') + ' ・ 作成 ' + formatDate(ticket.createdAt);
+    $('messages').replaceChildren(...(ticket.messages || []).map(makeMessage));
+    $('messages').scrollTop = $('messages').scrollHeight;
+  }
+
+  function render() { renderList(); renderDetail(); }
+  async function selectTicket(id) {
+    selectedId = id;
+    $('support-new-ticket').style.display = 'none';
+    $('support-new-ticket').classList.add('hidden');
+    $('support-new-ticket').classList.remove('flex');
+    if (serverMode) {
+      try {
+        await refreshServerTickets();
+        selectedId = id;
+        await loadServerTicket(id);
+      } catch (error) { alert(error.message); }
+      return;
+    }
+    const ticket = getSelected();
+    if (ticket) ticket.unread = false;
+    save();
+    render();
+  }
+  function newTicket() {
+    selectedId = '';
+    $('support-empty').classList.add('hidden');
+    $('support-detail').classList.add('hidden');
+    $('support-new-ticket').classList.remove('hidden');
+    $('support-new-ticket').classList.add('flex');
+    $('support-new-title').value = '';
+    $('support-new-body').value = '';
+    $('support-new-image').value = '';
+    $('support-new-category').value = '不具合報告';
+  }
+  function cancelNew() {
+    $('support-new-ticket').classList.add('hidden');
+    $('support-new-ticket').classList.remove('flex');
+    render();
+  }
+
+  $('new-button').addEventListener('click', newTicket);
+  $('empty-new-button').addEventListener('click', newTicket);
+  $('cancel-new').addEventListener('click', cancelNew);
+  $('cancel-new-bottom').addEventListener('click', cancelNew);
+
+  $('support-new-ticket').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!userId && !serverMode) return;
+    if (serverBusy) return;
+    const category = $('support-new-category').value;
+    const title = $('support-new-title').value.trim();
+    const body = $('support-new-body').value.trim();
+    if (!title) { alert('件名を入力してください。'); return; }
+    if (!body) { alert('お問い合わせ内容を入力してください。'); return; }
+    let attachment = '';
+    try { attachment = await readImage($('support-new-image')); }
+    catch (error) { alert(error.message); return; }
+
+    if (serverMode) {
+      serverBusy = true;
+      try {
+        const result = await api('/api/support/tickets', {
+          method: 'POST',
+          body: JSON.stringify({ category, subject: title, body, attachment })
+        });
+        selectedId = result.ticket.id;
+        $('support-new-ticket').classList.add('hidden');
+        $('support-new-ticket').classList.remove('flex');
+        await refreshServerTickets();
+        await loadServerTicket(selectedId);
+        alert(result.ticket?.answeredByAI ? 'お問い合わせを受け付け、AI「三年間補欠でした」が返信しました。' : 'お問い合わせを受け付け、運営担当者に引き継ぎました。返信はこの画面に届きます。');
+      } catch (error) { alert(error.message); }
+      finally { serverBusy = false; }
+      return;
+    }
+
+    const now = Date.now();
+    const id = 'SUP-' + now.toString(36).toUpperCase();
+    const ticket = {
+      id, category, detailCategory: classify(title + ' ' + body), title: title.slice(0, 80),
+      status: '試作受付', createdAt: now, updatedAt: now, unread: false,
+      messages: [
+        { role: 'user', text: body.slice(0, 2000), attachment, createdAt: now },
+        { role: 'ai', text: 'お問い合わせありがとうございます。私はポケポケDX専属サポートAI「三年間補欠でした」です。これは試作版のため、まだ実際のAI回答や運営への引き継ぎはできません。入力内容と画像をこの端末内に保存しました。', attachment: '', createdAt: now + 1 }
+      ]
+    };
+    tickets.unshift(ticket);
+    if (!save()) { tickets.shift(); return; }
+    selectedId = id;
+    cancelNew();
+  });
+
+  $('reply-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const ticket = getSelected();
+    if (!ticket || serverBusy) return;
+    const body = $('support-reply-body').value.trim();
+    let attachment = '';
+    try { attachment = await readImage($('support-reply-image')); }
+    catch (error) { alert(error.message); return; }
+    if (!body && !attachment) { alert('追加メッセージを入力するか、画像を添付してください。'); return; }
+
+    if (serverMode) {
+      serverBusy = true;
+      try {
+        const result = await api('/api/support/tickets/' + encodeURIComponent(ticket.id) + '/messages', {
+          method: 'POST', body: JSON.stringify({ body, attachment })
+        });
+        $('support-reply-body').value = '';
+        $('support-reply-image').value = '';
+        await refreshServerTickets();
+        await loadServerTicket(ticket.id);
+        alert(result.answeredByAI ? '追加メッセージを受け取り、AIが返信しました。' : result.handedOff || result.status === 'awaiting_admin' ? '追加メッセージを運営担当者に送りました。引き続き運営確認待ちです。' : '追加メッセージを受け付けました。');
+      } catch (error) { alert(error.message); }
+      finally { serverBusy = false; }
+      return;
+    }
+
+    const now = Date.now();
+    ticket.messages.push({ role: 'user', text: body.slice(0, 2000), attachment, createdAt: now });
+    ticket.messages.push({ role: 'ai', text: '追加メッセージを保存しました。試作版のため、この内容も運営には届いていません。正式版では会話履歴を引き継いでAIが回答し、必要な場合は管理者へ引き継ぐ予定です。', attachment: '', createdAt: now + 1 });
+    ticket.updatedAt = now + 1;
+    $('support-reply-body').value = '';
+    $('support-reply-image').value = '';
+    if (save()) render();
+  });
+
+  function showAuthMessage(message, isError = true) {
+    const node = $('support-auth-message');
+    node.textContent = message || '';
+    node.style.color = isError ? '#b91c1c' : '#047857';
+  }
+
+  function showAuthPanel() {
+    $('support-auth-panel').style.display = 'block';
+    $('support-layout').style.display = 'none';
+    $('support-logout').hidden = true;
+  }
+
+  async function enterServerMode(session) {
+    if (!session?.authenticated || !session.user?.id) throw new Error('ログイン状態を確認できません。');
+    userId = session.user.id;
+    profileName = session.user.username || 'ログインユーザー';
+    $('profile-label').textContent = 'サポートアカウント：' + profileName;
+    $('support-mode-warning').innerHTML = '<strong>サーバー保存モード</strong>問い合わせ本文・会話・画像はサーバーのD1に保存されます。AIは確認済みの基本FAQだけを回答し、それ以外は運営担当者へ引き継ぎます。';
+    $('support-auth-panel').style.display = 'none';
+    $('support-layout').style.display = 'grid';
+    $('support-logout').hidden = false;
+    $('support-new-ticket').classList.add('hidden');
+    $('support-new-ticket').classList.remove('flex');
+    $('support-detail').classList.add('hidden');
+    $('support-empty').classList.remove('hidden');
+    await refreshServerTickets();
+  }
+
+  async function initializeServerAuth() {
+    showAuthPanel();
+    try {
+      const session = await authProvider.getSession(true);
+      $('support-auth-register').disabled = session.registrationEnabled !== true;
+      if (session.authenticated) await enterServerMode(session);
+      else if (session.registrationEnabled === true) showAuthMessage('ユーザー名とパスワードでログインしてください。', false);
+      else showAuthMessage('新規登録は現在停止中です。登録が開始されるまでログインをご利用ください。', false);
+    } catch (error) {
+      showAuthMessage(error.message + ' D1・認証シークレット・登録設定が必要です。');
+    }
+  }
+
+  async function submitSupportAuth(action) {
+    const username = $('support-auth-username').value;
+    const password = $('support-auth-password').value;
+    if (!username || !password) { showAuthMessage('ユーザー名とパスワードを入力してください。'); return; }
+    $('support-auth-login').disabled = true;
+    $('support-auth-register').disabled = true;
+    showAuthMessage('認証しています…', false);
+    try {
+      const session = action === 'register'
+        ? await authProvider.register(username, password)
+        : await authProvider.login(username, password);
+      $('support-auth-password').value = '';
+      showAuthMessage('ログインしました。', false);
+      await enterServerMode(session);
+    } catch (error) {
+      showAuthMessage(error.message);
+    } finally {
+      $('support-auth-login').disabled = false;
+      $('support-auth-register').disabled = false;
+    }
+  }
+
+  $('support-auth-login').addEventListener('click', () => submitSupportAuth('login'));
+  $('support-auth-register').addEventListener('click', () => submitSupportAuth('register'));
+  $('support-auth-password').addEventListener('keydown', event => {
+    if (event.key === 'Enter') submitSupportAuth('login');
+  });
+  $('support-logout').addEventListener('click', async () => {
+    try { await authProvider.logout(); } catch (_) {}
+    tickets = []; selectedId = ''; userId = ''; profileName = '';
+    $('support-ticket-list').replaceChildren();
+    showAuthPanel();
+    showAuthMessage('ログアウトしました。', false);
+  });
+
+  const profile = getProfile();
+  if (serverMode) {
+    initializeServerAuth();
+  } else if (!profile) {
+    $('account-lock').hidden = false;
+    $('account-lock').textContent = 'サーバー認証機能を読み込めませんでした。お問い合わせは受け付けられません。';
+    $('new-button').disabled = true;
+    $('empty-new-button').disabled = true;
+    $('empty-new-button').textContent = '認証機能が必要です';
+    $('empty-new-button').style.display = 'none';
+  } else {
+    userId = profile.id;
+    profileName = profile.name;
+    $('profile-label').textContent = '現在の端末内プロフィール：' + profileName + '（' + userId + '）';
+    load();
+    render();
+  }
+
+  fetch('../assets/support-ai-avatar.jpg.b64', { cache: 'force-cache' })
+    .then(response => { if (!response.ok) throw new Error('avatar unavailable'); return response.text(); })
+    .then(base64 => {
+      const clean = base64.trim();
+      if (!clean.startsWith('/9j/')) throw new Error('invalid image');
+      avatarSrc = 'data:image/jpeg;base64,' + clean;
+      $('main-avatar').src = avatarSrc;
+      renderDetail();
+    })
+    .catch(() => { $('main-avatar').style.display = 'none'; });
+})();
+</script>
+</body>
+</html>

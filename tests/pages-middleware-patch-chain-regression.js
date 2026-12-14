@@ -146,8 +146,12 @@ const vm=require('node:vm');
     'the static patch registry must preserve attack target selection when attack status is guarded');
   assert.ok(registry.includes('patchBenchDamageFormula'),
     'the static patch registry must retain the exclusive Bench damage formula correction');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,62,
-    'the static patch registry must retain all 62 runtime patches');
+  assert.ok(registry.includes("import { patchSupportNavigation } from '../functions/support-navigation.mjs';"),
+    'the static patch registry must include the support navigation patch');
+  assert.ok(registry.includes("['support navigation and unread reply badge', patchSupportNavigation]"),
+    'the support navigation and unread reply badge must remain in the production patch registry');
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,63,
+    'the static patch registry must retain all 63 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
   assert.ok(generator.includes('HTML_RUNTIME_PATCHES'),
@@ -163,8 +167,8 @@ const vm=require('node:vm');
     'the generated deployable app shell must carry its static runtime marker');
 
   const routeConfig=JSON.parse(fs.readFileSync('_routes.json','utf8'));
-  assert.deepEqual(routeConfig.include,['/api/card-data/*'],
-    'only card-data API requests should execute the Pages Worker');
+  assert.deepEqual(routeConfig.include,['/api/card-data/*','/api/support/*'],
+    'only card-data and support API requests should execute the Pages Worker');
 
   const redirects=fs.readFileSync('_redirects','utf8').split('\n');
   assert.ok(redirects.includes('/ /index-static.html 200'),
@@ -194,8 +198,8 @@ const vm=require('node:vm');
     () => new vm.Script(fullyPatchedHtml.slice(appScriptStart, appScriptEnd), { filename: 'fully-patched-pages-app.js' }),
     'the exact production runtime patch chain must generate syntactically valid application JavaScript'
   );
-  assert.equal(HTML_RUNTIME_PATCHES.length, 62,
-    'the regression suite must exercise all 62 deployed runtime patches');
+  assert.equal(HTML_RUNTIME_PATCHES.length, 63,
+    'the regression suite must exercise all 63 deployed runtime patches');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
     'the full registry must include working previous-evolution attack selection');
   assert.ok(fullyPatchedHtml.includes('CPU and raid opening coin toss patch v1'),

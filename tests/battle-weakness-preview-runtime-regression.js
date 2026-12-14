@@ -35,8 +35,8 @@ function method(source, signature) {
     'the static Pages registry must apply the tested Weakness patch to the served game page');
 
   const routes = JSON.parse(fs.readFileSync('_routes.json', 'utf8'));
-  assert.deepEqual(routes, { version: 1, include: ['/api/card-data/*'], exclude: [] },
-    'only card-data API routes should invoke Pages Functions; the HTML shell must remain static');
+  assert.deepEqual(routes, { version: 1, include: ['/api/card-data/*', '/api/support/*'], exclude: [] },
+    'only card-data and support API routes should invoke Pages Functions; the HTML shell must remain static');
 
   const cardMap = {
     fireAttacker: { name: 'Fire Attacker', type: 'Fire', isEx: false },
