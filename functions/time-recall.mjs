@@ -31,7 +31,7 @@ export function patchTimeRecallAttacks(html) {
     "        const current=(card.attacks||[]).map((attack,index)=>({attack,index,sourceCard:card,sourceCardId:null,isPrevious:false}));",
     "        const board=side==='player'?this.p:this.o;",
     "        const hasTimeRecall=[board?.active,...(board?.bench||[])].filter(Boolean)",
-    "          .some(pokemon=>CARD_MAP[pokemon.cardId]?.ability?.genericEffect?.timeRecall===true);",
+    "          .some(pokemon=>CARD_MAP[pokemon.cardId]?.ability?.genericEffect?.timeRecall===true)||CARD_MAP[inst?.tool]?.playableEffectCardId==='t_a4a_memory_light';",
     "        if(!hasTimeRecall||!Array.isArray(inst.under)||!inst.under.length)return current;",
     "        const previous=[];",
     "        for(const sourceId of [...new Set(inst.under.map(String))]){",
@@ -57,7 +57,7 @@ export function patchTimeRecallAttacks(html) {
   const newDeclaredAttack = [
     "        const selectedTimeRecallSourceId=String(choice?.timeRecallSourceCardId||'');",
     "        const selectedTimeRecallSourceCard=selectedTimeRecallSourceId?CARD_MAP[selectedTimeRecallSourceId]:null;",
-    "        const timeRecallActive=[s.active,...s.bench].filter(Boolean).some(pokemon=>CARD_MAP[pokemon.cardId]?.ability?.genericEffect?.timeRecall===true);",
+    "        const timeRecallActive=[s.active,...s.bench].filter(Boolean).some(pokemon=>CARD_MAP[pokemon.cardId]?.ability?.genericEffect?.timeRecall===true)||CARD_MAP[s.active?.tool]?.playableEffectCardId==='t_a4a_memory_light';",
     "        const isStoredPreviousEvolution=!!selectedTimeRecallSourceCard&&selectedTimeRecallSourceCard.category==='Pokemon'&&",
     "          timeRecallActive&&Array.isArray(s.active.under)&&s.active.under.some(id=>String(id)===selectedTimeRecallSourceId);",
     "        if(selectedTimeRecallSourceId&&!isStoredPreviousEvolution)return;",
