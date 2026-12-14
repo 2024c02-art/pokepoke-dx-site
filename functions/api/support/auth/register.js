@@ -1,11 +1,12 @@
 import { getDatabase, isSameOrigin } from "../../../_shared/support-api.mjs";
 import {
-  authFail, checkSupportAuthRateLimit, createSupportPasswordRecord, issueSupportSessionResponse,
+  authFail, checkSupportAuthRateLimit, createSupportPasswordRecord, isSupportAuthConfigured, issueSupportSessionResponse,
   normalizeSupportUsername, readAuthJson, validateSupportPassword
 } from "../../../_shared/support-auth.mjs";
 
 export async function onRequestPost({ request, env }) {
   if (!isSameOrigin(request)) return authFail("origin_rejected", "この送信元からは受け付けられません。", 403);
+  if (!isSupportAuthConfigured(env)) return authFail("support_auth_not_configured", "認証の署名設定が完了していません。", 503);
   if (env?.SUPPORT_AUTH_REGISTRATION_ENABLED !== "true") {
     return authFail("registration_closed", "現在、新しいサポートアカウントの登録を停止しています。", 403);
   }
