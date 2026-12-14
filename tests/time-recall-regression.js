@@ -12,7 +12,11 @@ const assert = require('node:assert/strict');
     if (name === 'Time Recall previous-evolution attacks') break;
     prepared = applyPatch(prepared);
   }
-  const html = patchTimeRecallAttacks(prepared);
+  const timeRecallHtml = patchTimeRecallAttacks(prepared);
+  const timeRecallIndex = HTML_RUNTIME_PATCHES.findIndex(([name]) => name === 'Time Recall previous-evolution attacks');
+  assert.ok(timeRecallIndex >= 0, 'Time Recall patch must be registered');
+  let html = timeRecallHtml;
+  for (const [name, applyPatch] of HTML_RUNTIME_PATCHES.slice(timeRecallIndex + 1)) html = applyPatch(html);
 
   assert.notEqual(html, source, 'Time Recall runtime patch must apply');
   assert.ok(html.includes(MARKER), 'patched HTML must carry its idempotence marker');
@@ -39,13 +43,15 @@ const assert = require('node:assert/strict');
     stage1: { category: 'Pokemon', attacks: [{ name: 'Stage 1 Move', cost: ['Water'], costComplete: true }] },
     unsupported: { category: 'Pokemon', attacks: [{ name: 'Unknown', cost: ['Fire'], costComplete: true, unsupportedEffect: true }] },
     incomplete: { category: 'Pokemon', attacks: [{ name: 'Unknown Cost', cost: [], costComplete: false }] },
-    collectionOnly: { category: 'Pokemon', collectionOnly: true, attacks: [{ name: 'Not Ready', cost: [], costComplete: true }] }
+    collectionOnly: { category: 'Pokemon', collectionOnly: true, attacks: [{ name: 'Not Ready', cost: [], costComplete: true }] },
+    memoryLight: { category: 'Trainer', subType: 'Tool', playableEffectCardId: 't_a4a_memory_light' }
   };
   const getAvailableAttacks = new Function('CARD_MAP',
     'return ({' + helperSource + '}).getAvailableAttacks;')(CARD_MAP);
   const mockBattle = {
     p: { active: { cardId: 'evolved' }, bench: [{ cardId: 'celebi' }] },
-    o: { active: null, bench: [] }
+    o: { active: null, bench: [] },
+    getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || {}; }
   };
   const evolvedInstance = {
     cardId: 'evolved',
@@ -60,18 +66,40 @@ const assert = require('node:assert/strict');
 
   const withoutOwnCelebi = getAvailableAttacks.call({
     p: { active: { cardId: 'evolved' }, bench: [] },
-    o: { active: { cardId: 'celebi' }, bench: [] }
+    o: { active: { cardId: 'celebi' }, bench: [] },
+    getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || {}; }
   }, evolvedInstance, 'player');
   assert.deepEqual(withoutOwnCelebi.map(entry => entry.attack.name), ['Now'],
     'the opponent’s Time Recall must not enable the player’s previous-evolution attacks');
 
   const ownCelebiActive = getAvailableAttacks.call({
     p: { active: { cardId: 'celebi' }, bench: [] },
-    o: { active: null, bench: [] }
+    o: { active: null, bench: [] },
+    getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || {}; }
   }, evolvedInstance, 'player');
   assert.equal(ownCelebiActive.length, 3,
     'Time Recall works while Celebi is in the Active Spot as well as on the Bench');
 
+  const memoryLightHolder = { ...evolvedInstance, tool: 'memoryLight' };
+  const withoutCelebiButHoldingMemoryLight = getAvailableAttacks.call({
+    p: { active: memoryLightHolder, bench: [] },
+    o: { active: null, bench: [] },
+    getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || {}; }
+  }, memoryLightHolder, 'player');
+  assert.equal(withoutCelebiButHoldingMemoryLight.length, 3,
+    'Memory Light must grant previous-evolution attacks to its attached evolved Pokémon without requiring Celebi');
+
+  const untooledPokemon = { ...evolvedInstance, tool: null };
+  const withoutLightOrCelebi = getAvailableAttacks.call({
+    p: { active: untooledPokemon, bench: [] },
+    o: { active: null, bench: [] },
+    getPokemonAbilityEffect(inst) { return CARD_MAP[inst?.cardId]?.ability?.genericEffect || {}; }
+  }, untooledPokemon, 'player');
+  assert.equal(withoutLightOrCelebi.length, 1,
+    'Memory Light must not grant previous-evolution attacks to other Pokémon');
+
+  assert.ok(html.includes("CARD_MAP[s.active?.tool]?.playableEffectCardId==='t_a4a_memory_light'"),
+    'attack execution must re-check that Memory Light is still attached to the Active Pokémon');
   assert.match(html, /timeRecallSourceCardId/,
     'selected previous attacks must retain their source print through target-choice resolution');
   assert.match(html, /s\.active\.under\.some\(id=>String\(id\)===selectedTimeRecallSourceId\)/,

@@ -148,6 +148,57 @@ function loadPlayabilityGate(html) {
   return new Function(html.slice(start, end) + '; return canUnlockSupplementalPokemon;')();
 }
 
+
+function auditTrainerEffectPrints(html, testSource) {
+  const match = html.match(/const trainerEffectIds=\{([^}]+)\};/);
+  if (!match) throw new Error('Exact-print Trainer effect ID registry was not found in the patched production HTML.');
+  const effectIds = Object.fromEntries(
+    [...match[1].matchAll(/['"]([A-Z0-9-]+)['"]\s*:\s*['"]([^'"]+)['"]/g)]
+      .map(entry => [entry[1], entry[2]])
+  );
+  const handlers = {
+    t_a4_elemental_switch: ['beginA4ElementalSwitch', 'resolveA4ElementalSwitch'],
+    t_a4_squirtle_sprinkler: ['resolveA4SquirtleSprinkler'],
+    t_a4_steel_apron: ['playPokemonTool', 'attackDamageAfterDefenses', 'applySpecialCondition'],
+    t_a4_dark_pendant: ['resolveA4DarkPendant'],
+    t_a4_rescue_scarf: ['resolveKnockoutBatch', 'a4_rescue_scarf'],
+    t_a4_itsuki: ['resolveA4TrainerSupporter', 'rollCoin'],
+    t_a4_kotone: ['resolveA4TrainerSupporter', 'resolveA4Kotone'],
+    t_a4_silver: ['resolveA4TrainerSupporter', 'resolveA4SilverChoice', 'a4_silver_reveal'],
+    t_a4_fisherman: ['resolveA4TrainerSupporter', 'resolveA4Fisherman'],
+    t_a4_mikan: ['resolveA4TrainerSupporter', 'resolveA4Mikan'],
+    t_a4_mountain_man: ['resolveA4TrainerSupporter', 'beginA4MountainMan', 'finishA4MountainMan']
+  };
+  const alternatePairs = {
+    'A4-196': 'A4-156', 'A4-197': 'A4-157', 'A4-198': 'A4-158',
+    'A4-199': 'A4-159', 'A4-200': 'A4-160', 'A4-201': 'A4-161'
+  };
+  const exactPrintIds = [
+    'A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158',
+    'A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201'
+  ];
+  return exactPrintIds.map(printId => {
+    const effectId = effectIds[printId] || null;
+    const requiredHandlers = effectId ? (handlers[effectId] || []) : [];
+    const missingHandlers = requiredHandlers.filter(handler => !html.includes(handler));
+    const exactDispatchTest = testSource.includes('const exactPrintDispatchCases=[') &&
+      testSource.includes("['" + printId + "','" + String(effectId || '') + "',");
+    const runtimeReady = !!effectId && requiredHandlers.length > 0 &&
+      missingHandlers.length === 0 &&
+      html.includes('A4 Trainer effects runtime v1') &&
+      exactDispatchTest;
+    return {
+      id: printId,
+      effectId,
+      alternateOf: alternatePairs[printId] || null,
+      requiredHandlers,
+      missingHandlers,
+      exactDispatchTest,
+      runtimeReady
+    };
+  });
+}
+
 function emptyPlayabilitySummary() {
   return {
     pokemonPrints: 0,
@@ -316,7 +367,9 @@ async function main() {
   const parsers = loadParsers(html);
   const canUnlock = loadPlayabilityGate(html);
   const codes = getSetCodes(html);
+  const trainerEffectPrints = auditTrainerEffectPrints(html, fs.readFileSync(path.resolve(__dirname, '..', 'tests/a4-trainer-effects-runtime-regression.js'), 'utf8'));
   const report = {
+    trainerEffectPrints,
     source: BASE,
     generatedAt: new Date().toISOString(),
     sets: [],
@@ -368,6 +421,7 @@ async function main() {
   console.log('Unparsed Ability candidates: ' + abilityCount);
   console.log('Unique candidate card IDs: ' + uniqueCards.size);
   console.log('Pokemon print records: ' + report.playability.pokemonPrints);
+  console.log('A4 Trainer exact-print runtime mappings ready: ' + trainerEffectPrints.filter(item => item.runtimeReady).length + '/' + trainerEffectPrints.length);
   console.log('Complete gameplay fields: ' + report.playability.completeGameplayFields);
   console.log('Eligible ignoring Japanese print conflicts (upper bound): ' + report.playability.eligibleIgnoringJapaneseConflicts);
   console.log('First blocking gate: ' + JSON.stringify(report.playability.blockedByFirstGate));

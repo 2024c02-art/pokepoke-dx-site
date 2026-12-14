@@ -3745,6 +3745,239 @@
         "gameplayReuse": "Complete Japanese gameplay fingerprint matches A4A-023; production attack tests execute using this print's own catalogue/runtime ID."
       },
       "gameplayInheritedFromPrint": "A4A-023"
+    },
+    {
+      "printId": "A4-151",
+      "reviewed": true,
+      "reviewedAt": "2026-12-14",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_elemental_switch",
+      "coveredEffects": [
+        "trainer:item:炎・水・雷エネルギーをベンチから自分のバトルポケモンへ1個移動",
+        "targeting:移動元のベンチポケモンと対象エネルギーを選択",
+        "runtime:プレイヤー側・CPU側の本番execTrainer処理"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/151/high.webp",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/A4-151",
+        "gameplaySource": "A4 Trainer production runtime; exact print-to-effect mapping t_a4_elemental_switch and production execTrainer regression",
+        "ciRun": "49292006560",
+        "ciCommit": "067b7e37ef94464d8f46d355c595f6942a4f6983"
+      }
+    },
+    {
+      "printId": "A4-153",
+      "reviewed": true,
+      "reviewedAt": "2026-12-14",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_steel_apron",
+      "coveredEffects": [
+        "trainer:tool:鋼ポケモンへの装着制限",
+        "status:装着時の特殊状態回復と以後の特殊状態無効化",
+        "damage:相手のポケモンのワザによるダメージを10軽減",
+        "runtime:本番Tool装着・ダメージ・特殊状態処理"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/153/high.webp",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/A4-153",
+        "gameplaySource": "A4 Trainer production runtime; exact print-to-effect mapping t_a4_steel_apron and production battle regressions",
+        "ciRun": "49292006560",
+        "ciCommit": "067b7e37ef94464d8f46d355c595f6942a4f6983"
+      }
+    },
+    {
+      "printId": "A4-154",
+      "reviewed": true,
+      "reviewedAt": "2026-12-14",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_dark_pendant",
+      "coveredEffects": [
+        "trainer:tool:悪ポケモンへの装着制限",
+        "trigger:バトル場で相手のポケモンのワザによる正のダメージを受けた場合のみ発動",
+        "hand:相手の手札からランダムに1枚を公開して山札へ戻す",
+        "runtime:通常・選択対象・ランダム対象のダメージ経路と1回制限"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/154/high.webp",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/A4-154",
+        "gameplaySource": "A4 Trainer production runtime; exact print-to-effect mapping t_a4_dark_pendant and Active attack-damage trigger regressions",
+        "ciRun": "49292006560",
+        "ciCommit": "067b7e37ef94464d8f46d355c595f6942a4f6983"
+      }
+    },
+    {
+      "printId": "A4-155",
+      "reviewed": true,
+      "reviewedAt": "2026-12-14",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_rescue_scarf",
+      "coveredEffects": [
+        "trainer:tool:きぜつ時にレスキュースカーフを確認",
+        "knockout:相手のポケモンのワザのダメージによるきぜつ時のみ回収",
+        "hand:対象ポケモンと進化カードをトラッシュせず手札へ戻す",
+        "guard:ダメージ以外の直接きぜつでは発動しない",
+        "runtime:プレイヤー側・CPU側・オンライン手札同期の回帰"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/155/high.webp",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/A4-155",
+        "gameplaySource": "A4 Trainer production runtime; exact print-to-effect mapping t_a4_rescue_scarf and attack-damage Knock Out regressions",
+        "ciRun": "49292006560",
+        "ciCommit": "067b7e37ef94464d8f46d355c595f6942a4f6983"
+      }
+    },
+    {
+      "printId": "A4-156",
+      "reviewed": true,
+      "reviewedAt": "2026-12-14",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_itsuki",
+      "coveredEffects": [
+        "trainer:supporter:この番に次に投げるコイン1回を必ずオモテにする",
+        "coin:ワザ・特性・トレーナーズからのコイントスで共通適用",
+        "runtime:プレイヤー側・CPU側のコイン処理"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/156/high.webp",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/A4-156",
+        "gameplaySource": "A4 Trainer production runtime; exact print-to-effect mapping t_a4_itsuki and shared coin-resolution regressions",
+        "ciRun": "49292006560",
+        "ciCommit": "067b7e37ef94464d8f46d355c595f6942a4f6983"
+      }
+    },
+    {
+      "printId": "A4-157",
+      "reviewed": true,
+      "reviewedAt": "2026-12-14",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_kotone",
+      "coveredEffects": [
+        "trainer:supporter:ダメージを受けている自分のバトルポケモンをベンチと入れ替える",
+        "targeting:交代先のベンチポケモンを選択",
+        "status:交代時に元バトルポケモンの特殊状態を解除",
+        "runtime:プレイヤー側・CPU側・オンライン同期の回帰"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/157/high.webp",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/A4-157",
+        "gameplaySource": "A4 Trainer production runtime; exact print-to-effect mapping t_a4_kotone and damaged-Active switch regressions",
+        "ciRun": "49292006560",
+        "ciCommit": "067b7e37ef94464d8f46d355c595f6942a4f6983"
+      }
+    },
+    {
+      "printId": "A4-160",
+      "reviewed": true,
+      "reviewedAt": "2026-12-14",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_mikan",
+      "coveredEffects": [
+        "trainer:supporter:次の相手の番に自分のハガネール・エアームドexが受ける相手のワザのダメージを50軽減",
+        "targeting:指定2種の自分のポケモンのみ",
+        "duration:次の相手の番だけ有効",
+        "runtime:相手ターン限定・対象・期限の回帰"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/160/high.webp",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/A4-160",
+        "gameplaySource": "A4 Trainer production runtime; exact print-to-effect mapping t_a4_mikan and opponent-turn damage-reduction regressions",
+        "ciRun": "49292006560",
+        "ciCommit": "067b7e37ef94464d8f46d355c595f6942a4f6983"
+      }
+    },
+    {
+      "printId": "A4-161",
+      "reviewed": true,
+      "reviewedAt": "2026-12-14",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_mountain_man",
+      "coveredEffects": [
+        "trainer:supporter:場の闘ポケモンの数だけ山札上を確認",
+        "deck:確認したカードを任意の順序に並べ替えて山札上へ戻す",
+        "targeting:確認枚数を自分の闘ポケモン数と山札枚数の小さい方に制限",
+        "runtime:選択順序と確定処理の回帰"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/161/high.webp",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/A4-161",
+        "gameplaySource": "A4 Trainer production runtime; exact print-to-effect mapping t_a4_mountain_man and top-deck ordering regressions",
+        "ciRun": "49292006560",
+        "ciCommit": "067b7e37ef94464d8f46d355c595f6942a4f6983"
+      }
+    },
+    {
+      "printId": "A4-196",
+      "reviewed": true,
+      "reviewedAt": "2026-12-14",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_itsuki",
+      "coveredEffects": [
+        "trainer:supporter:この番に次に投げるコイン1回を必ずオモテにする",
+        "coin:ワザ・特性・トレーナーズからのコイントスで共通適用",
+        "reprint:別イラストA4-196の独立したprint IDと効果IDの照合",
+        "runtime:プレイヤー側・CPU側のコイン処理"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4/196/high.webp",
+        "independentJapaneseReference": "https://www.pokemontcgpocket.app/ja/card/A4-196",
+        "gameplaySource": "A4 Trainer production runtime; exact alternate print-to-effect mapping t_a4_itsuki and print-specific dispatch regression",
+        "ciRun": "49292006560",
+        "ciCommit": "067b7e37ef94464d8f46d355c595f6942a4f6983"
+      }
     }
   ]
 }

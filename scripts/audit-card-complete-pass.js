@@ -76,9 +76,20 @@ function hasDirectGameplayEvidence(id, gameplayById, candidatesById) {
   const parserCandidates = candidatesById.get(normalizeId(id)) || gameplay?.parserCandidates || [];
   return !!gameplay && gameplay.eligible === true && parserCandidates.length === 0;
 }
-function resolveGameplayEvidence(entry, id, context) {
+function resolveGameplayEvidence(entry, id, context, cardKind) {
   if (!entry) return { ready: false, source: null, inheritedFrom: null, reason: null };
   if (!entry.gameplayInheritedFromPrint) {
+    if (cardKind === 'trainer') {
+      const trainerRuntime = context.trainerEffectById.get(normalizeId(id));
+      const direct = !!trainerRuntime && trainerRuntime.runtimeReady === true &&
+        entry.trainerEffectId === trainerRuntime.effectId;
+      return {
+        ready: direct,
+        source: direct ? 'direct-trainer-runtime-audit' : null,
+        inheritedFrom: null,
+        reason: direct ? null : 'trainer-runtime-mapping-or-exact-effect-id-not-confirmed'
+      };
+    }
     const direct = hasDirectGameplayEvidence(id, context.gameplayById, context.candidatesById);
     return {
       ready: direct,
@@ -168,6 +179,7 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
   const trainerGaps = new Map((japanese.trainerEffectTextGaps || [])
     .map(item => [normalizeId(item.id), item]));
   const gameplayById = new Map(effects.playabilityCards.map(item => [normalizeId(item.id), item]));
+  const trainerEffectById = new Map((effects.trainerEffectPrints || []).map(item => [normalizeId(item.id), item]));
   const candidatesById = new Map();
   for (const candidate of effects.candidates || []) {
     const id = normalizeId(candidate.id);
@@ -204,6 +216,7 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
     const gameplay = gameplayById.get(id) || null;
     const parserCandidates = candidatesById.get(id) || gameplay?.parserCandidates || [];
     const manifestEntry = manifestEntries.get(id);
+    const trainerRuntime = trainerEffectById.get(id) || null;
     const gameplayEvidence = resolveGameplayEvidence(manifestEntry, id, {
       catalogueIds: catalogueIdSet,
       pokemonIds,
@@ -211,22 +224,31 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
       missingDetails,
       incompletePokemon,
       gameplayById,
+      trainerEffectById,
       candidatesById,
       manifestEntries,
       testByPath
-    });
+    }, cardKind);
     const gameplayReady = gameplayEvidence.ready;
     const refs = testReferences.get(id) || [];
-    const manifest = validateManifestEntry(
+    let manifest = validateManifestEntry(
       manifestEntry, id, testByPath, fieldReady, gameplayReady
     );
+    if (manifest.valid && cardKind === 'trainer' && manifestEntry.trainerEffectId !== trainerRuntime?.effectId) {
+      manifest = { valid: false, reason: 'trainer-effect-id-does-not-match-production-runtime-map' };
+    }
 
     const exactPrintStatus = manifest.valid ? 'pass' :
       fieldReady ? 'fields-complete-but-exact-print-not-reviewed' :
       fieldGaps.length ? 'missing-required-fields' : 'not-classified-or-not-audited';
 
     let gameplayStatus = 'not-in-gameplay-audit';
-    if (gameplay) {
+    if (cardKind === 'trainer') {
+      if (!trainerRuntime) gameplayStatus = 'not-in-trainer-runtime-audit';
+      else if (!trainerRuntime.runtimeReady) gameplayStatus = 'trainer-runtime-mapping-or-regression-incomplete';
+      else if (!gameplayEvidence.ready) gameplayStatus = 'trainer-runtime-ready-needs-reviewed-manifest';
+      else gameplayStatus = 'trainer-runtime-reviewed-needs-exact-print-manifest';
+    } else if (gameplay) {
       if (!gameplay.eligible) gameplayStatus = 'blocked-by-gameplay-audit';
       else if (parserCandidates.length) gameplayStatus = 'parser-candidate-needs-runtime-review';
       else gameplayStatus = 'upper-bound-eligible-needs-runtime-confirmation';
@@ -245,6 +267,8 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
       gameplay: {
         status: manifest.valid ? 'pass' : gameplayStatus,
         eligibleUpperBound: gameplay?.eligible === true,
+        trainerRuntimeReady: cardKind === 'trainer' && trainerRuntime?.runtimeReady === true,
+        trainerEffectId: trainerRuntime?.effectId || null,
         implementationSource: manifest.valid ? gameplayEvidence.source : null,
         inheritedFromPrint: manifest.valid ? gameplayEvidence.inheritedFrom : null,
         parserCandidateCount: parserCandidates.length,
@@ -273,6 +297,8 @@ function buildReport(japanese, effects, testFiles, coverageManifest, commitSha =
       card.exactPrintData.status !== 'pass' &&
       card.exactPrintData.status !== 'fields-complete-but-exact-print-not-reviewed'),
     gameplayUpperBoundEligible: countBy(card => card.gameplay.eligibleUpperBound),
+    trainerRuntimeReadyPrints: countBy(card => card.gameplay.trainerRuntimeReady),
+    trainerRuntimePrintRecords: trainerEffectById.size,
     gameplayVerifiedByReprintInheritance: countBy(card => card.gameplay.implementationSource === 'verified-reprint-inheritance'),
     gameplayNotConfirmedOrBlocked: countBy(card => card.gameplay.status !== 'pass'),
     cardsWithTestFileIdReferences: countBy(card => card.battleRegression.testFileReferences.length > 0),
