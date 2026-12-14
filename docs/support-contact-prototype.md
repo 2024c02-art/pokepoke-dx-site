@@ -5,6 +5,7 @@
 ### ユーザー画面
 
 - `/support/` に問い合わせ画面の試作を配置
+- `/support/admin/` に管理者コンソールを配置（API連携には管理者JWTが必要）
 - 専属サポートAI名：`三年間補欠でした`
 - ユーザー提供アイコンを `assets/support-ai-avatar.jpg.b64` に保存し、表示時にJPEGとして読み込む
 - 問い合わせ種類：不具合報告・改善要望・質問・その他
@@ -47,7 +48,7 @@ Cloudflare Pages Functions の以下のAPIを追加した。
 
 ### 1. D1データベース
 
-Cloudflare Dashboard の Pages プロジェクト `pokepoke-dx-site` で、Functions の D1 Database binding を追加する。
+Cloudflare Dashboard の Pages プロジェクト `pokepoke-dx-site` で、Settings → Bindings → Add → D1 database bindings からD1 Database bindingを追加する。Variable nameは `SUPPORT_DB` とする。設定後にPagesプロジェクトを再デプロイする。
 
 - Variable name / Binding name：`SUPPORT_DB`
 - Database：問い合わせ用のD1データベース
@@ -83,11 +84,12 @@ Pages の Production と Preview の必要な環境それぞれに、Secret `SUP
 
 管理者には `role: "admin"` を発行する。ユーザーが送信した任意の値やlocalStorageの値からroleを決めてはならない。JWT発行元とPages Functionsは同じHS256シークレットを安全に共有するか、別途公開鍵方式の検証へ変更する必要がある。
 
-ログイン機能との統合が完了するまで、問い合わせUIはローカル試作のままにし、サーバーAPIをユーザー向け本番窓口として案内しないこと。
+ログイン機能との統合が完了するまで、サーバーAPIは未接続のままとし、サーバーAPIをユーザー向け本番窓口として案内しないこと。画面には `window.PDX_SUPPORT_AUTH.getAccessToken()` を提供する認証連携が必要。トークンをlocalStorageへ保存する実装にはしない。
 
 ## まだ未実装の本番機能
 
 - `/support/` 画面とJWT/APIの接続
+- `/support/admin/` の管理者コンソールとJWTプロバイダーの接続
 - 実ログイン・サーバーセッション発行
 - AI回答生成サービスと知識データ検索
 - AIが対応困難と判断した場合の管理者引き継ぎワーカー
