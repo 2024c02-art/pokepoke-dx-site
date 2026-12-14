@@ -472,8 +472,10 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
     showAuthPanel();
     try {
       const session = await authProvider.getSession(true);
+      $('support-auth-register').disabled = session.registrationEnabled !== true;
       if (session.authenticated) await enterServerMode(session);
-      else showAuthMessage('ユーザー名とパスワードでログインしてください。', false);
+      else if (session.registrationEnabled === true) showAuthMessage('ユーザー名とパスワードでログインしてください。', false);
+      else showAuthMessage('新規登録は現在停止中です。登録が開始されるまでログインをご利用ください。', false);
     } catch (error) {
       showAuthMessage(error.message + ' D1・認証シークレット・登録設定が必要です。');
     }
