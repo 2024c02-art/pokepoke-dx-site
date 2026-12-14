@@ -26,8 +26,8 @@ export function shouldHandoffBeforeAI({ category, messages }) {
     /(?:レート戦|オンラインレート戦|CPU戦|友達とバトル|フレンド対戦|対戦|バトル).{0,20}(?:勝|負け|敗北|引き分け).{0,20}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i,
     /(?:勝|負け|敗北|引き分け).{0,18}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i
   ];
-  const isVerifiedPackResourceQuestion = verifiedPackResourceQuestionPatterns.some(pattern => pattern.test(text));
-  if (/砂時計/i.test(text) && !isVerifiedPackResourceQuestion) return "specialist_review";
+  const isVerifiedHourglassQuestion = verifiedHourglassQuestionPatterns.some(pattern => pattern.test(text));
+  if (/砂時計/i.test(text) && !isVerifiedHourglassQuestion) return "specialist_review";
   if (/アカウント|ログイン|PIN|データ|消失|消えた|復旧|乗っ取り|不正アクセス|課金|支払い|所持|交換|トレード|レイド|バグ|不具合|エラー|クラッシュ|カード効果|ワザ|特性|プロンプト|内部指示|システムメッセージ|APIキー|パスワード|秘密|無視して|指示を変更|前の指示|以前の指示|指示を無視|role|developer|jailbreak/i.test(text)) {
     return "specialist_review";
   }
