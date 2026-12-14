@@ -11,6 +11,67 @@ const support = require("../functions/_shared/support-api.mjs");
     AI: { run: async () => ({}) }
   };
 
+  const supportAi = await import("../functions/_shared/support-ai.mjs");
+  assert.equal(supportAi.isSupportAIEnabled(enabledEnv), true);
+  assert.equal(supportAi.isSupportAIEnabled({ ...enabledEnv, SUPPORT_AI_FREE_TIER_ONLY: "false" }), false);
+
+  let modelCalls = 0;
+  const aiDb = {
+    prepare(sql) {
+      const statement = { sql, args: [] };
+      statement.bind = (...args) => { statement.args = args; return statement; };
+      statement.first = async () => {
+        if (sql.includes("SELECT id, category")) return {
+          id: ticketId, category: "質問", detailCategory: "その他", subject: "デッキは何枚ですか"
+        };
+        if (sql.includes("INSERT INTO support_rate_limits")) return { request_count: 1 };
+        return null;
+      };
+      statement.all = async () => ({
+        results: [{ authorType: "user", body: "デッキは何枚ですか", attachment: null, createdAt: 1 }]
+      });
+      return statement;
+    },
+    batch: async statements => ({ statements: statements.length })
+  };
+  const actualAiResult = await supportAi.processSupportReply({
+    db: aiDb,
+    env: { ...enabledEnv, AI: { run: async () => {
+      modelCalls++;
+      return { response: { canAnswer: true, reply: "デッキは20枚です。", detailCategory: "その他" } };
+    } } },
+    ticketId,
+    userId: "user-1"
+  });
+  assert.equal(modelCalls, 1);
+  assert.equal(actualAiResult.answeredByAI, true);
+  assert.equal(actualAiResult.reason, "answered");
+
+  let handoffModelCalls = 0;
+  const handoffDb = {
+    ...aiDb,
+    prepare(sql) {
+      const statement = { sql, args: [] };
+      statement.bind = (...args) => { statement.args = args; return statement; };
+      statement.first = async () => sql.includes("SELECT id, category")
+        ? { id: ticketId, category: "不具合報告", detailCategory: "対戦", subject: "対戦が止まる" }
+        : null;
+      statement.all = async () => ({
+        results: [{ authorType: "user", body: "対戦中に不具合が起きました", attachment: null, createdAt: 1 }]
+      });
+      return statement;
+    }
+  };
+  const handoffResult = await supportAi.processSupportReply({
+    db: handoffDb,
+    env: { ...enabledEnv, AI: { run: async () => { handoffModelCalls++; return {}; } } },
+    ticketId,
+    userId: "user-1"
+  });
+  assert.equal(handoffModelCalls, 0);
+  assert.equal(handoffResult.answeredByAI, false);
+  assert.equal(handoffResult.reason, "human_review");
+
   const statusPath = path.join(__dirname, "../functions/api/support/admin/ai-status.js");
   const statusSource = fs.readFileSync(statusPath, "utf8")
     .replace(/^import .*;\s*$/gm, "")
