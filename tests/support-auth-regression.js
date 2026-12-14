@@ -340,6 +340,43 @@ globalThis.btoa = globalThis.btoa || (value => Buffer.from(value, "binary").toSt
   });
   assert.equal(secondBootstrap.status, 409);
 
+
+  // A failed first-admin database write must record only the failing stage, never credentials.
+  const failingAdminDb = {
+    prepare(sql) {
+      const statement = { sql, args: [] };
+      statement.bind = (...args) => { statement.args = args; return statement; };
+      statement.first = async () => {
+        if (sql.includes("INSERT INTO support_rate_limits")) return { request_count: 1 };
+        return null;
+      };
+      statement.run = async () => {
+        if (sql.includes("INSERT INTO support_auth_users")) throw new Error("simulated D1 write failure");
+        return { meta: { changes: 1 } };
+      };
+      return statement;
+    }
+  };
+  const diagnosticLogs = [];
+  const originalConsoleError = console.error;
+  console.error = (...args) => diagnosticLogs.push(args);
+  let failedBootstrap;
+  try {
+    failedBootstrap = await runBootstrapAdmin({
+      request: bootstrapRequest({ username: "diagnostic_admin", password, bootstrapSecret }),
+      env: { ...adminEnv, SUPPORT_DB: failingAdminDb }
+    });
+  } finally {
+    console.error = originalConsoleError;
+  }
+  assert.equal(failedBootstrap.status, 503);
+  assert.equal(diagnosticLogs.length, 1);
+  assert.equal(diagnosticLogs[0][0], "[support-admin-bootstrap] operation failed");
+  assert.equal(diagnosticLogs[0][1].stage, "insert_admin");
+  assert.equal(JSON.stringify(diagnosticLogs).includes(password), false);
+  assert.equal(JSON.stringify(diagnosticLogs).includes(bootstrapSecret), false);
+  assert.equal(JSON.stringify(diagnosticLogs).includes("diagnostic_admin"), false);
+
   console.log("support auth regression: PASS");
 })().catch(error => {
   console.error(error);
