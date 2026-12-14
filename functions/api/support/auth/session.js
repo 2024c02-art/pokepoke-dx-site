@@ -8,6 +8,7 @@ export async function onRequestGet({ request, env }) {
     const admin = await db.prepare("SELECT id FROM support_auth_users WHERE role = 'admin' AND disabled_at IS NULL LIMIT 1").first();
     return authJson({
       authenticated: false,
+      registrationEnabled: env?.SUPPORT_AUTH_REGISTRATION_ENABLED === "true",
       adminBootstrapAvailable: !!env?.SUPPORT_ADMIN_BOOTSTRAP_SECRET && !admin
     });
   }
@@ -17,6 +18,7 @@ export async function onRequestGet({ request, env }) {
       const admin = await db.prepare("SELECT id FROM support_auth_users WHERE role = 'admin' AND disabled_at IS NULL LIMIT 1").first();
       return authJson({
         authenticated: false,
+        registrationEnabled: env?.SUPPORT_AUTH_REGISTRATION_ENABLED === "true",
         adminBootstrapAvailable: !!env?.SUPPORT_ADMIN_BOOTSTRAP_SECRET && !admin
       }, 200, { "Set-Cookie": clearSupportSessionCookie() });
     }
