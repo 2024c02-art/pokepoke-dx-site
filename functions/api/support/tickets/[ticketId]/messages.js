@@ -2,6 +2,7 @@ import {
   cleanText, consumeRateLimit, fail, getDatabase, isSameOrigin, json,
   mapInputError, readJson, requireSession, validateAttachment, isValidTicketId
 } from "../../../../_shared/support-api.mjs";
+import { processSupportReply } from "../../../../_shared/support-ai.mjs";
 
 export async function onRequestPost({ request, env, params }) {
   if (!isSameOrigin(request)) return fail("origin_rejected", "この送信元からは受け付けられません。", 403);
@@ -35,10 +36,18 @@ export async function onRequestPost({ request, env, params }) {
         "VALUES (?, ?, 'user', ?, ?, ?, ?)"
       ).bind(crypto.randomUUID(), ticketId, session.userId, body, attachment, now),
       db.prepare(
-        "UPDATE support_tickets SET status = 'awaiting_ai', admin_unread = 1, updated_at = ? WHERE id = ? AND user_id = ?"
-      ).bind(now, ticketId, session.userId)
+        "UPDATE support_tickets SET status = ?, admin_unread = 1, updated_at = ? WHERE id = ? AND user_id = ?"
+      ).bind(ticket.status === "awaiting_admin" ? "awaiting_admin" : "awaiting_ai", now, ticketId, session.userId)
     ]);
-    return json({ accepted: true, status: "awaiting_ai" }, 201);
+
+    // Once a ticket has been escalated, keep all follow-up messages in the
+    // admin queue instead of restarting automated responses.
+    if (ticket.status === "awaiting_admin") {
+      return json({ accepted: true, status: "awaiting_admin", handedOff: true }, 201);
+    }
+
+    const triage = await processSupportReply({ db, env, ticketId, userId: session.userId });
+    return json({ accepted: true, status: triage.status, answeredByAI: triage.answeredByAI }, 201);
   } catch (error) {
     return fail("support_storage_error", "追加メッセージを保存できませんでした。", 503);
   }
