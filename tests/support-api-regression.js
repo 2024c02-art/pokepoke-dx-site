@@ -160,16 +160,18 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   assert.deepEqual(safeAuto.result, { status: "answered", answeredByAI: true });
   assert.equal(safeAuto.batchCalls.length, 1);
 
+  let plannedHandoffAiCalls = 0;
   const plannedHandoffWhileAIEnabled = await runSupportReply({
     category: "不具合報告",
     messages: [{ authorType: "user", body: "バグが発生しています", attachment: null, createdAt: now }],
     env: {
       SUPPORT_AI_ENABLED: "true",
       SUPPORT_AI_FREE_TIER_ONLY: "true",
-      AI: { run: async () => { throw new Error("bug reports must be routed to an operator, not AI"); } }
+      AI: { run: async () => { plannedHandoffAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
   assert.deepEqual(plannedHandoffWhileAIEnabled.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.equal(plannedHandoffAiCalls, 0);
   assert.match(plannedHandoffWhileAIEnabled.batchCalls[0][0].args[2], /運営担当者に引き継ぎました/);
 
   const aiDisabled = await runSupportReply({
@@ -178,55 +180,65 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   });
   assert.deepEqual(aiDisabled.result, { status: "awaiting_admin", answeredByAI: false });
 
+  let generalOptInAiCalls = 0;
   const generalAIOptInMissing = await runSupportReply({
     messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
     env: {
       SUPPORT_AI_FREE_TIER_ONLY: "true",
-      AI: { run: async () => { throw new Error("AI must stay disabled without the general opt-in"); } }
+      AI: { run: async () => { generalOptInAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
   assert.deepEqual(generalAIOptInMissing.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.equal(generalOptInAiCalls, 0);
 
+  let freeTierOptInAiCalls = 0;
   const freeTierOptInMissing = await runSupportReply({
     messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
     env: {
       SUPPORT_AI_ENABLED: "true",
-      AI: { run: async () => { throw new Error("AI must stay disabled without free-tier-only opt-in"); } }
+      AI: { run: async () => { freeTierOptInAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
   assert.deepEqual(freeTierOptInMissing.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.equal(freeTierOptInAiCalls, 0);
 
+  let dailyCapAiCalls = 0;
   const freeTierDailyCapReached = await runSupportReply({
     messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
     rateLimitCount: 6,
     env: {
       SUPPORT_AI_ENABLED: "true",
       SUPPORT_AI_FREE_TIER_ONLY: "true",
-      AI: { run: async () => { throw new Error("AI must not run after the daily free-tier cap"); } }
+      AI: { run: async () => { dailyCapAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
   assert.deepEqual(freeTierDailyCapReached.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.equal(dailyCapAiCalls, 0);
 
+  let budgetStoreFailureAiCalls = 0;
   const freeTierLimitStoreFailure = await runSupportReply({
     messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
     rateLimitFailure: true,
     env: {
       SUPPORT_AI_ENABLED: "true",
       SUPPORT_AI_FREE_TIER_ONLY: "true",
-      AI: { run: async () => { throw new Error("AI must not run when free-tier budget tracking fails"); } }
+      AI: { run: async () => { budgetStoreFailureAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
   assert.deepEqual(freeTierLimitStoreFailure.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.equal(budgetStoreFailureAiCalls, 0);
 
+  let unknownTopicAiCalls = 0;
   const unknownQuestion = await runSupportReply({
     messages: [{ authorType: "user", body: "このカードのワザは何ダメージですか？", attachment: null, createdAt: now }],
     env: {
       SUPPORT_AI_ENABLED: "true",
       SUPPORT_AI_FREE_TIER_ONLY: "true",
-      AI: { run: async () => { throw new Error("should not be called for unknown topics"); } }
+      AI: { run: async () => { unknownTopicAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
   assert.deepEqual(unknownQuestion.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.equal(unknownTopicAiCalls, 0);
 
   const fs = require("node:fs");
   const path = require("node:path");
