@@ -162,7 +162,7 @@ globalThis.btoa = globalThis.btoa || (value => Buffer.from(value, "binary").toSt
   assert.equal(supportPage.includes('../assets/support-auth.js'), true);
   assert.equal(supportPage.includes('id="support-auth-panel"'), true);
   assert.equal(supportPage.includes('id="support-new-ticket"'), true);
-  assert.equal(supportPage.includes("$('support-new-ticket').addEventListener"), true);
+  assert.equal(supportPage.includes("$('support-new-ticket').addEventListener"), true);\n  assert.match(supportPage, /\\.hidden\\s*\\{\\s*display:\\s*none\\s*!important/);\n  assert.match(supportPage, /\\.form-view\\.flex,\\.detail\\.flex\\s*\\{\\s*display:\\s*flex/);\n  assert.match(supportPage, /function newTicket\\(\\)\\s*\\{\\s*selectedId = '';\\s*\\$\\('support-new-ticket'\\)\\.style\\.display = 'flex'/);
   assert.equal(adminPage.includes('../../assets/support-auth.js'), true);
   assert.equal(adminPage.includes('id="admin-bootstrap-form"'), true);
   assert.equal(adminPage.includes("session.user?.role !== 'admin'"), true);
