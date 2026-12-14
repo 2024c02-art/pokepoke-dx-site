@@ -162,6 +162,45 @@ globalThis.btoa = globalThis.btoa || (value => Buffer.from(value, "binary").toSt
   assert.equal(adminPage.includes('id="admin-bootstrap-form"'), true);
   assert.equal(adminPage.includes("session.user?.role !== 'admin'"), true);
 
+  const sessionSource = fs.readFileSync(path.join(root, "functions/api/support/auth/session.js"), "utf8")
+    .replace(/^import .*;\\s*$/gm, "")
+    .replace("export async function onRequestGet", "async function onRequestGet") + "\\nreturn onRequestGet;";
+  const runSessionGet = new Function(
+    "getDatabase", "authFail", "authJson", "clearSupportSessionCookie",
+    "findSupportCookieSession", "issueSupportAccessToken", "readSessionCookie",
+    sessionSource
+  )(
+    support.getDatabase, auth.authFail, auth.authJson, auth.clearSupportSessionCookie,
+    auth.findSupportCookieSession, auth.issueSupportAccessToken, auth.readSessionCookie
+  );
+  const missingTableDb = {
+    prepare() {
+      return { first: async () => { throw new Error("no such table: support_auth_users"); } };
+    }
+  };
+  const setupFailure = await runSessionGet({
+    request: new Request("https://site.example/api/support/auth/session"),
+    env: { SUPPORT_DB: missingTableDb }
+  });
+  assert.equal(setupFailure.status, 503);
+  assert.equal((await setupFailure.json()).error.code, "support_auth_error");
+
+  const emptyAuthDb = {
+    prepare() {
+      return { first: async () => null };
+    }
+  };
+  const anonymousSession = await runSessionGet({
+    request: new Request("https://site.example/api/support/auth/session"),
+    env: { SUPPORT_DB: emptyAuthDb, SUPPORT_AUTH_REGISTRATION_ENABLED: "true" }
+  });
+  assert.equal(anonymousSession.status, 200);
+  assert.deepEqual(await anonymousSession.json(), {
+    authenticated: false,
+    registrationEnabled: true,
+    adminBootstrapAvailable: false
+  });
+
   console.log("support auth regression: PASS");
 })().catch(error => {
   console.error(error);
