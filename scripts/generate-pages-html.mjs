@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { HTML_RUNTIME_PATCHES } from './pages-runtime-patches.mjs';
 
-const EXPECTED_RUNTIME_PATCH_COUNT = 63;
+const EXPECTED_RUNTIME_PATCH_COUNT = 64;
 const sourceHtmlPath = new URL('../index.html', import.meta.url);
 const htmlPath = new URL('../index-static.html', import.meta.url);
 const routesPath = new URL('../_routes.json', import.meta.url);
@@ -83,7 +83,7 @@ if (markerPattern.test(html)) {
 
 const routeConfig = JSON.stringify({
   version: 1,
-  include: ['/api/card-data/*', '/api/support/*'],
+  include: ['/api/card-data/*'],
   exclude: []
 }, null, 2) + '\n';
 const redirects = '/ /index-static.html 200\n/index.html /index-static.html 200\n';
@@ -95,4 +95,4 @@ await writeFile(redirectsPath, redirects, 'utf8');
 
 console.log('[static Pages HTML] generated ' + html.length + ' characters; applied ' +
   applied + '/' + EXPECTED_RUNTIME_PATCH_COUNT + ' required patches; source commit=' +
-  sourceCommit + '; Pages Worker routes restricted to card-data and support APIs; raw index.html retained as the editable source.');
+  sourceCommit + '; Pages Worker routes restricted to card-data APIs; raw index.html retained as the editable source.');
