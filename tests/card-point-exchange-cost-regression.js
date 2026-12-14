@@ -68,7 +68,7 @@ for (const [rarity, cost] of Object.entries(expected)) {
     saveCurrent() { this.saveCount++; }
   };
   const toasts = [];
-  createCraft({ [card.id]: card }, account, toasts).call({}, card.id);
+  createCraft({ [card.id]: card }, account, toasts).call({ render() {} }, card.id);
   assert.equal(account.data.packPointsByExpansion.a1, 9, rarity + ' must deduct its exact expansion points first');
   assert.equal(account.data.packPoints, 50, rarity + ' must not use legacy points when expansion points cover the cost');
   assert.equal(account.data.collection[card.id], 1, rarity + ' exchange must add exactly one copy');
@@ -81,7 +81,7 @@ for (const [rarity, cost] of Object.entries(expected)) {
   const card = { id: 'estimated', name: '推定レアリティ', rarity: 'UR', catalogRarity: 'UR', rarityEstimated: true, setCode: 'a1' };
   const account = { data: { packPointsByExpansion: { a1: 125 }, packPoints: 0, collection: {} }, saveCount: 0,
     saveCurrent() { this.saveCount++; } };
-  createCraft({ estimated: card }, account, []).call({}, card.id);
+  createCraft({ estimated: card }, account, []).call({ render() {} }, card.id);
   assert.equal(account.data.packPointsByExpansion.a1, 25);
   assert.equal(account.data.collection.estimated, 1);
 }
@@ -91,7 +91,7 @@ for (const [rarity, cost] of Object.entries(expected)) {
   const card = { id: 'mixed', name: '混在残高', rarity: 'UR', catalogRarity: 'UR', setCode: 'a1' };
   const account = { data: { packPointsByExpansion: { a1: 1000 }, packPoints: 1600, collection: {} }, saveCount: 0,
     saveCurrent() { this.saveCount++; } };
-  createCraft({ mixed: card }, account, []).call({}, card.id);
+  createCraft({ mixed: card }, account, []).call({ render() {} }, card.id);
   assert.equal(account.data.packPointsByExpansion.a1, 0);
   assert.equal(account.data.packPoints, 100);
   assert.equal(account.data.collection.mixed, 1);
@@ -103,7 +103,7 @@ for (const [rarity, cost] of Object.entries(expected)) {
   const account = { data: { packPointsByExpansion: { a1: 2499 }, packPoints: 0, collection: {} }, saveCount: 0,
     saveCurrent() { this.saveCount++; } };
   const toasts = [];
-  createCraft({ short: card }, account, toasts).call({}, card.id);
+  createCraft({ short: card }, account, toasts).call({ render() {} }, card.id);
   assert.equal(account.data.packPointsByExpansion.a1, 2499);
   assert.equal(account.data.collection.short, undefined);
   assert.equal(account.saveCount, 0);
