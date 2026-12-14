@@ -1,4 +1,5 @@
 import { fail, getDatabase, isSameOrigin, isValidTicketId, json, readJson, requireSession } from "../../../../_shared/support-api.mjs";
+import { getSupportAIManualRunAvailability } from "../../../../_shared/support-ai.mjs";
 
 export async function onRequestGet({ request, env, params }) {
   const session = await requireSession(request, env, "admin");
@@ -18,7 +19,9 @@ export async function onRequestGet({ request, env, params }) {
       "SELECT id, author_type AS authorType, author_id AS authorId, body, attachment_data_url AS attachment, created_at AS createdAt " +
       "FROM support_messages WHERE ticket_id = ? ORDER BY created_at ASC LIMIT 200"
     ).bind(id).all();
-    return json({ ticket, messages: messages.results || [] });
+    const messageList = messages.results || [];
+    const aiExecution = getSupportAIManualRunAvailability({ ticket, messages: messageList, env });
+    return json({ ticket, messages: messageList, aiExecution });
   } catch (error) {
     return fail("support_storage_error", "お問い合わせを読み込めませんでした。", 503);
   }

@@ -15,6 +15,30 @@ const support = require("../functions/_shared/support-api.mjs");
   assert.equal(supportAi.isSupportAIEnabled(enabledEnv), true);
   assert.equal(supportAi.isSupportAIEnabled({ ...enabledEnv, SUPPORT_AI_FREE_TIER_ONLY: "false" }), false);
 
+  const retryableFaq = supportAi.getSupportAIManualRunAvailability({
+    ticket: { category: "質問", status: "awaiting_admin" },
+    messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null }],
+    env: enabledEnv
+  });
+  assert.equal(retryableFaq.allowed, true);
+  assert.equal(retryableFaq.reason, "retry_available");
+
+  const handoffImprovement = supportAi.getSupportAIManualRunAvailability({
+    ticket: { category: "改善要望", status: "awaiting_admin" },
+    messages: [{ authorType: "user", body: "機能を改善してほしいです。", attachment: null }],
+    env: enabledEnv
+  });
+  assert.equal(handoffImprovement.allowed, false);
+  assert.equal(handoffImprovement.reason, "human_review");
+
+  const alreadyAnsweredFaq = supportAi.getSupportAIManualRunAvailability({
+    ticket: { category: "質問", status: "answered" },
+    messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null }],
+    env: enabledEnv
+  });
+  assert.equal(alreadyAnsweredFaq.allowed, false);
+  assert.equal(alreadyAnsweredFaq.reason, "already_answered");
+
   let modelCalls = 0;
   const aiDb = {
     prepare(sql) {
@@ -113,17 +137,18 @@ const support = require("../functions/_shared/support-api.mjs");
   let calledWith = null;
   let allowTicketRun = true;
   let ticketStatus = "awaiting_ai";
+  let ticketCategory = "質問";
   let ticketExists = true;
   const runHandler = new Function(
     "consumeRateLimit", "fail", "getDatabase", "isSameOrigin", "isValidTicketId", "json", "requireSession",
-    "isSupportAIEnabled", "processSupportReply", runSource
+    "getSupportAIManualRunAvailability", "processSupportReply", runSource
   )(
     async () => allowTicketRun,
     support.fail, support.getDatabase,
     request => request.headers.get("Origin") === new URL(request.url).origin,
     support.isValidTicketId, support.json,
     async () => ({ ok: true, userId: "admin-1" }),
-    env => env?.SUPPORT_AI_ENABLED === "true" && env?.SUPPORT_AI_FREE_TIER_ONLY === "true" && !!env?.AI?.run,
+    supportAi.getSupportAIManualRunAvailability,
     async options => {
       calledWith = options;
       return { status: "answered", answeredByAI: true, reason: "answered" };
@@ -134,8 +159,14 @@ const support = require("../functions/_shared/support-api.mjs");
       return {
         bind() { return this; },
         first: async () => sql.includes("support_tickets")
-          ? (ticketExists ? { id: ticketId, userId: "user-1", status: ticketStatus } : null)
-          : null
+          ? (ticketExists ? {
+              id: ticketId, userId: "user-1", category: ticketCategory,
+              detailCategory: "その他", subject: "デッキは何枚ですか", status: ticketStatus
+            } : null)
+          : null,
+        all: async () => ({
+          results: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: 1 }]
+        })
       };
     }
   };
@@ -150,8 +181,31 @@ const support = require("../functions/_shared/support-api.mjs");
   assert.equal(calledWith.ticketId, ticketId);
 
   ticketStatus = "awaiting_admin";
-  const wrongStatus = await runHandler({ request: runRequest("https://site.example"), env: { ...enabledEnv, SUPPORT_DB: runDb }, params: { ticketId } });
-  assert.equal(wrongStatus.status, 409);
+  const retryAfterAutomaticHandoff = await runHandler({
+    request: runRequest("https://site.example"),
+    env: { ...enabledEnv, SUPPORT_DB: runDb },
+    params: { ticketId }
+  });
+  assert.equal(retryAfterAutomaticHandoff.status, 200);
+  assert.equal((await retryAfterAutomaticHandoff.json()).answeredByAI, true);
+
+  ticketCategory = "改善要望";
+  const improvementHandoff = await runHandler({
+    request: runRequest("https://site.example"),
+    env: { ...enabledEnv, SUPPORT_DB: runDb },
+    params: { ticketId }
+  });
+  assert.equal(improvementHandoff.status, 409);
+  assert.equal((await improvementHandoff.json()).error.code, "human_review");
+  ticketCategory = "質問";
+
+  ticketStatus = "answered";
+  const alreadyAnswered = await runHandler({
+    request: runRequest("https://site.example"),
+    env: { ...enabledEnv, SUPPORT_DB: runDb },
+    params: { ticketId }
+  });
+  assert.equal(alreadyAnswered.status, 409);
   ticketStatus = "awaiting_ai";
 
   const disabledRun = await runHandler({ request: runRequest("https://site.example"), env: { ...enabledEnv, SUPPORT_AI_ENABLED: "false", SUPPORT_DB: runDb }, params: { ticketId } });

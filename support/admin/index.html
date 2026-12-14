@@ -100,8 +100,9 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
   const $ = id => document.getElementById(id);
   let tickets = [];
   let selectedId = '';
-  let selectedTicketStatus = '';
   let aiReady = false;
+  let aiQuotaText = 'AIの利用状況を確認しています…';
+  let selectedTicketAiExecution = { allowed: false, message: 'お問い合わせを選択してください。' };
   let token = '';
 
   function showError(message) {
@@ -171,26 +172,35 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
   }
   function updateAiButton() {
     const button = $('run-ai');
-    button.disabled = !(aiReady && selectedId && selectedTicketStatus === 'awaiting_ai');
-    if (!aiReady) button.title = $('ai-status-help').textContent;
-    else if (selectedTicketStatus !== 'awaiting_ai') button.title = '先に対応状況を「AI処理待ち」に保存してください。';
-    else button.title = '';
+    const canRun = aiReady && !!selectedId && selectedTicketAiExecution.allowed === true;
+    button.disabled = !canRun;
+    button.title = !aiReady
+      ? aiQuotaText
+      : !selectedId
+        ? '先に問い合わせを選択してください。'
+        : selectedTicketAiExecution.message || '';
+    $('ai-status-help').textContent = aiReady
+      ? aiQuotaText + (selectedId ? ' ・ ' + selectedTicketAiExecution.message : ' ・ 問い合わせを選択してください。')
+      : aiQuotaText;
   }
   async function loadAiStatus() {
     try {
       const status = await api('/api/support/admin/ai-status');
       aiReady = status.ready === true;
-      $('ai-status-help').textContent = aiReady
+      aiQuotaText = aiReady
         ? '無料枠限定：本日 ' + status.usedToday + '/' + status.dailyLimit + ' 回使用（残り ' + status.remainingToday + ' 回）'
         : status.message || 'AI機能の設定が完了していません。';
     } catch (error) {
       aiReady = false;
-      $('ai-status-help').textContent = 'AIの利用状況を確認できません：' + error.message;
+      aiQuotaText = 'AIの利用状況を確認できません：' + error.message;
     }
     updateAiButton();
   }
   async function openTicket(id) {
-    selectedId=id;renderList();showError('');
+    selectedId=id;
+    selectedTicketAiExecution = { allowed: false, message: 'AI実行の可否を確認しています…' };
+    updateAiButton();
+    renderList();showError('');
     try{
       const data=await api('/api/support/admin/tickets/'+encodeURIComponent(id));
       $('empty').hidden=true;$('detail').hidden=false;
@@ -200,7 +210,10 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
       $('ticket-title').textContent=data.ticket.subject;
       $('ticket-meta').textContent='作成 '+date(data.ticket.createdAt)+' ・ 更新 '+date(data.ticket.updatedAt);
       $('status').value=data.ticket.status;
-      selectedTicketStatus=data.ticket.status;
+      selectedTicketAiExecution = data.aiExecution || {
+        allowed: false,
+        message: 'AI実行の可否を確認できませんでした。ページを再読み込みしてください。'
+      };
       updateAiButton();
       $('messages').replaceChildren(...data.messages.map(messageNode));
       $('messages').scrollTop=$('messages').scrollHeight;
@@ -215,14 +228,19 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
       $('notice').textContent='管理者認証済み。問い合わせ内容はサーバーのD1データベースから取得しています。';
       renderList();
       if(selectedId && tickets.some(t=>t.id===selectedId)) await openTicket(selectedId);
-      else {selectedId='';renderList();$('detail').hidden=true;$('empty').hidden=false;}
+      else {
+        selectedId='';
+        selectedTicketAiExecution = { allowed: false, message: 'お問い合わせを選択してください。' };
+        updateAiButton();
+        renderList();$('detail').hidden=true;$('empty').hidden=false;
+      }
     }catch(error){
       $('notice').textContent='管理者認証が完了していないため、問い合わせデータは表示していません。';
       showError(error.message);
     }
   }
   $('run-ai').addEventListener('click', async () => {
-    if (!selectedId || !aiReady || selectedTicketStatus !== 'awaiting_ai') return;
+    if (!selectedId || !aiReady || selectedTicketAiExecution.allowed !== true) return;
     const button = $('run-ai');
     const ticketId = selectedId;
     button.disabled = true;
@@ -359,7 +377,9 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
 
   $('admin-logout').addEventListener('click', async () => {
     try { await window.PDX_SUPPORT_AUTH.logout(); } catch (_) {}
-    tickets = []; selectedId = ''; selectedTicketStatus = ''; aiReady = false;
+    tickets = []; selectedId = ''; aiReady = false;
+    aiQuotaText = 'AIの利用状況を確認しています…';
+    selectedTicketAiExecution = { allowed: false, message: 'お問い合わせを選択してください。' };
     updateAiButton();
     await initializeAdminAuth();
   });

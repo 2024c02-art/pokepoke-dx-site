@@ -1,7 +1,7 @@
 import {
   consumeRateLimit, fail, getDatabase, isSameOrigin, isValidTicketId, json, requireSession
 } from "../../../../../_shared/support-api.mjs";
-import { isSupportAIEnabled, processSupportReply } from "../../../../../_shared/support-ai.mjs";
+import { getSupportAIManualRunAvailability, processSupportReply } from "../../../../../_shared/support-ai.mjs";
 
 export async function onRequestPost({ request, env, params }) {
   if (!isSameOrigin(request)) return fail("origin_rejected", "この送信元からは受け付けられません。", 403);
@@ -12,17 +12,24 @@ export async function onRequestPost({ request, env, params }) {
 
   const ticketId = params?.ticketId;
   if (!isValidTicketId(ticketId)) return fail("not_found", "お問い合わせが見つかりません。", 404);
-  if (!isSupportAIEnabled(env)) {
-    return fail("support_ai_not_ready", "AIの無料枠限定設定またはWorkers AI接続が未完了です。管理画面のAI利用状況を確認してください。", 503);
-  }
-
   try {
     const ticket = await db.prepare(
-      "SELECT id, user_id AS userId, status FROM support_tickets WHERE id = ?"
+      "SELECT id, user_id AS userId, category, detail_category AS detailCategory, subject, status " +
+      "FROM support_tickets WHERE id = ?"
     ).bind(ticketId).first();
     if (!ticket) return fail("not_found", "お問い合わせが見つかりません。", 404);
-    if (ticket.status !== "awaiting_ai") {
-      return fail("ticket_not_awaiting_ai", "対応状況を「AI処理待ち」に保存してから実行してください。", 409);
+    const messageResult = await db.prepare(
+      "SELECT author_type AS authorType, body, attachment_data_url AS attachment, created_at AS createdAt " +
+      "FROM support_messages WHERE ticket_id = ? ORDER BY created_at ASC LIMIT 200"
+    ).bind(ticketId).all();
+    const eligibility = getSupportAIManualRunAvailability({
+      ticket,
+      messages: messageResult.results || [],
+      env
+    });
+    if (!eligibility.allowed) {
+      const status = eligibility.reason === "ai_not_ready" ? 503 : 409;
+      return fail(eligibility.reason, eligibility.message, status);
     }
 
     // A short per-ticket lock prevents double-clicks or concurrent browser retries.
