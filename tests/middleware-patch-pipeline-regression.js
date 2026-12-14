@@ -6,8 +6,8 @@ const assert = require('node:assert/strict');
 (async () => {
   const { HTML_RUNTIME_PATCHES } = await import('../scripts/pages-runtime-patches.mjs');
 
-  assert.equal(HTML_RUNTIME_PATCHES.length, 62,
-    'the production runtime registry must contain all 62 registered patches');
+  assert.equal(HTML_RUNTIME_PATCHES.length, 63,
+    'the production runtime registry must contain all 63 registered patches');
   assert.equal(new Set(HTML_RUNTIME_PATCHES.map(([name]) => name)).size, HTML_RUNTIME_PATCHES.length,
     'every registered runtime patch must have a unique name');
   let html = fs.readFileSync('index.html', 'utf8');
@@ -24,7 +24,7 @@ const assert = require('node:assert/strict');
   }
 
   assert.deepEqual(failures, [],
-    'All 62 registered Pages runtime patches must apply in the exact production order');
+    'All 63 registered Pages runtime patches must apply in the exact production order');
 
   assert.match(html, /card verification and playability separation v1/,
     'the card verification fix must be present after the full middleware patch chain');
@@ -55,6 +55,13 @@ const assert = require('node:assert/strict');
     'the production patch chain must include unified attack availability');
   assert.ok(html.includes('getAttackAvailability(side, availabilityInst, availabilityAttack'),
     'the final production HTML must guard attack execution with the shared availability check');
+
+  assert.ok(html.includes('id="support-nav-link"'),
+    'the production navigation must link to the support page');
+  assert.ok(html.includes('data-support-home-link'),
+    'the production home screen must link to the support page');
+  assert.ok(html.includes('support-notification-counter'),
+    'the production application script must include the unread support notification counter');
 
 
   assert.ok(html.includes('custom_matsumoto_hitotoshii'), 'the private Matsumoto card must be included in the card catalogue');
