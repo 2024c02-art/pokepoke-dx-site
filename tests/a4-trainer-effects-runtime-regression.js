@@ -463,7 +463,15 @@ const exactPrintDispatchCases=[
  ['A4-198','t_a4_silver','supporter'],
  ['A4-199','t_a4_fisherman','supporter'],
  ['A4-200','t_a4_mikan','supporter'],
- ['A4-201','t_a4_mountain_man','supporter']
+ ['A4-201','t_a4_mountain_man','supporter'],
+ ['A4a-067','t_a4a_water_boat','tool'],
+ ['A4a-068','t_a4a_memory_light','tool'],
+ ['A4a-069','t_a4a_akane','supporterA4a'],
+ ['A4a-070','t_a4a_traveling_merchant','supporterA4a'],
+ ['A4a-071','t_a4a_morty','supporterA4a'],
+ ['A4a-083','t_a4a_akane','supporterA4a'],
+ ['A4a-084','t_a4a_traveling_merchant','supporterA4a'],
+ ['A4a-085','t_a4a_morty','supporterA4a']
 ];
 for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
  const card=CARD_MAP[printId];
@@ -471,6 +479,8 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
  const ownPokemon=kind==='tool'
   ? (expectedEffectId==='t_a4_steel_apron'?{cardId:'metalmon',hp:100,maxHp:160,energies:[],tool:null}
     :expectedEffectId==='t_a4_dark_pendant'?{cardId:'darkmon',hp:100,maxHp:100,energies:[],tool:null}
+    :expectedEffectId==='t_a4a_water_boat'?{cardId:'watermon',hp:60,maxHp:60,energies:[],tool:null}
+    :expectedEffectId==='t_a4a_memory_light'?{cardId:'watermon2',hp:100,maxHp:100,under:['watermon'],energies:[],tool:null}
     :{cardId:'firemon',hp:100,maxHp:100,energies:[],tool:null})
   : {cardId:'firemon',hp:40,maxHp:100,energies:[],tool:null};
  const dispatchP={active:ownPokemon,bench:[{cardId:'watermon',hp:60,maxHp:60,energies:['Fire'],tool:null}],hand:[printId],discard:[],deck:['one','two','three'],points:0,supporterUsed:false};
@@ -482,6 +492,7 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   beginA4ElementalSwitch(){dispatched.push('beginA4ElementalSwitch');return true;},
   resolveA4SquirtleSprinkler(){dispatched.push('resolveA4SquirtleSprinkler');return true;},
   resolveA4TrainerSupporter(side,effectId){dispatched.push(effectId);return true;},
+  resolveA4aTrainerSupporter(side,effectId){dispatched.push(effectId);return true;},
   playPokemonTool:playTool,render(){},isOnlineP2P:false
  });
  await execTrainerForExactPrint.call(dispatchBattle,'player',0);
@@ -498,5 +509,5 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
  }
 }
 
-console.log('A4 Trainer runtime and all six A4 alternate Trainer print regressions passed.');
+console.log('A4/A4A Trainer runtime, all exact base/alternate print dispatches, and battle effect regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
