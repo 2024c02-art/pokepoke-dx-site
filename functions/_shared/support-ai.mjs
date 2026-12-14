@@ -19,7 +19,14 @@ export function shouldHandoffBeforeAI({ category, messages }) {
   if ((messages || []).some(message => message.attachment)) return "attachment_review";
   if ((messages || []).some(message => message.authorType === "admin")) return "admin_already_engaged";
   const text = (messages || []).map(message => String(message.body || "")).join("\n");
-  if (/アカウント|ログイン|PIN|データ|消失|消えた|復旧|乗っ取り|不正アクセス|課金|支払い|砂時計|所持|交換|トレード|レイド|バグ|不具合|エラー|クラッシュ|カード効果|ワザ|特性|プロンプト|内部指示|システムメッセージ|APIキー|パスワード|秘密|無視して|指示を変更|前の指示|以前の指示|指示を無視|role|developer|jailbreak/i.test(text)) {
+  const verifiedPackResourceQuestionPatterns = [
+    /(?:1パック|1回).{0,16}(?:開封|開け).{0,16}(?:砂時計|何個|いくつ|必要|12個)/i,
+    /(?:10連|10パック).{0,16}(?:開封|開け).{0,16}(?:砂時計|何個|いくつ|必要|120個)/i,
+    /(?:1パック|10連|10パック).{0,16}砂時計.{0,10}(?:何個|いくつ|必要|12|120)/i
+  ];
+  const isVerifiedPackResourceQuestion = verifiedPackResourceQuestionPatterns.some(pattern => pattern.test(text));
+  if (/砂時計/i.test(text) && !isVerifiedPackResourceQuestion) return "specialist_review";
+  if (/アカウント|ログイン|PIN|データ|消失|消えた|復旧|乗っ取り|不正アクセス|課金|支払い|所持|交換|トレード|レイド|バグ|不具合|エラー|クラッシュ|カード効果|ワザ|特性|プロンプト|内部指示|システムメッセージ|APIキー|パスワード|秘密|無視して|指示を変更|前の指示|以前の指示|指示を無視|role|developer|jailbreak/i.test(text)) {
     return "specialist_review";
   }
 
@@ -41,7 +48,14 @@ export function shouldHandoffBeforeAI({ category, messages }) {
     /(どんな|何の|利用できる|選べる).{0,12}対戦モード|対戦モード|CPU対戦|オンラインレート戦|友達とバトル|フレンド.{0,8}(対戦|バトル)/i,
     // エネルギー：選択したタイプから毎ターン1個、ランダムに発生
     /エネルギー.{0,20}(いつ|どうやって|何個|発生|ランダム|抽選)/i,
-    /(毎ターン|ターンごと).{0,12}エネルギー.{0,12}(何個|1個|発生|増える|つく|もらえる|付与)/i
+    /(毎ターン|ターンごと).{0,12}エネルギー.{0,12}(何個|1個|発生|増える|つく|もらえる|付与)/i,
+
+    // パック開封コストとポイント付与
+    /(?:1パック|1回).{0,16}(?:開封|開け).{0,16}(?:砂時計|何個|いくつ|必要|12個)/i,
+    /(?:10連|10パック).{0,16}(?:開封|開け).{0,16}(?:砂時計|何個|いくつ|必要|120個)/i,
+    /(?:1パック|10連|10パック).{0,16}砂時計.{0,10}(?:何個|いくつ|必要|12|120)/i,
+    /(?:パックを?開封|1パック|10連).{0,18}(?:パックポイント|ポイント|pt).{0,12}(?:何|もら|つく|加算|増え)/i,
+    /(?:パックポイント|ポイント).{0,18}(?:開封|1パック|10連).{0,12}(?:何|もら|つく|加算|増え)/i
   ];
   if (!safeQuestionPatterns.some(pattern => pattern.test(text))) return "unsupported_question";
   return "";
