@@ -19,8 +19,12 @@ assert.equal(summary.missingJapaneseDetails, 0);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
 assert.equal(summary.trainerPrintRecords,324);
-assert.equal(summary.trainerEffectTextCompleteRecords,127);
-assert.equal(summary.trainerEffectTextGapRecords,197);
+assert.equal(summary.trainerEffectTextCompleteRecords,152);
+assert.equal(summary.trainerEffectTextGapRecords,172);
+for (const id of ['A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085']) {
+  assert.ok(japaneseCardDetailFieldPatches[id]?.cardEffectText,
+    id + ' must contribute one exact-print Trainer effect text record to aggregate coverage');
+}
 const incompletePokemonById = new Map(report.incompletePokemonDetails.map(record => [record.id, record]));
 assert.equal(incompletePokemonById.has('A1A-001'), false,
   'Exeggcute has a non-damaging Energy-acceleration attack; missing damage is intentional');
