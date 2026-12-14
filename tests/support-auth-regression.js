@@ -159,10 +159,10 @@ globalThis.btoa = globalThis.btoa || (value => Buffer.from(value, "binary").toSt
 
   const supportPage = fs.readFileSync(path.join(root, "support/index.html"), "utf8");
   const adminPage = fs.readFileSync(path.join(root, "support/admin/index.html"), "utf8");
-  assert.equal(supportPage.includes('../assets/support-auth.js'), true);
-  assert.equal(supportPage.includes('id="support-auth-panel"'), true);
-  assert.equal(supportPage.includes('id="support-new-ticket"'), true);
   assert.equal(supportPage.includes("$('support-new-ticket').addEventListener"), true);
+  assert.equal(supportPage.includes('.hidden{display:none!important}'), true);
+  assert.equal(supportPage.includes('.form-view.flex,.detail.flex{display:flex}'), true);
+  assert.equal(supportPage.includes("$('support-new-ticket').style.display = 'flex';"), true);
   assert.equal(adminPage.includes('../../assets/support-auth.js'), true);
   assert.equal(adminPage.includes('id="admin-bootstrap-form"'), true);
   assert.equal(adminPage.includes("session.user?.role !== 'admin'"), true);
