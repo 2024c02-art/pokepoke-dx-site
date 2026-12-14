@@ -381,7 +381,7 @@ assert.deepEqual(rejectedWaterBoat.hand,['A4a-067']);
 // Akane: heal exactly up to 60 and cure only Sleep, Paralysis, and Confusion.
 const damagedMiltank={cardId:'miltank',hp:30,maxHp:110,status:'Asleep',statusUntilTurn:7,statusEffects:['Poisoned','Burned'],tool:null};
 assert.equal(isA4aMiltank.call(helperContext,damagedMiltank),true);
-const akaneBattle={...helperContext,p:{active:damagedMiltank,bench:[]},o:{}};
+const akaneBattle={...helperContext,p:{active:damagedMiltank,bench:[]},o:{},isA4aMiltank};
 assert.equal(resolveA4aAkane.call(akaneBattle,'player','active',0),true);
 assert.equal(damagedMiltank.hp,90,'Akane must restore 60 HP without exceeding max HP');
 assert.equal(damagedMiltank.status,null,'Akane must clear a curable Special Condition');
@@ -389,7 +389,7 @@ assert.equal(damagedMiltank.statusUntilTurn,0);
 assert.deepEqual(damagedMiltank.statusEffects,['Poisoned','Burned'],
  'Akane must not erase Poison or Burn while curing Sleep/Paralysis/Confusion');
 const healthyMiltank={cardId:'miltank',hp:110,maxHp:110,status:'Poisoned',statusUntilTurn:0,statusEffects:['Poisoned']};
-assert.equal(resolveA4aAkane.call({...helperContext,p:{active:healthyMiltank,bench:[]},o:{}},'player','active',0),true);
+assert.equal(resolveA4aAkane.call({...helperContext,p:{active:healthyMiltank,bench:[]},o:{},isA4aMiltank},'player','active',0),true);
 assert.equal(healthyMiltank.hp,110,'Akane must not overheal');
 assert.equal(healthyMiltank.status,'Poisoned','Akane must not cure Poison');
 
@@ -424,7 +424,7 @@ const originalA4aSend=onlineLobby.conn.send;
 onlineLobby.conn.send=message=>wireMessages.push(message);
 try{
  const deckOwner={hand:[],deck:['watermon','firemon','miltank'],discard:[],active:null,bench:[]};
- const ownerBattle={...commonBattle(deckOwner,{}),isOnlineP2P:true,localBoardRevision:0,sendBoardAck(message){this.lastAck=message;}};
+ const ownerBattle={...commonBattle(deckOwner,{}),isOnlineP2P:true,localBoardRevision:0,sameA4aCardMultiset,sendBoardAck(message){this.lastAck=message;}};
  receiveRemoteEffectA4a.call(ownerBattle,{effect:'a4a_morty_request',count:2});
  assert.deepEqual(wireMessages.pop(),{type:'REMOTE_EFFECT',effect:'a4a_morty_reveal',cardIds:['watermon','firemon']},
   'Morty must reveal only the requested top cards from the private deck');
