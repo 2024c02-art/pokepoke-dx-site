@@ -1,7 +1,9 @@
 import { consumeRateLimit, fail, json, readJson } from "./support-api.mjs";
 
 const encoder = new TextEncoder();
-const PASSWORD_ITERATIONS = 600000;
+// Cloudflare Workers rejects PBKDF2 requests above 100,000 iterations.
+// Keep this at the platform ceiling so auth works on the Free runtime.
+const PASSWORD_ITERATIONS = 100000;
 const SESSION_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
 const ACCESS_TOKEN_LIFETIME_SECONDS = 15 * 60;
 const COOKIE_NAME = "pdx_support_session";
@@ -98,7 +100,9 @@ export async function createSupportPasswordRecord(password) {
 
 export async function verifySupportPassword(password, user) {
   const iterations = Number(user?.password_iterations);
-  const usableIterations = Number.isInteger(iterations) && iterations >= 100000 && iterations <= 1000000 ? iterations : PASSWORD_ITERATIONS;
+  const usableIterations = Number.isInteger(iterations) && iterations >= 100000 && iterations <= PASSWORD_ITERATIONS
+    ? iterations
+    : PASSWORD_ITERATIONS;
   let salt;
   let expected;
   try {

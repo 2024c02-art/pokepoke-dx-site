@@ -35,6 +35,11 @@ globalThis.btoa = globalThis.btoa || (value => Buffer.from(value, "binary").toSt
     password_salt: "not valid base64!"
   }), false);
 
+  const generatedPasswordRecord = await auth.createSupportPasswordRecord(password);
+  assert.equal(generatedPasswordRecord.iterations, 100000);
+  assert.match(generatedPasswordRecord.salt, /^[A-Za-z0-9_-]+$/);
+  assert.match(generatedPasswordRecord.hash, /^[A-Za-z0-9_-]+$/);
+
   const setupSecret = "temporary-bootstrap-secret-which-is-at-least-32-bytes";
   assert.equal(await auth.validateAdminBootstrapSecret(setupSecret, { SUPPORT_ADMIN_BOOTSTRAP_SECRET: setupSecret }), true);
   assert.equal(await auth.validateAdminBootstrapSecret("wrong", { SUPPORT_ADMIN_BOOTSTRAP_SECRET: setupSecret }), false);
