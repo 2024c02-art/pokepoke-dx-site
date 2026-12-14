@@ -165,6 +165,15 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   });
   assert.deepEqual(aiDisabled.result, { status: "awaiting_admin", answeredByAI: false });
 
+  const generalAIOptInMissing = await runSupportReply({
+    messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
+    env: {
+      SUPPORT_AI_FREE_TIER_ONLY: "true",
+      AI: { run: async () => { throw new Error("AI must stay disabled without the general opt-in"); } }
+    }
+  });
+  assert.deepEqual(generalAIOptInMissing.result, { status: "awaiting_admin", answeredByAI: false });
+
   const freeTierOptInMissing = await runSupportReply({
     messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
     env: {
