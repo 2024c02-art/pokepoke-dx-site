@@ -95,4 +95,4 @@ await writeFile(redirectsPath, redirects, 'utf8');
 
 console.log('[static Pages HTML] generated ' + html.length + ' characters; applied ' +
   applied + '/' + EXPECTED_RUNTIME_PATCH_COUNT + ' required patches; source commit=' +
-  sourceCommit + '; Pages Worker routes restricted to card-data APIs; raw index.html retained as the editable source.');
+  sourceCommit + '; Pages Worker routes restricted to card-data and support APIs; raw index.html retained as the editable source.');
