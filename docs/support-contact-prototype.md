@@ -4,20 +4,21 @@
 
 ### ユーザー画面
 
-- `/support/` に問い合わせ画面の試作を配置
-- `/support/admin/` に管理者コンソールを配置（API連携には管理者JWTが必要）
+- `/support/` にお問い合わせ画面を配置
+- `/support/admin/` に管理者コンソールを配置（管理者JWTが必要）
 - 専属サポートAI名：`三年間補欠でした`
-- ユーザー提供アイコンを `assets/support-ai-avatar.jpg.b64` に保存し、表示時にJPEGとして読み込む
-- 問い合わせ種類：不具合報告・改善要望・質問・その他
-- キーワードによる詳細カテゴリの仮分類
+- ユーザー提供アイコンを `assets/support-ai-avatar.jpg.b64` に保存
+- お問い合わせ種類：不具合報告・改善要望・質問・その他
+- 詳細カテゴリのキーワード仮分類
 - 問い合わせ履歴、会話表示、追加メッセージ
-- 最初に送信した本文は編集不可
-- 画像添付はJPEG・PNG・WebPのみ、1枚450KB以下
-- 現在の試作画面は `localStorage` 保存で、問い合わせデータは端末外へ送信しない
+- 最初に送信した問い合わせ本文は編集不可
+- 添付はJPEG・PNG・WebPのみ、1枚450KB以下
+- `window.PDX_SUPPORT_AUTH.getAccessToken()` が提供されればサーバーAPIを利用し、未提供なら試作のローカル保存モードとなる
+- ローカル保存モードの問い合わせはこのブラウザにしか保存されず、運営には届かないことをUIに表示する
 
-### サーバーAPI基盤
+### サーバーAPI・データベース
 
-Cloudflare Pages Functions の以下のAPIを追加した。
+Cloudflare Pages Functions に次のAPIを用意した。
 
 | Method | Path | 用途 |
 |---|---|---|
@@ -28,30 +29,47 @@ Cloudflare Pages Functions の以下のAPIを追加した。
 | GET / PATCH | `/api/support/admin/tickets/:ticketId` | 管理者用詳細・対応状況変更 |
 | POST | `/api/support/admin/tickets/:ticketId/messages` | 管理者返信 |
 
-`_routes.json` の Functions 対象に `/api/support/*` を追加した。
+- D1 binding名：`SUPPORT_DB`
+- スキーマ：`migrations/0001_support.sql`
+- APIルーティング：`_routes.json` の `/api/support/*`
+
+### AI返信・管理者への引き継ぎ
+
+- AI helper：`functions/_shared/support-ai.mjs`
+- 知識データ：`functions/_shared/support-knowledge.mjs`
+- モデル：`@cf/meta/llama-3.3-70b-instruct-fp8-fast`
+- AI処理を許可する環境変数：`SUPPORT_AI_ENABLED=true`
+- AI binding名：`AI`
+- AI回答はJSON Schema形式を要求し、サーバー側でも構造を再検証する
+- AI利用設定がない場合、モデルエラー、形式不正、知識にない質問の場合は管理者確認待ちにする
+- 不具合報告・改善要望・画像添付・アカウント問題・カード個別効果・レイド固有の内容・その他未確認の内容は自動回答せず管理者に引き継ぐ
+- 現在の自動回答許可対象は、確認済みの基本FAQ（デッキ枚数、同名カード上限、たねポケモン要件、エネルギータイプ数、デッキスロット、対戦ポイント、対戦モード、エネルギー発生）に限定
+- 既知の不具合・修正履歴・メンテナンス情報、3,882枚のカード公式効果を網羅した検索データは未接続。これらを回答できるとAIに案内させない
 
 ### 安全設計
 
-- APIはブラウザプロフィールIDを本人確認に使わない。
-- `Authorization: Bearer <JWT>` の署名・issuer・audience・期限・roleをサーバー側で検証する。
-- JWTはHS256で署名し、環境変数 `SUPPORT_SESSION_SECRET`（32バイト以上）で検証する。
-- issuerは `pokepoke-dx-site`、audienceは `pokepoke-dx-support`。
-- subject（`sub`）をサーバー側のユーザーIDとして使う。
-- 管理者APIは `role: "admin"` のトークンのみ許可する。
-- POST/PATCHは同一Originを要求する。
-- 問い合わせ作成・メッセージ送信はユーザーごとにレート制限する。
-- 添付画像はJPEG・PNG・WebPを許可し、MIMEだけでなくファイルシグネチャも確認する。
-- API認証・D1バインディングが未設定なら503を返し、受付成功を装わない。
-- 送信済み問い合わせの編集・削除APIは受け付けない。
+- APIはブラウザのプロフィールIDを本人確認として使わない
+- `Authorization: Bearer <JWT>` をサーバー側で検証する
+- JWTはHS256、環境変数 `SUPPORT_SESSION_SECRET`（32バイト以上）で署名検証する
+- issuer：`pokepoke-dx-site`、audience：`pokepoke-dx-support`
+- `sub` はサーバー側で検証したユーザーIDでなければならない
+- 管理者APIは `role: "admin"` のトークンのみ許可する
+- POST/PATCHは同一Originを要求する
+- 問い合わせ作成はユーザーごとに10件/時、追加メッセージは30件/時に制限する
+- 添付画像はMIMEとJPEG/PNG/WebPのファイルシグネチャを照合する
+- 送信済み本文の編集・削除APIは受け付けない
+- D1または認証が未設定なら503を返し、受付成功を装わない
 
-## 本番接続に必要なCloudflare設定
+## Cloudflare Pagesでの設定
 
-### 1. D1データベース
+本番接続には以下の設定が必要。設定前に本番窓口として案内しないこと。
 
-Cloudflare Dashboard の Pages プロジェクト `pokepoke-dx-site` で、Settings → Bindings → Add → D1 database bindings からD1 Database bindingを追加する。Variable nameは `SUPPORT_DB` とする。設定後にPagesプロジェクトを再デプロイする。
+### 1. D1
 
-- Variable name / Binding name：`SUPPORT_DB`
-- Database：問い合わせ用のD1データベース
+Cloudflare Dashboard → Workers & Pages → `pokepoke-dx-site` → Settings → Bindings → Add → D1 database binding。
+
+- Variable name：`SUPPORT_DB`
+- Database：お問い合わせ用のD1データベース
 
 マイグレーションを適用する。
 
@@ -59,17 +77,28 @@ Cloudflare Dashboard の Pages プロジェクト `pokepoke-dx-site` で、Setti
 npx wrangler d1 migrations apply <DATABASE_NAME> --remote
 ```
 
-スキーマ：`migrations/0001_support.sql`
+### 2. Workers AI（AI自動返信を使う場合のみ）
 
-### 2. JWT署名シークレット
+Cloudflare Dashboard → Workers & Pages → `pokepoke-dx-site` → Settings → 対象環境 → Bindings → Add → Workers AI。
 
-Pages の Production と Preview の必要な環境それぞれに、Secret `SUPPORT_SESSION_SECRET` を登録する。値は32バイト以上の十分にランダムな秘密値とし、ソースコードやブラウザに含めない。
+- Variable name：`AI`
 
-### 3. ログインとの統合（未完了・必須）
+その後、Variables and Secrets に次を追加する。
 
-現行ポケポケDXの「アカウント」は `localStorage` に保存されたローカルプロフィールであり、サーバー認証ではない。現在のアカウントIDやPINをそのままJWTの `sub` に流用してはならない。
+- Variable：`SUPPORT_AI_ENABLED`
+- Value：`true`
 
-信頼できるサーバー側ログイン機能が、少なくとも次のclaimを持つJWTを発行する必要がある。
+初期状態ではこの環境変数を設定せず、AIは無効のままにする。Workers AIの呼び出しはアカウントの利用量・料金に影響する。AI bindingを設定した環境でのみAIを有効にする。Binding追加後は再デプロイする。
+
+### 3. JWT署名シークレット
+
+Pages の Production と Preview の対象環境それぞれに Secret `SUPPORT_SESSION_SECRET` を設定する。32バイト以上のランダムな秘密値を使い、ソースコードやブラウザへ公開しない。
+
+### 4. サーバー認証の統合（未完了・必須）
+
+現行ポケポケDXのアカウントは `localStorage` 保存の端末内プロフィールであり、サーバー認証ではない。プロフィールID、表示名、PINをそのままJWTの `sub` や `role` に流用してはいけない。
+
+信頼できるサーバーログイン機能が、少なくとも次のclaimを含むJWTを発行する必要がある。
 
 ```json
 {
@@ -82,25 +111,21 @@ Pages の Production と Preview の必要な環境それぞれに、Secret `SUP
 }
 ```
 
-管理者には `role: "admin"` を発行する。ユーザーが送信した任意の値やlocalStorageの値からroleを決めてはならない。JWT発行元とPages Functionsは同じHS256シークレットを安全に共有するか、別途公開鍵方式の検証へ変更する必要がある。
+管理者にはサーバー側で検証した管理者資格に基づいて `role: "admin"` を付与する。利用者の入力やlocalStorage値でroleを決めてはならない。認証プロバイダーは `window.PDX_SUPPORT_AUTH.getAccessToken()` を提供し、JWTをlocalStorageに保存しない。
 
-ログイン機能との統合が完了するまで、サーバーAPIは未接続のままとし、サーバーAPIをユーザー向け本番窓口として案内しないこと。画面には `window.PDX_SUPPORT_AUTH.getAccessToken()` を提供する認証連携が必要。トークンをlocalStorageへ保存する実装にはしない。
+## 本番化前に残る作業
 
-## まだ未実装の本番機能
-
-- `/support/` 画面とJWT/APIの接続
-- `/support/admin/` の管理者コンソールとJWTプロバイダーの接続
-- 実ログイン・サーバーセッション発行
-- AI回答生成サービスと知識データ検索
-- AIが対応困難と判断した場合の管理者引き継ぎワーカー
-- 管理者専用のWeb管理画面
-- サイト内通知・未読通知のフロントエンド連携
-- 画像をD1からR2等へ分離する運用（現在はD1にdata URLを保存）
-- 保存期間・削除請求・監査ログ・添付画像のマルウェア対策
-- 実ブラウザを使ったユーザー・管理者フローのE2Eテスト
-
-新規問い合わせはAPI上では `awaiting_ai` として保存される。AI処理ワーカーはまだ接続されていないため、自動回答済みとは扱わない。AI未接続の状態で本番に公開しないこと。
+- サーバー側ログイン／セッション発行の実装と既存ローカルプロフィールとの移行方針
+- ユーザー画面と管理者画面で認証プロバイダーを接続
+- Cloudflare D1 binding・migration・JWT secretの本番設定
+- AIを本番で有効にする場合のWorkers AI bindingと利用量・費用の上限管理
+- サイト全体のお知らせ通知／未読数のヘッダー表示（現在は問い合わせ単位の未読フラグまで）
+- 過去の問い合わせに対する運営返信通知のフロント連携
+- カード公式テキスト・効果、既知の不具合、修正履歴、メンテナンス情報の検証済み検索データ
+- AIの誤回答率を測る評価データと定期テスト
+- 画像をD1からR2等へ分離する運用、保存期限、削除請求、監査ログ、添付画像の安全対策
+- ユーザー・管理者の実ブラウザE2Eテスト
 
 ## 回帰テスト
 
-`tests/support-api-regression.js` はJWT署名検証、期限、role、audience、Origin、サイズ上限、画像形式・シグネチャ、カテゴリ分類を確認する。
+`tests/support-api-regression.js` でJWT署名・期限・audience・role、Origin、サイズ上限、画像形式とシグネチャ、カテゴリ分類、AI引き継ぎ判定、AI応答JSONの検証を確認する。
