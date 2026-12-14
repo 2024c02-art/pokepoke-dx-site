@@ -237,7 +237,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
       AI: { run: async () => { unknownTopicAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
-  assert.deepEqual(unknownQuestion.result, { status: "awaiting_admin", answeredByAI: false, reason: "unsupported_question" });
+  assert.deepEqual(unknownQuestion.result, { status: "awaiting_admin", answeredByAI: false, reason: "specialist_review" });
   assert.equal(unknownTopicAiCalls, 0);
 
   const fs = require("node:fs");
