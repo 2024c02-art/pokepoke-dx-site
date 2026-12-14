@@ -55,7 +55,7 @@ Cloudflare Pages Functions に次のAPIを用意した。
 ### 安全設計
 
 - ゲーム本体の `localStorage` プロフィールID・PIN・平文パスワードは本人確認に一切使用しない。問い合わせ専用のサーバーアカウントを別に作成する
-- パスワードはユーザーごとに生成した16バイトsaltとPBKDF2-HMAC-SHA256（600,000反復）でハッシュ化し、平文は保存しない
+- パスワードはユーザーごとに生成した16バイトsaltとPBKDF2-HMAC-SHA256（100,000反復）でハッシュ化し、平文は保存しない。Cloudflare WorkersのWeb Crypto実行環境ではPBKDF2の反復回数が100,000回を超えると `NotSupportedError` になるため、無料枠で動くプラットフォーム上限に合わせている。これはOWASPがPBKDF2-HMAC-SHA256に示す600,000回の推奨値を下回る運用上の妥協であり、運営用パスワードにはパスワード管理アプリで生成した長くランダムな値（推奨20文字以上）を使う。
 - ログイン後の不透明なセッション値はHttpOnly・Secure・SameSite=Lax Cookieで保持し、D1にはそのハッシュのみを保存。セッション有効期間は7日、ログアウト時はサーバー側で失効させる
 - API用JWTはHS256、環境変数 `SUPPORT_SESSION_SECRET`（32バイト以上）で署名検証し、有効期間は15分。ブラウザ側はアクセストークンをメモリ内にだけ保持し、localStorageには保存しない
 - ユーザー登録は環境変数 `SUPPORT_AUTH_REGISTRATION_ENABLED=true` の場合のみ許可し、登録・ログイン・初回管理者登録をIP／アカウント単位でレート制限する
