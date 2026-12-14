@@ -38,13 +38,38 @@ export async function onRequestPatch({ request, env, params }) {
   }
   const allowed = new Set(["awaiting_ai", "awaiting_admin", "answered", "resolved"]);
   if (!allowed.has(input.status)) return fail("invalid_status", "対応状況が正しくありません。");
+  let stage = "find_ticket";
   try {
-    const result = await db.prepare(
+    const existing = await db.prepare(
+      "SELECT id FROM support_tickets WHERE id = ?"
+    ).bind(id).first();
+    if (!existing) return fail("not_found", "お問い合わせが見つかりません。", 404);
+
+    stage = "update_status";
+    await db.prepare(
       "UPDATE support_tickets SET status = ?, assigned_admin_id = ?, updated_at = ? WHERE id = ?"
     ).bind(input.status, session.userId, Date.now(), id).run();
-    if (!result.meta?.changes) return fail("not_found", "お問い合わせが見つかりません。", 404);
-    return json({ updated: true, status: input.status });
+
+    stage = "verify_status";
+    const updated = await db.prepare(
+      "SELECT status, updated_at AS updatedAt FROM support_tickets WHERE id = ?"
+    ).bind(id).first();
+    if (!updated || updated.status !== input.status) {
+      console.error("[support-admin-status] update failed", {
+        stage,
+        errorName: "StatusVerificationError",
+        errorCode: "status_not_persisted"
+      });
+      return fail("status_update_not_persisted", "対応状況を保存できませんでした。再読み込みして、もう一度お試しください。", 503);
+    }
+
+    return json({ updated: true, status: updated.status, updatedAt: updated.updatedAt });
   } catch (error) {
-    return fail("support_storage_error", "対応状況を更新できませんでした。", 503);
+    console.error("[support-admin-status] update failed", {
+      stage,
+      errorName: String(error?.name || "Error").slice(0, 80),
+      errorCode: String(error?.message || "status_update_failed").slice(0, 120)
+    });
+    return fail("support_storage_error", "対応状況を更新できませんでした。再読み込みして、もう一度お試しください。", 503);
   }
 }
