@@ -21,6 +21,7 @@ import { patchPackDataProxyRuntime } from '../functions/pack-data-proxy-runtime.
 import { patchPackCatalogueRuntime } from '../functions/pack-catalogue-runtime.mjs';
 import { patchPackCardIndex } from '../functions/pack-card-index.mjs';
 import { patchDeckBuilderFilterCache } from '../functions/deck-builder-filter-cache.mjs';
+import { patchCardPointExchangePricing } from '../functions/card-point-exchange-pricing.mjs';
 import { patchCardCatalogueSetKeyNormalization } from '../functions/card-catalogue-set-key-normalization.mjs';
 import { patchCelesteelaUltraThrusters } from '../functions/celesteela-ultra-thrusters.mjs';
 import { patchActiveDarknessRetreatReduction } from '../functions/bombirdier-retreat-reduction.mjs';
@@ -129,5 +130,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['Mantyke Splashy Toss attack-time effect fallback', patchMantykeSplashyTossRuntime],
     ['A4 Trainer effects', patchA4TrainerEffects],
     ['A4A Trainer effects', patchA4aTrainerEffects],
-    ['support navigation and unread reply badge', patchSupportNavigation]
+    ['support navigation and unread reply badge', patchSupportNavigation],
+    ['card point exchange price parity', patchCardPointExchangePricing]
   ];
