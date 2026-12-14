@@ -19,10 +19,12 @@ export function shouldHandoffBeforeAI({ category, messages }) {
   if ((messages || []).some(message => message.attachment)) return "attachment_review";
   if ((messages || []).some(message => message.authorType === "admin")) return "admin_already_engaged";
   const text = (messages || []).map(message => String(message.body || "")).join("\n");
-  const verifiedPackResourceQuestionPatterns = [
+  const verifiedHourglassQuestionPatterns = [
     /(?:1パック|1回).{0,16}(?:開封|開け).{0,16}(?:砂時計|何個|いくつ|必要|12個)/i,
     /(?:10連|10パック).{0,16}(?:開封|開け).{0,16}(?:砂時計|何個|いくつ|必要|120個)/i,
-    /(?:1パック|10連|10パック).{0,16}砂時計.{0,10}(?:何個|いくつ|必要|12|120)/i
+    /(?:1パック|10連|10パック).{0,16}砂時計.{0,10}(?:何個|いくつ|必要|12|120)/i,
+    /(?:レート戦|オンラインレート戦|CPU戦|友達とバトル|フレンド対戦|対戦|バトル).{0,20}(?:勝|負け|敗北|引き分け).{0,20}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i,
+    /(?:勝|負け|敗北|引き分け).{0,18}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i
   ];
   const isVerifiedPackResourceQuestion = verifiedPackResourceQuestionPatterns.some(pattern => pattern.test(text));
   if (/砂時計/i.test(text) && !isVerifiedPackResourceQuestion) return "specialist_review";
@@ -55,7 +57,10 @@ export function shouldHandoffBeforeAI({ category, messages }) {
     /(?:10連|10パック).{0,16}(?:開封|開け).{0,16}(?:砂時計|何個|いくつ|必要|120個)/i,
     /(?:1パック|10連|10パック).{0,16}砂時計.{0,10}(?:何個|いくつ|必要|12|120)/i,
     /(?:パックを?開封|1パック|10連).{0,18}(?:パックポイント|ポイント|pt).{0,12}(?:何|もら|つく|加算|増え)/i,
-    /(?:パックポイント|ポイント).{0,18}(?:開封|1パック|10連).{0,12}(?:何|もら|つく|加算|増え)/i
+    /(?:パックポイント|ポイント).{0,18}(?:開封|1パック|10連).{0,12}(?:何|もら|つく|加算|増え)/i,
+    // 対戦結果に応じた砂時計報酬
+    /(?:レート戦|オンラインレート戦|CPU戦|友達とバトル|フレンド対戦|対戦|バトル).{0,20}(?:勝|負け|敗北|引き分け).{0,20}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i,
+    /(?:勝|負け|敗北|引き分け).{0,18}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i
   ];
   if (!safeQuestionPatterns.some(pattern => pattern.test(text))) return "unsupported_question";
   return "";
