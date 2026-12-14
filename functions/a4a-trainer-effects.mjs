@@ -178,7 +178,7 @@ export function patchA4aTrainerEffects(html) {
   patched = replaceExactlyOnce(
     patched,
     "        if (msg.effectDone === 'a4_silver' && this.pendingRemoteChoice === 'a4_silver') this.endRemoteChoiceWait();",
-    "        if (msg.effectDone === 'a4_silver' && this.pendingRemoteChoice === 'a4_silver') this.endRemoteChoiceWait();\n        if (msg.effectDone === 'a4_morty' && this.pendingRemoteChoice === 'a4a_morty') { this.pendingA4aMortyCount=0; this.endRemoteChoiceWait(); this.render(); }",
+    "        if (msg.effectDone === 'a4_silver' && this.pendingRemoteChoice === 'a4_silver') this.endRemoteChoiceWait();\n        if (msg.effectDone === 'a4a_morty' && this.pendingRemoteChoice === 'a4a_morty') { this.pendingA4aMortyCount=0; this.endRemoteChoiceWait(); this.render(); }",
     "Morty online reorder acknowledgement"
   );
 
