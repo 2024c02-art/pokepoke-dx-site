@@ -35,7 +35,7 @@ export function shouldHandoffBeforeAI({ category, messages }) {
   if (/(交換|トレード|ポイント)/i.test(text) && pointExchangeTroublePattern.test(text)) return "specialist_review";
 
   const hasExplicitRarity = /レアリティ|レア度|(?:^|[^A-Za-z0-9])(?:C|U|R|RR|AR|SR|SAR|IM|S|SSR|UR)(?:$|[^A-Za-z0-9])/i.test(text);
-  const asksNamedCardPrice = /[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}]{2,}(?:ex|EX)?(?:は|の).{0,20}(?:何ポイント|何pt|交換ポイント|ポイント交換)/u.test(text)
+  const asksNamedCardPrice = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]{2,}(?:ex|EX)?(?:は|の).{0,20}(?:何ポイント|何pt|交換ポイント|ポイント交換)/u.test(text)
     && !/(?:図鑑|レアリティ|レア度|価格表|交換一覧|ポイント一覧)/i.test(text);
   if (asksNamedCardPrice && !hasExplicitRarity && !/(通常の?ポケモン|きぜつ|倒す|倒し|勝利条件)/i.test(text)) {
     return "specialist_review";
@@ -49,6 +49,7 @@ export function shouldHandoffBeforeAI({ category, messages }) {
     /(?:交換ポイント|ポイント交換).{0,24}(?:レアリティ|レア度|一覧|価格表|ポイント表|料金表|いくら|何ポイント|何pt)/i,
     /(?:交換|ポイント).{0,12}(?:レアリティ|レア度).{0,16}(?:一覧|価格|何ポイント|何pt|いくら)/i,
     /(?:^|[^A-Za-z0-9])(?:C|U|R|RR|AR|SR|SAR|IM|S|SSR|UR)(?:$|[^A-Za-z0-9]).{0,12}(?:カード|交換|ポイント)/i,
+    /交換に必要なポイント.{0,12}(?:どう|決ま|基準|一覧|価格|いくら)/i,
     /(?:カードをポイントで交換|ポイントでカードを交換).{0,16}(?:方法|やり方|手順|どう)/i
   ];
   const isVerifiedPointExchangeQuestion = verifiedPointExchangeQuestionPatterns.some(pattern => pattern.test(text));
@@ -93,7 +94,8 @@ export function shouldHandoffBeforeAI({ category, messages }) {
     /(?:レアリティ|レア度).{0,24}(?:交換|ポイント|価格|値段|一覧|いくら|何)/i,
     /(?:交換ポイント|ポイント交換).{0,24}(?:レアリティ|レア度|一覧|価格表|ポイント表|料金表|いくら|何ポイント|何pt)/i,
     /(?:交換|ポイント).{0,12}(?:レアリティ|レア度).{0,16}(?:一覧|価格|何ポイント|何pt|いくら)/i,
-    /(?:^|[^A-Za-z0-9])(?:C|U|R|RR|AR|SR|SAR|IM|S|SSR|UR)(?:$|[^A-Za-z0-9]).{0,12}(?:カード|交換|ポイント)/i
+    /(?:^|[^A-Za-z0-9])(?:C|U|R|RR|AR|SR|SAR|IM|S|SSR|UR)(?:$|[^A-Za-z0-9]).{0,12}(?:カード|交換|ポイント)/i,
+    /交換に必要なポイント.{0,12}(?:どう|決ま|基準|一覧|価格|いくら)/i
   ];
   if (!safeQuestionPatterns.some(pattern => pattern.test(text))) return "unsupported_question";
   return "";
