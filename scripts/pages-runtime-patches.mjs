@@ -21,6 +21,7 @@ import { patchPackDataProxyRuntime } from '../functions/pack-data-proxy-runtime.
 import { patchPackCatalogueRuntime } from '../functions/pack-catalogue-runtime.mjs';
 import { patchPackCardIndex } from '../functions/pack-card-index.mjs';
 import { patchDeckBuilderFilterCache } from '../functions/deck-builder-filter-cache.mjs';
+import { patchCardPointExchangePricing } from '../functions/card-point-exchange-pricing.mjs';
 import { patchCardCatalogueSetKeyNormalization } from '../functions/card-catalogue-set-key-normalization.mjs';
 import { patchCelesteelaUltraThrusters } from '../functions/celesteela-ultra-thrusters.mjs';
 import { patchActiveDarknessRetreatReduction } from '../functions/bombirdier-retreat-reduction.mjs';
@@ -115,6 +116,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['Moltres ex three-coin Bench Energy distribution', patchMoltresThreeCoinEnergyDistribution],
     ['attack target choice prompt preservation', patchAttackTargetChoicePrompt],
     ['cached deck-builder card filtering', patchDeckBuilderFilterCache],
+    ['card point exchange price parity', patchCardPointExchangePricing],
     ['private Matsumoto Hitoshii special card', patchMatsumotoHitotoshiiCard],
     ['Matsumoto Raid lobby', patchMatsumotoRaidLobby],
     ['Matsumoto Raid solo battle', patchMatsumotoRaidSoloBattle],
