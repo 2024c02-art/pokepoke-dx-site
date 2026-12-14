@@ -167,8 +167,8 @@ const vm=require('node:vm');
     'the generated deployable app shell must carry its static runtime marker');
 
   const routeConfig=JSON.parse(fs.readFileSync('_routes.json','utf8'));
-  assert.deepEqual(routeConfig.include,['/api/card-data/*'],
-    'only card-data API requests should execute the Pages Worker');
+  assert.deepEqual(routeConfig.include,['/api/card-data/*','/api/support/*'],
+    'only card-data and support API requests should execute the Pages Worker');
 
   const redirects=fs.readFileSync('_redirects','utf8').split('\n');
   assert.ok(redirects.includes('/ /index-static.html 200'),
