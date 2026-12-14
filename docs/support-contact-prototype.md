@@ -78,9 +78,12 @@ Cloudflare Pages Functions に次のAPIを用意した。
 Cloudflare Dashboard → Workers & Pages → `pokepoke-dx-site` → Settings → Bindings → Add → D1 database binding。
 
 - Variable name：`SUPPORT_DB`
-- Database：お問い合わせ用のD1データベース
+- Production：本番問い合わせ専用のD1データベース
+- Preview：Previewでも動作確認する場合だけ、Productionとは別のテスト用D1データベースを指定する。本番D1をPreviewと共有しない。Previewを使わない場合はBindingを追加せず、APIが503で停止する状態を維持する。
 
-マイグレーションを適用する。
+ProductionとPreviewはそれぞれの環境設定でBindingを登録する。Bindingの追加・変更後はPagesプロジェクトを再デプロイする。D1 BindingはPagesのProduction／Previewの両方に設定できる。<https://developers.cloudflare.com/pages/functions/bindings/>
+
+マイグレーションは、実際に使う各D1データベースへ個別に適用する。最初に対象環境とデータベース名を確認し、Preview用のテストDBへProductionのマイグレーションを誤適用しないこと。
 
 ```sh
 npx wrangler d1 migrations apply <DATABASE_NAME> --remote
@@ -101,16 +104,16 @@ Cloudflare Dashboard → Workers & Pages → `pokepoke-dx-site` → Settings →
 
 ### 3. JWT署名シークレット
 
-Pages の Production と Preview の対象環境それぞれに Secret `SUPPORT_SESSION_SECRET` を設定する。32バイト以上のランダムな秘密値を使い、ソースコードやブラウザへ公開しない。
+- Productionを使う場合はProduction環境にSecret `SUPPORT_SESSION_SECRET` を設定する。
+- Previewも使う場合はPreview環境にも設定するが、Productionとは異なる32バイト以上のランダム値にする。Previewを使わないなら設定しない。
+- Secretは環境ごとに独立させ、ソースコード・GitHub・チャット・ブラウザへ公開しない。CloudflareのVariables and SecretsでEncryptを選ぶ。
 
 ### 4. サポートアカウントの設定
 
 既存ゲームアカウントのPINやプロフィールIDを使わず、問い合わせ画面で新しいサポート用ユーザー名・パスワードを登録する。ユーザー名は半角英数字とアンダースコアの3〜24文字、パスワードは12〜128文字。ゲームのカード所持・砂時計・デッキ等のデータは移行・変更しない。
 
-PagesのProductionとPreviewの対象環境に以下を設定する。
-
-- Secret `SUPPORT_SESSION_SECRET`：32バイト以上のランダム値
-- Variable `SUPPORT_AUTH_REGISTRATION_ENABLED`：新規登録を開く場合だけ `true`。未設定・falseなら登録停止（既存ユーザーはログイン可能）
+- ProductionにSecret `SUPPORT_SESSION_SECRET` を設定する。Previewも使う場合は、別のランダム値をPreview環境に設定する。
+- Variable `SUPPORT_AUTH_REGISTRATION_ENABLED` は、一般登録を受け付ける環境だけ `true` にする。初期状態は未設定（登録停止）。Previewでは原則として登録停止のままにし、既存の運営アカウントや本番問い合わせデータをPreviewから扱わない。
 
 ### 5. 初回管理者アカウントの作成
 
