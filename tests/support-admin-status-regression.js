@@ -6,9 +6,9 @@ const support = require("../functions/_shared/support-api.mjs");
 (async () => {
   const routePath = path.join(__dirname, "../functions/api/support/admin/tickets/[ticketId].js");
   const source = fs.readFileSync(routePath, "utf8")
-    .replace(/^import .*;\\s*$/gm, "")
-    .replace(/\\bexport\\s+(?=(?:async\\s+)?function\\b)/g, "")
-    + "\\nreturn onRequestPatch;";
+    .replace(/^import .*;\s*$/gm, "")
+    .replace(/\bexport\s+(?=(?:async\s+)?function\b)/g, "")
+    + "\nreturn onRequestPatch;";
   const handler = new Function(
     "fail", "getDatabase", "isSameOrigin", "isValidTicketId", "json", "readJson", "requireSession",
     source
@@ -126,7 +126,7 @@ const support = require("../functions/_shared/support-api.mjs");
 
   const adminPage = fs.readFileSync(path.join(__dirname, "../support/admin/index.html"), "utf8");
   assert.equal(adminPage.includes("更新中…"), true);
-  assert.equal(adminPage.includes("対応状況を「'), true);
+  assert.equal(adminPage.includes('対応状況を更新しました。'), true);
   assert.equal(adminPage.includes("$('filter').value='all';"), true);
 
   console.log("Support admin status update regression: PASS");
