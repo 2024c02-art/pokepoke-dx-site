@@ -90,6 +90,23 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   assert.equal(supportAI.shouldHandoffBeforeAI({ category: "不具合報告", messages: [] }), "human_review");
   assert.equal(supportAI.shouldHandoffBeforeAI({ category: "改善要望", messages: [] }), "human_review");
   assert.equal(supportAI.shouldHandoffBeforeAI({ category: "質問", messages: [{ body: "デッキは何枚で編成しますか？" }] }), "");
+  // Additional conversational variants for the same already-verified facts.
+  for (const body of [
+    "デッキの組み方のルールを教えてください",
+    "同名カードを3枚入れてもいいですか？",
+    "収録違いのカードも同じ上限に含まれますか？",
+    "普通のポケモンを倒したら1ポイントですか？",
+    "exをきぜつさせたら何点入りますか？",
+    "何点取れば勝ちになりますか？",
+    "フレンド対戦はできますか？",
+    "ターンごとにエネルギーは1個もらえますか？"
+  ]) {
+    assert.equal(
+      supportAI.shouldHandoffBeforeAI({ category: "質問", messages: [{ body }] }),
+      "",
+      "conversational FAQ wording should be accepted: " + body
+    );
+  }
   // Expanded natural-language coverage for facts already present in support-knowledge.mjs.
   for (const body of [
     "同名カードは何枚までデッキに入れられますか？",
