@@ -4,11 +4,21 @@ import { authFail, authJson, clearSupportSessionCookie, findSupportCookieSession
 export async function onRequestGet({ request, env }) {
   const db = getDatabase(env);
   if (!db) return authFail("support_storage_not_configured", "お問い合わせ保存先の設定が完了していません。", 503);
-  if (!readSessionCookie(request)) return authJson({ authenticated: false });
+  if (!readSessionCookie(request)) {
+    const admin = await db.prepare("SELECT id FROM support_auth_users WHERE role = 'admin' AND disabled_at IS NULL LIMIT 1").first();
+    return authJson({
+      authenticated: false,
+      adminBootstrapAvailable: !!env?.SUPPORT_ADMIN_BOOTSTRAP_SECRET && !admin
+    });
+  }
   try {
     const user = await findSupportCookieSession(db, request);
     if (!user) {
-      return authJson({ authenticated: false }, 200, { "Set-Cookie": clearSupportSessionCookie() });
+      const admin = await db.prepare("SELECT id FROM support_auth_users WHERE role = 'admin' AND disabled_at IS NULL LIMIT 1").first();
+      return authJson({
+        authenticated: false,
+        adminBootstrapAvailable: !!env?.SUPPORT_ADMIN_BOOTSTRAP_SECRET && !admin
+      }, 200, { "Set-Cookie": clearSupportSessionCookie() });
     }
     const access = await issueSupportAccessToken(env, user);
     return authJson({
