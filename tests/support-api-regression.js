@@ -104,6 +104,70 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
     { canAnswer: false, reply: "", detailCategory: "その他" }
   );
 
+  let aiCall = null;
+  const generated = await supportAI.generateSupportDecision({
+    run: async (model, input) => {
+      aiCall = { model, input };
+      return { response: { canAnswer: true, reply: "デッキは20枚で編成します。", detailCategory: "その他" } };
+    }
+  }, {
+    category: "質問",
+    subject: "デッキは何枚ですか？",
+    messages: [{ authorType: "user", body: "デッキは何枚ですか？" }]
+  });
+  assert.equal(generated.canAnswer, true);
+  assert.equal(generated.reply, "デッキは20枚で編成します。");
+  assert.equal(aiCall.model, supportAI.SUPPORT_AI_MODEL);
+  assert.equal(aiCall.input.response_format.type, "json_schema");
+
+  async function runSupportReply({ category = "質問", messages, env = {} }) {
+    const batchCalls = [];
+    const db = {
+      prepare(sql) {
+        const statement = { sql, args: [] };
+        statement.bind = (...args) => { statement.args = args; return statement; };
+        statement.first = async () => ({
+          id: "f2f4e0f1-1234-4567-89ab-0123456789ab",
+          category,
+          detailCategory: "その他",
+          subject: "テスト問い合わせ"
+        });
+        statement.all = async () => ({ results: messages });
+        return statement;
+      },
+      batch: async statements => { batchCalls.push(statements); }
+    };
+    const result = await supportAI.processSupportReply({
+      db, env, ticketId: "f2f4e0f1-1234-4567-89ab-0123456789ab", userId: "user-123"
+    });
+    return { result, batchCalls };
+  }
+
+  const safeAuto = await runSupportReply({
+    messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
+    env: {
+      SUPPORT_AI_ENABLED: "true",
+      AI: { run: async () => ({ response: { canAnswer: true, reply: "20枚です。", detailCategory: "その他" } }) }
+    }
+  });
+  assert.deepEqual(safeAuto.result, { status: "answered", answeredByAI: true });
+  assert.equal(safeAuto.batchCalls.length, 1);
+
+  const aiDisabled = await runSupportReply({
+    messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
+    env: {}
+  });
+  assert.deepEqual(aiDisabled.result, { status: "awaiting_admin", answeredByAI: false });
+
+  const unknownQuestion = await runSupportReply({
+    messages: [{ authorType: "user", body: "このカードのワザは何ダメージですか？", attachment: null, createdAt: now }],
+    env: {
+      SUPPORT_AI_ENABLED: "true",
+      AI: { run: async () => { throw new Error("should not be called for unknown topics"); } }
+    }
+  });
+  assert.deepEqual(unknownQuestion.result, { status: "awaiting_admin", answeredByAI: false });
+
   const fs = require("node:fs");
   const path = require("node:path");
   const root = path.resolve(__dirname, "..");
@@ -113,7 +177,11 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
     "functions/api/support/tickets/[ticketId]/messages.js",
     "functions/api/support/admin/tickets.js",
     "functions/api/support/admin/tickets/[ticketId].js",
-    "functions/api/support/admin/tickets/[ticketId]/messages.js"
+    "functions/api/support/admin/tickets/[ticketId]/messages.js",
+    "functions/_shared/support-api.mjs",
+    "functions/_shared/support-ai.mjs",
+    "functions/_shared/support-knowledge.mjs",
+    "functions/support-navigation.mjs"
   ];
   for (const relativePath of functionFiles) {
     const source = fs.readFileSync(path.join(root, relativePath), "utf8");
