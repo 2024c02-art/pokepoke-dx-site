@@ -157,7 +157,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
       AI: { run: async () => ({ response: { canAnswer: true, reply: "20枚です。", detailCategory: "その他" } }) }
     }
   });
-  assert.deepEqual(safeAuto.result, { status: "answered", answeredByAI: true });
+  assert.deepEqual(safeAuto.result, { status: "answered", answeredByAI: true, reason: "answered" });
   assert.equal(safeAuto.batchCalls.length, 1);
 
   let plannedHandoffAiCalls = 0;
@@ -170,7 +170,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
       AI: { run: async () => { plannedHandoffAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
-  assert.deepEqual(plannedHandoffWhileAIEnabled.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.deepEqual(plannedHandoffWhileAIEnabled.result, { status: "awaiting_admin", answeredByAI: false, reason: "human_review" });
   assert.equal(plannedHandoffAiCalls, 0);
   assert.match(plannedHandoffWhileAIEnabled.batchCalls[0][0].args[2], /運営担当者に引き継ぎました/);
 
@@ -178,7 +178,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
     messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
     env: {}
   });
-  assert.deepEqual(aiDisabled.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.deepEqual(aiDisabled.result, { status: "awaiting_admin", answeredByAI: false, reason: "ai_not_ready" });
 
   let generalOptInAiCalls = 0;
   const generalAIOptInMissing = await runSupportReply({
@@ -188,7 +188,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
       AI: { run: async () => { generalOptInAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
-  assert.deepEqual(generalAIOptInMissing.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.deepEqual(generalAIOptInMissing.result, { status: "awaiting_admin", answeredByAI: false, reason: "ai_not_ready" });
   assert.equal(generalOptInAiCalls, 0);
 
   let freeTierOptInAiCalls = 0;
@@ -199,7 +199,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
       AI: { run: async () => { freeTierOptInAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
-  assert.deepEqual(freeTierOptInMissing.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.deepEqual(freeTierOptInMissing.result, { status: "awaiting_admin", answeredByAI: false, reason: "ai_not_ready" });
   assert.equal(freeTierOptInAiCalls, 0);
 
   let dailyCapAiCalls = 0;
@@ -212,7 +212,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
       AI: { run: async () => { dailyCapAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
-  assert.deepEqual(freeTierDailyCapReached.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.deepEqual(freeTierDailyCapReached.result, { status: "awaiting_admin", answeredByAI: false, reason: "daily_limit" });
   assert.equal(dailyCapAiCalls, 0);
 
   let budgetStoreFailureAiCalls = 0;
@@ -225,7 +225,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
       AI: { run: async () => { budgetStoreFailureAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
-  assert.deepEqual(freeTierLimitStoreFailure.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.deepEqual(freeTierLimitStoreFailure.result, { status: "awaiting_admin", answeredByAI: false, reason: "budget_check_failed" });
   assert.equal(budgetStoreFailureAiCalls, 0);
 
   let unknownTopicAiCalls = 0;
@@ -237,7 +237,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
       AI: { run: async () => { unknownTopicAiCalls++; return { response: { canAnswer: true, reply: "not used", detailCategory: "その他" } }; } }
     }
   });
-  assert.deepEqual(unknownQuestion.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.deepEqual(unknownQuestion.result, { status: "awaiting_admin", answeredByAI: false, reason: "unsupported_question" });
   assert.equal(unknownTopicAiCalls, 0);
 
   const fs = require("node:fs");

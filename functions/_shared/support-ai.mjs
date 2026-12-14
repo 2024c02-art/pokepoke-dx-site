@@ -125,12 +125,17 @@ export async function processSupportReply({ db, env, ticketId, userId }) {
   let decision = null;
   let withinDailyFreeTierBudget = false;
   let providerError = false;
+  let budgetCheckFailed = false;
   if (!handoffReason && aiEnabled) {
     try {
       const utcDay = new Date().toISOString().slice(0, 10);
       withinDailyFreeTierBudget = await consumeRateLimit(db, "support-ai-free-tier:" + utcDay, SUPPORT_AI_DAILY_LIMIT, 24 * 60 * 60 * 1000);
       if (withinDailyFreeTierBudget) decision = await generateSupportDecision(env.AI, { category: ticket.category, subject: ticket.subject, messages });
-    } catch (error) { decision = null; providerError = true; }
+    } catch (error) {
+      decision = null;
+      if (!withinDailyFreeTierBudget) budgetCheckFailed = true;
+      else providerError = true;
+    }
   }
 
   const answeredByAI = !!(decision && decision.canAnswer);
@@ -156,7 +161,8 @@ export async function processSupportReply({ db, env, ticketId, userId }) {
 
   const reason = answeredByAI ? "answered"
     : handoffReason || (!aiEnabled ? "ai_not_ready"
-      : !withinDailyFreeTierBudget ? "daily_limit"
-        : providerError ? "provider_error" : "admin_review");
+      : budgetCheckFailed ? "budget_check_failed"
+        : !withinDailyFreeTierBudget ? "daily_limit"
+          : providerError ? "provider_error" : "admin_review");
   return { status, answeredByAI, reason };
 }
