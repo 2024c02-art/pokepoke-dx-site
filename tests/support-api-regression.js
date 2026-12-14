@@ -1,0 +1,92 @@
+const assert = require("node:assert/strict");
+const { createHmac, webcrypto } = require("node:crypto");
+globalThis.crypto = globalThis.crypto || webcrypto;
+globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toString("binary"));
+
+(async () => {
+  const support = await import("../functions/_shared/support-api.mjs");
+  const secret = "support-regression-test-secret-value-at-least-32-bytes";
+  const now = Math.floor(Date.now() / 1000);
+  const base64url = value => Buffer.from(value).toString("base64url");
+  const sign = claims => {
+    const header = base64url(JSON.stringify({ alg: "HS256", typ: "JWT" }));
+    const payload = base64url(JSON.stringify(claims));
+    const unsigned = header + "." + payload;
+    return unsigned + "." + createHmac("sha256", secret).update(unsigned).digest("base64url");
+  };
+  const claims = {
+    iss: "pokepoke-dx-site",
+    aud: "pokepoke-dx-support",
+    sub: "user-123",
+    role: "user",
+    iat: now,
+    exp: now + 3600
+  };
+  const env = { SUPPORT_SESSION_SECRET: secret };
+
+  const valid = await support.verifySupportToken(sign(claims), env, "user", now);
+  assert.equal(valid.ok, true);
+  assert.equal(valid.userId, "user-123");
+
+  const badSignature = await support.verifySupportToken(sign(claims).replace(/.$/, "x"), env, "user", now);
+  assert.equal(badSignature.ok, false);
+  assert.equal(badSignature.response.status, 401);
+
+  const expired = await support.verifySupportToken(sign({ ...claims, exp: now - 1 }), env, "user", now);
+  assert.equal(expired.ok, false);
+  assert.equal(expired.response.status, 401);
+
+  const wrongAudience = await support.verifySupportToken(sign({ ...claims, aud: "other-app" }), env, "user", now);
+  assert.equal(wrongAudience.ok, false);
+
+  const forbidden = await support.verifySupportToken(sign(claims), env, "admin", now);
+  assert.equal(forbidden.ok, false);
+  assert.equal(forbidden.response.status, 403);
+
+  const admin = await support.verifySupportToken(sign({ ...claims, role: "admin" }), env, "admin", now);
+  assert.equal(admin.ok, true);
+  assert.equal(admin.role, "admin");
+
+  const unconfigured = await support.verifySupportToken("", {}, "user", now);
+  assert.equal(unconfigured.unavailable, true);
+  assert.equal(unconfigured.response.status, 503);
+
+  assert.equal(support.validateCategory("不具合報告"), "不具合報告");
+  assert.equal(support.validateCategory("任意入力"), null);
+  assert.equal(support.detectDetailCategory("対戦中にカードの技が動かない"), "対戦");
+  assert.equal(support.detectDetailCategory("パック開封で砂時計が減った"), "パック");
+  assert.equal(support.detectDetailCategory("内容が特定できない"), "その他");
+
+  assert.equal(support.validateAttachment("data:image/jpeg;base64,/9j/"), "data:image/jpeg;base64,/9j/");
+  assert.throws(() => support.validateAttachment("data:image/png;base64,/9j/"), /invalid_attachment/);
+  assert.throws(() => support.validateAttachment("data:image/svg+xml;base64,PHN2Zz4="), /invalid_attachment/);
+  const oversized = "data:image/jpeg;base64," + "A".repeat(700000);
+  assert.throws(() => support.validateAttachment(oversized), /attachment_too_large/);
+
+  assert.equal(support.isSameOrigin(new Request("https://site.example/api/support/tickets", {
+    method: "POST",
+    headers: { Origin: "https://site.example" }
+  })), true);
+  assert.equal(support.isSameOrigin(new Request("https://site.example/api/support/tickets", {
+    method: "POST",
+    headers: { Origin: "https://evil.example" }
+  })), false);
+  assert.equal(support.isSameOrigin(new Request("https://site.example/api/support/tickets", { method: "POST" })), false);
+
+  const parsed = await support.readJson(new Request("https://site.example/api/support/tickets", {
+    method: "POST", body: JSON.stringify({ category: "質問" })
+  }));
+  assert.equal(parsed.category, "質問");
+  await assert.rejects(() => support.readJson(new Request("https://site.example/api/support/tickets", {
+    method: "POST", body: "x".repeat(851 * 1024)
+  })), /payload_too_large/);
+
+  assert.equal(support.cleanText("  hello\u0000world  ", 20), "helloworld");
+  assert.equal(support.isValidTicketId("f2f4e0f1-1234-4567-89ab-0123456789ab"), true);
+  assert.equal(support.isValidTicketId("../not-a-ticket"), false);
+
+  console.log("support API regression: PASS");
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
