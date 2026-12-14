@@ -98,9 +98,8 @@ const assert = require('node:assert/strict');
   assert.equal(withoutLightOrCelebi.length, 1,
     'Memory Light must not grant previous-evolution attacks to other Pokémon');
 
-  assert.match(html,/CARD_MAP\\[s\\.active\\?\\.tool\\]\\?\\.playableEffectCardId==='t_a4a_memory_light'/,
+  assert.ok(html.includes("CARD_MAP[s.active?.tool]?.playableEffectCardId==='t_a4a_memory_light'"),
     'attack execution must re-check that Memory Light is still attached to the Active Pokémon');
-
   assert.match(html, /timeRecallSourceCardId/,
     'selected previous attacks must retain their source print through target-choice resolution');
   assert.match(html, /s\.active\.under\.some\(id=>String\(id\)===selectedTimeRecallSourceId\)/,
