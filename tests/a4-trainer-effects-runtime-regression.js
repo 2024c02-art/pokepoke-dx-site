@@ -351,6 +351,95 @@ mountainBattle.finishA4MountainMan();
 assert.deepEqual(mountainP.deck,['two','one','three'],'Mountain Man must allow the player to reorder the inspected top cards');
 
 
+
+const isA4aMiltank=extract('isA4aMiltank','      isA4aMiltank(inst){','\n      resolveA4aAkane(');
+const resolveA4aAkane=extract('resolveA4aAkane','      resolveA4aAkane(side,z,index){','\n      resolveA4aTravelingMerchant(');
+const resolveA4aTravelingMerchant=extract('resolveA4aTravelingMerchant','      resolveA4aTravelingMerchant(side){','\n      resolveA4aTrainerSupporter(');
+const beginA4aMorty=extract('beginA4aMorty','      beginA4aMorty(side){','\n      openA4aMortyOrder(');
+const openA4aMortyOrder=extract('openA4aMortyOrder','      openA4aMortyOrder(cardIds,remote){','\n      renderA4aMortyOrder(');
+const renderA4aMortyOrder=extract('renderA4aMortyOrder','      renderA4aMortyOrder(){','\n      moveA4aMortyOrder(');
+const moveA4aMortyOrder=extract('moveA4aMortyOrder','      moveA4aMortyOrder(index,direction){','\n      finishA4aMortyOrder(');
+const finishA4aMortyOrder=extract('finishA4aMortyOrder','      finishA4aMortyOrder(){','\n      sameA4aCardMultiset(');
+const sameA4aCardMultiset=extract('sameA4aCardMultiset','      sameA4aCardMultiset(left,right){','\n      pickRandomEnergy(');
+const getEffectiveRetreatCost=extract('getEffectiveRetreatCost','      getEffectiveRetreatCost(side,inst) {','\n      initiateRetreat()');
+const receiveRemoteEffectA4a=extract('receiveRemoteEffect','      receiveRemoteEffect(msg) {','\n      receiveRemoteState(');
+
+// Water Boat: attachment is limited to Water Pokémon and reduces only its holder's Retreat Cost.
+const waterBoatBoard={hand:['A4a-067'],discard:[],active:{cardId:'watermon',energies:['Water'],tool:null},bench:[]};
+const waterBoatBattle=commonBattle(waterBoatBoard,{});
+assert.equal(playTool.call(waterBoatBattle,'player',0,'active',0),true,'Water Boat must attach to a Water Pokémon');
+assert.equal(waterBoatBoard.active.tool,'A4a-067');
+const retreatBattle=commonBattle(waterBoatBoard,{});
+retreatBattle.turn=4;retreatBattle.retreatDiscount=0;retreatBattle.isOwnFirstTurn=()=>false;retreatBattle.hasPokemonNamed=()=>false;
+assert.equal(getEffectiveRetreatCost.call(retreatBattle,'player',waterBoatBoard.active),0,
+ 'Water Boat must reduce its Water holder Retreat Cost by one');
+const rejectedWaterBoat={hand:['A4a-067'],discard:[],active:{cardId:'metalmon',energies:[],tool:null},bench:[]};
+assert.equal(playTool.call(commonBattle(rejectedWaterBoat,{}),'player',0,'active',0),false,
+ 'Water Boat must reject a non-Water holder before consuming the card');
+assert.deepEqual(rejectedWaterBoat.hand,['A4a-067']);
+
+// Akane: heal exactly up to 60 and cure only Sleep, Paralysis, and Confusion.
+const damagedMiltank={cardId:'miltank',hp:30,maxHp:110,status:'Asleep',statusUntilTurn:7,statusEffects:['Poisoned','Burned'],tool:null};
+assert.equal(isA4aMiltank.call(helperContext,damagedMiltank),true);
+const akaneBattle={...helperContext,p:{active:damagedMiltank,bench:[]},o:{}};
+assert.equal(resolveA4aAkane.call(akaneBattle,'player','active',0),true);
+assert.equal(damagedMiltank.hp,90,'Akane must restore 60 HP without exceeding max HP');
+assert.equal(damagedMiltank.status,null,'Akane must clear a curable Special Condition');
+assert.equal(damagedMiltank.statusUntilTurn,0);
+assert.deepEqual(damagedMiltank.statusEffects,['Poisoned','Burned'],
+ 'Akane must not erase Poison or Burn while curing Sleep/Paralysis/Confusion');
+const healthyMiltank={cardId:'miltank',hp:110,maxHp:110,status:'Poisoned',statusUntilTurn:0,statusEffects:['Poisoned']};
+assert.equal(resolveA4aAkane.call({...helperContext,p:{active:healthyMiltank,bench:[]},o:{}},'player','active',0),true);
+assert.equal(healthyMiltank.hp,110,'Akane must not overheal');
+assert.equal(healthyMiltank.status,'Poisoned','Akane must not cure Poison');
+
+// Traveling Merchant: inspect at most four cards, take all Tools, and shuffle back the rest.
+const merchantBoard={deck:['merchantTool1','watermon','merchantItem','merchantTool2','merchantTool1'],hand:[],discard:[]};
+const merchantBattle={...helperContext,p:merchantBoard,o:{},shuffle(cards){return [...cards];}};
+assert.equal(resolveA4aTravelingMerchant.call(merchantBattle,'player'),true);
+assert.deepEqual(merchantBoard.hand,['merchantTool1','merchantTool2'],
+ 'Traveling Merchant must add every Tool among the four inspected cards');
+assert.deepEqual(merchantBoard.deck,['merchantTool1','watermon','merchantItem'],
+ 'Traveling Merchant must shuffle unselected cards back while preserving cards below the inspected top four');
+const fullHandMerchant={deck:['merchantTool1','watermon','merchantItem','merchantTool2'],hand:Array(10).fill('othermon'),discard:[]};
+resolveA4aTravelingMerchant.call({...helperContext,p:fullHandMerchant,o:{},shuffle(cards){return [...cards];}},'player');
+assert.equal(fullHandMerchant.hand.length,10,'Traveling Merchant must respect the 10-card hand limit');
+
+// Morty: number of inspected cards equals the user's Psychic Pokémon count; the user can reorder locally.
+const mortyOwn={active:{cardId:'psychicmon'},bench:[{cardId:'psychicmon'}],hand:[],deck:[],discard:[]};
+const mortyOpponent={active:{cardId:'firemon'},bench:[],hand:[],deck:['watermon','firemon','miltank'],discard:[]};
+const mortyBattle={...commonBattle(mortyOwn,mortyOpponent),openA4aMortyOrder,renderA4aMortyOrder,moveA4aMortyOrder,finishA4aMortyOrder};
+assert.equal(beginA4aMorty.call(mortyBattle,'player'),true);
+assert.deepEqual(mortyBattle.pendingA4aMortyOrder.cardIds,['watermon','firemon'],
+ 'Morty must inspect exactly one opposing top card per own Psychic Pokémon');
+assert.ok(ui.lastModal?.title.includes('マツバ'),'Morty must show an explicit order-selection UI');
+assert.equal(moveA4aMortyOrder.call(mortyBattle,0,1),true);
+assert.equal(finishA4aMortyOrder.call(mortyBattle),true);
+assert.deepEqual(mortyOpponent.deck,['firemon','watermon','miltank'],
+ 'Morty must write the user-selected order back to the top of the opponent deck');
+
+// Morty online: reveal only the required top cards, then validate the exact multiset before applying the order.
+const wireMessages=[];
+const originalA4aSend=onlineLobby.conn.send;
+onlineLobby.conn.send=message=>wireMessages.push(message);
+try{
+ const deckOwner={hand:[],deck:['watermon','firemon','miltank'],discard:[],active:null,bench:[]};
+ const ownerBattle={...commonBattle(deckOwner,{}),isOnlineP2P:true,localBoardRevision:0,sendBoardAck(message){this.lastAck=message;}};
+ receiveRemoteEffectA4a.call(ownerBattle,{effect:'a4a_morty_request',count:2});
+ assert.deepEqual(wireMessages.pop(),{type:'REMOTE_EFFECT',effect:'a4a_morty_reveal',cardIds:['watermon','firemon']},
+  'Morty must reveal only the requested top cards from the private deck');
+ ownerBattle.pendingA4aMortyRequest={cardIds:['watermon','firemon']};
+ receiveRemoteEffectA4a.call(ownerBattle,{effect:'a4a_morty_order',cardIds:['firemon','watermon']});
+ assert.deepEqual(deckOwner.deck,['firemon','watermon','miltank'],
+  'Morty must apply a valid reordering to the original top-card multiset');
+ assert.deepEqual(ownerBattle.lastAck,{effectDone:'a4_morty'});
+ assert.equal(ownerBattle.localBoardRevision,1);
+ ownerBattle.pendingA4aMortyRequest={cardIds:['firemon','watermon']};
+ receiveRemoteEffectA4a.call(ownerBattle,{effect:'a4a_morty_order',cardIds:['miltank','watermon']});
+ assert.deepEqual(deckOwner.deck,['firemon','watermon','miltank'],
+  'Morty must reject an online order containing a card that was not revealed');
+}finally{onlineLobby.conn.send=originalA4aSend;}
+
 const execTrainerForExactPrint=extract(
  'execTrainer',
  '      async execTrainer(side, hIdx) {',
