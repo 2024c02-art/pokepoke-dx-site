@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
   const { HTML_RUNTIME_PATCHES } = await import('../scripts/pages-runtime-patches.mjs');
 
   assert.equal(HTML_RUNTIME_PATCHES.length, 66,
-    'the production runtime registry must contain all 65 registered patches');
+    'the production runtime registry must contain all 66 registered patches');
   assert.equal(new Set(HTML_RUNTIME_PATCHES.map(([name]) => name)).size, HTML_RUNTIME_PATCHES.length,
     'every registered runtime patch must have a unique name');
   let html = fs.readFileSync('index.html', 'utf8');
@@ -49,6 +49,10 @@ const assert = require('node:assert/strict');
     'the production patch chain must include teammate-board visibility in co-op raids');
   assert.ok(html.includes('hourglass to pack-points conversion runtime v1'),
     'the production runtime patch chain must include hourglass-to-pack-points conversion');
+  assert.ok(html.includes('card point exchange price parity v1'),
+    'the production runtime patch chain must use one shared display and deduction price helper');
+  assert.ok(html.includes('交換 ${getCardPointExchangeCost(c)}P'),
+    'the production card catalogue must display the canonical point-exchange price');
   assert.ok(html.includes('Octillery persistent Active attack-failure patch v1'),
     'the production patch chain must include Octillery\'s persistent Active attack-failure effect');
   assert.ok(html.includes('battle attack state unification patch v2'),
