@@ -22,7 +22,7 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
 .detail-head{border-bottom:1px solid #e2e8f0;padding-bottom:12px}.kicker{font-size:10px;color:#94a3b8}.title-large{font-size:18px;font-weight:950;margin:6px 0}.meta-large{font-size:10px;color:#64748b}
 .message-list{display:flex;flex-direction:column;gap:13px;max-height:48vh;overflow:auto;padding:4px}
 .message{display:flex;gap:9px;align-items:flex-start}.message.user{flex-direction:row-reverse}.bubble-wrap{max-width:88%;min-width:0}.who{font-size:10px;color:#64748b;font-weight:900;margin-bottom:4px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:14px;background:#eef2ff;border:1px solid #e0e7ff;padding:10px 12px;font-size:12px;line-height:1.7}.message.user .bubble{background:#e0f2fe;border-color:#bae6fd}.bubble img{display:block;max-width:100%;max-height:240px;border-radius:9px;margin-top:8px}.time{font-size:9px;color:#94a3b8;margin-top:4px}
-.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding-top:11px}.controls select{border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;font-size:11px;background:white}.btn{border:0;border-radius:10px;padding:10px 13px;background:#4f46e5;color:white;font-size:11px;font-weight:900}.btn:disabled{opacity:.5;cursor:not-allowed}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding-top:11px}.controls select{border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;font-size:11px;background:white}.ai-help{flex-basis:100%;font-size:10px;line-height:1.6;color:#64748b}.btn{border:0;border-radius:10px;padding:10px 13px;background:#4f46e5;color:white;font-size:11px;font-weight:900}.btn:disabled{opacity:.5;cursor:not-allowed}
 .reply{border-top:1px solid #e2e8f0;padding-top:12px;display:flex;flex-direction:column;gap:8px}.reply textarea{min-height:88px;resize:vertical}.reply-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.reply-bottom label{font-size:10px;color:#64748b}.reply-bottom input{display:block;font-size:10px;margin-top:4px;max-width:250px}
 .error{font-size:11px;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:9px 11px}
 @media(max-width:820px){.wrap{padding:14px 10px 30px}.grid{grid-template-columns:1fr}.list{max-height:280px}.detail{min-height:500px}.empty{min-height:280px}.message-list{max-height:45vh}h1{font-size:23px}}
@@ -78,6 +78,8 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
         <select id="status"><option value="awaiting_ai">AI処理待ち</option><option value="awaiting_admin">管理者確認待ち</option><option value="answered">返信済み</option><option value="resolved">対応済み</option></select>
       </label>
       <button id="save-status" class="btn" type="button">状態を更新</button>
+      <button id="run-ai" class="btn" type="button" disabled>AI回答を実行</button>
+      <span id="ai-status-help" class="ai-help" role="status" aria-live="polite">AIの利用状況を確認しています…</span>
     </div>
     <form id="reply" class="reply">
       <label for="reply-body" style="font-size:11px;font-weight:950">管理者から返信</label>
@@ -98,6 +100,8 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
   const $ = id => document.getElementById(id);
   let tickets = [];
   let selectedId = '';
+  let selectedTicketStatus = '';
+  let aiReady = false;
   let token = '';
 
   function showError(message) {
@@ -165,6 +169,26 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
     const time=document.createElement('div');time.className='time';time.textContent=date(message.createdAt);
     wrap.append(who,bubble,time);row.append(wrap);return row;
   }
+  function updateAiButton() {
+    const button = $('run-ai');
+    button.disabled = !(aiReady && selectedId && selectedTicketStatus === 'awaiting_ai');
+    if (!aiReady) button.title = $('ai-status-help').textContent;
+    else if (selectedTicketStatus !== 'awaiting_ai') button.title = '先に対応状況を「AI処理待ち」に保存してください。';
+    else button.title = '';
+  }
+  async function loadAiStatus() {
+    try {
+      const status = await api('/api/support/admin/ai-status');
+      aiReady = status.ready === true;
+      $('ai-status-help').textContent = aiReady
+        ? '無料枠限定：本日 ' + status.usedToday + '/' + status.dailyLimit + ' 回使用（残り ' + status.remainingToday + ' 回）'
+        : status.message || 'AI機能の設定が完了していません。';
+    } catch (error) {
+      aiReady = false;
+      $('ai-status-help').textContent = 'AIの利用状況を確認できません：' + error.message;
+    }
+    updateAiButton();
+  }
   async function openTicket(id) {
     selectedId=id;renderList();showError('');
     try{
@@ -176,6 +200,8 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
       $('ticket-title').textContent=data.ticket.subject;
       $('ticket-meta').textContent='作成 '+date(data.ticket.createdAt)+' ・ 更新 '+date(data.ticket.updatedAt);
       $('status').value=data.ticket.status;
+      selectedTicketStatus=data.ticket.status;
+      updateAiButton();
       $('messages').replaceChildren(...data.messages.map(messageNode));
       $('messages').scrollTop=$('messages').scrollHeight;
       $('reply-body').value='';$('reply-image').value='';
@@ -195,6 +221,44 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
       showError(error.message);
     }
   }
+  $('run-ai').addEventListener('click', async () => {
+    if (!selectedId || !aiReady || selectedTicketStatus !== 'awaiting_ai') return;
+    const button = $('run-ai');
+    const ticketId = selectedId;
+    button.disabled = true;
+    button.textContent = 'AI実行中…';
+    showError('');
+    try {
+      const result = await api('/api/support/admin/tickets/' + encodeURIComponent(ticketId) + '/run-ai', {
+        method: 'POST',
+        body: JSON.stringify({})
+      });
+      await loadAiStatus();
+      await load();
+      if (result.answeredByAI) {
+        $('notice').textContent = 'AIが回答を生成し、問い合わせに返信しました。';
+      } else {
+        const reasons = {
+          human_review:'不具合報告・改善要望のため',
+          attachment_review:'画像添付があるため',
+          admin_already_engaged:'管理者がすでに対応しているため',
+          specialist_review:'専門的な確認が必要なため',
+          unsupported_question:'確認済みFAQの対象外のため',
+          daily_limit:'本日のAI実行上限に達したため',
+          budget_check_failed:'無料枠の利用回数を確認できなかったため',
+          provider_error:'AIサービスから回答を取得できなかったため',
+          admin_review:'AIが回答できないと判断したため'
+        };
+        $('notice').textContent = 'AI回答は行わず、運営確認待ちにしました。理由：' + (reasons[result.reason] || '管理者による確認が必要です');
+      }
+    } catch (error) {
+      showError(error.message);
+      await loadAiStatus();
+    } finally {
+      button.textContent = 'AI回答を実行';
+      updateAiButton();
+    }
+  });
   $('filter').addEventListener('change',renderList);
   $('search').addEventListener('input',renderList);
   $('save-status').addEventListener('click',async()=>{
@@ -261,6 +325,7 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
       $('admin-grid').style.display = 'grid';
       $('admin-logout').hidden = false;
       $('notice').textContent = '管理者としてログインしています。受信したお問い合わせはD1データベースから取得しています。';
+      await loadAiStatus();
       await load();
     } catch (error) {
       $('admin-auth-message').textContent = error.message + ' D1・認証Secret・マイグレーションの設定を確認してください。';
@@ -294,7 +359,8 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
 
   $('admin-logout').addEventListener('click', async () => {
     try { await window.PDX_SUPPORT_AUTH.logout(); } catch (_) {}
-    tickets = []; selectedId = '';
+    tickets = []; selectedId = ''; selectedTicketStatus = ''; aiReady = false;
+    updateAiButton();
     await initializeAdminAuth();
   });
 

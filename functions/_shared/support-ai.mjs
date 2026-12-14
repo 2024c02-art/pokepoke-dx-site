@@ -2,6 +2,13 @@ import { buildSupportKnowledgeText } from "./support-knowledge.mjs";
 import { consumeRateLimit } from "./support-api.mjs";
 
 export const SUPPORT_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+export const SUPPORT_AI_DAILY_LIMIT = 5;
+
+export function isSupportAIEnabled(env) {
+  return env?.SUPPORT_AI_ENABLED === "true"
+    && env?.SUPPORT_AI_FREE_TIER_ONLY === "true"
+    && !!env?.AI && typeof env.AI.run === "function";
+}
 const ALLOWED_DETAILS = new Set(["アカウント", "対戦", "カード", "パック", "交換", "レイド", "その他"]);
 const HUMAN_HANDOFF_TEXT = "お問い合わせありがとうございます。正確な案内のため、運営担当者に引き継ぎました。返信はこのお問い合わせ画面に届きます。追加情報があれば、この画面から送信してください。";
 const AI_UNAVAILABLE_TEXT = "お問い合わせを受け付けました。現在AIによる即時回答を利用できないため、運営担当者に引き継ぎました。返信はこのお問い合わせ画面に届きます。";
@@ -113,18 +120,22 @@ export async function processSupportReply({ db, env, ticketId, userId }) {
   const messages = (result.results || []).reverse();
   const handoffReason = shouldHandoffBeforeAI({ category: ticket.category, messages });
   // Require explicit opt-in to the free-tier-only mode; fail closed otherwise.
-  const aiEnabled = env?.SUPPORT_AI_ENABLED === "true"
-    && env?.SUPPORT_AI_FREE_TIER_ONLY === "true"
-    && env?.AI && typeof env.AI.run === "function";
+  const aiEnabled = isSupportAIEnabled(env);
 
   let decision = null;
   let withinDailyFreeTierBudget = false;
+  let providerError = false;
+  let budgetCheckFailed = false;
   if (!handoffReason && aiEnabled) {
     try {
       const utcDay = new Date().toISOString().slice(0, 10);
-      withinDailyFreeTierBudget = await consumeRateLimit(db, "support-ai-free-tier:" + utcDay, 5, 24 * 60 * 60 * 1000);
+      withinDailyFreeTierBudget = await consumeRateLimit(db, "support-ai-free-tier:" + utcDay, SUPPORT_AI_DAILY_LIMIT, 24 * 60 * 60 * 1000);
       if (withinDailyFreeTierBudget) decision = await generateSupportDecision(env.AI, { category: ticket.category, subject: ticket.subject, messages });
-    } catch (error) { decision = null; }
+    } catch (error) {
+      decision = null;
+      if (!withinDailyFreeTierBudget) budgetCheckFailed = true;
+      else providerError = true;
+    }
   }
 
   const answeredByAI = !!(decision && decision.canAnswer);
@@ -148,5 +159,10 @@ export async function processSupportReply({ db, env, ticketId, userId }) {
     ).bind(status, detailCategory, answeredByAI ? 0 : 1, now, ticketId, userId)
   ]);
 
-  return { status, answeredByAI };
+  const reason = answeredByAI ? "answered"
+    : handoffReason || (!aiEnabled ? "ai_not_ready"
+      : budgetCheckFailed ? "budget_check_failed"
+        : !withinDailyFreeTierBudget ? "daily_limit"
+          : providerError ? "provider_error" : "admin_review");
+  return { status, answeredByAI, reason };
 }
