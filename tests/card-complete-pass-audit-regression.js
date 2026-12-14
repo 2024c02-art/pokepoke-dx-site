@@ -1,4 +1,6 @@
 'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
 const assert = require('node:assert/strict');
 const { buildReport } = require('../scripts/audit-card-complete-pass.js');
 
@@ -162,5 +164,73 @@ const chainedPeer = buildReport(
 );
 assert.equal(chainedPeer.summary.strictCompletePasses, 0,
   'reprint gameplay inheritance must point to a directly audited peer, never another inherited print');
+
+
+const trainerTestContent = fs.readFileSync(
+  path.join(__dirname, 'a4-kotone-trainer-regression.js'), 'utf8'
+);
+const trainerJapanese = {
+  summary: { catalogPrints: 1, pokemonPrintRecords: 0 },
+  cataloguePrintIds: ['A4-157'],
+  pokemonPrintIds: [],
+  completePokemonDetailIds: [],
+  trainerPrintIds: ['A4-157'],
+  completeTrainerEffectTextIds: ['A4-157'],
+  incompletePokemonDetails: [],
+  trainerEffectTextGaps: [],
+  missingJapaneseDetails: []
+};
+const trainerEffects = {
+  candidates: [],
+  playabilityCards: [],
+  playability: { pokemonPrints: 0 }
+};
+const trainerTestFiles = [{
+  path: 'tests/a4-kotone-trainer-regression.js',
+  content: trainerTestContent
+}];
+const trainerEntry = {
+  printId: 'A4-157',
+  reviewed: true,
+  reviewedAt: '2026-12-14',
+  exactPrintVerified: true,
+  gameplayImplemented: true,
+  battleRegressionCovered: true,
+  coveredEffects: ['supporter: switch a damaged Active Pokémon with 1 Benched Pokémon'],
+  testFiles: ['tests/a4-kotone-trainer-regression.js'],
+  trainerRuntimeEvidence: {
+    effectId: 't_kotone',
+    patchFile: 'functions/ilima-kai-iono-trainers.mjs',
+    patchFunction: 'patchIlimaKaiIonoTrainers'
+  }
+};
+const trainerReport = buildReport(
+  trainerJapanese, trainerEffects, trainerTestFiles, { entries: [trainerEntry] }
+);
+assert.equal(trainerReport.summary.strictCompletePasses, 1,
+  'a Trainer may pass only when its exact text, registered runtime effect, and effect regression all agree');
+assert.equal(trainerReport.cards[0].kind, 'trainer');
+assert.equal(trainerReport.cards[0].gameplay.implementationSource, 'reviewed-trainer-runtime');
+assert.equal(trainerReport.cards[0].gameplay.status, 'pass');
+assert.equal(trainerReport.cards[0].exactPrintData.status, 'pass');
+assert.equal(trainerReport.cards[0].battleRegression.status, 'pass');
+
+const trainerWithoutRuntimeEvidence = buildReport(
+  trainerJapanese, trainerEffects, trainerTestFiles,
+  { entries: [{ ...trainerEntry, trainerRuntimeEvidence: undefined }] }
+);
+assert.equal(trainerWithoutRuntimeEvidence.summary.strictCompletePasses, 0,
+  'a Trainer test-file reference alone must not prove production gameplay');
+
+const trainerWithMissingText = buildReport(
+  {
+    ...trainerJapanese,
+    completeTrainerEffectTextIds: [],
+    trainerEffectTextGaps: [{ id: 'A4-157' }]
+  },
+  trainerEffects, trainerTestFiles, { entries: [trainerEntry] }
+);
+assert.equal(trainerWithMissingText.summary.strictCompletePasses, 0,
+  'runtime evidence must not override missing exact Japanese Trainer effect text');
 
 console.log('All strict card complete-pass audit regression checks passed.');
