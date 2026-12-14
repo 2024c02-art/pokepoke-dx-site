@@ -198,7 +198,10 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
     updateAiButton();
   }
   async function openTicket(id) {
-    selectedId=id;renderList();showError('');
+    selectedId=id;
+    selectedTicketAiExecution = { allowed: false, message: 'AI実行の可否を確認しています…' };
+    updateAiButton();
+    renderList();showError('');
     try{
       const data=await api('/api/support/admin/tickets/'+encodeURIComponent(id));
       $('empty').hidden=true;$('detail').hidden=false;
@@ -227,7 +230,13 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
       $('notice').textContent='管理者認証済み。問い合わせ内容はサーバーのD1データベースから取得しています。';
       renderList();
       if(selectedId && tickets.some(t=>t.id===selectedId)) await openTicket(selectedId);
-      else {selectedId='';renderList();$('detail').hidden=true;$('empty').hidden=false;}
+      else {
+        selectedId='';
+        selectedTicketStatus='';
+        selectedTicketAiExecution = { allowed: false, message: 'お問い合わせを選択してください。' };
+        updateAiButton();
+        renderList();$('detail').hidden=true;$('empty').hidden=false;
+      }
     }catch(error){
       $('notice').textContent='管理者認証が完了していないため、問い合わせデータは表示していません。';
       showError(error.message);
