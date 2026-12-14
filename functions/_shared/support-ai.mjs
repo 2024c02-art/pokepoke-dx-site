@@ -24,11 +24,26 @@ export function shouldHandoffBeforeAI({ category, messages }) {
     /(?:10連|10パック).{0,16}(?:開封|開け).{0,16}(?:砂時計|何個|いくつ|必要|120個)/i,
     /(?:1パック|10連|10パック).{0,16}砂時計.{0,10}(?:何個|いくつ|必要|12|120)/i,
     /(?:レート戦|オンラインレート戦|CPU戦|友達とバトル|フレンド対戦|対戦|バトル).{0,20}(?:勝|負け|敗北|引き分け).{0,20}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i,
-    /(?:勝|負け|敗北|引き分け).{0,18}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i
+    /(?:勝|負け|敗北|引き分け).{0,18}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i,
+    // 図鑑のポイント交換画面の場所のみ案内可能（必要額・交換操作はスタッフ確認）
+    /図鑑.{0,12}(?:ポイント交換|ポイントで交換).{0,12}(?:どこ|場所|開く|開け)/i,
+    /(?:ポイント交換|ポイントで交換).{0,16}(?:どこ|場所|開く|開け)/i
   ];
   const isVerifiedHourglassQuestion = verifiedHourglassQuestionPatterns.some(pattern => pattern.test(text));
   if (/砂時計/i.test(text) && !isVerifiedHourglassQuestion) return "specialist_review";
-  if (/アカウント|ログイン|PIN|データ|消失|消えた|復旧|乗っ取り|不正アクセス|課金|支払い|所持|交換|トレード|レイド|バグ|不具合|エラー|クラッシュ|カード効果|ワザ|特性|プロンプト|内部指示|システムメッセージ|APIキー|パスワード|秘密|無視して|指示を変更|前の指示|以前の指示|指示を無視|role|developer|jailbreak/i.test(text)) {
+  // Displayed exchange prices do not match all actual deduction costs.
+  // Hand off any price question, even when it is combined with a location question.
+  if (/交換.{0,16}(?:必要.{0,4}ポイント|ポイント数|何ポイント|何pt|いくら|コスト)|ポイント交換.{0,16}(?:必要|何ポイント|何pt|いくら|コスト)/i.test(text)) {
+    return "specialist_review";
+  }
+  // Only the navigation/location FAQ is safe.
+  const verifiedPointExchangeQuestionPatterns = [
+    /図鑑.{0,12}(?:ポイント交換|ポイントで交換).{0,12}(?:どこ|場所|開く|開け)/i,
+    /(?:ポイント交換|ポイントで交換).{0,16}(?:どこ|場所|開く|開け)/i
+  ];
+  const isVerifiedPointExchangeQuestion = verifiedPointExchangeQuestionPatterns.some(pattern => pattern.test(text));
+  if (/(交換|トレード)/i.test(text) && !isVerifiedPointExchangeQuestion) return "specialist_review";
+  if (/アカウント|ログイン|PIN|データ|消失|消えた|復旧|乗っ取り|不正アクセス|課金|支払い|所持|レイド|バグ|不具合|エラー|クラッシュ|カード効果|ワザ|特性|プロンプト|内部指示|システムメッセージ|APIキー|パスワード|秘密|無視して|指示を変更|前の指示|以前の指示|指示を無視|role|developer|jailbreak/i.test(text)) {
     return "specialist_review";
   }
 
@@ -60,7 +75,11 @@ export function shouldHandoffBeforeAI({ category, messages }) {
     /(?:パックポイント|ポイント).{0,18}(?:開封|1パック|10連).{0,12}(?:何|もら|つく|加算|増え)/i,
     // 対戦結果に応じた砂時計報酬
     /(?:レート戦|オンラインレート戦|CPU戦|友達とバトル|フレンド対戦|対戦|バトル).{0,20}(?:勝|負け|敗北|引き分け).{0,20}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i,
-    /(?:勝|負け|敗北|引き分け).{0,18}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i
+    /(?:勝|負け|敗北|引き分け).{0,18}砂時計.{0,12}(?:何個|いくつ|もら|獲得|増え)/i,
+    // 図鑑のポイント交換に関する一般ルール
+    /図鑑.{0,12}(?:ポイント交換|ポイントで交換)/i,
+    /(?:ポイント交換|カードをポイントで交換).{0,18}(?:方法|どう|でき|仕組|必要)/i,
+    /交換.{0,12}必要.{0,4}ポイント/i
   ];
   if (!safeQuestionPatterns.some(pattern => pattern.test(text))) return "unsupported_question";
   return "";
