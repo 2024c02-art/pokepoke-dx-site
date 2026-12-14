@@ -200,7 +200,7 @@ export function patchA4aTrainerEffects(html) {
   patched = replaceExactlyOnce(
     patched,
     "      isA4aMiltank(inst){",
-    "      " + MARKER + "\\n      isA4aMiltank(inst){",
+    "      " + MARKER + "\n      isA4aMiltank(inst){",
     "A4A runtime idempotence marker"
   );
   return patched;
