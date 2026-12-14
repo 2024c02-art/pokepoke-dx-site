@@ -248,7 +248,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
     path.join(__dirname, "../functions/api/support/tickets/[ticketId].js"), "utf8"
   )
     .replace(/^import[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
-    .replace("export async function onRequestGet", "async function onRequestGet") + "\nreturn onRequestGet;";
+    .replace(/\bexport\s+(?=(?:async\s+)?function\b)/g, "") + "\nreturn onRequestGet;";
   let authenticatedUserId = "user-123";
   let ticketLookupCount = 0;
   const ownershipDb = {
