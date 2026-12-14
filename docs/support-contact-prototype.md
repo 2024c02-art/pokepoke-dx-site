@@ -93,7 +93,7 @@ Cloudflare Dashboard → Workers & Pages → `pokepoke-dx-site` → Settings →
 - Variable：`SUPPORT_AI_ENABLED` / Value：`true`
 - Variable：`SUPPORT_AI_FREE_TIER_ONLY` / Value：`true`
 
-**Freeプランであることを確認できない場合は、どちらも設定しないでください。** Paidプランでは無料割当量を超えた分が請求されるため、このサイトのコード設定だけでアカウントのプランや他のWorkers AI利用量を判定することはできません。初期状態はAI無効です。
+**Workers Freeプランであることを確認できない場合は、どちらも設定しないでください。Workers Paidへアップグレードしないでください。** Workers Paidは最低月額5米ドルの基本料金があり、Workers AIの1日10,000 Neurons無料割当が付いていても、アカウント全体が無料になるわけではありません。Paidプランでは無料割当を超えたAI利用分も課金対象です。このサイトのコード設定だけでアカウントの契約プランや、同じアカウント内の他のWorkers AI利用量を判定・停止することはできません。初期状態はAI無効です。
 
 ### 3. JWT署名シークレット
 
