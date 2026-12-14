@@ -2254,6 +2254,20 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "自分の2進化ポケモン1匹のHPを60回復。"
   },
+  // Kotone's exact Japanese effect text, checked separately for both regular and alternate prints.
+  "A4-157": {
+    nameJa: "コトネ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。"
+  },
+  "A4-197": {
+    nameJa: "コトネ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。"
+  },
+
   "A3-173": {
     nameJa: "バンバドロ",
     nationalDexNumber: 750,
