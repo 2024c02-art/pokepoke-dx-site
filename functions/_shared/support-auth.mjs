@@ -38,7 +38,7 @@ function constantTimeEqual(left, right) {
   return difference === 0;
 }
 
-function validSessionSecret(env) {
+export function isSupportAuthConfigured(env) {
   return typeof env?.SUPPORT_SESSION_SECRET === "string" && encoder.encode(env.SUPPORT_SESSION_SECRET).length >= 32;
 }
 
@@ -115,7 +115,7 @@ export async function verifySupportPassword(password, user) {
 }
 
 export async function issueSupportAccessToken(env, user) {
-  if (!validSessionSecret(env)) throw new Error("support_auth_not_configured");
+  if (!isSupportAuthConfigured(env)) throw new Error("support_auth_not_configured");
   const issuedAt = Math.floor(Date.now() / 1000);
   const claims = {
     iss: "pokepoke-dx-site",
@@ -140,7 +140,7 @@ export async function issueSupportAccessToken(env, user) {
 }
 
 export async function issueSupportSessionResponse(db, env, user) {
-  if (!validSessionSecret(env)) {
+  if (!isSupportAuthConfigured(env)) {
     return fail("support_auth_not_configured", "お問い合わせ認証の署名設定が完了していません。", 503);
   }
   const rawSession = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
