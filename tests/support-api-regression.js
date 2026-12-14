@@ -165,7 +165,9 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
     "レアリティ別の交換ポイント一覧を教えてください",
     "SRレアリティのカードは何ポイントで交換できますか？",
     "URカードの交換ポイントはいくらですか？",
-    "ポイント交換の価格表を教えてください"
+    "ポイント交換の価格表を教えてください",
+    "交換に必要なポイントはどう決まりますか？",
+    "図鑑のポイント交換はどうやりますか？必要なポイントはいくらですか？"
   ]) {
     assert.equal(
       supportAI.shouldHandoffBeforeAI({ category: "質問", messages: [{ body }] }),
@@ -176,8 +178,6 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   // A card name alone is not enough to infer its rarity; individual issues stay with staff.
   for (const body of [
     "ミュウツーexは何ポイントで交換できますか？",
-    "交換に必要なポイントはどう決まりますか？",
-    "図鑑のポイント交換はどうやりますか？必要なポイントはいくらですか？",
     "フレンドとカードを交換できますか？",
     "ポイントが足りなくてカードを交換できません",
     "今のポイント残高はいくつですか？",
