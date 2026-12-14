@@ -30,26 +30,40 @@ export async function onRequestPost({ request, env }) {
   if (!username) return authFail("invalid_username", "ユーザー名は半角英数字とアンダースコアの3〜24文字で入力してください。");
   if (!validateSupportPassword(password)) return authFail("invalid_password", "パスワードは12〜128文字で設定してください。");
 
+  let stage = "check_existing_admin";
   try {
     const existingAdmin = await db.prepare(
       "SELECT id FROM support_auth_users WHERE role = 'admin' AND disabled_at IS NULL LIMIT 1"
     ).first();
     if (existingAdmin) return authFail("admin_already_initialized", "管理者アカウントはすでに設定されています。", 409);
+
+    stage = "check_existing_username";
     const existingName = await db.prepare(
       "SELECT id FROM support_auth_users WHERE username_normalized = ? LIMIT 1"
     ).bind(username).first();
     if (existingName) return authFail("username_unavailable", "このユーザー名は使用できません。", 409);
 
+    stage = "hash_password";
     const passwordRecord = await createSupportPasswordRecord(password);
     const now = Date.now();
     const user = { id: crypto.randomUUID(), username, role: "admin" };
+
+    stage = "insert_admin";
     await db.prepare(
       "INSERT INTO support_auth_users (id, username, username_normalized, password_salt, password_hash, password_iterations, role, created_at, updated_at) " +
       "VALUES (?, ?, ?, ?, ?, ?, 'admin', ?, ?)"
     ).bind(user.id, user.username, username, passwordRecord.salt, passwordRecord.hash,
       passwordRecord.iterations, now, now).run();
+
+    stage = "create_session";
     return await issueSupportSessionResponse(db, env, user);
   } catch (error) {
+    // Never log the submitted password, bootstrap key, username, SQL bindings, or raw request.
+    console.error("[support-admin-bootstrap] operation failed", {
+      stage,
+      errorName: typeof error?.name === "string" ? error.name.slice(0, 80) : "Error",
+      errorCode: typeof error?.code === "string" ? error.code.slice(0, 80) : undefined
+    });
     if (/UNIQUE|constraint/i.test(String(error?.message || ""))) {
       return authFail("admin_already_initialized", "管理者アカウントはすでに設定されています。", 409);
     }
