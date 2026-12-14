@@ -58,44 +58,44 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
   <div id="support-layout" class="layout" style="display:none">
     <aside class="panel">
       <button id="new-button" class="primary">＋ 新しいお問い合わせ</button>
-      <div class="section-title"><span>お問い合わせ履歴</span><span id="ticket-count" class="count">0件</span></div>
-      <div id="ticket-list" class="ticket-list"><div class="helper">履歴を読み込み中...</div></div>
+      <div class="section-title"><span>お問い合わせ履歴</span><span id="support-ticket-count" class="count">0件</span></div>
+      <div id="support-ticket-list" class="ticket-list"><div class="helper">履歴を読み込み中...</div></div>
       <div class="small-note">送信後、最初の問い合わせ本文は編集できません。補足や追加質問は各問い合わせの会話欄から送信できます。</div>
     </aside>
 
     <main class="panel work">
       <div id="account-lock" class="locked" hidden></div>
-      <div id="empty-view" class="empty">
+      <div id="support-empty" class="empty">
         <img id="main-avatar" class="avatar" alt="三年間補欠でした">
         <div class="assistant-name">三年間補欠でした</div>
         <div class="muted">困っていることや改善してほしいことを送ってください。送信した内容は左側の履歴から確認できます。</div>
         <button id="empty-new-button" class="primary" style="max-width:260px">お問い合わせを始める</button>
       </div>
 
-      <form id="new-form" class="form-view">
+      <form id="support-new-ticket" class="form-view">
         <div class="view-head"><div><div class="eyebrow">NEW INQUIRY</div><div class="view-title">新しいお問い合わせ</div></div><button class="close" id="cancel-new" type="button">×</button></div>
         <label class="field">お問い合わせの種類
-          <select id="category"><option>不具合報告</option><option>改善要望</option><option>質問</option><option>その他</option></select>
+          <select id="support-new-category"><option>不具合報告</option><option>改善要望</option><option>質問</option><option>その他</option></select>
         </label>
-        <label class="field">件名<input id="title" maxlength="80" required placeholder="例：対戦画面でエラーが出る"></label>
-        <label class="field">お問い合わせ内容<textarea id="body" maxlength="2000" required placeholder="発生した状況や、試したことを詳しく書いてください。"></textarea></label>
-        <label class="field">画像添付（任意・1枚・450KBまで）<input id="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label class="field">件名<input id="support-new-title" maxlength="80" required placeholder="例：対戦画面でエラーが出る"></label>
+        <label class="field">お問い合わせ内容<textarea id="support-new-body" maxlength="2000" required placeholder="発生した状況や、試したことを詳しく書いてください。"></textarea></label>
+        <label class="field">画像添付（任意・1枚・450KBまで）<input id="support-new-image" type="file" accept="image/jpeg,image/png,image/webp"></label>
         <div class="helper">送信後は本文を編集できません。必要な補足は送信後に追加できます。画像以外のファイルは添付できません。</div>
         <div class="actions"><button class="secondary" id="cancel-new-bottom" type="button">キャンセル</button><button class="primary" type="submit">お問い合わせを送信</button></div>
       </form>
 
-      <section id="detail-view" class="detail">
+      <section id="support-detail" class="detail">
         <div class="detail-head">
-          <div class="detail-kicker"><span id="detail-id"></span><span id="detail-status" class="tag">試作受付</span><span id="detail-category"></span></div>
-          <div id="detail-title" class="detail-title"></div>
-          <div id="detail-subcategory" class="helper" style="margin-top:5px"></div>
+          <div class="detail-kicker"><span id="support-detail-id"></span><span id="support-detail-status" class="tag">試作受付</span><span id="support-detail-category"></span></div>
+          <div id="support-detail-title" class="detail-title"></div>
+          <div id="support-detail-subcategory" class="helper" style="margin-top:5px"></div>
         </div>
         <div id="messages" class="messages"></div>
         <div class="helper">送信したメッセージは変更できません。追加情報は続けて送信できます。</div>
         <form id="reply-form" class="reply">
           <label for="reply-body" class="field">追加メッセージ</label>
-          <textarea id="reply-body" maxlength="2000" placeholder="追加の説明や質問を入力してください。" required></textarea>
-          <div class="reply-bottom"><label>画像添付（任意・450KBまで）<input id="reply-image" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary" type="submit" style="width:auto">追加メッセージを保存</button></div>
+          <textarea id="support-reply-body" maxlength="2000" placeholder="追加の説明や質問を入力してください。" required></textarea>
+          <div class="reply-bottom"><label>画像添付（任意・450KBまで）<input id="support-reply-image" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary" type="submit" style="width:auto">追加メッセージを送信</button></div>
         </form>
       </section>
     </main>
