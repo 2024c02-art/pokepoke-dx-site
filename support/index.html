@@ -365,7 +365,7 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
         $('support-new-ticket').classList.remove('flex');
         await refreshServerTickets();
         await loadServerTicket(selectedId);
-        alert('お問い合わせをサーバーに保存しました。現在AI自動回答ワーカーは未接続のため、管理者の確認待ちとして保存されています。');
+        alert(result.ticket?.answeredByAI ? 'お問い合わせを受け付け、AI「三年間補欠でした」が返信しました。' : 'お問い合わせを受け付け、運営担当者に引き継ぎました。返信はこの画面に届きます。');
       } catch (error) { alert(error.message); }
       finally { serverBusy = false; }
       return;
@@ -400,14 +400,14 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
     if (serverMode) {
       serverBusy = true;
       try {
-        await api('/api/support/tickets/' + encodeURIComponent(ticket.id) + '/messages', {
+        const result = await api('/api/support/tickets/' + encodeURIComponent(ticket.id) + '/messages', {
           method: 'POST', body: JSON.stringify({ body, attachment })
         });
         $('support-reply-body').value = '';
         $('support-reply-image').value = '';
         await refreshServerTickets();
         await loadServerTicket(ticket.id);
-        alert('追加メッセージをサーバーに保存しました。AI回答ワーカーはまだ接続されていません。');
+        alert(result.answeredByAI ? '追加メッセージを受け取り、AIが返信しました。' : result.handedOff || result.status === 'awaiting_admin' ? '追加メッセージを運営担当者に送りました。引き続き運営確認待ちです。' : '追加メッセージを受け付けました。');
       } catch (error) { alert(error.message); }
       finally { serverBusy = false; }
       return;
@@ -427,7 +427,7 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
     userId = 'server-authenticated';
     profileName = 'ログインユーザー';
     $('support-local-profile').textContent = 'サーバー認証を利用しています。問い合わせはD1に保存されます。';
-    $('support-mode-warning').innerHTML = '<strong>サーバー保存モード</strong>問い合わせ本文・会話・画像はサーバーに保存されます。ただしAI自動回答ワーカーはまだ接続されていないため、新規問い合わせと追加メッセージはAI処理待ちの状態で管理者受信箱に保存されます。';
+    $('support-mode-warning').innerHTML = '<strong>サーバー保存モード</strong>問い合わせ本文・会話・画像はサーバーに保存されます。確認済みの基本ルールに関する質問のみAIが回答し、それ以外の質問、不具合報告、改善要望、画像付き問い合わせ、判断が難しい内容は運営担当者に引き継ぎます。AI機能が未設定の場合も管理者確認に回します。';
     $('support-new-ticket').classList.add('hidden');
     $('support-new-ticket').classList.remove('flex');
     $('support-detail').classList.add('hidden');
