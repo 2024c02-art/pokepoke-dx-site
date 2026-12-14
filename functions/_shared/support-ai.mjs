@@ -1,4 +1,5 @@
 import { buildSupportKnowledgeText } from "./support-knowledge.mjs";
+import { consumeRateLimit } from "./support-api.mjs";
 
 export const SUPPORT_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const ALLOWED_DETAILS = new Set(["アカウント", "対戦", "カード", "パック", "交換", "レイド", "その他"]);
@@ -52,10 +53,14 @@ export function validateDecision(result) {
 
 export async function generateSupportDecision(ai, { category, subject, messages }) {
   if (!ai || typeof ai.run !== "function") return null;
-  const conversation = (messages || []).slice(-8).map(message => ({
-    role: message.authorType === "assistant" ? "assistant" : "user",
-    content: String(message.body || "").slice(0, 1200)
-  }));
+  const conversation = [];
+  let remainingCharacters = 1200;
+  for (const message of (messages || []).slice(-4)) {
+    if (remainingCharacters <= 0) break;
+    const content = String(message.body || "").slice(0, Math.min(300, remainingCharacters));
+    if (content) conversation.push({ role: message.authorType === "assistant" ? "assistant" : "user", content });
+    remainingCharacters -= content.length;
+  }
   const prompt = [
     "以下はポケポケDX専属サポートAI「三年間補欠でした」への問い合わせです。",
     "必ず日本語で、丁寧で短いサポート返信を作ってください。",
@@ -89,7 +94,7 @@ export async function generateSupportDecision(ai, { category, subject, messages 
         additionalProperties: false
       }
     },
-    max_tokens: 240,
+    max_tokens: 120,
     temperature: 0.1
   });
   return validateDecision(result);
@@ -107,12 +112,19 @@ export async function processSupportReply({ db, env, ticketId, userId }) {
   ).bind(ticketId).all();
   const messages = (result.results || []).reverse();
   const handoffReason = shouldHandoffBeforeAI({ category: ticket.category, messages });
-  const aiEnabled = env?.SUPPORT_AI_ENABLED === "true" && env?.AI && typeof env.AI.run === "function";
+  // Require explicit opt-in to the free-tier-only mode; fail closed otherwise.
+  const aiEnabled = env?.SUPPORT_AI_ENABLED === "true"
+    && env?.SUPPORT_AI_FREE_TIER_ONLY === "true"
+    && env?.AI && typeof env.AI.run === "function";
 
   let decision = null;
+  let withinDailyFreeTierBudget = false;
   if (!handoffReason && aiEnabled) {
-    try { decision = await generateSupportDecision(env.AI, { category: ticket.category, subject: ticket.subject, messages }); }
-    catch (error) { decision = null; }
+    try {
+      const utcDay = new Date().toISOString().slice(0, 10);
+      withinDailyFreeTierBudget = await consumeRateLimit(db, "support-ai-free-tier:" + utcDay, 5, 24 * 60 * 60 * 1000);
+      if (withinDailyFreeTierBudget) decision = await generateSupportDecision(env.AI, { category: ticket.category, subject: ticket.subject, messages });
+    } catch (error) { decision = null; }
   }
 
   const answeredByAI = !!(decision && decision.canAnswer);
@@ -120,7 +132,7 @@ export async function processSupportReply({ db, env, ticketId, userId }) {
   const reply = answeredByAI
     ? decision.reply
     : handoffReason === "attachment_review" ? IMAGE_HANDOFF_TEXT
-      : aiEnabled ? HUMAN_HANDOFF_TEXT : AI_UNAVAILABLE_TEXT;
+      : aiEnabled && withinDailyFreeTierBudget ? HUMAN_HANDOFF_TEXT : AI_UNAVAILABLE_TEXT;
   const detailCategory = answeredByAI && ALLOWED_DETAILS.has(decision.detailCategory)
     ? decision.detailCategory
     : ticket.detailCategory || "その他";
