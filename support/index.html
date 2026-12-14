@@ -307,10 +307,9 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
     $('support-new-ticket').classList.remove('flex');
     if (serverMode) {
       try {
-        await loadServerTicket(id);
         await refreshServerTickets();
         selectedId = id;
-        render();
+        await loadServerTicket(id);
       } catch (error) { alert(error.message); }
       return;
     }
