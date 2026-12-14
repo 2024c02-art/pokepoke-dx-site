@@ -132,7 +132,7 @@ export async function processSupportReply({ db, env, ticketId, userId }) {
   const reply = answeredByAI
     ? decision.reply
     : handoffReason === "attachment_review" ? IMAGE_HANDOFF_TEXT
-      : aiEnabled && withinDailyFreeTierBudget ? HUMAN_HANDOFF_TEXT : AI_UNAVAILABLE_TEXT;
+      : aiEnabled && (handoffReason || withinDailyFreeTierBudget) ? HUMAN_HANDOFF_TEXT : AI_UNAVAILABLE_TEXT;
   const detailCategory = answeredByAI && ALLOWED_DETAILS.has(decision.detailCategory)
     ? decision.detailCategory
     : ticket.detailCategory || "その他";
