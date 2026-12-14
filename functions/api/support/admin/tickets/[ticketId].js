@@ -68,7 +68,7 @@ export async function onRequestPatch({ request, env, params }) {
     console.error("[support-admin-status] update failed", {
       stage,
       errorName: String(error?.name || "Error").slice(0, 80),
-      errorCode: String(error?.message || "status_update_failed").slice(0, 120)
+      errorCode: "status_update_failed"
     });
     return fail("support_storage_error", "対応状況を更新できませんでした。再読み込みして、もう一度お試しください。", 503);
   }
