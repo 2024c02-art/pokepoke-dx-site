@@ -116,7 +116,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['Moltres ex three-coin Bench Energy distribution', patchMoltresThreeCoinEnergyDistribution],
     ['attack target choice prompt preservation', patchAttackTargetChoicePrompt],
     ['cached deck-builder card filtering', patchDeckBuilderFilterCache],
-    ['card point exchange price parity', patchCardPointExchangePricing],
     ['private Matsumoto Hitoshii special card', patchMatsumotoHitotoshiiCard],
     ['Matsumoto Raid lobby', patchMatsumotoRaidLobby],
     ['Matsumoto Raid solo battle', patchMatsumotoRaidSoloBattle],
@@ -131,5 +130,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['Mantyke Splashy Toss attack-time effect fallback', patchMantykeSplashyTossRuntime],
     ['A4 Trainer effects', patchA4TrainerEffects],
     ['A4A Trainer effects', patchA4aTrainerEffects],
-    ['support navigation and unread reply badge', patchSupportNavigation]
+    ['support navigation and unread reply badge', patchSupportNavigation],
+    ['card point exchange price parity', patchCardPointExchangePricing]
   ];
