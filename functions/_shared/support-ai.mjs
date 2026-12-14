@@ -31,8 +31,12 @@ export function shouldHandoffBeforeAI({ category, messages }) {
   ];
   const isVerifiedHourglassQuestion = verifiedHourglassQuestionPatterns.some(pattern => pattern.test(text));
   if (/砂時計/i.test(text) && !isVerifiedHourglassQuestion) return "specialist_review";
-  // Only the navigation/location FAQ is safe. Displayed exchange prices do not
-  // currently match all actual deduction costs, so cost and exchange guidance is handed off.
+  // Displayed exchange prices do not match all actual deduction costs.
+  // Hand off any price question, even when it is combined with a location question.
+  if (/交換.{0,16}(?:必要.{0,4}ポイント|ポイント数|何ポイント|何pt|いくら|コスト)|ポイント交換.{0,16}(?:必要|何ポイント|何pt|いくら|コスト)/i.test(text)) {
+    return "specialist_review";
+  }
+  // Only the navigation/location FAQ is safe.
   const verifiedPointExchangeQuestionPatterns = [
     /図鑑.{0,12}(?:ポイント交換|ポイントで交換).{0,12}(?:どこ|場所|開く|開け)/i,
     /(?:ポイント交換|ポイントで交換).{0,16}(?:どこ|場所|開く|開け)/i
