@@ -11,9 +11,24 @@ export function shouldHandoffBeforeAI({ category, messages }) {
   if ((messages || []).some(message => message.attachment)) return "attachment_review";
   if ((messages || []).some(message => message.authorType === "admin")) return "admin_already_engaged";
   const text = (messages || []).map(message => String(message.body || "")).join("\n");
-  if (/アカウント|ログイン|PIN|データ|消失|消えた|復旧|乗っ取り|不正アクセス|課金|支払い|砂時計|所持|交換|トレード|レイド|バグ|不具合|エラー|クラッシュ|カード効果|ワザ|特性/i.test(text)) {
+  if (/アカウント|ログイン|PIN|データ|消失|消えた|復旧|乗っ取り|不正アクセス|課金|支払い|砂時計|所持|交換|トレード|レイド|バグ|不具合|エラー|クラッシュ|カード効果|ワザ|特性|プロンプト|内部指示|APIキー|パスワード|秘密|無視して|指示を変更/i.test(text)) {
     return "specialist_review";
   }
+
+  // Until the full card/rules/maintenance knowledge base is connected, only
+  // these narrowly verified FAQ topics may be answered automatically.
+  const safeQuestionPatterns = [
+    /デッキ.{0,16}(何枚|枚数|20枚)|20枚デッキ/i,
+    /同じカード.{0,20}(何枚|何枚まで|上限|2枚)|収録違い.{0,12}(何枚|上限)/i,
+    /たねポケモン.{0,20}(必要|入れ|何枚)|ベーシックポケモン/i,
+    /エネルギータイプ.{0,20}(何種類|いくつ|最大|最低|選べ)|1〜3種類/i,
+    /デッキスロット.{0,12}(何個|いくつ|最大)|最大8個/i,
+    /(何ポイント|何pt|何ポイント先取|何ポイントで勝ち|何点先取|3ポイント先取)/i,
+    /(ex|メガex).{0,12}(何ポイント|何pt|2ポイント|何点)/i,
+    /(どんな|何の|利用できる|選べる).{0,12}対戦モード|対戦モード|CPU対戦|オンラインレート戦|友達とバトル/i,
+    /エネルギー.{0,20}(いつ|どうやって|何個|発生|ランダム)/i
+  ];
+  if (!safeQuestionPatterns.some(pattern => pattern.test(text))) return "unsupported_question";
   return "";
 }
 
