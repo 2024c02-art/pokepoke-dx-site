@@ -15,6 +15,30 @@ const support = require("../functions/_shared/support-api.mjs");
   assert.equal(supportAi.isSupportAIEnabled(enabledEnv), true);
   assert.equal(supportAi.isSupportAIEnabled({ ...enabledEnv, SUPPORT_AI_FREE_TIER_ONLY: "false" }), false);
 
+  const retryableFaq = supportAi.getSupportAIManualRunAvailability({
+    ticket: { category: "質問", status: "awaiting_admin" },
+    messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null }],
+    env: enabledEnv
+  });
+  assert.equal(retryableFaq.allowed, true);
+  assert.equal(retryableFaq.reason, "retry_available");
+
+  const handoffImprovement = supportAi.getSupportAIManualRunAvailability({
+    ticket: { category: "改善要望", status: "awaiting_admin" },
+    messages: [{ authorType: "user", body: "機能を改善してほしいです。", attachment: null }],
+    env: enabledEnv
+  });
+  assert.equal(handoffImprovement.allowed, false);
+  assert.equal(handoffImprovement.reason, "human_review");
+
+  const alreadyAnsweredFaq = supportAi.getSupportAIManualRunAvailability({
+    ticket: { category: "質問", status: "answered" },
+    messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null }],
+    env: enabledEnv
+  });
+  assert.equal(alreadyAnsweredFaq.allowed, false);
+  assert.equal(alreadyAnsweredFaq.reason, "already_answered");
+
   let modelCalls = 0;
   const aiDb = {
     prepare(sql) {
