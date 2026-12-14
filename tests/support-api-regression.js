@@ -122,18 +122,21 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   assert.equal(aiCall.model, supportAI.SUPPORT_AI_MODEL);
   assert.equal(aiCall.input.response_format.type, "json_schema");
 
-  async function runSupportReply({ category = "質問", messages, env = {} }) {
+  async function runSupportReply({ category = "質問", messages, env = {}, rateLimitCount = 1 }) {
     const batchCalls = [];
     const db = {
       prepare(sql) {
         const statement = { sql, args: [] };
         statement.bind = (...args) => { statement.args = args; return statement; };
-        statement.first = async () => ({
-          id: "f2f4e0f1-1234-4567-89ab-0123456789ab",
-          category,
-          detailCategory: "その他",
-          subject: "テスト問い合わせ"
-        });
+        statement.first = async () => {
+          if (sql.includes("INSERT INTO support_rate_limits")) return { request_count: rateLimitCount };
+          return {
+            id: "f2f4e0f1-1234-4567-89ab-0123456789ab",
+            category,
+            detailCategory: "その他",
+            subject: "テスト問い合わせ"
+          };
+        };
         statement.all = async () => ({ results: messages });
         return statement;
       },
@@ -161,6 +164,26 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
     env: {}
   });
   assert.deepEqual(aiDisabled.result, { status: "awaiting_admin", answeredByAI: false });
+
+  const freeTierOptInMissing = await runSupportReply({
+    messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
+    env: {
+      SUPPORT_AI_ENABLED: "true",
+      AI: { run: async () => { throw new Error("AI must stay disabled without free-tier-only opt-in"); } }
+    }
+  });
+  assert.deepEqual(freeTierOptInMissing.result, { status: "awaiting_admin", answeredByAI: false });
+
+  const freeTierDailyCapReached = await runSupportReply({
+    messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
+    rateLimitCount: 6,
+    env: {
+      SUPPORT_AI_ENABLED: "true",
+      SUPPORT_AI_FREE_TIER_ONLY: "true",
+      AI: { run: async () => { throw new Error("AI must not run after the daily free-tier cap"); } }
+    }
+  });
+  assert.deepEqual(freeTierDailyCapReached.result, { status: "awaiting_admin", answeredByAI: false });
 
   const unknownQuestion = await runSupportReply({
     messages: [{ authorType: "user", body: "このカードのワザは何ダメージですか？", attachment: null, createdAt: now }],
