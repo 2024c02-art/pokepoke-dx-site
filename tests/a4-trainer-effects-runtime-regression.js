@@ -432,7 +432,7 @@ try{
  receiveRemoteEffectA4a.call(ownerBattle,{effect:'a4a_morty_order',cardIds:['firemon','watermon']});
  assert.deepEqual(deckOwner.deck,['firemon','watermon','miltank'],
   'Morty must apply a valid reordering to the original top-card multiset');
- assert.deepEqual(ownerBattle.lastAck,{effectDone:'a4_morty'});
+ assert.deepEqual(ownerBattle.lastAck,{effectDone:'a4a_morty'});
  assert.equal(ownerBattle.localBoardRevision,1);
  ownerBattle.pendingA4aMortyRequest={cardIds:['firemon','watermon']};
  receiveRemoteEffectA4a.call(ownerBattle,{effect:'a4a_morty_order',cardIds:['miltank','watermon']});
