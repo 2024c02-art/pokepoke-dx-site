@@ -35,3 +35,6 @@ CREATE INDEX IF NOT EXISTS idx_support_auth_sessions_user
 
 CREATE INDEX IF NOT EXISTS idx_support_auth_sessions_expiry
   ON support_auth_sessions(expires_at, revoked_at);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_support_auth_single_active_admin
+  ON support_auth_users(role) WHERE role = 'admin' AND disabled_at IS NULL;
