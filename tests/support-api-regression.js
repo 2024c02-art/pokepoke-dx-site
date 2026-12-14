@@ -29,7 +29,8 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   assert.equal(valid.ok, true);
   assert.equal(valid.userId, "user-123");
 
-  const badSignature = await support.verifySupportToken(sign(claims).replace(/.$/, "x"), env, "user", now);
+  const tamperedToken = sign(claims).replace(/^./, character => character === "A" ? "B" : "A");
+  const badSignature = await support.verifySupportToken(tamperedToken, env, "user", now);
   assert.equal(badSignature.ok, false);
   assert.equal(badSignature.response.status, 401);
 
