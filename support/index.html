@@ -62,7 +62,7 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
         </label>
         <label class="field">件名<input id="title" maxlength="80" required placeholder="例：対戦画面でエラーが出る"></label>
         <label class="field">お問い合わせ内容<textarea id="body" maxlength="2000" required placeholder="発生した状況や、試したことを詳しく書いてください。"></textarea></label>
-        <label class="field">画像添付（任意・1枚・600KBまで）<input id="image" type="file" accept="image/*"></label>
+        <label class="field">画像添付（任意・1枚・450KBまで）<input id="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
         <div class="helper">送信後は本文を編集できません。必要な補足は送信後に追加できます。画像以外のファイルは添付できません。</div>
         <div class="actions"><button class="secondary" id="cancel-new-bottom" type="button">キャンセル</button><button class="primary" type="submit">試作データを保存</button></div>
       </form>
@@ -78,7 +78,7 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
         <form id="reply-form" class="reply">
           <label for="reply-body" class="field">追加メッセージ</label>
           <textarea id="reply-body" maxlength="2000" placeholder="追加の説明や質問を入力してください。" required></textarea>
-          <div class="reply-bottom"><label>画像添付（任意・600KBまで）<input id="reply-image" type="file" accept="image/*"></label><button class="primary" type="submit" style="width:auto">追加メッセージを保存</button></div>
+          <div class="reply-bottom"><label>画像添付（任意・450KBまで）<input id="reply-image" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary" type="submit" style="width:auto">追加メッセージを保存</button></div>
         </form>
       </section>
     </main>
@@ -143,7 +143,7 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
       const file = input.files && input.files[0];
       if (!file) return resolve('');
       if (!file.type || !file.type.startsWith('image/')) return reject(new Error('画像ファイルを選択してください。'));
-      if (file.size > 600 * 1024) return reject(new Error('画像は600KB以下にしてください。'));
+      if (file.size > 450 * 1024) return reject(new Error('画像は450KB以下にしてください。'));
       const reader = new FileReader();
       reader.onload = () => resolve(String(reader.result || ''));
       reader.onerror = () => reject(new Error('画像を読み込めませんでした。'));
