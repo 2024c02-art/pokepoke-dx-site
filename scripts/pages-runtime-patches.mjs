@@ -62,6 +62,7 @@ import { patchBattleOpeningTurnCoinToss } from '../functions/battle-opening-turn
 import { patchMantykeSplashyTossRuntime } from '../functions/mantyke-splashy-toss-runtime.mjs';
 import { patchA4TrainerEffects } from '../functions/a4-trainer-effects.mjs';
 import { patchA4aTrainerEffects } from '../functions/a4a-trainer-effects.mjs';
+import { patchSupportNavigation } from '../functions/support-navigation.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -127,5 +128,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['CPU and raid opening coin toss', patchBattleOpeningTurnCoinToss],
     ['Mantyke Splashy Toss attack-time effect fallback', patchMantykeSplashyTossRuntime],
     ['A4 Trainer effects', patchA4TrainerEffects],
-    ['A4A Trainer effects', patchA4aTrainerEffects]
+    ['A4A Trainer effects', patchA4aTrainerEffects],
+    ['support navigation and unread reply badge', patchSupportNavigation]
   ];
