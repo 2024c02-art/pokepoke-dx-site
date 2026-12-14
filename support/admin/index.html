@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef2ff">
+<title>お問い合わせ管理 | ポケポケDX</title>
+<style>
+:root{font-family:Inter,"Noto Sans JP",system-ui,sans-serif;color:#172033;background:#f1f5f9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#dbeafe 0,transparent 36%),#f1f5f9}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1280px;margin:auto;padding:22px 16px 46px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{font-size:19px;font-weight:950}.brand small{display:block;font-size:10px;color:#64748b;letter-spacing:.12em}
+a{color:#4338ca;font-size:12px;font-weight:850;text-decoration:none}
+h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;margin-top:4px}
+.notice{padding:12px 14px;border-radius:14px;background:#fffbeb;border:1px solid #fcd34d;color:#78350f;font-size:11px;line-height:1.7;margin:16px 0}
+.grid{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px}.panel{background:#ffffffed;border:1px solid white;border-radius:20px;padding:15px;box-shadow:0 12px 28px #0f172a0b;min-width:0}
+.filters{display:flex;gap:7px;margin:12px 0}.filters select,.filters input,.reply textarea{border:1px solid #cbd5e1;border-radius:10px;padding:9px;background:#fff;font-size:11px;min-width:0}
+.filters input{flex:1}.list{display:flex;flex-direction:column;gap:7px;max-height:72vh;overflow:auto}
+.ticket{width:100%;text-align:left;border:1px solid #e2e8f0;border-radius:12px;background:#fff;padding:11px}.ticket.active{background:#eef2ff;border-color:#818cf8}.topline{display:flex;justify-content:space-between;gap:10px;font-size:9px;color:#94a3b8}.title{font-size:12px;font-weight:950;margin:6px 0;overflow-wrap:anywhere}.meta{font-size:10px;color:#94a3b8}.status{font-size:9px;font-weight:900;color:#92400e;background:#fef3c7;border-radius:99px;padding:3px 8px}
+.detail{min-height:560px;display:flex;flex-direction:column;gap:12px}.empty{flex:1;min-height:480px;display:grid;place-items:center;text-align:center;color:#94a3b8;font-size:12px;line-height:1.8}
+.detail-head{border-bottom:1px solid #e2e8f0;padding-bottom:12px}.kicker{font-size:10px;color:#94a3b8}.title-large{font-size:18px;font-weight:950;margin:6px 0}.meta-large{font-size:10px;color:#64748b}
+.message-list{display:flex;flex-direction:column;gap:13px;max-height:48vh;overflow:auto;padding:4px}
+.message{display:flex;gap:9px;align-items:flex-start}.message.user{flex-direction:row-reverse}.bubble-wrap{max-width:88%;min-width:0}.who{font-size:10px;color:#64748b;font-weight:900;margin-bottom:4px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:14px;background:#eef2ff;border:1px solid #e0e7ff;padding:10px 12px;font-size:12px;line-height:1.7}.message.user .bubble{background:#e0f2fe;border-color:#bae6fd}.bubble img{display:block;max-width:100%;max-height:240px;border-radius:9px;margin-top:8px}.time{font-size:9px;color:#94a3b8;margin-top:4px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding-top:11px}.controls select{border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;font-size:11px;background:white}.btn{border:0;border-radius:10px;padding:10px 13px;background:#4f46e5;color:white;font-size:11px;font-weight:900}.btn:disabled{opacity:.5;cursor:not-allowed}
+.reply{border-top:1px solid #e2e8f0;padding-top:12px;display:flex;flex-direction:column;gap:8px}.reply textarea{min-height:88px;resize:vertical}.reply-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.reply-bottom label{font-size:10px;color:#64748b}.reply-bottom input{display:block;font-size:10px;margin-top:4px;max-width:250px}
+.error{font-size:11px;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:9px 11px}
+@media(max-width:820px){.wrap{padding:14px 10px 30px}.grid{grid-template-columns:1fr}.list{max-height:280px}.detail{min-height:500px}.empty{min-height:280px}.message-list{max-height:45vh}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">ポケポケDX <small>SUPPORT ADMIN CONSOLE</small></div><a href="../">お問い合わせ画面へ戻る</a></header>
+<div><h1>お問い合わせ管理</h1><div class="sub">「三年間補欠でした」から引き継がれた問い合わせを確認・返信します。</div></div>
+<div id="notice" class="notice">管理者認証を確認しています。管理者用JWTを発行するログイン連携が未設定の場合、この画面から問い合わせ内容を取得することはできません。</div>
+<div id="error" class="error" hidden></div>
+<div class="grid">
+<aside class="panel">
+  <div style="font-weight:950;font-size:12px">受信一覧 <span id="count" style="color:#94a3b8;font-size:10px;font-weight:700"></span></div>
+  <div class="filters">
+    <select id="filter"><option value="all">すべて</option><option value="awaiting_admin">管理者確認待ち</option><option value="awaiting_ai">AI処理待ち</option><option value="answered">返信済み</option><option value="resolved">対応済み</option></select>
+    <input id="search" placeholder="件名・ユーザーIDで検索">
+  </div>
+  <div id="list" class="list"><div class="empty" style="min-height:130px">認証後に一覧が表示されます。</div></div>
+</aside>
+<main class="panel detail">
+  <div id="empty" class="empty">左側の問い合わせを選択してください。</div>
+  <section id="detail" hidden>
+    <div class="detail-head">
+      <div class="kicker"><span id="ticket-id"></span> ・ <span id="ticket-category"></span> ・ <span id="ticket-user"></span></div>
+      <div id="ticket-title" class="title-large"></div>
+      <div id="ticket-meta" class="meta-large"></div>
+    </div>
+    <div id="messages" class="message-list"></div>
+    <div class="controls">
+      <label style="font-size:10px;font-weight:900;color:#475569">対応状況
+        <select id="status"><option value="awaiting_ai">AI処理待ち</option><option value="awaiting_admin">管理者確認待ち</option><option value="answered">返信済み</option><option value="resolved">対応済み</option></select>
+      </label>
+      <button id="save-status" class="btn" type="button">状態を更新</button>
+    </div>
+    <form id="reply" class="reply">
+      <label for="reply-body" style="font-size:11px;font-weight:950">管理者から返信</label>
+      <textarea id="reply-body" maxlength="2000" placeholder="ユーザーへの返信を入力してください。"></textarea>
+      <div class="reply-bottom">
+        <label>画像添付（JPEG / PNG / WebP、450KB以下）<input id="reply-image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <button class="btn" type="submit">返信を送信</button>
+      </div>
+    </form>
+  </section>
+</main>
+</div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  let tickets = [];
+  let selectedId = '';
+  let token = '';
+
+  function showError(message) {
+    const node = $('error');
+    node.hidden = !message;
+    node.textContent = message || '';
+  }
+  async function getToken() {
+    const provider = window.PDX_SUPPORT_AUTH;
+    if (!provider || typeof provider.getAccessToken !== 'function') return '';
+    const value = await provider.getAccessToken();
+    return typeof value === 'string' ? value : '';
+  }
+  async function api(path, options = {}) {
+    token = await getToken();
+    if (!token) throw new Error('管理者ログイン連携が未接続です。信頼できるログイン機能から管理者用セッションを発行する必要があります。');
+    const headers = new Headers(options.headers || {});
+    headers.set('Authorization', 'Bearer ' + token);
+    if (options.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+    const response = await fetch(path, { ...options, headers, credentials: 'same-origin', cache: 'no-store' });
+    let result = {};
+    try { result = await response.json(); } catch (_) {}
+    if (!response.ok) throw new Error(result?.error?.message || 'サーバーとの通信に失敗しました（' + response.status + '）。');
+    return result;
+  }
+  function date(value) {
+    try { return new Date(value).toLocaleString('ja-JP', { dateStyle: 'short', timeStyle: 'short' }); }
+    catch (_) { return ''; }
+  }
+  function makeTicketButton(ticket) {
+    const button = document.createElement('button');
+    button.className = 'ticket' + (ticket.id === selectedId ? ' active' : '');
+    button.type = 'button';
+    const top = document.createElement('div'); top.className = 'topline';
+    const id = document.createElement('span'); id.textContent = ticket.id;
+    const status = document.createElement('span'); status.className = 'status';
+    status.textContent = ({awaiting_ai:'AI処理待ち',awaiting_admin:'管理者確認待ち',answered:'返信済み',resolved:'対応済み'})[ticket.status] || ticket.status;
+    top.append(id,status);
+    const title = document.createElement('div'); title.className='title'; title.textContent=ticket.subject;
+    const meta=document.createElement('div');meta.className='meta';meta.textContent=(ticket.category||'')+' ・ '+(ticket.userId||'')+' ・ '+date(ticket.updatedAt);
+    button.append(top,title,meta);
+    if(ticket.unread){const mark=document.createElement('span');mark.className='status';mark.textContent='未読';mark.style.display='inline-block';mark.style.marginTop='6px';button.append(mark);}
+    button.addEventListener('click',()=>openTicket(ticket.id));
+    return button;
+  }
+  function renderList() {
+    const filter=$('filter').value;
+    const search=$('search').value.trim().toLowerCase();
+    const visible=tickets.filter(ticket=>(filter==='all'||ticket.status===filter)&&(!search||String(ticket.subject+' '+ticket.userId+' '+ticket.id).toLowerCase().includes(search)));
+    $('count').textContent='('+visible.length+'件)';
+    const list=$('list');list.replaceChildren();
+    if(!visible.length){const e=document.createElement('div');e.className='empty';e.style.minHeight='140px';e.textContent='該当する問い合わせはありません。';list.append(e);return;}
+    visible.forEach(ticket=>list.append(makeTicketButton(ticket)));
+  }
+  function messageNode(message) {
+    const isUser=message.authorType==='user';
+    const row=document.createElement('div');row.className='message'+(isUser?' user':'');
+    const wrap=document.createElement('div');wrap.className='bubble-wrap';
+    const who=document.createElement('div');who.className='who';
+    who.textContent=isUser?'ユーザー：'+message.authorId:(message.authorType==='admin'?'管理者：':'AI：')+message.authorId;
+    const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=message.body||'';
+    if(message.attachment && /^data:image\/(jpeg|png|webp);base64,/.test(message.attachment)){
+      const img=document.createElement('img');img.src=message.attachment;img.alt='添付画像';bubble.append(img);
+    }
+    const time=document.createElement('div');time.className='time';time.textContent=date(message.createdAt);
+    wrap.append(who,bubble,time);row.append(wrap);return row;
+  }
+  async function openTicket(id) {
+    selectedId=id;renderList();showError('');
+    try{
+      const data=await api('/api/support/admin/tickets/'+encodeURIComponent(id));
+      $('empty').hidden=true;$('detail').hidden=false;
+      $('ticket-id').textContent=data.ticket.id;
+      $('ticket-category').textContent=data.ticket.category+' / '+data.ticket.detailCategory;
+      $('ticket-user').textContent='ユーザーID：'+data.ticket.userId;
+      $('ticket-title').textContent=data.ticket.subject;
+      $('ticket-meta').textContent='作成 '+date(data.ticket.createdAt)+' ・ 更新 '+date(data.ticket.updatedAt);
+      $('status').value=data.ticket.status;
+      $('messages').replaceChildren(...data.messages.map(messageNode));
+      $('messages').scrollTop=$('messages').scrollHeight;
+      $('reply-body').value='';$('reply-image').value='';
+    }catch(error){showError(error.message);}
+  }
+  async function load() {
+    showError('');
+    try{
+      const data=await api('/api/support/admin/tickets');
+      tickets=Array.isArray(data.tickets)?data.tickets:[];
+      $('notice').textContent='管理者認証済み。問い合わせ内容はサーバーのD1データベースから取得しています。';
+      renderList();
+      if(selectedId && tickets.some(t=>t.id===selectedId)) await openTicket(selectedId);
+      else {selectedId='';renderList();$('detail').hidden=true;$('empty').hidden=false;}
+    }catch(error){
+      $('notice').textContent='管理者認証が完了していないため、問い合わせデータは表示していません。';
+      showError(error.message);
+    }
+  }
+  $('filter').addEventListener('change',renderList);
+  $('search').addEventListener('input',renderList);
+  $('save-status').addEventListener('click',async()=>{
+    if(!selectedId)return;
+    try{await api('/api/support/admin/tickets/'+encodeURIComponent(selectedId),{method:'PATCH',body:JSON.stringify({status:$('status').value})});await load();}
+    catch(error){showError(error.message);}
+  });
+  function readImage(input) {
+    return new Promise((resolve,reject)=>{
+      const file=input.files&&input.files[0];if(!file)return resolve(null);
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type))return reject(new Error('JPEG・PNG・WebP画像を選択してください。'));
+      if(file.size>450*1024)return reject(new Error('画像は450KB以下にしてください。'));
+      const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(new Error('画像を読み込めませんでした。'));reader.readAsDataURL(file);
+    });
+  }
+  $('reply').addEventListener('submit',async event=>{
+    event.preventDefault();if(!selectedId)return;
+    const body=$('reply-body').value.trim();
+    let attachment=null;
+    try{attachment=await readImage($('reply-image'));}catch(error){showError(error.message);return;}
+    if(!body&&!attachment){showError('返信本文または画像を入力してください。');return;}
+    try{
+      await api('/api/support/admin/tickets/'+encodeURIComponent(selectedId)+'/messages',{method:'POST',body:JSON.stringify({body,attachment})});
+      await load();
+    }catch(error){showError(error.message);}
+  });
+  load();
+})();
+</script>
+</body>
+</html>
