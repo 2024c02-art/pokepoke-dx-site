@@ -6536,6 +6536,59 @@ const japaneseCardDetailFieldPatches = {
       cost: {}
     }]
   },
+  // A4-151–A4-155: Japanese Trainer effects checked per exact collector print.
+  "A4-151": {
+    nameJa: "エレメンタルつけかえ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分のベンチポケモンから{R}または{W}または{L}エネルギーを1個選び、バトルポケモンにつけ替える。"
+  },
+  "A4-152": {
+    nameJa: "ゼニガメじょうろ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "相手のバトルポケモンから{R}エネルギーを1個トラッシュ。"
+  },
+  "A4-153": {
+    nameJa: "鋼鉄のまえかけ",
+    trainerTypeJa: "ポケモンのどうぐ",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードをつけている{M}ポケモンが、相手のポケモンから受けるワザのダメージを-10し、特殊状態にならず、受けている特殊状態は、すべて回復。"
+  },
+  "A4-154": {
+    nameJa: "ダークペンダント",
+    trainerTypeJa: "ポケモンのどうぐ",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードをつけている{D}ポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、相手の手札をランダムに1枚、オモテを見て、相手の山札にもどす。"
+  },
+  "A4-155": {
+    nameJa: "レスキュースカーフ",
+    trainerTypeJa: "ポケモンのどうぐ",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードをつけているポケモンが、相手のポケモンからワザのダメージを受けてきぜつしたとき、トラッシュせず、手札にもどす。"
+  },
+  // A4a-067–A4a-071 and A4a-083–A4a-085: community cross-referenced Japanese effect text; official print-image verification remains pending.
+  "A4a-067": { nameJa: "ウォーターボート", trainerTypeJa: "ポケモンのどうぐ", cardEffectAvailable: true, cardEffectText: "このカードをつけている{W}ポケモンのにげるためのエネルギーを、1個少なくする。" },
+  "A4a-068": { nameJa: "メモリーライト", trainerTypeJa: "ポケモンのどうぐ", cardEffectAvailable: true, cardEffectText: "このカードをつけているポケモンは、進化前に持っていたワザをすべて使える。（ワザを使うためのエネルギーは必要。）" },
+  "A4a-069": { nameJa: "アカネ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の「ミルタンク」1匹のHPを60回復し、ねむり・マヒ・こんらんもすべて回復。" },
+  "A4a-070": { nameJa: "旅の行商人", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の山札を上から4枚見て、その中から「ポケモンのどうぐ」をすべて手札に加える。残りのカードは山札にもどしてシャッフルする。" },
+  "A4a-071": { nameJa: "マツバ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の場の超ポケモンの数ぶん、相手の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。" },
+  "A4a-083": { nameJa: "アカネ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の「ミルタンク」1匹のHPを60回復し、ねむり・マヒ・こんらんもすべて回復。" },
+  "A4a-084": { nameJa: "旅の行商人", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の山札を上から4枚見て、その中から「ポケモンのどうぐ」をすべて手札に加える。残りのカードは山札にもどしてシャッフルする。" },
+  "A4a-085": { nameJa: "マツバ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の場の超ポケモンの数ぶん、相手の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。" },
+  // A4-156–A4-161 and A4-196–A4-201: exact Japanese Supporter effects for base and alternate prints.
+  "A4-156": { nameJa: "イツキ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "この番、このカードを使ったあとに、ワザ・特性・トレーナーズの効果で自分が次に投げるコインは、最初の1回だけ、必ずオモテになる。" },
+  "A4-157": { nameJa: "コトネ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。" },
+  "A4-158": { nameJa: "シルバー", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。" },
+  "A4-159": { nameJa: "釣り人", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "コインを3回投げ、オモテの数ぶん、自分のトラッシュから水ポケモンがランダムに選ばれ、そのカードを手札に加える。" },
+  "A4-160": { nameJa: "ミカン", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "次の相手の番、自分の「ハガネール」「エアームドex」全員が、相手のポケモンから受けるワザのダメージを-50する。" },
+  "A4-161": { nameJa: "やまおとこ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の場の闘ポケモンの数ぶん、自分の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。" },
+  "A4-196": { nameJa: "イツキ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "この番、このカードを使ったあとに、ワザ・特性・トレーナーズの効果で自分が次に投げるコインは、最初の1回だけ、必ずオモテになる。" },
+  "A4-197": { nameJa: "コトネ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。" },
+  "A4-198": { nameJa: "シルバー", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。" },
+  "A4-199": { nameJa: "釣り人", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "コインを3回投げ、オモテの数ぶん、自分のトラッシュから水ポケモンがランダムに選ばれ、そのカードを手札に加える。" },
+  "A4-200": { nameJa: "ミカン", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "次の相手の番、自分の「ハガネール」「エアームドex」全員が、相手のポケモンから受けるワザのダメージを-50する。" },
+  "A4-201": { nameJa: "やまおとこ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の場の闘ポケモンの数ぶん、自分の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。" }
 };
 
 function applyOneCardPatch(card, patch, id, runtime = false) {
