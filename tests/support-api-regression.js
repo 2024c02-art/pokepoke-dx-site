@@ -5,6 +5,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
 
 (async () => {
   const support = await import("../functions/_shared/support-api.mjs");
+  const supportAI = await import("../functions/_shared/support-ai.mjs");
   const secret = "support-regression-test-secret-value-at-least-32-bytes";
   const now = Math.floor(Date.now() / 1000);
   const base64url = value => Buffer.from(value).toString("base64url");
@@ -84,6 +85,24 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   assert.equal(support.cleanText("  hello\u0000world  ", 20), "helloworld");
   assert.equal(support.isValidTicketId("f2f4e0f1-1234-4567-89ab-0123456789ab"), true);
   assert.equal(support.isValidTicketId("../not-a-ticket"), false);
+
+  assert.equal(supportAI.shouldHandoffBeforeAI({ category: "不具合報告", messages: [] }), "human_review");
+  assert.equal(supportAI.shouldHandoffBeforeAI({ category: "改善要望", messages: [] }), "human_review");
+  assert.equal(supportAI.shouldHandoffBeforeAI({ category: "質問", messages: [{ body: "デッキは何枚で編成しますか？" }] }), "");
+  assert.equal(supportAI.shouldHandoffBeforeAI({ category: "質問", messages: [{ body: "このカードのワザ効果はどうなっていますか？" }] }), "specialist_review");
+  assert.equal(supportAI.shouldHandoffBeforeAI({ category: "質問", messages: [{ body: "ログインできずデータが消えた" }] }), "specialist_review");
+  assert.equal(supportAI.shouldHandoffBeforeAI({ category: "質問", messages: [{ body: "デッキは何枚ですか？", attachment: "data:image/jpeg;base64,/9j/" }] }), "attachment_review");
+  assert.equal(supportAI.shouldHandoffBeforeAI({ category: "質問", messages: [{ body: "デッキは何枚ですか？" }, { authorType: "admin", body: "確認します" }] }), "admin_already_engaged");
+  assert.deepEqual(
+    supportAI.validateDecision({ response: { canAnswer: true, reply: "デッキは20枚です。", detailCategory: "対戦" } }),
+    { canAnswer: true, reply: "デッキは20枚です。", detailCategory: "対戦" }
+  );
+  assert.equal(supportAI.validateDecision({ response: "not json" }), null);
+  assert.equal(supportAI.validateDecision({ canAnswer: true, reply: "", detailCategory: "カード" }), null);
+  assert.deepEqual(
+    supportAI.validateDecision({ canAnswer: false, reply: "", detailCategory: "unknown" }),
+    { canAnswer: false, reply: "", detailCategory: "その他" }
+  );
 
   const fs = require("node:fs");
   const path = require("node:path");
