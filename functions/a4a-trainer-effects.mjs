@@ -182,20 +182,7 @@ export function patchA4aTrainerEffects(html) {
     "Morty online reorder acknowledgement"
   );
 
-  // Reuse the existing Time Recall attack UI/validation, but only enable previous attacks
-  // for the Pokémon carrying Memory Light (unless the pre-existing Celebi Ability applies).
-  patched = replaceExactlyOnce(
-    patched,
-    "        const hasTimeRecall=[board?.active,...(board?.bench||[])].filter(Boolean)\n          .some(pokemon=>CARD_MAP[pokemon.cardId]?.ability?.genericEffect?.timeRecall===true);",
-    "        const hasTimeRecall=[board?.active,...(board?.bench||[])].filter(Boolean)\n          .some(pokemon=>CARD_MAP[pokemon.cardId]?.ability?.genericEffect?.timeRecall===true)||\n          CARD_MAP[inst?.tool]?.playableEffectCardId==='t_a4a_memory_light';",
-    "Memory Light previous-attack availability"
-  );
-  patched = replaceExactlyOnce(
-    patched,
-    "        const timeRecallActive=[s.active,...s.bench].filter(Boolean).some(pokemon=>CARD_MAP[pokemon.cardId]?.ability?.genericEffect?.timeRecall===true);",
-    "        const timeRecallActive=[s.active,...s.bench].filter(Boolean).some(pokemon=>CARD_MAP[pokemon.cardId]?.ability?.genericEffect?.timeRecall===true)||CARD_MAP[s.active?.tool]?.playableEffectCardId==='t_a4a_memory_light';",
-    "Memory Light previous-attack execution validation"
-  );
+  // Memory Light is supported directly by the shared Time Recall engine.
 
   patched = replaceExactlyOnce(
     patched,
