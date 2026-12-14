@@ -40,6 +40,48 @@ export function shouldHandoffBeforeAI({ category, messages }) {
   return "";
 }
 
+export function getSupportAIManualRunAvailability({ ticket, messages, env }) {
+  if (!isSupportAIEnabled(env)) {
+    return { allowed: false, reason: "ai_not_ready", message: "AIの無料枠限定設定またはWorkers AI接続が未完了です。" };
+  }
+  if (!ticket) {
+    return { allowed: false, reason: "ticket_not_found", message: "お問い合わせが見つかりません。" };
+  }
+  if (ticket.status === "answered") {
+    return { allowed: false, reason: "already_answered", message: "このお問い合わせはすでに返信済みです。再実行はできません。" };
+  }
+  if (ticket.status === "resolved") {
+    return { allowed: false, reason: "ticket_resolved", message: "対応済みのお問い合わせにはAIを実行できません。" };
+  }
+  if (!["awaiting_ai", "awaiting_admin"].includes(ticket.status)) {
+    return { allowed: false, reason: "invalid_ticket_status", message: "この対応状況ではAIを実行できません。" };
+  }
+
+  const handoffReason = shouldHandoffBeforeAI({ category: ticket.category, messages });
+  if (handoffReason) {
+    const messagesByReason = {
+      human_review: "不具合報告・改善要望はAI回答の対象外です。運営担当者が確認します。",
+      attachment_review: "画像添付があるお問い合わせは、運営担当者が画像を確認します。",
+      admin_already_engaged: "管理者がすでに返信しているため、AIは実行できません。",
+      specialist_review: "アカウント・不具合・カード効果など専門確認が必要な内容のため、AIは実行できません。",
+      unsupported_question: "この内容は確認済みFAQの対象外です。運営担当者が確認します。"
+    };
+    return {
+      allowed: false,
+      reason: handoffReason,
+      message: messagesByReason[handoffReason] || "運営担当者による確認が必要です。"
+    };
+  }
+
+  return {
+    allowed: true,
+    reason: "retry_available",
+    message: ticket.status === "awaiting_admin"
+      ? "AIが回答できなかったため、確認済みFAQに限り再実行できます。"
+      : "AI処理待ちです。実行できます。"
+  };
+}
+
 function unwrapDecision(result) {
   let value = result?.response ?? result?.result ?? result;
   if (typeof value === "string") value = JSON.parse(value);
