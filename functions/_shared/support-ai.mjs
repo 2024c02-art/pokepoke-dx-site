@@ -11,7 +11,7 @@ export function shouldHandoffBeforeAI({ category, messages }) {
   if ((messages || []).some(message => message.attachment)) return "attachment_review";
   if ((messages || []).some(message => message.authorType === "admin")) return "admin_already_engaged";
   const text = (messages || []).map(message => String(message.body || "")).join("\n");
-  if (/アカウント|ログイン|PIN|データ|消失|消えた|復旧|乗っ取り|不正アクセス|課金|支払い|砂時計|所持|交換|トレード|レイド|バグ|不具合|エラー|クラッシュ|カード効果|ワザ|特性|プロンプト|内部指示|APIキー|パスワード|秘密|無視して|指示を変更/i.test(text)) {
+  if (/アカウント|ログイン|PIN|データ|消失|消えた|復旧|乗っ取り|不正アクセス|課金|支払い|砂時計|所持|交換|トレード|レイド|バグ|不具合|エラー|クラッシュ|カード効果|ワザ|特性|プロンプト|内部指示|システムメッセージ|APIキー|パスワード|秘密|無視して|指示を変更|前の指示|以前の指示|指示を無視|role|developer|jailbreak/i.test(text)) {
     return "specialist_review";
   }
 
