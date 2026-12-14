@@ -199,8 +199,27 @@ h1{font-size:26px;margin:0;font-weight:950}.sub{font-size:12px;color:#64748b;mar
   $('search').addEventListener('input',renderList);
   $('save-status').addEventListener('click',async()=>{
     if(!selectedId)return;
-    try{await api('/api/support/admin/tickets/'+encodeURIComponent(selectedId),{method:'PATCH',body:JSON.stringify({status:$('status').value})});await load();}
-    catch(error){showError(error.message);}
+    const button=$('save-status');
+    const requestedStatus=$('status').value;
+    const statusNames={awaiting_ai:'AI処理待ち',awaiting_admin:'管理者確認待ち',answered:'返信済み',resolved:'対応済み'};
+    button.disabled=true;
+    button.textContent='更新中…';
+    showError('');
+    try{
+      const result=await api('/api/support/admin/tickets/'+encodeURIComponent(selectedId),{
+        method:'PATCH',
+        body:JSON.stringify({status:requestedStatus})
+      });
+      if(!result.updated||result.status!==requestedStatus) throw new Error('対応状況の保存結果を確認できませんでした。');
+      // Status changes can move the ticket out of the active filter. Show it again after saving.
+      $('filter').value='all';
+      await load();
+      $('notice').textContent='対応状況を「'+(statusNames[result.status]||result.status)+'」に更新しました。';
+    }catch(error){showError(error.message);}
+    finally{
+      button.disabled=false;
+      button.textContent='状態を更新';
+    }
   });
   function readImage(input) {
     return new Promise((resolve,reject)=>{
