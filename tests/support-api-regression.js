@@ -240,6 +240,9 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   assert.deepEqual(unknownQuestion.result, { status: "awaiting_admin", answeredByAI: false });
   assert.equal(unknownTopicAiCalls, 0);
 
+  const fs = require("node:fs");
+  const path = require("node:path");
+
   // A user must only be able to read tickets owned by the authenticated account.
   const ticketDetailSource = fs.readFileSync(
     path.join(__dirname, "../functions/api/support/tickets/[ticketId].js"), "utf8"
@@ -308,8 +311,6 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   assert.equal((await otherUserRead.json()).error.code, "not_found");
   assert.equal(ticketLookupCount, 2);
 
-  const fs = require("node:fs");
-  const path = require("node:path");
   const root = path.resolve(__dirname, "..");
   const functionFiles = [
     "functions/api/support/tickets.js",
