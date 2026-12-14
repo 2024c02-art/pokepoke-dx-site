@@ -85,6 +85,39 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   assert.equal(support.isValidTicketId("f2f4e0f1-1234-4567-89ab-0123456789ab"), true);
   assert.equal(support.isValidTicketId("../not-a-ticket"), false);
 
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const root = path.resolve(__dirname, "..");
+  const functionFiles = [
+    "functions/api/support/tickets.js",
+    "functions/api/support/tickets/[ticketId].js",
+    "functions/api/support/tickets/[ticketId]/messages.js",
+    "functions/api/support/admin/tickets.js",
+    "functions/api/support/admin/tickets/[ticketId].js",
+    "functions/api/support/admin/tickets/[ticketId]/messages.js"
+  ];
+  for (const relativePath of functionFiles) {
+    const source = fs.readFileSync(path.join(root, relativePath), "utf8");
+    const imports = [...source.matchAll(/from\\s+["']([^"']+)["']/g)];
+    for (const match of imports) {
+      if (match[1].startsWith(".")) {
+        const resolved = path.resolve(path.dirname(path.join(root, relativePath)), match[1]);
+        assert.equal(fs.existsSync(resolved), true, relativePath + " import missing: " + match[1]);
+      }
+    }
+    const parseable = source
+      .replace(/^import[\\s\\S]*?from\\s+["'][^"']+["'];?\\s*$/gm, "")
+      .replace(/\\bexport\\s+(?=async\\s+function)/g, "");
+    assert.doesNotThrow(() => new Function(parseable), relativePath + " syntax");
+  }
+
+  const routes = JSON.parse(fs.readFileSync(path.join(root, "_routes.json"), "utf8"));
+  assert.equal(routes.include.includes("/api/support/*"), true);
+  const migration = fs.readFileSync(path.join(root, "migrations/0001_support.sql"), "utf8");
+  for (const table of ["support_tickets", "support_messages", "support_rate_limits"]) {
+    assert.equal(migration.includes("CREATE TABLE IF NOT EXISTS " + table), true);
+  }
+
   console.log("support API regression: PASS");
 })().catch(error => {
   console.error(error);
