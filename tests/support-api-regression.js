@@ -159,6 +159,18 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   assert.deepEqual(safeAuto.result, { status: "answered", answeredByAI: true });
   assert.equal(safeAuto.batchCalls.length, 1);
 
+  const plannedHandoffWhileAIEnabled = await runSupportReply({
+    category: "不具合報告",
+    messages: [{ authorType: "user", body: "バグが発生しています", attachment: null, createdAt: now }],
+    env: {
+      SUPPORT_AI_ENABLED: "true",
+      SUPPORT_AI_FREE_TIER_ONLY: "true",
+      AI: { run: async () => { throw new Error("bug reports must be routed to an operator, not AI"); } }
+    }
+  });
+  assert.deepEqual(plannedHandoffWhileAIEnabled.result, { status: "awaiting_admin", answeredByAI: false });
+  assert.match(plannedHandoffWhileAIEnabled.batchCalls[0][0].args[2], /運営担当者に引き継ぎました/);
+
   const aiDisabled = await runSupportReply({
     messages: [{ authorType: "user", body: "デッキは何枚ですか？", attachment: null, createdAt: now }],
     env: {}
