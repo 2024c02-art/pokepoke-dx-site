@@ -163,8 +163,8 @@ globalThis.btoa = globalThis.btoa || (value => Buffer.from(value, "binary").toSt
   assert.equal(adminPage.includes("session.user?.role !== 'admin'"), true);
 
   const sessionSource = fs.readFileSync(path.join(root, "functions/api/support/auth/session.js"), "utf8")
-    .replace(/^import .*;\\s*$/gm, "")
-    .replace("export async function onRequestGet", "async function onRequestGet") + "\\nreturn onRequestGet;";
+    .replace(/^import .*;\s*$/gm, "")
+    .replace("export async function onRequestGet", "async function onRequestGet") + "\nreturn onRequestGet;";
   const runSessionGet = new Function(
     "getDatabase", "authFail", "authJson", "clearSupportSessionCookie",
     "findSupportCookieSession", "issueSupportAccessToken", "readSessionCookie",
