@@ -232,7 +232,7 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
     }
     const parseable = source
       .replace(/^import[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
-      .replace(/\bexport\s+(?=async\s+function)/g, "");
+      .replace(/\bexport\s+(?=(?:async\s+)?(?:function|const|let|class)\b)/g, "");
     assert.doesNotThrow(() => new Function(parseable), relativePath + " syntax");
   }
 
