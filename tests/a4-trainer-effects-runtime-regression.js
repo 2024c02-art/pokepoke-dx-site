@@ -122,7 +122,7 @@ const sound={draw(){},energy(){},attack(){},superEffective(){}};
 const ui={lastModal:null,toast(){},openSelectModal(title,body,required){this.lastModal={title,body,required};},renderMiniCard(id){return '<span>'+String(id)+'</span>';},closeSelectModal(){}};
 const escapeHtml=value=>String(value??'');
 const onlineLobby={conn:{send(){}}};
-function extract(name,start,end,globals=['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby']){
+function extract(name,start,end,globals=['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby','battleVfx']){
  const a=html.indexOf(start);assert.ok(a>=0,'missing method '+name);
  const b=html.indexOf(end,a+start.length);assert.ok(b>a,'missing end for '+name);
  const method=html.slice(a,b).trim();
