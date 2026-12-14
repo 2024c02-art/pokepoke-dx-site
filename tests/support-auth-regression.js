@@ -129,7 +129,7 @@ globalThis.btoa = globalThis.btoa || (value => Buffer.from(value, "binary").toSt
   for (const relativePath of functionFiles) {
     const fullPath = path.join(root, relativePath);
     const source = fs.readFileSync(fullPath, "utf8");
-    const imports = [...source.matchAll(/from\\s+["']([^"']+)["']/g)];
+    const imports = [...source.matchAll(/from\s+["']([^"']+)["']/g)];
     for (const match of imports) {
       if (match[1].startsWith(".")) {
         const resolved = path.resolve(path.dirname(fullPath), match[1]);
@@ -137,8 +137,8 @@ globalThis.btoa = globalThis.btoa || (value => Buffer.from(value, "binary").toSt
       }
     }
     const parseable = source
-      .replace(/^import[\\s\\S]*?from\\s+["'][^"']+["'];?\\s*$/gm, "")
-      .replace(/\\bexport\\s+(?=(?:async\\s+)?(?:function|const|let|class)\\b)/g, "");
+      .replace(/^import[\s\S]*?from\s+["'][^"']+["'];?\\s*$/gm, "")
+      .replace(/\bexport\s+(?=(?:async\s+)?(?:function|const|let|class)\b)/g, "");
     assert.doesNotThrow(() => new Function(parseable), relativePath + " syntax");
   }
 
