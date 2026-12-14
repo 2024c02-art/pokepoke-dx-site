@@ -2,6 +2,7 @@ import {
   cleanText, consumeRateLimit, detectDetailCategory, fail, getDatabase, isSameOrigin,
   json, mapInputError, readJson, requireSession, validateAttachment, validateCategory
 } from "../../_shared/support-api.mjs";
+import { processSupportReply } from "../../_shared/support-ai.mjs";
 
 export async function onRequestGet({ request, env }) {
   const session = await requireSession(request, env, "user");
@@ -55,7 +56,25 @@ export async function onRequestPost({ request, env }) {
         "VALUES (?, ?, 'user', ?, ?, ?, ?)"
       ).bind(messageId, ticketId, session.userId, body, attachment, now)
     ]);
-    return json({ ticket: { id: ticketId, category, detailCategory, subject, status: "awaiting_ai", createdAt: now, updatedAt: now } }, 201);
+
+    // Save the ticket first, then generate a guarded reply or explicit admin handoff.
+    const triage = await processSupportReply({ db, env, ticketId, userId: session.userId });
+    const saved = await db.prepare(
+      "SELECT detail_category AS detailCategory, status, updated_at AS updatedAt FROM support_tickets WHERE id = ? AND user_id = ?"
+    ).bind(ticketId, session.userId).first();
+
+    return json({
+      ticket: {
+        id: ticketId,
+        category,
+        detailCategory: saved?.detailCategory || detailCategory,
+        subject,
+        status: triage.status,
+        answeredByAI: triage.answeredByAI,
+        createdAt: now,
+        updatedAt: saved?.updatedAt || now
+      }
+    }, 201);
   } catch (error) {
     return fail("support_storage_error", "お問い合わせを保存できませんでした。", 503);
   }
