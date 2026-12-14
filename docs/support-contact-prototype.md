@@ -39,7 +39,10 @@ Cloudflare Pages Functions に次のAPIを用意した。
 - AI helper：`functions/_shared/support-ai.mjs`
 - 知識データ：`functions/_shared/support-knowledge.mjs`
 - モデル：`@cf/meta/llama-3.3-70b-instruct-fp8-fast`
-- AI処理を許可する環境変数：`SUPPORT_AI_ENABLED=true`
+- AI処理を許可する環境変数：`SUPPORT_AI_ENABLED=true` と `SUPPORT_AI_FREE_TIER_ONLY=true` の両方が必須
+- アプリ側の日次上限：UTC日付ごとに最大5回。上限到達またはD1制限管理エラー時はAIを呼び出さず管理者確認へ引き継ぐ
+- 入力会話は最大1,200文字、出力は最大120トークンに制限する
+- この上限は無料枠内に収めるための追加ガードであり、CloudflareアカウントをFreeプランに変更するものではない。FreeプランであることをDashboardで確認し、有料プランではAIを有効化しないこと
 - AI binding名：`AI`
 - AI回答はJSON Schema形式を要求し、サーバー側でも構造を再検証する
 - AI利用設定がない場合、モデルエラー、形式不正、知識にない質問の場合は管理者確認待ちにする
@@ -119,7 +122,7 @@ Pages の Production と Preview の対象環境それぞれに Secret `SUPPORT_
 - サーバー側ログイン／セッション発行の実装と既存ローカルプロフィールとの移行方針
 - ユーザー画面と管理者画面で認証プロバイダーを接続
 - Cloudflare D1 binding・migration・JWT secretの本番設定
-- AIを本番で有効にする場合のWorkers AI bindingと利用量・費用の上限管理
+- CloudflareアカウントがWorkers Freeプランであることの確認（未確認ならAIを無効のまま維持）
 - ヘッダーの未読返信数バッジは認証プロバイダー接続後に表示される。通知一覧・トースト通知は未実装
 - 過去の問い合わせに対する運営返信通知のフロント連携
 - カード公式テキスト・効果、既知の不具合、修正履歴、メンテナンス情報の検証済み検索データ
