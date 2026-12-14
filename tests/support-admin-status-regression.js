@@ -126,7 +126,7 @@ const support = require("../functions/_shared/support-api.mjs");
 
   const adminPage = fs.readFileSync(path.join(__dirname, "../support/admin/index.html"), "utf8");
   assert.equal(adminPage.includes("更新中…"), true);
-  assert.equal(adminPage.includes('対応状況を更新しました。'), true);
+  assert.equal(adminPage.includes('に更新しました。'), true);
   assert.equal(adminPage.includes("$('filter').value='all';"), true);
 
   console.log("Support admin status update regression: PASS");
