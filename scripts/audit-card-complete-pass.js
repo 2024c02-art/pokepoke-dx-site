@@ -83,7 +83,7 @@ function readRepositoryText(relativePath) {
   return fs.readFileSync(resolved, 'utf8');
 }
 function escapeRegExp(value) {
-  return String(value).replace(/[.*+?^$()|[\]\\]/g, '\\function resolveGameplayEvidence(entry, id, context) {');
+  return String(value).replace(/[.*+?^$()|[\]\\]/g, character => '\\' + character);
 }
 function hasDirectTrainerGameplayEvidence(entry, id, context) {
   const evidence = entry?.trainerRuntimeEvidence;
