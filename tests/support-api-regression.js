@@ -240,6 +240,74 @@ globalThis.atob = globalThis.atob || (value => Buffer.from(value, "base64").toSt
   assert.deepEqual(unknownQuestion.result, { status: "awaiting_admin", answeredByAI: false });
   assert.equal(unknownTopicAiCalls, 0);
 
+  // A user must only be able to read tickets owned by the authenticated account.
+  const ticketDetailSource = fs.readFileSync(
+    path.join(__dirname, "../functions/api/support/tickets/[ticketId].js"), "utf8"
+  )
+    .replace(/^import[\\s\\S]*?from\\s+["'][^"']+["'];?\\s*$/gm, "")
+    .replace("export async function onRequestGet", "async function onRequestGet") + "\\nreturn onRequestGet;";
+  let authenticatedUserId = "user-123";
+  let ticketLookupCount = 0;
+  const ownershipDb = {
+    prepare(sql) {
+      const statement = { sql, args: [] };
+      statement.bind = (...args) => { statement.args = args; return statement; };
+      statement.first = async () => {
+        if (sql.includes("FROM support_tickets WHERE id = ? AND user_id = ?")) {
+          ticketLookupCount++;
+          assert.deepEqual(statement.args, [
+            "f2f4e0f1-1234-4567-89ab-0123456789ab",
+            authenticatedUserId
+          ]);
+          return authenticatedUserId === "user-123" ? {
+            id: statement.args[0],
+            category: "質問",
+            detailCategory: "その他",
+            subject: "所有者確認テスト",
+            status: "answered",
+            createdAt: now,
+            updatedAt: now
+          } : null;
+        }
+        return null;
+      };
+      statement.run = async () => ({ meta: { changes: 1 } });
+      statement.all = async () => ({
+        results: [{ id: "message-1", authorType: "assistant", body: "本人だけが読めます。", attachment: null, createdAt: now }]
+      });
+      return statement;
+    }
+  };
+  const runTicketDetailGet = new Function(
+    "fail", "getDatabase", "isSameOrigin", "json", "requireSession", "isValidTicketId",
+    ticketDetailSource
+  )(
+    support.fail,
+    support.getDatabase,
+    support.isSameOrigin,
+    support.json,
+    async () => ({ ok: true, userId: authenticatedUserId }),
+    support.isValidTicketId
+  );
+  const ticketRequest = new Request("https://site.example/api/support/tickets/f2f4e0f1-1234-4567-89ab-0123456789ab");
+  const ownerRead = await runTicketDetailGet({
+    request: ticketRequest,
+    env: { SUPPORT_DB: ownershipDb },
+    params: { ticketId: "f2f4e0f1-1234-4567-89ab-0123456789ab" }
+  });
+  assert.equal(ownerRead.status, 200);
+  assert.equal((await ownerRead.json()).messages[0].body, "本人だけが読めます。");
+
+  authenticatedUserId = "user-456";
+  const otherUserRead = await runTicketDetailGet({
+    request: ticketRequest,
+    env: { SUPPORT_DB: ownershipDb },
+    params: { ticketId: "f2f4e0f1-1234-4567-89ab-0123456789ab" }
+  });
+  assert.equal(otherUserRead.status, 404);
+  assert.equal((await otherUserRead.json()).error.code, "not_found");
+  assert.equal(ticketLookupCount, 2);
+
   const fs = require("node:fs");
   const path = require("node:path");
   const root = path.resolve(__dirname, "..");
