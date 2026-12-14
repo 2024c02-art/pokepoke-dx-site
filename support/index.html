@@ -20,7 +20,7 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
 .form-view,.detail{display:none;flex-direction:column;gap:13px;flex:1}.view-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:12px;gap:12px}.eyebrow{font-size:9px;letter-spacing:.14em;color:#4f46e5;font-weight:950}.view-title{font-size:18px;font-weight:950;margin-top:2px}.close{border:0;background:#f1f5f9;border-radius:50%;width:34px;height:34px;font-weight:900;color:#64748b}
 .field{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:900;color:#334155}.field input,.field select,.field textarea,.reply textarea{width:100%;border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:11px 12px;font-size:13px;color:#172033;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.reply textarea:focus{border-color:#818cf8;box-shadow:0 0 0 3px #818cf822}.field textarea,.reply textarea{resize:vertical;min-height:115px}.helper{font-size:10px;color:#94a3b8;line-height:1.6}.actions{display:flex;gap:8px}.secondary{border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:11px 14px;color:#475569;font-size:12px;font-weight:900}.actions .primary{flex:1}
 .detail-head{border-bottom:1px solid #e2e8f0;padding-bottom:12px}.detail-kicker{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:10px;color:#94a3b8}.detail-title{font-size:18px;font-weight:950;margin-top:6px;overflow-wrap:anywhere}.messages{display:flex;flex-direction:column;gap:14px;max-height:430px;overflow-y:auto;padding:6px 2px 12px}.message{display:flex;align-items:flex-start;gap:9px}.message.user{flex-direction:row-reverse}.msg-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:0 0 36px;border:1px solid #e2e8f0}.msg-content{max-width:88%;min-width:0}.msg-name{font-size:10px;font-weight:950;color:#64748b;margin-bottom:5px}.message.user .msg-name,.message.user .msg-time{text-align:right}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:15px;padding:11px 13px;font-size:12px;line-height:1.75;background:#eef2ff;border:1px solid #e0e7ff}.message.user .bubble{background:#2563eb;color:#fff;border-color:#2563eb}.bubble img{display:block;max-width:100%;max-height:250px;border-radius:10px;margin-top:8px}.msg-time{font-size:9px;color:#94a3b8;margin-top:4px}.reply{border-top:1px solid #e2e8f0;padding-top:12px;display:flex;flex-direction:column;gap:8px}.reply textarea{min-height:78px}.reply-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.reply-bottom label{font-size:10px;color:#64748b}.reply-bottom input{display:block;font-size:10px;margin-top:4px;max-width:220px}
-.locked{padding:20px;text-align:center;border:1px dashed #cbd5e1;border-radius:14px;color:#64748b;font-size:12px;line-height:1.8}
+.locked{padding:20px;text-align:center;border:1px dashed #cbd5e1;border-radius:14px;color:#64748b;font-size:12px;line-height:1.8}\n.auth-panel{max-width:520px;margin:18px 0}.auth-panel h2{font-size:16px;font-weight:950;margin:0 0 7px}.auth-panel p{font-size:11px;line-height:1.7;color:#64748b;margin:0 0 12px}.auth-panel label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:900;color:#334155;margin:10px 0}.auth-panel input{border:1px solid #cbd5e1;border-radius:11px;padding:10px 12px;background:#fff;font-size:13px}.auth-actions{display:flex;gap:8px;margin-top:12px}.auth-actions button{flex:1}.auth-message{font-size:11px;line-height:1.6;color:#b91c1c;min-height:18px;margin-top:8px}
 @media(max-width:780px){.shell{padding:14px 11px 30px}.layout{grid-template-columns:1fr}.work{min-height:480px}.empty{min-height:390px}.top{align-items:flex-start}.brand-title{font-size:15px}h1{font-size:23px}.messages{max-height:48vh}}
 </style>
 </head>
@@ -28,17 +28,34 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
 <div class="shell">
   <div class="top">
     <div class="brand"><div class="brand-mark">DX</div><div><div class="brand-title">ポケポケDX</div><div class="brand-sub">POKEPOKE DX SUPPORT</div></div></div>
-    <a class="link" href="../">サイトへ戻る</a>
+    <div style="display:flex;gap:8px;align-items:center"><button id="support-logout" class="link" type="button" hidden>ログアウト</button><a class="link" href="../">サイトへ戻る</a></div>
   </div>
   <div><h1>お問い合わせ</h1><div class="lead">ポケポケDX専属サポートAI「三年間補欠でした」</div></div>
 
   <div id="support-mode-warning" class="warning">
-    <strong>⚠️ お問い合わせ機能・試作版</strong>
-    現在は画面と操作を確認するための試作です。問い合わせ本文・会話・画像はこのブラウザ内だけに保存され、運営には届きません。実際のAI回答、管理者用受信箱、他端末との同期はまだ接続されていません。
+    <strong>お問い合わせサポート</strong>
+    サーバーアカウントでログインすると、問い合わせ履歴と返信をこの画面で確認できます。
     <div id="profile-label" style="margin-top:7px;font-weight:800"></div>
   </div>
 
-  <div class="layout">
+  <section id="support-auth-panel" class="panel auth-panel">
+    <h2>サポート用アカウントでログイン</h2>
+    <p>お問い合わせの履歴を複数端末で確認するためのサーバーアカウントです。ゲーム本体の端末内プロフィールやPINとは別のアカウントで、既存プロフィールのID・PIN・データは移行しません。</p>
+    <label>ユーザー名（半角英数字・_、3〜24文字）
+      <input id="support-auth-username" autocomplete="username" maxlength="24" placeholder="例：trainer_dx">
+    </label>
+    <label>パスワード（12〜128文字）
+      <input id="support-auth-password" type="password" autocomplete="current-password" maxlength="128" placeholder="12文字以上">
+    </label>
+    <div class="auth-actions">
+      <button id="support-auth-login" class="primary" type="button">ログイン</button>
+      <button id="support-auth-register" class="secondary" type="button">新規登録</button>
+    </div>
+    <div id="support-auth-message" class="auth-message" role="status" aria-live="polite"></div>
+    <p style="margin-top:8px">登録にはサーバー側の登録設定が必要です。メールアドレスを使ったパスワード再設定は未対応のため、パスワードは安全な場所に保管してください。</p>
+  </section>
+
+  <div id="support-layout" class="layout" style="display:none">
     <aside class="panel">
       <button id="new-button" class="primary">＋ 新しいお問い合わせ</button>
       <div class="section-title"><span>お問い合わせ履歴</span><span id="ticket-count" class="count">0件</span></div>
@@ -64,7 +81,7 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
         <label class="field">お問い合わせ内容<textarea id="body" maxlength="2000" required placeholder="発生した状況や、試したことを詳しく書いてください。"></textarea></label>
         <label class="field">画像添付（任意・1枚・450KBまで）<input id="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
         <div class="helper">送信後は本文を編集できません。必要な補足は送信後に追加できます。画像以外のファイルは添付できません。</div>
-        <div class="actions"><button class="secondary" id="cancel-new-bottom" type="button">キャンセル</button><button class="primary" type="submit">試作データを保存</button></div>
+        <div class="actions"><button class="secondary" id="cancel-new-bottom" type="button">キャンセル</button><button class="primary" type="submit">お問い合わせを送信</button></div>
       </form>
 
       <section id="detail-view" class="detail">
@@ -74,7 +91,7 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
           <div id="detail-subcategory" class="helper" style="margin-top:5px"></div>
         </div>
         <div id="messages" class="messages"></div>
-        <div class="warning" style="margin:0;padding:10px 12px;font-size:10px">試作版のため、追加メッセージもこの端末内に保存されるだけです。運営への通知や実際のAI回答は行われません。</div>
+        <div class="helper">送信したメッセージは変更できません。追加情報は続けて送信できます。</div>
         <form id="reply-form" class="reply">
           <label for="reply-body" class="field">追加メッセージ</label>
           <textarea id="reply-body" maxlength="2000" placeholder="追加の説明や質問を入力してください。" required></textarea>
@@ -85,6 +102,7 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
   </div>
 </div>
 
+<script src="../assets/support-auth.js"></script>
 <script>
 (() => {
   'use strict';
@@ -422,28 +440,94 @@ h1{font-size:26px;margin:0;font-weight:950;letter-spacing:-.04em}.lead{color:#64
     if (save()) render();
   });
 
-  const profile = getProfile();
-  if (serverMode) {
-    userId = 'server-authenticated';
-    profileName = 'ログインユーザー';
-    $('support-local-profile').textContent = 'サーバー認証を利用しています。問い合わせはD1に保存されます。';
-    $('support-mode-warning').innerHTML = '<strong>サーバー保存モード</strong>問い合わせ本文・会話・画像はサーバーに保存されます。確認済みの基本ルールに関する質問のみAIが回答し、それ以外の質問、不具合報告、改善要望、画像付き問い合わせ、判断が難しい内容は運営担当者に引き継ぎます。AI機能が未設定の場合も管理者確認に回します。';
+  function showAuthMessage(message, isError = true) {
+    const node = $('support-auth-message');
+    node.textContent = message || '';
+    node.style.color = isError ? '#b91c1c' : '#047857';
+  }
+
+  function showAuthPanel() {
+    $('support-auth-panel').style.display = 'block';
+    $('support-layout').style.display = 'none';
+    $('support-logout').hidden = true;
+  }
+
+  async function enterServerMode(session) {
+    if (!session?.authenticated || !session.user?.id) throw new Error('ログイン状態を確認できません。');
+    userId = session.user.id;
+    profileName = session.user.username || 'ログインユーザー';
+    $('profile-label').textContent = 'サポートアカウント：' + profileName;
+    $('support-mode-warning').innerHTML = '<strong>サーバー保存モード</strong>問い合わせ本文・会話・画像はサーバーのD1に保存されます。AIは確認済みの基本FAQだけを回答し、それ以外は運営担当者へ引き継ぎます。';
+    $('support-auth-panel').style.display = 'none';
+    $('support-layout').style.display = 'grid';
+    $('support-logout').hidden = false;
     $('support-new-ticket').classList.add('hidden');
     $('support-new-ticket').classList.remove('flex');
     $('support-detail').classList.add('hidden');
     $('support-empty').classList.remove('hidden');
-    refreshServerTickets().catch(error => alert(error.message));
+    await refreshServerTickets();
+  }
+
+  async function initializeServerAuth() {
+    showAuthPanel();
+    try {
+      const session = await authProvider.getSession(true);
+      if (session.authenticated) await enterServerMode(session);
+      else showAuthMessage('ユーザー名とパスワードでログインしてください。', false);
+    } catch (error) {
+      showAuthMessage(error.message + ' D1・認証シークレット・登録設定が必要です。');
+    }
+  }
+
+  async function submitSupportAuth(action) {
+    const username = $('support-auth-username').value;
+    const password = $('support-auth-password').value;
+    if (!username || !password) { showAuthMessage('ユーザー名とパスワードを入力してください。'); return; }
+    $('support-auth-login').disabled = true;
+    $('support-auth-register').disabled = true;
+    showAuthMessage('認証しています…', false);
+    try {
+      const session = action === 'register'
+        ? await authProvider.register(username, password)
+        : await authProvider.login(username, password);
+      $('support-auth-password').value = '';
+      showAuthMessage('ログインしました。', false);
+      await enterServerMode(session);
+    } catch (error) {
+      showAuthMessage(error.message);
+    } finally {
+      $('support-auth-login').disabled = false;
+      $('support-auth-register').disabled = false;
+    }
+  }
+
+  $('support-auth-login').addEventListener('click', () => submitSupportAuth('login'));
+  $('support-auth-register').addEventListener('click', () => submitSupportAuth('register'));
+  $('support-auth-password').addEventListener('keydown', event => {
+    if (event.key === 'Enter') submitSupportAuth('login');
+  });
+  $('support-logout').addEventListener('click', async () => {
+    try { await authProvider.logout(); } catch (_) {}
+    tickets = []; selectedId = ''; userId = ''; profileName = '';
+    $('support-ticket-list').replaceChildren();
+    showAuthPanel();
+    showAuthMessage('ログアウトしました。', false);
+  });
+
+  const profile = getProfile();
+  if (serverMode) {
+    initializeServerAuth();
   } else if (!profile) {
     $('account-lock').hidden = false;
-    $('account-lock').textContent = 'この端末でポケポケDXのアカウントプロフィールを確認できません。先にサイト本体でアカウントを作成・選択してください。なお、現在のプロフィールは端末内保存方式であり、本人確認を行う安全なログイン機能ではありません。';
+    $('account-lock').textContent = 'サーバー認証機能を読み込めませんでした。お問い合わせは受け付けられません。';
     $('new-button').disabled = true;
     $('empty-new-button').disabled = true;
-    $('empty-new-button').textContent = 'アカウントが必要です';
+    $('empty-new-button').textContent = '認証機能が必要です';
     $('empty-new-button').style.display = 'none';
   } else {
     userId = profile.id;
     profileName = profile.name;
-    $('support-local-profile').textContent = '現在の端末内プロフィール：' + profileName + '（' + userId + '）';
+    $('profile-label').textContent = '現在の端末内プロフィール：' + profileName + '（' + userId + '）';
     load();
     render();
   }
