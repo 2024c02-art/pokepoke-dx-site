@@ -74,7 +74,7 @@ const support = require("../functions/_shared/support-api.mjs");
 
   const statusPath = path.join(__dirname, "../functions/api/support/admin/ai-status.js");
   const statusSource = fs.readFileSync(statusPath, "utf8")
-    .replace(/^import .*;\s*$/gm, "")
+    .replace(/^import[\s\S]*?from .+;\s*/gm, "")
     .replace(/\bexport\s+(?=(?:async\s+)?function\b)/g, "")
     + "\nreturn onRequestGet;";
   const statusHandler = new Function(
@@ -107,7 +107,7 @@ const support = require("../functions/_shared/support-api.mjs");
 
   const runPath = path.join(__dirname, "../functions/api/support/admin/tickets/[ticketId]/run-ai.js");
   const runSource = fs.readFileSync(runPath, "utf8")
-    .replace(/^import .*;\s*$/gm, "")
+    .replace(/^import[\s\S]*?from .+;\s*/gm, "")
     .replace(/\bexport\s+(?=(?:async\s+)?function\b)/g, "")
     + "\nreturn onRequestPost;";
   let calledWith = null;
