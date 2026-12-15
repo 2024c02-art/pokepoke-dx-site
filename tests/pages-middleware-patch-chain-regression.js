@@ -34,7 +34,8 @@ const vm=require('node:vm');
     ['Octillery persistent Active attack-failure effect',(await import('../functions/octillery-attack-failure.mjs')).patchOctilleryAttackFailure],
     ['Matsumoto Raid co-op battle',(await import('../functions/matsumoto-raid-coop-battle.mjs')).patchMatsumotoRaidCoopBattle],
     ['Matsumoto Raid teammate board visibility',(await import('../functions/matsumoto-raid-team-board.mjs')).patchMatsumotoRaidTeamBoard],
-    ['hourglass to pack-points conversion',(await import('../functions/hourglass-point-conversion.mjs')).patchHourglassPointConversion]
+    ['hourglass to pack-points conversion',(await import('../functions/hourglass-point-conversion.mjs')).patchHourglassPointConversion],
+    ['all-profile backup and storage protection',(await import('../functions/account-data-protection.mjs')).patchAccountDataProtection]
   ];
 
   let html=fs.readFileSync('index.html','utf8');

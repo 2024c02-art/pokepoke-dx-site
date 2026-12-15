@@ -51,6 +51,8 @@ const assert = require('node:assert/strict');
     'the production runtime patch chain must include hourglass-to-pack-points conversion');
   assert.ok(html.includes('card point exchange price parity v1'),
     'the production runtime patch chain must use one shared display and deduction price helper');
+  assert.ok(html.includes('account-data-protection'),
+    'the production runtime patch chain must include all-profile backup and storage-failure protection');
   assert.ok(html.includes('交換 ${getCardPointExchangeCost(c)}P'),
     'the production card catalogue must display the canonical point-exchange price');
   assert.ok(html.includes('Octillery persistent Active attack-failure patch v1'),

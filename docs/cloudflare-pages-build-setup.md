@@ -22,7 +22,7 @@ Cloudflare Pages supplies `CF_PAGES_COMMIT_SHA` during builds. The generator use
 
 The Pages build log should contain a line similar to:
 
-`[static Pages HTML] generated ...; applied 57/57 required patches; source commit=<40-character commit SHA>`
+`[static Pages HTML] generated ...; applied 67/67 required patches; source commit=<40-character commit SHA>`
 
 A missing or failed required patch returns a non-zero exit code, so Cloudflare Pages will fail the build instead of uploading a partially patched shell.
 
