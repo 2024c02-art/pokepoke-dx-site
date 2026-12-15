@@ -120,6 +120,34 @@ assert.equal(scalarLoad.call(scalarManager, 'acc_scalar'), false,
 assert.equal(scalarStore.get(scalarKey), 'null',
   'a scalar JSON value must not be silently replaced');
 
+const incompleteKey = 'pokepokedx_pocket20_acc_v2_acc_incomplete';
+const incompleteRaw = '{"name":"Trainer"}';
+const incompleteStore = new Map([[incompleteKey, incompleteRaw]]);
+const incompleteManager = {
+  ...damagedManager,
+  currentId: 'acc_incomplete',
+  index: [{ id: 'acc_incomplete', name: 'Trainer', avatar: 'TR' }],
+  storageRecoveryRequired: false,
+  storageRecoveryAccountId: '',
+  storageReadWarningShown: false
+};
+const incompleteLoad = extractMethod(
+  '      loadAccount(accId) {',
+  '\\n      saveCurrent()',
+  'loadAccount',
+  {
+    localStorage: {
+      getItem(key) { return incompleteStore.has(key) ? incompleteStore.get(key) : null; },
+      setItem(key, value) { incompleteStore.set(key, value); }
+    },
+    ui: { toast() {} }
+  }
+);
+assert.equal(incompleteLoad.call(incompleteManager, 'acc_incomplete'), false,
+  'a parseable object without collection/decks must be treated as an incomplete save');
+assert.equal(incompleteStore.get(incompleteKey), incompleteRaw,
+  'an incomplete but parseable record must not be overwritten by defaults');
+
 let savedValue = null;
 let refreshCount = 0;
 const saveCurrent = extractMethod(
