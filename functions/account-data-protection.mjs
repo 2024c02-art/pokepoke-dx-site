@@ -335,12 +335,17 @@ export function patchAccountDataProtection(html) {
     ">全アカウント一括バックアップ</button>",
     "all-profile backup button label"
   );
-  patched = replaceExactlyOnce(
-    patched,
-    ">データ復元<input",
-    ">バックアップから復元（追加）<input",
-    "backup restore button label"
-  );
+  const restoreInputAnchor = 'onchange="accountMgr.importJson(event)"';
+  const restoreInputAt = patched.indexOf(restoreInputAnchor);
+  const restoreLabelStart = restoreInputAt < 0 ? -1 : patched.lastIndexOf("<label", restoreInputAt);
+  const restoreLabelEnd = restoreLabelStart < 0 ? -1 : patched.indexOf(">", restoreLabelStart);
+  const restoreInputTagStart = restoreInputAt < 0 ? -1 : patched.lastIndexOf("<input", restoreInputAt);
+  if (restoreInputAt < 0 || restoreLabelEnd < 0 || restoreInputTagStart <= restoreLabelEnd) {
+    throw new Error("Could not locate the account restore file input label.");
+  }
+  patched = patched.slice(0, restoreLabelEnd + 1) +
+    "バックアップから復元（追加）" +
+    patched.slice(restoreInputTagStart);
 
   patched = replaceExactlyOnce(
     patched,

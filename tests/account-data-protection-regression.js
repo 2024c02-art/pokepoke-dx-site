@@ -103,7 +103,7 @@ const vm = require('node:vm');
     'export must collect the active and non-active local profiles');
   assert.match(patched, /PINは含まれていません/,
     'the user must be told that local PINs are excluded from the new backup');
-  assert.match(patched, /既存データは上書きされません/,
+  assert.match(patched, /現在のプロフィールは上書きされません/,
     'the restore confirmation must explain that existing profiles are preserved');
   assert.match(patched, /localStorage\.removeItem\(key\)/,
     'a failed multi-profile restore must roll back profiles written before the failure');
