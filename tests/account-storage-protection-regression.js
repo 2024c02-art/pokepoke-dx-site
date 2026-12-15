@@ -86,7 +86,7 @@ const trySwitch = extractMethod(
 );
 const switchManager = {
   DATA_PREFIX: 'pokepokedx_pocket20_acc_v2_',
-  loadAccount() { recoveryLoadCount++; },
+  loadAccount() { recoveryLoadCount++; this.data = { name: 'Trainer' }; },
   openModal() {}
 };
 assert.doesNotThrow(() => trySwitch.call(switchManager, 'acc_default'),
