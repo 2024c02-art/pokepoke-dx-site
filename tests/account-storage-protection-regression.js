@@ -70,7 +70,7 @@ const switchNotices = [];
 let recoveryLoadCount = 0;
 const trySwitch = extractMethod(
   '      trySwitch(accId) {',
-  '\\n      createAccount()',
+  '\n      createAccount()',
   'trySwitch',
   {
     localStorage: { getItem() { return corruptRaw; } },
