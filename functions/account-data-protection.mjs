@@ -282,30 +282,32 @@ export function patchAccountDataProtection(html) {
     "visible account index save failure"
   );
 
-  patched = replaceExactlyOnce(
-    patched,
-    "      saveCurrent() {\n        if (!this.data) return;\n        try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); } catch (e) {}\n        const item = this.index.find(a => a.id === this.currentId);\n        if (item) { item.name = this.data.name; item.avatar = this.data.avatar; item.hasPass = !!this.data.password; this.saveIndex(); }\n        this.refreshUI();\n      },",
-    [
-      "      saveCurrent() {",
-      "        if (!this.data) return false;",
-      "        let dataSaved = true;",
-      "        try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); }",
-      "        catch (e) { dataSaved = false; this.reportStorageFailure(); }",
-      "        const item = this.index.find(a => a.id === this.currentId);",
-      "        let indexSaved = true;",
-      "        if (item) {",
-      "          item.name = this.data.name;",
-      "          item.avatar = this.data.avatar;",
-      "          item.hasPass = !!this.data.password;",
-      "          indexSaved = this.saveIndex();",
-      "        }",
-      "        if (dataSaved && indexSaved) this.storageFailureNotified = false;",
-      "        this.refreshUI();",
-      "        return dataSaved && indexSaved;",
-      "      },"
-    ].join("\n"),
-    "visible account data save failure"
-  );
+  const saveCurrentStart = patched.indexOf("      saveCurrent(");
+  const nextAccountMethod = "\n      getActiveDeck()";
+  const saveCurrentEnd = saveCurrentStart < 0 ? -1 : patched.indexOf(nextAccountMethod, saveCurrentStart);
+  if (saveCurrentStart < 0 || saveCurrentEnd < 0) {
+    throw new Error("Could not locate the account save method boundaries.");
+  }
+  const safeSaveCurrent = [
+    "      saveCurrent() {",
+    "        if (!this.data) return false;",
+    "        let dataSaved = true;",
+    "        try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); }",
+    "        catch (e) { dataSaved = false; this.reportStorageFailure(); }",
+    "        const item = this.index.find(a => a.id === this.currentId);",
+    "        let indexSaved = true;",
+    "        if (item) {",
+    "          item.name = this.data.name;",
+    "          item.avatar = this.data.avatar;",
+    "          item.hasPass = !!this.data.password;",
+    "          indexSaved = this.saveIndex();",
+    "        }",
+    "        if (dataSaved && indexSaved) this.storageFailureNotified = false;",
+    "        this.refreshUI();",
+    "        return dataSaved && indexSaved;",
+    "      },"
+  ].join("\n");
+  patched = patched.slice(0, saveCurrentStart) + safeSaveCurrent + patched.slice(saveCurrentEnd);
 
   patched = replaceExactlyOnce(
     patched,
