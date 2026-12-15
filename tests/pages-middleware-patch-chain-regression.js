@@ -34,7 +34,8 @@ const vm=require('node:vm');
     ['Octillery persistent Active attack-failure effect',(await import('../functions/octillery-attack-failure.mjs')).patchOctilleryAttackFailure],
     ['Matsumoto Raid co-op battle',(await import('../functions/matsumoto-raid-coop-battle.mjs')).patchMatsumotoRaidCoopBattle],
     ['Matsumoto Raid teammate board visibility',(await import('../functions/matsumoto-raid-team-board.mjs')).patchMatsumotoRaidTeamBoard],
-    ['hourglass to pack-points conversion',(await import('../functions/hourglass-point-conversion.mjs')).patchHourglassPointConversion]
+    ['hourglass to pack-points conversion',(await import('../functions/hourglass-point-conversion.mjs')).patchHourglassPointConversion],
+    ['all-profile backup and storage protection',(await import('../functions/account-data-protection.mjs')).patchAccountDataProtection]
   ];
 
   let html=fs.readFileSync('index.html','utf8');
@@ -148,8 +149,8 @@ const vm=require('node:vm');
     'the static patch registry must preserve attack target selection when attack status is guarded');
   assert.ok(registry.includes('patchBenchDamageFormula'),
     'the static patch registry must retain the exclusive Bench damage formula correction');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,66,
-    'the static patch registry must retain all 66 runtime patches');
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,67,
+    'the static patch registry must retain all 67 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
   assert.ok(generator.includes('HTML_RUNTIME_PATCHES'),
@@ -196,8 +197,8 @@ const vm=require('node:vm');
     () => new vm.Script(fullyPatchedHtml.slice(appScriptStart, appScriptEnd), { filename: 'fully-patched-pages-app.js' }),
     'the exact production runtime patch chain must generate syntactically valid application JavaScript'
   );
-  assert.equal(HTML_RUNTIME_PATCHES.length, 66,
-    'the regression suite must exercise all 66 deployed runtime patches');
+  assert.equal(HTML_RUNTIME_PATCHES.length, 67,
+    'the regression suite must exercise all 67 deployed runtime patches');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
     'the full registry must include working previous-evolution attack selection');
   assert.ok(fullyPatchedHtml.includes('CPU and raid opening coin toss patch v1'),
