@@ -81,6 +81,7 @@ export function patchAccountStorageProtection(html) {
     patched,
     "      saveCurrent() {\n" +
       "        if (!this.data) return;\n" +
+      "        this.collectionRevision = (this.collectionRevision || 0) + 1;\n" +
       "        try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); } catch (e) {}\n" +
       "        const item = this.index.find(a => a.id === this.currentId);\n" +
       "        if (item) { item.name = this.data.name; item.avatar = this.data.avatar; item.hasPass = !!this.data.password; this.saveIndex(); }\n" +
@@ -95,6 +96,7 @@ export function patchAccountStorageProtection(html) {
       "          }\n" +
       "          return false;\n" +
       "        }\n" +
+      "        this.collectionRevision = (this.collectionRevision || 0) + 1;\n" +
       "        try {\n" +
       "          localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data));\n" +
       "        } catch (error) {\n" +
