@@ -347,13 +347,6 @@ export function patchAccountDataProtection(html) {
     "バックアップから復元（追加）" +
     patched.slice(restoreInputTagStart);
 
-  patched = replaceExactlyOnce(
-    patched,
-    '        </label>\n      </div>\n    </div>\n  </div>\n\n  <div id="modal-card-detail"',
-    '        </label>\n      </div>\n      <p class="mt-2 text-[10px] leading-relaxed text-slate-500">全プロフィールをまとめて保存できます。新形式の復元では既存データを残して追加し、PINは含めません。旧形式のJSONは選択中のプロフィールに復元できます。</p>\n    </div>\n  </div>\n\n  <div id="modal-card-detail"',
-    "backup safety explanation"
-  );
-
   return patched.replace("</head>", '<meta name="account-data-protection" content="' + PATCH_MARKER + '"></head>');
 }
 
