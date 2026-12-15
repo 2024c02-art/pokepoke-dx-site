@@ -83,7 +83,7 @@ if (markerPattern.test(html)) {
 
 const routeConfig = JSON.stringify({
   version: 1,
-  include: ['/api/card-data/*'],
+  include: ['/api/card-data/*', '/api/support/*'],
   exclude: []
 }, null, 2) + '\n';
 const redirects = '/ /index-static.html 200\n/index.html /index-static.html 200\n';
@@ -95,4 +95,4 @@ await writeFile(redirectsPath, redirects, 'utf8');
 
 console.log('[static Pages HTML] generated ' + html.length + ' characters; applied ' +
   applied + '/' + EXPECTED_RUNTIME_PATCH_COUNT + ' required patches; source commit=' +
-  sourceCommit + '; Pages Worker routes restricted to card-data APIs; raw index.html retained as the editable source.');
+  sourceCommit + '; Pages Worker routes include card-data and support APIs; raw index.html retained as the editable source.');
