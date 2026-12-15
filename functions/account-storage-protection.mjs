@@ -80,7 +80,7 @@ export function patchAccountStorageProtection(html) {
       "          readFailed = true;\n" +
       "          console.error('[account storage] account data could not be read', error);\n" +
       "        }\n" +
-      "        if (!readFailed && raw !== null && (!loaded || typeof loaded !== 'object' || Array.isArray(loaded))) readFailed = true;\n" +
+      "        if (!readFailed && raw !== null && (!loaded || typeof loaded !== 'object' || Array.isArray(loaded) || !loaded.collection || typeof loaded.collection !== 'object' || Array.isArray(loaded.collection) || !Array.isArray(loaded.decks))) readFailed = true;\n" +
       "        const meta = this.index.find(a => a.id === accId) || { name: 'トレーナー', avatar: 'TR' };\n" +
       "        if (readFailed) {\n" +
       "          this.storageRecoveryRequired = true;\n" +
