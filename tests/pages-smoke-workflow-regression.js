@@ -53,6 +53,12 @@ assert.match(buildWorkflow, /node scripts\/generate-pages-html\.mjs/,
   'the Pages generator workflow must validate the full production generation path');
 
 assert.match(generator,
+  /include:\s*\[\s*['"]\/api\/card-data\/\*['"]\s*,\s*['"]\/api\/support\/\*['"]\s*\]/,
+  'the generated Pages route manifest must invoke Functions for both card-data and support APIs');
+assert.match(generator, /Pages Worker routes include card-data and support APIs/,
+  'the build log must clearly report that support API routes are included');
+
+assert.match(generator,
   /process\.env\.PAGES_SOURCE_COMMIT\s*\|\|\s*process\.env\.CF_PAGES_COMMIT_SHA/,
   'the Cloudflare build must stamp generated HTML with CF_PAGES_COMMIT_SHA');
 assert.match(deploymentWait, /PAGES_EXPECTED_COMMIT/,
