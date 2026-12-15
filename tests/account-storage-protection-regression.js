@@ -45,6 +45,7 @@ const loadAccount = extractMethod(
 );
 const damagedManager = {
   currentId: 'acc_default',
+  DATA_PREFIX: 'pokepokedx_pocket20_acc_v2_',
   index: [{ id: 'acc_default', name: 'Trainer', avatar: 'TR' }],
   storageRecoveryRequired: false,
   storageRecoveryAccountId: '',
