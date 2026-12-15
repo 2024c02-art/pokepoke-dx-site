@@ -25,6 +25,28 @@ export function patchAccountStorageProtection(html) {
 
   patched = replaceExactlyOnce(
     patched,
+    "        const raw = localStorage.getItem(this.DATA_PREFIX + accId);\\n" +
+      "        if (raw) {\\n" +
+      "          const t = JSON.parse(raw);\\n" +
+      "          if (t.password && (document.getElementById(`pin_${accId}`)?.value || '') !== t.password) { ui.toast('PINが一致しません'); return; }\\n" +
+      "        }",
+    "        let t = null;\\n" +
+      "        try {\\n" +
+      "          const raw = localStorage.getItem(this.DATA_PREFIX + accId);\\n" +
+      "          if (raw) t = JSON.parse(raw);\\n" +
+      "        } catch (error) {\\n" +
+      "          console.error('[account storage] account switch preflight could not read saved data', error);\\n" +
+      "        }\\n" +
+      "        if (t && typeof t === 'object' && !Array.isArray(t) && t.password &&\\n" +
+      "            (document.getElementById(`pin_${accId}`)?.value || '') !== t.password) {\\n" +
+      "          ui.toast('PINが一致しません');\\n" +
+      "          return;\\n" +
+      "        }",
+    "safe account-switch preflight"
+  );
+
+  patched = replaceExactlyOnce(
+    patched,
     "      saveIndex() { try { localStorage.setItem(this.IDX_KEY, JSON.stringify({ currentId: this.currentId, accounts: this.index })); } catch (e) {} },",
     "      reportStorageFailure(context, error) {\n" +
       "        console.error('[account storage] ' + context, error);\n" +
