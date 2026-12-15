@@ -15,14 +15,19 @@ function extractMethod(startMarker, endMarker, name, environment = {}) {
   const end = html.indexOf(endMarker, start);
   assert.ok(start >= 0 && end > start, name + ' method must exist');
   const methodSource = html.slice(start, end).trim().replace(/,$/, '');
-  const names = ['localStorage', 'ui', 'console', 'Blob', 'URL', 'document'];
+  // Extracted methods still reference these production globals; provide explicit
+  // test bindings so malformed-save checks do not fail on unrelated missing globals.
+  const names = ['localStorage', 'ui', 'console', 'Blob', 'URL', 'document', 'CARDS', 'PACKS', 'normalizeEnergyTypes'];
   const defaults = [
     environment.localStorage || { setItem() {}, getItem() { return null; } },
     environment.ui || { toast() {} },
     environment.console || { error() {} },
     environment.Blob || Blob,
     environment.URL || URL,
-    environment.document || { createElement() { return { click() {} }; } }
+    environment.document || { createElement() { return { click() {} }; } },
+    environment.CARDS || [],
+    environment.PACKS || [],
+    environment.normalizeEnergyTypes || (values => Array.isArray(values) ? values.filter(value => typeof value === 'string') : [])
   ];
   return new Function(...names, 'return ({' + methodSource + '}).' + name + ';')(...defaults);
 }
