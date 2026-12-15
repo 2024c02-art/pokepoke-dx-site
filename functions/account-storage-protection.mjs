@@ -99,23 +99,6 @@ export function patchAccountStorageProtection(html) {
     "corrupt account data recovery guard"
   );
 
-  patched = replaceExactlyOnce(
-    patched,
-    "        const raw = localStorage.getItem(this.DATA_PREFIX + accId);\n" +
-      "        if (raw) {\n" +
-      "          const t = JSON.parse(raw);\n" +
-      "          if (t.password && (document.getElementById(\`pin_\${accId}\`)?.value || '') !== t.password) { ui.toast('PINが一致しません'); return; }",
-    "        let raw = null;\n" +
-      "        try { raw = localStorage.getItem(this.DATA_PREFIX + accId); }\n" +
-      "        catch (error) { console.error('[account storage] account data could not be read during switch', error); }\n" +
-      "        if (raw) {\n" +
-      "          let t = null;\n" +
-      "          try { t = JSON.parse(raw); }\n" +
-      "          catch (error) { console.error('[account storage] account JSON is damaged; entering recovery', error); }\n" +
-      "          if (t && t.password && (document.getElementById(\`pin_\${accId}\`)?.value || '') !== t.password) { ui.toast('PINが一致しません'); return; }",
-    "corrupt account switch handling"
-  );
-
   const saveCurrentBeforeCache = String.raw`      saveCurrent() {
         if (!this.data) return;
         try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); } catch (e) {}
