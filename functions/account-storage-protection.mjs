@@ -77,28 +77,28 @@ export function patchAccountStorageProtection(html) {
     "corrupt account data recovery guard"
   );
 
-  const saveCurrentBeforeCache = String.raw\`      saveCurrent() {
+  const saveCurrentBeforeCache = String.raw`      saveCurrent() {
         if (!this.data) return;
         try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); } catch (e) {}
         const item = this.index.find(a => a.id === this.currentId);
         if (item) { item.name = this.data.name; item.avatar = this.data.avatar; item.hasPass = !!this.data.password; this.saveIndex(); }
         this.refreshUI();
-      },\`;
-  const saveCurrentAfterCache = String.raw\`      saveCurrent() {
+      },`;
+  const saveCurrentAfterCache = String.raw`      saveCurrent() {
         if (!this.data) return;
         this.collectionRevision = (this.collectionRevision || 0) + 1;
         try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); } catch (e) {}
         const item = this.index.find(a => a.id === this.currentId);
         if (item) { item.name = this.data.name; item.avatar = this.data.avatar; item.hasPass = !!this.data.password; this.saveIndex(); }
         this.refreshUI();
-      },\`;
+      },`;
   const hasSaveCurrentBeforeCache = patched.includes(saveCurrentBeforeCache);
   const hasSaveCurrentAfterCache = patched.includes(saveCurrentAfterCache);
   if (hasSaveCurrentBeforeCache === hasSaveCurrentAfterCache) {
     throw new Error("Expected exactly one supported account save handler variant.");
   }
   const saveCurrentAnchor = hasSaveCurrentAfterCache ? saveCurrentAfterCache : saveCurrentBeforeCache;
-  const saveCurrentReplacement = String.raw\`      saveCurrent() {
+  const saveCurrentReplacement = String.raw`      saveCurrent() {
         if (!this.data) return false;
         if (this.storageRecoveryRequired && this.storageRecoveryAccountId === this.currentId) {
           if (!this.storageReadWarningShown) {
@@ -126,7 +126,7 @@ export function patchAccountStorageProtection(html) {
         }
         this.refreshUI();
         return indexSaved;
-      },\`;
+      },`;
   patched = replaceExactlyOnce(patched, saveCurrentAnchor, saveCurrentReplacement, "account data save handler");
 
   patched = replaceExactlyOnce(
