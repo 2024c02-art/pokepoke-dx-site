@@ -191,7 +191,8 @@ export function patchAccountStorageProtection(html) {
       "            } else {\n" +
       "              if (parsed && parsed.format) throw new Error('unsupported_backup');\n" +
       "              imp = parsed;\n" +
-      "            }",
+      "            }\n" +
+      "            if (!imp || typeof imp !== 'object' || Array.isArray(imp) || !imp.collection || typeof imp.collection !== 'object' || Array.isArray(imp.collection) || !Array.isArray(imp.decks)) throw new Error('invalid_backup_data');",
     "versioned and legacy backup import"
   );
 
