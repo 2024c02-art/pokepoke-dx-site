@@ -64,6 +64,7 @@ import { patchMantykeSplashyTossRuntime } from '../functions/mantyke-splashy-tos
 import { patchA4TrainerEffects } from '../functions/a4-trainer-effects.mjs';
 import { patchA4aTrainerEffects } from '../functions/a4a-trainer-effects.mjs';
 import { patchSupportNavigation } from '../functions/support-navigation.mjs';
+import { patchAccountStorageProtection } from '../functions/account-storage-protection.mjs';
 
 export const HTML_RUNTIME_PATCHES = [
     ['weakness preview', patchWeaknessPreview],
@@ -131,5 +132,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['A4 Trainer effects', patchA4TrainerEffects],
     ['A4A Trainer effects', patchA4aTrainerEffects],
     ['support navigation and unread reply badge', patchSupportNavigation],
-    ['card point exchange price parity', patchCardPointExchangePricing]
+    ['card point exchange price parity', patchCardPointExchangePricing],
+    ['account storage protection and safe JSON backups', patchAccountStorageProtection]
   ];
