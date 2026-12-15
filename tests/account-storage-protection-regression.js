@@ -270,6 +270,8 @@ assert.match(html, /parsed\.format === 'pokepokedx-single-account-backup'/,
   'restore must accept the versioned backup envelope');
 assert.match(html, /imp\.password = ''/,
   'restoring a legacy or versioned backup must clear the local PIN');
+assert.match(html, /invalid_backup_data/,
+  'restore must reject a backup without a collection object and decks array before writing it');
 assert.match(html, /backup_write_verification_failed/,
   'restore must verify that the written backup can be read back');
 
