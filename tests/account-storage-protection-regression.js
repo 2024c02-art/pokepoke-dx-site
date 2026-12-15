@@ -66,6 +66,28 @@ assert.ok(damagedManager.data && damagedManager.data.id === 'acc_default',
   'the UI may use an in-memory fallback without persisting it');
 assert.equal(readNotices.length, 1, 'the user must be warned about the protected corrupt save');
 
+const switchNotices = [];
+let recoveryLoadCount = 0;
+const trySwitch = extractMethod(
+  '      trySwitch(accId) {',
+  '\\n      createAccount()',
+  'trySwitch',
+  {
+    localStorage: { getItem() { return corruptRaw; } },
+    ui: { toast(message) { switchNotices.push(message); } },
+    console: { error() {} },
+    document: { getElementById() { return { value: '', classList: { contains() { return true; } } }; } }
+  }
+);
+const switchManager = {
+  DATA_PREFIX: 'pokepokedx_pocket20_acc_v2_',
+  loadAccount() { recoveryLoadCount++; },
+  openModal() {}
+};
+assert.doesNotThrow(() => trySwitch.call(switchManager, 'acc_default'),
+  'switching to an account with corrupt JSON must not throw before the recovery guard runs');
+assert.equal(recoveryLoadCount, 1, 'corrupt account switching must delegate to the protected loader');
+
 const scalarKey = 'pokepokedx_pocket20_acc_v2_acc_scalar';
 const scalarStore = new Map([[scalarKey, 'null']]);
 const scalarManager = {
