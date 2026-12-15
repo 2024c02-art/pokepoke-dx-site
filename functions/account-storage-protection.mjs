@@ -77,47 +77,57 @@ export function patchAccountStorageProtection(html) {
     "corrupt account data recovery guard"
   );
 
-  patched = replaceExactlyOnce(
-    patched,
-    "      saveCurrent() {\n" +
-      "        if (!this.data) return;\n" +
-      "        this.collectionRevision = (this.collectionRevision || 0) + 1;\n" +
-      "        try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); } catch (e) {}\n" +
-      "        const item = this.index.find(a => a.id === this.currentId);\n" +
-      "        if (item) { item.name = this.data.name; item.avatar = this.data.avatar; item.hasPass = !!this.data.password; this.saveIndex(); }\n" +
-      "        this.refreshUI();\n" +
-      "      },",
-    "      saveCurrent() {\n" +
-      "        if (!this.data) return false;\n" +
-      "        if (this.storageRecoveryRequired && this.storageRecoveryAccountId === this.currentId) {\n" +
-      "          if (!this.storageReadWarningShown) {\n" +
-      "            this.storageReadWarningShown = true;\n" +
-      "            ui.toast('破損した保存データを保護中です。バックアップを復元するまで上書き保存を停止しています。');\n" +
-      "          }\n" +
-      "          return false;\n" +
-      "        }\n" +
-      "        this.collectionRevision = (this.collectionRevision || 0) + 1;\n" +
-      "        try {\n" +
-      "          localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data));\n" +
-      "        } catch (error) {\n" +
-      "          this.reportStorageFailure('ゲームデータ', error);\n" +
-      "          this.refreshUI();\n" +
-      "          return false;\n" +
-      "        }\n" +
-      "        this.storageWriteWarningShown = false;\n" +
-      "        const item = this.index.find(a => a.id === this.currentId);\n" +
-      "        let indexSaved = true;\n" +
-      "        if (item) {\n" +
-      "          item.name = this.data.name;\n" +
-      "          item.avatar = this.data.avatar;\n" +
-      "          item.hasPass = !!this.data.password;\n" +
-      "          indexSaved = this.saveIndex();\n" +
-      "        }\n" +
-      "        this.refreshUI();\n" +
-      "        return indexSaved;\n" +
-      "      },",
-    "account data save handler"
-  );
+  const saveCurrentBeforeCache = String.raw\`      saveCurrent() {
+        if (!this.data) return;
+        try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); } catch (e) {}
+        const item = this.index.find(a => a.id === this.currentId);
+        if (item) { item.name = this.data.name; item.avatar = this.data.avatar; item.hasPass = !!this.data.password; this.saveIndex(); }
+        this.refreshUI();
+      },\`;
+  const saveCurrentAfterCache = String.raw\`      saveCurrent() {
+        if (!this.data) return;
+        this.collectionRevision = (this.collectionRevision || 0) + 1;
+        try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); } catch (e) {}
+        const item = this.index.find(a => a.id === this.currentId);
+        if (item) { item.name = this.data.name; item.avatar = this.data.avatar; item.hasPass = !!this.data.password; this.saveIndex(); }
+        this.refreshUI();
+      },\`;
+  const hasSaveCurrentBeforeCache = patched.includes(saveCurrentBeforeCache);
+  const hasSaveCurrentAfterCache = patched.includes(saveCurrentAfterCache);
+  if (hasSaveCurrentBeforeCache === hasSaveCurrentAfterCache) {
+    throw new Error("Expected exactly one supported account save handler variant.");
+  }
+  const saveCurrentAnchor = hasSaveCurrentAfterCache ? saveCurrentAfterCache : saveCurrentBeforeCache;
+  const saveCurrentReplacement = String.raw\`      saveCurrent() {
+        if (!this.data) return false;
+        if (this.storageRecoveryRequired && this.storageRecoveryAccountId === this.currentId) {
+          if (!this.storageReadWarningShown) {
+            this.storageReadWarningShown = true;
+            ui.toast('破損した保存データを保護中です。バックアップを復元するまで上書き保存を停止しています。');
+          }
+          return false;
+        }
+        this.collectionRevision = (this.collectionRevision || 0) + 1;
+        try {
+          localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data));
+        } catch (error) {
+          this.reportStorageFailure('ゲームデータ', error);
+          this.refreshUI();
+          return false;
+        }
+        this.storageWriteWarningShown = false;
+        const item = this.index.find(a => a.id === this.currentId);
+        let indexSaved = true;
+        if (item) {
+          item.name = this.data.name;
+          item.avatar = this.data.avatar;
+          item.hasPass = !!this.data.password;
+          indexSaved = this.saveIndex();
+        }
+        this.refreshUI();
+        return indexSaved;
+      },\`;
+  patched = replaceExactlyOnce(patched, saveCurrentAnchor, saveCurrentReplacement, "account data save handler");
 
   patched = replaceExactlyOnce(
     patched,
