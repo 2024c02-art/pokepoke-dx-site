@@ -133,7 +133,7 @@ const incompleteManager = {
 };
 const incompleteLoad = extractMethod(
   '      loadAccount(accId) {',
-  '\\n      saveCurrent()',
+  '\n      saveCurrent()',
   'loadAccount',
   {
     localStorage: {
