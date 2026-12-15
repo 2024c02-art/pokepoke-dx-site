@@ -99,36 +99,6 @@ export function patchAccountStorageProtection(html) {
     "corrupt account data recovery guard"
   );
 
-  // Account switching performs a PIN preflight before loadAccount. Corrupt JSON
-  // must be allowed through to the protected loader instead of throwing here.
-  const switchStart = patched.indexOf("      trySwitch(accId) {");
-  const switchEnd = patched.indexOf("\n      createAccount()", switchStart);
-  if (switchStart < 0 || switchEnd < 0) throw new Error("Could not locate account switch method.");
-  let switchMethod = patched.slice(switchStart, switchEnd);
-  switchMethod = replaceExactlyOnce(
-    switchMethod,
-    "        const raw = localStorage.getItem(this.DATA_PREFIX + accId);",
-    "        let raw = null;\n" +
-      "        try { raw = localStorage.getItem(this.DATA_PREFIX + accId); }\n" +
-      "        catch (error) { console.error('[account storage] account switch preflight read failed', error); }",
-    "account switch storage read"
-  );
-  switchMethod = replaceExactlyOnce(
-    switchMethod,
-    "          const t = JSON.parse(raw);",
-    "          let t = null;\n" +
-      "          try { t = JSON.parse(raw); }\n" +
-      "          catch (error) { console.error('[account storage] account switch JSON is damaged; entering recovery', error); }",
-    "account switch JSON parsing"
-  );
-  switchMethod = replaceExactlyOnce(
-    switchMethod,
-    "          if (t.password && ",
-    "          if (t && typeof t === 'object' && !Array.isArray(t) && t.password && ",
-    "account switch PIN guard"
-  );
-  patched = patched.slice(0, switchStart) + switchMethod + patched.slice(switchEnd);
-
   const saveCurrentBeforeCache = String.raw`      saveCurrent() {
         if (!this.data) return;
         try { localStorage.setItem(this.DATA_PREFIX + this.currentId, JSON.stringify(this.data)); } catch (e) {}
