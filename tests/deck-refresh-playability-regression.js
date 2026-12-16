@@ -12,6 +12,11 @@ const vm = require('node:vm');
     PATCH_MARKER
   } = await import('../functions/deck-refresh-playability.mjs');
 
+  const { patchMatsumotoHitotoshiiCard } = await import('../functions/matsumoto-hitotoshii-card.mjs');
+  const { patchMatsumotoRaidLobby } = await import('../functions/matsumoto-raid-lobby.mjs');
+  const { patchMatsumotoRaidSoloBattle } = await import('../functions/matsumoto-raid-solo-battle.mjs');
+  const { patchMatsumotoRaidCoopBattle } = await import('../functions/matsumoto-raid-coop-battle.mjs');
+
   const sourceCodes = ['a1', 'a2', 'b2b', 'pa', 'pc'];
   const cardMap = {
     catalog_a1_001: { id: 'catalog_a1_001', collectionOnly: true, catalogKey: 'A1-001' },
@@ -86,7 +91,12 @@ const vm = require('node:vm');
   );
 
   const source = fs.readFileSync('index.html', 'utf8');
-  const patched = patchDeckRefreshPlayability(source);
+  // The deck preload patch runs last in production, after the raid runtime is assembled.
+  const withRaidCard = patchMatsumotoHitotoshiiCard(source);
+  const withRaidLobby = patchMatsumotoRaidLobby(withRaidCard);
+  const withSoloRaid = patchMatsumotoRaidSoloBattle(withRaidLobby);
+  const raidReadySource = patchMatsumotoRaidCoopBattle(withSoloRaid);
+  const patched = patchDeckRefreshPlayability(raidReadySource);
   assert.notEqual(patched, source, 'the deck refresh patch must modify the production application');
   assert.equal(patchDeckRefreshPlayability(patched), patched, 'the patch must be idempotent');
   assert.ok(patched.includes(PATCH_MARKER), 'the runtime patch marker must be present');
