@@ -161,7 +161,7 @@ export function patchCardVerificationPlayability(html) {
           "recognize inflected English shuffle and put verbs for Trainer effect comparison"
         ],
         [
-          "        {label:'発動条件:きぜつ',ja:/きぜつしたとき|きぜつするとき/,en:/\\\\bknocked out\\\\b/i}",
+          "        {label:'発動条件:きぜつ',ja:/きぜつしたとき|きぜつするとき/,en:/\\bknocked out\\b/i}",
           "        {label:'発動条件:きぜつ',ja:/きぜつした(?:とき|なら)|きぜつするとき/,en:/knocked out/i}",
           "recognize the Japanese conditional Knocked Out wording used by Rampardos"
         ],
