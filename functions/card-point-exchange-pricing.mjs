@@ -18,7 +18,7 @@ const LEGACY_POINT_LOAD = [
 const SHARED_POINT_LOAD = [
   '        loaded.packPoints = this.sanitizeCount(loaded.packPoints, 0, Number.MAX_SAFE_INTEGER);',
   "        const legacyExpansionPoints = loaded.packPointsByExpansion && typeof loaded.packPointsByExpansion === 'object' && !Array.isArray(loaded.packPointsByExpansion)",
-  '          ? Object.values(loaded.packPointsByExpansion).reduce((sum, value) => Math.min(Number.MAX_SAFE_INTEGER, sum + this.sanitizeCount(value, 0)), 0)',
+  '          ? Object.entries(loaded.packPointsByExpansion).reduce((sum, [key, value]) => /^[a-z0-9]+$/i.test(key) ? Math.min(Number.MAX_SAFE_INTEGER, sum + this.sanitizeCount(value, 0)) : sum, 0)',
   '          : 0;',
   '        loaded.packPoints = Math.min(Number.MAX_SAFE_INTEGER, loaded.packPoints + legacyExpansionPoints);',
   '        delete loaded.packPointsByExpansion;'
