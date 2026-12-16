@@ -40,7 +40,7 @@ const migrationSource = html.slice(loadStart, loadEnd).replaceAll('this.sanitize
 const sanitizeCount = (value, fallback = 0, max = 10000000) =>
   typeof value === 'number' && Number.isFinite(value) ? Math.min(max, Math.max(0, Math.floor(value))) : fallback;
 const migratePoints = new Function('loaded', 'sanitizeCount', migrationSource);
-const legacyAccount = { packPoints: 17, packPointsByExpansion: { a1: 35, b1: 80, A2: 12, invalid: -4, bad: '9' } };
+const legacyAccount = { packPoints: 17, packPointsByExpansion: { a1: 35, b1: 80, A2: 12, 'bad-key': 999, bad: '9' } };
 migratePoints(legacyAccount, sanitizeCount);
 assert.equal(legacyAccount.packPoints, 144, 'all legacy expansion balances must be added to the former shared balance');
 assert.equal(Object.hasOwn(legacyAccount, 'packPointsByExpansion'), false, 'the legacy expansion map must be removed after migration');
@@ -50,6 +50,10 @@ assert.equal(migratedOnce.packPoints, 144, 'reloading an already migrated accoun
 
 assert.ok(html.includes('document.getElementById(\'ui-points\').textContent = this.data.packPoints || 0;'),
   'the header must display one shared point balance');
+assert.ok(html.includes('交換 ${getCardPointExchangeCost(c)}P'),
+  'the catalogue must display the same canonical price used by card exchange');
+assert.ok(!html.includes('const costMap = { C: 35'),
+  'the old independent catalogue price map must be removed');
 assert.ok(html.includes('accountMgr.data.packPoints = Math.min(Number.MAX_SAFE_INTEGER, (Number(accountMgr.data.packPoints) || 0) + pointsEarned);'),
   'opening any pack must add its points to the shared balance');
 assert.ok(!html.includes('accountMgr.data.packPointsByExpansion[sourceSet]'),
