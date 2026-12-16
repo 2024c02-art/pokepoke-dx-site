@@ -897,9 +897,9 @@ async function gotoReadyApp(page, label) {
 
     console.log('[pack browser smoke] REAL OPEN SUCCESS: ' + JSON.stringify({
       packs: [
-        { id: 'a1_mewtwo', rendered: mewtwo.resultCards, pointsEarned: afterMewtwo.a1Points - before.a1Points },
-        { id: 'a2_palkia', rendered: palkia.resultCards, pointsEarned: afterPalkia.a2Points - before.a2Points },
-        { id: 'a2_palkia_ten_pack', rendered: palkiaTenPack.resultCards, pointsEarned: afterPalkiaTenPack.a2Points - afterPalkia.a2Points }
+        { id: 'a1_mewtwo', rendered: mewtwo.resultCards, sharedPointsEarned: afterMewtwo.packPoints - before.packPoints },
+        { id: 'a2_palkia', rendered: palkia.resultCards, cumulativeSharedPointsEarned: afterPalkia.packPoints - before.packPoints },
+        { id: 'a2_palkia_ten_pack', rendered: palkiaTenPack.resultCards, additionalSharedPointsEarned: afterPalkiaTenPack.packPoints - afterPalkia.packPoints }
       ],
       hourglassesSpent: before.hourglass - afterPalkiaTenPack.hourglass,
       ownedCardsAdded: afterPalkiaTenPack.owned - before.owned,
