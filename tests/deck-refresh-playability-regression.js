@@ -105,6 +105,18 @@ const vm = require('node:vm');
     'no battle entry point may call the async readiness gate without awaiting it'
   );
 
+  assert.match(patched, /async ensureLocalDeckReady\\(\\)/,
+    'raid deck preparation must preload any unloaded card sets before validating local ownership');
+  assert.match(patched, /async createSoloRoom\\(\\)/,
+    'solo raid room creation must wait for active deck gameplay data');
+  assert.match(patched, /async createRoom\\(\\)/,
+    'co-op raid hosting must wait for active deck gameplay data');
+  assert.match(patched, /async joinRoom\\(\\)/,
+    'co-op raid joining must wait for active deck gameplay data');
+  assert.match(patched, /async startSoloBattle\\(\\)/,
+    'solo raid battle start must re-check deck readiness asynchronously');
+  assert.match(patched, /async startHostBattle\\(\\)/,
+    'co-op raid battle start must re-check deck readiness asynchronously');
   const scripts = [...patched.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   const inlineScripts = scripts.filter(([, attributes, body]) => !/\bsrc\s*=/.test(attributes) && body.trim());
   assert.equal(inlineScripts.length, 1, 'the application should retain one inline runtime script');
