@@ -46,6 +46,11 @@ const SHARED_PACK_OPEN_REWARD = [
 const NEW_CRAFT_METHOD = [
   '      craftCard(id) {',
   '        const c = CARD_MAP[id];',
+  '        if (!c) { ui.toast(\'カードデータを読み込めませんでした。図鑑を再読み込みしてください\'); return; }',
+  '        if ([\'custom_matsumoto_hitotoshii\', \'custom_miyagawa_daikou\'].includes(c.id)) {',
+  '          ui.toast(c.name + \'は専用コード入力限定のため、パックポイントでは交換できません\');',
+  '          return;',
+  '        }',
   '        const cost = getCardPointExchangeCost(c);',
   '        const balance = Number.isSafeInteger(accountMgr.data.packPoints) && accountMgr.data.packPoints >= 0',
   '          ? accountMgr.data.packPoints : 0;',
