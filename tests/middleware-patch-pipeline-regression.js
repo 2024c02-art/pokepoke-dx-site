@@ -47,9 +47,9 @@ const assert = require('node:assert/strict');
     'the production patch chain must include battle deck gameplay preloading');
   assert.ok(html.includes('Matsumoto Raid teammate board visibility patch v1'),
     'the production patch chain must include teammate-board visibility in co-op raids');
-  assert.ok(html.includes('hourglass to pack-points conversion runtime v1'),
+  assert.ok(html.includes('hourglass to shared pack-points conversion runtime v2'),
     'the production runtime patch chain must include hourglass-to-pack-points conversion');
-  assert.ok(html.includes('card point exchange price parity v1'),
+  assert.ok(html.includes('card point exchange price parity and shared points v2'),
     'the production runtime patch chain must use one shared display and deduction price helper');
   assert.ok(html.includes('deck refresh gameplay preload patch v1'),
     'the production runtime patch chain must auto-load saved deck gameplay after refresh');
@@ -82,7 +82,7 @@ const assert = require('node:assert/strict');
     'the point-exchange action must remain available for ordinary cards');
   const craftCardMethod = html.slice(craftCardStart, craftCardEnd);
   const privateCardGuard = craftCardMethod.indexOf("if (['custom_matsumoto_hitotoshii', 'custom_miyagawa_daikou'].includes(c.id))");
-  const pointDeduction = craftCardMethod.indexOf('const useSetPoints');
+  const pointDeduction = craftCardMethod.indexOf('const balance = Number.isSafeInteger(accountMgr.data.packPoints)');
   assert.ok(privateCardGuard >= 0 && pointDeduction > privateCardGuard,
     'Matsumoto and Miyagawa must be rejected before any pack points are deducted');
   assert.match(craftCardMethod, /パックポイントでは交換できません/,
