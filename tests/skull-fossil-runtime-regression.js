@@ -58,7 +58,7 @@ const remotePokemonEnd = html.indexOf('\n\n      normalizeRemoteBoard(board, inc
 assert.ok(remotePokemonStart >= 0 && remotePokemonEnd > remotePokemonStart, 'the production P2P Pokémon validator must exist');
 const normalizeRemotePokemon = new Function(
   'CARD_MAP', 'ENERGY_TYPES', 'isSkullFossilCard',
-  'return ({' + html.slice(remotePokemonStart, remotePokemonEnd).replace(/,\s*$/, '') + '\\n}).normalizeRemotePokemon;'
+  'return ({' + html.slice(remotePokemonStart, remotePokemonEnd).replace(/,\s*$/, '') + '\n}).normalizeRemotePokemon;'
 )(
   { [fossilCard.id]: fossilCard, cranidos: { category: 'Pokemon', hp: 90 } },
   ['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Colorless','Dragon'],
