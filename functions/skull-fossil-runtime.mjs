@@ -113,17 +113,8 @@ export function patchSkullFossilRuntime(html) {
 
   patched = replaceExactlyOnce(
     patched,
-    `              }else if(playablePeer && category==='Trainer'){
-                inheritTrainerReprintEffect(card,playablePeer);
-              }else if(playablePokemon && !unlockedDeckNr.has(gameNumber)){`,
-    `              }else if(playablePeer && category==='Trainer'){
-                inheritTrainerReprintEffect(card,playablePeer);
-              }else if(playableFossil){
-                configureSkullFossilCard(card,enDetail);
-                card.collectionOnly=false;
-                card.detailStatus='available';
-                if(gameNumber) unlockedDeckNr.add(gameNumber);
-              }else if(playablePokemon && !unlockedDeckNr.has(gameNumber)){`,
+    "              }else if(playablePokemon && !unlockedDeckNr.has(gameNumber)){",
+    "              }else if(playableFossil){\n                configureSkullFossilCard(card,enDetail);\n                card.collectionOnly=false;\n                card.detailStatus='available';\n                if(gameNumber) unlockedDeckNr.add(gameNumber);\n              }else if(playablePokemon && !unlockedDeckNr.has(gameNumber)){",
     'Skull Fossil battle-playability unlock branch'
   );
 
