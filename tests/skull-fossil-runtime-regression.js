@@ -53,6 +53,30 @@ assert.equal(fossilCard.deckBuilderNr, 1000026);
 assert.equal(fossilCard.collectionOnly, false, 'the implemented Skull Fossil must be usable in a battle deck');
 
 const sourceText = 'Play this card as if it were a 40-HP Basic [ C ] Pokémon. At any time during your turn, you may discard this card from play. This card can\'t retreat.';
+const remotePokemonStart = html.indexOf('      normalizeRemotePokemon(inst) {');
+const remotePokemonEnd = html.indexOf('\n\n      normalizeRemoteBoard(board, includeCounts = false)', remotePokemonStart);
+assert.ok(remotePokemonStart >= 0 && remotePokemonEnd > remotePokemonStart, 'the production P2P Pokémon validator must exist');
+const normalizeRemotePokemon = new Function(
+  'CARD_MAP', 'ENERGY_TYPES', 'isSkullFossilCard',
+  'return ({' + html.slice(remotePokemonStart, remotePokemonEnd).replace(/,\s*$/, '') + '\\n}).normalizeRemotePokemon;'
+)(
+  { [fossilCard.id]: fossilCard, cranidos: { category: 'Pokemon', hp: 90 } },
+  ['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Colorless','Dragon'],
+  helpers.isSkullFossilCard
+);
+const normalizedFossil = normalizeRemotePokemon({
+  cardId: fossilCard.id, hp: 40, maxHp: 40, energies: [], turnPlayed: 1, under: [],
+  retreatBlockedUntilTurn: 100000
+});
+assert.ok(normalizedFossil, 'online board synchronization must accept a valid 40-HP Skull Fossil as a Pokémon');
+assert.equal(normalizedFossil.maxHp, 40);
+assert.equal(normalizeRemotePokemon({
+  cardId: 'cranidos', hp: 90, maxHp: 90, energies: [], turnPlayed: 1, under: []
+}).cardId, 'cranidos', 'normal Pokémon synchronization must remain unchanged');
+assert.equal(normalizeRemotePokemon({
+  cardId: 'not-a-card', hp: 40, maxHp: 40, energies: [], turnPlayed: 1, under: []
+}), null, 'unknown card IDs must still be rejected');
+
 assert.equal(helpers.canUnlockSkullFossil(fossilCard, 'Trainer', {
   name: 'Skull Fossil',
   hp: 40,
