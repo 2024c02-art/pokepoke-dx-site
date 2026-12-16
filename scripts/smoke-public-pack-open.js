@@ -167,8 +167,9 @@ async function gotoReadyApp(page, label) {
       );
       return {
         hourglass: Number(manager.data.hourglass) || 0,
-        a1Points: Number(manager.data.packPointsByExpansion.a1) || 0,
-        a2Points: Number(manager.data.packPointsByExpansion.a2) || 0,
+        packPoints: Number(manager.data.packPoints) || 0,
+        displayedPoints: Number(document.getElementById('ui-points')?.textContent) || 0,
+        hasLegacyExpansionPoints: Object.prototype.hasOwnProperty.call(manager.data, 'packPointsByExpansion'),
         owned
       };
     });
@@ -215,11 +216,15 @@ async function gotoReadyApp(page, label) {
     await page.evaluate(() => {
       const manager = eval('accountMgr');
       manager.data.hourglass = 200;
-      manager.data.packPointsByExpansion = manager.data.packPointsByExpansion || {};
+      manager.data.packPoints = 0;
+      delete manager.data.packPointsByExpansion;
       manager.saveCurrent();
     });
     const before = await readAccount();
     assert.equal(before.hourglass, 200, 'the isolated browser account must have enough test hourglasses');
+    assert.equal(before.packPoints, 0, 'the isolated browser account must begin with an empty shared point balance');
+    assert.equal(before.hasLegacyExpansionPoints, false, 'the loaded browser account must not retain expansion-specific points');
+    assert.equal(before.displayedPoints, before.packPoints, 'the header must display the shared point balance');
 
     // Use a separate page so the deck-add smoke test below retains its own cold A1 state.
     // Load only the collection catalogue, then open Dragonite before loading its gameplay shard.
@@ -605,10 +610,12 @@ async function gotoReadyApp(page, label) {
     assert.equal(mewtwo.resultCards, 5, 'Mewtwo pack must render exactly five card results');
     assert.equal(mewtwo.renderedCardText, 5, 'all Mewtwo result cards must show visible information');
     assert.equal(afterMewtwo.hourglass, before.hourglass - 12, 'Mewtwo pack must spend 12 hourglasses');
-    assert.equal(afterMewtwo.a1Points, before.a1Points + 5, 'Mewtwo pack must award five A1 points');
+    assert.equal(afterMewtwo.packPoints, before.packPoints + 5, 'Mewtwo pack must award five shared exchange points');
+    assert.equal(afterMewtwo.hasLegacyExpansionPoints, false, 'opening a pack must not recreate an expansion-specific point map');
+    assert.equal(afterMewtwo.displayedPoints, afterMewtwo.packPoints, 'the header must show the updated shared point balance');
     assert.equal(afterMewtwo.owned, before.owned + 5, 'Mewtwo pack must add five owned cards');
 
-    // Return to the pack grid and verify a separate expansion data shard.
+    // Return to the pack grid and verify a different pack contributes to the same shared balance.
     await page.locator('#pack-results').getByRole('button', { name: 'パック一覧へ' }).click({ timeout: TIMEOUT });
     await page.waitForFunction(() => {
       const stage = document.getElementById('pack-stage');
@@ -696,13 +703,16 @@ async function gotoReadyApp(page, label) {
     assert.equal(palkia.resultCards, 5, 'Palkia pack must render exactly five card results');
     assert.equal(palkia.renderedCardText, 5, 'all Palkia result cards must show visible information');
     assert.equal(afterPalkia.hourglass, before.hourglass - 24, 'both packs must spend 24 hourglasses');
-    assert.equal(afterPalkia.a1Points, before.a1Points + 5, 'Mewtwo pack must award five A1 points');
-    assert.equal(afterPalkia.a2Points, before.a2Points + 5, 'Palkia pack must award five A2 points');
+    assert.equal(afterPalkia.packPoints, before.packPoints + 10, 'Mewtwo and Palkia packs must contribute to one shared point balance');
+    assert.equal(afterPalkia.hasLegacyExpansionPoints, false, 'opening a different pack must not create expansion-specific points');
+    assert.equal(afterPalkia.displayedPoints, afterPalkia.packPoints, 'the header must continue displaying the shared point balance');
     assert.equal(afterPalkia.owned, before.owned + 10, 'both packs must add ten owned cards');
     assert.equal(palkiaTenPack.resultCards, 50, 'Palkia 10-pack opening must reveal exactly 50 cards');
     assert.equal(palkiaTenPack.renderedCardText, 50, 'all 50 Palkia 10-pack cards must show visible information');
     assert.equal(afterPalkiaTenPack.hourglass, afterPalkia.hourglass - 120, '10-pack opening must spend 120 additional hourglasses');
-    assert.equal(afterPalkiaTenPack.a2Points, afterPalkia.a2Points + 50, '10-pack opening must award 50 additional A2 pack points');
+    assert.equal(afterPalkiaTenPack.packPoints, afterPalkia.packPoints + 50, '10-pack opening must award 50 additional shared exchange points');
+    assert.equal(afterPalkiaTenPack.hasLegacyExpansionPoints, false, '10-pack opening must not create an expansion-specific point map');
+    assert.equal(afterPalkiaTenPack.displayedPoints, afterPalkiaTenPack.packPoints, 'the header must show all 50 additional shared points');
     assert.equal(afterPalkiaTenPack.owned, afterPalkia.owned + 50, '10-pack opening must add 50 additional owned cards');
 
     assert.ok(dataResponses.some(response =>
@@ -887,9 +897,9 @@ async function gotoReadyApp(page, label) {
 
     console.log('[pack browser smoke] REAL OPEN SUCCESS: ' + JSON.stringify({
       packs: [
-        { id: 'a1_mewtwo', rendered: mewtwo.resultCards, pointsEarned: afterMewtwo.a1Points - before.a1Points },
-        { id: 'a2_palkia', rendered: palkia.resultCards, pointsEarned: afterPalkia.a2Points - before.a2Points },
-        { id: 'a2_palkia_ten_pack', rendered: palkiaTenPack.resultCards, pointsEarned: afterPalkiaTenPack.a2Points - afterPalkia.a2Points }
+        { id: 'a1_mewtwo', rendered: mewtwo.resultCards, sharedPointsEarned: afterMewtwo.packPoints - before.packPoints },
+        { id: 'a2_palkia', rendered: palkia.resultCards, cumulativeSharedPointsEarned: afterPalkia.packPoints - before.packPoints },
+        { id: 'a2_palkia_ten_pack', rendered: palkiaTenPack.resultCards, additionalSharedPointsEarned: afterPalkiaTenPack.packPoints - afterPalkia.packPoints }
       ],
       hourglassesSpent: before.hourglass - afterPalkiaTenPack.hourglass,
       ownedCardsAdded: afterPalkiaTenPack.owned - before.owned,
