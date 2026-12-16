@@ -23,6 +23,7 @@ import { patchPackCardIndex } from '../functions/pack-card-index.mjs';
 import { patchDeckBuilderFilterCache } from '../functions/deck-builder-filter-cache.mjs';
 import { patchCardPointExchangePricing } from '../functions/card-point-exchange-pricing.mjs';
 import { patchAccountDataProtection } from '../functions/account-data-protection.mjs';
+import { patchDeckRefreshPlayability } from '../functions/deck-refresh-playability.mjs';
 import { patchCardCatalogueSetKeyNormalization } from '../functions/card-catalogue-set-key-normalization.mjs';
 import { patchCelesteelaUltraThrusters } from '../functions/celesteela-ultra-thrusters.mjs';
 import { patchActiveDarknessRetreatReduction } from '../functions/bombirdier-retreat-reduction.mjs';
@@ -133,5 +134,6 @@ export const HTML_RUNTIME_PATCHES = [
     ['A4A Trainer effects', patchA4aTrainerEffects],
     ['support navigation and unread reply badge', patchSupportNavigation],
     ['card point exchange price parity', patchCardPointExchangePricing],
-    ['all-profile backup and storage failure protection', patchAccountDataProtection]
+    ['all-profile backup and storage failure protection', patchAccountDataProtection],
+    ['deck refresh gameplay preload before battle validation', patchDeckRefreshPlayability]
   ];
