@@ -49,7 +49,7 @@ const vm = require('node:vm');
   assert.match(patched, /共通ポイント残高/, 'the conversion panel must show the shared point balance');
   assert.doesNotMatch(patched, /hourglass-point-expansion|拡張パック別ポイント|交換先の拡張パック/,
     'the conversion UI must not ask the user to select a pack');
-  assert.match(patched, /accountData.packPoints = currentPoints + units/,
+  assert.match(patched, /accountData\\.packPoints = currentPoints \\+ units/,
     'the conversion must write to the shared account balance');
   assert.match(patched, /function exchangeMax()/, 'the UI must provide a maximum conversion action');
   assert.match(patched, /this.viewMode !== 'dex'/, 'the panel must remain limited to the collection and exchange view');
