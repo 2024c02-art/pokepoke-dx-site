@@ -130,6 +130,28 @@ export function patchDeckRefreshPlayability(html) {
   }
   patched = patched.replace(/if \(!this\.ensure20Deck\(\)\) return;/g, "if (!await this.ensure20Deck()) return;");
 
+  const raidValidation = "  validateLocalDeck() { const deck = this.selectedDeck(); if (!deck) { ui.toast(\"選択したデッキを使用できません。20枚・たねポケモン・所持枚数を確認してください。\"); return null; } return deck; },";
+  patched = replaceExactlyOnce(
+    patched,
+    raidValidation,
+    raidValidation + "\\n" + "  async ensureLocalDeckReady() {\n    const index = Number(document.getElementById(\"raid-deck-select\")?.value ?? accountMgr.data?.activeDeckSlot ?? 0);\n    const savedDeck = accountMgr.data?.decks?.[index];\n    if (!savedDeck || !Array.isArray(savedDeck.cards)) { ui.toast(\"選択したデッキを確認してください。\"); return null; }\n    try { await ensureDeckGameplayLoaded(savedDeck.cards, CARD_MAP, CARD_DATA_SUPPLEMENT, codes => { if (codes.length) ui.toast(\"レイドデッキのカードデータを読み込み中…\"); }); }\n    catch (error) { console.warn(\"[Pokepoke DX] raid deck gameplay preload failed:\", error); ui.toast(\"レイドデッキの対戦データを読み込めませんでした。通信状態を確認してください。\"); return null; }\n    return this.validateLocalDeck();\n  },",
+    "raid deck gameplay readiness helper"
+  );
+  const raidValidation = "  validateLocalDeck() { const deck = this.selectedDeck(); if (!deck) { ui.toast(\"選択したデッキを使用できません。20枚・たねポケモン・所持枚数を確認してください。\"); return null; } return deck; },";
+  patched = replaceExactlyOnce(
+    patched,
+    raidValidation,
+    raidValidation + "\\n" + "  async ensureLocalDeckReady() {\n    const index = Number(document.getElementById(\"raid-deck-select\")?.value ?? accountMgr.data?.activeDeckSlot ?? 0);\n    const savedDeck = accountMgr.data?.decks?.[index];\n    if (!savedDeck || !Array.isArray(savedDeck.cards)) { ui.toast(\"選択したデッキを確認してください。\"); return null; }\n    try { await ensureDeckGameplayLoaded(savedDeck.cards, CARD_MAP, CARD_DATA_SUPPLEMENT, codes => { if (codes.length) ui.toast(\"レイドデッキのカードデータを読み込み中…\"); }); }\n    catch (error) { console.warn(\"[Pokepoke DX] raid deck gameplay preload failed:\", error); ui.toast(\"レイドデッキの対戦データを読み込めませんでした。通信状態を確認してください。\"); return null; }\n    return this.validateLocalDeck();\n  },",
+    "raid deck gameplay readiness helper"
+  );
+  patched = replaceExactlyOnce(patched, "  createSoloRoom() { if (!this.validateLocalDeck()) return; this.prepareRoom(\"solo\");", "  async createSoloRoom() { const deck = await this.ensureLocalDeckReady(); if (!deck) return; this.prepareRoom(\"solo\");", "async raid deck gate");
+  patched = replaceExactlyOnce(patched, "  createRoom() { if (!this.validateLocalDeck()) return; if (typeof Peer === \"undefined\")", "  async createRoom() { const deck = await this.ensureLocalDeckReady(); if (!deck) return; if (typeof Peer === \"undefined\")", "async raid deck gate");
+  patched = replaceExactlyOnce(patched, "  joinRoom() { if (!this.validateLocalDeck()) return; if (typeof Peer === \"undefined\")", "  async joinRoom() { const deck = await this.ensureLocalDeckReady(); if (!deck) return; if (typeof Peer === \"undefined\")", "async raid deck gate");
+  patched = replaceExactlyOnce(patched, "  updateDeck() { const deck = this.validateLocalDeck(); if (!deck) return;", "  async updateDeck() { const deck = await this.ensureLocalDeckReady(); if (!deck) return;", "async raid deck gate");
+  patched = replaceExactlyOnce(patched, "  startSoloBattle() {", "  async startSoloBattle() {", "async raid deck gate");
+  patched = replaceExactlyOnce(patched, "    if (!self?.ready) { ui.toast(\"先に準備完了にしてください。\"); return; }\n    const deck = this.validateLocalDeck();", "    if (!self?.ready) { ui.toast(\"先に準備完了にしてください。\"); return; }\n    const deck = await this.ensureLocalDeckReady();", "async raid deck gate");
+  patched = replaceExactlyOnce(patched, "  startHostBattle() {", "  async startHostBattle() {", "async raid deck gate");
+  patched = replaceExactlyOnce(patched, "    const deck = matsumotoRaid.validateLocalDeck(); const bossCard = CARD_MAP[RAID_CARD_ID];", "    const deck = await matsumotoRaid.ensureLocalDeckReady(); const bossCard = CARD_MAP[RAID_CARD_ID];", "async raid deck gate");
   return patched;
 }
 
