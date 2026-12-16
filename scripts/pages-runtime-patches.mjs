@@ -35,6 +35,7 @@ import { patchSupplementalCardDataParserBinding } from '../functions/supplementa
 import { patchRareCandyCrossSetPreload } from '../functions/rare-candy-cross-set-preload.mjs';
 import { patchGiratinaExCardData } from '../functions/giratina-ex-card-data.mjs';
 import { patchCardVerificationPlayability } from '../functions/card-verification-playability.mjs';
+import { patchSkullFossilRuntime } from '../functions/skull-fossil-runtime.mjs';
 import { patchIlimaKaiIonoTrainers } from '../functions/ilima-kai-iono-trainers.mjs';
 import { patchAttackEffectInitializationOrder } from '../functions/attack-effect-initialization-order.mjs';
 import { patchBenchDamageFormula } from '../functions/bench-damage-formula.mjs';
@@ -119,6 +120,7 @@ export const HTML_RUNTIME_PATCHES = [
     ['attack target choice prompt preservation', patchAttackTargetChoicePrompt],
     ['cached deck-builder card filtering', patchDeckBuilderFilterCache],
     ['private Matsumoto Hitoshii special card', patchMatsumotoHitotoshiiCard],
+    ['Skull Fossil / Cranidos gameplay', patchSkullFossilRuntime],
     ['Matsumoto Raid lobby', patchMatsumotoRaidLobby],
     ['Matsumoto Raid solo battle', patchMatsumotoRaidSoloBattle],
     ['Matsumoto Raid co-op battle', patchMatsumotoRaidCoopBattle],
