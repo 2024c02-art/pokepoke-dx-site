@@ -155,8 +155,8 @@ export function patchSkullFossilRuntime(html) {
   const hasStableInstanceId = patched.includes(createInstWithIdentity);
   const createInstAnchor = hasStableInstanceId ? createInstWithIdentity : createInstBase;
   const createInstReplacement = hasStableInstanceId
-    ? "        const fossil = " + fossilIdentityExpression + ";\\n        return { cardId, instanceId: String(this.sessionId) + ':' + String(++this.pokemonInstanceSequence), hp: fossil ? 40 : b.hp, maxHp: fossil ? 40 : b.hp, energies: [], tool: null, turnPlayed, movedToActiveTurn: null,"
-    : "        const fossil = " + fossilIdentityExpression + ";\\n        return { cardId, hp: fossil ? 40 : b.hp, maxHp: fossil ? 40 : b.hp, energies: [], tool: null, turnPlayed, movedToActiveTurn: null,";
+    ? "        const fossil = " + fossilIdentityExpression + ";\n        return { cardId, instanceId: String(this.sessionId) + ':' + String(++this.pokemonInstanceSequence), hp: fossil ? 40 : b.hp, maxHp: fossil ? 40 : b.hp, energies: [], tool: null, turnPlayed, movedToActiveTurn: null,"
+    : "        const fossil = " + fossilIdentityExpression + ";\n        return { cardId, hp: fossil ? 40 : b.hp, maxHp: fossil ? 40 : b.hp, energies: [], tool: null, turnPlayed, movedToActiveTurn: null,";
   patched = replaceExactlyOnce(patched, createInstAnchor, createInstReplacement,
     '40 HP Skull Fossil battle instance');
   patched = replaceExactlyOnce(
