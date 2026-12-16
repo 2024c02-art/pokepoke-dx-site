@@ -161,6 +161,11 @@ export function patchCardVerificationPlayability(html) {
           "recognize inflected English shuffle and put verbs for Trainer effect comparison"
         ],
         [
+          "        {label:'発動条件:きぜつ',ja:/きぜつしたとき|きぜつするとき/,en:/\\bknocked out\\b/i}",
+          "        {label:'発動条件:きぜつ',ja:/きぜつした(?:とき|なら)|きぜつするとき/,en:/knocked out/i}",
+          "recognize the Japanese conditional Knocked Out wording used by Rampardos"
+        ],
+        [
           ": text.replace(/相手のポケモンからワザのダメージを受けた/g,'');",
           ": text.replace(/[「」『』]/g,'').replace(/相手のポケモンからワザのダメージを受けた/g,'');",
           "normalize Japanese quote marks around Pokémon names before comparing effect targets"

@@ -284,6 +284,34 @@ const assert=require('node:assert/strict');
   const parseDragoniteEffect=effect=>parseGenericEffect.call({
     energyEffectType:code=>energyTypeMap[String(code||'').trim().toUpperCase()]||null
   },effect);
+  // Rampardos (A2-089): the Japanese "きぜつしたなら" condition must agree
+  // with the supported English KO-by-this-attack recoil effect.
+  const rampardosEffectEn="If your opponent's Pokémon is Knocked Out by damage from this attack, this Pokémon also does 50 damage to itself.";
+  const rampardosGenericEffect=parseDragoniteEffect(rampardosEffectEn);
+  assert.deepEqual(rampardosGenericEffect,{selfDamageIfOpponentActiveKnockedOutByDamage:50},
+    'Rampardos Head Smash must parse its 50 damage recoil only when this attack KOs');
+  const rampardosDetail={...japaneseDetails['A2-089']};
+  assert.equal(rampardosDetail.nameJa,'ラムパルド');
+  assert.equal(rampardosDetail.hp,150);
+  assert.equal(rampardosDetail.typeJa,'闘');
+  assert.equal(rampardosDetail.stageJa,'2進化');
+  assert.deepEqual(rampardosDetail.attacks,[{
+    name:'もろはのずつき',damage:130,effect:'このワザのダメージで、相手のポケモンがきぜつしたなら、このポケモンにも50ダメージ。',cost:{闘:1}
+  }]);
+  const rampardosEn={
+    name:'Rampardos',category:'Pokemon',type:'Fighting',stage:'Stage2',evolvesFrom:'Cranidos',
+    hp:150,weakness:'Grass',retreat:2,gameplayFieldsComplete:true
+  };
+  const rampardosAttack=makeAttack({
+    name:'Head Smash',cost:['Fighting'],costComplete:true,damage:130,damageLabel:'130',
+    text:rampardosEffectEn,genericEffect:rampardosGenericEffect,unsupportedEffect:false
+  });
+  const rampardosCard={printId:'A2-089'};
+  apply(rampardosCard,rampardosEn,rampardosDetail,[rampardosAttack],null,'');
+  assert.deepEqual(rampardosCard.dataVerificationConflicts,[],
+    'Rampardos Japanese conditional KO text must not be reported as a gameplay conflict: '+rampardosCard.dataVerificationIssues.join('、'));
+  assert.equal(canUnlock(rampardosCard,'Pokemon',rampardosEn,[rampardosAttack],null,'',null),true,
+    'Rampardos must become playable after the A2 gameplay shard is loaded because its attack effect is supported');
   const dragoniteEffectCases=[
     {prints:['A1-185','A1-244'],name:'Draco Meteor',effect:"1 of your opponent's Pokémon is chosen at random 4 times. For each time a Pokémon was chosen, do 50 damage to it.",expected:{randomOpponentPokemonDamage:50,randomOpponentPokemonDamageCount:4,randomOpponentPokemonDamageBenchOnly:false},cost:['Water','Lightning','Colorless','Colorless'],damageLabel:'50'},
     {prints:['A3b-053','A4b-271'],name:'Giga Impact',effect:"During your next turn, this Pokémon can't attack.",expected:{selfCannotAttackNextTurn:true},cost:['Water','Lightning','Colorless'],damageLabel:'180'},
