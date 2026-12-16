@@ -121,6 +121,8 @@ const vm=require('node:vm');
     'the static patch registry must use the cached pack-to-card index');
   assert.ok(registry.includes('patchDeckBuilderFilterCache'),
     'the static patch registry must cache deck-builder card filtering');
+  assert.ok(registry.includes('patchDeckRefreshPlayability'),
+    'the static patch registry must preload saved deck gameplay before battle validation');
   assert.ok(registry.includes('patchCardPointExchangePricing'),
     'the static patch registry must unify card exchange display and charged prices');
   assert.ok(registry.includes('patchTimeRecallAttacks'),
@@ -149,8 +151,8 @@ const vm=require('node:vm');
     'the static patch registry must preserve attack target selection when attack status is guarded');
   assert.ok(registry.includes('patchBenchDamageFormula'),
     'the static patch registry must retain the exclusive Bench damage formula correction');
-  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,67,
-    'the static patch registry must retain all 67 runtime patches');
+  assert.equal(registry.split('\n').filter(line=>line.trimStart().startsWith("['")).length,68,
+    'the static patch registry must retain all 68 runtime patches');
 
   const generator=fs.readFileSync('scripts/generate-pages-html.mjs','utf8');
   assert.ok(generator.includes('HTML_RUNTIME_PATCHES'),
@@ -197,8 +199,10 @@ const vm=require('node:vm');
     () => new vm.Script(fullyPatchedHtml.slice(appScriptStart, appScriptEnd), { filename: 'fully-patched-pages-app.js' }),
     'the exact production runtime patch chain must generate syntactically valid application JavaScript'
   );
-  assert.equal(HTML_RUNTIME_PATCHES.length, 67,
-    'the regression suite must exercise all 67 deployed runtime patches');
+  assert.equal(HTML_RUNTIME_PATCHES.length, 68,
+    'the regression suite must exercise all 68 deployed runtime patches');
+  assert.ok(fullyPatchedHtml.includes('deck refresh gameplay preload patch v1'),
+    'the deployed runtime must preload active deck card sets before checking playability');
   assert.ok(fullyPatchedHtml.includes('Time Recall previous-evolution attack patch v1'),
     'the full registry must include working previous-evolution attack selection');
   assert.ok(fullyPatchedHtml.includes('CPU and raid opening coin toss patch v1'),
