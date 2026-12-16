@@ -152,7 +152,7 @@ export function patchSkullFossilRuntime(html) {
   patched = replaceExactlyOnce(
     patched,
     "        return { cardId, instanceId: String(this.sessionId) + ':' + String(++this.pokemonInstanceSequence), hp: b.hp, maxHp: b.hp, energies: [], tool: null, turnPlayed, movedToActiveTurn: null,",
-    "        const fossil = isSkullFossilCard(b);\n        return { cardId, instanceId: String(this.sessionId) + ':' + String(++this.pokemonInstanceSequence), hp: fossil ? 40 : b.hp, maxHp: fossil ? 40 : b.hp, energies: [], tool: null, turnPlayed, movedToActiveTurn: null,",
+    "        const fossil = !!b && (String(b.catalogKey||'') === 'A2-144' || (String(b.sourceSet||b.setCode||'').toUpperCase() === 'A2' && String(b.collectorNumber||'') === '144') || String(b.sourceNameEN||b.enDetail?.name||'').trim().toLowerCase() === 'skull fossil');\n        return { cardId, instanceId: String(this.sessionId) + ':' + String(++this.pokemonInstanceSequence), hp: fossil ? 40 : b.hp, maxHp: fossil ? 40 : b.hp, energies: [], tool: null, turnPlayed, movedToActiveTurn: null,",
     '40 HP Skull Fossil battle instance'
   );
   patched = replaceExactlyOnce(
