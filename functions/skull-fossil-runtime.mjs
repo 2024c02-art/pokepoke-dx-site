@@ -203,7 +203,7 @@ export function patchSkullFossilRuntime(html) {
           const placed = this.createInst(id, this.turn);
           this.p.bench.push(placed);
           sound.draw(); battleVfx.triggerBurst('player');
-          this.log(`ずがいの化石をHP40の無色ポケモンとしてベンチに出した！`);
+          this.log('ずがいの化石をHP40の無色ポケモンとしてベンチに出した！');
           this.render();
           if (this.isOnlineP2P) this.syncToPeer(false);
           return;
@@ -218,7 +218,7 @@ export function patchSkullFossilRuntime(html) {
     `          if (this.p.currentEnergy) {
             act += `,
     `          if (isSkullFossilCard(c)) {
-            act += `<button onclick="battle.discardFossil('player','${z}',${i});ui.closeCardModal();" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-black">化石をトラッシュする</button>`;
+            act += \`<button onclick="battle.discardFossil('player','\${z}',\${i});ui.closeCardModal();" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-black">化石をトラッシュする</button>\`;
           }
           if (this.p.currentEnergy) {
             act += `,
@@ -242,7 +242,7 @@ export function patchSkullFossilRuntime(html) {
           if (benchIndex === null && board.bench.length > 1) {
             this.actionLocked = true;
             const html = board.bench.map((pokemon, bi) =>
-              `<div onclick="battle.actionLocked=false;battle.discardFossil('player','active',0,${bi});ui.closeSelectModal();" class="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center">${ui.renderMiniCard(pokemon.cardId)}<span class="text-xs font-black text-sky-700 mt-1">バトル場に出して化石をトラッシュ</span></div>`
+              \`<div onclick="battle.actionLocked=false;battle.discardFossil('player','active',0,\${bi});ui.closeSelectModal();" class="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border cursor-pointer flex flex-col items-center">\${ui.renderMiniCard(pokemon.cardId)}<span class="text-xs font-black text-sky-700 mt-1">バトル場に出して化石をトラッシュ</span></div>\`
             ).join('');
             ui.openSelectModal('化石をトラッシュした後、バトル場に出すポケモンを選択', html, true);
             return true;
