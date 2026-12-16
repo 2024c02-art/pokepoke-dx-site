@@ -164,6 +164,13 @@ export function patchSkullFossilRuntime(html) {
 
   patched = replaceExactlyOnce(
     patched,
+    "        const card = typeof inst.cardId === 'string' ? CARD_MAP[inst.cardId] : null;\n        if (!card || card.category !== 'Pokemon') return null;",
+    "        const card = typeof inst.cardId === 'string' ? CARD_MAP[inst.cardId] : null;\n        if (!card || (card.category !== 'Pokemon' && !isSkullFossilCard(card))) return null;",
+    'P2P remote board validation for Skull Fossil Pokémon instances'
+  );
+
+  patched = replaceExactlyOnce(
+    patched,
     "        if (this.phase === 'setup') return c.category === 'Pokemon' && c.stage === 'Basic' && (!this.p.active || this.p.bench.length < 3);",
     "        if (this.phase === 'setup') return isBasicPokemonOrSkullFossil(c) && (!this.p.active || this.p.bench.length < 3);",
     'setup Fossil placement eligibility'
