@@ -122,7 +122,15 @@ export function completeRaidCoopFieldSetup(state, random = Math.random) {
       bossTargetId: null
     };
   }
-  return beginRaidCoopPlayerRound({ ...state, round: 1, order }, random);
+  return {
+    ...state,
+    round: 1,
+    order,
+    phase: 'player',
+    turnIndex: 0,
+    currentPlayerId: order[0],
+    bossTargetId: null
+  };
 }
 
 export function advanceRaidCoopTurn(state) {
