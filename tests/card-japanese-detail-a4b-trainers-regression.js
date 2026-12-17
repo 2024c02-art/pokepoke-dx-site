@@ -18,6 +18,7 @@ const raw = JSON.parse(html.slice(html.indexOf('{', start), end));
 const elementalText = '自分のベンチポケモンから{R}または{W}または{L}エネルギーを1個選び、バトルポケモンにつけ替える。';
 const rareCandyText = '自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)';
 const sabrinaText = '相手のバトルポケモンをベンチポケモンと入れ替える。[バトル場に出すポケモンは相手が選ぶ。]';
+const ionoText = 'おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。'
 
 const reviewedPrints = {
   'A4b-310': {
@@ -79,6 +80,16 @@ const reviewedPrints = {
     name: 'ナツメ', effect: sabrinaText,
     subtype: 'サポート', image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/339/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/339-sabrina'
+  },
+  'A4b-340': {
+    name: 'ナンジャモ', effect: ionoText,
+    subtype: 'サポート', image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/340/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/340-iono'
+  },
+  'A4b-341': {
+    name: 'ナンジャモ', effect: ionoText,
+    subtype: 'サポート', image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/341/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/341-iono'
   }
 };
 
@@ -122,7 +133,7 @@ for (const id of ['A4b-314', 'A4b-315', 'A4b-379']) {
   assert.equal(patchedDetails[id].cardEffectText, patchedDetails['A3-144'].cardEffectText,
     id + ' Rare Candy text must match the already-audited A3-144 effect');
 }
-for (const [id, base] of [['A4b-332','A4-157'],['A4b-333','A4-157'],['A4b-336','A4-158'],['A4b-337','A4-158'],['A4b-339','A4b-338']]) {
+for (const [id, base] of [['A4b-332','A4-157'],['A4b-333','A4-157'],['A4b-336','A4-158'],['A4b-337','A4-158'],['A4b-339','A4b-338'],['A4b-340','A2b-069'],['A4b-341','A4b-340']]) {
   assert.equal(patchedDetails[id].cardEffectText, patchedDetails[base].cardEffectText,
     id + ' exact Supporter text must match its previously audited base effect');
 }
