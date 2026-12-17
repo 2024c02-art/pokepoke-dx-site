@@ -3533,6 +3533,18 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。"
   },
+  "A4b-338": {
+    nameJa: "ナツメ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "相手のバトルポケモンをベンチポケモンと入れ替える。[バトル場に出すポケモンは相手が選ぶ。]"
+  },
+  "A4b-339": {
+    nameJa: "ナツメ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "相手のバトルポケモンをベンチポケモンと入れ替える。[バトル場に出すポケモンは相手が選ぶ。]"
+  },
   "A4b-310": {
     nameJa: "エレメンタルつけかえ",
     trainerTypeJa: "グッズ",
