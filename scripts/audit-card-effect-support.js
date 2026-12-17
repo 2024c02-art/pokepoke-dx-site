@@ -153,8 +153,8 @@ function auditTrainerEffectPrints(html, testSource) {
   const match = html.match(/const trainerEffectIds=\{([^}]+)\};/);
   if (!match) throw new Error('Exact-print Trainer effect ID registry was not found in the patched production HTML.');
   const effectIds = Object.fromEntries(
-    [...match[1].matchAll(/['"]([A-Z0-9-]+)['"]\s*:\s*['"]([^'"]+)['"]/g)]
-      .map(entry => [entry[1], entry[2]])
+    [...match[1].matchAll(/['"]([A-Za-z0-9-]+)['"]\s*:\s*['"]([^'"]+)['"]/g)]
+      .map(entry => [entry[1].toUpperCase(), entry[2]])
   );
   const handlers = {
     t_a4_elemental_switch: ['beginA4ElementalSwitch', 'resolveA4ElementalSwitch'],
@@ -167,26 +167,36 @@ function auditTrainerEffectPrints(html, testSource) {
     t_a4_silver: ['resolveA4TrainerSupporter', 'resolveA4SilverChoice', 'a4_silver_reveal'],
     t_a4_fisherman: ['resolveA4TrainerSupporter', 'resolveA4Fisherman'],
     t_a4_mikan: ['resolveA4TrainerSupporter', 'resolveA4Mikan'],
-    t_a4_mountain_man: ['resolveA4TrainerSupporter', 'beginA4MountainMan', 'finishA4MountainMan']
+    t_a4_mountain_man: ['resolveA4TrainerSupporter', 'beginA4MountainMan', 'finishA4MountainMan'],
+    t_a4a_water_boat: ['playPokemonTool', 'getEffectiveRetreatCost'],
+    t_a4a_memory_light: ['getAvailableAttacks', 'getAttackAvailability', 'Time Recall previous-evolution attack patch v1'],
+    t_a4a_akane: ['resolveA4aTrainerSupporter', 'resolveA4aAkane', 'isA4aMiltank'],
+    t_a4a_traveling_merchant: ['resolveA4aTrainerSupporter', 'resolveA4aTravelingMerchant'],
+    t_a4a_morty: ['resolveA4aTrainerSupporter', 'beginA4aMorty', 'openA4aMortyOrder', 'finishA4aMortyOrder', 'sameA4aCardMultiset', 'a4a_morty_request', 'a4a_morty_reveal', 'a4a_morty_order']
   };
   const alternatePairs = {
     'A4-196': 'A4-156', 'A4-197': 'A4-157', 'A4-198': 'A4-158',
-    'A4-199': 'A4-159', 'A4-200': 'A4-160', 'A4-201': 'A4-161'
+    'A4-199': 'A4-159', 'A4-200': 'A4-160', 'A4-201': 'A4-161',
+    'A4A-083': 'A4A-069', 'A4A-084': 'A4A-070', 'A4A-085': 'A4A-071'
   };
   const exactPrintIds = [
     'A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158',
-    'A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201'
+    'A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201',
+    'A4A-067','A4A-068','A4A-069','A4A-070','A4A-071','A4A-083','A4A-084','A4A-085'
   ];
   return exactPrintIds.map(printId => {
     const effectId = effectIds[printId] || null;
     const requiredHandlers = effectId ? (handlers[effectId] || []) : [];
     const missingHandlers = requiredHandlers.filter(handler => !html.includes(handler));
+    const testPrintId = printId.startsWith('A4A-') ? printId.replace(/^A4A-/, 'A4a-') : printId;
     const exactDispatchTest = testSource.includes('const exactPrintDispatchCases=[') &&
-      testSource.includes("['" + printId + "','" + String(effectId || '') + "',");
+      testSource.includes("['" + testPrintId + "','" + String(effectId || '') + "',");
+    const a4aRuntime = String(effectId || '').startsWith('t_a4a_');
+    const runtimeMarkerReady = a4aRuntime
+      ? html.includes('A4A Trainer effects runtime v1') && html.includes('A4 Trainer effects runtime v1')
+      : html.includes('A4 Trainer effects runtime v1');
     const runtimeReady = !!effectId && requiredHandlers.length > 0 &&
-      missingHandlers.length === 0 &&
-      html.includes('A4 Trainer effects runtime v1') &&
-      exactDispatchTest;
+      missingHandlers.length === 0 && runtimeMarkerReady && exactDispatchTest;
     return {
       id: printId,
       effectId,
