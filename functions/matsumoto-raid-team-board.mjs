@@ -1,7 +1,7 @@
 const PATCH_MARKER = 'Matsumoto Raid teammate board visibility patch v1';
 const CHAT_PANEL_ANCHOR = '      <div class="rounded-xl bg-white/10 p-2 space-y-1"><div class="text-[10px] font-black text-violet-200">協力チャット（生存プレイヤーのみ）</div>';
 const RUNTIME_ANCHOR = 'const previousRaidGuestChat = matsumotoRaidCoop.handleGuestPacket.bind(matsumotoRaidCoop);';
-const BATTLE_RENDER_ANCHOR = 'battle.render = function() { const result = matsumotoRaidCoop.originalRender.call(this); if (matsumotoRaidCoop.active) { const setup = document.getElementById("btn-setup-ready"); if (setup && this.phase === "setup" && this.localSetupReady) { setup.disabled = true; setup.textContent = "全員の初期配置を待っています..."; } matsumotoRaidCoop.updateWaitBanner(); matsumotoRaidCoop.renderToolbar(); } return result; };';
+const BATTLE_RENDER_ANCHOR = 'battle.render = function() { const result = matsumotoRaidCoop.originalRender.call(this); if (matsumotoRaidCoop.active) { const setup = document.getElementById("btn-setup-ready"); if (setup && this.phase === "setup" && this.localSetupReady) { setup.disabled = true; setup.textContent = matsumotoRaidCoop.fieldReadyAcknowledged ? "全員の初期配置を待っています..." : "ホストへ準備完了を送信中..."; } matsumotoRaidCoop.updateWaitBanner(); matsumotoRaidCoop.renderToolbar(); } return result; };';
 
 export function normalizeRaidPlayerBoardSnapshot(field, cardMap) {
   if (!field || typeof field !== 'object' || Array.isArray(field) ||
