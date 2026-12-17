@@ -97,3 +97,14 @@ The six alternate prints must each be exercised through their own print ID. A sh
 - Cloudflare Pages static HTML validation: [run 49086501687](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/49086501687) — **success**.
 
 Do not add these 17 IDs to `docs/card-battle-regression-coverage.json` until exact-print verification, production runtime behavior, and print-specific battle regression all pass on the same audited commit.
+
+
+## Strict three-gate certification continuation — A4 Trainers and alternate prints (2026-12-17)
+
+- Reviewed the remaining eight A4 Trainer prints individually: **A4-152, A4-158, A4-159, A4-197, A4-198, A4-199, A4-200, and A4-201**. For each print, the Japanese card-face image was opened and checked against its exact print number, name, type/rarity marking, and printed effect text. The face-image URLs and independent Japanese card-record URLs are stored in the corresponding per-print entries in `docs/card-battle-regression-coverage.json`.
+- The eight exact-print text records were already complete in the Japanese field registry. The latest strict audit before this attestation reported no Japanese field gaps for any of the eight.
+- The production effect audit on main commit `4c20fcf1094e2c513d8593a0630a64d467790204` (Regression run [49797010047](https://github.com/2024c02-art/pokepoke-dx-site/actions/runs/49797010047)) reports all 17 A4 Trainer print mappings as `runtimeReady=true`, with no missing required handlers. The production runtime implementations are in `functions/a4-trainer-effects.mjs`.
+- `tests/a4-trainer-effects-runtime-regression.js` has exact print-ID dispatch cases for all 17 A4 prints, including these eight; the same test exercises the actual production handlers for Squirtle Sprinkler, Silver, Fisherman, Kotone, Mikan, and Mountain Man. The Japanese detail regression covers the matching per-print text records.
+- Added individual manifest attestations and evidence records for the eight reviewed prints. The six alternate prints (A4-197–A4-201, except A4-196 which was certified earlier) are treated as distinct print IDs; matching base-card effects are not used as a substitute for checking their own Japanese card face and dispatch mapping.
+- Sources for these card-face checks are community-maintained card databases/mirrors. They are not described as official Pokémon-hosted pages; the visual checks are of the reproduced Japanese card faces themselves.
+- The new manifest entries must be confirmed by the pull-request and post-merge strict three-gate audits before the public total is advanced.
