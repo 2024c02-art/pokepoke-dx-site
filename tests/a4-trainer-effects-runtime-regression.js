@@ -18,12 +18,14 @@ const trainerPrints=[
  ['A4a-070','t_a4a_traveling_merchant'],['A4a-071','t_a4a_morty'],['A4a-083','t_a4a_akane'],
  ['A4a-084','t_a4a_traveling_merchant'],['A4a-085','t_a4a_morty'],
  ['A4b-310','t_a4_elemental_switch'],['A4b-311','t_a4_elemental_switch'],
+ ['A4b-332','t_a4_kotone'],['A4b-333','t_a4_kotone'],
+ ['A4b-336','t_a4_silver'],['A4b-337','t_a4_silver'],
  ['A4b-314','t_rare_candy'],['A4b-315','t_rare_candy'],['A4b-379','t_rare_candy']
 ];
 for(const [id,handler] of trainerPrints){
  assert.ok(unlockHtml.includes("'" + id + "':'" + handler + "'"),id+' must unlock only through its exact A4 handler');
 }
-const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-314','A4b-315','A4b-379'];
+const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-332','A4b-333','A4b-336','A4b-337','A4b-314','A4b-315','A4b-379'];
 for(const id of japaneseTrainerPrintIds){
  const detail=japaneseCardDetailFieldPatches[id];
  assert.ok(detail?.nameJa&&detail?.trainerTypeJa&&detail?.cardEffectAvailable===true&&detail?.cardEffectText,
@@ -34,7 +36,7 @@ assert.equal(japaneseCardDetailFieldPatches['A4-154'].cardEffectText,
  'A4-154 Dark Pendant must preserve the printed reveal-and-shuffle wording');
 
 const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161'],['A4a-083','A4a-069'],['A4a-084','A4a-070'],['A4a-085','A4a-071'],
- ['A4b-311','A4b-310'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
+ ['A4b-311','A4b-310'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
 for(const [alternate,base] of alternatePrintPairs){
  assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
   alternate+' must retain the same printed effect as its matching base Trainer');
@@ -115,6 +117,10 @@ const CARD_MAP={
  'A4a-085':{id:'A4a-085',name:'マツバ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4a_morty'},
  'A4b-310':{id:'A4b-310',name:'エレメンタルつけかえ',category:'Trainer',subType:'Item',playableEffectCardId:'t_a4_elemental_switch'},
  'A4b-311':{id:'A4b-311',name:'エレメンタルつけかえ',category:'Trainer',subType:'Item',playableEffectCardId:'t_a4_elemental_switch'},
+ 'A4b-332':{id:'A4b-332',name:'コトネ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_kotone'},
+ 'A4b-333':{id:'A4b-333',name:'コトネ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_kotone'},
+ 'A4b-336':{id:'A4b-336',name:'シルバー',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_silver'},
+ 'A4b-337':{id:'A4b-337',name:'シルバー',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_silver'},
  'A4b-314':{id:'A4b-314',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-315':{id:'A4b-315',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-379':{id:'A4b-379',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
@@ -258,14 +264,14 @@ assert.equal(itsukiP.itsukiNextCoinHeads,true,'A4-196 Itsuki reprint must set th
 const kotoneP={active:{cardId:'watermon',hp:30,maxHp:60,energies:[],status:'Burned'},bench:[{cardId:'watermon2',hp:100,maxHp:100,energies:[]}],hand:[],discard:[],deck:[]};
 const kotoneBattle={...helperContext,p:kotoneP,o:{}};
 supporterResolver.call(kotoneBattle,'player','t_a4_kotone');
-assert.equal(kotoneP.active.cardId,'watermon2','A4-197 Kotone must promote the selected Benched Pokémon');
+assert.equal(kotoneP.active.cardId,'watermon2','A4-197 Kotone base resolver is shared with A4B-332/333 exact print dispatches');
 assert.equal(kotoneP.bench[0].cardId,'watermon');
 
 const silverP={active:{cardId:'firemon'},bench:[],hand:['supportInHand','otherSupport'],deck:[],discard:[]};
 const silverO={active:{cardId:'firemon'},bench:[],hand:[],deck:[],discard:[]};
 const silverBattle={...helperContext,p:silverP,o:silverO};
 supporterResolver.call(silverBattle,'opp','t_a4_silver');
-assert.equal(silverP.hand.length,1,'A4-198 Silver must remove one opposing Supporter');
+assert.equal(silverP.hand.length,1,'A4-198 Silver base resolver is shared with A4B-336/337 exact print dispatches');
 assert.equal(silverP.deck.length,1,'the chosen Supporter must be shuffled into its owner deck');
  
 // Online Silver: the defender reveals their hand, but the Silver player chooses the Supporter.
@@ -506,6 +512,10 @@ const exactPrintDispatchCases=[
  ['A4a-085','t_a4a_morty','supporterA4a'],
  ['A4b-310','t_a4_elemental_switch','item'],
  ['A4b-311','t_a4_elemental_switch','item'],
+ ['A4b-332','t_a4_kotone','supporter'],
+ ['A4b-333','t_a4_kotone','supporter'],
+ ['A4b-336','t_a4_silver','supporter'],
+ ['A4b-337','t_a4_silver','supporter'],
  ['A4b-314','t_rare_candy','rareCandy'],
  ['A4b-315','t_rare_candy','rareCandy'],
  ['A4b-379','t_rare_candy','rareCandy']
