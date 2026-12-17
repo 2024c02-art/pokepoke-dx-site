@@ -4362,7 +4362,6 @@
       "gameplayImplemented": true,
       "battleRegressionCovered": true,
       "trainerEffectId": "t_a4a_akane",
-      "gameplayInheritedFromPrint": "A4A-069",
       "gameplayReuse": "Base effect logic is shared, but this alternate's own exact print ID is separately checked through the production execTrainer dispatch.",
       "coveredEffects": [
         "exact-print: A4a-083 alternate Japanese card face/name/number/secret rarity/effect visually checked separately from A4a-069",
@@ -4382,7 +4381,8 @@
         "alternateOf": "A4A-069",
         "cardFaceVisualReview": "2026-12-17",
         "cardFaceNumber": "A4a-083"
-      }
+      },
+      "alternateOf": "A4A-069"
     },
     {
       "printId": "A4A-084",
@@ -4392,7 +4392,6 @@
       "gameplayImplemented": true,
       "battleRegressionCovered": true,
       "trainerEffectId": "t_a4a_traveling_merchant",
-      "gameplayInheritedFromPrint": "A4A-070",
       "gameplayReuse": "Base effect logic is shared, but this alternate's own exact print ID is separately checked through the production execTrainer dispatch.",
       "coveredEffects": [
         "exact-print: A4a-084 alternate Japanese card face/name/number/secret rarity/effect visually checked separately from A4a-070",
@@ -4412,7 +4411,8 @@
         "alternateOf": "A4A-070",
         "cardFaceVisualReview": "2026-12-17",
         "cardFaceNumber": "A4a-084"
-      }
+      },
+      "alternateOf": "A4A-070"
     },
     {
       "printId": "A4A-085",
@@ -4422,7 +4422,6 @@
       "gameplayImplemented": true,
       "battleRegressionCovered": true,
       "trainerEffectId": "t_a4a_morty",
-      "gameplayInheritedFromPrint": "A4A-071",
       "gameplayReuse": "Base effect logic is shared, but this alternate's own exact print ID is separately checked through the production execTrainer dispatch.",
       "coveredEffects": [
         "exact-print: A4a-085 alternate Japanese card face/name/number/secret rarity/effect visually checked separately from A4a-071",
@@ -4442,7 +4441,8 @@
         "alternateOf": "A4A-071",
         "cardFaceVisualReview": "2026-12-17",
         "cardFaceNumber": "A4a-085"
-      }
+      },
+      "alternateOf": "A4A-071"
     }
   ]
 }
