@@ -187,6 +187,12 @@ const assert = require('node:assert/strict');
     'the browser runtime must include the doubled shared boss HP calculator');
   assert.match(patched, /function createRaidCoopState\(players, bossHp, actionTime = 60, openingRoll = Math\.random\(\)\)/,
     'the browser runtime must include the co-op shared state initializer');
+  assert.match(patched, /function shuffleRaidPlayerIds\(playerIds, random = Math\.random\)/,
+    'the static browser payload must include the player-order shuffle helper');
+  assert.match(patched, /function completeRaidCoopFieldSetup\(state, random = Math\.random\)/,
+    'the static browser payload must include the all-ready setup transition helper');
+  assert.match(patched, /function beginRaidCoopPlayerRound\(state, random = Math\.random\)/,
+    'the static browser payload must include the random first-player transition helper');
   assert.match(patched, /function advanceRaidCoopRound\(state, random = Math\.random\)/,
     'the browser runtime must include a randomized automatic co-op round transition helper');
   assert.match(patched, /function activateRaidLocalBattleState\(battleState, raidState\)/,
