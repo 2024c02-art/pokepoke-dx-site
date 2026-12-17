@@ -3509,6 +3509,30 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。"
   },
+  "A4b-332": {
+    nameJa: "コトネ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。"
+  },
+  "A4b-333": {
+    nameJa: "コトネ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。"
+  },
+  "A4b-336": {
+    nameJa: "シルバー",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。"
+  },
+  "A4b-337": {
+    nameJa: "シルバー",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。"
+  },
   "A4b-310": {
     nameJa: "エレメンタルつけかえ",
     trainerTypeJa: "グッズ",
