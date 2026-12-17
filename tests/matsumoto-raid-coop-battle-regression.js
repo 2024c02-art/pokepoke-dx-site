@@ -187,8 +187,8 @@ const assert = require('node:assert/strict');
     'the browser runtime must include the doubled shared boss HP calculator');
   assert.match(patched, /function createRaidCoopState\(players, bossHp, actionTime = 60, openingRoll = Math\.random\(\)\)/,
     'the browser runtime must include the co-op shared state initializer');
-  assert.match(patched, /function advanceRaidCoopRound\(state\)/,
-    'the browser runtime must include the co-op round transition helper');
+  assert.match(patched, /function advanceRaidCoopRound\(state, random = Math\.random\)/,
+    'the browser runtime must include a randomized automatic co-op round transition helper');
   assert.match(patched, /function activateRaidLocalBattleState\(battleState, raidState\)/,
     'the browser runtime must include the local setup-to-play transition helper');
   assert.match(patched, /firstTurnSide: Number\(openingRoll\) < 0\.5 \? 'players' : 'boss'/,
@@ -197,8 +197,8 @@ const assert = require('node:assert/strict');
     'every co-op participant must see the same opening coin-toss result');
   assert.match(patched, /battle\.isFirstTurnPlayer = this\.state\.firstTurnSide === "players"/,
     'the first-turn energy rule must match the shared coin result');
-  assert.match(patched, /this\.state\.firstTurnSide === "boss"\) \{ this\.startBossTurn\(\); return; \}/,
-    'a boss-first coin result must start with the raid boss action');
+  assert.match(patched, /this\.state\?\.phase === "boss"\) \{ this\.startBossTurn\(\); return; \}/,
+    'a boss-first coin result must start with the raid boss action after all field-ready messages arrive');
   assert.match(patched, /activateRaidLocalBattleState\(battle, this\.state\)/,
     'each client must switch its local battle to play when the host publishes completed field setup');
   assert.match(patched, /completeRaidCoopFieldSetup\(this\.state\)/,
@@ -213,14 +213,14 @@ const assert = require('node:assert/strict');
     'each new round must randomize the living players rather than preserve room order');
   assert.match(patched, /updateWaitBanner\(\)/,
     'the battle banner must refresh when the shared raid phase changes');
-  assert.match(patched, /ポケモンを配置して「準備完了」を押してください。/,
+  assert.match(patched, /バトル場にたねポケモンを置き「バトル開始！」を押してください。/,
     'a player who has not completed setup must see the required setup action');
-  assert.match(patched, /行動順を決めて「この順番で確定」を押してください。/,
-    'the host must be told to confirm the initial action order');
-  assert.match(patched, /ホストが行動順を確定するのを待っています。/,
-    'guests must be told that the host is confirming the action order');
-  assert.match(patched, /他の参加者の初期配置を待っています。/,
-    'a ready player must see that other players are still setting up');
+  assert.match(patched, /初期配置待ち：/,
+    'a ready player must see the names of participants whose initial setup is still pending');
+  assert.match(patched, /初期配置の送信確認が取れませんでした。/,
+    'a guest whose ready packet is not acknowledged must be allowed to retry instead of waiting forever');
+  assert.match(patched, /button\.disabled = false/,
+    'a failed setup acknowledgement must re-enable the local setup button');
 
   assert.match(patched, /matsumotoRaidCoop\.moveOrder/,
     'the room creator must be able to change the action order');
