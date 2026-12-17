@@ -3,10 +3,16 @@
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const {patchIlimaKaiIonoTrainers}=require('../functions/ilima-kai-iono-trainers.mjs');
+const {patchCardVerificationPlayability}=require('../functions/card-verification-playability.mjs');
 const source=fs.readFileSync('index.html','utf8');
 const html=patchIlimaKaiIonoTrainers(source);
 assert.notEqual(html,source,'the Ilima/Kai/Iono/Tool patch must apply');
 assert.equal(patchIlimaKaiIonoTrainers(html),html,'the patch must be idempotent');
+const playabilityHtml=patchCardVerificationPlayability(source);
+for(const printId of ['A4b-340','A4b-341']){
+  assert.ok(playabilityHtml.includes("'" + printId + "':'t_iono'"),
+    printId+' must map to the production Iono effect handler');
+}
 assert.match(html,/effectId==='t_ilima'/,'Ilima must have its own resolution path');
 assert.match(html,/effectId === 't_kai'/,'Kai must have its own resolution path');
 assert.match(html,/effectId==='t_iono'/,'Iono must have its own resolution path');
@@ -19,6 +25,8 @@ const cards={
   ilima:{id:'ilima',name:'イリマ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_ilima'},
   kai:{id:'kai',name:'カイ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kai'},
   iono:{id:'iono',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
+  'A4b-340':{id:'A4b-340',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
+  'A4b-341':{id:'A4b-341',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
   cape:{id:'cape',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
   snorlax:{id:'snorlax',name:'カビゴン',category:'Pokemon',type:'Colorless',hp:150},
   dragonite:{id:'dragonite',name:'カイリュー',category:'Pokemon',type:'Dragon',hp:160},
@@ -136,6 +144,30 @@ assert.deepEqual(onlineSenderBoard.hand,['sender-deck-a','sender-deck-b'],
   'the Iono sender should redraw the same number of cards they returned');
 assert.deepEqual(onlineSenderBattle.o.hand,['hidden-1','hidden-2'],
   'the sender must not inspect or modify the opponent private hand directly');
+
+// Both A4B parallel prints must use the same production online privacy handoff.
+for(const printId of ['A4b-340','A4b-341']){
+  let exactMessage=null;
+  const exactExec=extractMethod(html,'      async execTrainer(side, hIdx) {','\n      resolveIlima(','execTrainer',{
+    onlineLobby:{conn:{send(message){exactMessage=message;}}}
+  });
+  const exactBoard=makeBoard([printId,'exact-own-a','exact-own-b'],null,[],['exact-deck-a','exact-deck-b']);
+  const exactBattle={
+    p:exactBoard,o:{hand:['not-visible-a','not-visible-b'],deck:[]},over:false,actionLocked:false,turn:2,
+    isOnlineP2P:true,canUseSupporter:()=>true,log(){},render(){},shuffle:cards=>cards,
+    drawCards(side,count){const b=side==='player'?this.p:this.o;for(let i=0;i<count&&b.deck.length&&b.hand.length<10;i++)b.hand.push(b.deck.shift());},
+    syncToPeer(){}
+  };
+  exactExec.call(exactBattle,'player',0);
+  assert.deepEqual(exactMessage,{type:'REMOTE_EFFECT',effect:'iono'},
+    printId+' must trigger the production Iono online handoff');
+  assert.deepEqual(exactBoard.hand,['exact-deck-a','exact-deck-b'],
+    printId+' must redraw the original local hand count online');
+  assert.deepEqual(exactBoard.discard,[printId],
+    printId+' must consume its exact print ID online');
+  assert.deepEqual(exactBattle.o.hand,['not-visible-a','not-visible-b'],
+    printId+' must not inspect or mutate the opponent private hand');
+}
 
 // Online: the sender asks the other client to shuffle its own private hand and redraw the same count.
 const receiveRemoteEffect=extractMethod(html,'      receiveRemoteEffect(msg) {','\n      receiveRemoteState(','receiveRemoteEffect');
