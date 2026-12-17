@@ -77,8 +77,15 @@ const assert = require('node:assert/strict');
     'catalogue Rare Candy A3-144 must be identified through its Japanese print detail');
   assert.equal(helpers.isRareCandyCard({ id: 'catalog_A4b_314', catalogKey: 'A4b-314' }), true,
     'alternate Rare Candy print A4b-314 must be recognized by print ID');
+  assert.equal(helpers.isRareCandyCard({ id: 'catalog_A4b_315', catalogKey: 'A4b-315' }), true,
+    'alternate Rare Candy print A4b-315 must be recognized by print ID');
   assert.equal(helpers.isRareCandyCard({ id: 'catalog_A4b_379', jpDetail: { nameJa: 'ふしぎなアメ' } }), true,
     'alternate Rare Candy print A4b-379 must be recognized by Japanese detail');
+  for (const printId of ['A4b-314', 'A4b-315', 'A4b-379']) {
+    assert.equal(helpers.isRareCandyCard({ id: 'catalog_' + printId, catalogKey: printId,
+      playableEffectCardId: 't_rare_candy' }), true,
+      printId + ' exact-print alias must be accepted by the shared Rare Candy resolver');
+  }
   assert.equal(helpers.isRareCandyCard({ id: 'trainer_other', name: '博士の研究' }), false,
     'unrelated Trainers must not be treated as Rare Candy');
   assert.ok(runtimeHtml.includes('escapeHtml(JSON.stringify(o.evoCardId))'),
