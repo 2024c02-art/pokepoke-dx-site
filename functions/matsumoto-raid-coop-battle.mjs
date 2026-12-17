@@ -747,6 +747,9 @@ const RUNTIME_HELPERS =
   "const VALID_ACTION_TIMES = " + JSON.stringify(VALID_ACTION_TIMES) + ";\n\n" +
   calculateRaidBossHp.toString() + "\n\n" +
   createRaidCoopState.toString() + "\n\n" +
+  shuffleRaidPlayerIds.toString() + "\n\n" +
+  beginRaidCoopPlayerRound.toString() + "\n\n" +
+  completeRaidCoopFieldSetup.toString() + "\n\n" +
   advanceRaidCoopTurn.toString() + "\n\n" +
   advanceRaidCoopRound.toString() + "\n\n" +
   activateRaidLocalBattleState.toString() + "\n\n" +
