@@ -17,6 +17,8 @@ const raw = JSON.parse(html.slice(html.indexOf('{', start), end));
 
 const elementalText = '自分のベンチポケモンから{R}または{W}または{L}エネルギーを1個選び、バトルポケモンにつけ替える。';
 const rareCandyText = '自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)';
+const kotoneText = 'ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。';
+const silverText = '相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。';
 
 const reviewedPrints = {
   'A4b-310': {
@@ -48,6 +50,34 @@ const reviewedPrints = {
     effect: rareCandyText,
     image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/379/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/379-rare-candy'
+  },
+  'A4b-332': {
+    name: 'コトネ',
+    trainerType: 'サポート',
+    effect: kotoneText,
+    image: 'https://ptcgp-assets.centropkmn.com/cards/A4b_Deluxe_Pack_ex/ja_JP/A4b_332_Lyra.png',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/332-lyra'
+  },
+  'A4b-333': {
+    name: 'コトネ',
+    trainerType: 'サポート',
+    effect: kotoneText,
+    image: 'https://ptcgp-assets.centropkmn.com/cards/A4b_Deluxe_Pack_ex/ja_JP/A4b_333_Lyra.png',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/333-lyra'
+  },
+  'A4b-336': {
+    name: 'シルバー',
+    trainerType: 'サポート',
+    effect: silverText,
+    image: 'https://ptcgp-assets.centropkmn.com/cards/A4b_Deluxe_Pack_ex/ja_JP/A4b_336_Silver.png',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/336-silver'
+  },
+  'A4b-337': {
+    name: 'シルバー',
+    trainerType: 'サポート',
+    effect: silverText,
+    image: 'https://ptcgp-assets.centropkmn.com/cards/A4b_Deluxe_Pack_ex/ja_JP/A4b_337_Silver.png',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/337-silver'
   }
 };
 
@@ -57,7 +87,7 @@ for (const [id, expected] of Object.entries(reviewedPrints)) {
   assert.equal(detail.id, id, id + ' embedded record must preserve its own physical print ID');
   assert.equal(detail.identityVerified, true, id + ' identity must be marked as exact-print verified');
   assert.equal(detail.nameJa, expected.name, id + ' Japanese card name must match the card face');
-  assert.equal(detail.trainerTypeJa, 'グッズ', id + ' must retain the printed Goods subtype');
+  assert.equal(detail.trainerTypeJa, expected.trainerType || 'グッズ', id + ' must retain its printed Trainer subtype');
   assert.equal(detail.cardEffectAvailable, true, id + ' must declare a readable card effect');
   assert.equal(detail.sourceUrl, 'https://www.pokemontcgpocket.app/ja/card/' + id,
     id + ' must retain its own Japanese print record URL');
@@ -86,6 +116,14 @@ assert.equal(patchedDetails['A4b-310'].cardEffectText, patchedDetails['A4-151'].
   'A4b-310 Elemental Switch must match the already-audited A4-151 gameplay text');
 assert.equal(patchedDetails['A4b-311'].cardEffectText, patchedDetails['A4b-310'].cardEffectText,
   'A4b-311 must independently confirm the same Elemental Switch text');
+assert.equal(patchedDetails['A4b-332'].cardEffectText, patchedDetails['A4-157'].cardEffectText,
+  'A4b-332 Kotone must match the A4-157 base print effect');
+assert.equal(patchedDetails['A4b-333'].cardEffectText, patchedDetails['A4b-332'].cardEffectText,
+  'A4b-333 must independently confirm the same Kotone effect');
+assert.equal(patchedDetails['A4b-336'].cardEffectText, patchedDetails['A4-158'].cardEffectText,
+  'A4b-336 Silver must match the A4-158 base print effect');
+assert.equal(patchedDetails['A4b-337'].cardEffectText, patchedDetails['A4b-336'].cardEffectText,
+  'A4b-337 must independently confirm the same Silver effect');
 for (const id of ['A4b-314', 'A4b-315', 'A4b-379']) {
   assert.equal(patchedDetails[id].cardEffectText, patchedDetails['A3-144'].cardEffectText,
     id + ' Rare Candy text must match the already-audited A3-144 effect');
