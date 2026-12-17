@@ -6567,7 +6567,7 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "このカードをつけているポケモンが、相手のポケモンからワザのダメージを受けてきぜつしたとき、トラッシュせず、手札にもどす。"
   },
-  // A4a-067–A4a-071 and A4a-083–A4a-085: community cross-referenced Japanese effect text; official print-image verification remains pending.
+  // A4a-067–A4a-071 and A4a-083–A4a-085: Japanese card faces were individually checked on 2026-12-17 using community-hosted image mirrors; images are reproductions of printed cards, not served from an official Pokémon host.
   "A4a-067": { nameJa: "ウォーターボート", trainerTypeJa: "ポケモンのどうぐ", cardEffectAvailable: true, cardEffectText: "このカードをつけている{W}ポケモンのにげるためのエネルギーを、1個少なくする。" },
   "A4a-068": { nameJa: "メモリーライト", trainerTypeJa: "ポケモンのどうぐ", cardEffectAvailable: true, cardEffectText: "このカードをつけているポケモンは、進化前に持っていたワザをすべて使える。（ワザを使うためのエネルギーは必要。）" },
   "A4a-069": { nameJa: "アカネ", trainerTypeJa: "サポート", cardEffectAvailable: true, cardEffectText: "自分の「ミルタンク」1匹のHPを60回復し、ねむり・マヒ・こんらんもすべて回復。" },
