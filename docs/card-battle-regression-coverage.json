@@ -4690,6 +4690,64 @@
         "reviewedBehavior": "The exact A4b-337 print has its own print mapping and card-face reference. It shares the implementation with A4b-336/A4-158 because its printed effect text is identical."
       },
       "alternateOf": "A4B-336"
+    },
+    {
+      "printId": "A4B-338",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_sabrina",
+      "coveredEffects": [
+        "exact-print: A4b-338 Japanese card face/name/print number/Supporter subtype/effect visually checked individually",
+        "alternate-print: same Sabrina effect as A1-225 and A4b-339; this print keeps its own exact image and record",
+        "trainer:supporter: switch the opponent's Active Pokémon with a Benched Pokémon; the opponent chooses which Benched Pokémon becomes Active",
+        "runtime: exact A4b-338 print ID dispatches through the existing t_sabrina execTrainer path",
+        "battle: opponent-choice CPU and online handoff, Active/Bench swap, turn marker, and special-condition clearing are covered"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/338/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-338",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/338-sabrina",
+        "sourceNote": "The A4b-338 Japanese card face was opened directly and visually checked for its own print number, ナツメ name, Supporter heading, Yuu Nishida credit and the opponent-choice instruction. The associated text-record pages are community-maintained databases, not official Pokémon-hosted sources.",
+        "gameplaySource": "index.html (existing t_sabrina execTrainer, resolveSabrina, chooseOwnActiveIndex, and online REMOTE_EFFECT handoff), functions/card-verification-playability.mjs (exact A4b-338 mapping), tests/a4-trainer-effects-runtime-regression.js",
+        "reviewedBehavior": "When the player uses Sabrina, the opponent's own client chooses their replacement Active Pokémon online; against CPU, chooseOwnActiveIndex selects the opponent's own Bench. resolveSabrina moves the selected Benched Pokémon to Active and returns the old Active to that same Bench slot."
+      },
+      "alternateOf": "A1-225"
+    },
+    {
+      "printId": "A4B-339",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_sabrina",
+      "coveredEffects": [
+        "exact-print: A4b-339 parallel-foil Japanese card face/name/print number/Supporter subtype/effect visually checked individually",
+        "alternate-print: same Sabrina effect and artwork as A4b-338, with its own exact print ID/image/record",
+        "trainer:supporter: switch the opponent's Active Pokémon with a Benched Pokémon; the opponent chooses which Benched Pokémon becomes Active",
+        "runtime: exact A4b-339 print ID dispatches through the existing t_sabrina execTrainer path",
+        "battle: opponent-choice CPU and online handoff, Active/Bench swap, turn marker, and special-condition clearing are covered"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/339/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-339",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/339-sabrina",
+        "sourceNote": "The A4b-339 parallel-foil Japanese card face was opened directly and visually checked separately from A4b-338 for its own print number, ナツメ name, Supporter heading, Yuu Nishida credit and the opponent-choice instruction. The associated text-record pages are community-maintained databases, not official Pokémon-hosted sources.",
+        "gameplaySource": "index.html (existing t_sabrina execTrainer, resolveSabrina, chooseOwnActiveIndex, and online REMOTE_EFFECT handoff), functions/card-verification-playability.mjs (exact A4b-339 mapping), tests/a4-trainer-effects-runtime-regression.js",
+        "reviewedBehavior": "A4b-339 is a separate parallel-foil print but shares the exact effect with A4b-338. Its own print ID is dispatched through t_sabrina and its opponent-choice effect is tested through both the CPU/online dispatch paths and the real Active/Bench replacement resolver."
+      },
+      "alternateOf": "A4B-338"
     }
   ]
 }
