@@ -2391,3 +2391,11 @@ Suggested implementation sequence: reusable target/selection resolver → random
 - Batch files: `tests/a1-a1a-128-card-batch-regression.js`, `tests/a1-a1a-coin-damage-runtime-regression.js`, `tests/a1-a1a-ability-runtime-regression.js`, and `tests/fixtures/a1-a1a-128-gameplay.json`.
 - Whole-catalogue snapshot from the same strict audit: **3,882 / 3,882** catalogue prints classified; **0** unclassified; **1,497** additional prints have complete required fields but lack strict exact-print review; **2,256** are missing required print fields or still need classification; **2,353** gameplay upper-bound-eligible; **215** provisional parser candidates; **1,582** have test-file ID references (discovery hints only); **261** test files scanned; **129** reviewed manifest entries.
 - Next action for these 128: attach exact Japanese print evidence per ID, verify every printed attack and Ability against that print, then review the exact production runtime paths and effect-specific tests before adding each individual manifest entry. Until then, all 128 remain pending strict certification.
+
+
+## 2026-12-17 — A4B Kotone / Silver reprints certified
+
+- A4B-332 and A4B-333 Kotone plus A4B-336 and A4B-337 Silver have passed all strict three-gate checks. The base effects are reused only after individual exact-print card-face and effect-text verification.
+- The four new records increased the strict complete-pass total from **162** to **166 / 3,882 (4.28%)**. The audit confirms zero missing Japanese detail records, 161 complete Trainer effect-text records / 163 gaps, and 34 / 34 audited exact Trainer runtime print records ready.
+- CI run 49978399646: full regression suite, static Pages build/patch generation, Japanese detail audit, effect support audit and strict complete-pass audit all passed.
+- Next A4B priority: Erika, Giovanni, Sabrina, Iono, Leaf and Professor's Research exact prints where verified existing handlers can be reused; then new-effect groups such as Eevee Bag, Pokémon Communication, Fossil variants, Irida, Cyrus, Mars, Lusamine, Red and the unhandled Tools.
