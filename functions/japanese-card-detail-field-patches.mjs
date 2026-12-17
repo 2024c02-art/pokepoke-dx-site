@@ -3533,6 +3533,30 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)"
   },
+  "A4b-332": {
+    nameJa: "コトネ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。"
+  },
+  "A4b-333": {
+    nameJa: "コトネ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。"
+  },
+  "A4b-336": {
+    nameJa: "シルバー",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。"
+  },
+  "A4b-337": {
+    nameJa: "シルバー",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。"
+  },
   "A4b-379": {
     nameJa: "ふしぎなアメ",
     trainerTypeJa: "グッズ",
