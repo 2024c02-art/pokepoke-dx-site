@@ -67,6 +67,72 @@ export function createRaidCoopState(players, bossHp, actionTime = 60, openingRol
   };
 }
 
+
+export function shuffleRaidPlayerIds(playerIds, random = Math.random) {
+  if (!Array.isArray(playerIds) || typeof random !== 'function') {
+    throw new TypeError('A player ID list and random function are required.');
+  }
+  const shuffled = playerIds.map(id => String(id || ''));
+  if (shuffled.some(id => !id) || new Set(shuffled).size !== shuffled.length) {
+    throw new TypeError('Shuffled raid player IDs must be non-empty and unique.');
+  }
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const value = Number(random());
+    if (!Number.isFinite(value) || value < 0 || value >= 1) {
+      throw new RangeError('Shuffle random value must be in [0, 1).');
+    }
+    const picked = Math.floor(value * (index + 1));
+    [shuffled[index], shuffled[picked]] = [shuffled[picked], shuffled[index]];
+  }
+  return shuffled;
+}
+
+export function beginRaidCoopPlayerRound(state, random = Math.random) {
+  if (!state || !Array.isArray(state.players)) {
+    throw new TypeError('A valid raid player state is required.');
+  }
+  const alive = state.players.filter(player => player.alive);
+  if (!alive.length) {
+    return { ...state, phase: 'finished', result: 'lose', order: [], turnIndex: -1, currentPlayerId: null, bossTargetId: null };
+  }
+  const order = shuffleRaidPlayerIds(alive.map(player => player.id), random);
+  return {
+    ...state,
+    phase: 'player',
+    order,
+    turnIndex: 0,
+    currentPlayerId: order[0],
+    bossTargetId: null
+  };
+}
+
+export function completeRaidCoopFieldSetup(state, random = Math.random) {
+  if (!state || state.phase !== 'field-setup' || !Array.isArray(state.players)) return null;
+  const alive = state.players.filter(player => player.alive);
+  if (!alive.length || !alive.every(player => player.fieldReady === true)) return null;
+  const order = shuffleRaidPlayerIds(alive.map(player => player.id), random);
+  if (state.firstTurnSide === 'boss') {
+    return {
+      ...state,
+      round: 1,
+      order,
+      phase: 'boss',
+      turnIndex: order.length,
+      currentPlayerId: null,
+      bossTargetId: null
+    };
+  }
+  return {
+    ...state,
+    round: 1,
+    order,
+    phase: 'player',
+    turnIndex: 0,
+    currentPlayerId: order[0],
+    bossTargetId: null
+  };
+}
+
 export function advanceRaidCoopTurn(state) {
   if (!state || state.phase !== 'player' || !Array.isArray(state.order) || !Array.isArray(state.players)) {
     throw new TypeError('The raid is not in a player-turn phase.');
@@ -81,19 +147,22 @@ export function advanceRaidCoopTurn(state) {
   return { ...state, order, turnIndex: order.length, phase: 'boss', currentPlayerId: null, bossTargetId: null };
 }
 
-export function advanceRaidCoopRound(state) {
+export function advanceRaidCoopRound(state, random = Math.random) {
   if (!state || state.phase !== 'boss' || !Array.isArray(state.players)) {
     throw new TypeError('The raid is not in a boss-turn phase.');
   }
-  const aliveIds = new Set(state.players.filter(player => player.alive).map(player => player.id));
-  const order = state.order.filter(id => aliveIds.has(id));
+  const alive = state.players.filter(player => player.alive);
+  if (!alive.length) {
+    return { ...state, round: Number(state.round) + 1, phase: 'finished', result: 'lose', order: [], turnIndex: -1, currentPlayerId: null, bossTargetId: null };
+  }
+  const order = shuffleRaidPlayerIds(alive.map(player => player.id), random);
   return {
     ...state,
     round: Number(state.round) + 1,
-    phase: 'order',
+    phase: 'player',
     order,
-    turnIndex: -1,
-    currentPlayerId: null,
+    turnIndex: 0,
+    currentPlayerId: order[0],
     bossTargetId: null
   };
 }
@@ -139,16 +208,12 @@ export function transferRaidHostState(state, oldHostId, reason = 'voluntary', ra
       next.bossTargetId = living[Math.floor(normalized * living.length)].id;
     }
   } else if (next.phase === 'field-setup' && living.every(player => player.fieldReady)) {
-    next.round = Math.max(1, Number(next.round) || 1);
-    next.order = living.map(player => player.id);
-    next.currentPlayerId = null;
-    if (next.firstTurnSide === 'boss') {
+    const completed = completeRaidCoopFieldSetup(next, Math.random);
+    if (completed?.phase === 'boss') {
       const normalized = Math.max(0, Math.min(0.999999999, Number(randomValue) || 0));
-      next.phase = 'boss'; next.turnIndex = next.order.length;
-      next.bossTargetId = living[Math.floor(normalized * living.length)].id;
-    } else {
-      next.phase = 'order'; next.turnIndex = -1; next.bossTargetId = null;
+      completed.bossTargetId = living[Math.floor(normalized * living.length)].id;
     }
+    return completed || next;
   }
   return next;
 }
@@ -162,7 +227,7 @@ const TOOLBAR = [
   '        </div>',
   '        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">',
   '          <div class="rounded-xl bg-white/10 p-2"><div class="text-[10px] font-black text-violet-200 mb-1">参加メンバー・生存状況</div><div id="raid-coop-player-status" class="space-y-1 text-[11px]"></div></div>',
-  '          <div class="rounded-xl bg-white/10 p-2"><div class="flex items-center justify-between gap-2"><div class="text-[10px] font-black text-violet-200">このターンの行動順</div><button id="raid-coop-order-confirm" onclick="matsumotoRaidCoop.confirmTurnOrder()" class="hidden rounded-lg bg-emerald-500 px-3 py-1.5 text-[10px] font-black text-white">この順番で確定</button></div><div id="raid-coop-order-list" class="mt-1 space-y-1 text-[11px]"></div></div>',
+  '          <div class="rounded-xl bg-white/10 p-2"><div class="flex items-center justify-between gap-2"><div class="text-[10px] font-black text-violet-200">ランダム行動順</div><span class="text-[9px] text-violet-200">毎ターン自動抽選</span></div><div id="raid-coop-order-list" class="mt-1 space-y-1 text-[11px]"></div></div>',
   '        </div>',
   '        <div class="rounded-xl bg-white/10 p-2 space-y-1"><div class="text-[10px] font-black text-violet-200">協力チャット（生存プレイヤーのみ）</div><div id="raid-coop-chat-log" aria-live="polite" class="max-h-20 overflow-y-auto space-y-1 text-[11px]"></div><div class="flex gap-2"><input id="raid-coop-chat-input" maxlength="200" class="min-w-0 flex-1 rounded-lg bg-white px-3 py-1.5 text-xs text-slate-900" placeholder="作戦を相談（最大200文字）"><button onclick="matsumotoRaidCoop.sendChat()" class="rounded-lg bg-slate-700 px-3 py-1.5 text-[10px] font-black">送信</button></div></div>',
   '      </section>'
@@ -172,13 +237,17 @@ const RUNTIME = [
   '/* Matsumoto Raid coop battle patch v1 */',
   'const matsumotoRaidCoop = {',
   '  active: false, state: null, localPlayerId: "", localTurnActive: false, bossActionInProgress: false, finalized: false, openingCoinTossDone: false, openingCoinTossPromise: null,',
-  '  actionTimer: null, chat: [], originalStartTurn: battle.startTurn.bind(battle), originalConfirmSetup: battle.confirmSetup.bind(battle), originalEndTurn: battle.endTurn.bind(battle), originalEndMatch: battle.endMatch.bind(battle), originalRender: battle.render.bind(battle),',
+  '  actionTimer: null, fieldReadyRetryTimer: null, fieldReadyRetryCount: 0, fieldReadyAcknowledged: false, chat: [], originalStartTurn: battle.startTurn.bind(battle), originalConfirmSetup: battle.confirmSetup.bind(battle), originalEndTurn: battle.endTurn.bind(battle), originalEndMatch: battle.endMatch.bind(battle), originalRender: battle.render.bind(battle),',
   '  clone(value) { return value == null ? value : JSON.parse(JSON.stringify(value)); },',
   '  findPlayer(id) { return this.state?.players?.find(player => player.id === id) || null; },',
   '  alivePlayers() { return (this.state?.players || []).filter(player => player.alive); },',
   '  isAlive(id) { return this.findPlayer(id)?.alive === true; },',
   '  actionTime() { return Number(this.state?.actionTime || 0); },',
-  '  sendToHost(packet) { if (!this.active) return; if (matsumotoRaid.isHost) this.handleHostPacket(this.localPlayerId, packet); else if (matsumotoRaid.conn?.open) { try { matsumotoRaid.conn.send(packet); } catch (error) { ui.toast("レイド情報を送信できませんでした。"); } } },',
+  '  clearFieldReadyRetry() { if (this.fieldReadyRetryTimer) clearTimeout(this.fieldReadyRetryTimer); this.fieldReadyRetryTimer = null; },',
+  '  resetLocalFieldReady(message) { this.clearFieldReadyRetry(); this.fieldReadyAcknowledged = false; this.fieldReadyRetryCount = 0; this.localSetupReady = false; battle.localSetupReady = false; const player = this.findPlayer(this.localPlayerId); if (player) player.fieldReady = false; const button = document.getElementById("btn-setup-ready"); if (button) { button.disabled = false; button.textContent = "バトル開始！"; } battle.render(); ui.toast(message); },',
+  '  sendFieldReadyAttempt() { if (!this.active || this.state?.phase !== "field-setup") return false; this.fieldReadyRetryCount += 1; if (!this.sendToHost({ type: "RAID_COOP_FIELD_READY" })) { this.resetLocalFieldReady("ホストとの通信が確認できません。接続を確認してから、もう一度準備完了を押してください。"); return false; } if (matsumotoRaid.isHost || this.fieldReadyAcknowledged) return true; this.clearFieldReadyRetry(); this.fieldReadyRetryTimer = setTimeout(() => { if (!this.active || this.fieldReadyAcknowledged || this.state?.phase !== "field-setup") return; if (this.fieldReadyRetryCount < 8) { this.sendFieldReadyAttempt(); return; } this.resetLocalFieldReady("初期配置の送信確認が取れませんでした。通信状態を確認して、もう一度準備完了を押してください。"); }, 1500); return true; },',
+  '  beginFieldReadySync() { this.clearFieldReadyRetry(); this.fieldReadyRetryCount = 0; this.fieldReadyAcknowledged = matsumotoRaid.isHost; return this.sendFieldReadyAttempt(); },',
+  '  sendToHost(packet) { if (!this.active) return false; if (matsumotoRaid.isHost) { this.handleHostPacket(this.localPlayerId, packet); return true; } if (matsumotoRaid.conn?.open) { try { matsumotoRaid.conn.send(packet); return true; } catch (error) { ui.toast("レイド情報を送信できませんでした。"); return false; } } return false; },',
   '  sendToAll(packet) { if (!matsumotoRaid.isHost) return; for (const connection of matsumotoRaid.connections.values()) { if (connection?.open) { try { connection.send(packet); } catch (error) {} } } },',
   '  publishState() { if (!matsumotoRaid.isHost || !this.state) return; this.state.bossState = this.serializeBoss(); this.state.bossHp = Number(this.state.bossState?.active?.hp ?? this.state.bossHp); const packet = { type: "RAID_COOP_STATE", state: this.clone(this.state) }; this.applyState(packet.state); this.sendToAll(packet); },',
   '  startHostBattle() {',
@@ -196,6 +265,7 @@ const RUNTIME = [
   '  startLocalBattle(payload) {',
   '    if (this.active) return;',
   '    const deck = matsumotoRaid.validateLocalDeck(); if (!deck) { ui.toast("選択中のデッキを確認してください。"); return; }',
+  '    this.clearFieldReadyRetry(); this.fieldReadyRetryCount = 0; this.fieldReadyAcknowledged = false;',
   '    this.state = this.clone(payload.state); this.localPlayerId = matsumotoRaid.playerId; this.active = true; this.finalized = false; this.localTurnActive = false; this.bossActionInProgress = false; this.chat = [];',
   '    battle.startBattle({ mode: "raid", playerCustomDeck: deck.cards, playerEnergyTypes: deck.energies, playerDeckName: deck.name, raidBossHP: this.state.bossMaxHp, raidPlayerCount: this.state.players.length, oppCustomDeck: [], oppEnergies: ["Colorless"], oppName: "松本等しい", cpuDifficulty: "expert", isOnlineP2P: false });',
   '    this.openingCoinTossDone = false; this.openingCoinTossPromise = playOpeningTurnCoinToss(this.state.firstTurnSide === "players", "松本等しい").catch(error => { console.warn("[Raid opening coin toss] animation failed:", error); }).then(() => { this.openingCoinTossDone = true; if (this.active && this.state && (this.state.phase === "player" || this.state.phase === "boss")) this.applyState(this.state); });',
@@ -244,8 +314,9 @@ const RUNTIME = [
   '    if (!matsumotoRaid.isHost || !this.active || !this.state || !message || typeof message !== "object") return;',
   '    const player = this.findPlayer(senderId); if (!player || (!player.alive && message.type !== "RAID_COOP_ELIMINATED")) return;',
   '    if (message.type === "RAID_COOP_FIELD_READY") {',
+  '      if (this.state.phase !== "field-setup") { this.publishState(); return; }',
   '      player.fieldReady = true;',
-  '      if (this.alivePlayers().every(item => item.fieldReady)) { this.state.round = 1; this.state.order = this.alivePlayers().map(item => item.id); this.state.turnIndex = -1; this.state.currentPlayerId = null; if (this.state.firstTurnSide === "boss") { this.startBossTurn(); return; } this.state.phase = "order"; }',
+  '      if (this.alivePlayers().every(item => item.fieldReady === true)) { this.state = completeRaidCoopFieldSetup(this.state); if (this.state?.phase === "boss") { this.startBossTurn(); return; } }',
   '      this.publishState(); return;',
   '    }',
   '    if (message.type === "RAID_COOP_PLAYER_DONE") {',
@@ -284,6 +355,7 @@ const RUNTIME = [
   '  applyState(state) {',
   '    if (!this.active || !state || state.version !== 1 || !Array.isArray(state.players) || !Array.isArray(state.order)) return;',
   '    this.state = this.clone(state); if (state.bossState) this.applyBossState(state.bossState);',
+  '    const localField = this.findPlayer(this.localPlayerId); if (localField?.fieldReady === true || this.state.phase !== "field-setup") { this.fieldReadyAcknowledged = true; this.clearFieldReadyRetry(); }',
   '    if (activateRaidLocalBattleState(battle, this.state)) { sound.rarePull(); battle.showCutin("BATTLE START!", "ポケモンオープン！バトル開始！"); battle.render(); }',
   '    if (this.state.phase !== "player" && this.state.phase !== "boss") { this.localTurnActive = false; this.bossActionInProgress = false; this.stopActionTimer(); }',
   '    this.renderToolbar(); this.updateWaitBanner();',
@@ -291,7 +363,7 @@ const RUNTIME = [
   '    if (this.state.phase === "player" && this.state.currentPlayerId === this.localPlayerId && !this.localTurnActive && this.isAlive(this.localPlayerId)) this.beginPlayerTurn();',
   '    if (this.state.phase === "boss" && this.state.bossTargetId === this.localPlayerId && !this.bossActionInProgress && this.isAlive(this.localPlayerId)) this.beginBossAction();',
   '  },',
-  '  updateWaitBanner() { const banner = document.getElementById("battle-banner"); if (!banner) return; if (battle.currentSide === "raid-spectator") { banner.textContent = "脱落しました。仲間のレイドを観戦中です。"; return; } if (battle.currentSide !== "raid-wait") return; const local = this.findPlayer(this.localPlayerId); const phase = this.state?.phase; banner.textContent = phase === "field-setup" ? (local?.fieldReady ? "他の参加者の初期配置を待っています。" : "ポケモンを配置して「準備完了」を押してください。") : phase === "order" ? (matsumotoRaid.isHost ? "行動順を決めて「この順番で確定」を押してください。" : "ホストが行動順を確定するのを待っています。") : "他のプレイヤーの行動を待っています。"; },',
+  '  updateWaitBanner() { const banner = document.getElementById("battle-banner"); if (!banner) return; if (battle.currentSide === "raid-spectator") { banner.textContent = "脱落しました。仲間のレイドを観戦中です。"; return; } if (battle.currentSide !== "raid-wait") return; const local = this.findPlayer(this.localPlayerId); const phase = this.state?.phase; if (phase === "field-setup") { const pending = this.alivePlayers().filter(player => !player.fieldReady).map(player => player.name || "プレイヤー"); banner.textContent = local?.fieldReady ? (pending.length ? "初期配置待ち：" + pending.join("、") : "ホストへ初期配置を同期しています...") : "バトル場にたねポケモンを置き「バトル開始！」を押してください。"; return; } banner.textContent = phase === "order" ? "行動順をランダム抽選しています..." : "他のプレイヤーの行動を待っています。"; },',
   '  acceptBossState(snapshot) { if (!this.applyBossState(snapshot)) return false; this.state.bossState = this.clone(snapshot); this.state.bossHp = Number(snapshot.active.hp); return true; },',
   '  serializeBoss() {',
   '    if (!battle.o?.active || battle.o.active.cardId !== RAID_CARD_ID) return null;',
@@ -349,9 +421,7 @@ const RUNTIME = [
   '  },',
   '  confirmTurnOrder() {',
   '    if (!this.active || !matsumotoRaid.isHost || this.state.phase !== "order") return;',
-  '    const alive = new Set(this.alivePlayers().map(player => player.id)); this.state.order = this.state.order.filter(id => alive.has(id));',
-  '    if (this.state.order.length !== alive.size || !this.state.order.length) { ui.toast("生存プレイヤーの行動順を確認してください。"); return; }',
-  '    this.state.turnIndex = -1; this.grantNextPlayer();',
+  '    this.state = beginRaidCoopPlayerRound(this.state); this.publishState();',
   '  },',
   '  moveOrder(index, direction) {',
   '    if (!this.active || !matsumotoRaid.isHost || this.state.phase !== "order") return;',
@@ -409,12 +479,12 @@ const RUNTIME = [
   '    document.getElementById("modal-select")?.classList.add("hidden"); this.completePlayerTurn();',
   '  },',
   '  stopActionTimer() { if (this.actionTimer) clearInterval(this.actionTimer); this.actionTimer = null; const node = document.getElementById("raid-coop-timer"); if (node) node.textContent = ""; },',
-  '  playerFieldLabel(player) { if (!player.alive) return player.withdrawn ? "自主退出" : "脱落・観戦中"; if (!player.fieldReady) return "初期配置中"; if (this.state.currentPlayerId === player.id && this.state.phase === "player") return "行動中"; if (this.state.bossTargetId === player.id && this.state.phase === "boss") return "ボス攻撃対象"; return player.activeHp == null ? "待機中" : "HP " + player.activeHp + "/" + player.activeMaxHp + "・ベンチ" + player.benchCount; },',
+  '  playerFieldLabel(player) { if (!player.alive) return player.withdrawn ? "自主退出" : "脱落・観戦中"; if (this.state.phase === "field-setup") return player.fieldReady ? "配置完了" : "初期配置待ち"; if (this.state.currentPlayerId === player.id && this.state.phase === "player") return "行動中"; if (this.state.bossTargetId === player.id && this.state.phase === "boss") return "ボス攻撃対象"; return player.activeHp == null ? "待機中" : "HP " + player.activeHp + "/" + player.activeMaxHp + "・ベンチ" + player.benchCount; },',
   '  renderToolbar() {',
   '    const toolbar = document.getElementById("raid-coop-toolbar"); if (!toolbar) return; toolbar.classList.toggle("hidden", !this.active); if (!this.active || !this.state) return;',
   '    const visibleBossHp = this.localTurnActive && battle.o?.active ? Number(battle.o.active.hp) : Number(this.state.bossHp);',
   '    document.getElementById("raid-coop-round").textContent = "第" + this.state.round + "ターン"; document.getElementById("raid-coop-boss-hp").textContent = "共有HP " + visibleBossHp + "/" + this.state.bossMaxHp;',
-  '    let status = "初期配置を待っています"; if (this.state.phase === "order") status = matsumotoRaid.isHost ? "行動順を相談して確定してください" : "作成者が行動順を確定しています";',
+  '    let status = "初期配置を待っています"; if (this.state.phase === "order") status = "行動順をランダム抽選しています";',
   '    else if (this.state.phase === "player") status = this.state.currentPlayerId === this.localPlayerId ? "あなたの行動です" : (this.findPlayer(this.state.currentPlayerId)?.name || "他のプレイヤー") + "の行動中";',
   '    else if (this.state.phase === "boss") status = (this.findPlayer(this.state.bossTargetId)?.name || "プレイヤー") + "に松本等しいが攻撃中";',
   '    else if (this.state.phase === "finished") status = "レイド終了";',
@@ -422,8 +492,7 @@ const RUNTIME = [
   '    document.getElementById("raid-coop-status").textContent = status;',
   '    document.getElementById("raid-coop-player-status").innerHTML = this.state.players.map(player => "<div class=\\"flex items-center justify-between gap-2\\"><span class=\\"truncate\\">" + escapeHtml(player.name) + (player.id === this.localPlayerId ? "（あなた）" : "") + "</span><b class=\\"shrink-0 " + (player.alive ? "text-emerald-300" : "text-rose-300") + "\\">" + escapeHtml(this.playerFieldLabel(player)) + "</b></div>").join("");',
   '    const order = this.state.order || []; const orderNode = document.getElementById("raid-coop-order-list");',
-  '    orderNode.innerHTML = order.map((id, index) => { const player = this.findPlayer(id); return "<div class=\\"flex items-center justify-between gap-2\\"><span>" + (index + 1) + ". " + escapeHtml(player?.name || "プレイヤー") + "</span>" + (matsumotoRaid.isHost && this.state.phase === "order" ? "<span><button onclick=\\"matsumotoRaidCoop.moveOrder(" + index + ",-1)\\" class=\\"px-2\\">↑</button><button onclick=\\"matsumotoRaidCoop.moveOrder(" + index + ",1)\\" class=\\"px-2\\">↓</button></span>" : "") + "</div>"; }).join("");',
-  '    const confirm = document.getElementById("raid-coop-order-confirm"); confirm.classList.toggle("hidden", !(matsumotoRaid.isHost && this.state.phase === "order"));',
+  '    orderNode.innerHTML = order.map((id, index) => { const player = this.findPlayer(id); return "<div class=\\"flex items-center justify-between gap-2\\"><span>" + (index + 1) + ". " + escapeHtml(player?.name || "プレイヤー") + "</span>" + (index === 0 ? "<b class=\\"text-amber-200\\">先頭</b>" : "") + "</div>"; }).join("");',
   '    const input = document.getElementById("raid-coop-chat-input"); const canChat = this.isAlive(this.localPlayerId); if (input) input.disabled = !canChat;',
   '    const sendButton = toolbar.querySelector("button[onclick=\\"matsumotoRaidCoop.sendChat()\\"]"); if (sendButton) sendButton.disabled = !canChat;',
   '  },',
@@ -445,9 +514,9 @@ const RUNTIME = [
   '  if (!matsumotoRaidCoop.active) return matsumotoRaidCoop.originalConfirmSetup.call(this);',
   '  if (this.phase !== "setup" || this.localSetupReady || this.actionLocked) return;',
   '  if (!this.p.active) { ui.toast("バトル場に「たねポケモン」を1匹配置してください！"); return; }',
-  '  this.localSetupReady = true; const button = document.getElementById("btn-setup-ready"); button.disabled = true; button.textContent = "全員の初期配置を待っています...";',
+  '  this.localSetupReady = true; const button = document.getElementById("btn-setup-ready"); if (button) { button.disabled = true; button.textContent = "ホストへ準備完了を送信中..."; }',
   '  const player = matsumotoRaidCoop.findPlayer(matsumotoRaidCoop.localPlayerId); if (player) player.fieldReady = true;',
-  '  matsumotoRaidCoop.sendToHost({ type: "RAID_COOP_FIELD_READY" }); matsumotoRaidCoop.renderToolbar();',
+  '  if (!matsumotoRaidCoop.beginFieldReadySync()) return; matsumotoRaidCoop.renderToolbar();',
   '};',
   'battle.endTurn = function() { if (!matsumotoRaidCoop.active) return matsumotoRaidCoop.originalEndTurn.call(this); if (matsumotoRaidCoop.localTurnActive && !this.over && !this.actionLocked && !this.pendingSelfKO) return matsumotoRaidCoop.completePlayerTurn(); };',
   'battle.endMatch = function(winner, reason, notifyPeer = true) {',
@@ -464,7 +533,7 @@ const RUNTIME = [
   '  if (winner === "opp" || winner === "draw") { matsumotoRaidCoop.markLocalEliminated(reason, String(reason || "").includes("降参")); return; }',
   '  return matsumotoRaidCoop.originalEndMatch.call(this, winner, reason, notifyPeer);',
   '};',
-  'battle.render = function() { const result = matsumotoRaidCoop.originalRender.call(this); if (matsumotoRaidCoop.active) { const setup = document.getElementById("btn-setup-ready"); if (setup && this.phase === "setup" && this.localSetupReady) { setup.disabled = true; setup.textContent = "全員の初期配置を待っています..."; } matsumotoRaidCoop.updateWaitBanner(); matsumotoRaidCoop.renderToolbar(); } return result; };',
+  'battle.render = function() { const result = matsumotoRaidCoop.originalRender.call(this); if (matsumotoRaidCoop.active) { const setup = document.getElementById("btn-setup-ready"); if (setup && this.phase === "setup" && this.localSetupReady) { setup.disabled = true; setup.textContent = matsumotoRaidCoop.fieldReadyAcknowledged ? "全員の初期配置を待っています..." : "ホストへ準備完了を送信中..."; } matsumotoRaidCoop.updateWaitBanner(); matsumotoRaidCoop.renderToolbar(); } return result; };',
   '',
   'const previousRaidGuestChat = matsumotoRaidCoop.handleGuestPacket.bind(matsumotoRaidCoop);',
   'matsumotoRaidCoop.handleGuestPacket = function(message) { if (message?.type === "RAID_COOP_CHAT") { this.appendChat(message.message); return; } return previousRaidGuestChat(message); };'
@@ -678,6 +747,9 @@ const RUNTIME_HELPERS =
   "const VALID_ACTION_TIMES = " + JSON.stringify(VALID_ACTION_TIMES) + ";\n\n" +
   calculateRaidBossHp.toString() + "\n\n" +
   createRaidCoopState.toString() + "\n\n" +
+  shuffleRaidPlayerIds.toString() + "\n\n" +
+  beginRaidCoopPlayerRound.toString() + "\n\n" +
+  completeRaidCoopFieldSetup.toString() + "\n\n" +
   advanceRaidCoopTurn.toString() + "\n\n" +
   advanceRaidCoopRound.toString() + "\n\n" +
   activateRaidLocalBattleState.toString() + "\n\n" +
