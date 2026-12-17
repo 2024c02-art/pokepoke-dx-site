@@ -571,7 +571,7 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   assert.equal(dispatchP.supporterUsed,true,printId+' must count as the turn Supporter');
  }else if(kind==='iono'){
   assert.deepEqual(dispatchP.hand,['one'],printId+' must redraw the player hand size after returning the hand to the deck');
-  assert.deepEqual(dispatchP.deck,['two','three','own-held'],printId+' must return the player's remaining hand card to their deck');
+  assert.deepEqual(dispatchP.deck,['two','three','own-held'],printId+' must return the remaining own hand card to the deck');
   assert.deepEqual(dispatchO.hand,['oppDeck','opp-held-a'],printId+' must redraw the opponent hand size as well');
   assert.deepEqual(dispatchO.deck,['opp-held-b'],printId+' must return the opponent hand before drawing');
   assert.deepEqual(dispatchP.discard,[printId],printId+' exact Iono print must be consumed');
