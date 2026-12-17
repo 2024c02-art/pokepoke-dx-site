@@ -149,7 +149,7 @@ function extract(name,start,end,globals=['CARD_MAP','getCardDisplayName','sound'
  const a=html.indexOf(start);assert.ok(a>=0,'missing method '+name);
  const b=html.indexOf(end,a+start.length);assert.ok(b>a,'missing end for '+name);
  const method=html.slice(a,b).trim();
- const values={CARD_MAP,getCardDisplayName:getName,sound,ui,escapeHtml,onlineLobby,isRareCandyCard:card=>card?.playableEffectCardId==='t_rare_candy'||['A4b-314','A4b-315','A4b-379'].includes(card?.id),CARD_DATA_SUPPLEMENT:{sourceCodes:[],gameplayLoaded:new Set()},TYPE_META:{},renderTypeBadgeSvg:()=>'',battleVfx:{triggerBurst(){}}};
+ const values={CARD_MAP,getCardDisplayName:getName,sound,ui,escapeHtml,onlineLobby,isRareCandyCard:card=>card?.playableEffectCardId==='t_rare_candy'||['A4b-314','A4b-315','A4b-379'].includes(card?.id),getRareCandyPreloadSetCodes:()=>[],CARD_DATA_SUPPLEMENT:{sourceCodes:[],gameplayLoaded:new Set()},TYPE_META:{},renderTypeBadgeSvg:()=>'',battleVfx:{triggerBurst(){}}};
  return new Function(...globals,'return ({'+method+'}).'+name+';')(...globals.map(key=>values[key]));
 }
 function commonBattle(p,o){
@@ -476,7 +476,7 @@ const execTrainerForExactPrint=extract(
  'execTrainer',
  '      async execTrainer(side, hIdx) {',
  '\n      resolveIlima(',
- ['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby','isRareCandyCard','CARD_DATA_SUPPLEMENT','TYPE_META','renderTypeBadgeSvg','battleVfx']
+ ['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby','isRareCandyCard','getRareCandyPreloadSetCodes','CARD_DATA_SUPPLEMENT','TYPE_META','renderTypeBadgeSvg','battleVfx']
 );
 const exactPrintDispatchCases=[
  ['A4-151','t_a4_elemental_switch','item'],
