@@ -4582,6 +4582,120 @@
         "reviewedBehavior": "The A4b-379 Crown Rare print is mapped separately to the shared Rare Candy resolver. Its exact card face and Japanese text are checked independently; the rare styling does not change its battle effect."
       },
       "alternateOf": "A4B-314"
+    },
+    {
+      "printId": "A4B-332",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_kotone",
+      "coveredEffects": [
+        "exact-print: A4b-332 Japanese card face/name/print number/Supporter subtype/effect visually checked individually",
+        "reprint: exact Kotone effect text checked against A4-157; A4b-333 checked as its own print",
+        "trainer:supporter: switch only a damaged own Active Pokémon with a selected Benched Pokémon without retreating",
+        "runtime: exact A4b-332 print ID dispatches through the production Kotone resolver"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4b_Deluxe_Pack_ex/ja_JP/A4b_332_Lyra.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-332",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/332-lyra",
+        "sourceNote": "The complete A4b-332 Japanese card face was individually opened and checked for its own print number, Kotone name, Supporter heading, and printed effect. The card image and record pages are community-maintained card-database mirrors, not represented as an official Pokémon-hosted page.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs (existing production Kotone resolver), functions/card-verification-playability.mjs (exact A4b-332 mapping), tests/a4-trainer-effects-runtime-regression.js",
+        "reviewedBehavior": "The production resolver only permits use when the own Active Pokémon has damage, then promotes a selected Benched Pokémon without paying a Retreat cost. The exact A4b-332 ID is directly dispatched through the production execTrainer method."
+      },
+      "alternateOf": "A4-157"
+    },
+    {
+      "printId": "A4B-333",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_kotone",
+      "coveredEffects": [
+        "exact-print: A4b-333 Japanese card face/name/print number/Supporter subtype/effect visually checked individually",
+        "alternate-print: same printed Kotone effect as A4b-332 and A4-157, with its own exact image and record",
+        "trainer:supporter: switch only a damaged own Active Pokémon with a selected Benched Pokémon without retreating",
+        "runtime: exact A4b-333 print ID dispatches through the production Kotone resolver"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4b_Deluxe_Pack_ex/ja_JP/A4b_333_Lyra.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-333",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/333-lyra",
+        "sourceNote": "The complete A4b-333 Japanese card face was individually opened and checked for its own print number, Kotone name, Supporter heading, and printed effect. The card image and record pages are community-maintained card-database mirrors, not represented as an official Pokémon-hosted page.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs (shared production Kotone resolver), functions/card-verification-playability.mjs (exact A4b-333 mapping), tests/a4-trainer-effects-runtime-regression.js",
+        "reviewedBehavior": "A4b-333 has its own print-specific Japanese text and evidence, a direct exact-ID production dispatch case, and a separate cross-print text match. The shared handler requires the own Active Pokémon to be damaged and switches to a selected Benched Pokémon without Retreat."
+      },
+      "alternateOf": "A4B-332"
+    },
+    {
+      "printId": "A4B-336",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_silver",
+      "coveredEffects": [
+        "exact-print: A4b-336 Japanese card face/name/print number/Supporter subtype/effect visually checked individually",
+        "reprint: exact Silver effect text checked against A4-158; A4b-337 checked as its own print",
+        "trainer:supporter: reveal the opponent's whole hand, choose one Supporter, and shuffle it into the opponent's deck",
+        "online: Silver choice is sent back to the opponent hand owner and acknowledged after the chosen Supporter is shuffled",
+        "runtime: exact A4b-336 print ID dispatches through the production Silver resolver"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4b_Deluxe_Pack_ex/ja_JP/A4b_336_Silver.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-336",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/336-silver",
+        "sourceNote": "The complete A4b-336 Japanese card face was individually opened and checked for its own print number, Silver name, Supporter heading, and printed effect. The card image and record pages are community-maintained card-database mirrors, not represented as an official Pokémon-hosted page.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs (existing production Silver resolver), functions/card-verification-playability.mjs (exact A4b-336 mapping), tests/a4-trainer-effects-runtime-regression.js",
+        "reviewedBehavior": "The production resolver reveals the opponent's full hand, permits selection of a Supporter only, removes it and shuffles it into the opponent's deck. The regression also exercises the P2P reveal/select/discard acknowledgement path; A4b-336 is dispatched via its own exact print ID."
+      },
+      "alternateOf": "A4-158"
+    },
+    {
+      "printId": "A4B-337",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_silver",
+      "coveredEffects": [
+        "exact-print: A4b-337 Japanese card face/name/print number/Supporter subtype/effect visually checked individually",
+        "alternate-print: same printed Silver effect as A4b-336 and A4-158, with its own exact image and record",
+        "trainer:supporter: reveal the opponent's whole hand, choose one Supporter, and shuffle it into the opponent's deck",
+        "online: Silver choice is sent back to the opponent hand owner and acknowledged after the chosen Supporter is shuffled",
+        "runtime: exact A4b-337 print ID dispatches through the production Silver resolver"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4b_Deluxe_Pack_ex/ja_JP/A4b_337_Silver.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-337",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/337-silver",
+        "sourceNote": "The complete A4b-337 Japanese card face was individually opened and checked for its own print number, Silver name, Supporter heading, and printed effect. The card image and record pages are community-maintained card-database mirrors, not represented as an official Pokémon-hosted page.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs (shared production Silver resolver), functions/card-verification-playability.mjs (exact A4b-337 mapping), tests/a4-trainer-effects-runtime-regression.js",
+        "reviewedBehavior": "A4b-337 has its own print-specific Japanese text and evidence, a direct exact-ID production dispatch case, and a separate cross-print text match. The shared handler reveals the opponent's whole hand, limits selection to a Supporter, shuffles the selected Supporter into the opponent deck, and sends an acknowledgement in online battles."
+      },
+      "alternateOf": "A4B-336"
     }
   ]
 }
