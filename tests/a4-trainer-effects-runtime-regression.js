@@ -608,7 +608,7 @@ for(const printId of ['A4b-338','A4b-339']){
    beginRemoteChoiceWait(kind){this.remoteChoiceWaitingFor=kind;},syncToPeer(){this.syncedToPeer=true;}
   });
   await execTrainerForExactPrint.call(onlineBattle,'player',0);
-  assert.deepEqual(onlineMessages,[{type:'REMOTE_EFFECT',effect:'sabrina'}],printId+' must request the opponent's choice online');
+  assert.deepEqual(onlineMessages,[{type:'REMOTE_EFFECT',effect:'sabrina'}],printId + " must request the opponent's choice online");
   assert.equal(onlineBattle.remoteChoiceWaitingFor,'sabrina',printId+' must wait for the opponent selection');
   assert.equal(onlineBattle.syncedToPeer,true,printId+' must synchronize before waiting');
   assert.deepEqual(own.hand,[],printId+' online use must consume the exact print');
