@@ -27,7 +27,7 @@ const reviewedPrints = {
   },
   'A4b-311': {
     name: 'エレメンタルつけかえ',
-    effect: elementalText,
+    effect: elementalText, subtype: 'グッズ',
     image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/311/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/311-elemental-switch'
   },
@@ -39,16 +39,16 @@ const reviewedPrints = {
   },
   'A4b-315': {
     name: 'ふしぎなアメ',
-    effect: rareCandyText,
+    effect: rareCandyText, subtype: 'グッズ',
     image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/315/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/315-rare-candy'
   },
   'A4b-379': {
     name: 'ふしぎなアメ',
-    effect: rareCandyText,
+    effect: rareCandyText, subtype: 'グッズ',
     image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/379/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/379-rare-candy'
-  }
+  },
   'A4b-332': {
     name: 'コトネ', effect: 'ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。',
     subtype: 'サポート', image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/332/high.webp',
