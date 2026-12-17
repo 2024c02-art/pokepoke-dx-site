@@ -326,7 +326,7 @@
     "stage": "Stage 1",
     "evolvesFrom": "Abra",
     "health": 80,
-    "retreat": 1,
+    "retreat": 2,
     "weakness": "Darkness",
     "ex": false,
     "ability": {
