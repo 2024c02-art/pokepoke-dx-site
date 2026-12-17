@@ -165,6 +165,15 @@ assert.equal(elemental.call(switchBattle,'player',0,0,0),true);
 assert.deepEqual(switchBoard.active.energies,['Colorless','Fire']);
 assert.deepEqual(switchBoard.bench[0].energies,['Water']);
 assert.deepEqual(switchBoard.discard,['A4-151']);
+for (const printId of ['A4b-310', 'A4b-311']) {
+ const board={hand:[printId],discard:[],active:{cardId:'firemon',energies:['Colorless']},
+  bench:[{cardId:'watermon',energies:['Fire','Water']}]};
+ const battle=commonBattle(board,{});
+ assert.equal(elemental.call(battle,'player',0,0,0),true,printId+' must use the actual Elemental Switch resolver');
+ assert.deepEqual(board.active.energies,['Colorless','Fire'],printId+' must move one eligible Energy to the Active Pokémon');
+ assert.deepEqual(board.bench[0].energies,['Water'],printId+' must preserve the unselected Energy');
+ assert.deepEqual(board.discard,[printId],printId+' exact print ID must be discarded after use');
+}
 const sprinkler=extract('resolveA4SquirtleSprinkler','      resolveA4SquirtleSprinkler(','\n      resolveA4TrainerSupporter(');
 const sprinklerBoard={hand:['A4-152'],discard:[],active:{cardId:'firemon',energies:[]},bench:[]};
 const sprinklerBattle=commonBattle(sprinklerBoard,{active:{cardId:'firemon',energies:['Fire','Water']},bench:[],hand:[],deck:[],discard:[]});
