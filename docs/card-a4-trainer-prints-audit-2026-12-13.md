@@ -128,3 +128,13 @@ Do not add these 17 IDs to `docs/card-battle-regression-coverage.json` until exa
 - A4b-314, A4b-315, and the Crown Rare A4b-379 are each mapped to the existing Rare Candy resolver. The regression covers print-ID recognition and production target-selector opening; the existing Rare Candy resolver retains the timing and matching evolution-line rules.
 - The image service and Japanese detail pages are community-maintained game-card mirrors. The full card-face assets were inspected, but the metadata pages are not represented as official Pokémon-hosted sources. Per-print source notes preserve that provenance.
 - These five entries are submitted to the strict three-gate audit. They count as complete only when same-commit CI confirms Japanese detail coverage, exact Trainer runtime mapping, and the referenced regression tests.
+
+
+## A4B Kotone and Silver exact-print continuation — 2026-12-17
+
+- Individually opened and checked the Japanese card faces for **A4b-332, A4b-333, A4b-336, and A4b-337**. Each print was checked separately for its number, card name, Supporter heading, and printed effect.
+- **A4b-332/A4b-333 — コトネ:** both print faces carry the effect to switch a damaged own Active Pokémon with a Benched Pokémon. Each print has its own identity record, card-face image, exact print-to-handler mapping, Japanese effect field, and direct production execTrainer regression. Their effect text was checked against A4-157.
+- **A4b-336/A4b-337 — シルバー:** both print faces carry the effect to reveal the opponent's hand, select one Supporter, and return it to the opponent's deck. Each print has its own identity record, card-face image, exact print-to-handler mapping, Japanese effect field, and direct production execTrainer regression. Their effect text was checked against A4-158. Existing production tests cover both local selection and the online reveal/selection/acknowledgement protocol.
+- The face image URLs and independent Japanese card-reference URLs are recorded separately in each A4B-332, A4B-333, A4B-336, and A4B-337 coverage-manifest entry.
+- Provenance note: the images are reproductions served through a community-maintained card database, and the metadata pages are community-maintained mirrors. They are not described as official Pokémon-hosted references. Exact printed Japanese card faces were visually checked; the source limitation is retained in the manifest.
+- These four print IDs are proposed for strict three-gate certification only after same-commit CI confirms the exact-print detail checks, production effect mapping, direct print-ID battle regressions, and strict complete-pass audit.
