@@ -128,3 +128,13 @@ Do not add these 17 IDs to `docs/card-battle-regression-coverage.json` until exa
 - A4b-314, A4b-315, and the Crown Rare A4b-379 are each mapped to the existing Rare Candy resolver. The regression covers print-ID recognition and production target-selector opening; the existing Rare Candy resolver retains the timing and matching evolution-line rules.
 - The image service and Japanese detail pages are community-maintained game-card mirrors. The full card-face assets were inspected, but the metadata pages are not represented as official Pokémon-hosted sources. Per-print source notes preserve that provenance.
 - These five entries are submitted to the strict three-gate audit. They count as complete only when same-commit CI confirms Japanese detail coverage, exact Trainer runtime mapping, and the referenced regression tests.
+
+
+## A4B Kotone / Silver exact Supporter prints — certified (2026-12-17)
+
+- **A4B-332 / A4B-333 コトネ**: each print's card face, Japanese name, Supporter subtype and wording were checked independently. Both print IDs are mapped to the existing A4 Kotone handler because the printed effect matches A4-157.
+- **A4B-336 / A4B-337 シルバー**: each print's card face, Japanese name, Supporter subtype and wording were checked independently. Both print IDs are mapped to the existing A4 Silver handler because the printed effect matches A4-158.
+- All four exact IDs pass production execTrainer dispatch tests and their Japanese print-specific effect text is compared directly with its base print. Existing Kotone Active/Bench replacement and Silver opponent-hand Supporter selection/deck-return resolver regressions remain in the suite.
+- Same-commit CI run **49978399646** passed all 282 scanned test files, static HTML generation, Japanese card-detail audit, card-effect support audit, and strict three-gate audit. The four manifest records each passed all three strict gates.
+- Strict complete-pass total after this batch: **166 / 3,882 (4.28%)**. Japanese Trainer effect-text field coverage: **161 complete / 163 gaps**. Exact A4/A4A/A4B Trainer runtime audit: **34 / 34 ready**.
+- Source pages and images are community-maintained game-card mirrors; they are retained as per-print evidence but are not described as official Pokémon-hosted endpoints.

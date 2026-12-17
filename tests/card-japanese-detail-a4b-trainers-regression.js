@@ -21,35 +21,56 @@ const rareCandyText = '自分の手札から2進化ポケモンを1枚選び、�
 const reviewedPrints = {
   'A4b-310': {
     name: 'エレメンタルつけかえ',
-    effect: elementalText,
+    effect: elementalText, subtype: 'グッズ',
     image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/310/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/310-elemental-switch'
   },
   'A4b-311': {
     name: 'エレメンタルつけかえ',
-    effect: elementalText,
+    effect: elementalText, subtype: 'グッズ',
     image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/311/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/311-elemental-switch'
   },
   'A4b-314': {
     name: 'ふしぎなアメ',
-    effect: rareCandyText,
+    effect: rareCandyText, subtype: 'グッズ',
     image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/314/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/314-rare-candy'
   },
   'A4b-315': {
     name: 'ふしぎなアメ',
-    effect: rareCandyText,
+    effect: rareCandyText, subtype: 'グッズ',
     image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/315/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/315-rare-candy'
   },
   'A4b-379': {
     name: 'ふしぎなアメ',
-    effect: rareCandyText,
+    effect: rareCandyText, subtype: 'グッズ',
     image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/379/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/379-rare-candy'
+  },
+  'A4b-332': {
+    name: 'コトネ', effect: 'ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。',
+    subtype: 'サポート', image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/332/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/332-lyra'
+  },
+  'A4b-333': {
+    name: 'コトネ', effect: 'ダメージを受けている自分のバトルポケモンを、ベンチポケモンと入れ替える。',
+    subtype: 'サポート', image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/333/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/333-lyra'
+  },
+  'A4b-336': {
+    name: 'シルバー', effect: '相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。',
+    subtype: 'サポート', image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/336/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/336-silver'
+  },
+  'A4b-337': {
+    name: 'シルバー', effect: '相手の手札のオモテをすべて見て、その中からサポートを1枚選び、山札にもどす。',
+    subtype: 'サポート', image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/337/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/337-silver'
   }
 };
+
 
 for (const [id, expected] of Object.entries(reviewedPrints)) {
   const detail = raw[id];
@@ -57,7 +78,7 @@ for (const [id, expected] of Object.entries(reviewedPrints)) {
   assert.equal(detail.id, id, id + ' embedded record must preserve its own physical print ID');
   assert.equal(detail.identityVerified, true, id + ' identity must be marked as exact-print verified');
   assert.equal(detail.nameJa, expected.name, id + ' Japanese card name must match the card face');
-  assert.equal(detail.trainerTypeJa, 'グッズ', id + ' must retain the printed Goods subtype');
+  assert.equal(detail.trainerTypeJa, expected.subtype, id + ' must retain the printed Trainer subtype');
   assert.equal(detail.cardEffectAvailable, true, id + ' must declare a readable card effect');
   assert.equal(detail.sourceUrl, 'https://www.pokemontcgpocket.app/ja/card/' + id,
     id + ' must retain its own Japanese print record URL');
@@ -90,6 +111,10 @@ for (const id of ['A4b-314', 'A4b-315', 'A4b-379']) {
   assert.equal(patchedDetails[id].cardEffectText, patchedDetails['A3-144'].cardEffectText,
     id + ' Rare Candy text must match the already-audited A3-144 effect');
 }
+for (const [id, base] of [['A4b-332','A4-157'],['A4b-333','A4-157'],['A4b-336','A4-158'],['A4b-337','A4-158']]) {
+  assert.equal(patchedDetails[id].cardEffectText, patchedDetails[base].cardEffectText,
+    id + ' exact Supporter text must match its previously audited base effect');
+}
 
 const patchedHtml = patchJapaneseCardDetailFields(html);
 assert.notEqual(patchedHtml, html, 'A4B exact Trainer card-detail patches must apply to the production HTML');
@@ -97,8 +122,8 @@ assert.equal(patchJapaneseCardDetailFields(patchedHtml), patchedHtml,
   'A4B Japanese Trainer detail patch must be idempotent');
 
 const conflicting = JSON.parse(JSON.stringify(raw));
-conflicting['A4b-315'].cardEffectText = '効果の異なる誤ったテキスト';
-assert.throws(() => applyJapaneseCardDetailFieldPatches(conflicting), /conflicting Trainer effect text for A4b-315/,
+conflicting['A4b-333'].cardEffectText = '効果の異なる誤ったテキスト';
+assert.throws(() => applyJapaneseCardDetailFieldPatches(conflicting), /conflicting Trainer effect text for A4b-333/,
   'an exact-print Japanese effect contradiction must block the patch instead of being overwritten');
 
 console.log('A4B Trainer exact-print Japanese details, face references, alternate effect matches, and conflict guards passed.');
