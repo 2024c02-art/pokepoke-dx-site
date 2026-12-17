@@ -138,3 +138,13 @@ Do not add these 17 IDs to `docs/card-battle-regression-coverage.json` until exa
 - Same-commit CI run **49978399646** passed all 282 scanned test files, static HTML generation, Japanese card-detail audit, card-effect support audit, and strict three-gate audit. The four manifest records each passed all three strict gates.
 - Strict complete-pass total after this batch: **166 / 3,882 (4.28%)**. Japanese Trainer effect-text field coverage: **161 complete / 163 gaps**. Exact A4/A4A/A4B Trainer runtime audit: **34 / 34 ready**.
 - Source pages and images are community-maintained game-card mirrors; they are retained as per-print evidence but are not described as official Pokémon-hosted endpoints.
+
+
+## A4B Sabrina exact Supporter prints — 2026-12-17
+
+- Individually opened the Japanese game-hosted card faces for **A4b-338** and **A4b-339**. Both show ナツメ, Supporter, illustrator Yuu Nishida, and the printed instruction: 「相手のバトルポケモンをベンチポケモンと入れ替える。[バトル場に出すポケモンは相手が選ぶ。]」. A4b-339 is the parallel-foil print; it has its own image URL and card record.
+- Cross-referenced the exact-print Japanese records for A4b-338 and A4b-339, and confirmed that both are Sabrina/Natsume versions of the existing A1-225/A1-272 Supporter effect. The two A4B IDs are separate catalogue print identities and are not combined for certification.
+- Both exact IDs map to the existing production `t_sabrina` handler in `functions/card-verification-playability.mjs`; no new gameplay implementation was necessary. The existing `execTrainer` branch lets the opponent choose their own new Active Pokémon, using `chooseOwnActiveIndex` against CPU and a `REMOTE_EFFECT: sabrina` handoff online. `resolveSabrina` performs the Active/Bench swap and clears the old Active's special condition.
+- Added exact print-ID dispatch cases for both A4B records, a direct regression for the real `resolveSabrina` method, and a P2P handoff check for each exact print. The per-print manifest entries preserve the individual card-face image, exact Japanese record page, independent Japanese cross-reference and provenance note.
+- Provenance: the Japanese record pages are community-maintained card databases. The game-hosted card-face images were inspected directly; the text-record pages are not described as official Pokémon-hosted metadata sources.
+- Both prints are proposed for strict three-gate certification only after the same-commit regression suite, Japanese detail audit, effect-support audit, and strict complete-pass audit succeed.

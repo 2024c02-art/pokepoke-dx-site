@@ -20,12 +20,13 @@ const trainerPrints=[
  ['A4b-310','t_a4_elemental_switch'],['A4b-311','t_a4_elemental_switch'],
  ['A4b-332','t_a4_kotone'],['A4b-333','t_a4_kotone'],
  ['A4b-336','t_a4_silver'],['A4b-337','t_a4_silver'],
+ ['A4b-338','t_sabrina'],['A4b-339','t_sabrina'],
  ['A4b-314','t_rare_candy'],['A4b-315','t_rare_candy'],['A4b-379','t_rare_candy']
 ];
 for(const [id,handler] of trainerPrints){
  assert.ok(unlockHtml.includes("'" + id + "':'" + handler + "'"),id+' must unlock only through its exact A4 handler');
 }
-const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-332','A4b-333','A4b-336','A4b-337','A4b-314','A4b-315','A4b-379'];
+const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-332','A4b-333','A4b-336','A4b-337','A4b-338','A4b-339','A4b-314','A4b-315','A4b-379'];
 for(const id of japaneseTrainerPrintIds){
  const detail=japaneseCardDetailFieldPatches[id];
  assert.ok(detail?.nameJa&&detail?.trainerTypeJa&&detail?.cardEffectAvailable===true&&detail?.cardEffectText,
@@ -36,7 +37,7 @@ assert.equal(japaneseCardDetailFieldPatches['A4-154'].cardEffectText,
  'A4-154 Dark Pendant must preserve the printed reveal-and-shuffle wording');
 
 const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161'],['A4a-083','A4a-069'],['A4a-084','A4a-070'],['A4a-085','A4a-071'],
- ['A4b-311','A4b-310'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
+ ['A4b-311','A4b-310'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-339','A4b-338'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
 for(const [alternate,base] of alternatePrintPairs){
  assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
   alternate+' must retain the same printed effect as its matching base Trainer');
@@ -121,6 +122,8 @@ const CARD_MAP={
  'A4b-333':{id:'A4b-333',name:'コトネ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_kotone'},
  'A4b-336':{id:'A4b-336',name:'シルバー',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_silver'},
  'A4b-337':{id:'A4b-337',name:'シルバー',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_silver'},
+ 'A4b-338':{id:'A4b-338',name:'ナツメ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_sabrina'},
+ 'A4b-339':{id:'A4b-339',name:'ナツメ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_sabrina'},
  'A4b-314':{id:'A4b-314',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-315':{id:'A4b-315',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-379':{id:'A4b-379',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
@@ -516,6 +519,8 @@ const exactPrintDispatchCases=[
  ['A4b-333','t_a4_kotone','supporter'],
  ['A4b-336','t_a4_silver','supporter'],
  ['A4b-337','t_a4_silver','supporter'],
+ ['A4b-338','t_sabrina','sabrina'],
+ ['A4b-339','t_sabrina','sabrina'],
  ['A4b-314','t_rare_candy','rareCandy'],
  ['A4b-315','t_rare_candy','rareCandy'],
  ['A4b-379','t_rare_candy','rareCandy']
@@ -531,7 +536,7 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
     :{cardId:'firemon',hp:100,maxHp:100,energies:[],tool:null})
   : {cardId:'firemon',hp:40,maxHp:100,energies:[],tool:null};
  const dispatchP={active:ownPokemon,bench:[{cardId:'watermon',hp:60,maxHp:60,energies:['Fire'],tool:null}],hand:[printId],discard:[],deck:['one','two','three'],points:0,supporterUsed:false};
- const dispatchO={active:{cardId:'firemon',hp:100,maxHp:100,energies:['Fire','Water'],tool:null},bench:[],hand:['supportInHand'],discard:[],deck:['oppDeck'],points:0};
+ const dispatchO={active:{cardId:'firemon',hp:100,maxHp:100,energies:['Fire','Water'],tool:null},bench:kind==='sabrina'?[{cardId:'watermon',hp:60,maxHp:60,energies:[],tool:null}]:[],hand:['supportInHand'],discard:[],deck:['oppDeck'],points:0};
  const dispatched=[];
  const dispatchBattle=commonBattle(dispatchP,dispatchO);
  Object.assign(dispatchBattle,{
@@ -540,6 +545,8 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   resolveA4SquirtleSprinkler(){dispatched.push('resolveA4SquirtleSprinkler');return true;},
   resolveA4TrainerSupporter(side,effectId){dispatched.push(effectId);return true;},
   resolveA4aTrainerSupporter(side,effectId){dispatched.push(effectId);return true;},
+  chooseOwnActiveIndex(side){dispatched.push('chooseOwnActiveIndex:'+side);return 0;},
+  resolveSabrina(side,index){dispatched.push('resolveSabrina:'+side+':'+index);return true;},
   getRareCandyOptions(){return [{evoCardId:'firemon',z:'bench',i:0,baseId:'watermon'}];},
   playPokemonTool:playTool,render(){},isOnlineP2P:false
  });
@@ -553,6 +560,11 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   assert.deepEqual(dispatchP.hand,[printId],printId+' must remain in hand until the selected evolution is confirmed');
   assert.match(ui.lastModal?.title||'',/ふしぎなアメ/,printId+' must display the Rare Candy selection modal');
   assert.equal(ui.lastModal?.required,true,printId+' must require a valid evolution target');
+ }else if(kind==='sabrina'){
+  assert.deepEqual(dispatched,['chooseOwnActiveIndex:opp','resolveSabrina:opp:0'],printId+' must route through the Sabrina effect and let the opponent choose a new Active Pokémon');
+  assert.deepEqual(dispatchP.hand,[],printId+' must consume the played Trainer');
+  assert.deepEqual(dispatchP.discard,[printId],printId+' must discard its own exact print ID');
+  assert.equal(dispatchP.supporterUsed,true,printId+' must count as the turn Supporter');
  }else if(kind==='tool'){
   assert.ok(ui.lastModal?.body?.includes('playPokemonTool'),printId+' must expose the production Tool attachment selector');
   assert.equal(dispatchBattle.playPokemonTool('player',0,'active',0),true,printId+' must attach through the production Tool resolver');
@@ -563,5 +575,47 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
  }
 }
 
-console.log('A4/A4A/A4B Trainer runtime, exact base/alternate print dispatches, and battle effect regressions passed.');
+// Verify the actual production Sabrina Active/Bench replacement method.
+const resolveSabrina=extract(
+ 'resolveSabrina',
+ '      resolveSabrina(victimSide, benchIndex) {',
+ '\n\n      // CPU picks its own new Active after being switched out'
+);
+const sabrinaOldActive={cardId:'firemon',hp:20,maxHp:100,status:'Asleep',statusUntilTurn:9,statusEffects:['Poisoned','Burned'],energies:['Fire'],tool:null};
+const sabrinaBenchFirst={cardId:'watermon',hp:60,maxHp:60,status:null,statusEffects:[],energies:[],tool:null};
+const sabrinaBenchChosen={cardId:'darkmon',hp:70,maxHp:100,status:'Confused',statusUntilTurn:8,statusEffects:[],energies:['Darkness'],tool:null};
+const sabrinaVictim={active:sabrinaOldActive,bench:[sabrinaBenchFirst,sabrinaBenchChosen]};
+const sabrinaBattle=commonBattle({active:{cardId:'othermon'},bench:[]},sabrinaVictim);
+assert.equal(resolveSabrina.call(sabrinaBattle,'opp',1),true,'Sabrina must resolve after the opponent selects a Benched Pokémon');
+assert.equal(sabrinaVictim.active,sabrinaBenchChosen,'the opponent-selected Benched Pokémon must become Active');
+assert.equal(sabrinaVictim.bench[1],sabrinaOldActive,'the former Active Pokémon must return to the same Bench slot');
+assert.equal(sabrinaVictim.bench[0],sabrinaBenchFirst,'the unselected Bench Pokémon must remain unchanged');
+assert.equal(sabrinaVictim.active.movedToActiveTurn,sabrinaBattle.turn,'the promoted Pokémon must receive the Active-switch turn marker');
+assert.equal(sabrinaOldActive.status,null,'the former Active Special Condition must clear');
+assert.deepEqual(sabrinaOldActive.statusEffects,[],'the former Active status-effect list must clear');
+assert.equal(resolveSabrina.call(sabrinaBattle,'opp',99),false,'an invalid Bench choice must be rejected');
+
+for(const printId of ['A4b-338','A4b-339']){
+ const onlineMessages=[];
+ const originalSend=onlineLobby.conn.send;
+ onlineLobby.conn.send=message=>onlineMessages.push(message);
+ try{
+  const own={active:{cardId:'othermon',hp:60,maxHp:60,energies:[]},bench:[],hand:[printId],discard:[],deck:[],points:0};
+  const foe={active:{cardId:'firemon',hp:100,maxHp:100,energies:[]},bench:[{cardId:'watermon',hp:60,maxHp:60,energies:[]}],hand:['supportInHand'],discard:[],deck:[],points:0};
+  const onlineBattle=commonBattle(own,foe);
+  Object.assign(onlineBattle,{
+   isOnlineP2P:true,currentSide:'player',canUseSupporter(){return true;},
+   beginRemoteChoiceWait(kind){this.remoteChoiceWaitingFor=kind;},syncToPeer(){this.syncedToPeer=true;}
+  });
+  await execTrainerForExactPrint.call(onlineBattle,'player',0);
+  assert.deepEqual(onlineMessages,[{type:'REMOTE_EFFECT',effect:'sabrina'}],printId + " must request the opponent's choice online");
+  assert.equal(onlineBattle.remoteChoiceWaitingFor,'sabrina',printId+' must wait for the opponent selection');
+  assert.equal(onlineBattle.syncedToPeer,true,printId+' must synchronize before waiting');
+  assert.deepEqual(own.hand,[],printId+' online use must consume the exact print');
+  assert.deepEqual(own.discard,[printId],printId+' online use must discard its exact print ID');
+  assert.equal(foe.active.cardId,'firemon',printId+' sender must not pick the opponent replacement');
+ }finally{onlineLobby.conn.send=originalSend;}
+}
+
+console.log('A4/A4A/A4B Trainer runtime, exact print dispatches, Sabrina opponent-choice flow, and battle regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
