@@ -63,6 +63,14 @@ const assert = require('node:assert/strict');
     [rampardosId]: rampardos
   };
   const CARDS = [dratini, dragonite, candy, unrelatedBasic, skullFossil, cranidos, rampardos];
+  for (const printId of ['A4b-314', 'A4b-315', 'A4b-379']) {
+    const id = 'catalog_' + printId;
+    CARD_MAP[id] = {
+      id, catalogKey: printId, name: 'ふしぎなアメ', jpName: 'ふしぎなアメ',
+      category: 'Trainer', subType: 'Item', playableEffectCardId: 't_rare_candy'
+    };
+    CARDS.push(CARD_MAP[id]);
+  }
   const helpers = new Function('CARD_MAP',
     runtimeHtml.slice(start, end) +
     '; return { getCardEvolutionNameAliases, isEvolutionFrom, isKnownRareCandyLine, isRareCandyCard, getRareCandyStage, isRareCandyBasicTarget, getRareCandyPreloadSetCodes };'
@@ -77,8 +85,15 @@ const assert = require('node:assert/strict');
     'catalogue Rare Candy A3-144 must be identified through its Japanese print detail');
   assert.equal(helpers.isRareCandyCard({ id: 'catalog_A4b_314', catalogKey: 'A4b-314' }), true,
     'alternate Rare Candy print A4b-314 must be recognized by print ID');
+  assert.equal(helpers.isRareCandyCard({ id: 'catalog_A4b_315', catalogKey: 'A4b-315' }), true,
+    'alternate Rare Candy print A4b-315 must be recognized by print ID');
   assert.equal(helpers.isRareCandyCard({ id: 'catalog_A4b_379', jpDetail: { nameJa: 'ふしぎなアメ' } }), true,
     'alternate Rare Candy print A4b-379 must be recognized by Japanese detail');
+  for (const printId of ['A4b-314', 'A4b-315', 'A4b-379']) {
+    assert.equal(helpers.isRareCandyCard({ id: 'catalog_' + printId, catalogKey: printId,
+      playableEffectCardId: 't_rare_candy' }), true,
+      printId + ' exact-print alias must be accepted by the shared Rare Candy resolver');
+  }
   assert.equal(helpers.isRareCandyCard({ id: 'trainer_other', name: '博士の研究' }), false,
     'unrelated Trainers must not be treated as Rare Candy');
   assert.ok(runtimeHtml.includes('escapeHtml(JSON.stringify(o.evoCardId))'),
@@ -242,7 +257,34 @@ const assert = require('node:assert/strict');
   assert.deepEqual(fossilBoard.hand, [], 'Rampardos and Rare Candy must leave the hand');
   assert.deepEqual(fossilBoard.discard, [candyId], 'Rare Candy must be discarded after a successful evolution');
 
-  console.log('All Rare Candy / Dragonite / Skull Fossil-Rampardos runtime regressions passed.');
+  for (const printId of ['A4b-314', 'A4b-315', 'A4b-379']) {
+    const variantId = 'catalog_' + printId;
+    assert.equal(helpers.isRareCandyCard(CARD_MAP[variantId]), true,
+      printId + ' exact Trainer print must be recognized as Rare Candy');
+    const variantBoard = {
+      active: null,
+      bench: [{
+        cardId: dratiniId, hp: 60, maxHp: 80, turnPlayed: 0,
+        energies: [], under: [], status: null, statusEffects: [], temporaryFlags: {}
+      }],
+      hand: [dragoniteId, variantId],
+      discard: []
+    };
+    const variantBattle = Object.create(battle);
+    Object.assign(variantBattle, {
+      p: variantBoard, pendingRareCandy: false, actionLocked: false, renderCount: 0
+    });
+    assert.equal(resolveRareCandy.call(variantBattle, 'player', dragoniteId, 'bench', 0, variantId), true,
+      printId + ' must resolve through the real Rare Candy evolution transaction');
+    assert.equal(variantBoard.bench[0].cardId, dragoniteId,
+      printId + ' must evolve the Basic Pokémon directly into Dragonite');
+    assert.deepEqual(variantBoard.bench[0].under, [dratiniId],
+      printId + ' must retain the original Basic Pokémon in the evolution stack');
+    assert.deepEqual(variantBoard.hand, [], printId + ' and Dragonite must leave the hand after confirmation');
+    assert.deepEqual(variantBoard.discard, [variantId], printId + ' exact print must be the consumed Item');
+  }
+
+  console.log('All Rare Candy / Dragonite / Skull Fossil-Rampardos / A4B print runtime regressions passed.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;

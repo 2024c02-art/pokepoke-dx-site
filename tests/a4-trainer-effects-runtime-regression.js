@@ -16,12 +16,14 @@ const trainerPrints=[
  ['A4-198','t_a4_silver'],['A4-199','t_a4_fisherman'],['A4-200','t_a4_mikan'],['A4-201','t_a4_mountain_man'],
  ['A4a-067','t_a4a_water_boat'],['A4a-068','t_a4a_memory_light'],['A4a-069','t_a4a_akane'],
  ['A4a-070','t_a4a_traveling_merchant'],['A4a-071','t_a4a_morty'],['A4a-083','t_a4a_akane'],
- ['A4a-084','t_a4a_traveling_merchant'],['A4a-085','t_a4a_morty']
+ ['A4a-084','t_a4a_traveling_merchant'],['A4a-085','t_a4a_morty'],
+ ['A4b-310','t_a4_elemental_switch'],['A4b-311','t_a4_elemental_switch'],
+ ['A4b-314','t_rare_candy'],['A4b-315','t_rare_candy'],['A4b-379','t_rare_candy']
 ];
 for(const [id,handler] of trainerPrints){
  assert.ok(unlockHtml.includes("'" + id + "':'" + handler + "'"),id+' must unlock only through its exact A4 handler');
 }
-const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085'];
+const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-314','A4b-315','A4b-379'];
 for(const id of japaneseTrainerPrintIds){
  const detail=japaneseCardDetailFieldPatches[id];
  assert.ok(detail?.nameJa&&detail?.trainerTypeJa&&detail?.cardEffectAvailable===true&&detail?.cardEffectText,
@@ -31,7 +33,8 @@ assert.equal(japaneseCardDetailFieldPatches['A4-154'].cardEffectText,
  'このカードをつけている{D}ポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、相手の手札をランダムに1枚、オモテを見て、相手の山札にもどす。',
  'A4-154 Dark Pendant must preserve the printed reveal-and-shuffle wording');
 
-const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161'],['A4a-083','A4a-069'],['A4a-084','A4a-070'],['A4a-085','A4a-071']];
+const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161'],['A4a-083','A4a-069'],['A4a-084','A4a-070'],['A4a-085','A4a-071'],
+ ['A4b-311','A4b-310'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
 for(const [alternate,base] of alternatePrintPairs){
  assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
   alternate+' must retain the same printed effect as its matching base Trainer');
@@ -110,6 +113,11 @@ const CARD_MAP={
  'A4a-083':{id:'A4a-083',name:'アカネ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4a_akane'},
  'A4a-084':{id:'A4a-084',name:'旅の行商人',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4a_traveling_merchant'},
  'A4a-085':{id:'A4a-085',name:'マツバ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4a_morty'},
+ 'A4b-310':{id:'A4b-310',name:'エレメンタルつけかえ',category:'Trainer',subType:'Item',playableEffectCardId:'t_a4_elemental_switch'},
+ 'A4b-311':{id:'A4b-311',name:'エレメンタルつけかえ',category:'Trainer',subType:'Item',playableEffectCardId:'t_a4_elemental_switch'},
+ 'A4b-314':{id:'A4b-314',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
+ 'A4b-315':{id:'A4b-315',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
+ 'A4b-379':{id:'A4b-379',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'firemon':{id:'firemon',name:'ファイヤー',category:'Pokemon',type:'Fire',stage:'Basic',hp:100},
  'watermon':{id:'watermon',name:'ゼニガメ',category:'Pokemon',type:'Water',stage:'Basic',hp:60,retreat:1,attacks:[{name:'たいあたり',cost:['Colorless'],costComplete:true}]},
  'miltank':{id:'miltank',name:'ミルタンク',category:'Pokemon',type:'Colorless',stage:'Basic',hp:110,retreat:2,attacks:[]},
@@ -141,7 +149,7 @@ function extract(name,start,end,globals=['CARD_MAP','getCardDisplayName','sound'
  const a=html.indexOf(start);assert.ok(a>=0,'missing method '+name);
  const b=html.indexOf(end,a+start.length);assert.ok(b>a,'missing end for '+name);
  const method=html.slice(a,b).trim();
- const values={CARD_MAP,getCardDisplayName:getName,sound,ui,escapeHtml,onlineLobby,isRareCandyCard:()=>false,CARD_DATA_SUPPLEMENT:{sourceCodes:[],gameplayLoaded:new Set()},TYPE_META:{},renderTypeBadgeSvg:()=>'',battleVfx:{triggerBurst(){}}};
+ const values={CARD_MAP,getCardDisplayName:getName,sound,ui,escapeHtml,onlineLobby,isRareCandyCard:card=>card?.playableEffectCardId==='t_rare_candy'||['A4b-314','A4b-315','A4b-379'].includes(card?.id),getRareCandyPreloadSetCodes:()=>[],CARD_DATA_SUPPLEMENT:{sourceCodes:[],gameplayLoaded:new Set()},TYPE_META:{},renderTypeBadgeSvg:()=>'',battleVfx:{triggerBurst(){}}};
  return new Function(...globals,'return ({'+method+'}).'+name+';')(...globals.map(key=>values[key]));
 }
 function commonBattle(p,o){
@@ -157,6 +165,15 @@ assert.equal(elemental.call(switchBattle,'player',0,0,0),true);
 assert.deepEqual(switchBoard.active.energies,['Colorless','Fire']);
 assert.deepEqual(switchBoard.bench[0].energies,['Water']);
 assert.deepEqual(switchBoard.discard,['A4-151']);
+for (const printId of ['A4b-310', 'A4b-311']) {
+ const board={hand:[printId],discard:[],active:{cardId:'firemon',energies:['Colorless']},
+  bench:[{cardId:'watermon',energies:['Fire','Water']}]};
+ const battle=commonBattle(board,{});
+ assert.equal(elemental.call(battle,'player',0,0,0),true,printId+' must use the actual Elemental Switch resolver');
+ assert.deepEqual(board.active.energies,['Colorless','Fire'],printId+' must move one eligible Energy to the Active Pokémon');
+ assert.deepEqual(board.bench[0].energies,['Water'],printId+' must preserve the unselected Energy');
+ assert.deepEqual(board.discard,[printId],printId+' exact print ID must be discarded after use');
+}
 const sprinkler=extract('resolveA4SquirtleSprinkler','      resolveA4SquirtleSprinkler(','\n      resolveA4TrainerSupporter(');
 const sprinklerBoard={hand:['A4-152'],discard:[],active:{cardId:'firemon',energies:[]},bench:[]};
 const sprinklerBattle=commonBattle(sprinklerBoard,{active:{cardId:'firemon',energies:['Fire','Water']},bench:[],hand:[],deck:[],discard:[]});
@@ -459,7 +476,7 @@ const execTrainerForExactPrint=extract(
  'execTrainer',
  '      async execTrainer(side, hIdx) {',
  '\n      resolveIlima(',
- ['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby','isRareCandyCard','CARD_DATA_SUPPLEMENT','TYPE_META','renderTypeBadgeSvg','battleVfx']
+ ['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby','isRareCandyCard','getRareCandyPreloadSetCodes','CARD_DATA_SUPPLEMENT','TYPE_META','renderTypeBadgeSvg','battleVfx']
 );
 const exactPrintDispatchCases=[
  ['A4-151','t_a4_elemental_switch','item'],
@@ -486,7 +503,12 @@ const exactPrintDispatchCases=[
  ['A4a-071','t_a4a_morty','supporterA4a'],
  ['A4a-083','t_a4a_akane','supporterA4a'],
  ['A4a-084','t_a4a_traveling_merchant','supporterA4a'],
- ['A4a-085','t_a4a_morty','supporterA4a']
+ ['A4a-085','t_a4a_morty','supporterA4a'],
+ ['A4b-310','t_a4_elemental_switch','item'],
+ ['A4b-311','t_a4_elemental_switch','item'],
+ ['A4b-314','t_rare_candy','rareCandy'],
+ ['A4b-315','t_rare_candy','rareCandy'],
+ ['A4b-379','t_rare_candy','rareCandy']
 ];
 for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
  const card=CARD_MAP[printId];
@@ -508,12 +530,19 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   resolveA4SquirtleSprinkler(){dispatched.push('resolveA4SquirtleSprinkler');return true;},
   resolveA4TrainerSupporter(side,effectId){dispatched.push(effectId);return true;},
   resolveA4aTrainerSupporter(side,effectId){dispatched.push(effectId);return true;},
+  getRareCandyOptions(){return [{evoCardId:'firemon',z:'bench',i:0,baseId:'watermon'}];},
   playPokemonTool:playTool,render(){},isOnlineP2P:false
  });
  await execTrainerForExactPrint.call(dispatchBattle,'player',0);
  if(kind==='item'){
   assert.equal(dispatched[0],expectedEffectId==='t_a4_elemental_switch'?'beginA4ElementalSwitch':'resolveA4SquirtleSprinkler',
    printId+' must enter its production Item resolver through execTrainer');
+ }else if(kind==='rareCandy'){
+  assert.equal(dispatchBattle.pendingRareCandy,true,printId+' must open the Rare Candy target selection');
+  assert.equal(dispatchBattle.actionLocked,true,printId+' must lock the board while target selection is open');
+  assert.deepEqual(dispatchP.hand,[printId],printId+' must remain in hand until the selected evolution is confirmed');
+  assert.match(ui.lastModal?.title||'',/ふしぎなアメ/,printId+' must display the Rare Candy selection modal');
+  assert.equal(ui.lastModal?.required,true,printId+' must require a valid evolution target');
  }else if(kind==='tool'){
   assert.ok(ui.lastModal?.body?.includes('playPokemonTool'),printId+' must expose the production Tool attachment selector');
   assert.equal(dispatchBattle.playPokemonTool('player',0,'active',0),true,printId+' must attach through the production Tool resolver');
@@ -524,5 +553,5 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
  }
 }
 
-console.log('A4/A4A Trainer runtime, all exact base/alternate print dispatches, and battle effect regressions passed.');
+console.log('A4/A4A/A4B Trainer runtime, exact base/alternate print dispatches, and battle effect regressions passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

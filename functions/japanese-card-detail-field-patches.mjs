@@ -3509,6 +3509,36 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。"
   },
+  "A4b-310": {
+    nameJa: "エレメンタルつけかえ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分のベンチポケモンから{R}または{W}または{L}エネルギーを1個選び、バトルポケモンにつけ替える。"
+  },
+  "A4b-311": {
+    nameJa: "エレメンタルつけかえ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分のベンチポケモンから{R}または{W}または{L}エネルギーを1個選び、バトルポケモンにつけ替える。"
+  },
+  "A4b-314": {
+    nameJa: "ふしぎなアメ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)"
+  },
+  "A4b-315": {
+    nameJa: "ふしぎなアメ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)"
+  },
+  "A4b-379": {
+    nameJa: "ふしぎなアメ",
+    trainerTypeJa: "グッズ",
+    cardEffectAvailable: true,
+    cardEffectText: "自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)"
+  },
   "A3-146": {
     nameJa: "どくバリ",
     trainerTypeJa: "ポケモンのどうぐ",
