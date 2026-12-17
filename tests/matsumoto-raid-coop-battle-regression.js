@@ -110,7 +110,7 @@ const assert = require('node:assert/strict');
   }), true, 'all-player field readiness must release each local battle from setup');
   assert.deepEqual(hostBattleAfterSetup, {
     phase: 'play', setupStarted: true, localSetupReady: true, currentSide: 'raid-wait'
-  }, 'the local battle must enter play while waiting for the host to confirm action order');
+  }, 'the local battle must enter play and wait for the automatically selected first player');
   assert.equal(activateRaidLocalBattleState(hostBattleAfterSetup, {
     phase: 'order'
   }), false, 'duplicate shared-state updates must not restart the local setup transition');
@@ -222,8 +222,8 @@ const assert = require('node:assert/strict');
   assert.match(patched, /button\.disabled = false/,
     'a failed setup acknowledgement must re-enable the local setup button');
 
-  assert.match(patched, /matsumotoRaidCoop\.moveOrder/,
-    'the room creator must be able to change the action order');
+  assert.doesNotMatch(patched, /onclick=.*matsumotoRaidCoop\.moveOrder/,
+    'the co-op UI must not offer manual action-order changes');
   assert.match(patched, /RAID_COOP_PLAYER_DONE/,
     'player-turn completion must be sent to the host coordinator');
   assert.match(patched, /RAID_COOP_BOSS_DONE/,
