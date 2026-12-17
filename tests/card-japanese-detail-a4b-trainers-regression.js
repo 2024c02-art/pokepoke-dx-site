@@ -98,7 +98,7 @@ assert.equal(patchJapaneseCardDetailFields(patchedHtml), patchedHtml,
 
 const conflicting = JSON.parse(JSON.stringify(raw));
 conflicting['A4b-315'].cardEffectText = '効果の異なる誤ったテキスト';
-assert.throws(() => applyJapaneseCardDetailFieldPatches(conflicting), /Conflicting Trainer effect text for A4b-315/,
+assert.throws(() => applyJapaneseCardDetailFieldPatches(conflicting), /conflicting Trainer effect text for A4b-315/,
   'an exact-print Japanese effect contradiction must block the patch instead of being overwritten');
 
 console.log('A4B Trainer exact-print Japanese details, face references, alternate effect matches, and conflict guards passed.');
