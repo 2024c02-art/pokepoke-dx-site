@@ -37,16 +37,35 @@ const assert = require('node:assert/strict');
     id: 'other-basic', name: 'ピカチュウ', jpName: 'ピカチュウ',
     category: 'Pokemon', stage: 'Basic'
   };
+  const fossilId = 'catalog_a2_144';
+  const cranidosId = 'catalog_a2_088';
+  const rampardosId = 'catalog_a2_089';
+  const skullFossil = {
+    id: fossilId, catalogKey: 'A2-144', sourceSet: 'A2', collectorNumber: '144',
+    name: 'ずがいの化石', jpName: 'ずがいの化石', category: 'Trainer',
+    subType: 'Fossil', stage: 'Basic', hp: 40
+  };
+  const cranidos = {
+    id: cranidosId, catalogKey: 'A2-088', name: 'ズガイドス', jpName: 'ズガイドス',
+    category: 'Pokemon', stage: 'Stage1', evolvesFrom: 'ずがいの化石'
+  };
+  const rampardos = {
+    id: rampardosId, catalogKey: 'A2-089', name: 'ラムパルド', jpName: 'ラムパルド',
+    category: 'Pokemon', stage: 'Stage2', evolvesFrom: 'ズガイドス', hp: 150
+  };
   const CARD_MAP = {
     [dratiniId]: dratini,
     [dragoniteId]: dragonite,
     [candyId]: candy,
-    [unrelatedBasic.id]: unrelatedBasic
+    [unrelatedBasic.id]: unrelatedBasic,
+    [fossilId]: skullFossil,
+    [cranidosId]: cranidos,
+    [rampardosId]: rampardos
   };
-  const CARDS = [dratini, dragonite, candy, unrelatedBasic];
+  const CARDS = [dratini, dragonite, candy, unrelatedBasic, skullFossil, cranidos, rampardos];
   const helpers = new Function('CARD_MAP',
     runtimeHtml.slice(start, end) +
-    '; return { getCardEvolutionNameAliases, isEvolutionFrom, isKnownRareCandyLine, isRareCandyCard, getRareCandyStage, getRareCandyPreloadSetCodes };'
+    '; return { getCardEvolutionNameAliases, isEvolutionFrom, isKnownRareCandyLine, isRareCandyCard, getRareCandyStage, isRareCandyBasicTarget, getRareCandyPreloadSetCodes };'
   )(CARD_MAP);
 
   assert.equal(helpers.isKnownRareCandyLine(
@@ -130,9 +149,9 @@ const assert = require('node:assert/strict');
   const getCardDisplayName = card => card?.jpName || card?.name || '';
   const escapeHtml = value => String(value ?? '');
   const getOptions = new Function(
-    'CARD_MAP', 'CARDS', 'isKnownRareCandyLine', 'isEvolutionFrom', 'getRareCandyStage',
+    'CARD_MAP', 'CARDS', 'isKnownRareCandyLine', 'isEvolutionFrom', 'getRareCandyStage', 'isRareCandyBasicTarget',
     'return ({' + runtimeHtml.slice(optionsStart, optionsEnd) + '\n}).getRareCandyOptions;'
-  )(CARD_MAP, CARDS, helpers.isKnownRareCandyLine, helpers.isEvolutionFrom, helpers.getRareCandyStage);
+  )(CARD_MAP, CARDS, helpers.isKnownRareCandyLine, helpers.isEvolutionFrom, helpers.getRareCandyStage, helpers.isRareCandyBasicTarget);
   const execTrainer = new Function(
     'CARD_MAP', 'CARD_DATA_SUPPLEMENT', 'isRareCandyCard', 'getRareCandyPreloadSetCodes', 'getRareCandyStage',
     'ui', 'getCardDisplayName', 'escapeHtml',
@@ -189,7 +208,41 @@ const assert = require('node:assert/strict');
   assert.equal(battle.pendingRareCandy, false, 'the pending selection flag must clear after evolution');
   assert.equal(battle.actionLocked, false, 'battle actions must unlock after evolution');
 
-  console.log('All Rare Candy / Dragonite runtime regressions passed.');
+  // Skull Fossil is a Trainer catalogue card but is a Basic Pokémon once placed in play.
+  // Rare Candy must therefore permit the Fossil -> Cranidos -> Rampardos line.
+  assert.equal(helpers.isRareCandyBasicTarget(skullFossil), true,
+    'A2-144 Skull Fossil must be accepted as a Basic Pokémon evolution target');
+  assert.equal(helpers.isRareCandyBasicTarget(unrelatedBasic), true,
+    'ordinary Basic Pokémon must remain valid Rare Candy targets');
+  const fossilBoard = {
+    active: null,
+    bench: [{
+      cardId: fossilId, hp: 40, maxHp: 40, turnPlayed: 0,
+      energies: [], under: [], status: null, statusEffects: [], temporaryFlags: {}
+    }],
+    hand: [rampardosId, candyId],
+    discard: []
+  };
+  const fossilBattle = Object.create(battle);
+  Object.assign(fossilBattle, {
+    p: fossilBoard, pendingRareCandy: false, actionLocked: false, renderCount: 0
+  });
+  const fossilOptions = fossilBattle.getRareCandyOptions('player');
+  assert.equal(fossilOptions.length, 1,
+    'Rampardos must be offered for a Skull Fossil through the intermediate Cranidos stage');
+  assert.deepEqual(
+    { evoCardId: fossilOptions[0].evoCardId, z: fossilOptions[0].z, i: fossilOptions[0].i, baseId: fossilOptions[0].baseId },
+    { evoCardId: rampardosId, z: 'bench', i: 0, baseId: fossilId }
+  );
+  const fossilResolved = resolveRareCandy.call(fossilBattle, 'player', rampardosId, 'bench', 0, candyId);
+  assert.equal(fossilResolved, true, 'Rare Candy must evolve Skull Fossil directly into Rampardos');
+  assert.equal(fossilBoard.bench[0].cardId, rampardosId, 'the Fossil must become Rampardos');
+  assert.deepEqual(fossilBoard.bench[0].under, [fossilId],
+    'the Fossil must remain in the evolution stack beneath Rampardos');
+  assert.deepEqual(fossilBoard.hand, [], 'Rampardos and Rare Candy must leave the hand');
+  assert.deepEqual(fossilBoard.discard, [candyId], 'Rare Candy must be discarded after a successful evolution');
+
+  console.log('All Rare Candy / Dragonite / Skull Fossil-Rampardos runtime regressions passed.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
