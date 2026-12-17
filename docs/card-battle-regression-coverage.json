@@ -4211,6 +4211,238 @@
         "ciRun": "49797010047",
         "ciCommit": "4c20fcf1094e2c513d8593a0630a64d467790204"
       }
+    },
+    {
+      "printId": "A4A-067",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4a_water_boat",
+      "coveredEffects": [
+        "exact-print: A4a-067 Japanese card face/name/number/tool category/effect visually checked",
+        "tool: attach only to a Water Pokémon",
+        "retreat: reduce attached Water Pokémon's retreat cost by exactly 1; never alter other types",
+        "runtime: exact A4a-067 execTrainer dispatch and production Tool/retreat handlers"
+      ],
+      "testFiles": [
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://img.game8.jp/11709105/906407790ba3da47ae150dad31f685f7.webp/show",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4a-067",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/713408",
+        "sourceNote": "The full Japanese card-face image was individually opened and visually checked. Game8 hosts the image mirror; the card image reproduces the printed Japanese card, but the image host is not an official Pokémon domain. Japanese metadata/effect text was cross-checked against the corresponding card record and a separate Japanese guide.",
+        "gameplaySource": "functions/a4a-trainer-effects.mjs and, for Memory Light, functions/time-recall.mjs; tests/a4-trainer-effects-runtime-regression.js exercises the production resolver families and each exact A4a print ID through execTrainer.",
+        "reviewedBehavior": "The production Tool handler rejects non-Water holders and the retreat calculation reduces only the attached Water Pokémon's cost by 1; exact A4a-067 is checked through the production execTrainer dispatch test.",
+        "alternateOf": null,
+        "cardFaceVisualReview": "2026-12-17",
+        "cardFaceNumber": "A4a-067"
+      }
+    },
+    {
+      "printId": "A4A-068",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4a_memory_light",
+      "coveredEffects": [
+        "exact-print: A4a-068 Japanese card face/name/number/tool category/effect visually checked",
+        "tool: attached Pokémon can use attacks from its immediate previous Evolution, still paying required Energy",
+        "runtime: shared Time Recall engine, previous-evolution attack availability/execution, and exact A4a-068 execTrainer dispatch"
+      ],
+      "testFiles": [
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://img.game8.jp/11709106/1ce639e9a37c5e92b70a92c28a023f2b.webp/show",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4a-068",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/713409",
+        "sourceNote": "The full Japanese card-face image was individually opened and visually checked. Game8 hosts the image mirror; the card image reproduces the printed Japanese card, but the image host is not an official Pokémon domain. Japanese metadata/effect text was cross-checked against the corresponding card record and a separate Japanese guide.",
+        "gameplaySource": "functions/a4a-trainer-effects.mjs and, for Memory Light, functions/time-recall.mjs; tests/a4-trainer-effects-runtime-regression.js exercises the production resolver families and each exact A4a print ID through execTrainer.",
+        "reviewedBehavior": "The shared Time Recall production engine enables previous-evolution attacks for the attached Pokémon while preserving Energy-payment checks; the exact A4a-068 mapping is asserted through execTrainer.",
+        "alternateOf": null,
+        "cardFaceVisualReview": "2026-12-17",
+        "cardFaceNumber": "A4a-068"
+      }
+    },
+    {
+      "printId": "A4A-069",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4a_akane",
+      "coveredEffects": [
+        "exact-print: A4a-069 Japanese card face/name/number/Supporter category/effect visually checked",
+        "supporter: select 1 own Miltank, heal up to 60 HP, cure Sleep/Paralysis/Confusion",
+        "runtime: actual Miltank-specific resolver and exact A4a-069 execTrainer dispatch"
+      ],
+      "testFiles": [
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://img.game8.jp/11709109/98b29d5ee8931a711bf9bf3b879d9530.webp/show",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4a-069",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/713405",
+        "sourceNote": "The full Japanese card-face image was individually opened and visually checked. Game8 hosts the image mirror; the card image reproduces the printed Japanese card, but the image host is not an official Pokémon domain. Japanese metadata/effect text was cross-checked against the corresponding card record and a separate Japanese guide.",
+        "gameplaySource": "functions/a4a-trainer-effects.mjs and, for Memory Light, functions/time-recall.mjs; tests/a4-trainer-effects-runtime-regression.js exercises the production resolver families and each exact A4a print ID through execTrainer.",
+        "reviewedBehavior": "The production Supporter resolver targets only Miltank, heals at most 60 HP, and clears Sleep/Paralysis/Confusion; production regression covers the resolver and the exact A4a-069 dispatch.",
+        "alternateOf": null,
+        "cardFaceVisualReview": "2026-12-17",
+        "cardFaceNumber": "A4a-069"
+      }
+    },
+    {
+      "printId": "A4A-070",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4a_traveling_merchant",
+      "coveredEffects": [
+        "exact-print: A4a-070 Japanese card face/name/number/Supporter category/effect visually checked",
+        "supporter: inspect up to 4 deck cards, add all Pokémon Tools within hand capacity, shuffle the remainder back",
+        "runtime: production Traveling Merchant resolver and exact A4a-070 execTrainer dispatch"
+      ],
+      "testFiles": [
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://img.game8.jp/11709163/2d0771f2dd809edf8ef2a025d41a410f.webp/show",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4a-070",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/713406",
+        "sourceNote": "The full Japanese card-face image was individually opened and visually checked. Game8 hosts the image mirror; the card image reproduces the printed Japanese card, but the image host is not an official Pokémon domain. Japanese metadata/effect text was cross-checked against the corresponding card record and a separate Japanese guide.",
+        "gameplaySource": "functions/a4a-trainer-effects.mjs and, for Memory Light, functions/time-recall.mjs; tests/a4-trainer-effects-runtime-regression.js exercises the production resolver families and each exact A4a print ID through execTrainer.",
+        "reviewedBehavior": "The production resolver inspects at most four cards, takes Pokémon Tools only (up to the hand limit), shuffles the remaining cards back, and is directly exercised in the production runtime regression; exact A4a-070 dispatch is asserted.",
+        "alternateOf": null,
+        "cardFaceVisualReview": "2026-12-17",
+        "cardFaceNumber": "A4a-070"
+      }
+    },
+    {
+      "printId": "A4A-071",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4a_morty",
+      "coveredEffects": [
+        "exact-print: A4a-071 Japanese card face/name/number/Supporter category/effect visually checked",
+        "supporter: inspect opponent deck top cards equal to own Psychic Pokémon count and reorder freely",
+        "online: reveal only requested cards, validate exact multiset and current deck prefix before applying order, acknowledge",
+        "runtime: actual Morty resolver and exact A4a-071 execTrainer dispatch"
+      ],
+      "testFiles": [
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://img.game8.jp/11709108/58e49f3cb301d447732b1a8aeb51358f.webp/show",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4a-071",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/713407",
+        "sourceNote": "The full Japanese card-face image was individually opened and visually checked. Game8 hosts the image mirror; the card image reproduces the printed Japanese card, but the image host is not an official Pokémon domain. Japanese metadata/effect text was cross-checked against the corresponding card record and a separate Japanese guide.",
+        "gameplaySource": "functions/a4a-trainer-effects.mjs and, for Memory Light, functions/time-recall.mjs; tests/a4-trainer-effects-runtime-regression.js exercises the production resolver families and each exact A4a print ID through execTrainer.",
+        "reviewedBehavior": "The production Morty resolver checks the Psychic Pokémon count, allows the active player to reorder only the revealed opponent deck prefix, and validates the returned multiset and unchanged current prefix online before applying the order; exact A4a-071 dispatch is asserted.",
+        "alternateOf": null,
+        "cardFaceVisualReview": "2026-12-17",
+        "cardFaceNumber": "A4a-071"
+      }
+    },
+    {
+      "printId": "A4A-083",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4a_akane",
+      "gameplayInheritedFromPrint": "A4A-069",
+      "gameplayReuse": "Base effect logic is shared, but this alternate's own exact print ID is separately checked through the production execTrainer dispatch.",
+      "coveredEffects": [
+        "exact-print: A4a-083 alternate Japanese card face/name/number/secret rarity/effect visually checked separately from A4a-069",
+        "reprint: independently assert the A4a-083 print ID maps to the Akane effect",
+        "runtime: Miltank-specific resolver and exact A4a-083 execTrainer dispatch"
+      ],
+      "testFiles": [
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://img.game8.jp/11709391/5fb2cac53b43959f0bb6d22a0b462dd4.webp/show",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4a-083",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/713405",
+        "sourceNote": "The full Japanese card-face image was individually opened and visually checked. Game8 hosts the image mirror; the card image reproduces the printed Japanese card, but the image host is not an official Pokémon domain. Japanese metadata/effect text was cross-checked against the corresponding card record and a separate Japanese guide.",
+        "gameplaySource": "functions/a4a-trainer-effects.mjs and, for Memory Light, functions/time-recall.mjs; tests/a4-trainer-effects-runtime-regression.js exercises the production resolver families and each exact A4a print ID through execTrainer.",
+        "reviewedBehavior": "A4a-083 is audited as a separate secret-rare print ID; its own image and print page were checked, while the production Akane effect is reused through an explicit exact-ID mapping and dispatch assertion.",
+        "alternateOf": "A4A-069",
+        "cardFaceVisualReview": "2026-12-17",
+        "cardFaceNumber": "A4a-083"
+      }
+    },
+    {
+      "printId": "A4A-084",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4a_traveling_merchant",
+      "gameplayInheritedFromPrint": "A4A-070",
+      "gameplayReuse": "Base effect logic is shared, but this alternate's own exact print ID is separately checked through the production execTrainer dispatch.",
+      "coveredEffects": [
+        "exact-print: A4a-084 alternate Japanese card face/name/number/secret rarity/effect visually checked separately from A4a-070",
+        "reprint: independently assert the A4a-084 print ID maps to Traveling Merchant",
+        "runtime: production Traveling Merchant resolver and exact A4a-084 execTrainer dispatch"
+      ],
+      "testFiles": [
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://img.game8.jp/11709238/00d8e1526d3e301ee8b3740608d4a431.webp/show",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4a-084",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/713406",
+        "sourceNote": "The full Japanese card-face image was individually opened and visually checked. Game8 hosts the image mirror; the card image reproduces the printed Japanese card, but the image host is not an official Pokémon domain. Japanese metadata/effect text was cross-checked against the corresponding card record and a separate Japanese guide.",
+        "gameplaySource": "functions/a4a-trainer-effects.mjs and, for Memory Light, functions/time-recall.mjs; tests/a4-trainer-effects-runtime-regression.js exercises the production resolver families and each exact A4a print ID through execTrainer.",
+        "reviewedBehavior": "A4a-084 is audited as a separate secret-rare print ID; its own image and print page were checked, while the production Traveling Merchant effect is reused through an explicit exact-ID mapping and dispatch assertion.",
+        "alternateOf": "A4A-070",
+        "cardFaceVisualReview": "2026-12-17",
+        "cardFaceNumber": "A4a-084"
+      }
+    },
+    {
+      "printId": "A4A-085",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4a_morty",
+      "gameplayInheritedFromPrint": "A4A-071",
+      "gameplayReuse": "Base effect logic is shared, but this alternate's own exact print ID is separately checked through the production execTrainer dispatch.",
+      "coveredEffects": [
+        "exact-print: A4a-085 alternate Japanese card face/name/number/secret rarity/effect visually checked separately from A4a-071",
+        "reprint: independently assert the A4a-085 print ID maps to Morty",
+        "runtime: Morty resolver and exact A4a-085 execTrainer dispatch"
+      ],
+      "testFiles": [
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://img.game8.jp/11709393/7708b3e0849b12f7f69e81e2219e9451.webp/show",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4a-085",
+        "independentJapaneseReference": "https://game8.jp/pokemon-tcg-pocket/713407",
+        "sourceNote": "The full Japanese card-face image was individually opened and visually checked. Game8 hosts the image mirror; the card image reproduces the printed Japanese card, but the image host is not an official Pokémon domain. Japanese metadata/effect text was cross-checked against the corresponding card record and a separate Japanese guide.",
+        "gameplaySource": "functions/a4a-trainer-effects.mjs and, for Memory Light, functions/time-recall.mjs; tests/a4-trainer-effects-runtime-regression.js exercises the production resolver families and each exact A4a print ID through execTrainer.",
+        "reviewedBehavior": "A4a-085 is audited as a separate secret-rare print ID; its own image and print page were checked, while the production Morty effect is reused through an explicit exact-ID mapping and dispatch assertion.",
+        "alternateOf": "A4A-071",
+        "cardFaceVisualReview": "2026-12-17",
+        "cardFaceNumber": "A4a-085"
+      }
     }
   ]
 }
