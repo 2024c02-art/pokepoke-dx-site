@@ -119,3 +119,12 @@ Do not add these 17 IDs to `docs/card-battle-regression-coverage.json` until exa
 - The production card-effect audit has been extended to emit per-print rows for all eight A4a Trainers, including exact mapping, required handlers, alternate relationships, and direct-dispatch checks. This was missing from the previous audit despite the handlers and test cases already existing.
 - Image and card-page hosting are community-maintained mirrors/guides, not official Pokémon-hosted endpoints. The card faces themselves are reproductions of printed Japanese cards; source provenance is explicitly recorded per print and is not represented as an official server source.
 - These eight manifest attestations are pending same-commit CI: all 281 regression tests, card-effect audit, Japanese card detail audit, and strict three-gate audit must pass before the overall complete-pass total is advanced.
+
+
+## A4B Trainer exact-print continuation — Elemental Switch and Rare Candy (2026-12-17)
+
+- Individually opened the Japanese A4B card faces for **A4b-310**, **A4b-311**, **A4b-314**, **A4b-315**, and **A4b-379**. The exact print IDs, Japanese names, Trainer/Goods classification, printed effects, and illustrator credit were checked from each print's own card face; the card pages and individual image URLs are recorded in the coverage manifest.
+- A4b-310 and A4b-311 are separately mapped to the existing Elemental Switch resolver. Their own Japanese detail text is recorded per print, and `tests/a4-trainer-effects-runtime-regression.js` exercises both exact IDs through production `execTrainer` dispatch.
+- A4b-314, A4b-315, and the Crown Rare A4b-379 are each mapped to the existing Rare Candy resolver. The regression covers print-ID recognition and production target-selector opening; the existing Rare Candy resolver retains the timing and matching evolution-line rules.
+- The image service and Japanese detail pages are community-maintained game-card mirrors. The full card-face assets were inspected, but the metadata pages are not represented as official Pokémon-hosted sources. Per-print source notes preserve that provenance.
+- These five entries are submitted to the strict three-gate audit. They count as complete only when same-commit CI confirms Japanese detail coverage, exact Trainer runtime mapping, and the referenced regression tests.
