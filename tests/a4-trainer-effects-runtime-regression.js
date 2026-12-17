@@ -125,6 +125,8 @@ const CARD_MAP={
  'A4b-337':{id:'A4b-337',name:'シルバー',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_silver'},
  'A4b-338':{id:'A4b-338',name:'ナツメ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_sabrina'},
  'A4b-339':{id:'A4b-339',name:'ナツメ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_sabrina'},
+ 'A4b-340':{id:'A4b-340',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
+ 'A4b-341':{id:'A4b-341',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
  'A4b-314':{id:'A4b-314',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-315':{id:'A4b-315',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-379':{id:'A4b-379',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
