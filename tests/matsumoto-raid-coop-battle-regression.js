@@ -7,6 +7,8 @@ const assert = require('node:assert/strict');
   const {
     calculateRaidBossHp,
     createRaidCoopState,
+    shuffleRaidPlayerIds,
+    completeRaidCoopFieldSetup,
     advanceRaidCoopTurn,
     advanceRaidCoopRound,
     activateRaidLocalBattleState,
@@ -45,6 +47,31 @@ const assert = require('node:assert/strict');
   assert.equal(state.bossHp, 1000);
   assert.equal(state.actionTime, 60);
 
+  assert.deepEqual(shuffleRaidPlayerIds(['p1', 'p2', 'p3'], () => 0), ['p2', 'p3', 'p1'],
+    'the automatic order must use a genuine shuffle rather than room join order');
+  assert.throws(() => shuffleRaidPlayerIds(['p1', 'p1'], () => 0), /non-empty and unique/,
+    'the shuffle must reject duplicate player IDs');
+
+  const waitingSetup = createRaidCoopState(players.slice(0, 3), 500, 60, 0.25);
+  waitingSetup.players[0].fieldReady = true;
+  waitingSetup.players[1].fieldReady = true;
+  assert.equal(completeRaidCoopFieldSetup(waitingSetup, () => 0), null,
+    'the battle must not unlock until every living player has confirmed initial placement');
+  waitingSetup.players[2].fieldReady = true;
+  const completedSetup = completeRaidCoopFieldSetup(waitingSetup, () => 0);
+  assert.equal(completedSetup.phase, 'player',
+    'once every player is ready, the first player turn must start automatically without a manual order confirmation');
+  assert.deepEqual(completedSetup.order, ['p2', 'p3', 'p1']);
+  assert.equal(completedSetup.currentPlayerId, completedSetup.order[0]);
+  assert.equal(completedSetup.turnIndex, 0);
+
+  const bossFirstSetup = createRaidCoopState(players.slice(0, 3), 500, 60, 0.75);
+  bossFirstSetup.players.forEach(player => { player.fieldReady = true; });
+  const completedBossFirstSetup = completeRaidCoopFieldSetup(bossFirstSetup, () => 0);
+  assert.equal(completedBossFirstSetup.phase, 'boss',
+    'the opening coin toss must still allow the boss to act first after field setup');
+  assert.equal(completedBossFirstSetup.order.length, 3);
+
   state.phase = 'player';
   state.currentPlayerId = 'p1';
   state.turnIndex = 0;
@@ -66,9 +93,14 @@ const assert = require('node:assert/strict');
 
   state = advanceRaidCoopRound(state);
   assert.equal(state.round, 2);
-  assert.equal(state.phase, 'order');
-  assert.deepEqual(state.order, ['p1', 'p3', 'p4'],
-    'the next round order must omit eliminated players');
+  assert.equal(state.phase, 'player',
+    'the next round must begin automatically after the boss acts');
+  assert.deepEqual([...state.order].sort(), ['p1', 'p3', 'p4'],
+    'the next round order must include all and only living players');
+  assert.equal(state.currentPlayerId, state.order[0]);
+  assert.equal(state.turnIndex, 0);
+  assert.equal(new Set(state.order).size, 3,
+    'the random next-round order must contain each living player exactly once');
 
   const hostBattleAfterSetup = {
     phase: 'setup', setupStarted: false, localSetupReady: false, currentSide: 'player'
@@ -143,8 +175,10 @@ const assert = require('node:assert/strict');
   assert.doesNotMatch(patched, /松本レイド協力戦|松本レイド戦（協力）|松本等しいに挑戦できます。|松本等しいを倒した！協力レイド成功！/, 'co-op UI must not use Matsumoto as the raid mode name');
   assert.match(patched, /id="raid-coop-toolbar"/,
     'the battle screen must contain the co-op status and order toolbar');
-  assert.match(patched, /matsumotoRaidCoop\.confirmTurnOrder/,
-    'the room creator must be able to confirm the action order');
+  assert.match(patched, /ランダム行動順/,
+    'the co-op toolbar must show that the action order is randomized automatically');
+  assert.doesNotMatch(patched, /raid-coop-order-confirm/,
+    'the co-op toolbar must no longer require manual order confirmation');
   assert.match(patched, /const RAID_CARD_ID = "custom_matsumoto_hitotoshii"/,
     'the browser runtime must declare the raid boss card ID used by co-op state sync');
   assert.match(patched, /const VALID_ACTION_TIMES = \[0,30,60,90,120,180\]/,
@@ -167,6 +201,16 @@ const assert = require('node:assert/strict');
     'a boss-first coin result must start with the raid boss action');
   assert.match(patched, /activateRaidLocalBattleState\(battle, this\.state\)/,
     'each client must switch its local battle to play when the host publishes completed field setup');
+  assert.match(patched, /completeRaidCoopFieldSetup\(this\.state\)/,
+    'the host must automatically enter the first player/boss turn when all initial placements are confirmed');
+  assert.match(patched, /sendFieldReadyAttempt\(\)/,
+    'guests must retry the initial-placement notification until the host echoes the ready state');
+  assert.match(patched, /fieldReadyAcknowledged/,
+    'the setup UI must distinguish a local click from a host-confirmed setup notification');
+  assert.match(patched, /RAID_COOP_FIELD_READY/,
+    'the host must receive per-player initial-placement completion packets');
+  assert.match(patched, /shuffleRaidPlayerIds\(alive\.map\(player => player\.id\), random\)/,
+    'each new round must randomize the living players rather than preserve room order');
   assert.match(patched, /updateWaitBanner\(\)/,
     'the battle banner must refresh when the shared raid phase changes');
   assert.match(patched, /ポケモンを配置して「準備完了」を押してください。/,
