@@ -3978,6 +3978,239 @@
         "ciRun": "49292006560",
         "ciCommit": "067b7e37ef94464d8f46d355c595f6942a4f6983"
       }
+    },
+    {
+      "printId": "A4-152",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_squirtle_sprinkler",
+      "coveredEffects": [
+        "exact-print:ゼニガメじょうろ A4-152 / グッズ / 相手のバトルポケモンから炎エネルギーを1個トラッシュ",
+        "trainer:item:相手のバトルポケモンの炎エネルギーをちょうど1個トラッシュし、水など他のエネルギーは残す",
+        "runtime:A4-152の実カードIDからexecTrainer経由でゼニガメじょうろの本番アイテム処理へ接続"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4_Wisdom_of_Sea_and_Sky/ja_JP/A4_152_Squirt_Bottle.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-152",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/152-squirt-bottle",
+        "evidenceNote": "The exact Japanese card-face image for this print ID was visually checked for its printed name, collector number, rarity/type marking, and Japanese effect text. The image/database hosts are community-maintained mirrors, not official Pokémon-hosted sources; the card face itself reproduces the printed Japanese card.",
+        "gameplayAudit": "Main commit 4c20fcf1094e2c513d8593a0630a64d467790204 / regression run 49797010047: effect-support audit marks A4-152 runtimeReady=true, with the exact print-to-effect mapping, all required production handlers present, and no missing handler.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs production battle runtime; tests/a4-trainer-effects-runtime-regression.js exact-print execTrainer dispatch and effect-family production resolver regressions.",
+        "reviewedBehavior": "production resolver regression confirms exactly one Fire Energy is removed from the opponent's Active Pokémon and other Energy remains; exact A4-152 dispatch is separately checked through execTrainer.",
+        "ciRun": "49797010047",
+        "ciCommit": "4c20fcf1094e2c513d8593a0630a64d467790204"
+      }
+    },
+    {
+      "printId": "A4-158",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_silver",
+      "coveredEffects": [
+        "exact-print:シルバー A4-158 / サポート / 相手の手札をすべて公開し、その中からサポートを1枚選んで相手の山札にもどす",
+        "trainer:supporter:非サポートは選択不可、選んだサポートのみ相手の山札へ戻す",
+        "runtime:オンライン対戦の手札公開・選択結果送信・相手側処理・確認応答を含む"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4_Wisdom_of_Sea_and_Sky/ja_JP/A4_158_Silver.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-158",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/158-silver",
+        "evidenceNote": "The exact Japanese card-face image for this print ID was visually checked for its printed name, collector number, rarity/type marking, and Japanese effect text. The image/database hosts are community-maintained mirrors, not official Pokémon-hosted sources; the card face itself reproduces the printed Japanese card.",
+        "gameplayAudit": "Main commit 4c20fcf1094e2c513d8593a0630a64d467790204 / regression run 49797010047: effect-support audit marks A4-158 runtimeReady=true, with the exact print-to-effect mapping, all required production handlers present, and no missing handler.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs production battle runtime; tests/a4-trainer-effects-runtime-regression.js exact-print execTrainer dispatch and effect-family production resolver regressions.",
+        "reviewedBehavior": "production resolver tests verify hand reveal, Supporter-only selection, selected-card return, and the online reveal/choice/acknowledgement protocol; exact A4-158 dispatch is checked through execTrainer.",
+        "ciRun": "49797010047",
+        "ciCommit": "4c20fcf1094e2c513d8593a0630a64d467790204"
+      }
+    },
+    {
+      "printId": "A4-159",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_fisherman",
+      "coveredEffects": [
+        "exact-print:釣り人 A4-159 / サポート / コイン3回、オモテの数だけトラッシュの水ポケモンをランダムに手札へ戻す",
+        "trainer:supporter:コイン結果のオモテ数を上限に、水ポケモンだけをランダム回収し、選ばれたカードだけトラッシュから除く",
+        "runtime:3回のコイントス結果と回収数を本番効果処理で検証"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4_Wisdom_of_Sea_and_Sky/ja_JP/A4_159_Fisher.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-159",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/159-fisher",
+        "evidenceNote": "The exact Japanese card-face image for this print ID was visually checked for its printed name, collector number, rarity/type marking, and Japanese effect text. The image/database hosts are community-maintained mirrors, not official Pokémon-hosted sources; the card face itself reproduces the printed Japanese card.",
+        "gameplayAudit": "Main commit 4c20fcf1094e2c513d8593a0630a64d467790204 / regression run 49797010047: effect-support audit marks A4-159 runtimeReady=true, with the exact print-to-effect mapping, all required production handlers present, and no missing handler.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs production battle runtime; tests/a4-trainer-effects-runtime-regression.js exact-print execTrainer dispatch and effect-family production resolver regressions.",
+        "reviewedBehavior": "production resolver regression checks three coin results, recovers Water Pokémon up to the number of heads, and leaves unrelated discard cards untouched; exact A4-159 dispatch is checked through execTrainer.",
+        "ciRun": "49797010047",
+        "ciCommit": "4c20fcf1094e2c513d8593a0630a64d467790204"
+      }
+    },
+    {
+      "printId": "A4-197",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_kotone",
+      "coveredEffects": [
+        "exact-print:コトネ A4-197 / サポート / ダメージを受けている自分のバトルポケモンをベンチポケモンと入れ替える",
+        "trainer:supporter:ダメージを受けているバトルポケモンのみを対象にし、ベンチポケモンと交代。にげる処理は行わない",
+        "reprint:A4-197別イラストの印刷番号・効果文とA4-157の共通効果を個別照合",
+        "runtime:実カードID A4-197から本番Supporterディスパッチを通過"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4_Wisdom_of_Sea_and_Sky/ja_JP/A4_197_Lyra.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-197",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/197-lyra",
+        "evidenceNote": "The exact Japanese card-face image for this print ID was visually checked for its printed name, collector number, rarity/type marking, and Japanese effect text. The image/database hosts are community-maintained mirrors, not official Pokémon-hosted sources; the card face itself reproduces the printed Japanese card.",
+        "gameplayAudit": "Main commit 4c20fcf1094e2c513d8593a0630a64d467790204 / regression run 49797010047: effect-support audit marks A4-197 runtimeReady=true, with the exact print-to-effect mapping, all required production handlers present, and no missing handler.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs production battle runtime; tests/a4-trainer-effects-runtime-regression.js exact-print execTrainer dispatch and effect-family production resolver regressions.",
+        "reviewedBehavior": "production resolver regression verifies a damaged Active Pokémon is exchanged with a selected Benched Pokémon; exact A4-197 dispatch is checked through execTrainer.",
+        "ciRun": "49797010047",
+        "ciCommit": "4c20fcf1094e2c513d8593a0630a64d467790204"
+      }
+    },
+    {
+      "printId": "A4-198",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_silver",
+      "coveredEffects": [
+        "exact-print:シルバー A4-198 / サポート・シークレット / 相手の手札を公開してサポート1枚を選び、相手の山札にもどす",
+        "reprint:A4-198の日本語カード面・番号・効果文をA4-158とは別に確認。効果IDのみ共通化",
+        "runtime:A4-198固有IDのexecTrainerディスパッチとシルバー本番効果の回帰テスト"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4_Wisdom_of_Sea_and_Sky/ja_JP/A4_198_Silver.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-198",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/198-silver",
+        "evidenceNote": "The exact Japanese card-face image for this print ID was visually checked for its printed name, collector number, rarity/type marking, and Japanese effect text. The image/database hosts are community-maintained mirrors, not official Pokémon-hosted sources; the card face itself reproduces the printed Japanese card.",
+        "gameplayAudit": "Main commit 4c20fcf1094e2c513d8593a0630a64d467790204 / regression run 49797010047: effect-support audit marks A4-198 runtimeReady=true, with the exact print-to-effect mapping, all required production handlers present, and no missing handler.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs production battle runtime; tests/a4-trainer-effects-runtime-regression.js exact-print execTrainer dispatch and effect-family production resolver regressions.",
+        "reviewedBehavior": "A4-198's own exact print ID is asserted in the production execTrainer dispatch table; Silver's hand-reveal, Supporter selection, opponent-deck return, and online protocol are covered by the production resolver tests.",
+        "ciRun": "49797010047",
+        "ciCommit": "4c20fcf1094e2c513d8593a0630a64d467790204"
+      }
+    },
+    {
+      "printId": "A4-199",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_fisherman",
+      "coveredEffects": [
+        "exact-print:釣り人 A4-199 / サポート・シークレット / コイン3回、オモテの数ぶん水ポケモンをランダムに回収",
+        "reprint:A4-199の日本語カード面・番号・効果文をA4-159とは別に確認。効果IDのみ共通化",
+        "runtime:A4-199固有IDのexecTrainerディスパッチと釣り人本番効果の回帰テスト"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4_Wisdom_of_Sea_and_Sky/ja_JP/A4_199_Fisher.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-199",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/199-fisher",
+        "evidenceNote": "The exact Japanese card-face image for this print ID was visually checked for its printed name, collector number, rarity/type marking, and Japanese effect text. The image/database hosts are community-maintained mirrors, not official Pokémon-hosted sources; the card face itself reproduces the printed Japanese card.",
+        "gameplayAudit": "Main commit 4c20fcf1094e2c513d8593a0630a64d467790204 / regression run 49797010047: effect-support audit marks A4-199 runtimeReady=true, with the exact print-to-effect mapping, all required production handlers present, and no missing handler.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs production battle runtime; tests/a4-trainer-effects-runtime-regression.js exact-print execTrainer dispatch and effect-family production resolver regressions.",
+        "reviewedBehavior": "A4-199's own exact print ID is asserted in the production execTrainer dispatch table; the production Fisherman resolver is tested for three flips, heads-based Water Pokémon recovery, and unrelated-card preservation.",
+        "ciRun": "49797010047",
+        "ciCommit": "4c20fcf1094e2c513d8593a0630a64d467790204"
+      }
+    },
+    {
+      "printId": "A4-200",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_mikan",
+      "coveredEffects": [
+        "exact-print:ミカン A4-200 / サポート・シークレット / 次の相手の番、ハガネール・エアームドexが受けるワザのダメージを-50",
+        "reprint:A4-200の日本語カード面・番号・効果文をA4-160とは別に確認。効果IDのみ共通化",
+        "runtime:ハガネールとエアームドexのみ軽減し、相手の番終了時に効果が切れる本番処理"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4_Wisdom_of_Sea_and_Sky/ja_JP/A4_200_Jasmine.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-200",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/200-jasmine",
+        "evidenceNote": "The exact Japanese card-face image for this print ID was visually checked for its printed name, collector number, rarity/type marking, and Japanese effect text. The image/database hosts are community-maintained mirrors, not official Pokémon-hosted sources; the card face itself reproduces the printed Japanese card.",
+        "gameplayAudit": "Main commit 4c20fcf1094e2c513d8593a0630a64d467790204 / regression run 49797010047: effect-support audit marks A4-200 runtimeReady=true, with the exact print-to-effect mapping, all required production handlers present, and no missing handler.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs production battle runtime; tests/a4-trainer-effects-runtime-regression.js exact-print execTrainer dispatch and effect-family production resolver regressions.",
+        "reviewedBehavior": "production resolver regression checks both named Pokémon receive the 50-damage reduction, unrelated Pokémon do not, and the reduction expires after the opponent's next turn; exact A4-200 dispatch is checked through execTrainer.",
+        "ciRun": "49797010047",
+        "ciCommit": "4c20fcf1094e2c513d8593a0630a64d467790204"
+      }
+    },
+    {
+      "printId": "A4-201",
+      "reviewed": true,
+      "reviewedAt": "2026-12-17",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_mountain_man",
+      "coveredEffects": [
+        "exact-print:やまおとこ A4-201 / サポート・シークレット / 場の闘ポケモンの数だけ山札上を見て、好きな順番で戻す",
+        "reprint:A4-201の日本語カード面・番号・効果文をA4-161とは別に確認。効果IDのみ共通化",
+        "runtime:場の闘ポケモンの数を数え、山札の上を同数だけ取り出し、選択順で戻す本番処理"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://ptcgp-assets.centropkmn.com/cards/A4_Wisdom_of_Sea_and_Sky/ja_JP/A4_201_Hiker.png",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4-201",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4/201-hiker",
+        "evidenceNote": "The exact Japanese card-face image for this print ID was visually checked for its printed name, collector number, rarity/type marking, and Japanese effect text. The image/database hosts are community-maintained mirrors, not official Pokémon-hosted sources; the card face itself reproduces the printed Japanese card.",
+        "gameplayAudit": "Main commit 4c20fcf1094e2c513d8593a0630a64d467790204 / regression run 49797010047: effect-support audit marks A4-201 runtimeReady=true, with the exact print-to-effect mapping, all required production handlers present, and no missing handler.",
+        "gameplaySource": "functions/a4-trainer-effects.mjs production battle runtime; tests/a4-trainer-effects-runtime-regression.js exact-print execTrainer dispatch and effect-family production resolver regressions.",
+        "reviewedBehavior": "production resolver regression checks the number of inspected cards equals Fighting Pokémon in play and that the selected order is written back to the top of the deck; exact A4-201 dispatch is checked through execTrainer.",
+        "ciRun": "49797010047",
+        "ciCommit": "4c20fcf1094e2c513d8593a0630a64d467790204"
+      }
     }
   ]
 }
