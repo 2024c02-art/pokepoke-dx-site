@@ -87,6 +87,25 @@ export function shuffleRaidPlayerIds(playerIds, random = Math.random) {
   return shuffled;
 }
 
+export function beginRaidCoopPlayerRound(state, random = Math.random) {
+  if (!state || !Array.isArray(state.players)) {
+    throw new TypeError('A valid raid player state is required.');
+  }
+  const alive = state.players.filter(player => player.alive);
+  if (!alive.length) {
+    return { ...state, phase: 'finished', result: 'lose', order: [], turnIndex: -1, currentPlayerId: null, bossTargetId: null };
+  }
+  const order = shuffleRaidPlayerIds(alive.map(player => player.id), random);
+  return {
+    ...state,
+    phase: 'player',
+    order,
+    turnIndex: 0,
+    currentPlayerId: order[0],
+    bossTargetId: null
+  };
+}
+
 export function completeRaidCoopFieldSetup(state, random = Math.random) {
   if (!state || state.phase !== 'field-setup' || !Array.isArray(state.players)) return null;
   const alive = state.players.filter(player => player.alive);
@@ -103,15 +122,7 @@ export function completeRaidCoopFieldSetup(state, random = Math.random) {
       bossTargetId: null
     };
   }
-  return {
-    ...state,
-    round: 1,
-    order,
-    phase: 'player',
-    turnIndex: 0,
-    currentPlayerId: order[0],
-    bossTargetId: null
-  };
+  return beginRaidCoopPlayerRound({ ...state, round: 1, order }, random);
 }
 
 export function advanceRaidCoopTurn(state) {
