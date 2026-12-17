@@ -36,6 +36,21 @@ for(const [alternate,base] of alternatePrintPairs){
  assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
   alternate+' must retain the same printed effect as its matching base Trainer');
 }
+
+const expectedA4aTrainerEffects={
+ 'A4a-067':'このカードをつけている{W}ポケモンのにげるためのエネルギーを、1個少なくする。',
+ 'A4a-068':'このカードをつけているポケモンは、進化前に持っていたワザをすべて使える。（ワザを使うためのエネルギーは必要。）',
+ 'A4a-069':'自分の「ミルタンク」1匹のHPを60回復し、ねむり・マヒ・こんらんもすべて回復。',
+ 'A4a-070':'自分の山札を上から4枚見て、その中から「ポケモンのどうぐ」をすべて手札に加える。残りのカードは山札にもどしてシャッフルする。',
+ 'A4a-071':'自分の場の超ポケモンの数ぶん、相手の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。',
+ 'A4a-083':'自分の「ミルタンク」1匹のHPを60回復し、ねむり・マヒ・こんらんもすべて回復。',
+ 'A4a-084':'自分の山札を上から4枚見て、その中から「ポケモンのどうぐ」をすべて手札に加える。残りのカードは山札にもどしてシャッフルする。',
+ 'A4a-085':'自分の場の超ポケモンの数ぶん、相手の山札を上から見て、好きな順番に入れ替えて、山札の上にもどす。'
+};
+for(const [id,effectText] of Object.entries(expectedA4aTrainerEffects)){
+ assert.equal(japaneseCardDetailFieldPatches[id]?.nameJa!==undefined,true,id+' exact Japanese card name must be registered');
+ assert.equal(japaneseCardDetailFieldPatches[id]?.cardEffectText,effectText,id+' exact Japanese printed effect text');
+}
 assert.equal(HTML_RUNTIME_PATCHES.length,69,'the full deployed runtime must include the A4 and A4A Trainer patches plus card exchange price parity and Skull Fossil gameplay');
 let html=source;
 for(const [name,apply] of HTML_RUNTIME_PATCHES)html=apply(html);
