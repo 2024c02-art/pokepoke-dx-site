@@ -4808,6 +4808,68 @@
         "reviewedBehavior": "The exact A4b-341 print enters the production t_iono handler. In local play both sides' hands are returned to their own decks and each side redraws its original hand size. In online play the remote player privately resolves their own hand and acknowledges completion."
       },
       "alternateOf": "A4B-340"
+    },
+    {
+      "printId": "A4B-320",
+      "reviewed": true,
+      "reviewedAt": "2026-12-18",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_giant_cape",
+      "coveredEffects": [
+        "exact-print: A4b-320 Japanese card image and individual record checked for its own print number 320/353, 大きなマント name, Pokémon Tool subtype and +20 maximum HP wording; its distinct card-face URL is recorded",
+        "alternate-print: same printed effect as A2-147 and A4b-321; physical print ID, image URL and Japanese reference are stored independently",
+        "trainer:tool: attach to one Pokémon; increase both current HP and maximum HP by 20",
+        "runtime: exact A4b-320 ID maps to t_giant_cape and uses production playPokemonTool; remote normalization accepts +20 HP only with this attached Tool",
+        "battle: exact-print regression attaches this card, checks the +20 current/max HP increase, retains the exact physical ID, and accepts the corresponding remote board state"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js",
+        "tests/ilima-kai-iono-trainers-regression.js",
+        "tests/supplemental-trainer-effect-unlock-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/320/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-320",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/320-giant-cape",
+        "sourceNote": "The A4b-320 game-hosted card-face asset and individual Japanese card record were checked separately. An independent Japanese-language fan database confirms #320/353, Pokémon Tool subtype, +20 maximum HP wording and illustrator Ryo Ueda. The metadata reference is third-party, not an official Pokémon-hosted metadata source.",
+        "gameplaySource": "functions/card-verification-playability.mjs (exact A4b-320 mapping), functions/ilima-kai-iono-trainers.mjs (production t_giant_cape attachment and remote validation), scripts/audit-card-effect-support.js (strict exact-print handler audit)",
+        "reviewedBehavior": "The exact A4b-320 print enters the production Tool selector and playPokemonTool method. Regression checks verify attachment, +20 current HP, +20 maximum HP, preservation of the physical print ID, and acceptance of the corresponding remote board snapshot."
+      },
+      "alternateOf": "A2-147"
+    },
+    {
+      "printId": "A4B-321",
+      "reviewed": true,
+      "reviewedAt": "2026-12-18",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_giant_cape",
+      "coveredEffects": [
+        "exact-print: A4b-321 Japanese card image and individual record checked for its own print number 321/353, 大きなマント name, Pokémon Tool subtype and +20 maximum HP wording; its distinct card-face URL is recorded",
+        "alternate-print: same printed effect as A2-147 and A4b-320; physical print ID, image URL and Japanese reference are stored independently",
+        "trainer:tool: attach to one Pokémon; increase both current HP and maximum HP by 20",
+        "runtime: exact A4b-321 ID maps to t_giant_cape and uses production playPokemonTool; remote normalization accepts +20 HP only with this attached Tool",
+        "battle: exact-print regression attaches this card, checks the +20 current/max HP increase, retains the exact physical ID, and accepts the corresponding remote board state"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js",
+        "tests/ilima-kai-iono-trainers-regression.js",
+        "tests/supplemental-trainer-effect-unlock-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/321/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-321",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/321-giant-cape",
+        "sourceNote": "The A4b-321 game-hosted card-face asset and individual Japanese card record were checked separately. An independent Japanese-language fan database confirms #321/353, Pokémon Tool subtype, +20 maximum HP wording and illustrator Ryo Ueda. The metadata reference is third-party, not an official Pokémon-hosted metadata source.",
+        "gameplaySource": "functions/card-verification-playability.mjs (exact A4b-321 mapping), functions/ilima-kai-iono-trainers.mjs (production t_giant_cape attachment and remote validation), scripts/audit-card-effect-support.js (strict exact-print handler audit)",
+        "reviewedBehavior": "The exact A4b-321 print enters the production Tool selector and playPokemonTool method. Regression checks verify attachment, +20 current HP, +20 maximum HP, preservation of the physical print ID, and acceptance of the corresponding remote board snapshot."
+      },
+      "alternateOf": "A4B-320"
     }
   ]
 }
