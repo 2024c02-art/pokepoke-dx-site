@@ -22,12 +22,13 @@ const trainerPrints=[
  ['A4b-336','t_a4_silver'],['A4b-337','t_a4_silver'],
  ['A4b-338','t_sabrina'],['A4b-339','t_sabrina'],
  ['A4b-340','t_iono'],['A4b-341','t_iono'],
+ ['A4b-320','t_giant_cape'],['A4b-321','t_giant_cape'],
  ['A4b-314','t_rare_candy'],['A4b-315','t_rare_candy'],['A4b-379','t_rare_candy']
 ];
 for(const [id,handler] of trainerPrints){
  assert.ok(unlockHtml.includes("'" + id + "':'" + handler + "'"),id+' must unlock only through its exact A4 handler');
 }
-const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-332','A4b-333','A4b-336','A4b-337','A4b-338','A4b-339','A4b-340','A4b-341','A4b-314','A4b-315','A4b-379'];
+const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-332','A4b-333','A4b-336','A4b-337','A4b-338','A4b-339','A4b-340','A4b-341','A4b-320','A4b-321','A4b-314','A4b-315','A4b-379'];
 for(const id of japaneseTrainerPrintIds){
  const detail=japaneseCardDetailFieldPatches[id];
  assert.ok(detail?.nameJa&&detail?.trainerTypeJa&&detail?.cardEffectAvailable===true&&detail?.cardEffectText,
@@ -38,7 +39,7 @@ assert.equal(japaneseCardDetailFieldPatches['A4-154'].cardEffectText,
  'A4-154 Dark Pendant must preserve the printed reveal-and-shuffle wording');
 
 const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161'],['A4a-083','A4a-069'],['A4a-084','A4a-070'],['A4a-085','A4a-071'],
- ['A4b-311','A4b-310'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-339','A4b-338'],['A4b-341','A4b-340'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
+ ['A4b-311','A4b-310'],['A4b-321','A4b-320'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-339','A4b-338'],['A4b-341','A4b-340'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
 for(const [alternate,base] of alternatePrintPairs){
  assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
   alternate+' must retain the same printed effect as its matching base Trainer');
@@ -129,6 +130,8 @@ const CARD_MAP={
  'A4b-341':{id:'A4b-341',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
  'A4b-314':{id:'A4b-314',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-315':{id:'A4b-315',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
+ 'A4b-320':{id:'A4b-320',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
+ 'A4b-321':{id:'A4b-321',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
  'A4b-379':{id:'A4b-379',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'firemon':{id:'firemon',name:'ファイヤー',category:'Pokemon',type:'Fire',stage:'Basic',hp:100},
  'watermon':{id:'watermon',name:'ゼニガメ',category:'Pokemon',type:'Water',stage:'Basic',hp:60,retreat:1,attacks:[{name:'たいあたり',cost:['Colorless'],costComplete:true}]},
@@ -526,6 +529,7 @@ const exactPrintDispatchCases=[
  ['A4b-339','t_sabrina','sabrina'],
  ['A4b-340','t_iono','iono'],
  ['A4b-341','t_iono','iono'],
+ ['A4b-320','t_giant_cape','tool'],['A4b-321','t_giant_cape','tool'],
  ['A4b-314','t_rare_candy','rareCandy'],
  ['A4b-315','t_rare_candy','rareCandy'],
  ['A4b-379','t_rare_candy','rareCandy']

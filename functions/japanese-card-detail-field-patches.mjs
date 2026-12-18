@@ -3569,6 +3569,18 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)"
   },
+  "A4b-320": {
+    nameJa: "大きなマント",
+    trainerTypeJa: "ポケモンのどうぐ",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードをつけているポケモンの最大HPを+20する。"
+  },
+  "A4b-321": {
+    nameJa: "大きなマント",
+    trainerTypeJa: "ポケモンのどうぐ",
+    cardEffectAvailable: true,
+    cardEffectText: "このカードをつけているポケモンの最大HPを+20する。"
+  },
   "A4b-379": {
     nameJa: "ふしぎなアメ",
     trainerTypeJa: "グッズ",

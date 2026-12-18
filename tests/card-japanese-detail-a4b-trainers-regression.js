@@ -45,6 +45,16 @@ const reviewedPrints = {
     image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/315/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/315-rare-candy'
   },
+  'A4b-320': {
+    name: '大きなマント', effect: 'このカードをつけているポケモンの最大HPを+20する。',
+    subtype: 'ポケモンのどうぐ', image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/320/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/320-giant-cape'
+  },
+  'A4b-321': {
+    name: '大きなマント', effect: 'このカードをつけているポケモンの最大HPを+20する。',
+    subtype: 'ポケモンのどうぐ', image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/321/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/321-giant-cape'
+  },
   'A4b-379': {
     name: 'ふしぎなアメ',
     effect: rareCandyText, subtype: 'グッズ',
@@ -133,7 +143,7 @@ for (const id of ['A4b-314', 'A4b-315', 'A4b-379']) {
   assert.equal(patchedDetails[id].cardEffectText, patchedDetails['A3-144'].cardEffectText,
     id + ' Rare Candy text must match the already-audited A3-144 effect');
 }
-for (const [id, base] of [['A4b-332','A4-157'],['A4b-333','A4-157'],['A4b-336','A4-158'],['A4b-337','A4-158'],['A4b-339','A4b-338'],['A4b-341','A4b-340']]) {
+for (const [id, base] of [['A4b-321','A4b-320'],['A4b-332','A4-157'],['A4b-333','A4-157'],['A4b-336','A4-158'],['A4b-337','A4-158'],['A4b-339','A4b-338'],['A4b-341','A4b-340']]) {
   assert.equal(patchedDetails[id].cardEffectText, patchedDetails[base].cardEffectText,
     id + ' exact Supporter text must match its previously audited base effect');
 }
