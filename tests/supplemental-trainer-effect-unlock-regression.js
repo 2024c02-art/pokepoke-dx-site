@@ -10,6 +10,8 @@ assert.match(html,/A2a-072':'t_kai'/,'Kai A2a-072 must map to its exact effect h
 assert.match(html,/A2b-069':'t_iono'/,'Iono A2b-069 must map to its exact effect handler');
 assert.match(html,/A3-149':'t_ilima'/,'Ilima A3-149 must map to its exact effect handler');
 assert.match(html,/A2-147':'t_giant_cape'/,'Giant Cape A2-147 must map to its Tool handler');
+assert.match(html,/A4b-320':'t_giant_cape'/,'Giant Cape A4b-320 must map to its existing Tool handler');
+assert.match(html,/A4b-321':'t_giant_cape'/,'Giant Cape A4b-321 must map to its existing Tool handler');
 assert.match(html,/card\.playableEffectCardId=trainerEffectIds\[record\.key\]/,
   'supported Trainer print IDs must unlock only when their explicit handler is registered');
 assert.match(html,/card\.collectionOnly=false;card\.detailStatus='available'/,
