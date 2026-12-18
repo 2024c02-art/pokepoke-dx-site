@@ -27,6 +27,8 @@ const cards={
   iono:{id:'iono',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
   'A4b-340':{id:'A4b-340',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
   'A4b-341':{id:'A4b-341',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
+  'A4b-320':{id:'A4b-320',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
+  'A4b-321':{id:'A4b-321',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
   cape:{id:'cape',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
   snorlax:{id:'snorlax',name:'カビゴン',category:'Pokemon',type:'Colorless',hp:150},
   dragonite:{id:'dragonite',name:'カイリュー',category:'Pokemon',type:'Dragon',hp:160},
@@ -194,10 +196,26 @@ assert.equal(capeBoard.active.maxHp,170,'Giant Cape must raise maximum HP by 20'
 assert.equal(capeBoard.active.hp,170,'Giant Cape must also raise current HP by 20');
 assert.equal(capeBoard.active.tool,'cape');
 
+for (const printId of ['A4b-320','A4b-321']) {
+  const exactBoard=makeBoard([printId],
+    {cardId:'snorlax',hp:150,maxHp:150,energies:[],tool:null},[],[]);
+  const exactBattle={p:exactBoard,o:{},over:false,actionLocked:false,phase:'play',currentSide:'player',
+    isOnlineP2P:false,render(){},log(){}};
+  assert.equal(attachTool.call(exactBattle,'player',0,'active',0),true,
+    printId+' must attach through the production Pokémon Tool method');
+  assert.equal(exactBoard.active.maxHp,170,printId+' must raise max HP by exactly 20');
+  assert.equal(exactBoard.active.hp,170,printId+' must raise current HP by exactly 20');
+  assert.equal(exactBoard.active.tool,printId,printId+' must preserve its own physical card ID');
+}
+
 const normalize=extractMethod(html,'      normalizeRemotePokemon(inst) {','\n      normalizeRemoteBoard(','normalizeRemotePokemon');
 const clean=normalize({cardId:'snorlax',hp:165,maxHp:170,energies:[],tool:'cape',turnPlayed:0,under:[]});
 assert.ok(clean,'a valid Giant Cape board snapshot must pass remote validation');
 assert.equal(clean.maxHp,170);
+for (const printId of ['A4b-320','A4b-321']) {
+  const exact=normalize({cardId:'snorlax',hp:165,maxHp:170,energies:[],tool:printId,turnPlayed:0,under:[]});
+  assert.ok(exact,printId+' remote board snapshots must accept the exact attached Giant Cape HP bonus');
+}
 assert.equal(normalize({cardId:'snorlax',hp:150,maxHp:170,energies:[],tool:null,turnPlayed:0,under:[]}),null,
   'the 20 HP bonus must not be accepted without Giant Cape');
 
