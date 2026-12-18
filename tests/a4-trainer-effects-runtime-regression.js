@@ -22,6 +22,7 @@ const trainerPrints=[
  ['A4b-336','t_a4_silver'],['A4b-337','t_a4_silver'],
  ['A4b-338','t_sabrina'],['A4b-339','t_sabrina'],
  ['A4b-340','t_iono'],['A4b-341','t_iono'],
+ ['A4b-320','t_giant_cape'],['A4b-321','t_giant_cape'],
  ['A4b-314','t_rare_candy'],['A4b-315','t_rare_candy'],['A4b-379','t_rare_candy']
 ];
 for(const [id,handler] of trainerPrints){
@@ -129,6 +130,8 @@ const CARD_MAP={
  'A4b-341':{id:'A4b-341',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
  'A4b-314':{id:'A4b-314',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-315':{id:'A4b-315',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
+ 'A4b-320':{id:'A4b-320',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
+ 'A4b-321':{id:'A4b-321',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
  'A4b-379':{id:'A4b-379',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'firemon':{id:'firemon',name:'ファイヤー',category:'Pokemon',type:'Fire',stage:'Basic',hp:100},
  'watermon':{id:'watermon',name:'ゼニガメ',category:'Pokemon',type:'Water',stage:'Basic',hp:60,retreat:1,attacks:[{name:'たいあたり',cost:['Colorless'],costComplete:true}]},
@@ -526,6 +529,7 @@ const exactPrintDispatchCases=[
  ['A4b-339','t_sabrina','sabrina'],
  ['A4b-340','t_iono','iono'],
  ['A4b-341','t_iono','iono'],
+ ['A4b-320','t_giant_cape','tool'],['A4b-321','t_giant_cape','tool'],
  ['A4b-314','t_rare_candy','rareCandy'],
  ['A4b-315','t_rare_candy','rareCandy'],
  ['A4b-379','t_rare_candy','rareCandy']
