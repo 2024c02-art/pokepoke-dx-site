@@ -4932,6 +4932,66 @@
         "reviewedBehavior": "Using the exact A4b-331 print runs the production Kai Supporter resolver. It heals each own Pokémon with attached Water Energy by 40 HP, caps healing at maximum HP, leaves Pokémon without Water Energy unchanged, consumes the Supporter for the turn, and discards the exact physical print ID."
       },
       "alternateOf": "A4B-330"
+    },
+    {
+      "printId": "A4B-342",
+      "reviewed": true,
+      "reviewedAt": "2026-12-22",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_hikari",
+      "coveredEffects": [
+        "exact-print: A4b-342 Japanese card record checked separately for its collector number, ヒカリ name, Supporter subtype, illustrator saino misaki and printed effect; this print's own image and Japanese references are recorded",
+        "alternate-print: same printed effect as A2-154 / A2-194 and its paired A4B print; the individual physical card ID and image URL remain distinct",
+        "trainer:supporter: choose exactly one Energy attached to one own Benched Pokémon and move it to the Active Pokémon, preserving its Energy type; all Energy types are eligible",
+        "runtime: this exact print ID maps to the dedicated production t_a4_hikari resolver; the handler is separate from Elemental Switch and does not restrict Energy types",
+        "battle: production beginA4Hikari and resolveA4Hikari regressions verify all 10 Energy types, one-at-a-time movement, preservation of other attached Energy, selection validation, exact-print discard, Supporter consumption and CPU resolution"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js",
+        "tests/supplemental-trainer-effect-unlock-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/342/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-342",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/342-dawn",
+        "sourceNote": "The A4b game-hosted card-face asset URL and the individual Japanese card-record URL were retained separately for this physical print. The independent Japanese-language card database confirms collector number, ヒカリ / Dawn name, Supporter subtype, illustrator saino misaki, and the printed effect. The card-record and independent metadata sources are community-maintained, not official Pokémon-hosted metadata endpoints.",
+        "gameplaySource": "functions/card-verification-playability.mjs (exact A4b print mappings), functions/a4-trainer-effects.mjs (dedicated beginA4Hikari / resolveA4Hikari runtime), scripts/audit-card-effect-support.js (strict exact-print audit)",
+        "reviewedBehavior": "Using the exact A4b-342 print opens a selection of Energies attached to own Benched Pokémon. Choosing one transfers only that Energy to the Active Pokémon without changing its type. No Energy type is excluded. The card is consumed and placed in the discard pile, and the Supporter use is marked only after a successful transfer. The resolver rejects stale/invalid selections and handles CPU turns."
+      },
+      "alternateOf": "A2-154"
+    },
+    {
+      "printId": "A4B-343",
+      "reviewed": true,
+      "reviewedAt": "2026-12-22",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_hikari",
+      "coveredEffects": [
+        "exact-print: A4b-343 Japanese card record checked separately for its collector number, ヒカリ name, Supporter subtype, illustrator saino misaki and printed effect; this print's own image and Japanese references are recorded",
+        "alternate-print: same printed effect as A2-154 / A2-194 and its paired A4B print; the individual physical card ID and image URL remain distinct",
+        "trainer:supporter: choose exactly one Energy attached to one own Benched Pokémon and move it to the Active Pokémon, preserving its Energy type; all Energy types are eligible",
+        "runtime: this exact print ID maps to the dedicated production t_a4_hikari resolver; the handler is separate from Elemental Switch and does not restrict Energy types",
+        "battle: production beginA4Hikari and resolveA4Hikari regressions verify all 10 Energy types, one-at-a-time movement, preservation of other attached Energy, selection validation, exact-print discard, Supporter consumption and CPU resolution"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js",
+        "tests/supplemental-trainer-effect-unlock-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/343/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-343",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/343-dawn",
+        "sourceNote": "The A4b game-hosted card-face asset URL and the individual Japanese card-record URL were retained separately for this physical print. The independent Japanese-language card database confirms collector number, ヒカリ / Dawn name, Supporter subtype, illustrator saino misaki, and the printed effect. The card-record and independent metadata sources are community-maintained, not official Pokémon-hosted metadata endpoints.",
+        "gameplaySource": "functions/card-verification-playability.mjs (exact A4b print mappings), functions/a4-trainer-effects.mjs (dedicated beginA4Hikari / resolveA4Hikari runtime), scripts/audit-card-effect-support.js (strict exact-print audit)",
+        "reviewedBehavior": "Using the exact A4b-343 print opens a selection of Energies attached to own Benched Pokémon. Choosing one transfers only that Energy to the Active Pokémon without changing its type. No Energy type is excluded. The card is consumed and placed in the discard pile, and the Supporter use is marked only after a successful transfer. The resolver rejects stale/invalid selections and handles CPU turns."
+      },
+      "alternateOf": "A4B-342"
     }
   ]
 }
