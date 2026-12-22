@@ -22,6 +22,24 @@ function patchMethod(source,startMarker,endMarker,replacements,label){
   return source.slice(0,start)+method+source.slice(end);
 }
 const A4_HELPERS=[
+"      beginA4Hikari(side,hIdx){",
+"        const board=side==='player'?this.p:this.o,id=board?.hand?.[hIdx],card=id&&CARD_MAP[id];",
+"        if(!board?.active||card?.playableEffectCardId!=='t_a4_hikari')return false;",
+"        const sources=[];",
+"        (board.bench||[]).forEach((inst,index)=>(inst?.energies||[]).forEach((type,energyIndex)=>{if(typeof type==='string'&&type.trim())sources.push({index,energyIndex,type,inst});}));",
+"        if(!sources.length){if(side==='player')ui.toast('ベンチに移動できるエネルギーがありません');return false;}",
+"        if(side==='player'){const html=sources.map(source=>'<button class=\"p-3 rounded-xl border bg-white hover:bg-sky-50 flex items-center gap-2\" onclick=\"ui.closeSelectModal();battle.resolveA4Hikari(\\\\'player\\\\','+hIdx+','+source.index+','+source.energyIndex+');\"><span>'+escapeHtml(getCardDisplayName(CARD_MAP[source.inst.cardId]))+'</span><b>'+escapeHtml(source.type)+'</b></button>').join('');ui.openSelectModal('ヒカリ：バトルポケモンにつけ替えるエネルギーを選択',html,true);}",
+"        else{const source=sources[0];this.resolveA4Hikari(side,hIdx,source.index,source.energyIndex);}",
+"        return true;",
+"      },",
+"      resolveA4Hikari(side,hIdx,sourceIndex,energyIndex){",
+"        const board=side==='player'?this.p:this.o,handIndex=Number(hIdx),benchIndex=Number(sourceIndex),index=Number(energyIndex),id=board?.hand?.[handIndex],card=id&&CARD_MAP[id],source=board?.bench?.[benchIndex],type=source?.energies?.[index];",
+"        if((side!=='player'&&side!=='opp')||this.over||this.phase!=='play'||this.currentSide!==side||!board?.active||!Number.isInteger(handIndex)||handIndex<0||!id||card?.playableEffectCardId!=='t_a4_hikari'||!Number.isInteger(benchIndex)||benchIndex<0||!source||!Number.isInteger(index)||index<0||typeof type!=='string'||!type.trim())return false;",
+"        if(!Array.isArray(board.active.energies)||!Array.isArray(source.energies))return false;",
+"        source.energies.splice(index,1);board.active.energies.push(type);board.hand.splice(handIndex,1);board.discard.push(id);board.supporterUsed=true;",
+"        this.log('ヒカリの効果！ベンチの'+getCardDisplayName(CARD_MAP[source.cardId])+'から'+type+'エネルギーをバトルポケモンにつけ替えた！');sound.energy();this.render();",
+"        if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);return true;",
+"      },",
 "      beginA4ElementalSwitch(side,hIdx){",
 "        const board=side==='player'?this.p:this.o,id=board?.hand?.[hIdx],card=id&&CARD_MAP[id];",
 "        if(!board?.active||card?.playableEffectCardId!=='t_a4_elemental_switch')return false;",
@@ -244,7 +262,7 @@ export function patchA4TrainerEffects(html){
   patched=addSnapshotCoinState(patched);
 
   patched=patchMethod(patched,"      async execTrainer(side, hIdx) {","\n      resolveIlima(",[
-    ["        if(c.subType==='Tool'){","        if(effectId==='t_a4_elemental_switch'){this.beginA4ElementalSwitch(side,hIdx);return;}\n        if(effectId==='t_a4_squirtle_sprinkler'){this.resolveA4SquirtleSprinkler(side,hIdx);return;}\n        if(c.subType==='Tool'){","A4 Item pre-resolution"],
+    ["        if(c.subType==='Tool'){","        if(effectId==='t_a4_hikari'){this.beginA4Hikari(side,hIdx);return;}\n        if(effectId==='t_a4_elemental_switch'){this.beginA4ElementalSwitch(side,hIdx);return;}\n        if(effectId==='t_a4_squirtle_sprinkler'){this.resolveA4SquirtleSprinkler(side,hIdx);return;}\n        if(c.subType==='Tool'){","A4 Item pre-resolution"],
     ["const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool);","const targets=[{z:'active',i:0,inst:s.active},...s.bench.map((inst,i)=>({z:'bench',i,inst}))].filter(t=>t.inst&&!t.inst.tool&&(effectId!=='t_a4_steel_apron'||CARD_MAP[t.inst.cardId]?.type==='Metal')&&(effectId!=='t_a4_dark_pendant'||CARD_MAP[t.inst.cardId]?.type==='Darkness'));","type restricted A4 Tools"],
     ["        sound.draw();","        sound.draw();\n        if(effectId==='t_a4_silver'&&this.isOnlineP2P&&side==='player'){\n          this.render();this.syncToPeer(false);this.beginRemoteChoiceWait('a4_silver');\n          try{onlineLobby.conn?.send({type:'REMOTE_EFFECT',effect:'a4_silver'});}\n          catch(error){ui.toast('シルバーの効果送信に失敗しました');this.endRemoteChoiceWait();}\n          return;\n        }\n        if(c.subType==='Supporter'&&effectId.startsWith('t_a4_')){await this.resolveA4TrainerSupporter(side,effectId);this.render();if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);return;}","A4 Supporter pre-dispatch"]
   ],"Trainer execution");
