@@ -14,6 +14,10 @@ for(const printId of ['A4b-340','A4b-341']){
     printId+' must map to the production Iono effect handler');
 }
 assert.match(html,/effectId==='t_ilima'/,'Ilima must have its own resolution path');
+for(const printId of ['A4b-330','A4b-331']){
+  assert.ok(playabilityHtml.includes("'" + printId + "':'t_kai'"),
+    printId+' must map to the production Kai effect handler');
+}
 assert.match(html,/effectId === 't_kai'/,'Kai must have its own resolution path');
 assert.match(html,/effectId==='t_iono'/,'Iono must have its own resolution path');
 assert.match(html,/inst\.energies\.includes\('Water'\)/,'Kai must target Pokémon with attached Water Energy, regardless of Pokémon type');
@@ -27,6 +31,8 @@ const cards={
   iono:{id:'iono',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
   'A4b-340':{id:'A4b-340',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
   'A4b-341':{id:'A4b-341',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
+  'A4b-330':{id:'A4b-330',name:'カイ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kai'},
+  'A4b-331':{id:'A4b-331',name:'カイ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kai'},
   'A4b-320':{id:'A4b-320',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
   'A4b-321':{id:'A4b-321',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
   cape:{id:'cape',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
@@ -111,6 +117,26 @@ assert.equal(kaiBoard.bench[0].hp,110,'Kai should heal Water-Energy-bearing Pok�
 assert.equal(kaiBoard.bench[1].hp,50,'Kai must not heal Pokémon without Water Energy');
 assert.equal(kaiBoard.supporterUsed,true);
 assert.deepEqual(kaiBoard.discard,['kai']);
+
+for (const printId of ['A4b-330','A4b-331']) {
+  const exactBoard=makeBoard([printId],
+    {cardId:'snorlax',hp:10,maxHp:150,energies:['Water']},
+    [
+      {cardId:'dragonite',hp:130,maxHp:160,energies:['Water']},
+      {cardId:'firemon',hp:70,maxHp:100,energies:['Fire']}
+    ],[]);
+  const exactBattle={
+    p:exactBoard,o:{hand:[],deck:[]},over:false,actionLocked:false,turn:2,
+    isOnlineP2P:false,canUseSupporter:()=>true,log(){},render(){},shuffle:cards=>cards,
+    drawCards(){}
+  };
+  execTrainer.call(exactBattle,'player',0);
+  assert.equal(exactBoard.active.hp,50,printId+' must heal its Water-Energy-bearing Active Pokémon by 40');
+  assert.equal(exactBoard.bench[0].hp,160,printId+' must heal its Water-Energy-bearing Benched Pokémon, capped at maximum HP');
+  assert.equal(exactBoard.bench[1].hp,70,printId+' must not heal Pokémon without Water Energy');
+  assert.equal(exactBoard.supporterUsed,true,printId+' must use the Supporter allowance');
+  assert.deepEqual(exactBoard.discard,[printId],printId+' must discard the exact physical print ID');
+}
 
 const ionoBoard=makeBoard(['iono','own-a','own-b'],null,[],['own-deck-a','own-deck-b']);
 const opponentBoard={hand:['opp-a','opp-b'],deck:['opp-deck-a'],discard:[],active:null,bench:[]};
