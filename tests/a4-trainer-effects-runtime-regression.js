@@ -141,6 +141,8 @@ const CARD_MAP={
  'A4b-341':{id:'A4b-341',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
  'A4b-330':{id:'A4b-330',name:'カイ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kai'},
  'A4b-331':{id:'A4b-331',name:'カイ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kai'},
+ 'A4b-342':{id:'A4b-342',name:'ヒカリ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_hikari'},
+ 'A4b-343':{id:'A4b-343',name:'ヒカリ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_hikari'},
  'A4b-314':{id:'A4b-314',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-315':{id:'A4b-315',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-320':{id:'A4b-320',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
