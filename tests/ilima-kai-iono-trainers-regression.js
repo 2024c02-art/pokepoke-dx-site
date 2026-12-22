@@ -296,7 +296,7 @@ for(const printId of ['A4b-344','A4b-345']){
 }
 
 // Online receiver uses their own points, shuffles their own hand, draws the right amount and acknowledges.
-const receiveMarsRemoteEffect=extractMethod(html,'      receiveRemoteEffect(msg) {','\\n      receiveRemoteState(','receiveRemoteEffect');
+const receiveMarsRemoteEffect=extractMethod(html,'      receiveRemoteEffect(msg) {','\n      receiveRemoteState(','receiveRemoteEffect');
 for(const points of [0,1,2,3]){
   const remoteOwnBoard={
     hand:['remote-a','remote-b'],deck:['remote-deck-a','remote-deck-b','remote-deck-c','remote-deck-d'],
