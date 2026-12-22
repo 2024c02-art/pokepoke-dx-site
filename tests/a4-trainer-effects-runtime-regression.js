@@ -207,7 +207,7 @@ for (const printId of ['A4b-310', 'A4b-311']) {
 const beginHikari=extract('beginA4Hikari','      beginA4Hikari(','\n      resolveA4Hikari(');
 const resolveHikari=extract('resolveA4Hikari','      resolveA4Hikari(','\n      beginA4ElementalSwitch(');
 for(const printId of ['A4b-342','A4b-343']){
- const board={hand:[printId],discard:[],active:{cardId:'firemon',energies:['Colorless']},
+ const board={hand:[printId],discard:[],supporterUsed:false,active:{cardId:'firemon',energies:['Colorless']},
   bench:[{cardId:'watermon',energies:['Grass','Water']}]};
  const battle=commonBattle(board,{});
  assert.equal(beginHikari.call(battle,'player',0),true,printId+' must open Hikari Energy selection');
