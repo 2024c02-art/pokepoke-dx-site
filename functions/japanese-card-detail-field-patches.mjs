@@ -3581,6 +3581,18 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "このカードをつけているポケモンの最大HPを+20する。"
   },
+  "A4b-330": {
+    nameJa: "カイ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "水エネルギーがついている自分のポケモン全員のHPを40回復。"
+  },
+  "A4b-331": {
+    nameJa: "カイ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "水エネルギーがついている自分のポケモン全員のHPを40回復。"
+  },
   "A4b-379": {
     nameJa: "ふしぎなアメ",
     trainerTypeJa: "グッズ",

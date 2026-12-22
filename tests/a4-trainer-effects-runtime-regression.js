@@ -22,24 +22,30 @@ const trainerPrints=[
  ['A4b-336','t_a4_silver'],['A4b-337','t_a4_silver'],
  ['A4b-338','t_sabrina'],['A4b-339','t_sabrina'],
  ['A4b-340','t_iono'],['A4b-341','t_iono'],
+ ['A4b-330','t_kai'],['A4b-331','t_kai'],
  ['A4b-320','t_giant_cape'],['A4b-321','t_giant_cape'],
  ['A4b-314','t_rare_candy'],['A4b-315','t_rare_candy'],['A4b-379','t_rare_candy']
 ];
 for(const [id,handler] of trainerPrints){
  assert.ok(unlockHtml.includes("'" + id + "':'" + handler + "'"),id+' must unlock only through its exact A4 handler');
 }
-const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-332','A4b-333','A4b-336','A4b-337','A4b-338','A4b-339','A4b-340','A4b-341','A4b-320','A4b-321','A4b-314','A4b-315','A4b-379'];
+const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-332','A4b-333','A4b-336','A4b-337','A4b-338','A4b-339','A4b-340','A4b-341','A4b-330','A4b-331','A4b-320','A4b-321','A4b-314','A4b-315','A4b-379'];
 for(const id of japaneseTrainerPrintIds){
  const detail=japaneseCardDetailFieldPatches[id];
  assert.ok(detail?.nameJa&&detail?.trainerTypeJa&&detail?.cardEffectAvailable===true&&detail?.cardEffectText,
   id+' must include exact Japanese Trainer type and effect text');
+}
+for(const printId of ['A4b-330','A4b-331']){
+ assert.equal(japaneseCardDetailFieldPatches[printId].cardEffectText,
+  '水エネルギーがついている自分のポケモン全員のHPを40回復。',
+  printId+' must retain the exact Japanese Kai effect wording');
 }
 assert.equal(japaneseCardDetailFieldPatches['A4-154'].cardEffectText,
  'このカードをつけている{D}ポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、相手の手札をランダムに1枚、オモテを見て、相手の山札にもどす。',
  'A4-154 Dark Pendant must preserve the printed reveal-and-shuffle wording');
 
 const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161'],['A4a-083','A4a-069'],['A4a-084','A4a-070'],['A4a-085','A4a-071'],
- ['A4b-311','A4b-310'],['A4b-321','A4b-320'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-339','A4b-338'],['A4b-341','A4b-340'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
+ ['A4b-311','A4b-310'],['A4b-321','A4b-320'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-339','A4b-338'],['A4b-341','A4b-340'],['A4b-331','A4b-330'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
 for(const [alternate,base] of alternatePrintPairs){
  assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
   alternate+' must retain the same printed effect as its matching base Trainer');
@@ -128,6 +134,8 @@ const CARD_MAP={
  'A4b-339':{id:'A4b-339',name:'ナツメ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_sabrina'},
  'A4b-340':{id:'A4b-340',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
  'A4b-341':{id:'A4b-341',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
+ 'A4b-330':{id:'A4b-330',name:'カイ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kai'},
+ 'A4b-331':{id:'A4b-331',name:'カイ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kai'},
  'A4b-314':{id:'A4b-314',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-315':{id:'A4b-315',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-320':{id:'A4b-320',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
@@ -529,6 +537,7 @@ const exactPrintDispatchCases=[
  ['A4b-339','t_sabrina','sabrina'],
  ['A4b-340','t_iono','iono'],
  ['A4b-341','t_iono','iono'],
+ ['A4b-330','t_kai','kai'],['A4b-331','t_kai','kai'],
  ['A4b-320','t_giant_cape','tool'],['A4b-321','t_giant_cape','tool'],
  ['A4b-314','t_rare_candy','rareCandy'],
  ['A4b-315','t_rare_candy','rareCandy'],
@@ -537,14 +546,18 @@ const exactPrintDispatchCases=[
 for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
  const card=CARD_MAP[printId];
  assert.equal(card?.playableEffectCardId,expectedEffectId,printId+' must keep its exact print-to-effect mapping');
- const ownPokemon=kind==='tool'
+ const ownPokemon=kind==='kai'
+  ? {cardId:'firemon',hp:20,maxHp:100,energies:['Water'],tool:null}
+  : kind==='tool'
   ? (expectedEffectId==='t_a4_steel_apron'?{cardId:'metalmon',hp:100,maxHp:160,energies:[],tool:null}
     :expectedEffectId==='t_a4_dark_pendant'?{cardId:'darkmon',hp:100,maxHp:100,energies:[],tool:null}
     :expectedEffectId==='t_a4a_water_boat'?{cardId:'watermon',hp:60,maxHp:60,energies:[],tool:null}
     :expectedEffectId==='t_a4a_memory_light'?{cardId:'watermon2',hp:100,maxHp:100,under:['watermon'],energies:[],tool:null}
     :{cardId:'firemon',hp:100,maxHp:100,energies:[],tool:null})
   : {cardId:'firemon',hp:40,maxHp:100,energies:[],tool:null};
- const dispatchP={active:ownPokemon,bench:[{cardId:'watermon',hp:60,maxHp:60,energies:['Fire'],tool:null}],hand:kind==='iono'?[printId,'own-held']:[printId],discard:[],deck:['one','two','three'],points:0,supporterUsed:false};
+ const dispatchP={active:ownPokemon,bench:kind==='kai'?
+  [{cardId:'watermon',hp:10,maxHp:60,energies:['Water'],tool:null},{cardId:'firemon',hp:45,maxHp:100,energies:['Fire'],tool:null}]:
+  [{cardId:'watermon',hp:60,maxHp:60,energies:['Fire'],tool:null}],hand:kind==='iono'?[printId,'own-held']:[printId],discard:[],deck:['one','two','three'],points:0,supporterUsed:false};
  const dispatchO={active:{cardId:'firemon',hp:100,maxHp:100,energies:['Fire','Water'],tool:null},bench:kind==='sabrina'?[{cardId:'watermon',hp:60,maxHp:60,energies:[],tool:null}]:[],hand:kind==='iono'?['opp-held-a','opp-held-b']:['supportInHand'],discard:[],deck:['oppDeck'],points:0};
  const dispatched=[];
  const dispatchBattle=commonBattle(dispatchP,dispatchO);
@@ -581,6 +594,12 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   assert.deepEqual(dispatchO.hand,['oppDeck','opp-held-a'],printId+' must redraw the opponent hand size as well');
   assert.deepEqual(dispatchO.deck,['opp-held-b'],printId+' must return the opponent hand before drawing');
   assert.deepEqual(dispatchP.discard,[printId],printId+' exact Iono print must be consumed');
+  assert.equal(dispatchP.supporterUsed,true,printId+' must consume the Supporter allowance');
+ }else if(kind==='kai'){
+  assert.equal(dispatchP.active.hp,60,printId+' must heal the Active Pokémon attached to Water Energy by 40');
+  assert.equal(dispatchP.bench[0].hp,50,printId+' must heal a Water-Energy-bearing Benched Pokémon by 40');
+  assert.equal(dispatchP.bench[1].hp,45,printId+' must leave a Pokémon without Water Energy unchanged');
+  assert.deepEqual(dispatchP.discard,[printId],printId+' exact Kai print must be consumed');
   assert.equal(dispatchP.supporterUsed,true,printId+' must consume the Supporter allowance');
  }else if(kind==='tool'){
   assert.ok(ui.lastModal?.body?.includes('playPokemonTool'),printId+' must expose the production Tool attachment selector');
