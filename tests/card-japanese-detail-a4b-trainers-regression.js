@@ -155,6 +155,12 @@ for (const [id, expected] of Object.entries(reviewedPrints)) {
   assert.equal(japaneseCardDetailFieldPatches[id].cardEffectText, expected.effect,
     id + ' exact print patch must not fall back to a guessed effect');
 }
+assert.equal(raw['A2-154'].cardEffectText, hikariText, 'A2-154 must provide the audited base Hikari effect');
+assert.equal(raw['A2-194'].cardEffectText, hikariText, 'A2-194 must independently confirm the base Hikari effect');
+assert.equal(patchedDetails['A4b-342'].cardEffectText, raw['A2-154'].cardEffectText,
+  'A4b-342 Hikari must match the original A2-154 effect');
+assert.equal(patchedDetails['A4b-343'].cardEffectText, raw['A2-194'].cardEffectText,
+  'A4b-343 Hikari must match the separately verified A2-194 effect');
 
 assert.equal(patchedDetails['A4b-310'].cardEffectText, patchedDetails['A4-151'].cardEffectText,
   'A4b-310 Elemental Switch must match the already-audited A4-151 gameplay text');
