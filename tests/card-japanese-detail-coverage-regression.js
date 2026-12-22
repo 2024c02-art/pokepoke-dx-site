@@ -19,8 +19,8 @@ assert.equal(summary.missingJapaneseDetails, 0);
 assert.equal(summary.catalogPrintsWithEmbeddedJapaneseDetails + summary.missingJapaneseDetails, summary.catalogPrints);
 assert.equal(summary.missingJapaneseDetails, missingJapaneseDetails.length);
 assert.equal(summary.trainerPrintRecords,324);
-assert.equal(summary.trainerEffectTextCompleteRecords,165);
-assert.equal(summary.trainerEffectTextGapRecords,159);
+assert.equal(summary.trainerEffectTextCompleteRecords,167);
+assert.equal(summary.trainerEffectTextGapRecords,157);
 for (const id of ['A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085']) {
   assert.ok(japaneseCardDetailFieldPatches[id]?.cardEffectText,
     id + ' must contribute one exact-print Trainer effect text record to aggregate coverage');
