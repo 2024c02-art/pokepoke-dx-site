@@ -13,6 +13,10 @@ for(const printId of ['A4b-340','A4b-341']){
   assert.ok(playabilityHtml.includes("'" + printId + "':'t_iono'"),
     printId+' must map to the production Iono effect handler');
 }
+for(const printId of ['A4b-344','A4b-345']){
+  assert.ok(playabilityHtml.includes("'" + printId + "':'t_a4_mars'"),
+    printId+' must map to the production Mars effect handler');
+}
 assert.match(html,/effectId==='t_ilima'/,'Ilima must have its own resolution path');
 for(const printId of ['A4b-330','A4b-331']){
   assert.ok(playabilityHtml.includes("'" + printId + "':'t_kai'"),
@@ -20,6 +24,8 @@ for(const printId of ['A4b-330','A4b-331']){
 }
 assert.match(html,/effectId === 't_kai'/,'Kai must have its own resolution path');
 assert.match(html,/effectId==='t_iono'/,'Iono must have its own resolution path');
+assert.match(html,/effectId==='t_a4_mars'/,'Mars must have its own resolution path');
+assert.match(html,/msg.effect === 'mars'/,'Mars must resolve the remote player on their own client');
 assert.match(html,/inst\.energies\.includes\('Water'\)/,'Kai must target Pokémon with attached Water Energy, regardless of Pokémon type');
 assert.match(html,/opponentCount=opp\.hand\.length/,'Iono must count the opponent hand before shuffling');
 assert.match(html,/playableEffectCardId==='t_giant_cape'\?20:0/,'Giant Cape must supply exactly 20 additional HP');
@@ -31,6 +37,8 @@ const cards={
   iono:{id:'iono',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
   'A4b-340':{id:'A4b-340',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
   'A4b-341':{id:'A4b-341',name:'ナンジャモ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_iono'},
+  'A4b-344':{id:'A4b-344',name:'マーズ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_mars'},
+  'A4b-345':{id:'A4b-345',name:'マーズ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_mars'},
   'A4b-330':{id:'A4b-330',name:'カイ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kai'},
   'A4b-331':{id:'A4b-331',name:'カイ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kai'},
   'A4b-320':{id:'A4b-320',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
@@ -212,6 +220,103 @@ assert.deepEqual(remoteOwnBoard.hand,['remote-deck-a','remote-a'],
 assert.deepEqual(remoteOwnBoard.deck,['remote-b'],'the receiver must keep the unused cards in their shuffled deck');
 assert.equal(remoteEffectBattle.localBoardRevision,1);
 assert.equal(remoteAck,true,'the Iono hand redraw must be acknowledged to the sender');
+
+// Mars: opponent shuffles the entire hand into the deck, then draws 3 minus their points.
+for(const printId of ['A4b-344','A4b-345']){
+  for(const points of [0,1,2,3]){
+    const ownBoard=makeBoard([printId,'own-spare'],null,[],[]);
+    const opponentBoard=makeBoard(['hidden-a','hidden-b'],null,[],['opp-deck-a','opp-deck-b','opp-deck-c','opp-deck-d']);
+    opponentBoard.points=points;
+    const drawCalls=[];
+    const marsBattle={
+      p:ownBoard,o:opponentBoard,over:false,actionLocked:false,turn:3,isOnlineP2P:false,
+      canUseSupporter:()=>true,log(){},render(){},shuffle:cards=>cards,
+      drawCards(side,count){
+        drawCalls.push({side,count});
+        const b=side==='player'?this.p:this.o;
+        for(let i=0;i<count&&b.deck.length&&b.hand.length<10;i++)b.hand.push(b.deck.shift());
+      }
+    };
+    execTrainer.call(marsBattle,'player',0);
+    const expectedDraws=3-points;
+    const shuffled=['opp-deck-a','opp-deck-b','opp-deck-c','opp-deck-d','hidden-a','hidden-b'];
+    assert.deepEqual(drawCalls,[{side:'opp',count:expectedDraws}],
+      printId+' must draw exactly the opponent points remaining to win (3 - '+points+')');
+    assert.deepEqual(opponentBoard.hand,shuffled.slice(0,expectedDraws),
+      printId+' must shuffle the complete opponent hand into the deck before drawing');
+    assert.deepEqual(opponentBoard.deck,shuffled.slice(expectedDraws),
+      printId+' must preserve every non-drawn card in the shuffled deck');
+    assert.deepEqual(ownBoard.hand,['own-spare'],printId+' must not alter the Supporter user’s remaining hand');
+    assert.deepEqual(ownBoard.discard,[printId],printId+' must discard its exact physical print');
+    assert.equal(ownBoard.supporterUsed,true,printId+' must consume the Supporter allowance');
+  }
+}
+
+// CPU Mars uses the same remaining-points count for the player's private hand.
+{
+  const cpuBoard=makeBoard(['A4b-345','cpu-spare'],null,[],[]);
+  const playerBoard=makeBoard(['player-secret-a','player-secret-b'],null,[],['player-deck-a','player-deck-b','player-deck-c']);
+  playerBoard.points=2;
+  const cpuBattle={
+    p:playerBoard,o:cpuBoard,over:false,actionLocked:false,turn:3,currentSide:'opp',isOnlineP2P:false,
+    canUseSupporter:()=>true,log(){},render(){},shuffle:cards=>cards,
+    drawCards(side,count){const b=side==='player'?this.p:this.o;for(let i=0;i<count&&b.deck.length&&b.hand.length<10;i++)b.hand.push(b.deck.shift());}
+  };
+  execTrainer.call(cpuBattle,'opp',0);
+  assert.deepEqual(playerBoard.hand,['player-deck-a'],
+    'CPU Mars must draw one card when the player has taken two points');
+  assert.deepEqual(playerBoard.deck,['player-deck-b','player-deck-c','player-secret-a','player-secret-b']);
+  assert.deepEqual(cpuBoard.discard,['A4b-345']);
+  assert.equal(cpuBoard.supporterUsed,true);
+}
+
+// Online sender leaves the other player's private hand untouched and requests a remote resolution.
+for(const printId of ['A4b-344','A4b-345']){
+  let sentMarsMessage=null;
+  const onlineExecTrainer=extractMethod(html,'      async execTrainer(side, hIdx) {','\\n      resolveIlima(','execTrainer',{
+    onlineLobby:{conn:{send(message){sentMarsMessage=message;}}}
+  });
+  const senderBoard=makeBoard([printId,'sender-spare'],null,[],[]);
+  const receiverMirror=makeBoard(['private-one','private-two'],null,[],['hidden-deck-card']);
+  receiverMirror.points=1;
+  const onlineBattle={
+    p:senderBoard,o:receiverMirror,over:false,actionLocked:false,turn:3,isOnlineP2P:true,
+    canUseSupporter:()=>true,log(){},render(){},shuffle:cards=>cards,
+    drawCards(){throw new Error('Mars sender must not draw for the remote player');},
+    syncToPeer(){}
+  };
+  onlineExecTrainer.call(onlineBattle,'player',0);
+  assert.deepEqual(sentMarsMessage,{type:'REMOTE_EFFECT',effect:'mars'},
+    printId+' must ask the remote player to resolve Mars privately');
+  assert.deepEqual(senderBoard.hand,['sender-spare']);
+  assert.deepEqual(senderBoard.discard,[printId]);
+  assert.equal(senderBoard.supporterUsed,true);
+  assert.deepEqual(receiverMirror.hand,['private-one','private-two'],
+    printId+' sender must not inspect or mutate the opponent private hand');
+}
+
+// Online receiver uses their own points, shuffles their own hand, draws the right amount and acknowledges.
+const receiveMarsRemoteEffect=extractMethod(html,'      receiveRemoteEffect(msg) {','\\n      receiveRemoteState(','receiveRemoteEffect');
+for(const points of [0,1,2,3]){
+  const remoteOwnBoard={
+    hand:['remote-a','remote-b'],deck:['remote-deck-a','remote-deck-b','remote-deck-c','remote-deck-d'],
+    discard:[],active:null,bench:[],points
+  };
+  let remoteAck=false;
+  const remoteBattle={
+    isOnlineP2P:true,over:false,p:remoteOwnBoard,shuffle:cards=>cards,localBoardRevision:0,
+    drawCards(side,count){for(let i=0;i<count&&this.p.deck.length&&this.p.hand.length<10;i++)this.p.hand.push(this.p.deck.shift());},
+    log(){},render(){},sendBoardAck(){remoteAck=true;}
+  };
+  receiveMarsRemoteEffect.call(remoteBattle,{effect:'mars'});
+  const expectedDraws=3-points;
+  const shuffled=['remote-deck-a','remote-deck-b','remote-deck-c','remote-deck-d','remote-a','remote-b'];
+  assert.deepEqual(remoteOwnBoard.hand,shuffled.slice(0,expectedDraws),
+    'remote Mars must draw according to the receiving player’s own remaining points');
+  assert.deepEqual(remoteOwnBoard.deck,shuffled.slice(expectedDraws));
+  assert.equal(remoteBattle.localBoardRevision,1);
+  assert.equal(remoteAck,true,'remote Mars resolution must be acknowledged to the sender');
+}
 
 const attachTool=extractMethod(html,'      playPokemonTool(side,hIdx,z,i) {','\n      async execTrainer(','playPokemonTool');
 const capeBoard=makeBoard(['cape'],{cardId:'snorlax',hp:150,maxHp:150,energies:[],tool:null},[],[]);
