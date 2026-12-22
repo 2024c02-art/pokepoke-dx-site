@@ -566,6 +566,7 @@ const execTrainerForExactPrint=extract(
  '\n      resolveIlima(',
  ['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby','isRareCandyCard','getRareCandyPreloadSetCodes','CARD_DATA_SUPPLEMENT','TYPE_META','renderTypeBadgeSvg','battleVfx']
 );
+assert.match(execTrainerForExactPrint.toString(),/effectId==='t_a4_mars'/,'the extracted production execTrainer method must contain the Mars effect branch');
 const exactPrintDispatchCases=[
  ['A4-151','t_a4_elemental_switch','item'],
  ['A4-152','t_a4_squirtle_sprinkler','item'],
