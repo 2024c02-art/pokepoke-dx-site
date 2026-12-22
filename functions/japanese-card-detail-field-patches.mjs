@@ -3593,6 +3593,18 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "水エネルギーがついている自分のポケモン全員のHPを40回復。"
   },
+  "A4b-342": {
+    nameJa: "ヒカリ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "自分のベンチポケモンからエネルギーを1個選び、バトルポケモンにつけ替える。"
+  },
+  "A4b-343": {
+    nameJa: "ヒカリ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "自分のベンチポケモンからエネルギーを1個選び、バトルポケモンにつけ替える。"
+  },
   "A4b-379": {
     nameJa: "ふしぎなアメ",
     trainerTypeJa: "グッズ",
