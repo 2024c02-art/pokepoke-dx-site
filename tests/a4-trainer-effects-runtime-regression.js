@@ -74,6 +74,7 @@ assert.equal(HTML_RUNTIME_PATCHES.length,69,'the full deployed runtime must incl
 let html=source;
 for(const [name,apply] of HTML_RUNTIME_PATCHES)html=apply(html);
 assert.ok(html.includes('A4 Trainer effects runtime v1'),'A4 Trainer handlers must be in the fully patched production source');
+assert.match(html,/effectId==='t_a4_mars'/,'Mars must be present in the fully patched production execTrainer branch');
 assert.ok(html.includes('A4A Trainer effects runtime v1'),'A4A Trainer handlers must be in the fully patched production source');
 assert.match(html,/t_a4a_water_boat.*type!=='Water'/s,'Water Boat must reject non-Water holders');
 assert.match(html,/t_a4a_water_boat.*cost-=1/,'Water Boat must reduce the attached Water Pokémon retreat cost by one');
@@ -624,10 +625,11 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   [{cardId:'watermon',hp:60,maxHp:60,energies:['Fire'],tool:null}],hand:kind==='iono'?[printId,'own-held']:[printId],discard:[],deck:['one','two','three'],points:0,supporterUsed:false};
  const dispatchO={active:{cardId:'firemon',hp:100,maxHp:100,energies:['Fire','Water'],tool:null},bench:kind==='sabrina'?[{cardId:'watermon',hp:60,maxHp:60,energies:[],tool:null}]:[],hand:kind==='iono'?['opp-held-a','opp-held-b']:['supportInHand'],discard:[],deck:['oppDeck'],points:0};
  const dispatched=[];
+ const drawCalls=[];
  const dispatchBattle=commonBattle(dispatchP,dispatchO);
  Object.assign(dispatchBattle,{
   currentSide:'player',canUseSupporter(){return true;},
-  drawCards(side,count){if(kind!=='iono'&&kind!=='mars')return;const board=side==='player'?this.p:this.o;for(let index=0;index<count&&board.deck.length;index++)board.hand.push(board.deck.shift());},
+  drawCards(side,count){if(kind!=='iono'&&kind!=='mars')return;drawCalls.push({side,count});const board=side==='player'?this.p:this.o;for(let index=0;index<count&&board.deck.length;index++)board.hand.push(board.deck.shift());},
   beginA4Hikari(){dispatched.push('beginA4Hikari');return true;},
   beginA4ElementalSwitch(){dispatched.push('beginA4ElementalSwitch');return true;},
   resolveA4SquirtleSprinkler(){dispatched.push('resolveA4SquirtleSprinkler');return true;},
@@ -661,6 +663,7 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   assert.deepEqual(dispatchP.discard,[printId],printId+' exact Iono print must be consumed');
   assert.equal(dispatchP.supporterUsed,true,printId+' must consume the Supporter allowance');
  }else if(kind==='mars'){
+  assert.deepEqual(drawCalls,[{side:'opp',count:3}],printId+' must call drawCards for three remaining opponent points');
   assert.deepEqual(dispatchP.hand,[],printId+' must consume its own card without drawing locally');
   assert.deepEqual(dispatchP.discard,[printId],printId+' must discard its exact physical print');
   assert.equal(dispatchP.supporterUsed,true,printId+' must consume the Supporter allowance');
