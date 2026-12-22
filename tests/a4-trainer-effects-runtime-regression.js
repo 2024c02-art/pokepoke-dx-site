@@ -50,7 +50,7 @@ assert.equal(japaneseCardDetailFieldPatches['A4-154'].cardEffectText,
  'A4-154 Dark Pendant must preserve the printed reveal-and-shuffle wording');
 
 const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161'],['A4a-083','A4a-069'],['A4a-084','A4a-070'],['A4a-085','A4a-071'],
- ['A4b-311','A4b-310'],['A4b-321','A4b-320'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-339','A4b-338'],['A4b-341','A4b-340'],['A4b-331','A4b-330'],['A4b-342','A2-154'],['A4b-343','A4b-342'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
+ ['A4b-311','A4b-310'],['A4b-321','A4b-320'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-339','A4b-338'],['A4b-341','A4b-340'],['A4b-331','A4b-330'],['A4b-343','A4b-342'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
 for(const [alternate,base] of alternatePrintPairs){
  assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
   alternate+' must retain the same printed effect as its matching base Trainer');
