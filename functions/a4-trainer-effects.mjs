@@ -28,7 +28,7 @@ const A4_HELPERS=[
 "        const sources=[];",
 "        (board.bench||[]).forEach((inst,index)=>(inst?.energies||[]).forEach((type,energyIndex)=>{if(typeof type==='string'&&type.trim())sources.push({index,energyIndex,type,inst});}));",
 "        if(!sources.length){if(side==='player')ui.toast('ベンチに移動できるエネルギーがありません');return false;}",
-"        if(side==='player'){const html=sources.map(source=>'<button class=\"p-3 rounded-xl border bg-white hover:bg-sky-50 flex items-center gap-2\" onclick=\"ui.closeSelectModal();battle.resolveA4Hikari(\\\\'player\\\\','+hIdx+','+source.index+','+source.energyIndex+');\"><span>'+escapeHtml(getCardDisplayName(CARD_MAP[source.inst.cardId]))+'</span><b>'+escapeHtml(source.type)+'</b></button>').join('');ui.openSelectModal('ヒカリ：バトルポケモンにつけ替えるエネルギーを選択',html,true);}",
+"        if(side==='player'){const html=sources.map(source=>'<button class=\"p-3 rounded-xl border bg-white hover:bg-sky-50 flex items-center gap-2\" onclick=\"ui.closeSelectModal();battle.resolveA4Hikari(\\'player\\','+hIdx+','+source.index+','+source.energyIndex+');\"><span>'+escapeHtml(getCardDisplayName(CARD_MAP[source.inst.cardId]))+'</span><b>'+escapeHtml(source.type)+'</b></button>').join('');ui.openSelectModal('ヒカリ：バトルポケモンにつけ替えるエネルギーを選択',html,true);}",
 "        else{const source=sources[0];this.resolveA4Hikari(side,hIdx,source.index,source.energyIndex);}",
 "        return true;",
 "      },",
