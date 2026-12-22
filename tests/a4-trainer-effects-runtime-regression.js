@@ -250,7 +250,7 @@ for(const printId of ['A4b-342','A4b-343']){
 }
 const cpuHikariBoard={hand:['A4b-343'],discard:[],supporterUsed:false,
  active:{cardId:'firemon',energies:[]},bench:[{cardId:'watermon',energies:['Psychic','Metal']}]};
-const cpuHikariBattle=commonBattle({},cpuHikariBoard);cpuHikariBattle.currentSide='opp';
+const cpuHikariBattle=commonBattle({},cpuHikariBoard);cpuHikariBattle.currentSide='opp';cpuHikariBattle.resolveA4Hikari=resolveHikari;
 assert.equal(beginHikari.call(cpuHikariBattle,'opp',0),true,'CPU Hikari must resolve without a player selection modal');
 assert.deepEqual(cpuHikariBoard.active.energies,['Psychic'],'CPU Hikari must move one available Energy');
 assert.deepEqual(cpuHikariBoard.bench[0].energies,['Metal'],'CPU Hikari must leave other Energy attached');
