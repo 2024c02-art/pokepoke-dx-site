@@ -567,6 +567,7 @@ const execTrainerForExactPrint=extract(
  ['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby','isRareCandyCard','getRareCandyPreloadSetCodes','CARD_DATA_SUPPLEMENT','TYPE_META','renderTypeBadgeSvg','battleVfx']
 );
 assert.match(execTrainerForExactPrint.toString(),/effectId==='t_a4_mars'/,'the extracted production execTrainer method must contain the Mars effect branch');
+const marsMethodSource=execTrainerForExactPrint.toString();const marsMethodIndex=marsMethodSource.indexOf("effectId==='t_a4_mars'");console.log('MARS METHOD CONTEXT:',marsMethodSource.slice(Math.max(0,marsMethodIndex-850),marsMethodIndex+1000));
 const exactPrintDispatchCases=[
  ['A4-151','t_a4_elemental_switch','item'],
  ['A4-152','t_a4_squirtle_sprinkler','item'],
@@ -665,7 +666,7 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   assert.deepEqual(dispatchP.discard,[printId],printId+' exact Iono print must be consumed');
   assert.equal(dispatchP.supporterUsed,true,printId+' must consume the Supporter allowance');
  }else if(kind==='mars'){
-  assert.ok(actionLogs.some(message=>String(message).includes('マーズの効果')),printId+' must reach the Mars production effect branch');
+  assert.ok(actionLogs.some(message=>String(message).includes('マーズの効果')),printId+' must reach the Mars production effect branch; logs='+JSON.stringify(actionLogs)+' effect='+CARD_MAP[printId]?.playableEffectCardId+' online='+dispatchBattle.isOnlineP2P+' supporter='+dispatchP.supporterUsed);
   assert.deepEqual(drawCalls,[{side:'opp',count:3}],printId+' must call drawCards for three remaining opponent points');
   assert.deepEqual(dispatchP.hand,[],printId+' must consume its own card without drawing locally');
   assert.deepEqual(dispatchP.discard,[printId],printId+' must discard its exact physical print');
