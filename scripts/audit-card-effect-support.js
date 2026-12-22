@@ -175,6 +175,7 @@ function auditTrainerEffectPrints(html, testSource) {
     t_a4a_morty: ['resolveA4aTrainerSupporter', 'beginA4aMorty', 'openA4aMortyOrder', 'finishA4aMortyOrder', 'sameA4aCardMultiset', 'a4a_morty_request', 'a4a_morty_reveal', 'a4a_morty_order'],
     t_sabrina: ['execTrainer', 'resolveSabrina', 'chooseOwnActiveIndex', 'openSabrinaChoice', 'chooseSabrina', 'beginRemoteChoiceWait'],
     t_iono: ['execTrainer', 'receiveRemoteEffect', 'REMOTE_EFFECT'],
+    t_kai: ['execTrainer', "effectId === 't_kai'", "inst.energies.includes('Water')"],
     t_giant_cape: ['playPokemonTool', 'normalizeRemotePokemon'],
     t_rare_candy: ['isRareCandyCard', 'getRareCandyOptions', 'resolveRareCandy']
   };
@@ -182,13 +183,13 @@ function auditTrainerEffectPrints(html, testSource) {
     'A4-196': 'A4-156', 'A4-197': 'A4-157', 'A4-198': 'A4-158',
     'A4-199': 'A4-159', 'A4-200': 'A4-160', 'A4-201': 'A4-161',
     'A4A-083': 'A4A-069', 'A4A-084': 'A4A-070', 'A4A-085': 'A4A-071',
-    'A4B-310': 'A4-151', 'A4B-311': 'A4B-310', 'A4B-332': 'A4-157', 'A4B-333': 'A4B-332', 'A4B-336': 'A4-158', 'A4B-337': 'A4B-336', 'A4B-338': 'A1-225', 'A4B-339': 'A4B-338', 'A4B-340': 'A2B-069', 'A4B-341': 'A4B-340', 'A4B-320': 'A2-147', 'A4B-321': 'A4B-320', 'A4B-314': 'A3-144', 'A4B-315': 'A4B-314', 'A4B-379': 'A4B-314'
+    'A4B-310': 'A4-151', 'A4B-311': 'A4B-310', 'A4B-332': 'A4-157', 'A4B-333': 'A4B-332', 'A4B-336': 'A4-158', 'A4B-337': 'A4B-336', 'A4B-338': 'A1-225', 'A4B-339': 'A4B-338', 'A4B-340': 'A2B-069', 'A4B-341': 'A4B-340', 'A4B-330': 'A2A-072', 'A4B-331': 'A4B-330', 'A4B-320': 'A2-147', 'A4B-321': 'A4B-320', 'A4B-314': 'A3-144', 'A4B-315': 'A4B-314', 'A4B-379': 'A4B-314'
   };
   const exactPrintIds = [
     'A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158',
     'A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201',
     'A4A-067','A4A-068','A4A-069','A4A-070','A4A-071','A4A-083','A4A-084','A4A-085',
-    'A4B-310','A4B-311','A4B-332','A4B-333','A4B-336','A4B-337','A4B-338','A4B-339','A4B-340','A4B-341','A4B-320','A4B-321','A4B-314','A4B-315','A4B-379'
+    'A4B-310','A4B-311','A4B-332','A4B-333','A4B-336','A4B-337','A4B-338','A4B-339','A4B-340','A4B-341','A4B-330','A4B-331','A4B-320','A4B-321','A4B-314','A4B-315','A4B-379'
   ];
   return exactPrintIds.map(printId => {
     const effectId = effectIds[printId] || null;
@@ -203,7 +204,7 @@ function auditTrainerEffectPrints(html, testSource) {
       ? html.includes('A4A Trainer effects runtime v1') && html.includes('A4 Trainer effects runtime v1')
       : String(effectId || '') === 't_rare_candy'
         ? html.includes('Rare Candy cross-set preload patch v1')
-        : String(effectId || '') === 't_iono' || String(effectId || '') === 't_giant_cape'
+        : String(effectId || '') === 't_kai' || String(effectId || '') === 't_iono' || String(effectId || '') === 't_giant_cape'
           ? html.includes('Ilima Kai Iono and Giant Cape runtime v1')
           : html.includes('A4 Trainer effects runtime v1');
     const runtimeReady = !!effectId && requiredHandlers.length > 0 &&
