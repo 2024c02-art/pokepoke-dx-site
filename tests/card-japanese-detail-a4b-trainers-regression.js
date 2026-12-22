@@ -19,6 +19,7 @@ const elementalText = '自分のベンチポケモンから{R}または{W}また
 const rareCandyText = '自分の手札から2進化ポケモンを1枚選び、そのポケモンへと進化する自分の場のたねポケモンにのせ、1進化をとばして進化させる。(最初の自分の番や、出したばかりのポケモンには使えない。)';
 const sabrinaText = '相手のバトルポケモンをベンチポケモンと入れ替える。[バトル場に出すポケモンは相手が選ぶ。]';
 const ionoText = 'おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。'
+const hikariText = '自分のベンチポケモンからエネルギーを1個選び、バトルポケモンにつけ替える。';
 
 const reviewedPrints = {
   'A4b-310': {
@@ -110,6 +111,16 @@ const reviewedPrints = {
     name: 'ナンジャモ', effect: ionoText,
     subtype: 'サポート', image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/341/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/341-iono'
+  },
+  'A4b-342': {
+    name: 'ヒカリ', effect: hikariText, subtype: 'サポート',
+    image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/342/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/342-dawn'
+  },
+  'A4b-343': {
+    name: 'ヒカリ', effect: hikariText, subtype: 'サポート',
+    image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/343/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/343-dawn'
   }
 };
 
