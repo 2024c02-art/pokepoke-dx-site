@@ -4870,6 +4870,68 @@
         "reviewedBehavior": "The exact A4b-321 print enters the production Tool selector and playPokemonTool method. Regression checks verify attachment, +20 current HP, +20 maximum HP, preservation of the physical print ID, and acceptance of the corresponding remote board snapshot."
       },
       "alternateOf": "A4B-320"
+    },
+    {
+      "printId": "A4B-330",
+      "reviewed": true,
+      "reviewedAt": "2026-12-22",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_kai",
+      "coveredEffects": [
+        "exact-print: A4b-330 Japanese card face and record checked individually for collector number 330/353, カイ name, Supporter subtype, illustrator Atsushi Furusawa and the printed effect; the print-specific image and Japanese record URLs are recorded",
+        "alternate-print: same printed effect as A2A-072; this physical print keeps its own exact ID, card-face asset URL and Japanese-language cross-reference",
+        "trainer:supporter: heal every own Pokémon that has at least one Water Energy attached by 40 HP, capped at that Pokémon's maximum HP",
+        "runtime: exact A4b-330 ID maps to the existing production t_kai handler and execTrainer branch; no new or speculative gameplay logic is introduced",
+        "battle: production execTrainer regressions verify Active and Benched Water-Energy Pokémon heal by 40, no-Water-Energy Pokémon remain unchanged, the HP cap is respected, the Supporter allowance is consumed, and the exact physical print ID is discarded"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js",
+        "tests/ilima-kai-iono-trainers-regression.js",
+        "tests/supplemental-trainer-effect-unlock-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/330/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-330",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/330-irida",
+        "sourceNote": "The A4b-330 game-hosted card-face asset and print-specific Japanese card record were checked separately. The independent Japanese-language card database confirms the collector number, カイ / Irida name, Supporter subtype, printed effect and illustrator credit. The text/metadata records are community-maintained references, not official Pokémon-hosted metadata endpoints; the distinct game-hosted card-face asset URL is preserved independently.",
+        "gameplaySource": "functions/card-verification-playability.mjs (exact A4b-330/A4b-331 to t_kai mapping), functions/ilima-kai-iono-trainers.mjs (production Kai resolver), scripts/audit-card-effect-support.js (strict exact-print audit)",
+        "reviewedBehavior": "Using the exact A4b-330 print runs the production Kai Supporter resolver. It heals each own Pokémon with attached Water Energy by 40 HP, caps healing at maximum HP, leaves Pokémon without Water Energy unchanged, consumes the Supporter for the turn, and discards the exact physical print ID."
+      },
+      "alternateOf": "A2A-072"
+    },
+    {
+      "printId": "A4B-331",
+      "reviewed": true,
+      "reviewedAt": "2026-12-22",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_kai",
+      "coveredEffects": [
+        "exact-print: A4b-331 Japanese card face and record checked individually for collector number 331/353, カイ name, Supporter subtype, illustrator Atsushi Furusawa and the printed effect; the print-specific image and Japanese record URLs are recorded",
+        "alternate-print: same printed effect as A4B-330; this physical print keeps its own exact ID, card-face asset URL and Japanese-language cross-reference",
+        "trainer:supporter: heal every own Pokémon that has at least one Water Energy attached by 40 HP, capped at that Pokémon's maximum HP",
+        "runtime: exact A4b-331 ID maps to the existing production t_kai handler and execTrainer branch; no new or speculative gameplay logic is introduced",
+        "battle: production execTrainer regressions verify Active and Benched Water-Energy Pokémon heal by 40, no-Water-Energy Pokémon remain unchanged, the HP cap is respected, the Supporter allowance is consumed, and the exact physical print ID is discarded"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js",
+        "tests/ilima-kai-iono-trainers-regression.js",
+        "tests/supplemental-trainer-effect-unlock-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/331/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-331",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/331-irida",
+        "sourceNote": "The A4b-331 game-hosted card-face asset and print-specific Japanese card record were checked separately. The independent Japanese-language card database confirms the collector number, カイ / Irida name, Supporter subtype, printed effect and illustrator credit. The text/metadata records are community-maintained references, not official Pokémon-hosted metadata endpoints; the distinct game-hosted card-face asset URL is preserved independently.",
+        "gameplaySource": "functions/card-verification-playability.mjs (exact A4b-330/A4b-331 to t_kai mapping), functions/ilima-kai-iono-trainers.mjs (production Kai resolver), scripts/audit-card-effect-support.js (strict exact-print audit)",
+        "reviewedBehavior": "Using the exact A4b-331 print runs the production Kai Supporter resolver. It heals each own Pokémon with attached Water Energy by 40 HP, caps healing at maximum HP, leaves Pokémon without Water Energy unchanged, consumes the Supporter for the turn, and discards the exact physical print ID."
+      },
+      "alternateOf": "A4B-330"
     }
   ]
 }
