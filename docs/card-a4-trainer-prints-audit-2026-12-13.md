@@ -169,3 +169,10 @@ Do not add these 17 IDs to `docs/card-battle-regression-coverage.json` until exa
 - Strict complete-pass total after this batch: **174 / 3,882 (4.48%)**. Japanese Trainer effect-text coverage is **167 complete / 157 gaps out of 324 Trainer print records**. These are separate measures: full strict certification still requires all three audit gates for each print.
 - Provenance: the per-print Japanese card-record and independent reference pages are community-maintained card databases, not official Pokémon-hosted metadata endpoints. Each distinct game-hosted card-face asset URL is preserved separately in the evidence manifest.
 
+## A4B Mars / マーズ exact Supporter prints — audited (2026-12-23)
+
+- **A4b-344 and A4b-345 マーズ** were checked as separate physical prints. Each has its own collector number, game-hosted card-face image URL, Japanese card-record URL and independent Japanese-language reference. Both are Supporter prints with the same effect as A2-155 / A2-195: 「相手の手札をすべて山札にもどす。相手は相手自身の勝つために必要な残りポイントの数ぶん、山札を引く。」
+- The two A4B IDs map independently to the production `t_a4_mars` handler. It shuffles the opponent's full hand into their deck, then draws `max(0, 3 - opponent.points)` cards. In online play, the receiving client performs the shuffle and draw on its own private hand using its own points; the sender does not inspect or mutate that hand.
+- Regression coverage checks both exact IDs at 0, 1, 2 and 3 opponent points, shuffled-hand order, deck exhaustion, CPU use, Supporter consumption, exact-print discard, and the online remote-effect acknowledgement.
+- Provenance: the card-face asset is game-hosted, while the per-print Japanese record and independent reference pages are community-maintained card databases, not official Pokémon-hosted metadata endpoints. These sources are not described as official metadata.
+
