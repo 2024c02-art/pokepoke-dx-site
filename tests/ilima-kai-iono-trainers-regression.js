@@ -51,6 +51,7 @@ const cards={
 const getName=card=>card?.name||'カード';
 const quietSound={draw(){},energy(){}};
 const ui={toast(){},openSelectModal(){}};
+const onlineLobby={conn:{send(){}}};
 
 function extractMethod(source,startMarker,endMarker,name,bindings={}){
   const start=source.indexOf(startMarker);
@@ -58,7 +59,7 @@ function extractMethod(source,startMarker,endMarker,name,bindings={}){
   assert.ok(start>=0&&end>start,name+' method must exist');
   const method=source.slice(start,end).trim();
   const args=['CARD_MAP','getCardDisplayName','sound','ui','onlineLobby','isRareCandyCard','escapeHtml','TYPE_META'];
-  const defaults=[cards,getName,quietSound,ui,{conn:{send(){}}},()=>false,value=>String(value||''),{}];
+  const defaults=[cards,getName,quietSound,ui,onlineLobby,()=>false,value=>String(value||''),{}];
   const values=args.map((key,index)=>Object.prototype.hasOwnProperty.call(bindings,key)?bindings[key]:defaults[index]);
   return new Function(...args,'return ({'+method+'}).'+name+';')(...values);
 }
