@@ -153,8 +153,8 @@ export function patchA4aTrainerEffects(html) {
       "Water Boat target menu must exclude non-Water Pokémon"
     ],
     [
-      "if(c.subType==='Supporter'&&effectId.startsWith('t_a4_')){await this.resolveA4TrainerSupporter(side,effectId);this.render();if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);return;}",
-      "if(c.subType==='Supporter'&&effectId.startsWith('t_a4_')){await this.resolveA4TrainerSupporter(side,effectId);this.render();if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);return;}\n        if(c.subType==='Supporter'&&effectId.startsWith('t_a4a_')){this.resolveA4aTrainerSupporter(side,effectId);this.render();if(side==='player'&&this.isOnlineP2P&&!this.pendingRemoteChoice)this.syncToPeer(false);return;}",
+      "if(c.subType==='Supporter'&&effectId.startsWith('t_a4_')&&effectId!=='t_a4_mars'){await this.resolveA4TrainerSupporter(side,effectId);this.render();if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);return;}",
+      "if(c.subType==='Supporter'&&effectId.startsWith('t_a4_')&&effectId!=='t_a4_mars'){await this.resolveA4TrainerSupporter(side,effectId);this.render();if(side==='player'&&this.isOnlineP2P)this.syncToPeer(false);return;}\n        if(c.subType==='Supporter'&&effectId.startsWith('t_a4a_')){this.resolveA4aTrainerSupporter(side,effectId);this.render();if(side==='player'&&this.isOnlineP2P&&!this.pendingRemoteChoice)this.syncToPeer(false);return;}",
       "A4A Supporter effects must dispatch after the Trainer is consumed"
     ]
   ], "A4A Trainer execution");

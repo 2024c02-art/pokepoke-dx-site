@@ -22,14 +22,14 @@ const trainerPrints=[
  ['A4b-336','t_a4_silver'],['A4b-337','t_a4_silver'],
  ['A4b-338','t_sabrina'],['A4b-339','t_sabrina'],
  ['A4b-340','t_iono'],['A4b-341','t_iono'],
- ['A4b-330','t_kai'],['A4b-331','t_kai'],['A4b-342','t_a4_hikari'],['A4b-343','t_a4_hikari'],
+ ['A4b-330','t_kai'],['A4b-331','t_kai'],['A4b-342','t_a4_hikari'],['A4b-343','t_a4_hikari'],['A4b-344','t_a4_mars'],['A4b-345','t_a4_mars'],
  ['A4b-320','t_giant_cape'],['A4b-321','t_giant_cape'],
  ['A4b-314','t_rare_candy'],['A4b-315','t_rare_candy'],['A4b-379','t_rare_candy']
 ];
 for(const [id,handler] of trainerPrints){
  assert.ok(unlockHtml.includes("'" + id + "':'" + handler + "'"),id+' must unlock only through its exact A4 handler');
 }
-const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-332','A4b-333','A4b-336','A4b-337','A4b-338','A4b-339','A4b-340','A4b-341','A4b-330','A4b-331','A4b-342','A4b-343','A4b-320','A4b-321','A4b-314','A4b-315','A4b-379'];
+const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-332','A4b-333','A4b-336','A4b-337','A4b-338','A4b-339','A4b-340','A4b-341','A4b-330','A4b-331','A4b-342','A4b-343','A4b-344','A4b-345','A4b-320','A4b-321','A4b-314','A4b-315','A4b-379'];
 for(const id of japaneseTrainerPrintIds){
  const detail=japaneseCardDetailFieldPatches[id];
  assert.ok(detail?.nameJa&&detail?.trainerTypeJa&&detail?.cardEffectAvailable===true&&detail?.cardEffectText,
@@ -50,7 +50,7 @@ assert.equal(japaneseCardDetailFieldPatches['A4-154'].cardEffectText,
  'A4-154 Dark Pendant must preserve the printed reveal-and-shuffle wording');
 
 const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161'],['A4a-083','A4a-069'],['A4a-084','A4a-070'],['A4a-085','A4a-071'],
- ['A4b-311','A4b-310'],['A4b-321','A4b-320'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-339','A4b-338'],['A4b-341','A4b-340'],['A4b-331','A4b-330'],['A4b-343','A4b-342'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
+ ['A4b-311','A4b-310'],['A4b-321','A4b-320'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-339','A4b-338'],['A4b-341','A4b-340'],['A4b-331','A4b-330'],['A4b-343','A4b-342'],['A4b-345','A4b-344'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
 for(const [alternate,base] of alternatePrintPairs){
  assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
   alternate+' must retain the same printed effect as its matching base Trainer');
@@ -74,6 +74,7 @@ assert.equal(HTML_RUNTIME_PATCHES.length,69,'the full deployed runtime must incl
 let html=source;
 for(const [name,apply] of HTML_RUNTIME_PATCHES)html=apply(html);
 assert.ok(html.includes('A4 Trainer effects runtime v1'),'A4 Trainer handlers must be in the fully patched production source');
+assert.match(html,/effectId==='t_a4_mars'/,'Mars must be present in the fully patched production execTrainer branch');
 assert.ok(html.includes('A4A Trainer effects runtime v1'),'A4A Trainer handlers must be in the fully patched production source');
 assert.match(html,/t_a4a_water_boat.*type!=='Water'/s,'Water Boat must reject non-Water holders');
 assert.match(html,/t_a4a_water_boat.*cost-=1/,'Water Boat must reduce the attached Water Pokémon retreat cost by one');
@@ -143,6 +144,8 @@ const CARD_MAP={
  'A4b-331':{id:'A4b-331',name:'カイ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_kai'},
  'A4b-342':{id:'A4b-342',name:'ヒカリ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_hikari'},
  'A4b-343':{id:'A4b-343',name:'ヒカリ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_hikari'},
+ 'A4b-344':{id:'A4b-344',name:'マーズ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_mars'},
+ 'A4b-345':{id:'A4b-345',name:'マーズ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_mars'},
  'A4b-314':{id:'A4b-314',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-315':{id:'A4b-315',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-320':{id:'A4b-320',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
@@ -563,6 +566,7 @@ const execTrainerForExactPrint=extract(
  '\n      resolveIlima(',
  ['CARD_MAP','getCardDisplayName','sound','ui','escapeHtml','onlineLobby','isRareCandyCard','getRareCandyPreloadSetCodes','CARD_DATA_SUPPLEMENT','TYPE_META','renderTypeBadgeSvg','battleVfx']
 );
+assert.match(execTrainerForExactPrint.toString(),/effectId==='t_a4_mars'/,'the extracted production execTrainer method must contain the Mars effect branch');
 const exactPrintDispatchCases=[
  ['A4-151','t_a4_elemental_switch','item'],
  ['A4-152','t_a4_squirtle_sprinkler','item'],
@@ -599,7 +603,7 @@ const exactPrintDispatchCases=[
  ['A4b-339','t_sabrina','sabrina'],
  ['A4b-340','t_iono','iono'],
  ['A4b-341','t_iono','iono'],
- ['A4b-330','t_kai','kai'],['A4b-331','t_kai','kai'],['A4b-342','t_a4_hikari','hikari'],['A4b-343','t_a4_hikari','hikari'],
+ ['A4b-330','t_kai','kai'],['A4b-331','t_kai','kai'],['A4b-342','t_a4_hikari','hikari'],['A4b-343','t_a4_hikari','hikari'],['A4b-344','t_a4_mars','mars'],['A4b-345','t_a4_mars','mars'],
  ['A4b-320','t_giant_cape','tool'],['A4b-321','t_giant_cape','tool'],
  ['A4b-314','t_rare_candy','rareCandy'],
  ['A4b-315','t_rare_candy','rareCandy'],
@@ -622,10 +626,12 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   [{cardId:'watermon',hp:60,maxHp:60,energies:['Fire'],tool:null}],hand:kind==='iono'?[printId,'own-held']:[printId],discard:[],deck:['one','two','three'],points:0,supporterUsed:false};
  const dispatchO={active:{cardId:'firemon',hp:100,maxHp:100,energies:['Fire','Water'],tool:null},bench:kind==='sabrina'?[{cardId:'watermon',hp:60,maxHp:60,energies:[],tool:null}]:[],hand:kind==='iono'?['opp-held-a','opp-held-b']:['supportInHand'],discard:[],deck:['oppDeck'],points:0};
  const dispatched=[];
+ const drawCalls=[];
+ const actionLogs=[];
  const dispatchBattle=commonBattle(dispatchP,dispatchO);
  Object.assign(dispatchBattle,{
-  currentSide:'player',canUseSupporter(){return true;},
-  drawCards(side,count){if(kind!=='iono')return;const board=side==='player'?this.p:this.o;for(let index=0;index<count&&board.deck.length;index++)board.hand.push(board.deck.shift());},
+  currentSide:'player',canUseSupporter(){return true;},log(message){actionLogs.push(message);},
+  drawCards(side,count){if(kind!=='iono'&&kind!=='mars')return;drawCalls.push({side,count});const board=side==='player'?this.p:this.o;for(let index=0;index<count&&board.deck.length;index++)board.hand.push(board.deck.shift());},
   beginA4Hikari(){dispatched.push('beginA4Hikari');return true;},
   beginA4ElementalSwitch(){dispatched.push('beginA4ElementalSwitch');return true;},
   resolveA4SquirtleSprinkler(){dispatched.push('resolveA4SquirtleSprinkler');return true;},
@@ -658,6 +664,14 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   assert.deepEqual(dispatchO.deck,['opp-held-b'],printId+' must return the opponent hand before drawing');
   assert.deepEqual(dispatchP.discard,[printId],printId+' exact Iono print must be consumed');
   assert.equal(dispatchP.supporterUsed,true,printId+' must consume the Supporter allowance');
+ }else if(kind==='mars'){
+  assert.ok(actionLogs.some(message=>String(message).includes('マーズの効果')),printId+' must reach the Mars production effect branch; logs='+JSON.stringify(actionLogs)+' effect='+CARD_MAP[printId]?.playableEffectCardId+' online='+dispatchBattle.isOnlineP2P+' supporter='+dispatchP.supporterUsed);
+  assert.deepEqual(drawCalls,[{side:'opp',count:3}],printId+' must call drawCards for three remaining opponent points');
+  assert.deepEqual(dispatchP.hand,[],printId+' must consume its own card without drawing locally');
+  assert.deepEqual(dispatchP.discard,[printId],printId+' must discard its exact physical print');
+  assert.equal(dispatchP.supporterUsed,true,printId+' must consume the Supporter allowance');
+  assert.deepEqual(dispatchO.hand,['oppDeck','supportInHand'],printId+' must shuffle the opponent hand into their deck before drawing up to three points');
+  assert.deepEqual(dispatchO.deck,[],printId+' must respect the available deck size when drawing');
  }else if(kind==='hikari'){
   assert.deepEqual(dispatched,['beginA4Hikari'],printId+' must enter its dedicated Hikari selector through execTrainer');
   assert.deepEqual(dispatchP.hand,[printId],printId+' must remain in hand until an Energy choice is confirmed');

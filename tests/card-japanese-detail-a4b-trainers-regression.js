@@ -20,6 +20,7 @@ const rareCandyText = '自分の手札から2進化ポケモンを1枚選び、�
 const sabrinaText = '相手のバトルポケモンをベンチポケモンと入れ替える。[バトル場に出すポケモンは相手が選ぶ。]';
 const ionoText = 'おたがいのプレイヤーは、それぞれ手札をすべて山札にもどす。その後、それぞれもどした枚数ぶん、山札を引く。'
 const hikariText = '自分のベンチポケモンからエネルギーを1個選び、バトルポケモンにつけ替える。';
+const marsText = '相手の手札をすべて山札にもどす。相手は相手自身の勝つために必要な残りポイントの数ぶん、山札を引く。';
 
 const reviewedPrints = {
   'A4b-310': {
@@ -121,6 +122,16 @@ const reviewedPrints = {
     name: 'ヒカリ', effect: hikariText, subtype: 'サポート',
     image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/343/high.webp',
     secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/343-dawn'
+  },
+  'A4b-344': {
+    name: 'マーズ', effect: marsText, subtype: 'サポート',
+    image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/344/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/344-mars'
+  },
+  'A4b-345': {
+    name: 'マーズ', effect: marsText, subtype: 'サポート',
+    image: 'https://game.pokemontcgpocket.app/ja/tcgp/A4b/345/high.webp',
+    secondary: 'https://tcgpocket.centropkmn.com/ja_JP/a4b/345-mars'
   }
 };
 
@@ -161,6 +172,12 @@ assert.equal(patchedDetails['A4b-342'].cardEffectText, raw['A2-154'].cardEffectT
   'A4b-342 Hikari must match the original A2-154 effect');
 assert.equal(patchedDetails['A4b-343'].cardEffectText, raw['A2-194'].cardEffectText,
   'A4b-343 Hikari must match the separately verified A2-194 effect');
+assert.equal(raw['A2-155'].cardEffectText, marsText, 'A2-155 must provide the audited base Mars effect');
+assert.equal(raw['A2-195'].cardEffectText, marsText, 'A2-195 must independently confirm the base Mars effect');
+assert.equal(patchedDetails['A4b-344'].cardEffectText, raw['A2-155'].cardEffectText,
+  'A4b-344 Mars must match the original A2-155 effect');
+assert.equal(patchedDetails['A4b-345'].cardEffectText, raw['A2-195'].cardEffectText,
+  'A4b-345 Mars must match the separately verified A2-195 effect');
 
 assert.equal(patchedDetails['A4b-310'].cardEffectText, patchedDetails['A4-151'].cardEffectText,
   'A4b-310 Elemental Switch must match the already-audited A4-151 gameplay text');

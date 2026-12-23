@@ -3605,6 +3605,18 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "自分のベンチポケモンからエネルギーを1個選び、バトルポケモンにつけ替える。"
   },
+  "A4b-344": {
+    nameJa: "マーズ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "相手の手札をすべて山札にもどす。相手は相手自身の勝つために必要な残りポイントの数ぶん、山札を引く。"
+  },
+  "A4b-345": {
+    nameJa: "マーズ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "相手の手札をすべて山札にもどす。相手は相手自身の勝つために必要な残りポイントの数ぶん、山札を引く。"
+  },
   "A4b-379": {
     nameJa: "ふしぎなアメ",
     trainerTypeJa: "グッズ",

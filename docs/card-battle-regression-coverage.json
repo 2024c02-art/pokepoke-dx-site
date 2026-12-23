@@ -4992,6 +4992,66 @@
         "reviewedBehavior": "Using the exact A4b-343 print opens a selection of Energies attached to own Benched Pokémon. Choosing one transfers only that Energy to the Active Pokémon without changing its type. No Energy type is excluded. The card is consumed and placed in the discard pile, and the Supporter use is marked only after a successful transfer. The resolver rejects stale/invalid selections and handles CPU turns."
       },
       "alternateOf": "A4B-342"
+    },
+    {
+      "printId": "A4B-344",
+      "reviewed": true,
+      "reviewedAt": "2026-12-23",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_mars",
+      "coveredEffects": [
+        "exact-print: A4b-344 Japanese card record checked separately for its own collector number, マーズ name, Supporter subtype, illustrator Yuu Nishida and printed effect; unique card-face and Japanese-reference URLs are stored",
+        "alternate-print: same printed effect as A2-155 / A2-195 and its paired A4B physical print; this print keeps its own ID and card-face reference",
+        "trainer:supporter: shuffle all cards in the opponent's hand into their deck, then draw one card for each point that opponent still needs to win (3 minus opponent points already earned)",
+        "runtime: exact A4b-344 ID maps to dedicated t_a4_mars handling in the production Ilima/Kai/Iono trainer patch; CPU draws for the player, and online play sends a private remote-effect request so the receiver acts on their own hand and points",
+        "battle: production execTrainer regressions verify both exact prints at 0, 1, 2 and 3 opponent points, full hand shuffle before drawing, deck exhaustion, exact-print discard, Supporter consumption, CPU use, and online private-hand resolution with acknowledgement"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/ilima-kai-iono-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/344/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-344",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/344-mars",
+        "sourceNote": "Each print's separate game-hosted card-face asset URL and individual Japanese card-record URL are retained. The card-face visuals and Japanese record references confirm collector numbers 344/353 and 345/353, マーズ name, Supporter subtype and the printed effect. The Japanese metadata and independent records are community-maintained card databases, not official Pokémon-hosted metadata endpoints.",
+        "gameplaySource": "functions/card-verification-playability.mjs (exact A4b print mappings), functions/ilima-kai-iono-trainers.mjs (t_a4_mars execution and online receiver), scripts/audit-card-effect-support.js (strict exact-print runtime audit)",
+        "reviewedBehavior": "Using A4b-344 shuffles the opponent's whole hand into their deck. The opponent then draws max(0, 3 - their current points) cards, subject to cards remaining in the deck and the game's hand-size cap. In online play, the receiver computes the count from their own point total and shuffles their own private hand; the sender never reads or mutates that hand."
+      },
+      "alternateOf": "A2-155"
+    },
+    {
+      "printId": "A4B-345",
+      "reviewed": true,
+      "reviewedAt": "2026-12-23",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_mars",
+      "coveredEffects": [
+        "exact-print: A4b-345 Japanese card record checked separately for its own collector number, マーズ name, Supporter subtype, illustrator Yuu Nishida and printed effect; unique card-face and Japanese-reference URLs are stored",
+        "alternate-print: same printed effect as A2-155 / A2-195 and its paired A4B physical print; this print keeps its own ID and card-face reference",
+        "trainer:supporter: shuffle all cards in the opponent's hand into their deck, then draw one card for each point that opponent still needs to win (3 minus opponent points already earned)",
+        "runtime: exact A4b-345 ID maps to dedicated t_a4_mars handling in the production Ilima/Kai/Iono trainer patch; CPU draws for the player, and online play sends a private remote-effect request so the receiver acts on their own hand and points",
+        "battle: production execTrainer regressions verify both exact prints at 0, 1, 2 and 3 opponent points, full hand shuffle before drawing, deck exhaustion, exact-print discard, Supporter consumption, CPU use, and online private-hand resolution with acknowledgement"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/ilima-kai-iono-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/345/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-345",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/345-mars",
+        "sourceNote": "Each print's separate game-hosted card-face asset URL and individual Japanese card-record URL are retained. The card-face visuals and Japanese record references confirm collector numbers 344/353 and 345/353, マーズ name, Supporter subtype and the printed effect. The Japanese metadata and independent records are community-maintained card databases, not official Pokémon-hosted metadata endpoints.",
+        "gameplaySource": "functions/card-verification-playability.mjs (exact A4b print mappings), functions/ilima-kai-iono-trainers.mjs (t_a4_mars execution and online receiver), scripts/audit-card-effect-support.js (strict exact-print runtime audit)",
+        "reviewedBehavior": "Using A4b-345 shuffles the opponent's whole hand into their deck. The opponent then draws max(0, 3 - their current points) cards, subject to cards remaining in the deck and the game's hand-size cap. In online play, the receiver computes the count from their own point total and shuffles their own private hand; the sender never reads or mutates that hand."
+      },
+      "alternateOf": "A4B-344"
     }
   ]
 }
