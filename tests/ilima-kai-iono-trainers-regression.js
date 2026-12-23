@@ -285,7 +285,7 @@ try{
       drawCards(){throw new Error('Mars sender must not draw for the remote player');},
       syncToPeer(){}
     };
-    await execTrainer.call(onlineBattle,'player',0);
+    execTrainer.call(onlineBattle,'player',0);
     assert.deepEqual(sentMarsMessage,{type:'REMOTE_EFFECT',effect:'mars'},
       printId+' must ask the remote player to resolve Mars privately');
     assert.deepEqual(senderBoard.hand,['sender-spare']);
