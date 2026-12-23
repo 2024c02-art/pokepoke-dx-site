@@ -271,29 +271,30 @@ for(const printId of ['A4b-344','A4b-345']){
 }
 
 // Online sender leaves the other player's private hand untouched and requests a remote resolution.
-for(const printId of ['A4b-344','A4b-345']){
-  let sentMarsMessage=null;
-  const onlineExecTrainer=extractMethod(html,'      async execTrainer(side, hIdx) {','\\n      resolveIlima(','execTrainer',{
-    onlineLobby:{conn:{send(message){sentMarsMessage=message;}}}
-  });
-  const senderBoard=makeBoard([printId,'sender-spare'],null,[],[]);
-  const receiverMirror=makeBoard(['private-one','private-two'],null,[],['hidden-deck-card']);
-  receiverMirror.points=1;
-  const onlineBattle={
-    p:senderBoard,o:receiverMirror,over:false,actionLocked:false,turn:3,isOnlineP2P:true,
-    canUseSupporter:()=>true,log(){},render(){},shuffle:cards=>cards,
-    drawCards(){throw new Error('Mars sender must not draw for the remote player');},
-    syncToPeer(){}
-  };
-  onlineExecTrainer.call(onlineBattle,'player',0);
-  assert.deepEqual(sentMarsMessage,{type:'REMOTE_EFFECT',effect:'mars'},
-    printId+' must ask the remote player to resolve Mars privately');
-  assert.deepEqual(senderBoard.hand,['sender-spare']);
-  assert.deepEqual(senderBoard.discard,[printId]);
-  assert.equal(senderBoard.supporterUsed,true);
-  assert.deepEqual(receiverMirror.hand,['private-one','private-two'],
-    printId+' sender must not inspect or mutate the opponent private hand');
-}
+const originalMarsSend=onlineLobby.conn.send;
+try{
+  for(const printId of ['A4b-344','A4b-345']){
+    let sentMarsMessage=null;
+    onlineLobby.conn.send=message=>{sentMarsMessage=message;};
+    const senderBoard=makeBoard([printId,'sender-spare'],null,[],[]);
+    const receiverMirror=makeBoard(['private-one','private-two'],null,[],['hidden-deck-card']);
+    receiverMirror.points=1;
+    const onlineBattle={
+      p:senderBoard,o:receiverMirror,over:false,actionLocked:false,turn:3,isOnlineP2P:true,
+      canUseSupporter:()=>true,log(){},render(){},shuffle:cards=>cards,
+      drawCards(){throw new Error('Mars sender must not draw for the remote player');},
+      syncToPeer(){}
+    };
+    await execTrainer.call(onlineBattle,'player',0);
+    assert.deepEqual(sentMarsMessage,{type:'REMOTE_EFFECT',effect:'mars'},
+      printId+' must ask the remote player to resolve Mars privately');
+    assert.deepEqual(senderBoard.hand,['sender-spare']);
+    assert.deepEqual(senderBoard.discard,[printId]);
+    assert.equal(senderBoard.supporterUsed,true);
+    assert.deepEqual(receiverMirror.hand,['private-one','private-two'],
+      printId+' sender must not inspect or mutate the opponent private hand');
+  }
+}finally{onlineLobby.conn.send=originalMarsSend;}
 
 // Online receiver uses their own points, shuffles their own hand, draws the right amount and acknowledges.
 const receiveMarsRemoteEffect=extractMethod(html,'      receiveRemoteEffect(msg) {','\n      receiveRemoteState(','receiveRemoteEffect');
