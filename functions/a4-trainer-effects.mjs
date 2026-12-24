@@ -66,6 +66,7 @@ const A4_HELPERS=[
 "      resolveA4TrainerSupporter(side,effectId){",
 "        const board=side==='player'?this.p:this.o,opponent=side==='player'?this.o:this.p;if(!board)return false;",
 "        if(effectId==='t_a4_itsuki'){board.itsukiNextCoinHeads=true;board.itsukiNextCoinHeadsTurn=this.turn;this.showCutin('SUPPORTER','イツキ：この番、次のコイントスは必ずオモテ！');this.log('イツキの効果！この番、自分が次に投げるコインは必ずオモテになる！');return true;}",
+"        if(effectId==='t_a4_leaf'){if(!board.active){this.log('リーフを使えるバトルポケモンがいません');return true;}board.retreatDiscount=Math.max(0,Number(board.retreatDiscount)||0)+2;this.showCutin('SUPPORTER','リーフ：この番、にげるエネルギーが2個少なくなる！');this.log('リーフの効果！この番、自分のバトルポケモンのにげるエネルギーが2個少なくなる！');return true;}",
 "        if(effectId==='t_a4_kotone'){",
 "          if(!board.active||Number(board.active.hp)>=Number(board.active.maxHp)||!board.bench.length){this.log('コトネを使ったが、ダメージを受けたバトルポケモンまたは交代先がいなかった');return false;}",
 "          if(side==='player'&&board.bench.length>1){const html=board.bench.map((inst,index)=>'<button class=\"p-3 rounded-xl border bg-white hover:bg-sky-50 flex flex-col items-center\" onclick=\"ui.closeSelectModal();battle.resolveA4Kotone(\\'player\\','+index+');\">'+ui.renderMiniCard(inst.cardId)+'<span class=\"text-xs font-bold\">バトル場に出す</span></button>').join('');ui.openSelectModal('コトネ：バトル場に出すポケモンを選択',html,true);return true;}",
