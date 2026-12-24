@@ -5052,6 +5052,66 @@
         "reviewedBehavior": "Using A4b-345 shuffles the opponent's whole hand into their deck. The opponent then draws max(0, 3 - their current points) cards, subject to cards remaining in the deck and the game's hand-size cap. In online play, the receiver computes the count from their own point total and shuffles their own private hand; the sender never reads or mutates that hand."
       },
       "alternateOf": "A4B-344"
+    },
+    {
+      "printId": "A4B-346",
+      "reviewed": false,
+      "reviewedAt": "2026-12-24",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_leaf",
+      "coveredEffects": [
+        "exact-print: A4b-346 separately retains its collector number 346/353, リーフ name, Supporter subtype, illustrator En Morikura, unique game-hosted card-face image and per-print Japanese record/reference URLs",
+        "alternate-print: same printed effect as A1A-068; preserve this physical print's own ID, artwork URL and Japanese references",
+        "trainer:supporter: during the current turn, reduce only the user's Active Pokémon Retreat Cost by 2, never below zero",
+        "runtime: exact A4b-346 ID maps to t_a4_leaf; the production resolver adds 2 to that side's retreatDiscount, the retreat-cost resolver applies it only to the Active Pokémon, and startTurn clears the temporary discount",
+        "battle: production execTrainer tests cover both exact prints, player and CPU boards, Supporter use and discard, retreat-cost arithmetic, zero floor and online synchronization"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js",
+        "tests/card-japanese-detail-coverage-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/346/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-346",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/346-leaf",
+        "sourceNote": "The distinct card-face image is hosted on the game asset domain. The per-print Japanese metadata page and independent Japanese-language reference are community-maintained databases, not official Pokémon-hosted metadata endpoints. The printed effect text was cross-checked against the previously recorded A1A-068 and A1A-082 Leaf prints.",
+        "gameplaySource": "functions/card-verification-playability.mjs (exact A4b-346/A4b-347 mapping), functions/a4-trainer-effects.mjs (t_a4_leaf production resolver), index.html (Active retreat-cost calculation and turn reset), scripts/audit-card-effect-support.js (strict exact-print runtime audit)",
+        "reviewedBehavior": "Using either exact A4B print reduces the user's Active Pokémon Retreat Cost by 2 for the current turn only, capped at zero. The effect resolves for the player's or CPU's own board, synchronizes to the remote opponent in online play, and clears at the next turn start."
+      },
+      "alternateOf": "A1A-068"
+    },
+    {
+      "printId": "A4B-347",
+      "reviewed": false,
+      "reviewedAt": "2026-12-24",
+      "exactPrintVerified": true,
+      "gameplayImplemented": true,
+      "battleRegressionCovered": true,
+      "trainerEffectId": "t_a4_leaf",
+      "coveredEffects": [
+        "exact-print: A4b-347 separately retains its collector number 347/353, リーフ name, Supporter subtype, illustrator En Morikura, unique game-hosted card-face image and per-print Japanese record/reference URLs",
+        "alternate-print: same printed effect as A4B-346; preserve this physical print's own ID, artwork URL and Japanese references",
+        "trainer:supporter: during the current turn, reduce only the user's Active Pokémon Retreat Cost by 2, never below zero",
+        "runtime: exact A4b-347 ID maps to t_a4_leaf; the production resolver adds 2 to that side's retreatDiscount, the retreat-cost resolver applies it only to the Active Pokémon, and startTurn clears the temporary discount",
+        "battle: production execTrainer tests cover both exact prints, player and CPU boards, Supporter use and discard, retreat-cost arithmetic, zero floor and online synchronization"
+      ],
+      "testFiles": [
+        "tests/card-japanese-detail-a4b-trainers-regression.js",
+        "tests/a4-trainer-effects-runtime-regression.js",
+        "tests/card-japanese-detail-coverage-regression.js"
+      ],
+      "evidence": {
+        "printImage": "https://game.pokemontcgpocket.app/ja/tcgp/A4b/347/high.webp",
+        "japaneseCardRecord": "https://www.pokemontcgpocket.app/ja/card/A4b-347",
+        "independentJapaneseReference": "https://tcgpocket.centropkmn.com/ja_JP/a4b/347-leaf",
+        "sourceNote": "The distinct card-face image is hosted on the game asset domain. The per-print Japanese metadata page and independent Japanese-language reference are community-maintained databases, not official Pokémon-hosted metadata endpoints. The printed effect text was cross-checked against the previously recorded A1A-068 and A1A-082 Leaf prints.",
+        "gameplaySource": "functions/card-verification-playability.mjs (exact A4b-346/A4b-347 mapping), functions/a4-trainer-effects.mjs (t_a4_leaf production resolver), index.html (Active retreat-cost calculation and turn reset), scripts/audit-card-effect-support.js (strict exact-print runtime audit)",
+        "reviewedBehavior": "Using either exact A4B print reduces the user's Active Pokémon Retreat Cost by 2 for the current turn only, capped at zero. The effect resolves for the player's or CPU's own board, synchronizes to the remote opponent in online play, and clears at the next turn start."
+      },
+      "alternateOf": "A4B-346"
     }
   ]
 }
