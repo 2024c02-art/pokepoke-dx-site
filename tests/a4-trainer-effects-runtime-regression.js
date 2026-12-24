@@ -344,7 +344,7 @@ helperContext.beginA4MountainMan=mountain;helperContext.openA4MountainMan=openMo
 const leafPlayerBoard={active:{cardId:'miltank',hp:110,maxHp:110,energies:[]},bench:[],hand:[],discard:[],retreatDiscount:1};
 const leafCpuBoard={active:{cardId:'miltank',hp:110,maxHp:110,energies:[]},bench:[],hand:[],discard:[],retreatDiscount:0};
 const leafBattle={...helperContext,p:leafPlayerBoard,o:leafCpuBoard};
-assert.equal(supporterResolver.call(leafBattle,'player','t_a4_leaf'),true,'Leaf must resolve for the player's own Active Pokémon');
+assert.equal(supporterResolver.call(leafBattle,'player','t_a4_leaf'),true,'Leaf must resolve for the player Active Pokémon');
 assert.equal(leafPlayerBoard.retreatDiscount,3,'Leaf adds two to an existing one-point retreat discount');
 assert.equal(supporterResolver.call(leafBattle,'opp','t_a4_leaf'),true,'CPU Leaf must resolve against the CPU-owned board');
 assert.equal(leafCpuBoard.retreatDiscount,2,'CPU Leaf reduces the CPU Active retreat cost by two');
