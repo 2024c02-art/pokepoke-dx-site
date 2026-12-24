@@ -22,14 +22,14 @@ const trainerPrints=[
  ['A4b-336','t_a4_silver'],['A4b-337','t_a4_silver'],
  ['A4b-338','t_sabrina'],['A4b-339','t_sabrina'],
  ['A4b-340','t_iono'],['A4b-341','t_iono'],
- ['A4b-330','t_kai'],['A4b-331','t_kai'],['A4b-342','t_a4_hikari'],['A4b-343','t_a4_hikari'],['A4b-344','t_a4_mars'],['A4b-345','t_a4_mars'],
+ ['A4b-330','t_kai'],['A4b-331','t_kai'],['A4b-342','t_a4_hikari'],['A4b-343','t_a4_hikari'],['A4b-344','t_a4_mars'],['A4b-345','t_a4_mars'],['A4b-346','t_a4_leaf'],['A4b-347','t_a4_leaf'],
  ['A4b-320','t_giant_cape'],['A4b-321','t_giant_cape'],
  ['A4b-314','t_rare_candy'],['A4b-315','t_rare_candy'],['A4b-379','t_rare_candy']
 ];
 for(const [id,handler] of trainerPrints){
  assert.ok(unlockHtml.includes("'" + id + "':'" + handler + "'"),id+' must unlock only through its exact A4 handler');
 }
-const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-332','A4b-333','A4b-336','A4b-337','A4b-338','A4b-339','A4b-340','A4b-341','A4b-330','A4b-331','A4b-342','A4b-343','A4b-344','A4b-345','A4b-320','A4b-321','A4b-314','A4b-315','A4b-379'];
+const japaneseTrainerPrintIds=['A4-151','A4-152','A4-153','A4-154','A4-155','A4-156','A4-157','A4-158','A4-159','A4-160','A4-161','A4-196','A4-197','A4-198','A4-199','A4-200','A4-201','A4a-067','A4a-068','A4a-069','A4a-070','A4a-071','A4a-083','A4a-084','A4a-085','A4b-310','A4b-311','A4b-332','A4b-333','A4b-336','A4b-337','A4b-338','A4b-339','A4b-340','A4b-341','A4b-330','A4b-331','A4b-342','A4b-343','A4b-344','A4b-345','A4b-346','A4b-347','A4b-320','A4b-321','A4b-314','A4b-315','A4b-379'];
 for(const id of japaneseTrainerPrintIds){
  const detail=japaneseCardDetailFieldPatches[id];
  assert.ok(detail?.nameJa&&detail?.trainerTypeJa&&detail?.cardEffectAvailable===true&&detail?.cardEffectText,
@@ -50,7 +50,7 @@ assert.equal(japaneseCardDetailFieldPatches['A4-154'].cardEffectText,
  'A4-154 Dark Pendant must preserve the printed reveal-and-shuffle wording');
 
 const alternatePrintPairs=[['A4-196','A4-156'],['A4-197','A4-157'],['A4-198','A4-158'],['A4-199','A4-159'],['A4-200','A4-160'],['A4-201','A4-161'],['A4a-083','A4a-069'],['A4a-084','A4a-070'],['A4a-085','A4a-071'],
- ['A4b-311','A4b-310'],['A4b-321','A4b-320'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-339','A4b-338'],['A4b-341','A4b-340'],['A4b-331','A4b-330'],['A4b-343','A4b-342'],['A4b-345','A4b-344'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
+ ['A4b-311','A4b-310'],['A4b-321','A4b-320'],['A4b-332','A4-157'],['A4b-333','A4b-332'],['A4b-336','A4-158'],['A4b-337','A4b-336'],['A4b-339','A4b-338'],['A4b-341','A4b-340'],['A4b-331','A4b-330'],['A4b-343','A4b-342'],['A4b-345','A4b-344'],['A4b-346','A1A-068'],['A4b-347','A4b-346'],['A4b-314','A3-144'],['A4b-315','A3-144'],['A4b-379','A3-144']];
 for(const [alternate,base] of alternatePrintPairs){
  assert.equal(japaneseCardDetailFieldPatches[alternate].cardEffectText,japaneseCardDetailFieldPatches[base].cardEffectText,
   alternate+' must retain the same printed effect as its matching base Trainer');
@@ -146,6 +146,8 @@ const CARD_MAP={
  'A4b-343':{id:'A4b-343',name:'ヒカリ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_hikari'},
  'A4b-344':{id:'A4b-344',name:'マーズ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_mars'},
  'A4b-345':{id:'A4b-345',name:'マーズ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_mars'},
+ 'A4b-346':{id:'A4b-346',name:'リーフ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_leaf'},
+ 'A4b-347':{id:'A4b-347',name:'リーフ',category:'Trainer',subType:'Supporter',playableEffectCardId:'t_a4_leaf'},
  'A4b-314':{id:'A4b-314',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-315':{id:'A4b-315',name:'ふしぎなアメ',category:'Trainer',subType:'Item',playableEffectCardId:'t_rare_candy'},
  'A4b-320':{id:'A4b-320',name:'大きなマント',category:'Trainer',subType:'Tool',playableEffectCardId:'t_giant_cape'},
@@ -339,6 +341,14 @@ helperContext.rollResults=[true,false,true];
 helperContext.rollCoin=function(){return this.rollResults.shift();};
 helperContext.resolveA4Kotone=kotone;helperContext.resolveA4SilverChoice=silver;helperContext.resolveA4Fisherman=fisherman;helperContext.resolveA4Mikan=mikan;
 helperContext.beginA4MountainMan=mountain;helperContext.openA4MountainMan=openMountain;helperContext.moveA4MountainManCard=moveMountain;helperContext.finishA4MountainMan=finishMountain;
+const leafPlayerBoard={active:{cardId:'miltank',hp:110,maxHp:110,energies:[]},bench:[],hand:[],discard:[],retreatDiscount:1};
+const leafCpuBoard={active:{cardId:'miltank',hp:110,maxHp:110,energies:[]},bench:[],hand:[],discard:[],retreatDiscount:0};
+const leafBattle={...helperContext,p:leafPlayerBoard,o:leafCpuBoard};
+assert.equal(supporterResolver.call(leafBattle,'player','t_a4_leaf'),true,'Leaf must resolve for the player's own Active Pokémon');
+assert.equal(leafPlayerBoard.retreatDiscount,3,'Leaf adds two to an existing one-point retreat discount');
+assert.equal(supporterResolver.call(leafBattle,'opp','t_a4_leaf'),true,'CPU Leaf must resolve against the CPU-owned board');
+assert.equal(leafCpuBoard.retreatDiscount,2,'CPU Leaf reduces the CPU Active retreat cost by two');
+assert.equal(leafPlayerBoard.retreatDiscount,3,'CPU Leaf must not alter the human player retreat discount');
 const itsukiP={itsukiNextCoinHeads:false,itsukiNextCoinHeadsTurn:-1,active:{cardId:'firemon'},bench:[],hand:[],deck:[],discard:[]};
 supporterResolver.call({...helperContext,p:itsukiP,o:{}},'player','t_a4_itsuki');
 assert.equal(itsukiP.itsukiNextCoinHeads,true,'A4-196 Itsuki reprint must set the next-heads effect');
@@ -483,6 +493,23 @@ const finishA4aMortyOrder=extract('finishA4aMortyOrder','      finishA4aMortyOrd
 const sameA4aCardMultiset=extract('sameA4aCardMultiset','      sameA4aCardMultiset(left,right){','\n      pickRandomEnergy(');
 const getEffectiveRetreatCost=extract('getEffectiveRetreatCost','      getEffectiveRetreatCost(side,inst) {','\n      initiateRetreat()');
 const receiveRemoteEffectA4a=extract('receiveRemoteEffect','      receiveRemoteEffect(msg) {','\n      receiveRemoteState(');
+const previousMiltankRetreat=CARD_MAP.miltank.retreat;
+try{
+ CARD_MAP.miltank.retreat=3;
+ const leafCostBoard={active:{cardId:'miltank',energies:[]},bench:[],retreatDiscount:2};
+ const leafCostBattle=commonBattle(leafCostBoard,{});
+ leafCostBattle.turn=4;leafCostBattle.isOwnFirstTurn=()=>false;leafCostBattle.hasPokemonNamed=()=>false;
+ assert.equal(getEffectiveRetreatCost.call(leafCostBattle,'player',leafCostBoard.active),1,
+  'Leaf must reduce a three-Energy Active retreat cost to one');
+ leafCostBoard.retreatDiscount=3;
+ assert.equal(getEffectiveRetreatCost.call(leafCostBattle,'player',leafCostBoard.active),0,
+  'stacked retreat discounts must never produce a negative retreat cost');
+ leafCostBoard.retreatDiscount=0;
+ assert.equal(getEffectiveRetreatCost.call(leafCostBattle,'player',leafCostBoard.active),3,
+  'the retreat cost returns to its printed value after the temporary discount is cleared');
+}finally{CARD_MAP.miltank.retreat=previousMiltankRetreat;}
+assert.match(source,/s\.supporterUsed = false; s\.retreated = false; s\.retreatDiscount = 0;/,
+ 'startTurn must clear Leaf retreat discounts before the next turn');
 
 // Water Boat: attachment is limited to Water Pokémon and reduces only its holder's Retreat Cost.
 const waterBoatBoard={hand:['A4a-067'],discard:[],active:{cardId:'watermon',energies:['Water'],tool:null},bench:[]};
@@ -603,7 +630,7 @@ const exactPrintDispatchCases=[
  ['A4b-339','t_sabrina','sabrina'],
  ['A4b-340','t_iono','iono'],
  ['A4b-341','t_iono','iono'],
- ['A4b-330','t_kai','kai'],['A4b-331','t_kai','kai'],['A4b-342','t_a4_hikari','hikari'],['A4b-343','t_a4_hikari','hikari'],['A4b-344','t_a4_mars','mars'],['A4b-345','t_a4_mars','mars'],
+ ['A4b-330','t_kai','kai'],['A4b-331','t_kai','kai'],['A4b-342','t_a4_hikari','hikari'],['A4b-343','t_a4_hikari','hikari'],['A4b-344','t_a4_mars','mars'],['A4b-345','t_a4_mars','mars'],['A4b-346','t_a4_leaf','leaf'],['A4b-347','t_a4_leaf','leaf'],
  ['A4b-320','t_giant_cape','tool'],['A4b-321','t_giant_cape','tool'],
  ['A4b-314','t_rare_candy','rareCandy'],
  ['A4b-315','t_rare_candy','rareCandy'],
@@ -691,6 +718,34 @@ for(const [printId,expectedEffectId,kind] of exactPrintDispatchCases){
   assert.deepEqual(dispatched,[expectedEffectId],printId+' must enter its production Supporter effect resolver through execTrainer');
   assert.ok(dispatchP.discard.includes(printId),printId+' must be consumed by the production Supporter dispatcher');
  }
+}
+
+ // Leaf: both exact physical prints use the production Supporter dispatcher and synchronize the temporary discount.
+for(const printId of ['A4b-346','A4b-347']){
+ const ownBoard={active:{cardId:'miltank',hp:110,maxHp:110,energies:[]},bench:[],hand:[printId],discard:[],deck:[],points:0,supporterUsed:false,retreatDiscount:0};
+ const onlineLeafBattle=commonBattle(ownBoard,{active:{cardId:'firemon',hp:100,maxHp:100,energies:[]},bench:[],hand:[],discard:[],deck:[]});
+ Object.assign(onlineLeafBattle,helperContext,{
+  currentSide:'player',phase:'play',isOnlineP2P:true,canUseSupporter(){return true;},
+  resolveA4TrainerSupporter:supporterResolver,render(){},syncToPeer(){this.leafSynced=true;}
+ });
+ await execTrainerForExactPrint.call(onlineLeafBattle,'player',0);
+ assert.equal(ownBoard.retreatDiscount,2,printId+' must apply the production two-Energy Active retreat discount');
+ assert.deepEqual(ownBoard.hand,[],printId+' must consume the exact physical print');
+ assert.deepEqual(ownBoard.discard,[printId],printId+' must discard its own physical print ID');
+ assert.equal(ownBoard.supporterUsed,true,printId+' must consume the Supporter allowance');
+ assert.equal(onlineLeafBattle.leafSynced,true,printId+' must synchronize the effect in online play');
+}
+{
+ const cpuBoard={active:{cardId:'miltank',hp:110,maxHp:110,energies:[]},bench:[],hand:['A4b-347'],discard:[],deck:[],points:0,supporterUsed:false,retreatDiscount:0};
+ const cpuLeafBattle=commonBattle({active:{cardId:'firemon',hp:100,maxHp:100,energies:[]},bench:[],hand:[],discard:[],deck:[]},cpuBoard);
+ Object.assign(cpuLeafBattle,helperContext,{
+  currentSide:'opp',phase:'play',isOnlineP2P:false,canUseSupporter(){return true;},
+  resolveA4TrainerSupporter:supporterResolver,render(){},syncToPeer(){}
+ });
+ await execTrainerForExactPrint.call(cpuLeafBattle,'opp',0);
+ assert.equal(cpuBoard.retreatDiscount,2,'CPU execTrainer must apply Leaf to its own Active Pokémon');
+ assert.deepEqual(cpuBoard.discard,['A4b-347']);
+ assert.equal(cpuBoard.supporterUsed,true);
 }
 
 // Verify the actual production Sabrina Active/Bench replacement method.
