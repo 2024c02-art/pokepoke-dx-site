@@ -3617,6 +3617,18 @@ const japaneseCardDetailFieldPatches = {
     cardEffectAvailable: true,
     cardEffectText: "相手の手札をすべて山札にもどす。相手は相手自身の勝つために必要な残りポイントの数ぶん、山札を引く。"
   },
+  "A4b-346": {
+    nameJa: "リーフ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "この番、自分のバトルポケモンのにげるためのエネルギーを、2個少なくする。"
+  },
+  "A4b-347": {
+    nameJa: "リーフ",
+    trainerTypeJa: "サポート",
+    cardEffectAvailable: true,
+    cardEffectText: "この番、自分のバトルポケモンのにげるためのエネルギーを、2個少なくする。"
+  },
   "A4b-379": {
     nameJa: "ふしぎなアメ",
     trainerTypeJa: "グッズ",
